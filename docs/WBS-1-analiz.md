@@ -1181,7 +1181,7 @@ Son WBS-4–7 iş dağılımı bu davranışı GRD-FR-04 olarak WBS-5 kabul kaps
 - Durumlar renk dışında birbirinden ayırt edilebilir simgelerle belirtilir. "Kilitli" ve "Elle değiştirilmiş" açıklamaları ekran okuyucular için de bulunur.
 - Mevcut `grade.viewall` ve ders/öğrenci kapsamı korunur. Yetkisiz kullanıcı not defteri verisi alamaz.
 
-`GrdService.GetGradebookAsync` etkin kilit ve elle değiştirme durumunu ayrı API bayrakları olarak sağlar. `Gradebook.razor` ve `GrdFlags.razor` hücrede simge, başlık ve ekran okuyucu metnini üretir. `GrdBlazorTests` ayrı durumları ve aynı hücredeki iki göstergeyi, `GrdReportEndpointTests` API bayraklarını ve yetki sınırlarını kapsar. T-GRD-06 karşılaştırmalı kabul koşusu bekliyor.
+`GrdService.GetGradebookAsync` etkin kilit ve elle değiştirme durumunu ayrı API bayrakları olarak sağlar. `Gradebook.razor` ve `GrdFlags.razor` hücrede simge, başlık ve ekran okuyucu metnini üretir. `GrdBlazorTests` ayrı durumları ve aynı hücredeki iki göstergeyi, `GrdReportEndpointTests` API bayraklarını ve yetki sınırlarını kapsar. T-GRD-06 karşılaştırmalı kabul koşusu bekliyor. 03.12.2026 güncel doğrulamasında bu kabul başarılı oldu (aşağıdaki tablo).
 
 #### 4.5.10 Test senaryoları
 
@@ -1192,7 +1192,7 @@ Son WBS-4–7 iş dağılımı bu davranışı GRD-FR-04 olarak WBS-5 kabul kaps
 | T-GRD-03 | ogretmen1 SENG101 defterinde Ödev 1 kalemini ve izinli öğrenci satırlarını görür. | Geçti. Öğretmen izinli öğrenci satırını ve not kalemini gördü. |
 | T-GRD-04 | Ayrı 0–100 test ödevinde 0 ve 100’ü kaydet. Her geçerli değerden sonra sırasıyla −1 ve 101’i gönder ve yeniden açılan formdaki puanı kontrol et. | Geçti. 0 ve 100 kaydedildi. −1 ve 101 sınır hatası verdi. Form yeniden açıldığında sırasıyla 0.00 ve 100.00 korundu. |
 | T-GRD-05 | Öğrenciyle başka bir öğrencinin raporunu iste. Moodle izin hatası gösterir. | Geçti. Moodle izin hatası ve geliştirici ayarlarında HTTP 500, hata ayıklama kapalıyken HTTP 404 döndürdü. Not tablosu gösterilmedi. |
-| T-GRD-06 | Yetkili öğretmen aynı not defterinde korumasız, yalnız kilitli, yalnız elle değiştirilmiş ve iki durumu birlikte taşıyan dört notu inceler. Uygun hücrelerde renk dışı göstergeleri ve erişilebilir açıklamaları doğrular. Öğrenci hesabıyla not defteri erişimi dener. | Bekliyor. WBS-5 karşılaştırmalı kabul koşusu gerçekleştirilmedi. |
+| T-GRD-06 | Yetkili öğretmen aynı not defterinde korumasız, yalnız kilitli, yalnız elle değiştirilmiş ve iki durumu birlikte taşıyan dört notu inceler. Uygun hücrelerde renk dışı göstergeleri ve erişilebilir açıklamaları doğrular. Öğrenci hesabıyla not defteri erişimi dener. | Bekliyor. WBS-5 karşılaştırmalı kabul koşusu gerçekleştirilmedi. **Güncel doğrulama, 03.12.2026:** Eski–yeni kabulü başarılı. Eski Moodle kontrolü izole kopyada headless Chrome ile DOM, erişilebilirlik ağacı ve ekran görüntüsü üzerinden yapıldı; insan tarafından yapılan manuel kontrol değildir. Normal hücrede gösterge yok, kilitli hücrede kilit, elle değiştirilmişte kalem simgesi, birleşik hücrede ikisi birlikte. Ayrım gri tonlamada da korunuyor. Elle değiştirilmiş hücrelerin erişilebilir adı yalnız “Overridden”, kilit alt görsel adında okunuyor. Öğrenci izin hatası aldı (HTTP 404), not tablosu sunulmadı. .NET tarafı manuel tarayıcı kontrolüyle doğrulandı. [WBS-5 GRD](wbs5-grd-karsilastirma.md#t-grd-06-tarayıcı-kontrolü) · [Moodle tarayıcı kaydı](../ortam/testler/legacy-comparison/evidence/t-grd-06-moodle.json) |
 
 #### 4.5.11 İlk sürüme alınma önerisi
 

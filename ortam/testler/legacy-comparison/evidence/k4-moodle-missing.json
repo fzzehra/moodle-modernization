@@ -1,0 +1,323 @@
+{
+ "hedef": "http://localhost:8186 (izole Moodle 5.3.1 kopyası, grd_moodle, debug=0)",
+ "zaman_utc": "2026-12-03T19:42:07+00:00",
+ "not": "İlk K4-07 koşusu kopyanın veri dizininde dosya içeriği olmadığı için geçersiz sayıldı. resource1.txt içeriği eklendikten sonra K4-07 yeniden çalıştırıldı; burada yalnız ikinci koşu var.",
+ "kayıtlar": [
+  {
+   "senaryo": "K4-01",
+   "tür": "ret",
+   "kullanıcı": "ogrenci1",
+   "işlem": "POST /course/edit.php id=2 ad değişikliği",
+   "http": 404,
+   "yönlendirme": null,
+   "son_http": 404,
+   "son_url": "/course/edit.php",
+   "mesaj": "Sorry, but you do not currently have permissions to do that (Update course settings). More information about this error",
+   "önce": {
+    "course2": "Programlamaya Giriş|SENG101|1"
+   },
+   "sonra": {
+    "course2": "Programlamaya Giriş|SENG101|1"
+   },
+   "değişmedi": true,
+   "korunan_içerik_döndü": false
+  },
+  {
+   "senaryo": "K4-01",
+   "tür": "ret",
+   "kullanıcı": "anonim",
+   "işlem": "POST /course/edit.php id=2 ad değişikliği",
+   "http": 303,
+   "yönlendirme": "http://localhost:8186/login/index.php",
+   "son_http": 303,
+   "son_url": "/course/edit.php",
+   "mesaj": "başlık: Redirect",
+   "önce": {
+    "course2": "Programlamaya Giriş|SENG101|1"
+   },
+   "sonra": {
+    "course2": "Programlamaya Giriş|SENG101|1"
+   },
+   "değişmedi": true,
+   "korunan_içerik_döndü": false
+  },
+  {
+   "senaryo": "K4-01",
+   "tür": "pozitif",
+   "kullanıcı": "ogretmen1",
+   "işlem": "POST /course/edit.php id=2 ad değişikliği",
+   "http": 404,
+   "yönlendirme": null,
+   "son_http": 404,
+   "son_url": "/course/edit.php",
+   "mesaj": "Coding error detected, it must be fixed by a programmer: moodle_database::get_in_or_equal() does not accept empty arrays More information about this error",
+   "önce": {
+    "course2": "Programlamaya Giriş|SENG101|1"
+   },
+   "sonra": {
+    "course2": "Programlamaya Giriş K4|SENG101|1"
+   },
+   "değişmedi": false
+  },
+  {
+   "senaryo": "K4-01",
+   "tür": "geri alma",
+   "kullanıcı": "ogretmen1",
+   "işlem": "POST /course/edit.php id=2 özgün ad",
+   "http": 404,
+   "yönlendirme": null,
+   "son_http": 404,
+   "son_url": "/course/edit.php",
+   "mesaj": "Coding error detected, it must be fixed by a programmer: moodle_database::get_in_or_equal() does not accept empty arrays More information about this error"
+  },
+  {
+   "senaryo": "K4-02",
+   "tür": "ret",
+   "kullanıcı": "ogretmen1",
+   "işlem": "POST /course/edit.php id=4 (CENG301) ad değişikliği",
+   "http": 303,
+   "yönlendirme": "http://localhost:8186/enrol/index.php?id=4",
+   "son_http": 303,
+   "son_url": "/course/edit.php",
+   "mesaj": "başlık: Redirect",
+   "önce": {
+    "course4": "Veritabanı Sistemleri|CENG301|1"
+   },
+   "sonra": {
+    "course4": "Veritabanı Sistemleri|CENG301|1"
+   },
+   "değişmedi": true,
+   "korunan_içerik_döndü": false
+  },
+  {
+   "senaryo": "K4-03",
+   "tür": "ret",
+   "kullanıcı": "ogrenci1",
+   "işlem": "POST /enrol/manual/manage.php danisman1 kaydı",
+   "http": 404,
+   "yönlendirme": null,
+   "son_http": 404,
+   "son_url": "/enrol/manual/manage.php?enrolid=1",
+   "mesaj": "Sorry, but you do not currently have permissions to do that (Enrol users). More information about this error",
+   "önce": {
+    "danisman_seng101": "0"
+   },
+   "sonra": {
+    "danisman_seng101": "0"
+   },
+   "değişmedi": true
+  },
+  {
+   "senaryo": "K4-03",
+   "tür": "ret",
+   "kullanıcı": "ogrenci1",
+   "işlem": "POST /admin/roles/assign.php ogrenci2'ye editingteacher",
+   "http": 404,
+   "yönlendirme": null,
+   "son_http": 404,
+   "son_url": "/admin/roles/assign.php?contextid=34&roleid=3",
+   "mesaj": "Sorry, but you do not currently have permissions to do that (Assign roles to users). More information about this error",
+   "önce": {
+    "ogrenci2_roles_seng101": "5"
+   },
+   "sonra": {
+    "ogrenci2_roles_seng101": "5"
+   },
+   "değişmedi": true
+  },
+  {
+   "senaryo": "K4-03",
+   "tür": "pozitif",
+   "kullanıcı": "ogretmen1",
+   "işlem": "POST /enrol/manual/manage.php danisman1 kaydı",
+   "http": 200,
+   "yönlendirme": null,
+   "son_http": 200,
+   "son_url": "/enrol/manual/manage.php?enrolid=1",
+   "mesaj": "başlık: Manage manual enrolments | moodlelab",
+   "önce": {
+    "danisman_seng101": "0"
+   },
+   "sonra": {
+    "danisman_seng101": "1"
+   },
+   "değişmedi": false
+  },
+  {
+   "senaryo": "K4-03",
+   "tür": "geri alma",
+   "kullanıcı": "ogretmen1",
+   "işlem": "POST /enrol/manual/manage.php danisman1 kaydını kaldır",
+   "http": 200,
+   "yönlendirme": null,
+   "son_http": 200,
+   "son_url": "/enrol/manual/manage.php?enrolid=1",
+   "mesaj": "başlık: Manage manual enrolments | moodlelab"
+  },
+  {
+   "senaryo": "K4-03",
+   "tür": "pozitif",
+   "kullanıcı": "ogretmen1",
+   "işlem": "POST /admin/roles/assign.php ogrenci2'ye teacher",
+   "http": 200,
+   "yönlendirme": null,
+   "son_http": 200,
+   "son_url": "/admin/roles/assign.php?contextid=34&roleid=4",
+   "mesaj": "başlık: Assign role 'Non-editing teacher' in Course: Programlamaya Giriş | moodlelab",
+   "önce": {
+    "ogrenci2_roles_seng101": "5"
+   },
+   "sonra": {
+    "ogrenci2_roles_seng101": "4,5"
+   },
+   "değişmedi": false
+  },
+  {
+   "senaryo": "K4-03",
+   "tür": "geri alma",
+   "kullanıcı": "ogretmen1",
+   "işlem": "POST /admin/roles/assign.php teacher rolünü kaldır",
+   "http": 200,
+   "yönlendirme": null,
+   "son_http": 200,
+   "son_url": "/admin/roles/assign.php?contextid=34&roleid=4",
+   "mesaj": "başlık: Assign role 'Non-editing teacher' in Course: Programlamaya Giriş | moodlelab"
+  },
+  {
+   "senaryo": "K4-04",
+   "tür": "ret",
+   "kullanıcı": "ogrenci1",
+   "işlem": "POST /course/delete.php id=3 onay özetiyle",
+   "http": 404,
+   "yönlendirme": null,
+   "son_http": 404,
+   "son_url": "/course/delete.php",
+   "mesaj": "You do not have the permission to delete this course More information about this error",
+   "önce": {
+    "course3": "1",
+    "course3_related": "3|1|6|0"
+   },
+   "sonra": {
+    "course3": "1",
+    "course3_related": "3|1|6|0"
+   },
+   "değişmedi": true
+  },
+  {
+   "senaryo": "K4-05",
+   "tür": "pozitif",
+   "kullanıcı": "ogretmen1",
+   "işlem": "GET teslim metni (sid=1)",
+   "http": 200,
+   "yönlendirme": null,
+   "son_http": 200,
+   "son_url": "/mod/assign/view.php?id=1&sid=1&gid=1&plugin=onlinetext&action=viewpluginassignsubmission&returnaction=grading",
+   "mesaj": "başlık: SENG101: SENG101 Ödev 1 - Online text | moodlelab",
+   "korunan_içerik_döndü": true
+  },
+  {
+   "senaryo": "K4-05",
+   "tür": "pozitif",
+   "kullanıcı": "ogrenci1",
+   "işlem": "GET teslim metni (sid=1)",
+   "http": 200,
+   "yönlendirme": null,
+   "son_http": 200,
+   "son_url": "/mod/assign/view.php?id=1&sid=1&gid=1&plugin=onlinetext&action=viewpluginassignsubmission&returnaction=grading",
+   "mesaj": "başlık: SENG101: SENG101 Ödev 1 - Online text | moodlelab",
+   "korunan_içerik_döndü": true
+  },
+  {
+   "senaryo": "K4-05",
+   "tür": "ret",
+   "kullanıcı": "anonim",
+   "işlem": "GET teslim metni (sid=1)",
+   "http": 303,
+   "yönlendirme": "http://localhost:8186/login/index.php",
+   "son_http": 200,
+   "son_url": "/login/index.php",
+   "mesaj": "başlık: Log in to the site | moodlelab",
+   "korunan_içerik_döndü": false
+  },
+  {
+   "senaryo": "K4-06",
+   "tür": "pozitif",
+   "kullanıcı": "ogretmen1",
+   "işlem": "GET not defteri SENG101",
+   "http": 200,
+   "yönlendirme": null,
+   "son_http": 200,
+   "son_url": "/grade/report/grader/index.php?id=2",
+   "mesaj": "başlık: Grader report | Programlamaya Giriş | moodlelab",
+   "korunan_içerik_döndü": true
+  },
+  {
+   "senaryo": "K4-06",
+   "tür": "ret",
+   "kullanıcı": "ogrenci1",
+   "işlem": "GET not defteri SENG101",
+   "http": 404,
+   "yönlendirme": null,
+   "son_http": 404,
+   "son_url": "/grade/report/grader/index.php?id=2",
+   "mesaj": "Sorry, but you do not currently have permissions to do that (View grader report). More information about this error",
+   "korunan_içerik_döndü": false
+  },
+  {
+   "senaryo": "K4-07",
+   "tür": "pozitif",
+   "kullanıcı": "ogrenci1 (görünür ders)",
+   "işlem": "GET /pluginfile.php/41/mod_resource/content/0/resource1.txt",
+   "http": 200,
+   "yönlendirme": null,
+   "son_http": 200,
+   "son_url": "/pluginfile.php/41/mod_resource/content/0/resource1.txt",
+   "mesaj": "",
+   "korunan_içerik_döndü": true
+  },
+  {
+   "senaryo": "K4-07",
+   "tür": "ret",
+   "kullanıcı": "ogretmen2 (yalnız CENG301)",
+   "işlem": "GET /pluginfile.php/41/mod_resource/content/0/resource1.txt",
+   "http": 303,
+   "yönlendirme": "http://localhost:8186/enrol/index.php?id=2",
+   "son_http": 200,
+   "son_url": "/enrol/index.php?id=2",
+   "mesaj": "başlık: SENG101 | moodlelab",
+   "korunan_içerik_döndü": false
+  },
+  {
+   "hazırlık": "SENG101 gizlendi",
+   "visible": "0"
+  },
+  {
+   "senaryo": "K4-07",
+   "tür": "ret",
+   "kullanıcı": "ogrenci1 (gizli ders)",
+   "işlem": "GET /pluginfile.php/41/mod_resource/content/0/resource1.txt",
+   "http": 200,
+   "yönlendirme": null,
+   "son_http": 200,
+   "son_url": "/pluginfile.php/41/mod_resource/content/0/resource1.txt",
+   "mesaj": "başlık: Notice | moodlelab",
+   "korunan_içerik_döndü": false
+  },
+  {
+   "senaryo": "K4-07",
+   "tür": "pozitif",
+   "kullanıcı": "ogretmen1 (gizli ders)",
+   "işlem": "GET /pluginfile.php/41/mod_resource/content/0/resource1.txt",
+   "http": 200,
+   "yönlendirme": null,
+   "son_http": 200,
+   "son_url": "/pluginfile.php/41/mod_resource/content/0/resource1.txt",
+   "mesaj": "",
+   "korunan_içerik_döndü": true
+  },
+  {
+   "geri_alma": "SENG101 görünür",
+   "visible": "1"
+  }
+ ]
+}

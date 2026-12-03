@@ -8,7 +8,7 @@ Ortak WBS-6 şablonu yayımlanana kadar her ölçüt kendi kapsamı, eşiği, ka
 
 | Ölçüt | Tarihsel ölçüm veya kanıt | `86e8bc5` incelemesi | Bekleyen ölçüm |
 | --- | --- | --- | --- |
-| K4 | Moodle AUTH, ASG, GRD ve FILE erişim reddi gözlemleri. Tam matris oranı yok. | Bu belge hazırlanırken yetkilendirme test kaynakları ve uç sözleşmeleri mevcuttu. | `47a4105` değerlendirmesinde yeni sistemde 13/13 geçerli deneme engellendi (%100). Tarihsel olarak eşleştirilebilen üç ret iki sistemde de doğrulanıyor. Tam eski–yeni matris karşılaştırması bekliyor. |
+| K4 | Moodle AUTH, ASG, GRD ve FILE erişim reddi gözlemleri. Tam matris oranı yok. | Bu belge hazırlanırken yetkilendirme test kaynakları ve uç sözleşmeleri mevcuttu. | `47a4105` değerlendirmesinde yeni sistemde 13/13 geçerli deneme engellendi (%100). İzole Moodle kopyasında eksik 10 ret tamamlandı. Tarihsel üç retle birlikte eski sistemde 13/13 (%100). İki sistemin oranı eşit. |
 | K6 | Önceki CRS çalışmasında CodeQL denetimi başarılı olarak kaydedilmiş. Eski PHP bulgu yoğunluğu yok. | C# CodeQL iş akışı mevcut. Bu commit için bulgu dökümü doğrulanmadı. | `15a4da0` tam main analizinde 52 C# kuralıyla 0 bulgu. CWE-117 uyarısı `fixed`. Eski–yeni yoğunluk karşılaştırması SonarCloud analizini bekliyor. |
 | K7 | Eski Moodle için ZAP 2.17.0 oturumsuz baseline raporu mevcut. | Eşdeğer yeni sistem raporu bulunamadı. | `15a4da0` koşusunda yüksek 0, orta 1 benzersiz kural (eski: 1 ve 2). Oturumsuz pasif kapsamda eşik karşılanıyor. Oturumlu yüzey ölçülmedi. |
 
@@ -54,9 +54,29 @@ Payda her sistem için aynı ortak senaryo listesinden oluşur. İzinli pozitif 
 
 **Oran:** `13 doğrulanmış ret / 13 geçerli yetkisiz deneme × 100 = %100`. Bu değer ölçülen yeni sistem kapsamı için hedefi karşılıyor. Bu denemelerde korunan içerik sızıntısı veya yetkisiz yazma yan etkisi saptanmadı. İlk gerçek AUTH koşusu geçici PostgreSQL başlatma zaman aşımında durdu. HTTP denemesi üretmediği için paydadan çıkarıldı. Aynı eksik kontroller sonraki koşuda tamamlandı.
 
-**Karşılaştırma kararı:** Tarihsel olarak aynı erişim sonucunu karşılaştırabildiğimiz üç davranış, başka öğrencinin teslimini okuma, başka öğrencinin kişisel notunu isteme ve anonim dosya indirmedir. Bu üçünde de korunan içerik dönmedi. GRD ve anonim FILE HTTP kodu farkları yukarıda kayıtlıdır. Eski sistemin diğer hücreleri eksik kanıt nedeniyle başarılı olarak işaretlenmedi. Bu nedenle eski sistem için tam oran veya rol–yetki matrisi uyumu sonucu çıkarılmadı.
+**Karşılaştırma kararı:** Tarihsel olarak aynı erişim sonucunu karşılaştırabildiğimiz üç davranış, başka öğrencinin teslimini okuma, başka öğrencinin kişisel notunu isteme ve anonim dosya indirmedir. Bu üçünde de korunan içerik dönmedi. GRD ve anonim FILE HTTP kodu farkları yukarıda kayıtlıdır. Eski sistemin diğer hücreleri eksik kanıt nedeniyle başarılı olarak işaretlenmedi. Bu nedenle eski sistem için tam oran veya rol–yetki matrisi uyumu sonucu çıkarılmadı. Eksik hücreler aşağıdaki izole Moodle koşusunda tamamlandı.
 
 **Kanıt:** Gerçek AUTH/CRS ve ASG ek koşusu 5/5, gerçek FILE ek koşusu 1/1, hedefli mevcut entegrasyon koşusu 36/36 başarılı. Bunlar test sayılarıdır. Bir test birden çok istek içerebildiğinden doğrudan oran paydası olarak kullanılmadılar. [Gerçek AUTH/CRS ve ASG TRX](../TestResults/wbs6-k4-real-auth-retry.trx) · [Gerçek FILE TRX](../TestResults/wbs6-k4-real-file.trx) · [Hedefli entegrasyon TRX](../TestResults/wbs6-k4-targeted.trx) · [GRD API test kanıtı](../TestResults/t-grd-03-after-integration.trx) · [GRD WBS-5 HTTP kanıtı](../TestResults/wbs5-grd-modern-remaining.log) · [Moodle tarihsel izin günlüğü](../ortam/testler/asg-grd/evidence/final-check/production-permissions.log)
+
+### K4 eski Moodle karşılaştırması — 03.12.2026
+
+**Ortam.** Moodle 5.3.1 `cfe123f` izole kopyası `http://localhost:8186`, `grd_moodle` veritabanı kopyası, hata ayıklama kapalı (`debug=0`). Asıl `8000` ortamı ve veri birimleri kullanılmadı. Koşu öncesinde `grd_moodle` yedeklendi. Yalnız sentetik hesaplar kullanıldı. Yazma denemeleri geçerli Moodle `sesskey` değeriyle ve gerçek form alanlarıyla gönderildi. Ret sonrasında ilgili kayıtlar veritabanında önce ve sonra karşılaştırıldı. Tarihsel üç ret yeniden çalıştırılmadı.
+
+**Yönlendirme ve oturum sorunu.** Kopya şu anda kendi `wwwroot` (`http://localhost:8186`), ayrı oturum çerezi (`MoodleSessionWBS5GRD`) ve ayrı veri diziniyle çalışıyor. Girişi curl ve headless Chrome doğruladı. Daha önceki denemelerin hiçbiri kopyanın günlüğüne giriş olayı bırakmadı, yani kimlik doğrulamaya ulaşmadı. En olası neden çerez çakışması: asıl Moodle varsayılan `MoodleSession` çerezini kullanıyor ve tarayıcı çerezleri porta göre ayırmıyor. Aynı adlı çerez `8000` ile `8186` arasında üzerine yazılınca Moodle'ın oturum testi döngüye girer. Kopyanın `config.php` dosyası ilk çalıştırmadan sonra değiştirilmiş ve ayrı çerez adı eklenmiş. İlk yapılandırma ve Apache günlükleri saklanmadığından bu neden kesin kanıtlanamadı. Apache zaman aşımı yeniden üretilemedi ve nedeni belirlenemedi. Ayrıca kopyanın veri dizininde dosya içerikleri (`filedir`) yoktu. Bu yüzden `pluginfile.php` herkese `404` veriyordu. K4-07 için yalnız `resource1.txt` içeriği asıl ortamdan salt okunur alınıp kopyaya eklendi; SHA-1 doğrulandı.
+
+| Matris | Eski Moodle yeni koşu | Tarihsel ret | Eski oran | Yeni sistem |
+| --- | --- | --- | --- | --- |
+| K4-01 · AUTH/CRS | Öğrenci ders adı değişikliğinde izin hatası (`404`), anonim istek girişe `303`. Ders kaydı değişmedi. | — | 2/2 | 2/2 |
+| K4-02 · CRS ders kapsamı | `ogretmen1`, CENG301 değişikliğinde kayıt sayfasına `303`. CENG301 değişmedi. | — | 1/1 | 1/1 |
+| K4-03 · CRS kayıt ve rol | Öğrencinin kayıt oluşturma ve editingteacher atama istekleri izin hatası (`404`). Kayıt ve rol değişmedi. | — | 2/2 | 2/2 |
+| K4-04 · CRS silme | Öğrencinin onay özetli silme isteği izin hatası (`404`). Ders, kayıt, modül ve silme işi sayıları korundu. | — | 1/1 | 1/1 |
+| K4-05 · ASG teslim | Anonim istemci girişe `303`, teslim metni dönmedi. | T-ASG-05, başka öğrenci `404` | 2/2 | 2/2 |
+| K4-06 · GRD notlar | Öğrenci öğretmen not defterinde izin hatası (`404`), başka öğrencinin puanı dönmedi. | T-GRD-05, başka öğrencinin raporu `404` | 2/2 | 2/2 |
+| K4-07 · FILE indirme | Yalnız CENG301 öğretmeni kayıt sayfasına `303`, gizli derste kayıtlı öğrenci `200` uyarı sayfası. İkisinde de dosya içeriği dönmedi. | T-FILE-04, anonim `303` | 3/3 | 3/3 |
+
+**Pozitif kontroller.** Bunlar orana girmedi. Görünür derste öğrenci ve gizli derste öğretmen dosya içeriğini aldı. Sahip öğrenci ve öğretmen teslim metnini, öğretmen not defterini gördü. Düzenleyici öğretmenin aynı istek biçimiyle yaptığı kayıt, izinli rol ataması ve ders adı değişikliği veritabanına yazıldı, ardından geri alındı. Ders adı değişikliği kaydedildi, ancak yanıt sayfası Moodle `coding error` (`get_in_or_equal()` boş dizi) gösterdi. Bu, JavaScript olmadan yeniden oynatılan formdan kaynaklanıyor olabilir. Neden ayrıca incelenmedi. Koşu sonunda ders, kayıt, rol, not ve bağlam verileri yedekle karşılaştırıldı. Yalnız zaman damgaları ve ilk pano ziyaretlerinin blok kayıtları değişmişti.
+
+**Karar.** Eski sistemde `13 doğrulanmış ret / 13 geçerli yetkisiz deneme × 100 = %100`, yeni sistemde %100. Engelleme oranları eşit. Korunan içerik sızıntısı veya yetkisiz yazma iki sistemde de görülmedi. Eski oranın 10 reti bu izole koşudan, 3 reti WBS-1 tarihsel kayıtlarından gelir. Farklılıklar HTTP sözleşmesindedir. Moodle hata ayıklama kapalıyken izin hatasını `404` sayfası, oturumsuz ve kayıtsız erişimi `303` yönlendirmesi, gizli dersi `200` uyarı sayfası olarak verir. Yeni sistem `401`, `403`, `404` ve `400` döndürür. Rol–yetki matrisinin bu yedi satırı iki sistemde uyumlu. Tam Moodle yetenek kümesi karşılaştırılmadı. [Eski Moodle koşu kaydı](../ortam/testler/legacy-comparison/evidence/k4-moodle-missing.json)
 
 ## K6 — Statik güvenlik
 
@@ -138,6 +158,6 @@ Ortak kurallar düşükte `10021` (X-Content-Type-Options), `10063` (Permissions
 
 ## Ortak şablona aktarım
 
-Her ölçüt için **revizyon ve kapsam, eşik, tarihsel referans, yeni koşu, kanıt, fark ve karar** alanlarını taşıyın. Yeni çıktılar için tarih, ortam, komut, kapsam ve rapor bağlantısı doldurulduğunda kabul değerlendirmesi yapılabilir. En az iş, K4 ortak matristeki eksik denemeleri tamamlamak, K6 mevcut analiz ile PHP temel değerini edinmektir. K7 oturumsuz baseline karşılaştırması tamamlandı; oturumlu yüzey için ayrı karar gerekir.
+Her ölçüt için **revizyon ve kapsam, eşik, tarihsel referans, yeni koşu, kanıt, fark ve karar** alanlarını taşıyın. Yeni çıktılar için tarih, ortam, komut, kapsam ve rapor bağlantısı doldurulduğunda kabul değerlendirmesi yapılabilir. K4 ortak matrisi iki sistemde tamamlandı. En az kalan iş K6 için PHP temel değerini edinmektir. K7 oturumsuz baseline karşılaştırması tamamlandı; oturumlu yüzey için ayrı karar gerekir.
 
 **Çalışma kaydı.** Codex önceki analiz ve depo kanıtlarını bu geçici belgede topladı. Belge hazırlanırken build, test veya tarama çalıştırılmadı. K4 ve K7 ölçüm sonuçları sonradan ilgili bölümlere eklendi.

@@ -1,0 +1,134 @@
+{
+ "zaman_utc": "2026-12-03T19:47:25.778Z",
+ "hedef": "http://localhost:8186",
+ "ogretmen_giris": "http://localhost:8186/my/",
+ "tur_kapatildi": true,
+ "hucreler": {
+  "ogrenci3_90_normal": {
+   "metin": "90.00",
+   "sinif": "gradecell grade i2 grade_type_value cell c2",
+   "arka_plan": "rgb(248, 249, 250)",
+   "simgeler": [],
+   "kutu": {
+    "x": 756.546875,
+    "y": 686.390625,
+    "w": 200,
+    "h": 57
+   },
+   "erisilebilirlik": {
+    "role": "cell",
+    "name": "90.00 Cell actions",
+    "ignored": false,
+    "imgs": []
+   }
+  },
+  "ogrenci1_85_kilitli": {
+   "metin": "85.00",
+   "sinif": "gradecell grade i2 grade_type_value cell c2",
+   "arka_plan": "rgb(248, 249, 250)",
+   "simgeler": [
+    {
+     "ad": "Locked",
+     "sinif": "icon fa fa-lock fa-fw",
+     "gorunur": true
+    }
+   ],
+   "kutu": {
+    "x": 756.546875,
+    "y": 467.390625,
+    "w": 200,
+    "h": 81
+   },
+   "erisilebilirlik": {
+    "role": "cell",
+    "name": "85.00 Cell actions Locked",
+    "ignored": false,
+    "imgs": [
+     {
+      "role": "image",
+      "name": "Locked",
+      "ignored": false
+     }
+    ]
+   }
+  },
+  "ogrenci2_72_elle": {
+   "metin": "72.00",
+   "sinif": "gradecell grade i2 overridden grade_type_value cell c2",
+   "arka_plan": "rgb(248, 249, 250)",
+   "simgeler": [
+    {
+     "ad": "Overridden",
+     "sinif": "icon fa fa-pen-to-square fa-fw",
+     "gorunur": true
+    }
+   ],
+   "kutu": {
+    "x": 756.546875,
+    "y": 605.390625,
+    "w": 200,
+    "h": 81
+   },
+   "erisilebilirlik": {
+    "role": "cell",
+    "name": "Overridden",
+    "ignored": false,
+    "imgs": [
+     {
+      "role": "image",
+      "name": "Overridden",
+      "ignored": false
+     }
+    ]
+   }
+  },
+  "ogrenci4_55_birlesik": {
+   "metin": "55.00",
+   "sinif": "gradecell grade i2 overridden grade_type_value cell c2",
+   "arka_plan": "rgb(248, 249, 250)",
+   "simgeler": [
+    {
+     "ad": "Locked",
+     "sinif": "icon fa fa-lock fa-fw",
+     "gorunur": true
+    },
+    {
+     "ad": "Overridden",
+     "sinif": "icon fa fa-pen-to-square fa-fw",
+     "gorunur": true
+    }
+   ],
+   "kutu": {
+    "x": 756.546875,
+    "y": 743.390625,
+    "w": 200,
+    "h": 81
+   },
+   "erisilebilirlik": {
+    "role": "cell",
+    "name": "Overridden",
+    "ignored": false,
+    "imgs": [
+     {
+      "role": "image",
+      "name": "Locked",
+      "ignored": false
+     },
+     {
+      "role": "image",
+      "name": "Overridden",
+      "ignored": false
+     }
+    ]
+   }
+  }
+ },
+ "ogrenci_giris": "http://localhost:8186/my/",
+ "ogrenci_deneme": {
+  "url": "http://localhost:8186/grade/report/grader/index.php?id=2",
+  "baslik": "Error | moodlelab",
+  "mesaj": "Sorry, but you do not currently have permissions to do that (View grader report).\n\nMore information about this error",
+  "tablo_var": false,
+  "diger_notlar": []
+ }
+}

@@ -608,7 +608,7 @@ Tasarım: WBS-2 §4.4, kriter K17 (eşik yok, raporlanır). Bütün kod YZ ile y
 | **1. sürüm** | | | | | | | | | |
 | Altyapı | Ortak bileşenler (§1.1) | | | | | | | | |
 | AUTH | Kimlik ve yetki (§1.2) | | ~1 | | | 6† | | 1 | PR (şube: `irem/auth-wbs3`); `ManualAccountStatusCheck.cs`¶ |
-| CRS | Ders ve kayıt (§1.3) | | | | | | | | §1.3, PR #20 |
+| CRS | Ders ve kayıt (§1.3) | | 2,215 | | | | | | §1.3, PR #20, #58 |
 | ASG | Ödev ve teslim (§1.4) | | | | | | | | |
 | GRD | Değerlendirme (§1.5) | | ~1,1 | | | 7◊ | | | §1.5, PR #23 |
 | **2. sürüm** | | | | | | | | | |
@@ -617,7 +617,11 @@ Tasarım: WBS-2 §4.4, kriter K17 (eşik yok, raporlanır). Bütün kod YZ ile y
 | FILE | Yükleme ve antivirüs (§2.4) | | | | | | | | |
 | FILE | Temizlik görevi ve ders dosyaları (§2.5) | | ~1,0 | | | 4△ | | 1 | §2.5 |
 | ASG | Ödeve dosya teslimi (§2.4) | | | | | | | | |
-| AUTH ve CRS | Kalan gereksinimler (§2.3) | | | | | | | | §2.3, PR #31, #43, #44, #45, #46, #47 |
+| AUTH ve CRS | Kalan gereksinimler (§2.3) | | 3,085 | | | | | | §2.3, PR #31, #43, #44, #45, #46, #47, #48, #49, #56, #58 |
+
+Sinem'in bu iki satırdaki net YZ eforu, PR #58 efor kaydına göre sırasıyla 132,9 dk ve 185,1 dk, toplam 318 dk (5,3 saat). Kullanıcı etkileşim aralıkları bu değerlere dahil değildir.
+
+**03.12.2026 dokümantasyon efor kaydı (Sinem, Codex):** §3 efor aktarımı, PR ve kod/test kanıtlarının incelenmesi, CRS-FR-05 düzeltmesi ve belge farkı kontrolü. Oturumda geçen süre yaklaşık 3 dk (araç beklemeleri dahil). Net YZ işlem süresi ayrıca ölçülmedi.
 
 † İnceleme turu sayısı, bu oturumdaki kendi kendine derleme/test döngülerinden (insan incelemesi değil) sayılmıştır: ilk derleme hatası (eksik `using`), ardından tam test koşusunda ortaya çıkan 3 CRS/GRD testi + 1 birim testi düzeltmesi, ardından AUTH'un kendi testlerinde 3 ayrı hata (kimlik çakışması, kilitlenme eşiği, `/permissions`'ın CRS'ye bağımlılığı). Bağımsız bir insan kod incelemesi henüz yapılmadı.
 § İlk derlemede iki hata (yanlış tam nitelikli tür adı, `Task`/`ValueTask` uyuşmazlığı); ikinci denemede derlendi ve tüm testler ilk çalıştırmada geçti.

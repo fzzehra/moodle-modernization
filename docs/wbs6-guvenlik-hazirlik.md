@@ -9,8 +9,8 @@ Ortak WBS-6 şablonu yayımlanana kadar her ölçüt kendi kapsamı, eşiği, ka
 | Ölçüt | Tarihsel ölçüm veya kanıt | `86e8bc5` incelemesi | Bekleyen ölçüm |
 | --- | --- | --- | --- |
 | K4 | Moodle AUTH, ASG, GRD ve FILE erişim reddi gözlemleri. Tam matris oranı yok. | Bu belge hazırlanırken yetkilendirme test kaynakları ve uç sözleşmeleri mevcuttu. | `47a4105` değerlendirmesinde yeni sistemde 13/13 geçerli deneme engellendi (%100). Tarihsel olarak eşleştirilebilen üç ret iki sistemde de doğrulanıyor. Tam eski–yeni matris karşılaştırması bekliyor. |
-| K6 | Önceki CRS çalışmasında CodeQL denetimi başarılı olarak kaydedilmiş. Eski PHP bulgu yoğunluğu yok. | C# CodeQL iş akışı mevcut. Bu commit için bulgu dökümü doğrulanmadı. | Commit'e bağlı C# analiz çıktısı ve mümkünse karşılaştırılabilir PHP temel değeri. |
-| K7 | Eski Moodle için ZAP 2.17.0 oturumsuz baseline raporu mevcut. | Eşdeğer yeni sistem raporu bulunamadı. | Yeni yerel sistemde aynı imaj ve ayarlarla pasif baseline. |
+| K6 | Önceki CRS çalışmasında CodeQL denetimi başarılı olarak kaydedilmiş. Eski PHP bulgu yoğunluğu yok. | C# CodeQL iş akışı mevcut. Bu commit için bulgu dökümü doğrulanmadı. | `15a4da0` tam main analizinde 52 C# kuralıyla 0 bulgu. CWE-117 uyarısı `fixed`. Eski–yeni yoğunluk karşılaştırması SonarCloud analizini bekliyor. |
+| K7 | Eski Moodle için ZAP 2.17.0 oturumsuz baseline raporu mevcut. | Eşdeğer yeni sistem raporu bulunamadı. | `15a4da0` koşusunda yüksek 0, orta 1 benzersiz kural (eski: 1 ve 2). Oturumsuz pasif kapsamda eşik karşılanıyor. Oturumlu yüzey ölçülmedi. |
 
 ## K4 — Yetkisiz erişimin engellenmesi
 
@@ -73,6 +73,21 @@ gh api --paginate 'repos/fzzehra/moodle-modernization/code-scanning/alerts?ref=r
 
 **Yoğunluk.** `benzersiz güvenlik bulgusu / ölçüm kapsamındaki kaynak satırı × 1.000`. Üretim kaynakları için aynı kapsam ve satır sayma kuralı belirlenmeli. Test, üretilmiş ve üçüncü taraf kodunun dahil edilme kararı iki tarafta aynı olmalı. Araç ve kural kümesi, taranan diller, önem eşlemesi, tekilleştirme ve hariç tutma kararları rapora yazılmalı. Araçlar arasında aynı bulgu iki kere sayılmamalı. Mevcut CodeQL iş akışı C# kapsamındadır ve [CodeQL PHP'yi desteklemez](https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-code-scanning). Eski PHP için ekipte varsa eşdeğer statik rapor ve satır sayısı alınmalı. Bunlar sağlanamadıkça PHP temel değeri ve karşılaştırmalı eşik bekliyor.
 
+### K6 CodeQL doğrulaması — 03.12.2026
+
+Kayıtlar GitHub code scanning API'sinden salt okunur alındı. Yalnız `refs/heads/main` push analizleri kullanıldı. PR analizleri yalnız değişen satırları kapsadığı için değerlendirmeye alınmadı.
+
+| Analiz kimliği | Commit | CodeQL | Kural | Bulgu |
+| --- | --- | --- | --- | --- |
+| `2309384867` | `15a4da0d38ddfe123b3dd4c0b4e0c77bea7d0ccf` | 2.27.6 | 52 | 0 |
+| `2309068167` | `47a410518a3ad13285d489cd0bd299a6d05d85ab` | 2.27.6 | 52 | 0 |
+
+SARIF çıktısında `codeql/csharp-queries`, `codeql/csharp-all` ve `codeql/threat-models` paketleri ve analiz edilen commit'le eşleşen revizyon var. PR'a özgü fark aralığı paketi yok, yani analiz tam kapsamlı. İki commit arasındaki fark yalnız bu belgedir.
+
+**CWE-117.** `cs/log-forging` uyarısı #1 (orta, 6.1) `fixed` durumunda. Kapanma zamanı `2026-12-03T16:20:48Z`, düzeltmeyi içeren PR #66 birleşmesinin (`91603f7`) main analiziyle (`2308805434`) eşleşiyor. Main dalında açık CodeQL güvenlik uyarısı yok. [API hata işleme](../src/Moodle.Api/Errors/ApiErrorMiddleware.cs)
+
+**Karar.** Yeni sistem C# kodunda CodeQL varsayılan kural kümesiyle yüksek/kritik bulgu 0. Bu sonuç yalnız CodeQL'in 52 C# kuralını kapsar. Razor, JavaScript ve PHP taranmadı. Eski–yeni bulgu/KLOC karşılaştırması ve K6 kararının ikinci aracı olan SonarCloud analizi **bekliyor**. İki proje için analiz çalıştırılmadan K6 karşılaştırmalı eşiği değerlendirilemez.
+
 ## K7 — Pasif dinamik güvenlik
 
 **Kabul ölçütü.** Yüksek riskli bulgu sayısı 0 ve orta riskli bulgu sayısı eski sistemden fazla olmamalı. [WBS-1 §6 ve §8.3](WBS-1-analiz.md)
@@ -91,6 +106,27 @@ docker run --rm --network "container:$modern" `
 
 **Karşılaştırma.** Birincil karşılaştırma birimi risk düzeyi başına benzersiz kural kimliğidir. Bu yöntemle tarihsel orta risk referansı **2**, yüksek risk kaydı **1 benzersiz kural**dır. JSON kayıt adedi, örnek URL sayısı, güven derecesi ve keşfedilen yollar ayrıca raporlanmalı. `0 FAIL` konsol sınıflandırması ile yüksek risk etiketi farklı bilgilerdir. İki sistemin keşfedilen yüzeyi farklıysa fark açıklanmalı. Oturum gerektiren ekranlar ve yalnız kullanıcı etkileşimiyle açılan Blazor akışları bu baseline ile kapsanmayabilir.
 
+### K7 ölçüm sonucu — 03.12.2026
+
+**Koşu.** Yeni sistem `15a4da0d38ddfe123b3dd4c0b4e0c77bea7d0ccf` temiz ağacından derlendi. Yerel Compose ayrı `wbs6-k7-zap` projesiyle, host portları kapalı ve yeni boş veri birimleriyle çalıştırıldı. Mevcut veritabanları ve Docker volume'leri kullanılmadı. Ortam Development, gerçek AUTH etkin (`UseFakeIdentity=false`), örnek veri yok. ClamAV başlatılmadı. ZAP aynı imaj digest'iyle, oturumsuz, `-m 1` ve varsayılan pasif kurallarla `modern` container'ının ağ ad alanından `http://localhost:8080` adresini taradı. **16 URL, 8 WARN, 0 FAIL, 60 PASS, çıkış kodu 2.** JSON'da 15 kayıt ve 11 farklı uyarı URL'si var. [Yeni ZAP JSON](../ortam/testler/wbs6-k7/evidence/zap/baseline.json) · [Yeni koşu günlüğü](../ortam/testler/wbs6-k7/evidence/zap/baseline.log) · [Koşu bilgisi](../ortam/testler/wbs6-k7/evidence/zap/run-info.txt)
+
+| Risk | Eski benzersiz kural | Yeni benzersiz kural | Yalnız eski | Yalnız yeni |
+| --- | --- | --- | --- | --- |
+| Yüksek | 1 | **0** | `20020` | — |
+| Orta | 2 | **1** | `10038`, `10202` | `10055` |
+| Düşük | 8 | 3 | `10036`, `10037`, `10044`, `10096`, `10110` | — |
+| Bilgi | 6 | 4 | `10027`, `10031` | — |
+
+Ortak kurallar düşükte `10021` (X-Content-Type-Options), `10063` (Permissions-Policy), `90004` (COEP/COOP/CORP), bilgide `10049`, `10109`, `10111` ve `10112`'dir.
+
+**Yeni orta bulgu.** `10055` CSP yapılandırma uyarısıdır. 20 örnekte yüksek güvenle "tanımsız yedek yönerge", "joker yönerge", `script-src` ve `style-src` için `unsafe-inline` alt uyarılarını içerir. Yanıtlar yalnız `Content-Security-Policy: frame-ancestors 'self'` taşır. Kodda uygulama tanımlı CSP bulunmadı. ZAP, `default-src` ve `script-src` olmadan tanımsız yönergeleri izin verici kabul eder. Bu bulgu doğrulanmış istismar edilebilir açık değil, eksik sertleştirmedir. Eski sistemin `10038` uyarısı CSP başlığının hiç olmamasıdır. Yeni sistemde CSP eksik yapılandırılmış olarak raporlanıyor.
+
+**Kapsam farkı.** Eski koşu 47, yeni koşu 16 URL keşfetti. Yeni koşuda `/`, `/login` (GET ve POST), `/courses`, `/grades`, `/admin/files`, `robots.txt`, `sitemap.xml` ve `_content` statik dosyaları tarandı. Oturumsuz sayfalar yalnız iskelet içerik ve giriş bağlantısı döndürüyor. Ders, ödev ve not verisi oturum ve Blazor etkileşimiyle yükleniyor. `/api/v1` uçları keşfedilmedi. Ayrı kontrolde `/api/v1/health` `200`, korunan `/api/v1/courses` JSON `401` döndürdü. Örnek veri olmadığından eski sistemdeki ders ve içerik yüzeyinin karşılığı taranmadı. Kural sayısındaki azalma kısmen bu dar yüzeyden kaynaklanır.
+
+**Eski–yeni farklar.** Eski sistemin yüksek riskli `20020` ve CSRF belirteci `10202` uyarıları yeni sistemde oluşmadı. Yeni giriş formu antiforgery alanı ve `SameSite=Strict; HttpOnly` antiforgery çerezi taşıyor. `X-Frame-Options: SAMEORIGIN` ve `frame-ancestors 'self'` var. `Server` başlığı yalnız `Kestrel`, `X-Powered-By` yok. Eski sisteme özgü düşük uyarılar (`10036`, `10037`, `10044`, `10096`, `10110`) yeni yanıtlarda görülmedi. Ortak düşük kurallar, yeni sistemde de X-Content-Type-Options, Permissions-Policy ve COOP/COEP/CORP başlıklarının eksik olduğunu gösterir.
+
+**Karar.** Yüksek riskli benzersiz kural **0**, orta riskli benzersiz kural **1 ≤ 2**. Ölçülen oturumsuz pasif kapsamda K7 kabul ölçütü karşılanıyor. Sonuç oturumlu ekranları, etkileşimli Blazor akışlarını, API uçlarını, aktif taramayı, üretim TLS'ini, Secure çerezleri, HSTS'yi ve ters vekil başlıklarını kapsamaz. Ortam Development olduğundan üretim hata ayarı ayrıca doğrulanmalı. Koşu sırasında doğrulanmış güvenlik açığı bulunmadı. `10055` ve ortak düşük başlık uyarıları için güvenlik başlığı sertleştirmesi önerilir.
+
 ## Mimari kararlar ve güvenlik etkileri
 
 | Karar | Olumlu etki | Sınırlama ve olumsuz etki | Kod kanıtı |
@@ -98,9 +134,10 @@ docker run --rm --network "container:$modern" `
 | Modüler monolit ve ortak AUTH | Ortak kimlik ve yetenek değerlendirmesi rol ve kaynak bağlamını tutarlı uygulamayı destekler. | Modüller aynı süreçte çalışır. Bir modüldeki yetki veya veri erişim hatasının etkisi başka modüllere yayılabilir. | [Uygulama hattı](../src/Moodle.Api/Program.cs) · [AuthAccessPolicy](../src/Moodle.Infrastructure/Auth/AuthAccessPolicy.cs) |
 | EF Core bağlamları ve kapsamlı sorgular | Modül sahipliği, parametreli sorgular ve veritabanı kısıtları yanlış nesne erişimi ve tutarsız yazma riskini azaltır. | Ortak PostgreSQL bağlantı yapılandırması modül bazında fiziksel yetki yalıtımı sağlamaz. Ham SQL ve modüller arası işlemler de statik incelemeye dahildir. | [DI ve veri erişimi](../src/Moodle.Infrastructure/DependencyInjection.cs) · [CRS veri modeli](../src/Moodle.Infrastructure/Courses/CrsDbContext.cs) |
 | Oturum ve HTTP sınırı | HttpOnly, SameSite, güvenlik damgası, zorunlu parola değiştirme ve API hata işleme için ortak bileşenler var. | Güvenlik damgası diğer oturumları doğrulama aralığı sonunda denetler. Uç gruplarının antiforgery kapsamı ayrı doğrulanmalı. Yerel HTTP taraması üretim TLS, Secure çerez ve ters vekil başlıklarını ölçmez. | [Oturum yapılandırması](../src/Moodle.Infrastructure/DependencyInjection.cs) · [CookieWriteProtection](../src/Moodle.Api/CookieWriteProtection.cs) · [API hata işleme](../src/Moodle.Api/Errors/ApiErrorMiddleware.cs) |
+| ASP.NET Core/Kestrel ve Blazor sunucu tarafı oluşturma | K7'de form antiforgery belirteci, `SameSite=Strict` çerez, çerçeveleme koruması ve sürümsüz `Server` başlığı gözlendi. Oturumsuz sayfalar korunan veriyi göndermiyor, API ret yanıtı JSON `401`. Eski `20020` ve `10202` uyarıları oluşmadı. | Uygulama tanımlı güvenlik başlığı ara katmanı yok. CSP yalnız `frame-ancestors` içeriyor (`10055`). X-Content-Type-Options, Permissions-Policy ve COOP/COEP/CORP eksik. Etkileşimli Blazor ve oturumlu yüzey pasif baseline'a görünmüyor; ayrı oturumlu tarama gerekir. | [Uygulama hattı](../src/Moodle.Api/Program.cs) · [Yeni ZAP JSON](../ortam/testler/wbs6-k7/evidence/zap/baseline.json) |
 
 ## Ortak şablona aktarım
 
-Her ölçüt için **revizyon ve kapsam, eşik, tarihsel referans, yeni koşu, kanıt, fark ve karar** alanlarını taşıyın. Yeni çıktılar için tarih, ortam, komut, kapsam ve rapor bağlantısı doldurulduğunda kabul değerlendirmesi yapılabilir. En az iş, K4 ortak matristeki eksik denemeleri tamamlamak, K6 mevcut analiz ile PHP temel değerini edinmek ve K7 yalnız yeni sistemin eşdeğer baseline koşusunu almaktır.
+Her ölçüt için **revizyon ve kapsam, eşik, tarihsel referans, yeni koşu, kanıt, fark ve karar** alanlarını taşıyın. Yeni çıktılar için tarih, ortam, komut, kapsam ve rapor bağlantısı doldurulduğunda kabul değerlendirmesi yapılabilir. En az iş, K4 ortak matristeki eksik denemeleri tamamlamak, K6 mevcut analiz ile PHP temel değerini edinmektir. K7 oturumsuz baseline karşılaştırması tamamlandı; oturumlu yüzey için ayrı karar gerekir.
 
-**Çalışma kaydı.** Codex önceki analiz ve depo kanıtlarını bu geçici belgede topladı. Belge hazırlanırken build, test veya tarama çalıştırılmadı.
+**Çalışma kaydı.** Codex önceki analiz ve depo kanıtlarını bu geçici belgede topladı. Belge hazırlanırken build, test veya tarama çalıştırılmadı. K4 ve K7 ölçüm sonuçları sonradan ilgili bölümlere eklendi.

@@ -302,16 +302,21 @@ public sealed class GrdBlazorTests
         Assert.Empty(page.FindAll("table"));
     }
 
-    // ---- Gradebook (GRD-FR-03) ----
+    // ---- Gradebook (GRD-FR-03, GRD-FR-04) ----
 
     [Fact]
     public async Task GRD_FR_03_gradebook_shows_learners_items_flags_and_editor_links()
     {
-        using var handler = Handler();
+        var gradebook = FirstPage with
+        {
+            Learners = [.. FirstPage.Learners, new(5, [new(1, 78m, 0, false, true, true)])],
+        };
+        using var handler = Handler(request =>
+            request.PathAndQuery == GradebookPath ? Json(gradebook) : Default(request));
         await using var context = Context(handler);
         var page = RenderPage(context, typeof(Gradebook));
 
-        page.WaitForAssertion(() => Assert.Equal(2, page.FindAll("tbody tr").Count));
+        page.WaitForAssertion(() => Assert.Equal(3, page.FindAll("tbody tr").Count));
         Assert.Contains("Öğrenci #3", page.Find("tr[data-learner-id='3'] th").TextContent);
         Assert.Contains("Öğrenci adları kimlik sistemi tamamlandığında", page.Markup);
 
@@ -331,7 +336,14 @@ public sealed class GrdBlazorTests
         var overriddenCell = page.Find("tr[data-learner-id='4'] td[data-item-id='1']");
         Assert.Equal("assignments/10/learners/4/grade", overriddenCell.QuerySelector("a")!.GetAttribute("href"));
         Assert.NotNull(overriddenCell.QuerySelector("[data-flag=overridden]"));
+        Assert.Null(overriddenCell.QuerySelector("[data-flag=locked]"));
         Assert.Contains("Elle değiştirilmiş", overriddenCell.TextContent);
+
+        // T-GRD-06: both protection indicators and their accessible text belong to the same grade.
+        var protectedCell = page.Find("tr[data-learner-id='5'] td[data-item-id='1']");
+        Assert.Equal("Kilitli", protectedCell.QuerySelector("[data-flag=locked] .grd-sr")?.TextContent);
+        Assert.Equal("Elle değiştirilmiş",
+            protectedCell.QuerySelector("[data-flag=overridden] .grd-sr")?.TextContent);
 
         // Manuel kalem hücresi bağlantı içermez; boş puan "—".
         var manualCell = page.Find("tr[data-learner-id='3'] td[data-item-id='2']");

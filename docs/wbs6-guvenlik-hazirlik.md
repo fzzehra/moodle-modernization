@@ -8,7 +8,7 @@ Ortak WBS-6 şablonu yayımlanana kadar her ölçüt kendi kapsamı, eşiği, ka
 
 | Ölçüt | Tarihsel ölçüm veya kanıt | `86e8bc5` incelemesi | Bekleyen ölçüm |
 | --- | --- | --- | --- |
-| K4 | Moodle AUTH, ASG ve GRD erişim reddi gözlemleri. Toplu K4 oranı yayımlanmamış. | Yetkilendirme test kaynakları ve uç sözleşmeleri mevcut. | Ortak rol–işlem–kaynak matrisinin iki sistemde koşulması ve oranların hesaplanması. |
+| K4 | Moodle AUTH, ASG, GRD ve FILE erişim reddi gözlemleri. Tam matris oranı yok. | Bu belge hazırlanırken yetkilendirme test kaynakları ve uç sözleşmeleri mevcuttu. | `47a4105` değerlendirmesinde yeni sistemde 13/13 geçerli deneme engellendi (%100). Tarihsel olarak eşleştirilebilen üç ret iki sistemde de doğrulanıyor. Tam eski–yeni matris karşılaştırması bekliyor. |
 | K6 | Önceki CRS çalışmasında CodeQL denetimi başarılı olarak kaydedilmiş. Eski PHP bulgu yoğunluğu yok. | C# CodeQL iş akışı mevcut. Bu commit için bulgu dökümü doğrulanmadı. | Commit'e bağlı C# analiz çıktısı ve mümkünse karşılaştırılabilir PHP temel değeri. |
 | K7 | Eski Moodle için ZAP 2.17.0 oturumsuz baseline raporu mevcut. | Eşdeğer yeni sistem raporu bulunamadı. | Yeni yerel sistemde aynı imaj ve ayarlarla pasif baseline. |
 
@@ -37,6 +37,26 @@ Payda her sistem için aynı ortak senaryo listesinden oluşur. İzinli pozitif 
 **Tarihsel kanıtlar.** T-AUTH-02, T-AUTH-07 ve T-AUTH-10 ile WBS-1 §8.4'teki T-ASG-05 ve T-GRD-05 gözlemleri. T-AUTH-07'de ayrı rol atamaları, T-AUTH-03'te ders ayarı kaydı çalıştırılmamış. WBS-1 §8.3 oturumsuz ZAP kaydıdır. [WBS-1](WBS-1-analiz.md)
 
 **Yeni sistem test kaynakları.** `AuthCrsIntegrationTests`, `CrsEndpointTests`, `CrsBackgroundDeletionApiTests`, `AssignmentApiTests`, `GrdReportEndpointTests` ve `FileEndpointTests`. Bunlar ortak matriste yeniden kullanılabilecek geliştirme kanıtlarıdır. [Entegrasyon testleri](../tests/Moodle.IntegrationTests)
+
+### K4 ölçüm sonucu — 03.12.2026
+
+**Yeni sistem revizyonu:** `47a410518a3ad13285d489cd0bd299a6d05d85ab`. Gerçek AUTH oturumu ve CRS kayıtlarıyla ek kontroller geçici PostgreSQL test veritabanlarında yürütüldü. Geçerli oturumla yapılan yazma denemelerinde antiforgery belirteci kullanıldı. Pozitif kontroller ve daha geniş test koşuları yüzde hesabının paydasına eklenmedi. GRD için mevcut API gövde kontrolleri ve izole WBS-5 HTTP kanıtı yeniden kullanıldı. Mevcut veri birimleri değişmedi.
+
+| Matris | Yeni sistemde sayılan retler | Pozitif kontrol, veri sızıntısı ve yan etki | Eski Moodle tarihsel karşılığı |
+| --- | --- | --- | --- |
+| K4-01 · AUTH/CRS | **2/2.** Kayıtlı öğrenci ders adı değişikliğinde `403`, anonim istemci aynı geçerli istekte `401` aldı. | Düzenleyici öğretmen aynı ders değişikliğini kaydetti. Ret gövdesinde korunan ders adı veya kaynak nesnesi bulunmadı. Ders adı, kayıt rolleri, olay ve silme işi sayıları korundu. | T-AUTH-02/10 ders ayarı ekranına erişim reddini kanıtlıyor. Aynı geçerli yazma ve anonim kontrol eşleştirilmiş değil. |
+| K4-02 · CRS ders kapsamı | **1/1.** Öğretmen aynı değişikliği yetkisinin olmadığı ikinci derse gönderdiğinde `403` aldı. | Kendi dersinde değişiklik kaydedildi. İkinci dersin durum özeti değişmedi ve ret korunan ders adını döndürmedi. | T-AUTH-07 ders bağlamına göre görünümü ayırıyor. İki derste aynı yazma işlemi için kanıt yok. |
+| K4-03 · CRS kayıt ve rol | **2/2.** Öğrencinin kullanıcı kaydı oluşturma ve mevcut kayda öğretmen rolü atama istekleri `403` aldı. | Yönetici aynı kayıt için `201`, rol güncellemesi için `200` aldı. Öğrenci reddinden sonra kayıt, rol, olay ve silme işi özeti değişmedi. | Aynı iki yetkisiz yazma için tarihsel kanıt bulunamadı. |
+| K4-04 · CRS silme | **1/1.** Kayıtlı öğrenci silme isteğinde `403` aldı. | Ders, ilişkili kayıt, olay ve kuyruk durumu korundu. Yönetici aynı test dersini `204` ile sildi, kayıt temizlendi. Arka plan modu testi ayrıca yetkisiz istekte iş oluşmadığını gösterdi. Bu test aynı yetki kararını ikinci kez paydada saymadı. | Aynı yetkisiz rolle ders silme ve yan etki kontrolü eşleştirilmedi. |
+| K4-05 · ASG teslim | **2/2.** Başka öğrenci `404`, anonim istemci `401` aldı. | Sahip ve yetkili öğretmen sentetik teslim metnini aldı. İki ret gövdesi metni ve teslim nesnesini içermedi. Sahibin tekrar okuduğu teslim yanıtı aynı kaldı. | T-ASG-05'te öğretmen içeriği gördü. Başka öğrenci üretim benzeri hata ayarında `404` aldı. Anonim vaka eşleştirilmedi. |
+| K4-06 · GRD notlar | **2/2.** Diğer öğrenci kimliğiyle kişisel not isteği `400 learner_selection_not_allowed`, öğrenciyle öğretmen defteri isteği `403` aldı. | Öğrenci kendi görünür puanını, öğretmen izinli not defterini okudu. API gövde testleri retlerde korunan puanı doğrulayan işaretin dönmediğini gösterdi. Salt okuma senaryoları. | T-GRD-05 diğer öğrencinin notunu vermedi ve hata ayıklama kapalıyken `404` döndürdü. Öğrencinin öğretmen defterine erişimi aynı koşulla eşleştirilmedi. |
+| K4-07 · FILE indirme | **3/3.** Yalnız başka derste kayıtlı öğrenci `404`, anonim istemci `401`, hedef derste kayıtlı öğrenci ise ders gizlendikten sonra `404` aldı. | Görünür derste kayıtlı öğrenci ve gizli derste yetkili öğretmen aynı dosya baytlarını aldı. Üç ret gövdesinde sentetik dosya içeriği veya dosya nesnesi bulunmadı. Son öğretmen indirmesi içeriğin korunduğunu gösterdi. | T-FILE-03 yetkili indirmede `200` ve özdeş içerik, T-FILE-04 anonim istekte içeriksiz `303` yönlendirmesi kaydetti. Gizli ders ve yalnız başka ders kaydı eşleştirilmedi. |
+
+**Oran:** `13 doğrulanmış ret / 13 geçerli yetkisiz deneme × 100 = %100`. Bu değer ölçülen yeni sistem kapsamı için hedefi karşılıyor. Bu denemelerde korunan içerik sızıntısı veya yetkisiz yazma yan etkisi saptanmadı. İlk gerçek AUTH koşusu geçici PostgreSQL başlatma zaman aşımında durdu. HTTP denemesi üretmediği için paydadan çıkarıldı. Aynı eksik kontroller sonraki koşuda tamamlandı.
+
+**Karşılaştırma kararı:** Tarihsel olarak aynı erişim sonucunu karşılaştırabildiğimiz üç davranış, başka öğrencinin teslimini okuma, başka öğrencinin kişisel notunu isteme ve anonim dosya indirmedir. Bu üçünde de korunan içerik dönmedi. GRD ve anonim FILE HTTP kodu farkları yukarıda kayıtlıdır. Eski sistemin diğer hücreleri eksik kanıt nedeniyle başarılı olarak işaretlenmedi. Bu nedenle eski sistem için tam oran veya rol–yetki matrisi uyumu sonucu çıkarılmadı.
+
+**Kanıt:** Gerçek AUTH/CRS ve ASG ek koşusu 5/5, gerçek FILE ek koşusu 1/1, hedefli mevcut entegrasyon koşusu 36/36 başarılı. Bunlar test sayılarıdır. Bir test birden çok istek içerebildiğinden doğrudan oran paydası olarak kullanılmadılar. [Gerçek AUTH/CRS ve ASG TRX](../TestResults/wbs6-k4-real-auth-retry.trx) · [Gerçek FILE TRX](../TestResults/wbs6-k4-real-file.trx) · [Hedefli entegrasyon TRX](../TestResults/wbs6-k4-targeted.trx) · [GRD API test kanıtı](../TestResults/t-grd-03-after-integration.trx) · [GRD WBS-5 HTTP kanıtı](../TestResults/wbs5-grd-modern-remaining.log) · [Moodle tarihsel izin günlüğü](../ortam/testler/asg-grd/evidence/final-check/production-permissions.log)
 
 ## K6 — Statik güvenlik
 

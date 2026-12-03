@@ -61,12 +61,15 @@ public sealed class GrdApiFixture : IAsyncLifetime
             services.RemoveAll<IAccessPolicy>();
             services.RemoveAll<IAssignmentQuery>();
             services.RemoveAll<IEnrolmentQuery>();
+            services.RemoveAll<IAssignmentLearnerQuery>();
             services.RemoveAll<ICourseDirectory>();
             // Bu sahteler yalnızca test sunucusunda kaydedilir, Program.cs'te asla.
             services.AddSingleton<ICurrentUser>(new TestUser(authenticated, userId));
             services.AddSingleton<IAccessPolicy>(new TestPolicy(userId, permission ?? ((_, _) => true)));
             services.AddSingleton<IAssignmentQuery>(new TestAssignmentQuery());
-            services.AddSingleton<IEnrolmentQuery>(new TestEnrolmentQuery());
+            var enrolments = new TestEnrolmentQuery();
+            services.AddSingleton<IEnrolmentQuery>(enrolments);
+            services.AddSingleton<IAssignmentLearnerQuery>(enrolments);
             services.AddSingleton<ICourseDirectory>(new TestCourseDirectory());
             if (now is { } fixedNow)
             {
@@ -125,7 +128,7 @@ public sealed class GrdApiFixture : IAsyncLifetime
     /// <see cref="SetEnrolledLearners"/> ile belirlenmeyen derslerde <see cref="NotEnrolledLearnerId"/>
     /// dışındaki öğrenciler etkin kayıtlıdır; liste 3, 4 ve 5'tir.
     /// </summary>
-    private sealed class TestEnrolmentQuery : IEnrolmentQuery
+    private sealed class TestEnrolmentQuery : IEnrolmentQuery, IAssignmentLearnerQuery
     {
         public Task<bool> IsActivelyEnrolledAsync(int userId, int courseId, CancellationToken ct = default) =>
             Task.FromResult(courseId != MissingCourseId && userId != NotEnrolledLearnerId &&
@@ -139,6 +142,9 @@ public sealed class GrdApiFixture : IAsyncLifetime
 
         public Task<string?> FindActiveRoleAsync(int userId, int courseId, CancellationToken ct = default) =>
             Task.FromResult<string?>(null);
+
+        public Task<IReadOnlyList<int>> ListRequiredLearnerIdsAsync(int courseId, CancellationToken ct = default) =>
+            ListEnrolledUserIdsAsync(courseId, ct);
     }
 }
 

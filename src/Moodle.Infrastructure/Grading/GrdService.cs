@@ -15,6 +15,7 @@ public sealed class GrdService(
     GrdDbContext db,
     IAssignmentQuery assignments,
     IEnrolmentQuery enrolments,
+    IAssignmentLearnerQuery learners,
     ICourseDirectory courses,
     ICurrentUser currentUser,
     TimeProvider time)
@@ -210,8 +211,8 @@ public sealed class GrdService(
         await FindCourseAsync(courseId, ct);
         var now = time.GetUtcNow();
 
-        var enrolled = await enrolments.ListEnrolledUserIdsAsync(courseId, ct);
-        var (page, nextCursor) = GradebookPaging.Page(enrolled, after, take);
+        var studentIds = await learners.ListRequiredLearnerIdsAsync(courseId, ct);
+        var (page, nextCursor) = GradebookPaging.Page(studentIds, after, take);
 
         var items = await ReportableItemsAsync(courseId, ct);
         var itemIds = items.Select(x => x.Id).ToList();

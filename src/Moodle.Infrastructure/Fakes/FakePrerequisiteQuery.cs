@@ -1,4 +1,5 @@
 using Moodle.Application.Abstractions;
+using Moodle.Application.Errors;
 using Moodle.Domain.Advising;
 
 namespace Moodle.Infrastructure.Fakes;
@@ -31,8 +32,18 @@ public sealed class FakePrerequisiteQuery : IPrerequisiteQuery
     public Task<IReadOnlyList<PrerequisiteRuleInfo>> ListRulesAsync(IReadOnlyCollection<int> courseIds, CancellationToken ct = default) =>
         Task.FromResult<IReadOnlyList<PrerequisiteRuleInfo>>(Rules.Where(r => courseIds.Contains(r.CourseId)).ToList());
 
-    public Task<IReadOnlyList<CompletedCourseInfo>> ListCompletedCoursesAsync(int studentUserId, CancellationToken ct = default) =>
-        Task.FromResult(Completed.TryGetValue(studentUserId, out var list) ? list : (IReadOnlyList<CompletedCourseInfo>)[]);
+    public Task<IReadOnlyList<CompletedCourseInfo>> ListCompletedCoursesAsync(int studentUserId, CancellationToken ct = default)
+    {
+        RequireStudent(studentUserId);
+        return Task.FromResult(Completed.TryGetValue(studentUserId, out var list) ? list : (IReadOnlyList<CompletedCourseInfo>)[]);
+    }
+
+    // Sözleşme §5.1: studentUserId ≤ 0 ise AppException.Validation("invalid_user", ...). EvaluateAsync de buradan geçer.
+    private static void RequireStudent(int studentUserId)
+    {
+        if (studentUserId <= 0)
+            throw AppException.Validation("invalid_user", "Geçersiz kullanıcı.");
+    }
 
     public async Task<PrerequisiteEvaluation> EvaluateAsync(int studentUserId, int courseId, CancellationToken ct = default)
     {
@@ -46,6 +57,7 @@ public sealed class FakePrerequisiteQuery : IPrerequisiteQuery
     public async Task<IReadOnlyList<PrerequisiteEvaluation>> EvaluateAsync(
         int studentUserId, IReadOnlyCollection<int> courseIds, CancellationToken ct = default)
     {
+        RequireStudent(studentUserId);
         var results = new List<PrerequisiteEvaluation>();
         foreach (var courseId in courseIds.Distinct())
             results.Add(await EvaluateAsync(studentUserId, courseId, ct));

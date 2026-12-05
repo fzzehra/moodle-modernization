@@ -1,0 +1,123 @@
+{
+ "ortam": {
+  "zaman_utc": "2026-12-05T17:25:02+00:00",
+  "moodle": {
+   "url": "http://localhost:8000",
+   "revizyon": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+   "debug": {
+    "m_config": "debug=0 debugdisplay=0",
+    "config_php": "$CFG->debug = (E_ALL); // DEBUG_DEVELOPER | $CFG->debugdisplay = 1;",
+    "geçerli": "config.php"
+   }
+  },
+  "yeni": {
+   "url": "http://localhost:8080",
+   "depo_head": "f54e2fedbe35c92fff08a7f7669a288651e6d785",
+   "çalışma_ağacı": "kirli",
+   "imaj": "sha256:85b6c69df8e853093d7c151f92302458931870994465d54dd671671840dc2ed0",
+   "imaj_oluşturulma": "2026-12-05T17:11:29.14552714Z",
+   "imaj_kaynağı": "imaj bu koşuda HEAD'den derlendi (beyan)"
+  }
+ },
+ "senaryolar": [
+  {
+   "kimlik": "T-AUTH-01",
+   "gereksinim": "AUTH-FR-01",
+   "sınıf": "K",
+   "başlangıç": "Ortak örnek veri; `ogrenci1` doğru parolayla giriş yapar.",
+   "beklenen": "Oturum açılır; Moodle'da Dashboard, yeni sistemde oturum bilgisi döner.",
+   "moodle": [
+    {
+     "senaryo": "T-AUTH-01",
+     "sistem": "moodle",
+     "tür": "okuma",
+     "kullanıcı": "—",
+     "işlem": "m_config.defaulthomepage (salt okunur)",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "defaulthomepage": "1"
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:24:44+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-01",
+     "sistem": "moodle",
+     "tür": "kabul",
+     "kullanıcı": "ogrenci1",
+     "işlem": "POST /login/index.php (doğru parola)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/my/",
+     "mesaj": "başlık: Dashboard | moodlelab",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:24:55+00:00"
+    }
+   ],
+   "yeni": [
+    {
+     "senaryo": "T-AUTH-01",
+     "sistem": "yeni",
+     "tür": "kabul",
+     "kullanıcı": "ogrenci1",
+     "işlem": "POST /api/v1/auth/login (doğru parola)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/api/v1/auth/login",
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "authenticated": true,
+      "requiresPasswordChange": false
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:24:59+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-01",
+     "sistem": "yeni",
+     "tür": "kabul",
+     "kullanıcı": "ogrenci1",
+     "işlem": "GET /api/v1/auth/session",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/api/v1/auth/session",
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "authenticated": true,
+      "username": "ogrenci1"
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:25:01+00:00"
+    }
+   ],
+   "notlar": [],
+   "durum": "Aynı",
+   "açıklama": "İki sistemde de izin ve ret kararları beklenene uydu; veri değişmedi.",
+   "beklenen_durum": "Aynı"
+  }
+ ]
+}

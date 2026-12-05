@@ -1,0 +1,155 @@
+{
+ "ortam": {
+  "zaman_utc": "2026-12-05T17:34:28+00:00",
+  "moodle": {
+   "url": "http://localhost:8000",
+   "revizyon": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+   "debug": {
+    "m_config": "debug=0 debugdisplay=0",
+    "config_php": "$CFG->debug = (E_ALL); // DEBUG_DEVELOPER | $CFG->debugdisplay = 1;",
+    "geçerli": "config.php"
+   }
+  },
+  "yeni": {
+   "url": "http://localhost:8080",
+   "depo_head": "f54e2fedbe35c92fff08a7f7669a288651e6d785",
+   "çalışma_ağacı": "kirli",
+   "imaj": "sha256:85b6c69df8e853093d7c151f92302458931870994465d54dd671671840dc2ed0",
+   "imaj_oluşturulma": "2026-12-05T17:11:29.14552714Z",
+   "imaj_kaynağı": "imaj bu koşuda HEAD'den derlendi (beyan)"
+  }
+ },
+ "senaryolar": [
+  {
+   "kimlik": "T-AUTH-05",
+   "gereksinim": "AUTH-FR-05",
+   "sınıf": "K",
+   "başlangıç": "Ortak örnek veri; `ogrenci10` yanlış parolayla giriş dener; sonra doğru parolayla giriş yapılır.",
+   "beklenen": "Giriş reddedilir; başarısız deneme günlüğe bir kayıt olarak yazılır.",
+   "moodle": [
+    {
+     "senaryo": "T-AUTH-05",
+     "sistem": "moodle",
+     "tür": "ret",
+     "kullanıcı": "ogrenci10",
+     "işlem": "POST /login/index.php (yanlış parola)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/login/index.php?loginredirect=1",
+     "mesaj": "Unable to log in Your login info may be incorrect. Please try again.",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:34:08+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-05",
+     "sistem": "moodle",
+     "tür": "kayıt",
+     "kullanıcı": "—",
+     "işlem": "m_logstore_standard_log user_login_failed sayısı (salt okunur)",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": 4,
+     "sonra": 5,
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:34:08+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-05",
+     "sistem": "moodle",
+     "tür": "geri alma",
+     "kullanıcı": "ogrenci10",
+     "işlem": "POST /login/index.php (doğru parola, sayaç sıfırlanır)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": "/my/",
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:34:19+00:00"
+    }
+   ],
+   "yeni": [
+    {
+     "senaryo": "T-AUTH-05",
+     "sistem": "yeni",
+     "tür": "ret",
+     "kullanıcı": "ogrenci10",
+     "işlem": "POST /api/v1/auth/login (yanlış parola)",
+     "http": 401,
+     "yönlendirme": null,
+     "son_http": 401,
+     "son_url": "/api/v1/auth/login",
+     "mesaj": "Kullanıcı adı veya parola hatalı.",
+     "hata_kodu": "invalid_credentials",
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:34:22+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-05",
+     "sistem": "yeni",
+     "tür": "kayıt",
+     "kullanıcı": "—",
+     "işlem": "auth_security_events LoginFailed sayısı (salt okunur)",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": 3,
+     "sonra": 4,
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:34:22+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-05",
+     "sistem": "yeni",
+     "tür": "geri alma",
+     "kullanıcı": "ogrenci10",
+     "işlem": "POST /api/v1/auth/login (doğru parola, sayaç sıfırlanır)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "AccessFailedCount": "0"
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:34:27+00:00"
+    }
+   ],
+   "notlar": [],
+   "durum": "Aynı",
+   "açıklama": "İki sistem de reddetti ve başarısız denemeyi birer kayıtla günlüğe yazdı.",
+   "beklenen_durum": "Aynı"
+  }
+ ]
+}

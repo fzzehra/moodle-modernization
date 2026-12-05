@@ -1,0 +1,31 @@
+@page "/students/{StudentId:int}/plan"
+@rendermode InteractiveServer
+@using Moodle.Web.Plan
+@inherits PlanPageBase
+
+@* PLAN-FR-05: danışman/yönetici salt okunur görünüm. PLAN-NFR-01 sunucuda denetlenir (PlanAuthorization). *@
+<PageTitle>Öğrenci planı · Moodle</PageTitle>
+<HeadContent><link rel="stylesheet" href="_content/Moodle.Web/plan.css" /></HeadContent>
+<div class="crs-heading"><div><h1>Öğrenci planı</h1><p>Öğrenci #@StudentId — salt okunur.</p></div></div>
+<PlanNotice Loading="Loading" Busy="Busy" Error="Error" OnRetry="RefreshAsync" />
+<noscript><p>Plan için JavaScript'i etkinleştirin.</p></noscript>
+
+@if (HasData)
+{
+    <PlanView Result="_plan" />
+}
+
+@code {
+    [Parameter] public int StudentId { get; set; }
+    private int? _requestedId;
+    private PlanResult? _plan;
+
+    protected override void OnParametersSet()
+    {
+        if (_requestedId == StudentId) return;
+        _requestedId = StudentId;
+        RequestLoad();
+    }
+
+    protected override async Task LoadAsync() => _plan = await Api.PlanForAsync(StudentId, Token);
+}

@@ -1,0 +1,112 @@
+{
+ "ortam": {
+  "zaman_utc": "2026-12-05T17:28:39+00:00",
+  "moodle": {
+   "url": "http://localhost:8000",
+   "revizyon": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+   "debug": {
+    "m_config": "debug=0 debugdisplay=0",
+    "config_php": "$CFG->debug = (E_ALL); // DEBUG_DEVELOPER | $CFG->debugdisplay = 1;",
+    "geçerli": "config.php"
+   }
+  },
+  "yeni": {
+   "url": "http://localhost:8080",
+   "depo_head": "f54e2fedbe35c92fff08a7f7669a288651e6d785",
+   "çalışma_ağacı": "kirli",
+   "imaj": "sha256:85b6c69df8e853093d7c151f92302458931870994465d54dd671671840dc2ed0",
+   "imaj_oluşturulma": "2026-12-05T17:11:29.14552714Z",
+   "imaj_kaynağı": "imaj bu koşuda HEAD'den derlendi (beyan)"
+  }
+ },
+ "senaryolar": [
+  {
+   "kimlik": "T-AUTH-10",
+   "gereksinim": "AUTH-NFR-01",
+   "sınıf": "Y",
+   "başlangıç": "Moodle'da `config.php` debug=0 ve debugdisplay=0 (WBS-1). `ogrenci1` ve oturumsuz kullanıcı SENG101 ayarlarına erişmeye çalışır.",
+   "beklenen": "Erişim reddedilir; çağrı yığını ve hassas hata ayıklama bilgisi gösterilmez.",
+   "moodle": [
+    {
+     "senaryo": "T-AUTH-10",
+     "sistem": "moodle",
+     "tür": "ret",
+     "kullanıcı": "ogrenci1",
+     "işlem": "GET /course/edit.php?id=2",
+     "http": 500,
+     "yönlendirme": null,
+     "son_http": 500,
+     "son_url": "/course/edit.php?id=2",
+     "mesaj": "Sorry, but you do not currently have permissions to do that (Update course settings).",
+     "hata_kodu": null,
+     "önce": {
+      "debug": {
+       "m_config": "debug=0 debugdisplay=0",
+       "config_php": "$CFG->debug = (E_ALL); // DEBUG_DEVELOPER | $CFG->debugdisplay = 1;",
+       "geçerli": "config.php"
+      }
+     },
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": true,
+     "zaman_utc": "2026-12-05T17:28:14+00:00"
+    }
+   ],
+   "yeni": [
+    {
+     "senaryo": "T-AUTH-10",
+     "sistem": "yeni",
+     "tür": "ret",
+     "kullanıcı": "ogrenci1",
+     "işlem": "PATCH /api/v1/courses/1",
+     "http": 403,
+     "yönlendirme": null,
+     "son_http": 403,
+     "son_url": "/api/v1/courses/1",
+     "mesaj": "Bu işlem için yetkiniz yok.",
+     "hata_kodu": "forbidden",
+     "önce": {
+      "fullName": "Programlamaya Giriş"
+     },
+     "sonra": {
+      "fullName": "Programlamaya Giriş"
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": false,
+     "zaman_utc": "2026-12-05T17:28:31+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-10",
+     "sistem": "yeni",
+     "tür": "ret",
+     "kullanıcı": "anonim",
+     "işlem": "GET /api/v1/courses/1",
+     "http": 401,
+     "yönlendirme": null,
+     "son_http": 401,
+     "son_url": "/api/v1/courses/1",
+     "mesaj": "Oturum açmanız gerekiyor.",
+     "hata_kodu": "not_authenticated",
+     "önce": {
+      "fullName": "Programlamaya Giriş"
+     },
+     "sonra": {
+      "fullName": "Programlamaya Giriş"
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": false,
+     "zaman_utc": "2026-12-05T17:28:38+00:00"
+    }
+   ],
+   "notlar": [
+    "moodle: Moodle config.php debug ayarı geçerli ($CFG->debug = (E_ALL); // DEBUG_DEVELOPER | $CFG->debugdisplay = 1;); WBS-1 ön koşulu debug=0 config.php değişikliği ister, değiştirilmedi"
+   ],
+   "durum": "Bekliyor",
+   "açıklama": "moodle: Moodle config.php debug ayarı geçerli ($CFG->debug = (E_ALL); // DEBUG_DEVELOPER | $CFG->debugdisplay = 1;); WBS-1 ön koşulu debug=0 config.php değişikliği ister, değiştirilmedi; yeni sistem: istekler reddedildi, yığın izi ve hata ayrıntısı dönmedi; kabul ölçütü sağlandı.",
+   "beklenen_durum": null
+  }
+ ]
+}

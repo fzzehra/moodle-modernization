@@ -36,7 +36,9 @@ public sealed class ApiErrorMiddleware(RequestDelegate next, ILogger<ApiErrorMid
         }
         catch (Exception ex)
         {
-            logger.LogError(ex, "İstek işlenirken beklenmeyen hata: {Path}", context.Request.Path);
+            // CWE-117: yol kodlanmış biçimde yazılır; satır sonu içeremez (sahte günlük satırı önlenir).
+            logger.LogError(ex, "İstek işlenirken beklenmeyen hata: {Path}",
+                context.Request.Path.ToUriComponent().ReplaceLineEndings(string.Empty));
             await WriteAsync(context, StatusCodes.Status500InternalServerError, "internal_error",
                 "Beklenmeyen bir hata oluştu.");
             return;

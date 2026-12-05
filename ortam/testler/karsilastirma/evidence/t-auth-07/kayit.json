@@ -1,0 +1,220 @@
+{
+ "ortam": {
+  "zaman_utc": "2026-12-05T17:38:06+00:00",
+  "moodle": {
+   "url": "http://localhost:8000",
+   "revizyon": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+   "debug": {
+    "m_config": "debug=0 debugdisplay=0",
+    "config_php": "$CFG->debug = (E_ALL); // DEBUG_DEVELOPER | $CFG->debugdisplay = 1;",
+    "geçerli": "config.php"
+   }
+  },
+  "yeni": {
+   "url": "http://localhost:8080",
+   "depo_head": "f54e2fedbe35c92fff08a7f7669a288651e6d785",
+   "çalışma_ağacı": "kirli",
+   "imaj": "sha256:85b6c69df8e853093d7c151f92302458931870994465d54dd671671840dc2ed0",
+   "imaj_oluşturulma": "2026-12-05T17:11:29.14552714Z",
+   "imaj_kaynağı": "imaj bu koşuda HEAD'den derlendi (beyan)"
+  }
+ },
+ "senaryolar": [
+  {
+   "kimlik": "T-AUTH-07",
+   "gereksinim": "AUTH-FR-07",
+   "sınıf": "K",
+   "başlangıç": "Ortak örnek veri; `ogretmen1` SENG101 ve SENG201 düzenleyici öğretmeni, CENG301'de kaydı yok.",
+   "beklenen": "SENG101/SENG201 ayarlarına erişilir; CENG301 ders içeriği ve ayarlarına erişim reddedilir.",
+   "moodle": [
+    {
+     "senaryo": "T-AUTH-07",
+     "sistem": "moodle",
+     "tür": "kabul",
+     "kullanıcı": "ogretmen1",
+     "işlem": "GET /course/edit.php?id=2 (SENG101)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/course/edit.php?id=2",
+     "mesaj": "başlık: Edit course settings | moodlelab",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:37:30+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-07",
+     "sistem": "moodle",
+     "tür": "kabul",
+     "kullanıcı": "ogretmen1",
+     "işlem": "GET /course/edit.php?id=3 (SENG201)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/course/edit.php?id=3",
+     "mesaj": "başlık: Edit course settings | moodlelab",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:37:33+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-07",
+     "sistem": "moodle",
+     "tür": "ret",
+     "kullanıcı": "ogretmen1",
+     "işlem": "GET /course/edit.php?id=4 (CENG301)",
+     "http": 303,
+     "yönlendirme": "/enrol/index.php?id=4",
+     "son_http": 200,
+     "son_url": "/enrol/index.php?id=4",
+     "mesaj": "başlık: CENG301 | moodlelab",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": false,
+     "zaman_utc": "2026-12-05T17:37:38+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-07",
+     "sistem": "moodle",
+     "tür": "ret",
+     "kullanıcı": "ogretmen1",
+     "işlem": "GET /course/view.php?id=4 (CENG301)",
+     "http": 303,
+     "yönlendirme": "/enrol/index.php?id=4",
+     "son_http": 200,
+     "son_url": "/enrol/index.php?id=4",
+     "mesaj": "başlık: CENG301 | moodlelab",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": false,
+     "zaman_utc": "2026-12-05T17:37:43+00:00"
+    }
+   ],
+   "yeni": [
+    {
+     "senaryo": "T-AUTH-07",
+     "sistem": "yeni",
+     "tür": "kabul",
+     "kullanıcı": "ogretmen1",
+     "işlem": "GET /api/v1/auth/permissions?courseId=1&capabilities=course.update (SENG101)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/api/v1/auth/permissions?courseId=1&capabilities=course.update",
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "permissions": [
+       "course.update"
+      ]
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:37:52+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-07",
+     "sistem": "yeni",
+     "tür": "kabul",
+     "kullanıcı": "ogretmen1",
+     "işlem": "GET /api/v1/auth/permissions?courseId=2&capabilities=course.update (SENG201)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/api/v1/auth/permissions?courseId=2&capabilities=course.update",
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "permissions": [
+       "course.update"
+      ]
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:37:56+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-07",
+     "sistem": "yeni",
+     "tür": "okuma",
+     "kullanıcı": "ogretmen1",
+     "işlem": "GET /api/v1/auth/permissions?courseId=3&capabilities=course.update (CENG301)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "permissions": []
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:38:00+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-07",
+     "sistem": "yeni",
+     "tür": "ret",
+     "kullanıcı": "ogretmen1",
+     "işlem": "GET /api/v1/courses/3/gradebook (CENG301)",
+     "http": 403,
+     "yönlendirme": null,
+     "son_http": 403,
+     "son_url": "/api/v1/courses/3/gradebook",
+     "mesaj": null,
+     "hata_kodu": "forbidden",
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": false,
+     "zaman_utc": "2026-12-05T17:38:02+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-07",
+     "sistem": "yeni",
+     "tür": "ret",
+     "kullanıcı": "ogretmen1",
+     "işlem": "GET /api/v1/courses/3/enrolments (CENG301)",
+     "http": 403,
+     "yönlendirme": null,
+     "son_http": 403,
+     "son_url": "/api/v1/courses/3/enrolments",
+     "mesaj": null,
+     "hata_kodu": "forbidden",
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": false,
+     "zaman_utc": "2026-12-05T17:38:04+00:00"
+    }
+   ],
+   "notlar": [],
+   "durum": "Aynı",
+   "açıklama": "İki sistemde de izin ve ret kararları beklenene uydu; veri değişmedi.",
+   "beklenen_durum": "Aynı"
+  }
+ ]
+}

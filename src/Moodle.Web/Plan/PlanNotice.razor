@@ -1,0 +1,26 @@
+@if (Loading)
+{
+    <p role="status" class="crs-notice">Plan yükleniyor…</p>
+}
+@if (Error is not null)
+{
+    <section class="crs-notice crs-error" role="alert" data-error-code="@Error.Code">
+        <h2>@Heading</h2>
+        <p>@Error.Message</p>
+        <button type="button" disabled="@Busy" @onclick="OnRetry">Yeniden dene</button>
+    </section>
+}
+
+@code {
+    [Parameter] public bool Loading { get; set; }
+    [Parameter] public bool Busy { get; set; }
+    [Parameter] public PlanApiException? Error { get; set; }
+    [Parameter] public EventCallback OnRetry { get; set; }
+
+    private string Heading => Error?.Code switch
+    {
+        "auth_not_ready" => "Plan henüz kullanılamıyor",
+        "forbidden" => "Yetkiniz yok",
+        _ => "İşlem tamamlanamadı",
+    };
+}

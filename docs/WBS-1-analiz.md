@@ -219,7 +219,7 @@ Anketin amacı, modül analizlerinde koddan çıkarılan "araştırılacak kulla
 | 3. Not gerekçesi/toplu görünüm | GRD-FR-02 (öğrencinin kendi not raporu) | Kısmen kapsanıyor; "tüm derslerde tek ekran" WBS-4 adayı |
 | 4. Tekrarlı oturum açma | AUTH (oturum süresi/"beni hatırla") | Sinem'in §4.1.3'üne aktarılması önerilir; 14 günlük çerez süresine rağmen kullanıcı algısı farklı |
 | 5. Mobil uygulama | — | Kapsam dışı, kayıt amaçlı not düşüldü |
-| 6. Öğretmen toplu teslim takibi | ASG-FR-03 (teslim listesi), GRD-FR-03 (not defteri) | Mevcut gereksinimleri destekler (§4.4.3, §4.5.3); kilitli/elle değiştirilmiş not göstergeleri için kabul netleştirmesi adayı §4.5.9’da değerlendirilir |
+| 6. Öğretmen toplu teslim takibi | ASG-FR-03 (teslim listesi), GRD-FR-03 (not defteri) | Mevcut gereksinimleri destekler (§4.4.3, §4.5.3); kilitli/elle değiştirilmiş not göstergeleri için kabul ölçütleri GRD-FR-04 altında §4.5.9 bölümünde tanımlanır |
 | 7. Zorunlu ön şart önceliği | ADV-FR-01, 02 (§4.3.9); §4.3.11/§5.8 kapsam kararı | Doğrulandı — "önce zorunlu, sonra yumuşak kısıt" sıralamasını teyit ediyor |
 | 8. Tek ekranda zorunlu ders + eksik kredi | PLAN-FR-01, 04 (§5.5) | Doğrulandı — PLAN'ın §5.1/§5.3 kapsamını doğrudan destekliyor |
 
@@ -1121,7 +1121,7 @@ Sabit revizyon `cfe123f2`. Ödev puanlama işlemi `public/mod/assign/locallib.ph
 
 Mevcut GrdService.GetGradebookAsync, GradebookView ve GET /api/v1/courses/{courseId}/gradebook izinli öğrenci/kalem sayfasını üretir; endpoint grade.viewall ister. Gradebook.razor bu veriyi gösterir. GrdReportEndpointTests içindeki GRD_FR_03_teacher_sees_enrolled_learners_and_course_items_with_protection_flags, sayfalama testi ve GRD_NFR_01_student_cannot_open_the_course_gradebook bu uygulamayı kapsar. GRD'nin mevcut WBS-3 uygulaması ve diğer ekip üyelerinin sorumlulukları değiştirilmemiştir.
 
-Önem sorusunda **2/2 öğretmen (%100, n=2)** “Not defterinde kilitli/elle değiştirilmiş notları ayırt etmek” seçeneğini işaretlemiştir. Bu, ikisinin de bir yazılım hatası yaşadığını veya tüm öğretmenlerin aynı görüşte olduğunu göstermez; kayıt 6'nın sorun yanıtı “Yok”tur. İlgili **görsel özellik mevcut kodda vardır**: Locked/LockAt/Overridden model alanları, API hücre bayrakları ve GrdFlags bileşeniyle kilit/kalem simgeleri, başlıklar ve ekran okuyucu metinleri sağlanır. Genel GRD-FR-03 ile değer koruma kuralı GRD-BR-01, bu görsel kabul ayrıntılarını ayrı ayrı yazmadığından §4.5.9'da yalnız **kabul netleştirmesi adayı** önerilir; yeni zorunlu özellik veya eksik üretim kodu olarak kaydedilmez.
+Önem sorusunda **2/2 öğretmen (%100, n=2)** “Not defterinde kilitli/elle değiştirilmiş notları ayırt etmek” seçeneğini işaretlemiştir. Bu, ikisinin de bir yazılım hatası yaşadığını veya tüm öğretmenlerin aynı görüşte olduğunu göstermez; kayıt 6'nın sorun yanıtı “Yok”tur. İlgili **görsel özellik mevcut kodda vardır**: Locked/LockAt/Overridden model alanları, API hücre bayrakları ve GrdFlags bileşeniyle kilit/kalem simgeleri, başlıklar ve ekran okuyucu metinleri sağlanır. Son WBS-4–7 iş dağılımına göre görsel kabul ölçütleri §4.5.9 bölümünde GRD-FR-04 altında kayıtlıdır.
 
 #### 4.5.4 Korunacak iş kuralları
 
@@ -1167,32 +1167,21 @@ Not defteri ders, kayıt ve yetenek bağlamına bağlıdır. Ödev kaynak puanı
 | GRD-FR-01 | K | Yetkili öğretmen ödev için puan girebilir. | `mod/assign/locallib.php:10245` | M | Geçerli puan ilgili kullanıcı ve deneme için kaydedilir. | T-GRD-01 |
 | GRD-FR-02 | K | Öğrenci kendi görünür notlarını ders raporunda görür. | `grade/report/user/index.php:52-55` | M | Öğrenci SENG101 Ödev 1’de kendi puanını görür. Gizli puan görünmez ve kalem satırı ders politikasına uyar. | T-GRD-02 |
 | GRD-FR-03 | K | Yetkili öğretmen dersin not defterini açabilir. | `grade/report/grader/index.php:82-83` | M | İzinli öğrenciler ve dersin not kalemleri görüntülenir. | T-GRD-03 |
+| GRD-FR-04 | K | Yetkili öğretmen not defterinde kilitli ve elle değiştirilmiş notları görsel olarak ayırt edebilir. | Son WBS-4–7 iş dağılımı; §3.4(b), Tema 6 ve §4.5.3 | WBS-5 kabul kapsamı | Ayrı ve birleşik durumlar, renk dışı ve erişilebilir göstergeler, mevcut yetki sınırları (aşağıdaki ölçütler). | T-GRD-06 |
 | GRD-NFR-01 | K | Öğrencinin başka bir öğrencinin bireysel notlarına erişimi engellenir. | `grade/report/user/index.php:52-73` | M | Başka bir öğrencinin kimliğiyle istenen rapor not verisi döndürmez. | T-GRD-05 |
 
 Bu çekirdek gereksinimler mevcut sayısal notlandırmayı koruduğu için K sınıfındadır. Not kaydı, aktarım, puan sınırları, öğrenci ve öğretmen raporları ile gizlilik ilk sürüm senaryosu için gerekli olduğundan M önceliğindedir. Hata ayıklama kapalı tekrarında izin reddi 404 döndürdüğü için geliştirici ortamındaki 500 gözleminden D kimliği türetilmedi. Onaylanmış yeni kullanıcı işlevi bulunmadığından Y kimliği açılmadı.
 
-##### WBS-4 aday değerlendirmesi — kilitli/elle değiştirilmiş notların görsel ayrımı
+##### GRD-FR-04 — kilitli ve elle değiştirilmiş notların görsel ayrımı
 
-**Önerilen kimlik: GRD-FR-04 (aday; ekip değerlendirmesi/onayı bekliyor).** Mevcut onaylı işlevsel kimlikler GRD-FR-01–03'tür; öneri onlarla çakışmaz ve mevcut zorunlu gereksinim tablosuna eklenmemiştir. Kaynak: §3.4(b) öğretmen önem sorusu (2/2, %100), Tema 6 ve §4.5.3. Metin: “Yetkili öğretmen, not defterinde kilitli ve elle değiştirilmiş notları diğer notlardan görsel olarak ayırt edebilmelidir.”
+Son WBS-4–7 iş dağılımı bu davranışı GRD-FR-04 olarak WBS-5 kabul kapsamına alır. GRD-FR-03 izinli öğrenci ve kalem görünümünü, GRD-BR-01 ise korunan nihai değerin güncelleme davranışını tanımlar.
 
-**Mevcut durum: işlev kodda mevcut; açık gereksinim/kabul izlenebilirliği netleştirilecek.** Bu aday yeni bir uygulama eksikliği iddiası değildir. GRD-FR-03 izinli öğrenci/kalem görünümünü, GRD-BR-01 korunan değerin değiştirilmemesini şart koşar; aşağıdaki görsel ölçütleri açıkça saymaz. Ekip, yeni kimlik yerine GRD-FR-03 kabulünü genişletmeyi de seçebilir. Sınıf/öncelik ve WBS-4'e alınma kararı henüz onaylanmamıştır; mevcut davranışın korunması otomatik olarak yeni “Y” işlevi sayılmaz.
+- Korumasız notta kilit veya elle değiştirme göstergesi bulunmaz. Yalnız kilitli notta kilit, yalnız elle değiştirilmiş notta elle değiştirme göstergesi görünür.
+- İki durum aynı notta varsa iki gösterge de aynı hücrede görünür.
+- Durumlar renk dışında birbirinden ayırt edilebilir simgelerle belirtilir. "Kilitli" ve "Elle değiştirilmiş" açıklamaları ekran okuyucular için de bulunur.
+- Mevcut `grade.viewall` ve ders/öğrenci kapsamı korunur. Yetkisiz kullanıcı not defteri verisi alamaz.
 
-| Katman / kanıt | Doğrulanan mevcut durum |
-| --- | --- |
-| GradingEntities.cs; WBS-2 §3.5.1 | Kalemde Locked/LockAt, öğrenci notunda ayrıca Overridden vardır. |
-| GrdService.GetGradebookAsync; GradeResults.cs | Etkin kalem/not kilidi ve elle değiştirme ayrı Locked/Overridden bayrakları olarak API'ye taşınır. GRD-BR-01 yazma koruması ayrı işlevdir. |
-| Gradebook.razor; GrdFlags.razor; grd.css | Sütun/hücre göstergeleri, 🔒/✎ simgeleri, “Kilitli”/“Elle değiştirilmiş” başlıkları ve ekran okuyucu metinleri vardır. İki bağımsız if, iki bayrak birlikte true olduğunda iki göstergeyi de üretir; ayrım yalnız renge dayanmaz. |
-| Mevcut test kanıtları | GrdReportEndpointTests.GRD_FR_03_teacher_sees_enrolled_learners_and_course_items_with_protection_flags API bayraklarını; GrdBlazorTests.GRD_FR_03_gradebook_shows_learners_items_flags_and_editor_links ayrı kilitli/elle değiştirilmiş hücreleri doğrular. Öğrenci erişim reddi testi yetkiyi kapsar. Aynı hücrede iki bayrağın birlikte gösterimi için özel assertion incelenen testlerde bulunmadı; birleşik kabul ayrıca teyit edilebilir, mevcut kodun çalışmadığı anlamına gelmez. |
-
-**Önerilen kabul kriterleri (onaylanmış zorunlu kriter değildir):**
-
-- Kilitli not açık bir simge/metinle ayırt edilir.
-- Elle değiştirilmiş not açık bir simge/metinle ayırt edilir.
-- İki durumu birlikte taşıyan notta iki durum da anlaşılır; biri diğerini gizlemez.
-- Göstergeler yalnız renk farkına dayanmaz; anlamlı metin/başlık ve erişilebilir açıklama korunur.
-- Mevcut grade.viewall ve öğrenci kapsamı kuralları korunur; yetkisiz kullanıcı not defteri verisi alamaz.
-
-Bu aşamada üretim kodu, migration veya test değiştirilmedi; aday kriterler yeni çalıştırılmış kabul testi olarak gösterilmez. GRD sorumlusu/ekip, yeni kimlik veya mevcut GRD-FR-03 altında netleştirme kararını vermelidir.
+`GrdService.GetGradebookAsync` etkin kilit ve elle değiştirme durumunu ayrı API bayrakları olarak sağlar. `Gradebook.razor` ve `GrdFlags.razor` hücrede simge, başlık ve ekran okuyucu metnini üretir. `GrdBlazorTests` ayrı durumları ve aynı hücredeki iki göstergeyi, `GrdReportEndpointTests` API bayraklarını ve yetki sınırlarını kapsar. T-GRD-06 karşılaştırmalı kabul koşusu bekliyor. 03.12.2026 güncel doğrulamasında bu kabul başarılı oldu (aşağıdaki tablo).
 
 #### 4.5.10 Test senaryoları
 
@@ -1203,6 +1192,7 @@ Bu aşamada üretim kodu, migration veya test değiştirilmedi; aday kriterler y
 | T-GRD-03 | ogretmen1 SENG101 defterinde Ödev 1 kalemini ve izinli öğrenci satırlarını görür. | Geçti. Öğretmen izinli öğrenci satırını ve not kalemini gördü. |
 | T-GRD-04 | Ayrı 0–100 test ödevinde 0 ve 100’ü kaydet. Her geçerli değerden sonra sırasıyla −1 ve 101’i gönder ve yeniden açılan formdaki puanı kontrol et. | Geçti. 0 ve 100 kaydedildi. −1 ve 101 sınır hatası verdi. Form yeniden açıldığında sırasıyla 0.00 ve 100.00 korundu. |
 | T-GRD-05 | Öğrenciyle başka bir öğrencinin raporunu iste. Moodle izin hatası gösterir. | Geçti. Moodle izin hatası ve geliştirici ayarlarında HTTP 500, hata ayıklama kapalıyken HTTP 404 döndürdü. Not tablosu gösterilmedi. |
+| T-GRD-06 | Yetkili öğretmen aynı not defterinde korumasız, yalnız kilitli, yalnız elle değiştirilmiş ve iki durumu birlikte taşıyan dört notu inceler. Uygun hücrelerde renk dışı göstergeleri ve erişilebilir açıklamaları doğrular. Öğrenci hesabıyla not defteri erişimi dener. | Bekliyor. WBS-5 karşılaştırmalı kabul koşusu gerçekleştirilmedi. **Güncel doğrulama, 03.12.2026:** Eski–yeni kabulü başarılı. Eski Moodle kontrolü izole kopyada headless Chrome ile DOM, erişilebilirlik ağacı ve ekran görüntüsü üzerinden yapıldı; insan tarafından yapılan manuel kontrol değildir. Normal hücrede gösterge yok, kilitli hücrede kilit, elle değiştirilmişte kalem simgesi, birleşik hücrede ikisi birlikte. Ayrım gri tonlamada da korunuyor. Elle değiştirilmiş hücrelerin erişilebilir adı yalnız “Overridden”, kilit alt görsel adında okunuyor. Öğrenci izin hatası aldı (HTTP 404), not tablosu sunulmadı. .NET tarafı manuel tarayıcı kontrolüyle doğrulandı. [WBS-5 GRD](wbs5-grd-karsilastirma.md#t-grd-06-tarayıcı-kontrolü) · [Moodle tarayıcı kaydı](../ortam/testler/legacy-comparison/evidence/t-grd-06-moodle.json) |
 
 #### 4.5.11 İlk sürüme alınma önerisi
 
@@ -1770,18 +1760,18 @@ Modüller birbirine yalnızca arayüzlerle bağlanır (WBS-2 §2.3). Bu sayede b
 
 ### 9.4 Son tutarlılık kontrolü
 
-Belgeler bu bölüm yazılırken birbirine karşı okunmuştur. Bulgular ve sorumluları:
+İlk kontrol bu bölüm yazılırken yapıldı. Tablo 05.12.2026'da depo durumuna göre yeniden yapıldı. Kimlikler, WBS-1 gereksinim tablolarındaki satırlarla [izlenebilirlik matrisi](izlenebilirlik.md) satırları karşılaştırılarak sayıldı. Önceki bulgular Git geçmişindedir.
 
-| Kontrol | Durum | Sorumlu |
+| Kontrol | Durum (05.12.2026) | Sorumlu |
 | --- | --- | --- |
-| Gereksinim kimlikleri §2.5 biçimine uygun mu? | Uygun. ADV'de `ADV-BUG` kimlikleri eksik özellikleri gösterir ve Y sınıfı FR'lere kaynak olarak bağlanmıştır; biçimden sapma bilinçlidir | — |
-| Her gereksinimin testi var mı? | FILE-BR-14 dışında var. FILE-BR-14'ün testi WBS-3 2. sürümde yazılacak | İrem |
-| İzlenebilirlik matrisi doldurulmuş mu? | Bu bölüm yazıldığında: ADV, PLAN, ASG, GRD, FILE dolu; **AUTH ve CRS tabloları boş**. Güncel durum (21.11.2026): AUTH tablosu WBS-3 AUTH teslimiyle (PR #28) dolduruldu; AUTH-FR-06 ve FR-09 satırları ile CRS tablosunun tüm FR/NFR satırları PR #48 ile eklendi. Bazı satırlarda son test sonuçları henüz işlenmedi | Sinem |
-| Eski sistem test sonuçları yazılmış mı? | AUTH, CRS, ASG, GRD, ADV, PLAN yazılmış. **FILE'ın 31 satırı "Bekliyor"** | Seray |
-| Kullanıcı ihtiyaçları anketi | Tasarlandı, **sonuçlar bekleniyor** (§3.4) | İrem |
-| Literatür taraması | **Boş** (§7) | Seray |
-| WBS-2 sürüm planı bu bölümle uyumlu mu? | Uyumlu (WBS-2 §1, §2.7) | — |
-| WBS-2 tasarımları yeniden yazım varsayımıyla mı? | Uyumlu; §3.1, §3.2 ve §6 düzeltildi | — |
-| Modül analizlerindeki sürüm önerileri bu kararlarla çelişiyor mu? | §4.3.11 (ADV kısmi) ve §4.6.11 (FILE çekirdeği 1. sürümde) önerilerinin yerine K-04 ve K-05 geçer | — |
+| Gereksinim kimlikleri §2.5 biçimine uygun mu? | Uygun. Matristeki bütün kimlikler `<MODÜL>-<FR\|NFR\|BR\|BUG>-NN` biçiminde. ADV'de `ADV-BUG` kimlikleri eksik özellikleri gösterir ve Y sınıfı FR'lere kaynak olarak bağlanmıştır; biçimden sapma bilinçlidir. | — |
+| Her gereksinimin testi var mı? | FILE-BR-14'ün testi (T-FILE-07) WBS-3 2. sürümde eklendi. **Açık:** AUTH-BR-04, 05 ve 09–14 hiçbir FR'ye bağlı değil ve test kimlikleri yok. Bunların hangi testle doğrulandığı belirtilmeli. FILE-BUG-04 eski sistemde bilinçli olarak testsiz (kod incelemesi); matriste yeni sistem testleri (`FileMaintenanceTests`, `FileDeleteBlobLockTests`) bağlandı. | Sinem (AUTH analizi) |
+| İzlenebilirlik matrisi doldurulmuş mu? | WBS-1'deki 128 kimliğin 93'ü matriste satır olarak var (92 satır, AUTH-NFR-01 ve 02 tek satırda). Satırı olmayan 35 kimlik: <br>• ADV-BUG-01–05: bilinçli, Y sınıfı FR satırlarında kaynak olarak geçiyor. <br>• CRS-BR-01–13: ayrı satır yok, CRS-FR satırları üzerinden izleniyor (WBS-1 §4.2 FR tablosu). <br>• AUTH-BR-01, 02, 04–14 ve AUTH-BUG-01, 02: ayrı satır yok. AUTH-BR-01, 02, 06, 07, 08 FR satırları üzerinden izleniyor. <br>• ADV-BR-02, 04: ADV WBS-4'te geliştiriliyor; satırlar o işte eklenmeli. <br>Boş hücreler: <br>• ADV'nin 9 satırında "Yeni sonuç" ve "PR" boş; WBS-4'te dolacak. <br>• CRS-FR-10 ve CRS-NFR-01–05, 07, 08 satırlarında "Eski sonuç" boş. <br>• FILE-FR-06, FILE-BR-01–03 ve FILE-NFR-02 satırlarında "Yeni sonuç" ve "PR" boş, FILE-BR-02'de "Yeni kod" de boş. <br>PR sütununda numara yerine "(bu şube)" veya "(bu oturum)" yazan satırlar: AUTH 9, FILE 13, PLAN 6, ADV 1. Bunlara PR numarası yazılmalı. | AUTH: İrem, Sinem · CRS ve ADV: Sinem · FILE altyapısı (FR-06, BR-01–03, NFR-02): Seray · FILE kaydetme, indirme, silme ve kota: İrem · PLAN: İrem |
+| Eski sistem test sonuçları yazılmış mı? | AUTH, ASG, GRD, ADV ve PLAN için yazılmış. FILE'da "Bekliyor" sayısı 31'den 5'e düştü (FR-04, FR-10, BR-08, BR-12, BR-14). CRS'de 8 satırda "Eski sonuç" boş (yukarıda). | Seray (FILE), Sinem (CRS) |
+| Kullanıcı ihtiyaçları anketi | Tamamlandı. 17–23 Kasım 2026 arasında 16 yanıt toplandı (14 öğrenci, 2 öğretmen; öğretmen hedefi 3'tü). Sonuçlar §3.4'te. | — |
+| Literatür taraması | Yazıldı (§7.1–7.5, kaynakça dahil). Taramanın sistematik olmadığı §7.4'te sınırlılık olarak belirtildi. | — |
+| WBS-2 sürüm planı bu bölümle uyumlu mu? | Uyumlu (WBS-2 §1, §2.7). | — |
+| WBS-2 tasarımları yeniden yazım varsayımıyla mı? | Uyumlu; §3.1, §3.2 ve §6 düzeltildi. | — |
+| Modül analizlerindeki sürüm önerileri bu kararlarla çelişiyor mu? | §4.3.11 (ADV kısmi) ve §4.6.11 (FILE çekirdeği 1. sürümde) önerilerinin yerine K-04 ve K-05 geçer. | — |
 
 Açık maddeler kapandıkça bu tablo güncellenir.

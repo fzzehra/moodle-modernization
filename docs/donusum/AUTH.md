@@ -79,6 +79,24 @@ Moodle'ın oturum çerezi kalıcıdır; kullanıcı anketinde (§3.4 tema 4, 3 �
 
 AUTH-NFR-03 henüz **aday** statüsünde (yeni gereksinim, eski sistemde doğrudan karşılığı yok). Yeni sistemde birim testi `AuthSessionConfigurationTests` (4/4), entegrasyon testi `AuthSessionPersistenceTests` (5/5): kalıcı çerez süresi, aynı anahtar dizinini kullanan iki host arasında oturumun korunması, farklı dizinde reddedilmesi, parola değişikliği sonrası eski çerezin reddi ve değiştiren oturumun yenilenmesi. Tam entegrasyon regresyonu 508 testte 507 geçti (1 atlanan), 0 başarısız. [İzlenebilirlik][trace]
 
+## 5. Aktarılan kullanıcılar için eski parola doğrulayıcı (ekip kararı: "Parolalar")
+
+### Eskide
+
+Moodle'ın çekirdek `hash_internal_user_password()` fonksiyonu (`public/lib/moodlelib.php`) PHP'nin `password_hash($password, PASSWORD_DEFAULT)`'ını çağırır; `PASSWORD_DEFAULT` PHP 5.5'ten (dolayısıyla Moodle 3.x'ten) beri bcrypt'tir (`$2y$` önekli, 60 karakter). Bu özet biçimi ASP.NET Core Identity'nin kendi (PBKDF2 tabanlı, base64) biçimiyle uyumsuzdur.
+
+### Yolu
+
+Ekip kararı: "Moodle'daki parola özetleri ASP.NET Identity biçimine uymuyor. Eski özeti tanıyan özel bir parola doğrulayıcı yazılacak: kullanıcı ilk girişte eski parolasıyla girer, doğrulayıcı `SuccessRehashNeeded` döndürür ve parola kendiliğinden yeni biçimle yeniden kaydedilir. Moodle'daki özetin biçimi (`$6$` mı, bcrypt mi) önce eski veritabanından kontrol edilecek." Bu oturumda gerçek Moodle veritabanına erişim yoktu (ayrı `moodle-docker` ortamı kurulu değildi); bu yüzden yalnızca bcrypt desteklendi, bu açıkça **doğrulanmamış bir varsayım** olarak kod ve bu kayıtta işaretlendi. Aktarım sırasında gerçek özetlerin öneki doğrulanmalı; `$6$` (glibc crypt) çıkarsa bu sınıfa ikinci bir dal eklenmesi gerekir — bu, Seray'ın veri aktarımı işiyle birlikte netleşecek bir açık nokta.
+
+### Yenide
+
+`MoodleLegacyPasswordHasher<TUser> : IPasswordHasher<TUser>` — `VerifyHashedPassword`, özet 60 karakter ve `$2a$`/`$2b$`/`$2y$` ile başlıyorsa (`IsLegacyMoodleBcryptHash`) `BCrypt.Net.BCrypt.Verify` ile doğrular, başarılıysa `PasswordVerificationResult.SuccessRehashNeeded` döner; aksi hâlde normal `PasswordHasher<TUser>`'a devreder. `HashPassword` her zaman Identity'nin kendi biçimini üretir (yeni kullanıcılar hiç bcrypt görmez). DI kaydı (`DependencyInjection.cs`) bilerek `AddIdentityCore<AppUser>(...)`'dan **önce** yapılır — Identity kendi varsayılanını `TryAddScoped` ile ekler, bu yüzden sonradan eklenen bir kayıt etkisiz kalırdı. `SuccessRehashNeeded` dönüşü `UserManager<AppUser>.CheckPasswordAsync`'in kendi içinde otomatik olarak işlenir; `AuthService.LoginAsync`'e hiçbir ek kod eklenmedi. [MoodleLegacyPasswordHasher.cs][password-hasher]
+
+### Kanıt
+
+Gereksinim kimliğine bağlı değil (ekip kararı, formal bir AUTH-FR/BR değil). **Yeni koşu:** 10 birim testi (`MoodleLegacyPasswordHasherTests`: doğru/yanlış eski parola, önek tanıma, zaten taşınmış özetin normal yoldan çalışması), 2 entegrasyon testi (`MoodleLegacyPasswordHasherIntegrationTests`, gerçek PostgreSQL + gerçek HTTP: `/api/v1/auth/login`'e doğrudan veritabanına yazılmış bir bcrypt özetiyle giriş yapılıyor, başarılı girişten sonra özetin artık bcrypt olmadığı ve aynı parolayla ikinci girişin hâlâ çalıştığı doğrulanıyor; yanlış parolayla özetin **değişmediği** ayrıca doğrulanıyor). WBS-5 bekliyor (gerçek Moodle veritabanı erişimi olmadığından eski sistemle doğrudan karşılaştırma yapılamadı).
+
 ## YZ kullanımı ve doğrulanabilir insan katkısı
 
 WBS-3 §1.2, Claude Code (Claude Sonnet 5) kullanımını kaynak/gereksinim analizi, C# ve test üretimi, hata incelemesi için kaydeder: araştırma+kod yazımı ~35-40 dk, test çalıştırma/düzeltme döngüleri ~20 dk (19.11.2026). YZ'nin kendi düzelttikleri: eksik `using` ifadeleri, CRS/GRD'nin "auth_not_ready" varsayan 3 testi + 1 birim testi, test fixture'ında birincil anahtar çakışması, kilitlenme eşiği yanlış varsayımı, `/permissions`'ın CRS bağımlılığı. **Elle geliştirme yapılmadı**; karşılaştırma çifti (hesap durumu+başarısız giriş kaydı, ~65 satır) için COCOMO II tahmini kullanıldı (~29 adam-saat, A=2,94/E=1,0) — bu bir alt sınırdır, gerçek ölçüm değildir ([WBS-3 §3](../WBS-3-gelistirme.md)). İnsan (İrem) incelemesi: AUTH'un ilk teslimi Seray'ın kod inceleme sırasına girdi; AUTH-NFR-03 (oturum kalıcılığı) Sinem tarafından ayrı bir dalda (#56) geliştirildi ve kullanıcı tarafından bildirilen test sonuçlarıyla kayda geçti.
@@ -90,6 +108,8 @@ WBS-3 §1.2, Claude Code (Claude Sonnet 5) kullanımını kaynak/gereksinim anal
 - **WBS-5 bekliyor:** Aynı örnek veri ve kabul ölçütleriyle iki sistemde eşleştirilmiş, ayrı bir WBS-5 koşucusu üzerinden çalıştırılmış karşılaştırma henüz yok (bağımsız doğrulama kuralı gereği bu, AUTH'u yazmayan birinin işidir — bkz. [izlenebilirlik][trace] AUTH-NFR-03 satırındaki "kullanıcı tarafından bildirilen" notu, henüz bağımsız değil).
 
 **YZ çalışma kaydı (05.12.2026):** Claude Code (Claude Sonnet 5) ile mevcut `AuthService.cs`, `CapabilityRules.cs`, `AuthAccessPolicy.cs`, `PasswordChangeRequiredMiddleware.cs`, `DependencyInjection.cs` okunarak derlendi; `docs/WBS-1-analiz.md` §4.1 ve `docs/izlenebilirlik.md` AUTH satırlarıyla çapraz kontrol edildi. Bu belge hazırlanırken build veya test çalıştırılmadı (salt dokümantasyon). Ayrıntılı süre ölçülmedi.
+
+**YZ çalışma kaydı (05.12.2026, takip — §5 eski parola doğrulayıcı):** Claude Code (Claude Sonnet 5) ile `MoodleLegacyPasswordHasher<TUser>` yazıldı, `BCrypt.Net-Next` 4.2.0 NuGet paketi eklendi, DI kaydının `AddIdentityCore`'dan önce gelmesi gerektiği (Identity'nin `TryAddScoped`'ı yüzünden) `UserManager`/`PasswordHasher<TUser>` kaynak kodu okunarak doğrulandı. 10 birim + 2 entegrasyon testi yazılıp çalıştırıldı (hepsi geçti); tüm paket (531 birim + AUTH entegrasyon alt kümesi 61) yeniden koşuldu, regresyon yok. İnsan incelemesi henüz tamamlanmadı.
 
 [m-authn]: https://github.com/moodle/moodle/blob/cfe123f26fc7071981fe949cb16cd5a08a8234f1/public/lib/moodlelib.php#L3795
 [m-complete]: https://github.com/moodle/moodle/blob/cfe123f26fc7071981fe949cb16cd5a08a8234f1/public/lib/moodlelib.php#L4074
@@ -108,3 +128,4 @@ WBS-3 §1.2, Claude Code (Claude Sonnet 5) kullanımını kaynak/gereksinim anal
 [trace]: ../izlenebilirlik.md
 [endpoint-tests]: ../../tests/Moodle.IntegrationTests/AuthEndpointTests.cs
 [caprules-tests]: ../../tests/Moodle.UnitTests/CapabilityRulesTests.cs
+[password-hasher]: ../../src/Moodle.Infrastructure/Auth/MoodleLegacyPasswordHasher.cs

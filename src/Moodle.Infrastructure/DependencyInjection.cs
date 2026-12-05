@@ -37,6 +37,11 @@ public static class DependencyInjection
         // diğer modüller AUTH'tan bağımsız denenebilir; aksi hâlde — Production dâhil — her zaman gerçek AUTH kullanılır.
         services.AddDbContext<AuthDbContext>(options => options.UseNpgsql(AuthDatabaseConfiguration.ConnectionString));
         services.AddHttpContextAccessor();
+        // Ekip kararı ("Parolalar"): aktarılmış kullanıcılar Moodle'ın eski parola özetiyle gelir. Bu kayıt
+        // AddIdentityCore'dan ÖNCE yapılmalı — Identity kendi varsayılanını TryAddScoped ile ekler, bu yüzden
+        // önceden eklenmiş bir kayıt varsa onu geçersiz kılmaz (AddIdentityCore'dan SONRA eklenen bir kayıt
+        // ise etkisiz kalır, çünkü TryAdd zaten yer tutmuş olur).
+        services.AddScoped<IPasswordHasher<AppUser>, MoodleLegacyPasswordHasher<AppUser>>();
         services.AddIdentityCore<AppUser>(options =>
         {
             // Örnek veri kuralı (ortam/ornek-veri.feature): şifre kullanıcı adıyla aynıdır (ör. "ogrenci1").

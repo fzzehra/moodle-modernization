@@ -119,7 +119,7 @@ Yetkilendirme genel `CapabilityRules`/`ContextRef.ForCourse` ders modelini kulla
 
 **K-4/U-6 (ADV yetkisinin `CapabilityRules`'a nereye ekleneceği) açık bırakıldı.** `plan.viewall` yalnızca PLAN'a özgüdür, danışman rolünden bağımsızdır. "Danışman" rolü ve ona ait karar/onay yetenekleri (ADV-FR-04/05) Fatma Zehra'nın ADV 2 görevine yazılı; o rol modeli netleşmeden `CapabilityRules`'a ADV'ye özgü bir yetenek eklemek erken olur. Öneri: K-4'e ekip cevabı Fatma Zehra'nın ADV 2 PR'ında verilsin.
 
-Moodle parola doğrulayıcı: `IPasswordHasher<AppUser>` özel gerçeklemesi, eski (Moodle) hash biçimini tanıyıp `PasswordVerificationResult.SuccessRehashNeeded` döndürerek ASP.NET Identity'nin otomatik yeniden-hash'lemesini tetikler (`AuthService`'te ek kod gerekmez). *Henüz uygulanmadı, bkz. §3.6.*
+Moodle parola doğrulayıcı: `IPasswordHasher<AppUser>` özel gerçeklemesi (`MoodleLegacyPasswordHasher<TUser>`), eski (Moodle) hash biçimini (bcrypt varsayımıyla, bkz. [AUTH dönüşüm kaydı §5](donusum/AUTH.md)) tanıyıp `PasswordVerificationResult.SuccessRehashNeeded` döndürerek ASP.NET Identity'nin otomatik yeniden-hash'lemesini tetikler (`AuthService`'te ek kod gerekmez). DI kaydı bilerek `AddIdentityCore`'dan **önce** yapılır (Identity'nin `TryAddScoped` kaydını geçersiz kılmaması için).
 
 ### 3.3 Uygulama
 
@@ -130,14 +130,17 @@ Moodle parola doğrulayıcı: `IPasswordHasher<AppUser>` özel gerçeklemesi, es
 | Sayfa | `src/Moodle.Web/Pages/Plan.razor` (kendi planım), `AdvisorPlan.razor` (danışman salt okunur), `src/Moodle.Web/Plan/` (API client, page base, bileşenler) |
 | Domain | `src/Moodle.Domain/Advising/PrerequisiteKind.cs` — sözleşmenin derlenmesi için eklenen tek tip; diğer dört ADV varlığı ve migration Sinem'in iskelet PR'ının kapsamındadır |
 | Yetki | `src/Moodle.Application/Auth/CapabilityRules.cs`'e `plan.viewall` eklendi |
+| Parola doğrulayıcı | `src/Moodle.Infrastructure/Auth/MoodleLegacyPasswordHasher.cs`; `Moodle.Infrastructure.csproj`'a `BCrypt.Net-Next` 4.2.0 paketi eklendi; DI kaydı `DependencyInjection.cs`'te |
 
-Migration/tablo yok (PLAN'ın kendi kalıcı durumu yok). PR'lar bu dalda: `irem/wbs4-plan-module`, `irem/wbs4-plan-adv-contracts-alignment` (ADV sözleşme hizalaması, bkz. §3.5).
+Migration/tablo yok (PLAN'ın kendi kalıcı durumu yok). PR'lar bu dalda: `irem/wbs4-plan-module`, `irem/wbs4-plan-adv-contracts-alignment` (ADV sözleşme hizalaması, bkz. §3.5), `irem/wbs4-moodle-password-hasher`.
 
 ### 3.4 Testler
 
 5 birim testi (`PlanRecommendationServiceTests`, saf öneri motoru), 7 birim testi (`PlanAuthorizationTests`, sahip/danışman/yönetici/yabancı/anonim dallanması) — **Yeni koşu**, 521 birim testinin tamamı yeşil.
 
 **Yeni koşu (05.12.2026), canlı sistemde (`localhost:8080`) `curl` ile uçtan uca doğrulama:** `ogrenci1` (SENG101 tamamlanmış) → SENG201 önerildi, CENG301 engellendi; `danisman1` kendi öğrencisinin (#6) planını görebildi, atanmadığı öğrencinin (#8) planında 403 aldı; `ogrenci2` başka öğrencinin planında 403 aldı; `alternatives/3` (CENG301 reddi) → SENG201 döndü.
+
+**Parola doğrulayıcı:** 10 birim testi (`MoodleLegacyPasswordHasherTests`), 2 entegrasyon testi (`MoodleLegacyPasswordHasherIntegrationTests`, gerçek PostgreSQL + gerçek HTTP: bcrypt özetiyle veritabanına yazılmış kullanıcı `/api/v1/auth/login`'e eski parolasıyla giriş yapıyor, başarılı girişten sonra özetin Identity biçimine döndüğü ve aynı parolayla ikinci girişin çalıştığı doğrulanıyor; yanlış parolada özetin değişmediği de ayrıca doğrulanıyor). Tüm paket (531 birim + AUTH entegrasyon alt kümesi 61) yeniden koşuldu, regresyon yok.
 
 ### 3.5 YZ kaydı
 
@@ -152,9 +155,11 @@ Migration/tablo yok (PLAN'ın kendi kalıcı durumu yok). PR'lar bu dalda: `irem
 
 **Takip (05.12.2026, aynı gün): ADV sözleşme hizalaması.** PLAN ilk kez main'e birleştirildikten kısa süre sonra Sinem'in [ADV ortak sözleşmeleri](ADV-Ortak-Sozlesmeler-v3.md) (PR #72) push'landığı fark edildi — ilk taslağımdaki `IPrerequisiteQuery`/`ICapacityQuery` (basit `string Kind`/`bool IsFullAsync`) onun yayımladığı gerçek sözleşmeden farklıydı. Kullanıcıyla (İrem) birlikte karar verildi: hemen hizala. Arayüzler ve Fake'ler Sinem'in §5.1/§5.2'siyle birebir değiştirildi, `PlanRecommendationService` ön şart tatmin mantığını kendisi yorumlamayıp ADV'nin `EvaluateAsync`'ine devredecek şekilde sadeleştirildi. Tüm testler tekrar yeşil. **Kanıt:** dal `irem/wbs4-plan-adv-contracts-alignment`.
 
+**Takip (05.12.2026): Moodle parola doğrulayıcı.** `MoodleLegacyPasswordHasher<TUser>` yazıldı (ayrıntı: [AUTH dönüşüm kaydı §5](donusum/AUTH.md)); gerçek Moodle veritabanı erişimi olmadığından özet biçimi (bcrypt) **doğrulanmamış bir varsayım** olarak işaretlendi, aktarım sırasında teyit edilmesi gerekiyor. **Kanıt:** dal `irem/wbs4-moodle-password-hasher`.
+
 ### 3.6 Sınırlılıklar
 
-- **Moodle parola doğrulayıcısı henüz yazılmadı.** Bu bölümün kapsamında olmasına rağmen oturum PLAN'a odaklandı; ayrı bir takip işi olarak kalıyor.
+- **Moodle parola doğrulayıcısının özet biçimi (bcrypt) doğrulanmadı.** Ekip kararı "önce eski veritabanından kontrol edilecek" diyor; bu oturumda `moodle-docker` ortamı kurulu değildi. Aktarım sırasında gerçek özetler `$2y$`/`$2a$`/`$2b$` ile başlamıyorsa (ör. eski `$6$` crypt biçimi) `MoodleLegacyPasswordHasher`'a ikinci bir dal eklenmelidir.
 - **`IAdvisorAssignmentQuery` örnek veriye gömülü sabit verilerle çalışıyor** (danışman-öğrenci ataması kod içinde sabit), gerçek ADV `AdvisorAssignment` tablosu gelene kadar.
 - **ADV'nin gerçek `EvaluateAsync`/`GetAsync` davranışı doğrulanmadı** — yalnızca sahte gerçeklemeye karşı test edildi; Sinem'in gerçek servisi bağlanınca WBS-5 karşılaştırması gerekir.
 

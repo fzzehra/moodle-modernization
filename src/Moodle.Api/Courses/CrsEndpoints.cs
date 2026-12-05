@@ -24,7 +24,7 @@ public static class CrsEndpoints
 
         api.MapGet("/courses/{courseId:int}/sections", async (int courseId, CourseSectionService sections, CrsAuthorization auth, CancellationToken ct) =>
         {
-            await auth.RequireAsync("course.view", ContextRef.ForCourse(courseId), ct);
+            await auth.RequireAsync("course.content.view", ContextRef.ForCourse(courseId), ct);
             var course = await sections.RequireCourseAsync(courseId, ct);
             if (!course.Visible) await auth.RequireAsync("course.viewhidden", ContextRef.ForCourse(courseId), ct);
             return Results.Ok(await sections.ListAsync(courseId, ct));

@@ -4,7 +4,7 @@
 
 ## Amaç ve ölçüm sınırı
 
-[WBS-1 §6 ve §8](WBS-1-analiz.md) içindeki K8 (medyan/p95/istek-sn), K9 (yük altında hata < %1) ve K10 (ortalama/tepe CPU ve RAM ≤ eski) yeni sistemde değerlendirilir. K8 hem eski p95'ini aşmamayı hem 50 VU'da ≤ 1.000 ms olmayı ister. Bu rapor yalnız Aslı Ceren'in performans bölümüdür; ortak WBS-6 iskeleti erişilebilir repository'de bulunmadığı için bağımsız hazırlanır.
+[WBS-1 §6 ve §8](WBS-1-analiz.md) içindeki K8 (medyan/p95/istek-sn), K9 (yük altında hata < %1) ve K10 (ortalama/tepe CPU ve RAM ≤ eski) yeni sistemde değerlendirilir. K8 hem eski p95'ini aşmamayı hem 50 VU'da ≤ 1.000 ms olmayı ister. Bu rapor yalnız Aslı Ceren'in performans bölümüdür; ölçüm tarihinde ortak WBS-6 iskeleti bulunmadığı için bağımsız hazırlanmıştır; 05.12.2026 tesliminde ortak WBS-6 §2 ile bağlantı kurulmuştur.
 
 Uygulama tabanı `9b99f11`, Moodle kaynağı `cfe123f26fc7071981fe949cb16cd5a08a8234f1`; çalışma dalı `ceren/wbs6-k8-k9-k10`. Önceki açık PR #59/#60 değişiklikleri bu dala taşınmadı. Üretim kodu performans amacıyla değiştirilmedi.
 
@@ -153,3 +153,33 @@ Hatasız 12 eşleşmede (8 HTML + 4 browser 5 VU) U_new=0; n_new=n_old=5; tam ik
 Performans **ölçüm teslimi tamamlandı**, sistemin bütün performans kabulü tamamlanmadı. Açık doğrulama: ayrı yük üretici hostu/kapasite kalibrasyonu, farklı günlerde sırası değiştirilmiş AB/BA tekrarları, daha uzun kararlı yük ve temsil gücü yüksek veri seti; daralan işlev kapsamının etkisi ve gerekirse profiling ile neden ayrıştırması. Bunlar üretim optimizasyonu yapılmadan raporlanan sınırlılıklardır. Bu tur WBS-4/5/7, arayüz, ekip dosyaları veya üretim koduna geçmez. Commit/push/PR/merge yapılmadı.
 
 Paylaşılan k6 özetlerinden otomatik `setup_data` oturum alanı çıkarıldı; performans metrikleri değişmedi. Önce/sonra metrik SHA-256 değerleri [redaksiyon denetiminde](../ortam/testler/wbs6/evidence/redaction-audit.json) bulunur. Özgün oturumlu özetler yalnız Git dışında özel çalışma dizininde korunur.
+
+## Güncel main ile uyum ve tekrar ölçüm kararı — 05.12.2026
+
+Ortak rapor: [WBS-6 §2](WBS-6-kalite-olcumu.md#2-performans-k8-k9-k10-aslı-ceren). İncelenen güncel uygulama `10d1b1994bf9e39a8ff3ce59ac5036d062e3afee`. Dalın main ile birleşmesi ölçülen uygulamayı değiştirmez: 160 koşunun tabanı hâlâ `9b99f11a91f2d48601e374cb73ac44d7f6a6e108`.
+
+| Değişiklik | Dört senaryoya etkisi | Gereken doğrulama |
+| --- | --- | --- |
+| PLAN, DI, menü | Dört hedef PLAN uçlarını çağırmaz. Yeni servis kayıtları ve ortak menü render/süreç belleğini etkileyebilir | Dört hedefte işaret/oturum smoke; yeni imajda K10 yeniden ölçümü |
+| CRS EnrolledBy/EnrolledAt | Katalog/ders ve kayda bağlı erişimin şeması/JSON yükü değişir; nullable alanlar geçmiş fixture sayısını değiştirmemeli | Yeni migration ayrı DB kopyasında; kullanıcı/rol/kayıt/sayı ve yanıt doğrulaması |
+| GRD etkin öğrenci filtresi | Ölçülen kişisel not yolu öğretmen gradebook yolundan farklıdır; doğrudan filtre çağrısı değişmedi. Ortak CRS/DI etkisi ve puansız ödev kalemi farkı korunur | Aynı beş puan ve kişisel erişim doğrulaması; not sayfası için HTML ve içerik-hazır tekrar |
+| Moodle parola doğrulayıcı | Giriş/setup ölçüm dışı; Identity biçimindeki fixture eski crypt doğrulamasına girmez. İçe aktarılmış eski hash ilk girişte yeniden yazılır | Oturumlar yük öncesinde doğrulanmalı; ilk giriş/rehash yük penceresine karıştırılmamalı |
+| FILE silme advisory kilidi | Dört senaryo okuma; silme/replace/cleanup yükü yok. Bu ölçümler kilit yarışının performansını temsil etmez | Cleanup kapalı ve seed donmuş olmalı; dosya/kayıt fixture kontrolü. Kilit stres testi bu dört hedefe eklenmez |
+
+**Tekrar kararı:** Tarihsel veri yeniden toplanmadı ve üzerine yazılmadı. Docker çalışır durumda; 8 CPU ve 8.222.576.640 bayt RAM görüldü (tarihsel 8.222.568.448 bayt); eski yeni-sistem konteyneri 4 CPU/2 GiB kotasında fakat hâlâ eski imajdadır. Durdurulmuş konteyneri başlatmak güncel main'i doğrulamaz. Çalıştırıcı `wbs6-*` adlarını, tek evidence dizinini ve eski imajı sabit kullanıyor; mevcut çıktıları bulunca atlıyor. Aynı komutu tekrar çalıştırıp güncel ölçüm denemez.
+
+Bu teslimde eşdeğer **geçerli karşılaştırma** koşulları doğrulanmadı: güncel imajın yeni CRS migration'ıyla ayrı fixture kopyası henüz doğrulanmış değil; önceki 50 VU tarayıcı üreticisi 2 CPU sınırında ve eski taraf sansürlü. Aynı sınırı tekrar kullanmak önceki hatayı yeni sürümün performans değişiminden ayıramaz. Bu yüzden yeni p95/CPU/RAM sonucu üretilmedi ve güncel main kabulü verilmedi. Kotaların bulunması tek başına eşdeğerlik kanıtı değildir.
+
+**Güncel sürüm kabulü için gerekli ayrı kampanya:**
+
+1. `evidence/current-10d1b19-<UTC>/` gibi yeni çıktı alanı ve farklı container/volume/network adları kullan; tarihsel 950 dosyayı değiştirme. İmajı tam commit, digest ve Release yapılandırmasıyla kaydet.
+2. DB/dataroot'un yeni izole kopyalarında migration uygula; 15 kullanıcı/3 ders/4 ödev/10 içerikli teslim/5 not ve roller ile içerik işaretlerini doğrula. Eski hash rehash ve seed işlemleri yük öncesinde bitsin. Eski kopyayı aynı fixture koşulunda tut.
+3. İki tarafta dört hedefin HTML ve görünür içerik pilotlarını çalıştır. 50 VU üretici kapasitesini ayrı hostta veya kalibrasyonla doğrula. Üretici/DB/app kaynaklarını ayrı kaydet.
+4. Güncel main için dört hedef × 5/50 VU × 5 tekrar × HTML/browser alınmalı (80 yeni koşu). RAM/sıra/gün etkisi nedeniyle aynı kampanyada eşlenmiş 80 eski koşu AB/BA düzeniyle alınmalı. Bu tarihsel 160 koşunun tekrarı değil, güncel sürüm için ayrı karşılaştırmadır; tarihsel veriler referans kalır.
+5. Kalibrasyon ya da kotalar değişirse yeni çifti kendi içinde karşılaştır; 02–03.12 sonuçlarıyla doğrudan yüzde hızlanma üretme. Ürün timeout'larını sakla; yalnız ölçüm aracı hataları gerekçesiyle arşivlenir.
+
+Bu açık doğrulama nedeniyle teslimin nihai kararı: **tarihsel ölçüm paketi tamam; güncel sürüm performans kabulü bekliyor.** Aktif YZ eforu ölçülmedi. Bu teslimde yeni yük testi, ürün optimizasyonu veya başka WBS görevi yapılmadı.
+
+### Push öncesi main kontrolü
+
+05.12.2026 son fetch: `8f2502322bfa473f168e70599eefdefa12e7bc20`. `10d1b19` sonrası CRS bölüm okuması `course.content.view` yeteneğine bağlandı; etkin ders kaydı gerektiriyor (site yöneticisi istisna). Dört ölçüm senaryosundaki öğrenciler etkin kayıtlıdır; beklenen erişim aynı kalır, ancak güncel imaj smoke kontrolünde ders/bölüm erişimi de doğrulanmalıdır. Bu kod için yeni yük ölçümü yapılmadı. Tarihsel K8/K9/K10 kararları değiştirilmedi; güncel sürüm kabulü açık kalır.

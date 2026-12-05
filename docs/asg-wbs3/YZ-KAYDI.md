@@ -132,3 +132,13 @@ Mann–Whitney yalnız beş koşu p95'iyle n=5+5 kullanır; 12 sansürsüz eşle
 **Aktif YZ ve insan eforu: Ölçülmedi / doğrulanabilir kayıtla doldurulacak.** Koşu başlangıç/bitiş saatleri yalnız araç işlem süreleridir; aktif geliştirme eforu sayılmadı. Önceki 5 saat 19 dakika 16 saniye bu göreve veya aktif YZ eforuna aktarılmadı; süre tahmin edilmedi ve satırlar arasında çoğaltılmadı. İnsan incelemesi/ekip kabulü yapılmış sayılmadı. Önceki tarihsel YZ kayıtları korundu.
 
 Son teslim denetiminde k6 özetlerinin otomatik setup_data oturum çerezleri içerdiği görüldü. Paylaşılan 105 özetten yalnız bu ölçüm dışı alan çıkarıldı; her dosyanın performans metrikleri öncesi/sonrası SHA-256 ile aynı doğrulandı. Özgün kopyalar Git dışında tutuldu, handleSummary gelecekte bu alanı yazmayacak şekilde düzeltildi.
+
+## 05.12.2026 — WBS-6 teslim hazırlığı ve main uyumu
+
+Araç/model: Codex, gpt-6.1-sol. Bağlam: mevcut 160 koşu, WBS-1 §6/§8, ortak WBS-6 §2, 9b99f11..10d1b19 gerçek kod farkları ve ölçüm çalıştırıcıları. Kullanıcı yerel güvence commitini ve WBS-6 dalına main birleşmesini onayladı; push/PR yetkilendirmedi.
+
+YZ ile yapılan iş: 950 dosyanın SHA-256 envanteri, repo dışı arşivin içerik doğrulaması, yerel ara commit, main birleşmesi; izlenebilirlikteki tek çakışmada main PLAN kayıtlarının korunması ve yalnız WBS-6 ekinin taşınması; ortak performans tablosu, ayrıntılı güncellik/tekrar planı ve teslim denetimi. Mevcut ham veri korunur. Kaynak dosyalarda üretim değişikliği yok. Başlangıçta 640 nihai ölçüm dosyası, 187 ısınma/pilot, 102 hata/arşiv, 10 metaveri/özet ve 11 betik/rehber vardı.
+
+İnsan kararı: kapsam yalnız WBS-6; başarısız kriterler korunur, eski sonuçlar güncel sürüme atfedilmez. Bağımsız insan incelemesi bu teslim sonrasında kullanıcı tarafından yapılacak. Aktif YZ/insan eforu ölçülmedi; araç ve test süreleri efora dönüştürülmedi. Yeni yük koşusu yapılmadı; mevcut kayıt denetimleri teslim kontrolünde ayrı gösterilir. Güncel sürüm için fixture/imaj ve 50 VU üretici kalibrasyonu doğrulanmadan karşılaştırma kabulü verilmedi.
+
+Kanıt: ortak WBS-6 §2, ayrıntılı raporun güncellik bölümü, ortam/testler/wbs6/INVENTORY.md, inventory.json ve delivery-validation.json. PR #59/#60 değişiklikleri bu işe alınmadı; eski stash kayıtları korundu.

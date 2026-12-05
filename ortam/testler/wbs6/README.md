@@ -1,6 +1,6 @@
 # WBS-6 K8/K9/K10 ölçüm çalıştırıcıları
 
-Bu dizin Aslı Ceren'in performans ölçüm bölümüdür. Üretim kodunu değiştirmez. Moodle kaynağı ve mevcut test verileri silinmez; `wbs6-*` adlarıyla ayrı Docker kopyaları kullanılır. Ortak WBS-6 iskeleti bulunmadığından sonuçlar bağımsız raporlanır.
+Bu dizin Aslı Ceren'in performans ölçüm bölümüdür. Üretim kodunu değiştirmez. Moodle kaynağı ve mevcut test verileri silinmez; `wbs6-*` adlarıyla ayrı Docker kopyaları kullanılır. Ölçüm tarihinde ortak WBS-6 iskeleti bulunmadığından sonuçlar bağımsız raporlanmıştır; teslim özeti artık docs/WBS-6-kalite-olcumu.md §2 içindedir.
 
 ## Ön koşullar
 
@@ -60,3 +60,7 @@ Bu çalışmanın kalan yeni sistem tarayıcı koşuları kullanım sınırı ke
 Paylaşılan k6 özetlerinden otomatik `setup_data` oturum alanı çıkarıldı; performans metrikleri değişmedi. Önce/sonra metrik SHA-256 değerleri [redaksiyon denetiminde](evidence/redaction-audit.json) bulunur. Özgün oturumlu özetler yalnız Git dışında özel çalışma dizininde korunur.
 
 Hedef performans tabloları yalnız `page_response_ms`, `page_requests` ve `page_failure_rate` metriklerinden üretilir. Yerleşik k6 `http_*` serileri login/setup API isteklerini de içerir; hedef p95/throughput/hata hesabında kullanılmaz.
+
+## Teslim doğrulaması
+
+`python3 ortam/testler/wbs6/verify_delivery.py` mevcut ham veriyi ve tabloları bellekte yeniden hesaplar; kanıtları yazmaz. `inventory.json` özgün 950 dosyayı sınıflandırır. [Teslim kontrolü](delivery-validation.json) ve [envanter](INVENTORY.md) teslim kapsamını gösterir. Güncel sürüm tekrar planı ayrıntılı performans raporundadır. Yeni kampanya için mevcut `run.py` doğrudan kullanılmamalıdır: çıktı dizini ve konteyner adları sabittir.

@@ -94,4 +94,6 @@ python -I ortam/testler/karsilastirma/gecici_ayar.py config-debug --senaryo T-AU
 
 Ham çıktılar depo dışında kalır. Depoya yalnızca gizli bilgi içermediği kontrol edilmiş `kayit.json` ve `tablo.md`, `evidence/<test-kimliği>/` altına konur. Örnek: [T-AUTH-02](evidence/t-auth-02/tablo.md), [T-GRD-03](evidence/t-grd-03/tablo.md), [T-GRD-05](evidence/t-grd-05/tablo.md).
 
-Kayıtlı senaryolar: T-AUTH-01–10 ([evidence](evidence/)), T-GRD-03, T-GRD-05, T-ASG-02, T-ASG-03 ve T-ASG-05. T-GRD-03, T-ASG-02, T-ASG-03 ve T-ASG-05 örnek ödev verisi için `ASG_SEED_SAMPLE=true` gerekir. T-ASG-01 ve T-ASG-04 Moodle'a yazma gerektirdiğinden (teslim kaydetme; kesim tarihi değişikliği) bu ortak çatıda henüz koşulmuyor; bkz. [WBS-5 §4.1](../../../docs/WBS-5-karsilastirmali-test.md#41-revizyon-ve-ortam).
+Kayıtlı senaryolar: T-AUTH-01–10 ([evidence](evidence/)), T-GRD-03, T-GRD-05, T-ASG-02, T-ASG-03 ve T-ASG-05 (`calistir.py`). T-GRD-03, T-ASG-02, T-ASG-03 ve T-ASG-05 örnek ödev verisi için `ASG_SEED_SAMPLE=true` gerekir.
+
+T-ASG-01 ve T-ASG-04 Moodle'a yazar (teslim kaydetme; kesim tarihi değişikliği); `calistir.py`'nin `SENARYOLAR` sözlüğüne eklenmedi, yalnızca `izole_kopya_calistir.py` ile ve `ASG_IZOLE_DB` izole kopya adıyla ayarlıyken çalıştırılabilirler (bkz. `senaryolar/_asg_izole.py`, [WBS-5 §4.1](../../../docs/WBS-5-karsilastirmali-test.md#41-revizyon-ve-ortam) kurulum adımları). `ASG_IZOLE_DB` ayarlı değilse veya canlı `moodle`'ı gösteriyorsa her iki senaryo da yazmadan **Bekliyor** döner.

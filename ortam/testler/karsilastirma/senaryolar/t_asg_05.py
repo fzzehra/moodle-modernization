@@ -16,7 +16,7 @@ from __future__ import annotations
 import re
 
 from karsilastirma import (AYNI, BEKLIYOR, DUZELDI, FARK, Baglam, Bekliyor, Gozlem, Senaryo, hata_kodu,
-                           hata_mesaji, moodle_mesaji, moodle_reddetti, yigin_izi_var)
+                           hata_mesaji, moodle_mesaji, moodle_reddetti, moodle_sql, yigin_izi_var)
 from senaryolar.t_grd_05 import moodle_kullanici_id
 
 KIMLIK = 'T-ASG-05'
@@ -50,6 +50,22 @@ def eski(baglam: Baglam) -> list[Gozlem]:
                         son_http=katilimci.kod, mesaj=f'{HEDEF_AD} → {hedef}' if hedef else f'{HEDEF_AD} bulunamadı')]
     if hedef is None:
         raise Bekliyor(f'Moodle katılımcı listesinde {HEDEF_AD} bulunamadı (HTTP {katilimci.kod})')
+
+    # Pozitif kontrol: hedef öğrencinin gerçekten içerikli bir teslimi var mı (yoksa ogrenci1'in aldığı
+    # ret, "veri yok" anlamına da gelebilir, "erişim engellendi" değil). Değerlendirme panelinin teslim
+    # metnini JS/AJAX ile yüklemesi yüzünden (bu sayfanın düz HTML'inde içerik hiç görünmüyor, öğretmen
+    # için bile) HTTP okumayla değil, salt okunur SQL ile doğrulanır — aynı koruma ilkesi, farklı araç.
+    icerik = moodle_sql(
+        f"SELECT s.status, length(coalesce(t.onlinetext,'')) FROM m_assign_submission s "
+        f"LEFT JOIN m_assignsubmission_onlinetext t ON t.submission=s.id "
+        f"WHERE s.userid={hedef} AND s.assignment={MOODLE_ODEV_CMID}")
+    durum_uzunluk = icerik[0].split('|') if icerik else (None, '0')
+    gozlemler.append(Gozlem(
+        KIMLIK, 'moodle', 'doğrulama', 'ogretmen1', f'SQL: {HEDEF_AD} teslim durumu ve metin uzunluğu',
+        mesaj=f'durum={durum_uzunluk[0]}, uzunluk={durum_uzunluk[1]}'))
+    if durum_uzunluk[0] != 'submitted' or int(durum_uzunluk[1]) == 0:
+        raise Bekliyor(f'{HEDEF_AD}\'nin içerikli bir teslimi yok (pozitif kontrol başarısız); '
+                       'ogrenci1\'in reddi "erişim yok" yerine "veri yok" anlamına gelebilir')
 
     ogrenci = baglam.moodle('ogrenci1')
     for yol in (f'/mod/assign/view.php?id={MOODLE_ODEV_CMID}&rownum=0&action=grader&userid={hedef}',
@@ -93,12 +109,24 @@ def yeni(baglam: Baglam) -> list[Gozlem]:
     if baskasi is None:
         raise Bekliyor('Yeni sistemde ogrenci1 dışında teslim sahibi öğrenci bulunamadı')
 
-    gozlemler = []
-    tekil_yol = f"/api/v1/assignments/{odev_id}/submissions/{baskasi['submissionId']}"
-    yanit = ogrenci.istek('GET', tekil_yol)
+    # Pozitif kontrol: yetkili öğretmen AYNI teslimi gerçekten okuyabiliyor ve içerik dönüyor mu (yoksa
+    # öğrencinin aldığı 404, teslimin var olmamasından da kaynaklanabilir).
+    kontrol_yol = f"/api/v1/assignments/{odev_id}/submissions/{baskasi['submissionId']}"
+    kontrol = ogretmen.istek('GET', kontrol_yol)
+    kontrol_govde = kontrol.json() or {}
+    gozlemler = [Gozlem(
+        KIMLIK, 'yeni', 'doğrulama', 'ogretmen1', f'GET {kontrol_yol} (pozitif kontrol: öğretmen okur)',
+        http=kontrol.kod, son_http=kontrol.kod,
+        korunan_içerik_döndü=kontrol.kod == 200 and bool(kontrol_govde.get('text')))]
+    if kontrol.kod != 200 or not kontrol_govde.get('text'):
+        raise Bekliyor(f'Yeni sistemde öğretmen de teslim {kontrol_yol} içeriğini okuyamadı '
+                       '(pozitif kontrol başarısız); ogrenci1\'in 404\'ü "erişim yok" yerine "veri yok" '
+                       'anlamına gelebilir')
+
+    yanit = ogrenci.istek('GET', kontrol_yol)
     gozlemler.append(Gozlem(
-        KIMLIK, 'yeni', 'ret', 'ogrenci1', f'GET {tekil_yol} (başka öğrencinin teslimi)', http=yanit.kod,
-        son_http=yanit.kod, son_url=tekil_yol, mesaj=hata_mesaji(yanit), hata_kodu=hata_kodu(yanit),
+        KIMLIK, 'yeni', 'ret', 'ogrenci1', f'GET {kontrol_yol} (başka öğrencinin teslimi)', http=yanit.kod,
+        son_http=yanit.kod, son_url=kontrol_yol, mesaj=hata_mesaji(yanit), hata_kodu=hata_kodu(yanit),
         korunan_içerik_döndü=yanit.kod == 200, yığın_izi=yigin_izi_var(yanit.govde)))
 
     liste_yol = f'/api/v1/assignments/{odev_id}/submissions'

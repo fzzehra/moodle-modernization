@@ -116,9 +116,16 @@ public static class DependencyInjection
         // FakeEnrolmentQuery ile karşılanması gibi. ADV'nin gerçek servisi bağlanınca bu üç kayıt ona
         // yönlendirilecektir; tüketiciler (PlanRecommendationService) zaten arayüze bağlıdır.
         services.AddScoped<ICourseCatalogQuery>(sp => sp.GetRequiredService<CrsService>());
-        services.AddScoped<IPrerequisiteQuery, FakePrerequisiteQuery>();
-        services.AddScoped<ICapacityQuery, FakeCapacityQuery>();
-        services.AddScoped<IAdvisorAssignmentQuery, FakeAdvisorAssignmentQuery>();
+        // Zehra/Sinem'in K4 görüşü (05.12.2026): ADV'nin gerçek sınıfı yokken bu üç kayıt koşulsuz Fake'ti;
+        // bu da üretimde (useDevelopmentFakes=false) PLAN'ın gerçek kullanıcılara sahte veri sunması
+        // demekti. Diğer Fake/gerçek çiftleriyle (ICurrentUser, IAccessPolicy, IFileService) aynı desene
+        // getirildi: üretimde ADV'nin gerçek servisi bağlanana kadar PLAN açıkça başarısız olur.
+        services.AddScoped<IPrerequisiteQuery>(sp => useDevelopmentFakes(sp) ? new FakePrerequisiteQuery()
+            : throw new InvalidOperationException("ADV'nin gerçek IPrerequisiteQuery'si henüz yok; üretimde PLAN kullanılamaz."));
+        services.AddScoped<ICapacityQuery>(sp => useDevelopmentFakes(sp) ? new FakeCapacityQuery()
+            : throw new InvalidOperationException("ADV'nin gerçek ICapacityQuery'si henüz yok; üretimde PLAN kullanılamaz."));
+        services.AddScoped<IAdvisorAssignmentQuery>(sp => useDevelopmentFakes(sp) ? new FakeAdvisorAssignmentQuery()
+            : throw new InvalidOperationException("ADV'nin gerçek IAdvisorAssignmentQuery'si henüz yok; üretimde PLAN kullanılamaz."));
         // CRS-FR-11 / CRS-NFR-06: Crs:BackgroundDeletion:Enabled (varsayılan false) / PollIntervalMilliseconds / MaxAttempts.
         services.AddSingleton(sp => CrsBackgroundDeletionOptions.FromConfiguration(sp.GetRequiredService<IConfiguration>()));
         services.AddScoped<CrsCourseDeletionJobs>();

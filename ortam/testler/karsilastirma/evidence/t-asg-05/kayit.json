@@ -1,6 +1,6 @@
 {
  "ortam": {
-  "zaman_utc": "2026-12-05T19:01:42+00:00",
+  "zaman_utc": "2026-12-05T20:16:24+00:00",
   "moodle": {
    "url": "http://localhost:8000",
    "revizyon": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
@@ -12,11 +12,11 @@
   },
   "yeni": {
    "url": "http://localhost:8080",
-   "depo_head": "558a2ff0b6f8bcd0d652b36177fa0bc4fd9edb35",
+   "depo_head": "87d98bb0d9b39ce6279da82e9cff7526223fefeb",
    "çalışma_ağacı": "kirli",
    "imaj": "sha256:b3fe6b5840083299d07ceda405992c655881f83be2eaf457668f187431b0d40a",
    "imaj_oluşturulma": "2026-12-05T18:45:52.800527837Z",
-   "imaj_kaynağı": "imaj bu koşuda HEAD'den derlendi (beyan)"
+   "imaj_kaynağı": "imaj kaynağı doğrulanmadı"
   }
  },
  "senaryolar": [
@@ -44,7 +44,26 @@
      "değişmedi": null,
      "korunan_içerik_döndü": null,
      "yığın_izi": null,
-     "zaman_utc": "2026-12-05T19:01:37+00:00"
+     "zaman_utc": "2026-12-05T20:16:19+00:00"
+    },
+    {
+     "senaryo": "T-ASG-05",
+     "sistem": "moodle",
+     "tür": "doğrulama",
+     "kullanıcı": "ogretmen1",
+     "işlem": "SQL: Öğrenci 2 teslim durumu ve metin uzunluğu",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": "durum=submitted, uzunluk=22",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T20:16:19+00:00"
     },
     {
      "senaryo": "T-ASG-05",
@@ -63,7 +82,7 @@
      "değişmedi": null,
      "korunan_içerik_döndü": false,
      "yığın_izi": true,
-     "zaman_utc": "2026-12-05T19:01:41+00:00"
+     "zaman_utc": "2026-12-05T20:16:23+00:00"
     },
     {
      "senaryo": "T-ASG-05",
@@ -82,10 +101,29 @@
      "değişmedi": null,
      "korunan_içerik_döndü": false,
      "yığın_izi": true,
-     "zaman_utc": "2026-12-05T19:01:42+00:00"
+     "zaman_utc": "2026-12-05T20:16:24+00:00"
     }
    ],
    "yeni": [
+    {
+     "senaryo": "T-ASG-05",
+     "sistem": "yeni",
+     "tür": "doğrulama",
+     "kullanıcı": "ogretmen1",
+     "işlem": "GET /api/v1/assignments/1/submissions/2 (pozitif kontrol: öğretmen okur)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T20:16:24+00:00"
+    },
     {
      "senaryo": "T-ASG-05",
      "sistem": "yeni",
@@ -103,7 +141,7 @@
      "değişmedi": null,
      "korunan_içerik_döndü": false,
      "yığın_izi": false,
-     "zaman_utc": "2026-12-05T19:01:42+00:00"
+     "zaman_utc": "2026-12-05T20:16:24+00:00"
     },
     {
      "senaryo": "T-ASG-05",
@@ -122,7 +160,7 @@
      "değişmedi": null,
      "korunan_içerik_döndü": false,
      "yığın_izi": false,
-     "zaman_utc": "2026-12-05T19:01:42+00:00"
+     "zaman_utc": "2026-12-05T20:16:24+00:00"
     }
    ],
    "notlar": [],

@@ -1,0 +1,657 @@
+{
+ "ortam": {
+  "zaman_utc": "2026-12-05T18:58:45+00:00",
+  "moodle": {
+   "url": "http://localhost:8188",
+   "revizyon": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+   "debug": {
+    "m_config": "debug=0 debugdisplay=0",
+    "config_php": "$CFG->debug = (E_ALL); // DEBUG_DEVELOPER | $CFG->debugdisplay = 1; | $CFG->debug = 0; | $CFG->debugdisplay = 0;",
+    "geçerli": "config.php"
+   }
+  },
+  "yeni": {
+   "url": "http://localhost:8189",
+   "depo_head": "8f2502322bfa473f168e70599eefdefa12e7bc20",
+   "çalışma_ağacı": "kirli",
+   "imaj": "sha256:e80f7bde21e859589579f37eddfa04237ba607780af45d72c65a58564eee5843",
+   "imaj_oluşturulma": "2026-12-05T18:30:49.024544745Z",
+   "imaj_kaynağı": "imaj bu koşuda HEAD'den derlendi (beyan)"
+  }
+ },
+ "senaryolar": [
+  {
+   "kimlik": "T-GRD-01",
+   "gereksinim": "GRD-FR-01, GRD-BR-01",
+   "sınıf": "K",
+   "başlangıç": "Ortak örnek veri; SENG101 Ödev 1. `ogrenci5` notlandırılmamış; `ogrenci1` 85 (kilitlenir), `ogrenci2` 72 (elle değiştirilir), `ogrenci3` 90. Moodle izole kopyada çalışır.",
+   "beklenen": "100 doğru denemede kaydolur, yeniden açılan ekranda ve öğrenci raporunda görünür. 88 aktarımında kilitli 85 ve elle değiştirilmiş 72 korunur, korumasız not 88 olur.",
+   "moodle": [
+    {
+     "senaryo": "T-GRD-01",
+     "sistem": "moodle",
+     "tür": "hazırlık",
+     "kullanıcı": "ogretmen1",
+     "işlem": "SENG101 Ödev 1 başlangıç durumu (SELECT)",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": {
+      "Öğrenci 5": {
+       "ödev": "—",
+       "nihai": "—",
+       "ham": "—",
+       "kilitli": false,
+       "elle": false,
+       "gizli": false
+      },
+      "Öğrenci 1": {
+       "ödev": "85",
+       "nihai": "85",
+       "ham": "85",
+       "kilitli": false,
+       "elle": false,
+       "gizli": false
+      },
+      "Öğrenci 2": {
+       "ödev": "72",
+       "nihai": "72",
+       "ham": "72",
+       "kilitli": false,
+       "elle": false,
+       "gizli": false
+      },
+      "Öğrenci 3": {
+       "ödev": "90",
+       "nihai": "90",
+       "ham": "90",
+       "kilitli": false,
+       "elle": false,
+       "gizli": false
+      }
+     },
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:50:10+00:00"
+    },
+    {
+     "senaryo": "T-GRD-01",
+     "sistem": "moodle",
+     "tür": "değer",
+     "kullanıcı": "ogretmen1",
+     "işlem": "ogrenci5 için 100 kaydet ve formu yeniden aç",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": null,
+     "mesaj": "kabul; — → 100; yeniden açılan form 100, defter 100",
+     "hata_kodu": null,
+     "önce": "—",
+     "sonra": {
+      "değer": "100",
+      "kabul_beklenir": true,
+      "kabul_edildi": true,
+      "beklenen": "100",
+      "uydu": true
+     },
+     "değişmedi": false,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:50:30+00:00"
+    },
+    {
+     "senaryo": "T-GRD-01",
+     "sistem": "moodle",
+     "tür": "değer",
+     "kullanıcı": "ogrenci5",
+     "işlem": "öğrenci kullanıcı raporu",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": null,
+     "mesaj": "SENG101 Ödev 1 satırı: 100.00",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "uydu": true
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:51:11+00:00"
+    },
+    {
+     "senaryo": "T-GRD-01",
+     "sistem": "moodle",
+     "tür": "değer",
+     "kullanıcı": "ogretmen1",
+     "işlem": "puan–teslim deneme eşleşmesi (SELECT)",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": "değerlendirme denemesi 0, teslim denemesi 0, puan 100",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "uydu": true
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:51:13+00:00"
+    },
+    {
+     "senaryo": "T-GRD-01",
+     "sistem": "moodle",
+     "tür": "hazırlık",
+     "kullanıcı": "ogretmen1",
+     "işlem": "kilit ve elle değiştirme kuruldu (SELECT)",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "Öğrenci 1": {
+       "ödev": "85",
+       "nihai": "85",
+       "ham": "85",
+       "kilitli": true,
+       "elle": false,
+       "gizli": false
+      },
+      "Öğrenci 2": {
+       "ödev": "72",
+       "nihai": "72",
+       "ham": "72",
+       "kilitli": false,
+       "elle": true,
+       "gizli": false
+      },
+      "Öğrenci 3": {
+       "ödev": "90",
+       "nihai": "90",
+       "ham": "90",
+       "kilitli": false,
+       "elle": false,
+       "gizli": false
+      }
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:51:42+00:00"
+    },
+    {
+     "senaryo": "T-GRD-01",
+     "sistem": "moodle",
+     "tür": "değer",
+     "kullanıcı": "ogretmen1",
+     "işlem": "ogrenci1 (kilitli) için 88 gönder",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": null,
+     "mesaj": "ret; 85 → 85; form öncesi puan alanı: kilitli (puan alanı yok); defter 85, ödev 85",
+     "hata_kodu": null,
+     "önce": "85",
+     "sonra": {
+      "değer": "85",
+      "kabul_beklenir": false,
+      "kabul_edildi": false,
+      "beklenen": "—",
+      "uydu": true
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:51:52+00:00"
+    },
+    {
+     "senaryo": "T-GRD-01",
+     "sistem": "moodle",
+     "tür": "değer",
+     "kullanıcı": "ogretmen1",
+     "işlem": "ogrenci2 (elle) için 88 gönder",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": null,
+     "mesaj": "ret; 72 → 72; form öncesi puan alanı: kilitli (puan alanı yok); defter 72, ödev 72",
+     "hata_kodu": null,
+     "önce": "72",
+     "sonra": {
+      "değer": "72",
+      "kabul_beklenir": false,
+      "kabul_edildi": false,
+      "beklenen": "—",
+      "uydu": true
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:52:02+00:00"
+    },
+    {
+     "senaryo": "T-GRD-01",
+     "sistem": "moodle",
+     "tür": "değer",
+     "kullanıcı": "ogretmen1",
+     "işlem": "ogrenci3 (korumasız) için 88 gönder",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": null,
+     "mesaj": "kabul; 90 → 88; form öncesi puan alanı: 90; defter 88, ödev 88",
+     "hata_kodu": null,
+     "önce": "90",
+     "sonra": {
+      "değer": "88",
+      "kabul_beklenir": true,
+      "kabul_edildi": true,
+      "beklenen": "88",
+      "uydu": true
+     },
+     "değişmedi": false,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:52:13+00:00"
+    },
+    {
+     "senaryo": "T-GRD-01",
+     "sistem": "moodle",
+     "tür": "geri alma",
+     "kullanıcı": "ogretmen1",
+     "işlem": "puanlar, kilit ve elle değiştirme özgün duruma döndü",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": {
+      "Öğrenci 5": {
+       "ödev": "—",
+       "nihai": "—",
+       "ham": "—",
+       "kilitli": false,
+       "elle": false,
+       "gizli": false
+      },
+      "Öğrenci 1": {
+       "ödev": "85",
+       "nihai": "85",
+       "ham": "85",
+       "kilitli": false,
+       "elle": false,
+       "gizli": false
+      },
+      "Öğrenci 2": {
+       "ödev": "72",
+       "nihai": "72",
+       "ham": "72",
+       "kilitli": false,
+       "elle": false,
+       "gizli": false
+      },
+      "Öğrenci 3": {
+       "ödev": "90",
+       "nihai": "90",
+       "ham": "90",
+       "kilitli": false,
+       "elle": false,
+       "gizli": false
+      }
+     },
+     "sonra": {
+      "Öğrenci 5": {
+       "ödev": "—",
+       "nihai": "—",
+       "ham": "—",
+       "kilitli": false,
+       "elle": false,
+       "gizli": false
+      },
+      "Öğrenci 1": {
+       "ödev": "85",
+       "nihai": "85",
+       "ham": "85",
+       "kilitli": false,
+       "elle": false,
+       "gizli": false
+      },
+      "Öğrenci 2": {
+       "ödev": "72",
+       "nihai": "72",
+       "ham": "72",
+       "kilitli": false,
+       "elle": false,
+       "gizli": false
+      },
+      "Öğrenci 3": {
+       "ödev": "90",
+       "nihai": "90",
+       "ham": "90",
+       "kilitli": false,
+       "elle": false,
+       "gizli": false
+      }
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:53:05+00:00"
+    }
+   ],
+   "yeni": [
+    {
+     "senaryo": "T-GRD-01",
+     "sistem": "yeni",
+     "tür": "hazırlık",
+     "kullanıcı": "ogretmen1",
+     "işlem": "SENG101 Ödev 1 deneme 0 başlangıç puanları (GET)",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": {
+      "ogrenci5": "—",
+      "ogrenci1": "—",
+      "ogrenci2": "—",
+      "ogrenci3": "—"
+     },
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:53:46+00:00"
+    },
+    {
+     "senaryo": "T-GRD-01",
+     "sistem": "yeni",
+     "tür": "değer",
+     "kullanıcı": "ogretmen1",
+     "işlem": "ogrenci5 için 100 kaydet ve ekranı yeniden oku",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": null,
+     "mesaj": "kabul; — → 100; kaydedildi; yeniden okunan 100, defter 100",
+     "hata_kodu": null,
+     "önce": "—",
+     "sonra": {
+      "değer": "100",
+      "kabul_beklenir": true,
+      "kabul_edildi": true,
+      "beklenen": "100",
+      "uydu": true
+     },
+     "değişmedi": false,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:53:54+00:00"
+    },
+    {
+     "senaryo": "T-GRD-01",
+     "sistem": "yeni",
+     "tür": "değer",
+     "kullanıcı": "ogrenci5",
+     "işlem": "GET …/my-grades",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": null,
+     "mesaj": "SENG101 Ödev 1 satırı: 100",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "uydu": true
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:54:00+00:00"
+    },
+    {
+     "senaryo": "T-GRD-01",
+     "sistem": "yeni",
+     "tür": "değer",
+     "kullanıcı": "ogretmen1",
+     "işlem": "puan–deneme eşleşmesi (test veritabanı)",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": "değerlendirme satırları (deneme|puan): 0|100.00000; istek denemesi 0",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "uydu": true
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:54:01+00:00"
+    },
+    {
+     "senaryo": "T-GRD-01",
+     "sistem": "yeni",
+     "tür": "hazırlık",
+     "kullanıcı": "ogretmen1",
+     "işlem": "85/72/90 API ile yazıldı; kilit ve elle değiştirme test veritabanında kuruldu",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "ogrenci1": {
+       "nihai": "85",
+       "kilitli": true,
+       "elle": false,
+       "gizli": false,
+       "kalem_gizli": false,
+       "kalem_kilitli": false
+      },
+      "ogrenci2": {
+       "nihai": "72",
+       "kilitli": false,
+       "elle": true,
+       "gizli": false,
+       "kalem_gizli": false,
+       "kalem_kilitli": false
+      },
+      "ogrenci3": {
+       "nihai": "90",
+       "kilitli": false,
+       "elle": false,
+       "gizli": false,
+       "kalem_gizli": false,
+       "kalem_kilitli": false
+      }
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:54:18+00:00"
+    },
+    {
+     "senaryo": "T-GRD-01",
+     "sistem": "yeni",
+     "tür": "değer",
+     "kullanıcı": "ogretmen1",
+     "işlem": "ogrenci1 (kilitli) için 88 gönder",
+     "http": 409,
+     "yönlendirme": null,
+     "son_http": 409,
+     "son_url": null,
+     "mesaj": "ret; 85 → 85; Not defterindeki not kilitli; puan değiştirilemez.; defter 85",
+     "hata_kodu": "grade_locked",
+     "önce": "85",
+     "sonra": {
+      "değer": "85",
+      "kabul_beklenir": false,
+      "kabul_edildi": false,
+      "beklenen": "—",
+      "uydu": true
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:54:23+00:00"
+    },
+    {
+     "senaryo": "T-GRD-01",
+     "sistem": "yeni",
+     "tür": "değer",
+     "kullanıcı": "ogretmen1",
+     "işlem": "ogrenci2 (elle) için 88 gönder",
+     "http": 409,
+     "yönlendirme": null,
+     "son_http": 409,
+     "son_url": null,
+     "mesaj": "ret; 72 → 72; Not defterindeki not elle değiştirilmiş; puan aktarılamaz.; defter 72",
+     "hata_kodu": "grade_overridden",
+     "önce": "72",
+     "sonra": {
+      "değer": "72",
+      "kabul_beklenir": false,
+      "kabul_edildi": false,
+      "beklenen": "—",
+      "uydu": true
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:54:29+00:00"
+    },
+    {
+     "senaryo": "T-GRD-01",
+     "sistem": "yeni",
+     "tür": "değer",
+     "kullanıcı": "ogretmen1",
+     "işlem": "ogrenci3 (korumasız) için 88 gönder",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": null,
+     "mesaj": "kabul; 90 → 88; kaydedildi; defter 88",
+     "hata_kodu": null,
+     "önce": "90",
+     "sonra": {
+      "değer": "88",
+      "kabul_beklenir": true,
+      "kabul_edildi": true,
+      "beklenen": "88",
+      "uydu": true
+     },
+     "değişmedi": false,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:54:34+00:00"
+    },
+    {
+     "senaryo": "T-GRD-01",
+     "sistem": "yeni",
+     "tür": "geri alma",
+     "kullanıcı": "ogretmen1",
+     "işlem": "puanlar ve bayraklar özgün duruma döndü",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": {
+      "puan": {
+       "ogrenci5": "—",
+       "ogrenci1": "—",
+       "ogrenci2": "—",
+       "ogrenci3": "—"
+      },
+      "defter": {
+       "ogrenci5": {
+        "nihai": "—",
+        "kilitli": false,
+        "elle": false,
+        "gizli": false
+       },
+       "ogrenci1": {
+        "nihai": "—",
+        "kilitli": false,
+        "elle": false,
+        "gizli": false
+       },
+       "ogrenci2": {
+        "nihai": "—",
+        "kilitli": false,
+        "elle": false,
+        "gizli": false
+       },
+       "ogrenci3": {
+        "nihai": "—",
+        "kilitli": false,
+        "elle": false,
+        "gizli": false
+       }
+      }
+     },
+     "sonra": {
+      "puan": {
+       "ogrenci5": "—",
+       "ogrenci1": "—",
+       "ogrenci2": "—",
+       "ogrenci3": "—"
+      },
+      "defter": {
+       "ogrenci5": {
+        "nihai": "—",
+        "kilitli": false,
+        "elle": false,
+        "gizli": false
+       },
+       "ogrenci1": {
+        "nihai": "—",
+        "kilitli": false,
+        "elle": false,
+        "gizli": false
+       },
+       "ogrenci2": {
+        "nihai": "—",
+        "kilitli": false,
+        "elle": false,
+        "gizli": false
+       },
+       "ogrenci3": {
+        "nihai": "—",
+        "kilitli": false,
+        "elle": false,
+        "gizli": false
+       }
+      }
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:55:03+00:00"
+    }
+   ],
+   "notlar": [],
+   "durum": "Aynı",
+   "açıklama": "İki sistemde de tüm kontroller beklenene uydu; ret biçimi ürün sözleşmesine göre farklı.",
+   "beklenen_durum": "Aynı"
+  }
+ ]
+}

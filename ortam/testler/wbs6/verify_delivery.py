@@ -14,7 +14,7 @@ assert (BASE/'evidence/TABLES.md').read_text()=='\n'.join(a['lines'])+'\n'
 manifest=json.loads((BASE/'inventory.json').read_text())['files']
 evidence=[row for row in manifest if '/evidence/' in row['path']]
 for row in evidence:assert hashlib.sha256((ROOT/row['path']).read_bytes()).hexdigest()==row['sha256'],row['path']
-def main_file(path):return subprocess.check_output(['git','show','10d1b1994bf9e39a8ff3ce59ac5036d062e3afee:'+path],cwd=ROOT,text=True)
+def main_file(path):return subprocess.check_output(['git','show','8f2502322bfa473f168e70599eefdefa12e7bc20:'+path],cwd=ROOT,text=True)
 main=main_file('docs/WBS-6-kalite-olcumu.md');now=(ROOT/'docs/WBS-6-kalite-olcumu.md').read_text()
 assert main.split('## 2. Performans:')[0]==now.split('## 2. Performans:')[0]
 assert main[main.index('## 3. Kullanım'):]==now[now.index('## 3. Kullanım'):]

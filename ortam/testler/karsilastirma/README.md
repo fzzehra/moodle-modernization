@@ -56,6 +56,7 @@ python -I -m unittest discover -s ortam/testler/karsilastirma -t ortam/testler/k
 - Her deneme bir `Gozlem` kaydıdır: `senaryo, sistem, tür, kullanıcı, işlem, http, yönlendirme, son_http, son_url, mesaj, hata_kodu, önce, sonra, değişmedi, korunan_içerik_döndü, yığın_izi, zaman_utc`.
 - Ortam bloğu Moodle revizyonunu ve geçerli debug ayarını (`config.php`'deki değer `m_config`'i geçersiz kılar), yeni sistemin depo HEAD'ini, çalışma ağacı durumunu ve imaj kimliğini kaydeder.
 - Durumlar WBS-5 §1 ile aynıdır: **Aynı**, **Düzeldi**, **Fark**, **Bekliyor**. Yetkisiz işlem senaryoları ortak `ret_karari` fonksiyonunu kullanır: iki sistem de reddetmeli, korunan içerik dönmemeli, veri değişmemelidir. Yeni sistemde yalnızca `forbidden` ve `not_authenticated` hata kodları ret sayılır; `password_change_required`, `invalid_csrf`, `auth_not_ready` gibi kodlar "Bekliyor" verir.
+- İzinli okuma senaryoları (`tür: "okuma"`, ör. T-GRD-03) gözlenen içeriği `mesaj` ve `sonra` alanlarında özetler; tablo hücresinde `mesaj` gösterilir ve senaryo kendi karar fonksiyonunu verir.
 - `yığın_izi` K3 için ayrı kaydedilir, yetki kararına girmez. Yerel moodle-docker kurulumu `config.php`'de DEBUG_DEVELOPER ile çalıştığı için Moodle izin hatalarını yığın iziyle (HTTP 500) gösterebilir.
 
 ## Senaryo ekleme
@@ -67,4 +68,4 @@ python -I -m unittest discover -s ortam/testler/karsilastirma -t ortam/testler/k
 
 ## Kanıtlar
 
-Ham çıktılar depo dışında kalır. Depoya yalnızca gizli bilgi içermediği kontrol edilmiş `kayit.json` ve `tablo.md`, `evidence/<test-kimliği>/` altına konur. Örnek: [T-AUTH-02](evidence/t-auth-02/tablo.md).
+Ham çıktılar depo dışında kalır. Depoya yalnızca gizli bilgi içermediği kontrol edilmiş `kayit.json` ve `tablo.md`, `evidence/<test-kimliği>/` altına konur. Örnek: [T-AUTH-02](evidence/t-auth-02/tablo.md), [T-GRD-03](evidence/t-grd-03/tablo.md), [T-GRD-05](evidence/t-grd-05/tablo.md).

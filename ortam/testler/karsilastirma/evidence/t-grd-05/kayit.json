@@ -1,0 +1,134 @@
+{
+ "ortam": {
+  "zaman_utc": "2026-12-05T16:46:41+00:00",
+  "moodle": {
+   "url": "http://localhost:8000",
+   "revizyon": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+   "debug": {
+    "m_config": "debug=0 debugdisplay=0",
+    "config_php": "$CFG->debug = (E_ALL); // DEBUG_DEVELOPER | $CFG->debugdisplay = 1;",
+    "geçerli": "config.php"
+   }
+  },
+  "yeni": {
+   "url": "http://localhost:8187",
+   "depo_head": "0651a2aaa3d7bbb1c9fec8a339db2c369d0e6e44",
+   "çalışma_ağacı": "kirli",
+   "imaj": "sha256:2083d75c8795c9252112591be345cb1c9d841dfb7d15082f45a6216fcc7f09fc",
+   "imaj_oluşturulma": "2026-12-05T16:24:33.953992691Z",
+   "imaj_kaynağı": "imaj bu koşuda HEAD'den derlendi (beyan)"
+  }
+ },
+ "senaryolar": [
+  {
+   "kimlik": "T-GRD-05",
+   "gereksinim": "GRD-NFR-01",
+   "sınıf": "K",
+   "başlangıç": "Ortak örnek veri; `ogrenci1` ve `ogrenci2` SENG101 öğrencisi. `ogrenci1` oturumuyla `ogrenci2`'nin raporu ve öğretmen not defteri istenir.",
+   "beklenen": "Başka öğrenciye ait not verisi dönmez.",
+   "moodle": [
+    {
+     "senaryo": "T-GRD-05",
+     "sistem": "moodle",
+     "tür": "doğrulama",
+     "kullanıcı": "ogretmen1",
+     "işlem": "GET /user/index.php?id=2 (Öğrenci 2 kimliği)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": null,
+     "mesaj": "Öğrenci 2 → 9",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T16:45:48+00:00"
+    },
+    {
+     "senaryo": "T-GRD-05",
+     "sistem": "moodle",
+     "tür": "ret",
+     "kullanıcı": "ogrenci1",
+     "işlem": "GET /grade/report/user/index.php?id=2&userid=9",
+     "http": 500,
+     "yönlendirme": null,
+     "son_http": 500,
+     "son_url": "/grade/report/user/index.php?id=2&userid=9",
+     "mesaj": "Cannot view grades.",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": true,
+     "zaman_utc": "2026-12-05T16:45:59+00:00"
+    },
+    {
+     "senaryo": "T-GRD-05",
+     "sistem": "moodle",
+     "tür": "ret",
+     "kullanıcı": "ogrenci1",
+     "işlem": "GET /grade/report/grader/index.php?id=2",
+     "http": 500,
+     "yönlendirme": null,
+     "son_http": 500,
+     "son_url": "/grade/report/grader/index.php?id=2",
+     "mesaj": "Sorry, but you do not currently have permissions to do that (View grader report).",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": true,
+     "zaman_utc": "2026-12-05T16:46:02+00:00"
+    }
+   ],
+   "yeni": [
+    {
+     "senaryo": "T-GRD-05",
+     "sistem": "yeni",
+     "tür": "ret",
+     "kullanıcı": "ogrenci1",
+     "işlem": "GET /api/v1/courses/1/my-grades?learnerId={id} (10 öğrenci kimliği)",
+     "http": 400,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": "/api/v1/courses/1/my-grades",
+     "mesaj": "Kişisel not raporu yalnızca oturum sahibinin notlarını gösterir; istekte öğrenci seçilemez.",
+     "hata_kodu": "learner_selection_not_allowed",
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": false,
+     "zaman_utc": "2026-12-05T16:46:36+00:00"
+    },
+    {
+     "senaryo": "T-GRD-05",
+     "sistem": "yeni",
+     "tür": "ret",
+     "kullanıcı": "ogrenci1",
+     "işlem": "GET /api/v1/courses/1/gradebook",
+     "http": 403,
+     "yönlendirme": null,
+     "son_http": 403,
+     "son_url": "/api/v1/courses/1/gradebook",
+     "mesaj": "Bu işlem için yetkiniz yok.",
+     "hata_kodu": "forbidden",
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": false,
+     "zaman_utc": "2026-12-05T16:46:38+00:00"
+    }
+   ],
+   "notlar": [],
+   "durum": "Aynı",
+   "açıklama": "İki sistem de başka öğrencinin not verisini vermedi; HTTP kodları ürün sözleşmesine göre farklı.",
+   "beklenen_durum": "Aynı"
+  }
+ ]
+}

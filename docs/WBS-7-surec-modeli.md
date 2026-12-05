@@ -51,11 +51,33 @@ Projede kullanılan şablonlar (ör. [dönüşüm kaydı şablonu](donusum/_sabl
 
 ### 3.1 Şablonlar
 
-_Doldurulacak._
+Projede yedi şablon tutarlı biçimde tekrar kullanıldı. Her biri bir kere tanımlandı, sonra her modül kendi bölümünde aynı şekliyle doldurdu — başka bir modernizasyon projesine taşınırken de bu sıra önerilir: önce şablonu tanımla, sonra modüllere dağıt.
+
+| Şablon | Amaç | Tanımlandığı yer | Kullanıldığı yerler |
+| --- | --- | --- | --- |
+| Gereksinim yazımı | Her gereksinimi aynı yedi alanla (kimlik, sınıf, açıklama, kaynak, öncelik, kabul kriteri, test) tek ve test edilebilir yazmak | [WBS-1 §2.5](WBS-1-analiz.md) | Her modülün SRS'i ([WBS-1 §4](WBS-1-analiz.md)), [izlenebilirlik.md](izlenebilirlik.md) |
+| İzlenebilirlik matrisi sütunları | Gereksinimi eski koda, yeni koda ve teste bağlamak; ileri/geri izlenebilirliği tek tablodan okumak | [WBS-2 §5.1](WBS-2-tasarim.md) | [izlenebilirlik.md](izlenebilirlik.md), her modülün bir satır grubu |
+| YZ kullanım/kontrol/kayıt | Hangi adımda hangi modelin kullanıldığını, kimin onayladığını ve harcanan insan/YZ süresini aynı alanlarla kaydetmek | [WBS-2 §4.1–4.3](WBS-2-tasarim.md) | PR açıklamaları; modüllerin "Yapay zekâ ve efor kaydı" alt başlıkları (ör. [WBS-1 §8.5](WBS-1-analiz.md) örnek kayıt, [WBS-1 §5.9](WBS-1-analiz.md)) |
+| Dönüşüm kaydı (Eskide/Yolu/Yenide/Kanıt) | Hocanın "Siteyi nasıl yeniledik?" sorusunu özellik bazında zincirle yanıtlamak | [docs/donusum/_sablon.md](donusum/_sablon.md) | [AUTH.md](donusum/AUTH.md), [CRS.md](donusum/CRS.md), ASG kaydı |
+| WBS-5 karşılaştırma sonuç tablosu | Eski ve yeni sistemin aynı senaryodaki sonucunu (beklenen, gerçekleşen, kanıt, durum) yan yana yazmak | [WBS-5-karsilastirmali-test.md §1](WBS-5-karsilastirmali-test.md) | Her modülün WBS-5 bölümü (AUTH, GRD, ASG; CRS doldurulacak) |
+| Karşılaştırma senaryosu kod kalıbı | Yeni bir T-* senaryosunu (eski()/yeni()/karar() fonksiyonları, Gozlem/Senaryo veri sınıfları) hep aynı yapıda yazmak | [ortam/testler/karsilastirma/README.md "Senaryo ekleme"](../ortam/testler/karsilastirma/README.md) | `senaryolar/t_auth_*.py`, `t_grd_*.py`, `t_asg_*.py` (örnek: `t_auth_02.py` kopyalanarak `t_asg_02.py`, `t_asg_05.py` yazıldı) |
+| Süreç adımı tablosu | Her süreç adımını aynı altı sütunla (girdi, faaliyet, sorumlu, çıktı, geçiş kriteri) tanımlamak | Bu belgenin başı | [§1](WBS-7-surec-modeli.md) (ilk dört adım), [§2](WBS-7-surec-modeli.md) (son dört adım) |
+
+Bu belgenin kendisi de aynı ilkeyi uyguluyor: §1'in ilk dört adımı ile §2'nin son dört adımı aynı altı sütunlu tabloyu kullanıyor; adım adları ve kalıp §1 ve §2 sahipleri tarafından ortak belirlendi (bu belgenin girişinde belirtildiği gibi).
 
 ### 3.2 YZ kontrol noktaları
 
-_Doldurulacak._
+Temel model [WBS-2 §4.2](WBS-2-tasarim.md)'deki beş kontrol noktasıdır: kod özeti, gereksinim taslağı, üretilen kod, test senaryosu, dokümantasyon — her biri belirli bir kişi tarafından belirli bir kaynağa bakılarak onaylanır, hiçbiri atlanmadan `main`'e girilmez (ortak kural: PR zorunluluğu). Aşağıdaki tablo bu modeli, başka bir projeye taşınabilecek biçimde, her kontrol noktasının **neyi yakaladığını** somut örnekle birlikte özetler:
+
+| Kontrol noktası | Yakaladığı hata türü | Bu projeden örnek |
+| --- | --- | --- |
+| Kod özeti / iş akışı | YZ'nin okuduğunu iddia ettiği davranış kaynakta yok veya yanlış yorumlanmış | Moodle'ın parola özetini "muhtemelen bcrypt" diye varsaymak (`PASSWORD_DEFAULT` akıl yürütmesiyle); gerçek `moodle-docker` veritabanı sorgulanınca SHA-512 crypt (`$6$`) olduğu görüldü, kayıt ve kod buna göre düzeltildi ([AUTH.md](donusum/AUTH.md) §5) |
+| Gereksinim taslağı | Taslak, başka bir modülün yayımlanan sözleşmesiyle uyuşmuyor | PLAN'ın `IPrerequisiteQuery`/`ICapacityQuery` arayüzleri önce taslak olarak yazıldı, ADV'nin resmî sözleşme belgesi (`ADV-Ortak-Sozlesmeler-v3.md`) yayımlanınca imzalar ve dönüş tipleri ona göre yeniden yazıldı |
+| Üretilen kod | Davranış tek süreçte doğru ama gerçek veritabanıyla veya eşzamanlı çalışmada bozuluyor | FILE modülünde silme ve yükleme işlemlerinin aynı içerik özetine aynı anda yazması (`FileService.SoftDeleteAsync`); gerçek PostgreSQL ile çalışan `pg_advisory_xact_lock` tabanlı entegrasyon testiyle yakalandı ve düzeltildi |
+| Test senaryosu | Otomatik koşu, gerçek sistemde çalıştırılmadan "sonuç" sütununa yazılıyor | T-ASG-01/04 önce "Bekliyor" döndü (izole Moodle kopyası kurulana kadar); T-ASG-05'te ise senaryo gerçekten çalıştırılıp çıktısı okunduğunda, Moodle'ın iki farklı izin hatası biçimi kullandığı (tam cümle vs. kısa `error/nopermission` kodu) fark edildi — ilk koşu bu yüzden yanlışlıkla "Düzeldi" verdi, mesaj ayrıştırması düzeltilince "Aynı" çıktı |
+| Dokümantasyon | Bir belge güncellenirken bağlı belgeler (izlenebilirlik, WBS-5) tutarsız kalıyor | Her WBS-5 sonucu aynı commit'te hem `WBS-5-karsilastirmali-test.md`'ye hem `izlenebilirlik.md`'nin ilgili satırına işlendi; `git diff` ile başka modülün satırlarının değişmediği her birleştirmeden önce kontrol edildi |
+
+**Aktarılabilirlik notu:** Hiçbir kontrol noktası otomatikleştirilmedi — hepsi bir insanın kaynağı, testi veya gerçek sistemi kendi gözüyle kontrol etmesine dayanıyor. Bu, YZ'nin hızını değil doğruluğunu garanti eden kısımdır; başka bir projede de kontrol noktaları YZ aracından bağımsız (model veya sürüm değişse de) aynı kalmalıdır.
 
 ## 4. Karar ve kontrol listeleri, aktarılabilirlik (Aslı Ceren)
 

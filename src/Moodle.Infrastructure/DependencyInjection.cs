@@ -104,7 +104,7 @@ public static class DependencyInjection
         services.AddScoped<ISeedContributor, AuthSeedContributor>();
         services.AddScoped<ISeedContributor, ConfiguredSiteAdminSeedContributor>();   // AUTH örnek verisi: kullanıcılar ve sistem rolleri
 
-        services.AddDbContext<CrsDbContext>(options => options.UseNpgsql(CrsDatabaseConfiguration.ConnectionString));
+        services.AddDbContext<CrsDbContext>(CrsDatabaseConfiguration.Configure);
         services.AddScoped<CrsService>();
         services.AddScoped<ICourseDirectory>(sp => sp.GetRequiredService<CrsService>());
         services.AddScoped<IEnrolmentQuery>(sp => sp.GetRequiredService<CrsService>());

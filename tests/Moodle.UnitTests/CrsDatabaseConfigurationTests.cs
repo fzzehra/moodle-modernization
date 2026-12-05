@@ -1,4 +1,6 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Moodle.Infrastructure;
 using Moodle.Infrastructure.Courses;
 
 namespace Moodle.UnitTests;
@@ -54,6 +56,57 @@ public sealed class CrsDatabaseConfigurationTests : IDisposable
         Assert.Contains(variable, error.Message);
         Assert.DoesNotContain("invalid-marker", error.ToString());
         Assert.Null(error.InnerException);
+    }
+
+    [Theory]
+    [InlineData(ModuleConnection, SharedConnection, ModuleConnection)]
+    [InlineData("  ", SharedConnection, SharedConnection)]
+    public void Runtime_registration_uses_module_connection_before_shared_connection(
+        string? module, string? shared, string expected)
+    {
+        Configure(module, shared);
+
+        using var provider = new ServiceCollection().AddInfrastructure().BuildServiceProvider();
+        using var scope = provider.CreateScope();
+        Assert.Equal(expected, scope.ServiceProvider.GetRequiredService<CrsDbContext>().Database.GetConnectionString());
+    }
+
+    [Theory]
+    [InlineData(null, null, null)]
+    [InlineData("  ", "  ", null)]
+    [InlineData("invalid-marker", null, ModuleVariable)]
+    [InlineData(null, "Database=invalid-marker", SharedVariable)]
+    public async Task Runtime_context_is_created_without_valid_configuration_and_fails_when_a_connection_opens(
+        string? module, string? shared, string? invalidVariable)
+    {
+        Configure(module, shared);
+
+        using var provider = new ServiceCollection().AddInfrastructure().BuildServiceProvider();
+        using var scope = provider.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<CrsDbContext>();
+
+        var errors = new[]
+        {
+            Assert.Throws<InvalidOperationException>(() => db.Database.OpenConnection()),
+            await Assert.ThrowsAsync<InvalidOperationException>(() => db.Database.OpenConnectionAsync()),
+            Assert.Throws<InvalidOperationException>(() => db.Courses.Any()),
+            await Assert.ThrowsAsync<InvalidOperationException>(() => db.Courses.AnyAsync()),
+        };
+
+        foreach (var error in errors)
+        {
+            if (invalidVariable is null)
+            {
+                Assert.Contains(ModuleVariable, error.Message);
+                Assert.Contains(SharedVariable, error.Message);
+            }
+            else
+            {
+                Assert.Contains(invalidVariable, error.Message);
+            }
+            Assert.DoesNotContain("invalid-marker", error.ToString());
+            Assert.Null(error.InnerException);
+        }
     }
 
     public void Dispose() => Configure(_originalModule, _originalShared);

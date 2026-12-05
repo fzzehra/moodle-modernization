@@ -1,0 +1,24 @@
+{"time":"2026-12-02T15:50:50.017Z","ms":2511.459821,"ok":true,"account":"ogrenci1","error":null}
+{"time":"2026-12-02T15:50:50.465Z","ms":2958.604905,"ok":true,"account":"ogrenci4","error":null}
+{"time":"2026-12-02T15:50:50.872Z","ms":3366.075656,"ok":true,"account":"ogrenci2","error":null}
+{"time":"2026-12-02T15:50:50.973Z","ms":3466.5349509999996,"ok":false,"account":"ogrenci5","error":"unexpected old grade"}
+{"time":"2026-12-02T15:50:51.010Z","ms":3503.8563810000005,"ok":true,"account":"ogrenci3","error":null}
+{"time":"2026-12-02T15:50:53.366Z","ms":2348.2154929999997,"ok":true,"account":"ogrenci1","error":null}
+{"time":"2026-12-02T15:50:53.494Z","ms":2028.488609,"ok":true,"account":"ogrenci4","error":null}
+{"time":"2026-12-02T15:50:53.596Z","ms":1585.6298239999996,"ok":true,"account":"ogrenci3","error":null}
+{"time":"2026-12-02T15:50:53.696Z","ms":1722.858443,"ok":false,"account":"ogrenci5","error":"unexpected old grade"}
+{"time":"2026-12-02T15:50:54.297Z","ms":2424.803326,"ok":true,"account":"ogrenci2","error":null}
+{"time":"2026-12-02T15:50:56.874Z","ms":2380.2034379999996,"ok":true,"account":"ogrenci4","error":null}
+{"time":"2026-12-02T15:50:57.172Z","ms":2472.046918000001,"ok":false,"account":"ogrenci5","error":"unexpected old grade"}
+{"time":"2026-12-02T15:50:57.173Z","ms":2575.5700909999996,"ok":true,"account":"ogrenci3","error":null}
+{"time":"2026-12-02T15:50:57.384Z","ms":2085.790036999999,"ok":true,"account":"ogrenci2","error":null}
+{"time":"2026-12-02T15:50:57.462Z","ms":3096.066551000001,"ok":true,"account":"ogrenci1","error":null}
+{"time":"2026-12-02T15:50:59.524Z","ms":1140.921296999999,"ok":true,"account":"ogrenci2","error":null}
+{"time":"2026-12-02T15:50:59.771Z","ms":1895.3615420000006,"ok":true,"account":"ogrenci4","error":null}
+{"time":"2026-12-02T15:50:59.979Z","ms":1806.5116909999997,"ok":false,"account":"ogrenci5","error":"unexpected old grade"}
+{"time":"2026-12-02T15:51:01.482Z","ms":3309.1865099999995,"ok":true,"account":"ogrenci3","error":null}
+{"time":"2026-12-02T15:51:01.621Z","ms":3159.0756610000008,"ok":true,"account":"ogrenci1","error":null}
+{"time":"2026-12-02T15:51:01.959Z","ms":1434.2824960000016,"ok":true,"account":"ogrenci2","error":null}
+{"time":"2026-12-02T15:51:02.574Z","ms":1595.4529719999991,"ok":false,"account":"ogrenci5","error":"unexpected old grade"}
+{"time":"2026-12-02T15:51:02.832Z","ms":2061.3771240000005,"ok":true,"account":"ogrenci4","error":null}
+{"time":"2026-12-02T15:51:03.678Z","ms":1195.6510879999987,"ok":true,"account":"ogrenci3","error":null}

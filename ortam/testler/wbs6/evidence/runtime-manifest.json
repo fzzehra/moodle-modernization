@@ -1,0 +1,102 @@
+{
+  "docker": {
+    "NCPU": 8,
+    "MemTotal": 8222568448,
+    "ServerVersion": "29.9.3",
+    "OperatingSystem": "Docker Desktop",
+    "KernelVersion": "6.18.58.1-microsoft-standard-WSL2"
+  },
+  "containers": {
+    "wbs6-old": {
+      "image_id": "sha256:1db7b6ed013fcb5268095b5e28c410ba9117d38d9b6a324c100c48fcbe69745e",
+      "image_digests": [
+        "moodlehq/moodle-php-apache@sha256:1db7b6ed013fcb5268095b5e28c410ba9117d38d9b6a324c100c48fcbe69745e"
+      ],
+      "cpu_nanocpus": 4000000000,
+      "memory_bytes": 2147483648,
+      "memory_swap_bytes": 4294967296,
+      "shm_bytes": 67108864,
+      "settings": {},
+      "state": {
+        "OOMKilled": false,
+        "ExitCode": 0,
+        "Running": false
+      }
+    },
+    "wbs6-old-db": {
+      "image_id": "sha256:0d938e975177bef9f1f61f3f9dbcf2e0aa0a139568f66d3415ed8892eb97f6ac",
+      "image_digests": [
+        "postgres@sha256:0d938e975177bef9f1f61f3f9dbcf2e0aa0a139568f66d3415ed8892eb97f6ac"
+      ],
+      "cpu_nanocpus": 2000000000,
+      "memory_bytes": 1073741824,
+      "memory_swap_bytes": 2147483648,
+      "shm_bytes": 67108864,
+      "settings": {},
+      "state": {
+        "OOMKilled": false,
+        "ExitCode": 0,
+        "Running": false
+      }
+    },
+    "wbs6-new": {
+      "image_id": "sha256:8db1d18132be104efb6f3d5584c8971c9b4874e84ff06fc07267116fa57202ac",
+      "image_digests": [
+        "wbs6-modern@sha256:8db1d18132be104efb6f3d5584c8971c9b4874e84ff06fc07267116fa57202ac"
+      ],
+      "cpu_nanocpus": 4000000000,
+      "memory_bytes": 2147483648,
+      "memory_swap_bytes": 4294967296,
+      "shm_bytes": 67108864,
+      "settings": {
+        "SEED_SAMPLE_DATA": "false",
+        "Database__Initialize": "true",
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Files__CleanupEnabled": "false"
+      },
+      "state": {
+        "OOMKilled": false,
+        "ExitCode": 0,
+        "Running": false
+      }
+    },
+    "wbs6-new-db": {
+      "image_id": "sha256:0d938e975177bef9f1f61f3f9dbcf2e0aa0a139568f66d3415ed8892eb97f6ac",
+      "image_digests": [
+        "postgres@sha256:0d938e975177bef9f1f61f3f9dbcf2e0aa0a139568f66d3415ed8892eb97f6ac"
+      ],
+      "cpu_nanocpus": 2000000000,
+      "memory_bytes": 1073741824,
+      "memory_swap_bytes": 2147483648,
+      "shm_bytes": 67108864,
+      "settings": {},
+      "state": {
+        "OOMKilled": false,
+        "ExitCode": 0,
+        "Running": false
+      }
+    }
+  },
+  "scripts": {
+    "preflight.py": "8cd33ee6db41078ac9c6cb84133105999e0bf47b21c98d66896c2e6e30945e6e",
+    "manifest.py": "5d09e159432cffc222c75931dbb9d34a24de8d8418363f30c63fb956442e94e4",
+    "audit.py": "b1d90f0dbbb174fd4be2b2a82d6940f4ef6b819a2d065145fc30215bdc7d43c2",
+    "setup.py": "a13f4a4ee3ceb75773fbb825709f7d508080fd65dec73067dbf7471a5f13011c",
+    "summarize.py": "007ea32818f6c53bbd93cf47f3e4c8cc35d96d676f104982f536efdc94782c33",
+    "verify.py": "3274f05c3b1c421a2ac9e2690d41456521fec5035f18eb24e5475a862b304ff0",
+    "freeze.py": "a6ac2b11e55d75700190dd6b183c74ca82823710024c7cc749041600b8560c80",
+    "browser.cjs": "d7014680621ddd54c950e1e3aaafdde59e47e3593f0496ddfd5f4a670243ca24",
+    "run.py": "eda1557d402b2693521ae120b9c3679c3da940c86f23604cbe8921e61f88d85e",
+    "html.js": "c8d5a45908d752154e68f3f4d00c3e3f1e5f373e6b20fa0ec5bea53561fef585"
+  },
+  "generator": {
+    "image_id": "sha256:f1e7e01021efd65dd1a2c56064be399f3e4de00fd021ac561325f2bfbb2b837a",
+    "image_digests": [
+      "mcr.microsoft.com/playwright@sha256:f1e7e01021efd65dd1a2c56064be399f3e4de00fd021ac561325f2bfbb2b837a"
+    ],
+    "cpu_nanocpus": 2000000000,
+    "memory_bytes": 3221225472,
+    "shm_bytes": 1073741824
+  },
+  "k6": "k6 v2.4.0 (commit/dd9395906d, go1.26.11, linux/amd64)"
+}

@@ -1,0 +1,24 @@
+{
+  "metric": "browser_data_ready_ms",
+  "system": "old",
+  "target": "course",
+  "vus": 1,
+  "duration": 3,
+  "started_at": "2026-12-02T14:44:36.491Z",
+  "ended_at": "2026-12-02T14:44:53.423Z",
+  "requests": 1,
+  "mean_ms": 15930.863525,
+  "median_ms": 15930.863525,
+  "p95_ms": 15930.863525,
+  "rps": 0.3333333333333333,
+  "error_pct": 100,
+  "errors": [
+    {
+      "time": "2026-12-02T14:44:52.421Z",
+      "ms": 15930.863525,
+      "ok": false,
+      "account": "ogrenci1",
+      "error": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#region-main').getByText('SENG101 Ödev 1').first() to be visible\n    34 × locator resolved to hidden <"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"time":"2026-12-02T14:44:52.421Z","ms":15930.863525,"ok":false,"account":"ogrenci1","error":"locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#region-main').getByText('SENG101 Ödev 1').first() to be visible\n    34 × locator resolved to hidden <"}

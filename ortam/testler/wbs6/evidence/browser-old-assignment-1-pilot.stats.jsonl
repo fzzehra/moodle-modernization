@@ -1,0 +1,3 @@
+{"BlockIO": "3.62MB / 36.9kB", "CPUPerc": "374.66%", "Container": "wbs6-old", "ID": "2a2c9f8046ab", "MemPerc": "6.01%", "MemUsage": "123.1MiB / 2GiB", "Name": "wbs6-old", "NetIO": "970kB / 6.76MB", "PIDs": "14", "time": "2026-12-02T14:44:58.534605+00:00"}
+{"BlockIO": "0B / 225kB", "CPUPerc": "8.69%", "Container": "wbs6-old-db", "ID": "27f52b050f8d", "MemPerc": "2.76%", "MemUsage": "28.22MiB / 1GiB", "Name": "wbs6-old-db", "NetIO": "346kB / 785kB", "PIDs": "6", "time": "2026-12-02T14:44:58.534605+00:00"}
+{"BlockIO": "0B / 111kB", "CPUPerc": "72.29%", "Container": "wbs6-generator", "ID": "814b67c563d3", "MemPerc": "5.91%", "MemUsage": "181.6MiB / 3GiB", "Name": "wbs6-generator", "NetIO": "2.26MB / 87.6kB", "PIDs": "74", "time": "2026-12-02T14:44:58.534605+00:00"}

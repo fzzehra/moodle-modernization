@@ -1,0 +1,427 @@
+{
+  "removed_field": "setup_data (authentication cookies, not measurement data)",
+  "originals": "ignored private workspace only; not committed",
+  "performance_metrics_unchanged": true,
+  "files": [
+    {
+      "path": "html-old-course-5-1.summary.json",
+      "metrics_sha256_before_and_after": "e6ba99f70a867b8f24b0102246822098bda58608783f92fac86e546c9a410fd2"
+    },
+    {
+      "path": "html-old-list-50-4.summary.json",
+      "metrics_sha256_before_and_after": "87af80e5a9ff1707ce56cfcfefbcf3ca39f63942891653c85c612ce3f04a2b1f"
+    },
+    {
+      "path": "html-old-grades-5-3.summary.json",
+      "metrics_sha256_before_and_after": "ab2e15584f8359f1ea5e2d8703eab190fd3597fe02b5ebdf57de24c2c0f3405e"
+    },
+    {
+      "path": "html-old-assignment-1-pilot.summary.json",
+      "metrics_sha256_before_and_after": "43d1a44cf1a1bd3395b63260f0226952b022fc70c84aada2395aaf06d5fc9687"
+    },
+    {
+      "path": "html-old-list-50-warmup.summary.json",
+      "metrics_sha256_before_and_after": "7bfbe259bffeead7898bc8a1a9f230dcb022d592275c2e7df19dfc25fd62297b"
+    },
+    {
+      "path": "html-old-assignment-50-5.summary.json",
+      "metrics_sha256_before_and_after": "4b1af9fcbd986d27a754dfa82516f243d91d812a3a360ca60d61253585e43a5d"
+    },
+    {
+      "path": "html-new-list-5-5.summary.json",
+      "metrics_sha256_before_and_after": "6cbb442de8f003b629f8e8cfd6077a1fa62a8f2b80e82e7b8ca51baceb2d79df"
+    },
+    {
+      "path": "html-new-grades-50-4.summary.json",
+      "metrics_sha256_before_and_after": "9e5900643162095d45247283b936137498609f313469a3041db801edfbe0324d"
+    },
+    {
+      "path": "html-new-grades-5-warmup.summary.json",
+      "metrics_sha256_before_and_after": "9f1f105333191d44007d09dc8b9aeebfdf2073d98c24e142c7805d804f8fa843"
+    },
+    {
+      "path": "html-new-assignment-5-2.summary.json",
+      "metrics_sha256_before_and_after": "4aed481fd10e35d785ca431507766d139871e70dfa69810224ae1cd722156847"
+    },
+    {
+      "path": "html-old-assignment-5-5.summary.json",
+      "metrics_sha256_before_and_after": "d031ed9e0c08ae1d7f114b99c1a5c38158cf055dcb1dc4a4e284e14a7e4ce9ad"
+    },
+    {
+      "path": "html-old-list-5-2.summary.json",
+      "metrics_sha256_before_and_after": "ada66874b3eb6440babf6d60a5472d992900d34c53ace46ea1e2fd14fb8203ea"
+    },
+    {
+      "path": "html-old-assignment-50-warmup.summary.json",
+      "metrics_sha256_before_and_after": "b65029692988c90be78dda317fde6da24b33aaf5beff5f462c95769673889c79"
+    },
+    {
+      "path": "html-new-grades-5-3.summary.json",
+      "metrics_sha256_before_and_after": "53c2e25e161f4b8edba848e471a9422df683d63f06ac1abb85ed3d441db37b63"
+    },
+    {
+      "path": "html-old-grades-50-3.summary.json",
+      "metrics_sha256_before_and_after": "42a6b62291a49f59fc100eb1bd78921e012c16716ef2176da6843e20754bf660"
+    },
+    {
+      "path": "html-old-assignment-5-warmup.summary.json",
+      "metrics_sha256_before_and_after": "0b38906777f79f60d189442b755c45266ab3d09c19f49b430f40ba99b49f1f71"
+    },
+    {
+      "path": "html-new-course-50-4.summary.json",
+      "metrics_sha256_before_and_after": "26bc355e8be03d833f3c7d495e68467eee418ab35115832cdd4b8cea2fd98c82"
+    },
+    {
+      "path": "html-new-course-5-3.summary.json",
+      "metrics_sha256_before_and_after": "b5cbc6c4c0eb3319de17467220e3980d72f18890889a45daf2c7d155968d1dd7"
+    },
+    {
+      "path": "html-old-grades-50-warmup.summary.json",
+      "metrics_sha256_before_and_after": "caf256a5f23762eee7a191fd605cc9f23de0db56de8233cb0c2e677973dcfd98"
+    },
+    {
+      "path": "html-old-grades-5-warmup.summary.json",
+      "metrics_sha256_before_and_after": "4ec89b71da7dfbcda17d1315ff282cd9d7efbf176d3f80c7e8bf7c7b4f5b45b2"
+    },
+    {
+      "path": "html-new-assignment-5-5.summary.json",
+      "metrics_sha256_before_and_after": "41f3feafe754abb623beae0e03291ffe04b4dca26ac8a8d77c72d372d170a63b"
+    },
+    {
+      "path": "html-new-grades-5-1.summary.json",
+      "metrics_sha256_before_and_after": "cc3277f446baa7ecf6a494eabf1edc62eac3ea4b412a7f2d5e22e574bd03fe52"
+    },
+    {
+      "path": "html-new-grades-1-pilot.summary.json",
+      "metrics_sha256_before_and_after": "64a78ba533b121f81ddc6600347d1bdd08ec54fd6c3dacf8c3ee2a25ca0af65b"
+    },
+    {
+      "path": "html-new-assignment-5-4.summary.json",
+      "metrics_sha256_before_and_after": "12daad3571e2601072e63ab8be231fa5228b40de2b5c6a8a38f8eec3b46f9ac4"
+    },
+    {
+      "path": "html-old-grades-5-4.summary.json",
+      "metrics_sha256_before_and_after": "adc13a536a1375feac17cd71fb5860ab412eddd45ffcde6d6c9a73c4422c0877"
+    },
+    {
+      "path": "html-new-course-5-2.summary.json",
+      "metrics_sha256_before_and_after": "d7a428a0ffd9bf230de743fe04741de0a931de2f9e8b4ba4187e193443a081e6"
+    },
+    {
+      "path": "html-new-assignment-50-2.summary.json",
+      "metrics_sha256_before_and_after": "ebd50b34e007b4729e3f96fb2a91068501cda7f25660918056c657f605b43ca9"
+    },
+    {
+      "path": "html-old-course-1-pilot.summary.json",
+      "metrics_sha256_before_and_after": "6eaa16a01e5f275bdb1bad91a59fde067d77d99ea828118936bb3a5f64a7360f"
+    },
+    {
+      "path": "html-old-grades-50-4.summary.json",
+      "metrics_sha256_before_and_after": "5bd4ff8d87a8124853a4475a7c2e060a90e23851d2ef8d6260b69a0f8cb58af6"
+    },
+    {
+      "path": "html-old-course-50-5.summary.json",
+      "metrics_sha256_before_and_after": "8ecd6ec143034ba76fd5a1f396fa52e7625eec0564346b46f2556dca8cc1fdb6"
+    },
+    {
+      "path": "html-old-course-50-3.summary.json",
+      "metrics_sha256_before_and_after": "e18a91e2b78d13945bf811d9a0cb7bc1c8555a73e8dbce8881ee71c6c9d15439"
+    },
+    {
+      "path": "html-new-grades-50-2.summary.json",
+      "metrics_sha256_before_and_after": "2e1083481bbddc86428915a3594b0fcca3bce72729c69911e687fd856cc396c7"
+    },
+    {
+      "path": "html-new-course-1-pilot.summary.json",
+      "metrics_sha256_before_and_after": "3ff38a8f47a81780b2d3a36932c41de4282f4dca51e12559b4c78aa92b4043a0"
+    },
+    {
+      "path": "html-new-list-50-2.summary.json",
+      "metrics_sha256_before_and_after": "ffc2aa345edd7149447ffe3dcf85bf58b7dcc56db8a0aaf1684ee427105318ff"
+    },
+    {
+      "path": "html-new-course-50-warmup.summary.json",
+      "metrics_sha256_before_and_after": "384555627027f8a12c68f39311d4c3d0991a827da04f42c66b86fac21218a17f"
+    },
+    {
+      "path": "html-new-list-5-1.summary.json",
+      "metrics_sha256_before_and_after": "803fcffadb55a2d219242ffd37a3ebc4e5465c07fe0614769f7f7acd71eda47b"
+    },
+    {
+      "path": "html-new-assignment-50-warmup.summary.json",
+      "metrics_sha256_before_and_after": "60b0f5832d986ed9e0962818f97f6dee554a1300972ad3af3c31511d66c9af29"
+    },
+    {
+      "path": "html-new-assignment-50-5.summary.json",
+      "metrics_sha256_before_and_after": "98afef7cb0bb40e77719172e314fa605904de9ff1f55c1de97d70c474c342e6f"
+    },
+    {
+      "path": "html-new-grades-50-5.summary.json",
+      "metrics_sha256_before_and_after": "837944147e4bae90cec7c2ae91fd78fb7f76d6a7cdc4b2894d665ed5f160ca9f"
+    },
+    {
+      "path": "html-old-list-5-5.summary.json",
+      "metrics_sha256_before_and_after": "e802056327a557a3f55cd247d5f105b0cd6b9a1ffeeedafbc47444b59f0d1ded"
+    },
+    {
+      "path": "html-old-list-5-3.summary.json",
+      "metrics_sha256_before_and_after": "4d1cce5a41d081ae986e28d969ea784a32c9c8e4ef28265184bdf6c962a79aa8"
+    },
+    {
+      "path": "html-new-list-5-4.summary.json",
+      "metrics_sha256_before_and_after": "34443244b89cee3c3b65ae9ce1c00ae8bee9050eccc513486283aff8d62ffd9e"
+    },
+    {
+      "path": "html-new-grades-5-4.summary.json",
+      "metrics_sha256_before_and_after": "faaeb35d40492235358d857f4f16c6578090167f7d5b023396a60c59d19d3338"
+    },
+    {
+      "path": "html-old-assignment-50-3.summary.json",
+      "metrics_sha256_before_and_after": "e65f2a2ade9f5d19cb198de130a83333b7e72af7422f926eaae39c9a820e3716"
+    },
+    {
+      "path": "html-new-assignment-50-4.summary.json",
+      "metrics_sha256_before_and_after": "1a00737b1381c9aef43456dafb1325b3d94d547391996590f667ad9fd62b5ebc"
+    },
+    {
+      "path": "html-old-list-1-pilot.summary.json",
+      "metrics_sha256_before_and_after": "a6d0443b95b4ae08ade6eecc726287cd1a3c6423805ff0c7202ed75931101d0c"
+    },
+    {
+      "path": "html-old-assignment-5-4.summary.json",
+      "metrics_sha256_before_and_after": "827d954d3736564da3125366d8a69efd589af9d48acd456683a9d28ffd96c27f"
+    },
+    {
+      "path": "html-new-grades-5-2.summary.json",
+      "metrics_sha256_before_and_after": "3174b1cb3596f8abd35543497508c51975dd1ac98080b994cd24afbedd52e35d"
+    },
+    {
+      "path": "html-old-grades-50-1.summary.json",
+      "metrics_sha256_before_and_after": "fd9793768cf5b604d7d66f8bdefffb95cbf4b0ce73652a4590effaaefd75bdf9"
+    },
+    {
+      "path": "html-new-list-50-5.summary.json",
+      "metrics_sha256_before_and_after": "5651cca288347f67805a486efe8e568c85d1e77e4817404ab337ae74fd879abd"
+    },
+    {
+      "path": "html-old-assignment-5-3.summary.json",
+      "metrics_sha256_before_and_after": "70b4fceaeb786f36c3a7a6b2954b02b859aa9dd0d07ba91ba3b0c32b8518d059"
+    },
+    {
+      "path": "html-old-assignment-50-2.summary.json",
+      "metrics_sha256_before_and_after": "2078c1b0d5fc5ca777b533c4990134bf3b4cc3368f404d12b26f025b00dbb191"
+    },
+    {
+      "path": "html-new-course-5-5.summary.json",
+      "metrics_sha256_before_and_after": "2b36597d040927b1432f6610f80647fc1ab252b21ed2726becb9649ce846279a"
+    },
+    {
+      "path": "html-old-grades-5-1.summary.json",
+      "metrics_sha256_before_and_after": "79f609b86e2283dc2a693df448b1a4e2e168ecb4ce0f5e3e92816d6dbe37cf1f"
+    },
+    {
+      "path": "html-old-list-50-2.summary.json",
+      "metrics_sha256_before_and_after": "6a2b12cda9170f906502af50e1d10e962ef88f21a6400ad217d385d9d468d0ad"
+    },
+    {
+      "path": "html-old-grades-50-5.summary.json",
+      "metrics_sha256_before_and_after": "f014eeb3b28a6d00fecd29fe804170df5f490f1f0335397f5cb75126a1eb9bb0"
+    },
+    {
+      "path": "html-old-list-5-warmup.summary.json",
+      "metrics_sha256_before_and_after": "0c6b6de549b00ceddfb27915e72313e6d7f0d8a91e78137fd0fb0b039d4dc16e"
+    },
+    {
+      "path": "html-old-course-5-3.summary.json",
+      "metrics_sha256_before_and_after": "33f250fd955fe63200a524ebc9fa3832f0e1df9b9849c57db88c10809f2d61c7"
+    },
+    {
+      "path": "html-old-list-50-1.summary.json",
+      "metrics_sha256_before_and_after": "adaf5d7e1e49f1f39f03f099c8dd4ff50668b6ac112a7d7318ce43169d773762"
+    },
+    {
+      "path": "html-old-list-50-5.summary.json",
+      "metrics_sha256_before_and_after": "2aa2f829b65a963e70528e321dc9c085b0b010717d2ac86ce820d26a079a7cb8"
+    },
+    {
+      "path": "html-new-list-50-warmup.summary.json",
+      "metrics_sha256_before_and_after": "221c781648091e94d150250aaef8452367acd382f93ff080f5082c68e597daf1"
+    },
+    {
+      "path": "html-old-assignment-5-2.summary.json",
+      "metrics_sha256_before_and_after": "8896b97e9b46b0857bdd75885d25d3abaa5a0625fc8275bcaab3bbb0c5047842"
+    },
+    {
+      "path": "html-new-assignment-50-1.summary.json",
+      "metrics_sha256_before_and_after": "39af7ff7c91bad5241506caa179c431e42ee984121e0d252628793a2919ddf9f"
+    },
+    {
+      "path": "html-new-grades-50-warmup.summary.json",
+      "metrics_sha256_before_and_after": "3cb3e5fb211fe48ac50fc23964cc08dfb9774598cdc13335c3f327c4058cf791"
+    },
+    {
+      "path": "html-old-assignment-50-4.summary.json",
+      "metrics_sha256_before_and_after": "3b2266cff6a840cec2ded82cb4d4e8f9c7fa20e2b11cdb486b12073d6db4e660"
+    },
+    {
+      "path": "html-old-course-50-warmup.summary.json",
+      "metrics_sha256_before_and_after": "07799217c062f254a9df9ab799ba26bd4981a28cede72bb645156cce6cc01120"
+    },
+    {
+      "path": "html-new-course-50-5.summary.json",
+      "metrics_sha256_before_and_after": "fc107337461a4e8fce776e87ac5bf6d9adcf04e5d7a73b0ba1e225de1cbefc90"
+    },
+    {
+      "path": "html-old-list-5-1.summary.json",
+      "metrics_sha256_before_and_after": "70383be4b0186241da623387f0b5f6ba46deb5e73470eb1f8a3208a429f32cae"
+    },
+    {
+      "path": "html-new-course-5-4.summary.json",
+      "metrics_sha256_before_and_after": "72530212772fbf1db11849c0f8f0dd91c297d8ccf7710edfc9a4e7c9e671b21d"
+    },
+    {
+      "path": "html-old-list-5-4.summary.json",
+      "metrics_sha256_before_and_after": "ad8e5be879af12d0cfc28a61fb1c00c92723e37667b294ee1aeef3a8cf66e6e7"
+    },
+    {
+      "path": "html-new-list-50-3.summary.json",
+      "metrics_sha256_before_and_after": "084c6b319a536faa17726b0d31b68325f638363882b9e568c55c5a401e26cc17"
+    },
+    {
+      "path": "html-old-list-50-3.summary.json",
+      "metrics_sha256_before_and_after": "39f1dc8777985a99c3847aa140d5d53c50ecd178b84c182c5306b0b04f631483"
+    },
+    {
+      "path": "html-old-course-5-2.summary.json",
+      "metrics_sha256_before_and_after": "fb1132f7752b24b21d263a934aa868602c942412d47f73bde7a353a1eec7d55e"
+    },
+    {
+      "path": "html-old-grades-5-2.summary.json",
+      "metrics_sha256_before_and_after": "3d24b5697308d18bc43118a276fcefb6c8379b4e616bbfcb88c64875b816bf4b"
+    },
+    {
+      "path": "html-old-grades-5-5.summary.json",
+      "metrics_sha256_before_and_after": "0b80bbf21d6aa7cc697767c6dfd407c6a7230f3a607a08f3dc0596207fbeaa09"
+    },
+    {
+      "path": "html-new-assignment-5-1.summary.json",
+      "metrics_sha256_before_and_after": "0edb866879d685454c7c65100fa5bf1cc52de66c7416deb21d847824ccaa749d"
+    },
+    {
+      "path": "html-new-grades-50-3.summary.json",
+      "metrics_sha256_before_and_after": "f13a6e7e30c9ac3da98a9e988077a53d10fc315335e565e5182feb47044f072e"
+    },
+    {
+      "path": "html-old-course-50-4.summary.json",
+      "metrics_sha256_before_and_after": "94e9c959a044bbe0ed418e3c79e1ad0a8301f7addc0dbdf24e7f9d63c1de6f97"
+    },
+    {
+      "path": "html-new-grades-50-1.summary.json",
+      "metrics_sha256_before_and_after": "7ff235405cc3f7f34949e875a7fbd6c1f123d31cfcb66ed1eabeefdd0ec4a0bd"
+    },
+    {
+      "path": "html-new-list-5-2.summary.json",
+      "metrics_sha256_before_and_after": "28342608cbb075b8ade749d943cbe34d3e18c09148c8edb328c190424e263273"
+    },
+    {
+      "path": "html-new-course-5-warmup.summary.json",
+      "metrics_sha256_before_and_after": "154ca6ba4fee6c935f5115fbffd1265a053dfb2beb4cf29d4f9dcef52e6c4309"
+    },
+    {
+      "path": "html-new-list-50-4.summary.json",
+      "metrics_sha256_before_and_after": "bf86c796e6e567e6f00c6b95438c59d53c92c3949cd4671b7c10faf09d4daa1a"
+    },
+    {
+      "path": "html-new-list-1-pilot.summary.json",
+      "metrics_sha256_before_and_after": "3586b47e260d4fc7730bb5775f063c9399b874b16635983ec07e3a217611264b"
+    },
+    {
+      "path": "html-new-list-50-1.summary.json",
+      "metrics_sha256_before_and_after": "afc564a81cf1f195e701ea026b7a5cacd03ff58a45134b3acc6f9a5a61667025"
+    },
+    {
+      "path": "html-new-assignment-5-3.summary.json",
+      "metrics_sha256_before_and_after": "2fb1f562c9601419180b787ecf09d224a904c6dc503306682af63871412cba8d"
+    },
+    {
+      "path": "html-new-assignment-5-warmup.summary.json",
+      "metrics_sha256_before_and_after": "5568842a278d76003e4ef56f4dc459c62bb02f2f070982493e3473533a63ff60"
+    },
+    {
+      "path": "html-new-course-50-2.summary.json",
+      "metrics_sha256_before_and_after": "9a02112c49a39613eadc3707864bd990bc53253f02fc838945f689588ce3bde3"
+    },
+    {
+      "path": "html-new-assignment-1-pilot.summary.json",
+      "metrics_sha256_before_and_after": "0e214450823d639021edc1e447286fdfeecbf6cb97efcec1ea89217524010a77"
+    },
+    {
+      "path": "html-old-grades-1-pilot.summary.json",
+      "metrics_sha256_before_and_after": "586020d23141b81d507d138033c8fa37f1b62f828941ee8fcf8bbcde6bf9b5aa"
+    },
+    {
+      "path": "html-old-grades-50-2.summary.json",
+      "metrics_sha256_before_and_after": "9270319b7a21b8b415ada60ee7075f735f9de032e98a19b1d3779c63983270d6"
+    },
+    {
+      "path": "html-new-course-5-1.summary.json",
+      "metrics_sha256_before_and_after": "02ab5242bee91406bbd43a1a758ea2e1ec6d51d344faf1b3ac21dfc820a9804a"
+    },
+    {
+      "path": "html-new-assignment-50-3.summary.json",
+      "metrics_sha256_before_and_after": "03f97f2603a91967b40366449f61c2d173ba8522887c8526a97e3d7d2a0635df"
+    },
+    {
+      "path": "html-new-list-5-3.summary.json",
+      "metrics_sha256_before_and_after": "3d8f8d884a83cb318890d60bfe895cfa6807c62ebc10ededaf1e6450ccd2623c"
+    },
+    {
+      "path": "html-old-assignment-5-1.summary.json",
+      "metrics_sha256_before_and_after": "135ca88a16bb209c87c4d2498d2980bb3471a180d3eea1aef456859388f25383"
+    },
+    {
+      "path": "html-old-course-50-1.summary.json",
+      "metrics_sha256_before_and_after": "7b70724c34565f3b01ed428c8e34a15283e2fcfbc3b3f1efabdf8aad039ac65b"
+    },
+    {
+      "path": "html-old-assignment-50-1.summary.json",
+      "metrics_sha256_before_and_after": "6922ea3ddd932169146cdef93aba0e21f026bfa75515c142038b81475697713c"
+    },
+    {
+      "path": "html-new-course-50-1.summary.json",
+      "metrics_sha256_before_and_after": "d2ca2d3bf1fed352d656132c52b371c84f1eb01dc5b22cb63143a52baa0da6a0"
+    },
+    {
+      "path": "html-old-course-5-4.summary.json",
+      "metrics_sha256_before_and_after": "fdfdcd73895e5b1335aca1e2992b8c25f9c857f00fa9d188706d7a8c91bba101"
+    },
+    {
+      "path": "html-new-grades-5-5.summary.json",
+      "metrics_sha256_before_and_after": "538e6bcb1f4d6b33eb73d0e7de9844f905d594474e80d73f125e7f2d667a4578"
+    },
+    {
+      "path": "html-old-course-5-5.summary.json",
+      "metrics_sha256_before_and_after": "ad2b47711daccc50de5b3aa20409a3425b15473c5d8d77907099e020c2eb51ec"
+    },
+    {
+      "path": "html-new-list-5-warmup.summary.json",
+      "metrics_sha256_before_and_after": "211b76f5a74c7f76fbdc177e9e66800fe63350f5fd108dfbaf361f4fee3437ae"
+    },
+    {
+      "path": "html-old-course-5-warmup.summary.json",
+      "metrics_sha256_before_and_after": "44e563b869a4c99fe2d60bd93e23009fa249850e209fafbed708eb1cd0b7d4d0"
+    },
+    {
+      "path": "html-old-course-50-2.summary.json",
+      "metrics_sha256_before_and_after": "e2346588a81cf61d69f82fd9328e6eacb5fe4a2a4f137ef06340e9d021ce7771"
+    },
+    {
+      "path": "html-new-course-50-3.summary.json",
+      "metrics_sha256_before_and_after": "4fcadb7a4c4b6dece36e8cde04fbe3707ff98f5932bfcfc8020c892739d0f694"
+    },
+    {
+      "path": "failures/html-new-assignment-1-pilot.summary.json",
+      "metrics_sha256_before_and_after": "9c064d09481d7a72d5e7b995f457b0997fc3f011e64e14d87e47ee313528e347"
+    }
+  ]
+}

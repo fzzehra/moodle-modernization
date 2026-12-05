@@ -1,0 +1,38 @@
+{
+  "metric": "browser_data_ready_ms",
+  "system": "old",
+  "target": "grades",
+  "vus": 5,
+  "duration": 10,
+  "started_at": "2026-12-02T15:48:50.673Z",
+  "ended_at": "2026-12-02T15:49:02.972Z",
+  "requests": 15,
+  "mean_ms": 2985.0972912666666,
+  "median_ms": 2687.5260990000006,
+  "p95_ms": 4144.0789933999995,
+  "rps": 1.5,
+  "error_pct": 20,
+  "errors": [
+    {
+      "time": "2026-12-02T15:48:54.471Z",
+      "ms": 3796.7584319999996,
+      "ok": false,
+      "account": "ogrenci5",
+      "error": "unexpected old grade"
+    },
+    {
+      "time": "2026-12-02T15:48:57.468Z",
+      "ms": 1996.0200450000002,
+      "ok": false,
+      "account": "ogrenci5",
+      "error": "unexpected old grade"
+    },
+    {
+      "time": "2026-12-02T15:49:01.670Z",
+      "ms": 3202.6516730000003,
+      "ok": false,
+      "account": "ogrenci5",
+      "error": "unexpected old grade"
+    }
+  ]
+}

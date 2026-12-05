@@ -1,0 +1,13 @@
+{
+  "local_markdown_references": 38,
+  "historical_document_bytes_unchanged": true,
+  "comparison_sha256_unchanged_after_auth_redaction": "4cc136e2cd5f2e9fd613a0bfc5f426b407bce976beef5565377bdd9d9f46ab7d",
+  "k6_final_inspect": "passed with --include-system-env-vars; no load run",
+  "browser_node_syntax": "passed",
+  "initial_k6_inspect": "failed: inspect excludes system env by default; corrected invocation passed; not a performance test",
+  "public_summaries_contain_auth_setup_data": false,
+  "git_diff_check": "passed for tracked and new report/scripts/READMEs",
+  "public_evidence_authentication_scan": "no matches",
+  "application_source_commits": "verified",
+  "wbs6_containers_stopped": true
+}

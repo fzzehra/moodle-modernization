@@ -104,16 +104,17 @@ jobs:
         run: dotnet sonarscanner end /d:sonar.token="$SONAR_TOKEN"
       - name: SonarCloud ölçülerini indir
         id: export
+        if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
         env:
           EXPECTED_REVISION: ${{ github.sha }}
         run: python3 quality/scripts/scope.py sonar-export --report-task .sonarqube/out/.sonar/report-task.txt --out-dir out
       - name: Kapsam karşılaştırması ve rapor
-        if: ${{ !cancelled() && steps.scope_artifact.outcome == 'success' }}
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && steps.scope_artifact.outcome == 'success' }}
         run: >
           python3 quality/scripts/scope.py report --expected out/expected-files.txt --cloc-dir out --sonar-dir out
           --title "SonarCloud: yeni sistem" --revision "$GITHUB_SHA" --out-dir out --strict
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: ${{ always() && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
         with:
           name: sonar-report-modern-${{ github.event_name }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: out/

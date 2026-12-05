@@ -175,6 +175,8 @@ public static class DependencyInjection
         services.AddScoped<IFileSettingsService, FileSettingsService>();
         services.AddScoped<ISiteAdminQuery, IdentitySiteAdminQuery>();
         services.AddScoped<IFilePolicy, CourseFilePolicy>();
+        // Örnek dosyaların virüs taraması için ClamAV'ı bekleme süresi (Seed:ScannerWaitSeconds, varsayılan 60).
+        services.AddSingleton(sp => SeedScannerWait.FromConfiguration(sp.GetRequiredService<IConfiguration>()));
         services.AddScoped<ISeedContributor, CourseFilesSeedContributor>(); // SENG101 ders dosyası, CRS'den sonra (Order 31)
 
         // Örnek veri yükleyici (Seray). Modüller ISeedContributor kaydederek kendi tablolarına veri yükler.

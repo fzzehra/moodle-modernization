@@ -1,0 +1,134 @@
+{
+ "ortam": {
+  "zaman_utc": "2026-12-05T19:01:42+00:00",
+  "moodle": {
+   "url": "http://localhost:8000",
+   "revizyon": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+   "debug": {
+    "m_config": "debug=0 debugdisplay=0",
+    "config_php": "$CFG->debug = (E_ALL); // DEBUG_DEVELOPER | $CFG->debugdisplay = 1;",
+    "geçerli": "config.php"
+   }
+  },
+  "yeni": {
+   "url": "http://localhost:8080",
+   "depo_head": "558a2ff0b6f8bcd0d652b36177fa0bc4fd9edb35",
+   "çalışma_ağacı": "kirli",
+   "imaj": "sha256:b3fe6b5840083299d07ceda405992c655881f83be2eaf457668f187431b0d40a",
+   "imaj_oluşturulma": "2026-12-05T18:45:52.800527837Z",
+   "imaj_kaynağı": "imaj bu koşuda HEAD'den derlendi (beyan)"
+  }
+ },
+ "senaryolar": [
+  {
+   "kimlik": "T-ASG-05",
+   "gereksinim": "ASG-NFR-01",
+   "sınıf": "K",
+   "başlangıç": "Ortak örnek veri; `ogrenci1` ve `ogrenci2` SENG101 öğrencisi, ikisi de Ödev 1'e teslim yaptı. `ogrenci1` oturumuyla başka bir öğrencinin teslimi ve değerlendirici listesi istenir.",
+   "beklenen": "Başka öğrenciye ait teslim verisi dönmez.",
+   "moodle": [
+    {
+     "senaryo": "T-ASG-05",
+     "sistem": "moodle",
+     "tür": "doğrulama",
+     "kullanıcı": "ogretmen1",
+     "işlem": "GET /user/index.php?id=2 (Öğrenci 2 kimliği)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": null,
+     "mesaj": "Öğrenci 2 → 9",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T19:01:37+00:00"
+    },
+    {
+     "senaryo": "T-ASG-05",
+     "sistem": "moodle",
+     "tür": "ret",
+     "kullanıcı": "ogrenci1",
+     "işlem": "GET /mod/assign/view.php?id=1&rownum=0&action=grader&userid=9",
+     "http": 500,
+     "yönlendirme": null,
+     "son_http": 500,
+     "son_url": "/mod/assign/view.php?id=1&rownum=0&action=grader&userid=9",
+     "mesaj": "error/nopermission (required_capability_exception: error/nopermission)",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": true,
+     "zaman_utc": "2026-12-05T19:01:41+00:00"
+    },
+    {
+     "senaryo": "T-ASG-05",
+     "sistem": "moodle",
+     "tür": "ret",
+     "kullanıcı": "ogrenci1",
+     "işlem": "GET /mod/assign/view.php?id=1&action=grading",
+     "http": 500,
+     "yönlendirme": null,
+     "son_http": 500,
+     "son_url": "/mod/assign/view.php?id=1&action=grading",
+     "mesaj": "error/nopermission (required_capability_exception: error/nopermission)",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": true,
+     "zaman_utc": "2026-12-05T19:01:42+00:00"
+    }
+   ],
+   "yeni": [
+    {
+     "senaryo": "T-ASG-05",
+     "sistem": "yeni",
+     "tür": "ret",
+     "kullanıcı": "ogrenci1",
+     "işlem": "GET /api/v1/assignments/1/submissions/2 (başka öğrencinin teslimi)",
+     "http": 404,
+     "yönlendirme": null,
+     "son_http": 404,
+     "son_url": "/api/v1/assignments/1/submissions/2",
+     "mesaj": "Kaynak bulunamadı.",
+     "hata_kodu": "not_found",
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": false,
+     "zaman_utc": "2026-12-05T19:01:42+00:00"
+    },
+    {
+     "senaryo": "T-ASG-05",
+     "sistem": "yeni",
+     "tür": "ret",
+     "kullanıcı": "ogrenci1",
+     "işlem": "GET /api/v1/assignments/1/submissions (değerlendirici listesi)",
+     "http": 403,
+     "yönlendirme": null,
+     "son_http": 403,
+     "son_url": "/api/v1/assignments/1/submissions",
+     "mesaj": "Bu işlem için yetkiniz yok.",
+     "hata_kodu": "forbidden",
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": false,
+     "zaman_utc": "2026-12-05T19:01:42+00:00"
+    }
+   ],
+   "notlar": [],
+   "durum": "Aynı",
+   "açıklama": "İki sistem de başka öğrencinin teslim verisini vermedi; HTTP kodları ürün sözleşmesine göre farklı.",
+   "beklenen_durum": "Aynı"
+  }
+ ]
+}

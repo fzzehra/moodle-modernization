@@ -44,6 +44,7 @@ services:
       AsgApi__BaseUrl: "http://localhost:8080"
       Database__Initialize: "true"
       SEED_SAMPLE_DATA: "${SEED_SAMPLE_DATA:-false}"   # true: ortam/ornek-veri.feature verisini yükler (ISeedContributor'lar)
+      Seed__ScannerWaitSeconds: "${SEED_SCANNER_WAIT_SECONDS:-180}"   # örnek dosyalar için ClamAV'ı bekleme (clamav start_period ile aynı); dolarsa dosya tohumlaması uyarıyla atlanır, uygulama açılır
       Database__SeedAsg: "${ASG_SEED:-false}"
       FILES_ROOT: /var/moodle-files   # içerik adresli dosya deposu (modern-files birimi)
       DataProtection__KeysPath: /var/moodle-keys   # oturum çerezi anahtarları (modern-dp-keys birimi; AUTH-NFR-03 aday)

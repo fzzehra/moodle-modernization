@@ -38,6 +38,8 @@ YENI_RET_KODLARI = frozenset({'forbidden', 'not_authenticated'})
 _YIGIN_IZI = re.compile(
     r'stack trace|debuginfo|#\d+ /var/www/|\.php:\d+\]|\bat Moodle\.[\w.]+\(|'
     r'System\.\w+Exception|   at \w[\w.]*\(', re.IGNORECASE)
+# Moodle her sayfanın JS dil tablosuna "debuginfo":"Debug info" ve "stacktrace":"Stack trace" yazar; yığın izi değildir.
+_MOODLE_DIL_DIZGISI = re.compile(r'"(?:debuginfo|stacktrace)":"[^"]*"')
 _MOODLE_IZIN = re.compile(r'do not currently have permissions|nopermissions|required_capability_exception',
                           re.IGNORECASE)
 
@@ -60,7 +62,7 @@ def simdi() -> str:
 
 def yigin_izi_var(govde: str) -> bool:
     """Yanıt gövdesinde PHP/.NET çağrı yığını veya hata ayıklama bilgisi var mı (K3)."""
-    return bool(_YIGIN_IZI.search(govde or ''))
+    return bool(_YIGIN_IZI.search(_MOODLE_DIL_DIZGISI.sub('', govde or '')))
 
 
 def etiketsiz(parca: str) -> str:
@@ -222,7 +224,7 @@ class Gozlem:
     """Tek bir denemenin kaydı. Alan adları ortam/testler/legacy-comparison/evidence/k4-*.json ile aynıdır."""
     senaryo: str
     sistem: str  # 'moodle' | 'yeni'
-    tür: str  # 'ret' | 'kabul' | 'doğrulama' | 'okuma' | 'hazırlık' | 'geri alma'
+    tür: str  # 'ret' | 'kabul' | 'doğrulama' | 'okuma' | 'değer' | 'hazırlık' | 'geri alma'
     kullanıcı: str
     işlem: str
     http: int | None = None
@@ -627,6 +629,11 @@ def _hucre(gozlemler: list[dict[str, Any]]) -> str:
     for g in gozlemler:
         if g['tür'] == 'okuma':  # izinli okuma senaryoları (ör. T-GRD-03): gözlenen içerik mesajda özetlenir.
             satirlar.append(f"{g['kullanıcı']}: HTTP {g['http']}, {g.get('mesaj') or '—'}")
+            continue
+        if g['tür'] == 'değer':  # değer kontrolleri (T-GRD-01/02/04): işlem, sonuç ve beklenene uyum.
+            uyum = 'uydu' if (g.get('sonra') or {}).get('uydu') else '**uymadı**'
+            satirlar.append(f"{g['kullanıcı']} ({g['işlem']}): HTTP {g['http'] if g['http'] is not None else '—'}"
+                            + (f", `{g['hata_kodu']}`" if g.get('hata_kodu') else '') + f", {g.get('mesaj') or '—'}; {uyum}")
             continue
         if g['tür'] not in ('ret', 'kabul', 'yönlendirme'):
             continue

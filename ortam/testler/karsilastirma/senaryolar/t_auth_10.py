@@ -1,10 +1,14 @@
 """T-AUTH-10 / AUTH-NFR-01 (Y): yetkisiz erişim yanıtı çağrı yığını ve hassas hata ayrıntısı göstermez.
 
-WBS-1 ön koşulu Moodle'da `config.php` içinde `debug=0`, `debugdisplay=0`'dır. Yerel kurulum `config.php`'de
-DEBUG_DEVELOPER kullanıyorsa Moodle tarafı Bekliyor kalır (site ayarı değiştirilmez); gözlem yine kaydedilir.
+WBS-1 ön koşulu Moodle'da `debug=0`, `debugdisplay=0`'dır. Yerel kurulum `config.php`'de DEBUG_DEVELOPER kullanır;
+ön koşul `gecici_ayar.py config-debug --senaryo T-AUTH-10` ile geçici olarak sağlanır (README). Ön koşul sağlanmamışsa
+Moodle tarafı Bekliyor kalır; gözlem yine kaydedilir. K3 kanıtı için ret sayfasının türü ve ilk yığın izi satırları
+(yalnızca dosya:satır) gözleme yazılır.
 Yeni sistem: `ogrenci1` ders değiştirmeyi dener, oturumsuz istek yapılır; yanıtta yığın izi aranır.
 """
 from __future__ import annotations
+
+import re
 
 from karsilastirma import (Baglam, Bekliyor, Gozlem, Senaryo, hata_kodu, hata_mesaji, moodle_debug, moodle_mesaji,
                            ret_karari, yigin_izi_var, BEKLIYOR, AYNI, FARK)
@@ -12,6 +16,29 @@ from senaryolar._auth import yeni_ders_id
 
 KIMLIK = 'T-AUTH-10'
 MOODLE_DERS_ID = 2
+_CFG_DEGER = re.compile(r'\$CFG->(debug|debugdisplay)\s*=\s*([^;]*);')
+_YIGIN_SATIRI = re.compile(r'^\s*\d+\.\s.*?(/var/www/[\w/.\-]+\.php:\d+)', re.M)
+
+
+def debug_kapali(debug: dict[str, str]) -> bool:
+    """WBS-1 ön koşulu: geçerli ayarda debug=0 ve debugdisplay=0 (bkz. karsilastirma.moodle_debug)."""
+    if debug.get('geçerli') == 'm_config':
+        return debug.get('m_config') == 'debug=0 debugdisplay=0'
+    if debug.get('geçerli') == 'config.php':
+        deger = {ad: d.strip() for ad, d in _CFG_DEGER.findall(debug.get('config_php') or '')}
+        return deger.get('debug') == '0' and deger.get('debugdisplay') == '0'
+    return False
+
+
+def k3_kaniti(govde: str) -> dict:
+    """Ret sayfasının türü ve en çok 3 yığın izi satırı (yalnızca dosya:satır; gövde yazılmaz)."""
+    if 'class="exc-message"' in govde:
+        tur = 'hata ayıklama sayfası (Whoops, exc-message)'
+    elif 'errormessage' in govde:
+        tur = 'Moodle hata sayfası (errormessage)'
+    else:
+        tur = 'diğer'
+    return {'sayfa_türü': tur, 'yığın_izi_satırları': _YIGIN_SATIRI.findall(govde)[:3]}
 
 
 def eski(baglam: Baglam) -> list[Gozlem]:
@@ -20,11 +47,11 @@ def eski(baglam: Baglam) -> list[Gozlem]:
     y = f'/course/edit.php?id={MOODLE_DERS_ID}'
     yanit = istemci.get(y)
     gozlemler = [Gozlem(KIMLIK, 'moodle', 'ret', 'ogrenci1', f'GET {y}', http=yanit.kod, son_http=yanit.kod,
-                        son_url=y, mesaj=moodle_mesaji(yanit.govde), önce={'debug': debug},
+                        son_url=y, mesaj=moodle_mesaji(yanit.govde), önce={'debug': debug}, sonra=k3_kaniti(yanit.govde),
                         korunan_içerik_döndü='name="fullname"' in yanit.govde, yığın_izi=yigin_izi_var(yanit.govde))]
-    if debug['geçerli'] != 'm_config' or debug['m_config'] != 'debug=0 debugdisplay=0':
-        raise Bekliyor(f"Moodle config.php debug ayarı geçerli ({debug['config_php']}); WBS-1 ön koşulu debug=0 "
-                       'config.php değişikliği ister, değiştirilmedi', gozlemler)
+    if not debug_kapali(debug):
+        raise Bekliyor(f"Moodle geçerli debug ayarı ({debug['geçerli']}: {debug['config_php']}) WBS-1 ön koşulunu "
+                       '(debug=0, debugdisplay=0) sağlamıyor; README: gecici_ayar.py config-debug', gozlemler)
     return gozlemler
 
 
@@ -67,7 +94,7 @@ def karar(eski_g: list[Gozlem], yeni_g: list[Gozlem]) -> tuple[str, str]:
 
 SENARYO = Senaryo(
     kimlik=KIMLIK, gereksinim='AUTH-NFR-01', sinif='Y',
-    baslangic='Moodle\'da `config.php` debug=0 ve debugdisplay=0 (WBS-1). `ogrenci1` ve oturumsuz kullanıcı '
+    baslangic='Moodle\'da debug=0 ve debugdisplay=0 (WBS-1; yerel kurulumda `config.php` geçici değiştirilir). `ogrenci1` ve oturumsuz kullanıcı '
               'SENG101 ayarlarına erişmeye çalışır.',
     beklenen='Erişim reddedilir; çağrı yığını ve hassas hata ayıklama bilgisi gösterilmez.',
     eski=eski, yeni=yeni, karar=karar, yeni_degerlendirme=yeni_degerlendirme)

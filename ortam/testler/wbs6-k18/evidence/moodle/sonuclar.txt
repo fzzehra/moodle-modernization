@@ -1,0 +1,4 @@
+sicak_1_login_sn: 3.5
+sicak_2_login_sn: 1.9
+sicak_3_login_sn: 2.0
+moodle_kaynak_bayt: 652997984

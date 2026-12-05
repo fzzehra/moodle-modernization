@@ -1,0 +1,1 @@
+driver=overlayfs containerd_snapshotter=[driver-type io.containerd.snapshotter.v1]

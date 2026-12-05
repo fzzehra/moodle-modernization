@@ -1,0 +1,7 @@
+tarih_utc: 2026-12-05T19:33:29Z
+moodle_revizyon: cfe123f26fc7071981fe949cb16cd5a08a8234f1
+moodle-docker-db-1 postgres:17
+moodle-docker-exttests-1 moodlehq/moodle-exttests
+moodle-docker-mailpit-1 axllent/mailpit:v1.10
+moodle-docker-selenium-1 selenium/standalone-firefox:4
+moodle-docker-webserver-1 moodlehq/moodle-php-apache:8.3

@@ -9,7 +9,7 @@ using Moodle.Domain.Courses;
 namespace Moodle.Infrastructure.Courses;
 
 public sealed class CrsService(CrsDbContext db)
-    : ICourseDirectory, IEnrolmentQuery, IAssignmentLearnerQuery
+    : ICourseDirectory, ICourseCatalogQuery, IEnrolmentQuery, IAssignmentLearnerQuery
 {
     private readonly CrsQueryCache cache = new();
 
@@ -68,6 +68,12 @@ public sealed class CrsService(CrsDbContext db)
         return course is null ? null : new CourseInfo(course.Id, course.CategoryId, course.FullName,
             course.ShortName, course.Visible, course.StartDate, course.EndDate);
     }
+
+    // PLAN'ın müfredat girdisi (WBS-1 §5.2, ICourseCatalogQuery). Tek dersi dönen FindAsync'in toplu karşılığı.
+    public async Task<IReadOnlyList<CourseInfo>> ListAllAsync(CancellationToken ct = default) =>
+        (await ListCoursesAsync(ct))
+            .Select(c => new CourseInfo(c.Id, c.CategoryId, c.FullName, c.ShortName, c.Visible, c.StartDate, c.EndDate))
+            .ToList();
 
     public async Task<bool> IsActivelyEnrolledAsync(
         int userId, int courseId, CancellationToken ct = default)

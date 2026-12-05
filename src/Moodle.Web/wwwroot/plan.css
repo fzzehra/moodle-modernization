@@ -1,0 +1,18 @@
+/* PLAN sayfaları: app.css'teki kabuk, renkler ve crs-* panel sınıfları üzerine küçük eklemeler. */
+.plan-section { margin: 1.25rem 0; }
+.plan-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .6rem; }
+.plan-row { border: 1px solid var(--line); border-radius: .5rem; padding: .75rem 1rem; background: var(--bg); }
+.plan-row-title { display: flex; align-items: center; gap: .6rem; }
+.plan-row-name { margin: .2rem 0 .4rem; color: var(--muted); }
+.plan-reasons { margin: 0; padding-left: 1.1rem; font-size: .9rem; }
+.plan-badge { display: inline-block; padding: .1rem .5rem; border-radius: 999px; font-size: .75rem; border: 1px solid var(--line); }
+.plan-badge-recommended { border-color: #2e8b57; color: #2e8b57; }
+.plan-badge-soft { border-color: #c6930c; color: #c6930c; }
+.plan-badge-blocked { border-color: #bd3d22; color: #bd3d22; }
+.plan-badge-full { border-color: #8a5cf6; color: #8a5cf6; }
+@media (prefers-color-scheme: dark) {
+    .plan-badge-recommended { color: #5fc793; }
+    .plan-badge-soft { color: #f2c94c; }
+    .plan-badge-blocked { color: #fda58e; }
+    .plan-badge-full { color: #b39ddb; }
+}

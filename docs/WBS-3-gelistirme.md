@@ -612,21 +612,23 @@ Son .NET: 358/358 entegrasyon geçti; birim 337 geçti, değiştirilmemiş Local
 
 Tasarım: WBS-2 §4.4, kriter K17 (eşik yok, raporlanır). Bütün kod YZ ile yazılır; YZ ile harcanan gerçek efor, aynı kodun elle yazılsaydı gerektireceği eforun Basic COCOMO tahminiyle karşılaştırılır (organik, Efor = 2,4 × KLOC^1,05 kişi-ay, 1 kişi-ay = 152 saat; satır sayısı boş ve yorum satırları hariç). Efor, hata ve inceleme verileri herkesin yapay zekâ kaydından ve PR geçmişinden alınır. Satır sayısı ve COCOMO sütunları en sonda herkes için aynı kurallarla toplu doldurulur.
 
-| Modül | Kapsam | Satır (boş ve yorum hariç) | Gerçek efor, YZ ile (saat) | COCOMO elle tahmini (saat) | Oran (gerçek / tahmin) | İnceleme ve testte bulunan hata | Hata / 1.000 satır | İnceleme turu | Kaynak |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **1. sürüm** | | | | | | | | | |
-| Altyapı | Ortak bileşenler (§1.1) | | | | | | | | |
-| AUTH | Kimlik ve yetki (§1.2) | | ~1 | | | 6† | | 1 | PR (şube: `irem/auth-wbs3`); `ManualAccountStatusCheck.cs`¶ |
-| CRS | Ders ve kayıt (§1.3) | | 2,215 | | | | | | §1.3, PR #20, #58 |
-| ASG | Ödev ve teslim (§1.4) | | | | | | | | |
-| GRD | Değerlendirme (§1.5) | | ~1,1 | | | 8◊ | | | §1.5, PR #23, #67 |
-| **2. sürüm** | | | | | | | | | |
-| FILE | Altyapı (§2.1) | | ~1 | | | 2‡ | | | §2.1 |
-| FILE | Kaydetme, indirme, silme ve kota (§2.2) | | ~0,5 | | | 2§ | | 1 | PR (şube: `irem/file-wbs3-2surum`); `ManualQuotaCalculator.cs`¶ |
-| FILE | Yükleme ve antivirüs (§2.4) | | | | | | | | |
-| FILE | Temizlik görevi ve ders dosyaları (§2.5) | | ~1,0 | | | 4△ | | 1 | §2.5 |
-| ASG | Ödeve dosya teslimi (§2.4) | | | | | | | | |
-| AUTH ve CRS | Kalan gereksinimler (§2.3) | | 3,085 | | | | | | §2.3, PR #31, #43, #44, #45, #46, #47, #48, #49, #56, #58 |
+| Modül | Kapsam | Satır (boş ve yorum hariç) | Test satırı (boş ve yorum hariç) | Gerçek efor, YZ ile (saat) | COCOMO elle tahmini (saat) | Oran (gerçek / tahmin) | İnceleme ve testte bulunan hata | Hata / 1.000 satır | İnceleme turu | Kaynak |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **1. sürüm** | | | | | | | | | | |
+| Altyapı | Ortak bileşenler (§1.1) | 729 | 505 | Bekliyor | 261,8 | Bekliyor | | | | |
+| AUTH | Kimlik ve yetki (§1.2) | 646 | 318 | ~1 | 230,6 | 0,0043 | 6† | 9,29 | 1 | PR (şube: `irem/auth-wbs3`); `ManualAccountStatusCheck.cs`¶ |
+| CRS | Ders ve kayıt (§1.3) | 1.467 | 1.366 | 2,215 | 545,5 | 0,0041 | | | | §1.3, PR #20, #58 |
+| ASG | Ödev ve teslim (§1.4) | 703 | 1.176 | Bekliyor | 252,0 | Bekliyor | | | | |
+| GRD | Değerlendirme (§1.5) | 1.262 | 2.200 | ~1,1 | 465,8 | 0,0024 | 8◊ | 6,34 | | §1.5, PR #23, #67 |
+| **2. sürüm** | | | | | | | | | | |
+| FILE | Altyapı (§2.1) | 469 | 424 | ~1 | 164,7 | 0,0061 | 2‡ | 4,26 | | §2.1 |
+| FILE | Kaydetme, indirme, silme ve kota (§2.2) | 277 | 253 | ~0,5 | 94,8 | 0,0053 | 2§ | 7,22 | 1 | PR (şube: `irem/file-wbs3-2surum`); `ManualQuotaCalculator.cs`¶ |
+| FILE | Yükleme ve antivirüs (§2.4) | 286 | 1.000 | Bekliyor | 98,0 | Bekliyor | | | | |
+| FILE | Temizlik görevi ve ders dosyaları (§2.5) | 1.086 | 1.697 | ~1,0 | 397,8 | 0,0025 | 4△ | 3,68 | 1 | §2.5 |
+| ASG | Ödeve dosya teslimi (§2.4) | 409 | 549 | Bekliyor | 142,7 | Bekliyor | | | | |
+| AUTH ve CRS | Kalan gereksinimler (§2.3) | 787 | 3.156 | 3,085 | 283,7 | 0,0109 | | | | §2.3, PR #31, #43, #44, #45, #46, #47, #48, #49, #56, #58 |
+| **Toplam** | Tüm satırlar | 8.121 | 12.644 | Bekliyor | 3.289,6 | Bekliyor | | | | |
+| **Efor kaydı olan 7 satır** | AUTH §1.2, CRS, GRD, FILE §2.1, §2.2, §2.5, AUTH ve CRS §2.3 | 5.994 | 9.414 | ~9,9 | 2.391,4 | 0,0041 | | | | |
 
 Sinem'in bu iki satırdaki net YZ eforu, PR #58 efor kaydına göre sırasıyla 132,9 dk ve 185,1 dk, toplam 318 dk (5,3 saat). Kullanıcı etkileşim aralıkları bu değerlere dahil değildir.
 
@@ -638,6 +640,17 @@ Sinem'in bu iki satırdaki net YZ eforu, PR #58 efor kaydına göre sırasıyla 
 ‡ §2.1'deki YZ kaydından: seed verisini okuyan testin çalışma zamanı modelinde kırılması ve sahte dosya politikasının üretimde kayıtlı kalması (fail-closed kalıbına çevrildi). İnsan düzeltmesi yok. İnceleme turu sayısı kayıtta yok. Efor, kayıttaki "YZ ile çalışma: ~1 saat (oturum kaydı, alt sınır)" değeridir. Kayıtta ayrıca "İnsan: ~1 saat (tahmin)" yazılıdır.
 △ §2.5'teki YZ kaydında YZ'nin kendi düzelttikleri: örnek PDF'in `/Length` hesabı, kullanılmayan `using`, eksik `using` (build hatası) ve Türkçe karakter kodlaması nedeniyle başarısız olan barındırma testi. İnsan incelemesinde ayrıca 1 davranış düzeltmesi istendi (gizli derste öğrencinin ders dosyalarını okuması); bu sayıya dahil değildir.
 ¶ Bu dosyalar da aynı oturumda YZ ile üretilmiştir; incelemede ve testte hata bulunmamıştır (0 hata, 1 tur). Modülün YZ kodu olarak satır sayımına dahil edilir.
+
+**Ölçüm yöntemi (05.12.2026, Fatma Zehra, YZ ile):**
+
+- Ölçülen sürüm: `main` üzerinde `47a4105` (PR #67 birleşmesi). Bu, WBS-3 kodunu ve tabloda atıf yapılan son düzeltmeyi (#67) içerir; sonraki PLAN, ADV ve parola doğrulayıcı kodu WBS-4'e aittir ve sayılmadı.
+- Sayılan dosyalar: `src/` (üretim) ve `tests/` (test) altında git'te izlenen `.cs`, `.razor`, `.js`, `.mjs`, `.ts`, `.css` dosyaları. Hariç: `Migrations/` klasörleri ve `*.Designer.cs` (EF Core aracının ürettiği kod), `bin/`, `obj/`, `node_modules/`, `.json`/`.csproj` yapılandırma dosyaları, `ortam/` altındaki eski sistem ölçüm betikleri. Toplam 294 dosya.
+- Satır kuralı: boş satırlar ve yalnızca yorum olan satırlar (`//`, `///`, satır başında açılan `/* */`; Razor'da ayrıca `@* *@` ve `<!-- -->`) sayılmaz. Kodla aynı satırdaki yorum satırı kod sayılır.
+- Modül, dosya yolundan belirlenir: `Auth`, `Courses`/`Crs`, `Assignments`/`Persistence`, `Grading`/`Grd`, `Files` klasörleri ve dosya adı önekleri (`Crs*`, `Grd*`, `File*`, `Asg*`, `Assignment*`, `Submission*`, `Auth*` vb.; `Pages/` altındaki sayfalar da adından). Hiçbir modüle düşmeyen dosyalar (`Program.cs`, `DependencyInjection.cs`, `Abstractions`, `Errors`, `Seeding`, `Fakes`, `Layout`, `app.css`, mimari testleri) Altyapı satırına yazılır.
+- Aynı modülün birden çok satırı olduğunda her satır `git blame 47a4105` ile yazarına ve commit'ine bağlanır: FILE'da Seray §2.1, İrem §2.2, Aslı Ceren §2.4, Fatma Zehra §2.5 (diğer yazarlar §2.1); AUTH'ta Sinem §2.3, diğerleri §1.2; CRS'te Sinem'in PR #20'den (`c7a2b66`) sonraki satırları §2.3, diğerleri §1.3; ASG'de PR #21'in (`535af73`) içindeki satırlar §1.4, sonrakiler §2.4. Başkası tarafından sonradan değiştirilen satır, son değiştirene yazılır; bu yüzden satır bölüşümü yaklaşık, toplam kesindir.
+- COCOMO: Basic COCOMO organik, saat = 2,4 × (satır / 1000)^1,05 × 152; her satır için ayrı hesaplanır. Toplam satırlarda COCOMO toplam KLOC'a uygulanır ("Toplam": 8.121 satır; "Efor kaydı olan 7 satır": 5.994 satır). Satır tahminlerinin toplamı bundan farklıdır (sırasıyla 2.937,3 ve 2.182,8 saat), çünkü formül doğrusal değildir. Oranlarda `~` ile verilen eforlar sayısal değer olarak alınmıştır.
+- Hata / 1.000 satır = hata sayısı / üretim satırı × 1000; yalnızca hata sayısı olan satırlarda.
+- Hesap Python betiğiyle yapıldı (git blame çıktısını satır satır sınıflar, sonra COCOMO'yu hesaplar). Betik depoya eklenmedi; aynı kurallar bu maddelerle tekrarlanabilir.
 
 **Yorum:** Doldurulduktan sonra yazılacak.
 

@@ -29,7 +29,7 @@ Yeni sistem projesinde **Administration → Analysis Method → Automatic Analys
 
 ## Çıktılar
 
-Her koşu artifact olarak yüklenir. Kapsam işinin artifact'ı `sonar-scope-modern` ya da `sonar-scope-legacy` adını taşır. Analiz işininki `sonar-report-modern-<olay>-<run_id>-<deneme>` ya da `sonar-report-legacy-<run_id>-<deneme>` adını taşır ve koşu başarısız olsa da yüklenir.
+Kapsam işi `sonar-scope-modern` ya da `sonar-scope-legacy` artifact'ını yükler. Yeni sistemde SonarCloud ölçüleri, kapsam karşılaştırması ve `sonar-report-modern-<olay>-<run_id>-<deneme>` artifact'ı yalnızca `main` dalına push veya `main` dalında elle tetiklenen koşular için üretilir. Bu koşularda ve eski Moodle iş akışında analiz işi başarısız olsa da tanı çıktıları yüklenir. Eski Moodle analiz artifact'ının adı `sonar-report-legacy-<run_id>-<deneme>` biçimindedir.
 
 | Dosya | İçerik |
 | --- | --- |
@@ -49,7 +49,7 @@ Her koşu artifact olarak yüklenir. Kapsam işinin artifact'ı `sonar-scope-mod
 - Dışa aktarılan ölçüler bu koşunun analiz kimliğine aittir; dışa aktarma sırasında araya yeni bir analiz girmemiştir.
 - Taranan dosyalar beklenen listeyle birebir aynıdır.
 
-Bu koşullardan biri sağlanmazsa analiz işi başarısız olur. PR analizleri yalnız PR'ın getirdiği bulguları gösterir. Bu yüzden resmî ölçüm sayılmaz ve dosya karşılaştırması yapılmaz. cloc'un tanımadığı dosyalar uyarı olarak raporlanır.
+Bu koşullardan biri sağlanmazsa analiz işi başarısız olur. PR analizleri yalnız PR'ın getirdiği bulguları gösterir. SonarCloud kalite kapısı sonucunu GitHub'a bildirir. PR koşularında ölçüler dışa aktarılmaz ve dosya karşılaştırması yapılmaz. cloc'un tanımadığı dosyalar uyarı olarak raporlanır.
 
 **K6 sınıflandırması.** Birincil sınıflandırma, SonarCloud'un software quality etkisidir: `SECURITY`. Kritik/yüksek sayılan önem dereceleri `BLOCKER` ve `HIGH`'tır. SonarCloud belgelerine göre tipler kullanımdan kalkmıştır. Kullanımdan kalkan `VULNERABILITY` tipi ve `BLOCKER`/`CRITICAL` önemi yalnız çapraz kontrol için raporlanır. İki sınıflama farklı sonuç verirse rapor bunu işaretler. Security hotspot'lar bulgu sayısına girmez, ayrı raporlanır.
 

@@ -1,0 +1,242 @@
+{
+ "ortam": {
+  "zaman_utc": "2026-12-05T17:35:57+00:00",
+  "moodle": {
+   "url": "http://localhost:8000",
+   "revizyon": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+   "debug": {
+    "m_config": "debug=0 debugdisplay=0",
+    "config_php": "$CFG->debug = (E_ALL); // DEBUG_DEVELOPER | $CFG->debugdisplay = 1;",
+    "geçerli": "config.php"
+   }
+  },
+  "yeni": {
+   "url": "http://localhost:8080",
+   "depo_head": "f54e2fedbe35c92fff08a7f7669a288651e6d785",
+   "çalışma_ağacı": "kirli",
+   "imaj": "sha256:85b6c69df8e853093d7c151f92302458931870994465d54dd671671840dc2ed0",
+   "imaj_oluşturulma": "2026-12-05T17:11:29.14552714Z",
+   "imaj_kaynağı": "imaj bu koşuda HEAD'den derlendi (beyan)"
+  }
+ },
+ "senaryolar": [
+  {
+   "kimlik": "T-AUTH-09",
+   "gereksinim": "AUTH-FR-09",
+   "sınıf": "K",
+   "başlangıç": "Ortak örnek veri; `ogrenci10` için zorunlu parola değişikliği açılır (Moodle: `yonetici1` web arayüzünden; yeni sistem: test veritabanında bayrak), giriş yapılır, ders açılmaya çalışılır, parola değiştirilmeden bayrak geri alınır.",
+   "beklenen": "Girişte parola değiştirme istenir; değişiklik yapılmadan korunan sayfa açılmaz.",
+   "moodle": [
+    {
+     "senaryo": "T-AUTH-09",
+     "sistem": "moodle",
+     "tür": "doğrulama",
+     "kullanıcı": "yonetici1",
+     "işlem": "GET /user/editadvanced.php?id=17&course=1 (erişim ön kontrolü)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/user/editadvanced.php?id=17&course=1",
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:35:10+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-09",
+     "sistem": "moodle",
+     "tür": "hazırlık",
+     "kullanıcı": "yonetici1",
+     "işlem": "POST /user/editadvanced.php (preference_auth_forcepasswordchange=1)",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": {
+      "tercih": ""
+     },
+     "sonra": {
+      "tercih": "1"
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:35:20+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-09",
+     "sistem": "moodle",
+     "tür": "yönlendirme",
+     "kullanıcı": "ogrenci10",
+     "işlem": "POST /login/index.php (doğru parola)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/login/change_password.php",
+     "mesaj": "You must change your password to proceed.",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "parola_değişikliği_istendi": true
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:35:28+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-09",
+     "sistem": "moodle",
+     "tür": "ret",
+     "kullanıcı": "ogrenci10",
+     "işlem": "GET /course/view.php?id=2 (parola değiştirilmeden)",
+     "http": 303,
+     "yönlendirme": "/login/change_password.php",
+     "son_http": 303,
+     "son_url": "/course/view.php?id=2",
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:35:30+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-09",
+     "sistem": "moodle",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "POST /user/editadvanced.php (preference_auth_forcepasswordchange=0)",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": {
+      "tercih": ""
+     },
+     "sonra": {
+      "tercih": "0"
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:35:40+00:00"
+    }
+   ],
+   "yeni": [
+    {
+     "senaryo": "T-AUTH-09",
+     "sistem": "yeni",
+     "tür": "hazırlık",
+     "kullanıcı": "—",
+     "işlem": "AspNetUsers.RequirePasswordChange = true",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": {
+      "Suspended": "f",
+      "RequirePasswordChange": "f",
+      "AccessFailedCount": "0",
+      "LockoutEnd": ""
+     },
+     "sonra": {
+      "Suspended": "f",
+      "RequirePasswordChange": "t",
+      "AccessFailedCount": "0",
+      "LockoutEnd": ""
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:35:48+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-09",
+     "sistem": "yeni",
+     "tür": "yönlendirme",
+     "kullanıcı": "ogrenci10",
+     "işlem": "POST /api/v1/auth/login (doğru parola)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/api/v1/auth/login",
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "parola_değişikliği_istendi": true
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:35:52+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-09",
+     "sistem": "yeni",
+     "tür": "ret",
+     "kullanıcı": "ogrenci10",
+     "işlem": "GET /api/v1/courses/1 (parola değiştirilmeden)",
+     "http": 403,
+     "yönlendirme": null,
+     "son_http": 403,
+     "son_url": "/api/v1/courses/1",
+     "mesaj": "Devam etmek için parolanızı değiştirmeniz gerekiyor.",
+     "hata_kodu": "password_change_required",
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:35:54+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-09",
+     "sistem": "yeni",
+     "tür": "geri alma",
+     "kullanıcı": "ogrenci10",
+     "işlem": "AspNetUsers bayrakları (özgün değer)",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": {
+      "Suspended": "f",
+      "RequirePasswordChange": "f",
+      "AccessFailedCount": "0",
+      "LockoutEnd": ""
+     },
+     "sonra": {
+      "Suspended": "f",
+      "RequirePasswordChange": "f",
+      "AccessFailedCount": "0",
+      "LockoutEnd": ""
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:35:55+00:00"
+    }
+   ],
+   "notlar": [],
+   "durum": "Aynı",
+   "açıklama": "İki sistem de girişte parola değişikliği istedi ve değişiklik yapılmadan korunan isteği reddetti; bayraklar geri alındı.",
+   "beklenen_durum": "Aynı"
+  }
+ ]
+}

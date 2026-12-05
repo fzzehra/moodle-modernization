@@ -1,0 +1,231 @@
+{
+ "ortam": {
+  "zaman_utc": "2026-12-05T17:34:54+00:00",
+  "moodle": {
+   "url": "http://localhost:8000",
+   "revizyon": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+   "debug": {
+    "m_config": "debug=0 debugdisplay=0",
+    "config_php": "$CFG->debug = (E_ALL); // DEBUG_DEVELOPER | $CFG->debugdisplay = 1;",
+    "geçerli": "config.php"
+   }
+  },
+  "yeni": {
+   "url": "http://localhost:8080",
+   "depo_head": "f54e2fedbe35c92fff08a7f7669a288651e6d785",
+   "çalışma_ağacı": "kirli",
+   "imaj": "sha256:85b6c69df8e853093d7c151f92302458931870994465d54dd671671840dc2ed0",
+   "imaj_oluşturulma": "2026-12-05T17:11:29.14552714Z",
+   "imaj_kaynağı": "imaj bu koşuda HEAD'den derlendi (beyan)"
+  }
+ },
+ "senaryolar": [
+  {
+   "kimlik": "T-AUTH-06",
+   "gereksinim": "AUTH-FR-06",
+   "sınıf": "K",
+   "başlangıç": "`ogrenci10` eşik kadar yanlış parola, ardından doğru parola dener. Moodle eşiği site ayarıdır (WBS-1: 3); yeni sistemde sabit 5.",
+   "beklenen": "Eşikten sonra hesap kilitlenir; doğru parola da reddedilir.",
+   "moodle": [
+    {
+     "senaryo": "T-AUTH-06",
+     "sistem": "moodle",
+     "tür": "okuma",
+     "kullanıcı": "—",
+     "işlem": "m_config lockout* (salt okunur)",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "lockoutduration": "1800",
+      "lockoutthreshold": "0",
+      "lockoutwindow": "1800"
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:34:37+00:00"
+    }
+   ],
+   "yeni": [
+    {
+     "senaryo": "T-AUTH-06",
+     "sistem": "yeni",
+     "tür": "okuma",
+     "kullanıcı": "—",
+     "işlem": "AspNetUsers kilit alanları (önce)",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "Suspended": "f",
+      "RequirePasswordChange": "f",
+      "AccessFailedCount": "0",
+      "LockoutEnd": ""
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:34:38+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-06",
+     "sistem": "yeni",
+     "tür": "ret",
+     "kullanıcı": "ogrenci10",
+     "işlem": "POST /api/v1/auth/login (1. deneme, yanlış parola; beklenen invalid_credentials)",
+     "http": 401,
+     "yönlendirme": null,
+     "son_http": 401,
+     "son_url": "/api/v1/auth/login",
+     "mesaj": "Kullanıcı adı veya parola hatalı.",
+     "hata_kodu": "invalid_credentials",
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:34:40+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-06",
+     "sistem": "yeni",
+     "tür": "ret",
+     "kullanıcı": "ogrenci10",
+     "işlem": "POST /api/v1/auth/login (2. deneme, yanlış parola; beklenen invalid_credentials)",
+     "http": 401,
+     "yönlendirme": null,
+     "son_http": 401,
+     "son_url": "/api/v1/auth/login",
+     "mesaj": "Kullanıcı adı veya parola hatalı.",
+     "hata_kodu": "invalid_credentials",
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:34:43+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-06",
+     "sistem": "yeni",
+     "tür": "ret",
+     "kullanıcı": "ogrenci10",
+     "işlem": "POST /api/v1/auth/login (3. deneme, yanlış parola; beklenen invalid_credentials)",
+     "http": 401,
+     "yönlendirme": null,
+     "son_http": 401,
+     "son_url": "/api/v1/auth/login",
+     "mesaj": "Kullanıcı adı veya parola hatalı.",
+     "hata_kodu": "invalid_credentials",
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:34:45+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-06",
+     "sistem": "yeni",
+     "tür": "ret",
+     "kullanıcı": "ogrenci10",
+     "işlem": "POST /api/v1/auth/login (4. deneme, yanlış parola; beklenen invalid_credentials)",
+     "http": 401,
+     "yönlendirme": null,
+     "son_http": 401,
+     "son_url": "/api/v1/auth/login",
+     "mesaj": "Kullanıcı adı veya parola hatalı.",
+     "hata_kodu": "invalid_credentials",
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:34:48+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-06",
+     "sistem": "yeni",
+     "tür": "ret",
+     "kullanıcı": "ogrenci10",
+     "işlem": "POST /api/v1/auth/login (5. deneme, yanlış parola; beklenen account_locked)",
+     "http": 401,
+     "yönlendirme": null,
+     "son_http": 401,
+     "son_url": "/api/v1/auth/login",
+     "mesaj": "Hesabınız çok sayıda başarısız denemeden sonra kilitlendi. Lütfen daha sonra tekrar deneyin.",
+     "hata_kodu": "account_locked",
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:34:50+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-06",
+     "sistem": "yeni",
+     "tür": "ret",
+     "kullanıcı": "ogrenci10",
+     "işlem": "POST /api/v1/auth/login (6. deneme, doğru parola; beklenen account_locked)",
+     "http": 401,
+     "yönlendirme": null,
+     "son_http": 401,
+     "son_url": "/api/v1/auth/login",
+     "mesaj": "Hesabınız çok sayıda başarısız denemeden sonra kilitlendi. Lütfen daha sonra tekrar deneyin.",
+     "hata_kodu": "account_locked",
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:34:52+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-06",
+     "sistem": "yeni",
+     "tür": "geri alma",
+     "kullanıcı": "ogrenci10",
+     "işlem": "AspNetUsers bayrakları (özgün değer)",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": {
+      "Suspended": "f",
+      "RequirePasswordChange": "f",
+      "AccessFailedCount": "0",
+      "LockoutEnd": ""
+     },
+     "sonra": {
+      "Suspended": "f",
+      "RequirePasswordChange": "f",
+      "AccessFailedCount": "0",
+      "LockoutEnd": ""
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:34:53+00:00"
+    }
+   ],
+   "notlar": [
+    "moodle: Moodle lockoutthreshold=0: WBS-1 ön koşulu (eşik 3) site ayarı değişikliği ister; site ayarı değiştirilmedi"
+   ],
+   "durum": "Bekliyor",
+   "açıklama": "moodle: Moodle lockoutthreshold=0: WBS-1 ön koşulu (eşik 3) site ayarı değişikliği ister; site ayarı değiştirilmedi; yeni sistem: 4 yanlış deneme invalid_credentials, 5. deneme ve ardından doğru parola account_locked; kabul ölçütü sağlandı.",
+   "beklenen_durum": "Aynı"
+  }
+ ]
+}

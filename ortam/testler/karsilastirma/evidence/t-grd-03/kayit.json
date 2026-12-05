@@ -1,0 +1,108 @@
+{
+ "ortam": {
+  "zaman_utc": "2026-12-05T17:31:32+00:00",
+  "moodle": {
+   "url": "http://localhost:8000",
+   "revizyon": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+   "debug": {
+    "m_config": "debug=0 debugdisplay=0",
+    "config_php": "$CFG->debug = (E_ALL); // DEBUG_DEVELOPER | $CFG->debugdisplay = 1;",
+    "geçerli": "config.php"
+   }
+  },
+  "yeni": {
+   "url": "http://localhost:8080",
+   "depo_head": "f54e2fedbe35c92fff08a7f7669a288651e6d785",
+   "çalışma_ağacı": "kirli",
+   "imaj": "sha256:85b6c69df8e853093d7c151f92302458931870994465d54dd671671840dc2ed0",
+   "imaj_oluşturulma": "2026-12-05T17:11:29.14552714Z",
+   "imaj_kaynağı": "imaj bu koşuda HEAD'den derlendi (beyan)"
+  }
+ },
+ "senaryolar": [
+  {
+   "kimlik": "T-GRD-03",
+   "gereksinim": "GRD-FR-03",
+   "sınıf": "K",
+   "başlangıç": "Ortak örnek veri; SENG101'de `ogretmen1` (öğretmen), `asistan1` (düzenleme yetkisiz öğretmen) ve 10 öğrenci kayıtlı. `ogretmen1` not defterini açar.",
+   "beklenen": "Ödev 1 kalemi ve izinli öğrenciler görünür; öğretmen ve asistan öğrenci satırı olarak listelenmez.",
+   "moodle": [
+    {
+     "senaryo": "T-GRD-03",
+     "sistem": "moodle",
+     "tür": "kabul",
+     "kullanıcı": "ogretmen1",
+     "işlem": "GET /grade/report/grader/index.php?id=2",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/grade/report/grader/index.php?id=2",
+     "mesaj": "10 satır",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "satırlar": [
+       "ogrenci1",
+       "ogrenci10",
+       "ogrenci2",
+       "ogrenci3",
+       "ogrenci4",
+       "ogrenci5",
+       "ogrenci6",
+       "ogrenci7",
+       "ogrenci8",
+       "ogrenci9"
+      ],
+      "ödev_1_kalemi": true
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:31:19+00:00"
+    }
+   ],
+   "yeni": [
+    {
+     "senaryo": "T-GRD-03",
+     "sistem": "yeni",
+     "tür": "kabul",
+     "kullanıcı": "ogretmen1",
+     "işlem": "GET /api/v1/courses/1/gradebook",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/api/v1/courses/1/gradebook",
+     "mesaj": "10 satır; roller: Student",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "satırlar": [
+       "ogrenci1",
+       "ogrenci10",
+       "ogrenci2",
+       "ogrenci3",
+       "ogrenci4",
+       "ogrenci5",
+       "ogrenci6",
+       "ogrenci7",
+       "ogrenci8",
+       "ogrenci9"
+      ],
+      "roller": [
+       "Student"
+      ],
+      "ödev_1_kalemi": false
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T17:31:31+00:00"
+    }
+   ],
+   "notlar": [],
+   "durum": "Aynı",
+   "açıklama": "İki sistemde de yalnızca ogrenci1–10 satırı listelendi; ogretmen1 ve asistan1 satır olarak yok. Ödev 1 kalemi: Moodle var, yeni yok (not girilmediği için kalem oluşmadı; karara girmez).",
+   "beklenen_durum": "Aynı"
+  }
+ ]
+}

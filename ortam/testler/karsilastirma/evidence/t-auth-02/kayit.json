@@ -1,6 +1,6 @@
 {
  "ortam": {
-  "zaman_utc": "2026-12-05T15:14:06+00:00",
+  "zaman_utc": "2026-12-05T17:25:58+00:00",
   "moodle": {
    "url": "http://localhost:8000",
    "revizyon": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
@@ -12,11 +12,11 @@
   },
   "yeni": {
    "url": "http://localhost:8080",
-   "depo_head": "745026561f09976363e46d0f0196d3b81d4f7d3a",
-   "çalışma_ağacı": "temiz",
-   "imaj": "sha256:dea4b738d11d05cc63b4712537e348658005c8f30fad88977da3da1f31ae8bbd",
-   "imaj_oluşturulma": "2026-12-05T14:30:32.76884558Z",
-   "imaj_kaynağı": "imaj kaynağı doğrulanmadı"
+   "depo_head": "f54e2fedbe35c92fff08a7f7669a288651e6d785",
+   "çalışma_ağacı": "kirli",
+   "imaj": "sha256:85b6c69df8e853093d7c151f92302458931870994465d54dd671671840dc2ed0",
+   "imaj_oluşturulma": "2026-12-05T17:11:29.14552714Z",
+   "imaj_kaynağı": "imaj bu koşuda HEAD'den derlendi (beyan)"
   }
  },
  "senaryolar": [
@@ -44,7 +44,7 @@
      "değişmedi": null,
      "korunan_içerik_döndü": null,
      "yığın_izi": null,
-     "zaman_utc": "2026-12-05T15:13:29+00:00"
+     "zaman_utc": "2026-12-05T17:25:17+00:00"
     },
     {
      "senaryo": "T-AUTH-02",
@@ -63,7 +63,7 @@
      "değişmedi": null,
      "korunan_içerik_döndü": false,
      "yığın_izi": true,
-     "zaman_utc": "2026-12-05T15:13:40+00:00"
+     "zaman_utc": "2026-12-05T17:25:30+00:00"
     },
     {
      "senaryo": "T-AUTH-02",
@@ -82,7 +82,7 @@
      "değişmedi": null,
      "korunan_içerik_döndü": false,
      "yığın_izi": false,
-     "zaman_utc": "2026-12-05T15:13:42+00:00"
+     "zaman_utc": "2026-12-05T17:25:32+00:00"
     }
    ],
    "yeni": [
@@ -107,7 +107,7 @@
      "değişmedi": true,
      "korunan_içerik_döndü": false,
      "yığın_izi": false,
-     "zaman_utc": "2026-12-05T15:13:59+00:00"
+     "zaman_utc": "2026-12-05T17:25:50+00:00"
     },
     {
      "senaryo": "T-AUTH-02",
@@ -130,7 +130,7 @@
      "değişmedi": true,
      "korunan_içerik_döndü": false,
      "yığın_izi": false,
-     "zaman_utc": "2026-12-05T15:14:06+00:00"
+     "zaman_utc": "2026-12-05T17:25:56+00:00"
     }
    ],
    "notlar": [],

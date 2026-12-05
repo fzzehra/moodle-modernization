@@ -1,0 +1,6 @@
+# docker image ls (diskte açılmış boyut)
+postgres:17 671MB 846a7ddaa67a
+selenium/standalone-firefox:4 3.15GB e85b262cd5e0
+moodlehq/moodle-php-apache:8.3 1.64GB 1db7b6ed013f
+moodlehq/moodle-exttests:latest 580MB c23932615f5b
+axllent/mailpit:v1.10 41.5MB 105bcbd657cc

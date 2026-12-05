@@ -13,6 +13,8 @@ import karsilastirma as k  # noqa: E402
 
 SENARYOLAR = {f'T-AUTH-{n:02d}': f'senaryolar.t_auth_{n:02d}' for n in range(1, 11)}
 SENARYOLAR.update({'T-GRD-03': 'senaryolar.t_grd_03', 'T-GRD-05': 'senaryolar.t_grd_05'})
+SENARYOLAR.update({'T-ASG-02': 'senaryolar.t_asg_02', 'T-ASG-03': 'senaryolar.t_asg_03',
+                   'T-ASG-05': 'senaryolar.t_asg_05'})
 
 
 def main() -> int:

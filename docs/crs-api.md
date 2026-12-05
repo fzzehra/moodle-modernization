@@ -115,6 +115,27 @@ temizlenebilir. Bitiş başlangıçtan sonra olmalıdır; yalnızca bir tarih g�
 mevcut diğer tarihle birlikte doğrulanır, geçersiz aralık `422` döner ve hiçbir alan
 yazılmaz (CRS-FR-07, PR #45).
 
+**Kaydı yapan ve kayıt zamanı (ADV-BR-01).** Kayıt yanıtları `enrolledBy` ve
+`enrolledAt` alanlarını da döndürür:
+
+```json
+{
+  "id": 1, "courseId": 1, "userId": 42, "suspended": false,
+  "startsAt": null, "endsAt": null, "role": "Student",
+  "enrolledBy": 7, "enrolledAt": "2026-12-05T13:47:52.123456+00:00"
+}
+```
+
+- `POST` sırasında sunucu, `enrolledBy` alanına oturumdaki kullanıcıyı (kaydedilen
+  kullanıcıyı değil), `enrolledAt` alanına kaydın oluşturulduğu UTC anı yazar.
+- İstemci bu alanları gönderemez. `POST` veya `PATCH` gövdesinde bulunurlarsa
+  bilinmeyen alan olarak `400` döner.
+- `PATCH` (durum, rol, tarih) bu iki alanı değiştirmez; ilk kayıt bilgisi korunur.
+- Bu alanlar eklenmeden önce oluşturulmuş kayıtlarda ve örnek veri yükleyicisinin
+  eklediği kayıtlarda iki alan `null` döner; geçmiş bilgi uydurulmaz. Moodle'dan
+  aktarılan kayıtlarda değerler aktarım adımı tarafından `user_enrolments.modifierid`
+  ve `timecreated` alanlarından doldurulur, kaynakta yoksa `null` kalır.
+
 ## Hatalar ve mevcut sınırlar
 
 Mevcut `{ "error": { "code": "...", "message": "..." } }` biçimi korunur:

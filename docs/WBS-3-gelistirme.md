@@ -628,7 +628,7 @@ Tasarım: WBS-2 §4.4, kriter K17 (eşik yok, raporlanır). Bütün kod YZ ile y
 | ASG | Ödeve dosya teslimi (§2.4) | 409 | 549 | Bekliyor | 142,7 | Bekliyor | | | | |
 | AUTH ve CRS | Kalan gereksinimler (§2.3) | 787 | 3.156 | 3,085 | 283,7 | 0,0109 | | | | §2.3, PR #31, #43, #44, #45, #46, #47, #48, #49, #56, #58 |
 | **Toplam** | Tüm satırlar | 8.121 | 12.644 | Bekliyor | 3.289,6 | Bekliyor | | | | |
-| **Efor kaydı olan 7 satır** | AUTH §1.2, CRS, GRD, FILE §2.1, §2.2, §2.5, AUTH ve CRS §2.3 | 5.994 | 9.414 | ~9,9 | 2.391,4 | 0,0041 | | | | |
+| **Efor kaydı olan 8 satır** | Altyapı, AUTH §1.2, CRS, GRD, FILE §2.1, §2.2, §2.5, AUTH ve CRS §2.3 | 6.723 | 9.919 | ~10,9 | 2.697,7 | 0,0040 | | | | |
 
 Sinem'in bu iki satırdaki net YZ eforu, PR #58 efor kaydına göre sırasıyla 132,9 dk ve 185,1 dk, toplam 318 dk (5,3 saat). Kullanıcı etkileşim aralıkları bu değerlere dahil değildir.
 
@@ -649,7 +649,7 @@ Sinem'in bu iki satırdaki net YZ eforu, PR #58 efor kaydına göre sırasıyla 
 - Satır kuralı: boş satırlar ve yalnızca yorum olan satırlar (`//`, `///`, satır başında açılan `/* */`; Razor'da ayrıca `@* *@` ve `<!-- -->`) sayılmaz. Kodla aynı satırdaki yorum satırı kod sayılır.
 - Modül, dosya yolundan belirlenir: `Auth`, `Courses`/`Crs`, `Assignments`/`Persistence`, `Grading`/`Grd`, `Files` klasörleri ve dosya adı önekleri (`Crs*`, `Grd*`, `File*`, `Asg*`, `Assignment*`, `Submission*`, `Auth*` vb.; `Pages/` altındaki sayfalar da adından). Hiçbir modüle düşmeyen dosyalar (`Program.cs`, `DependencyInjection.cs`, `Abstractions`, `Errors`, `Seeding`, `Fakes`, `Layout`, `app.css`, mimari testleri) Altyapı satırına yazılır.
 - Aynı modülün birden çok satırı olduğunda her satır `git blame 47a4105` ile yazarına ve commit'ine bağlanır: FILE'da Seray §2.1, İrem §2.2, Aslı Ceren §2.4, Fatma Zehra §2.5 (diğer yazarlar §2.1); AUTH'ta Sinem §2.3, diğerleri §1.2; CRS'te Sinem'in PR #20'den (`c7a2b66`) sonraki satırları §2.3, diğerleri §1.3; ASG'de PR #21'in (`535af73`) içindeki satırlar §1.4, sonrakiler §2.4. Başkası tarafından sonradan değiştirilen satır, son değiştirene yazılır; bu yüzden satır bölüşümü yaklaşık, toplam kesindir.
-- COCOMO: Basic COCOMO organik, saat = 2,4 × (satır / 1000)^1,05 × 152; her satır için ayrı hesaplanır. Toplam satırlarda COCOMO toplam KLOC'a uygulanır ("Toplam": 8.121 satır; "Efor kaydı olan 7 satır": 5.994 satır). Satır tahminlerinin toplamı bundan farklıdır (sırasıyla 2.937,3 ve 2.182,8 saat), çünkü formül doğrusal değildir. Oranlarda `~` ile verilen eforlar sayısal değer olarak alınmıştır.
+- COCOMO: Basic COCOMO organik, saat = 2,4 × (satır / 1000)^1,05 × 152; her satır için ayrı hesaplanır. Toplam satırlarda COCOMO toplam KLOC'a uygulanır ("Toplam": 8.121 satır; "Efor kaydı olan 8 satır": 6.723 satır). Satır tahminlerinin toplamı bundan farklıdır (sırasıyla 2.937,3 ve 2.444,6 saat), çünkü formül doğrusal değildir. Oranlarda `~` ile verilen eforlar sayısal değer olarak alınmıştır.
 - Hata / 1.000 satır = hata sayısı / üretim satırı × 1000; yalnızca hata sayısı olan satırlarda.
 - Hesap Python betiğiyle yapıldı (git blame çıktısını satır satır sınıflar, sonra COCOMO'yu hesaplar). Betik depoya eklenmedi; aynı kurallar bu maddelerle tekrarlanabilir.
 

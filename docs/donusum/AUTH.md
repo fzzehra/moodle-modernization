@@ -83,19 +83,37 @@ AUTH-NFR-03 henüz **aday** statüsünde (yeni gereksinim, eski sistemde doğrud
 
 ### Eskide
 
-Moodle'ın çekirdek `hash_internal_user_password()` fonksiyonu (`public/lib/moodlelib.php`) PHP'nin `password_hash($password, PASSWORD_DEFAULT)`'ını çağırır; `PASSWORD_DEFAULT` PHP 5.5'ten (dolayısıyla Moodle 3.x'ten) beri bcrypt'tir (`$2y$` önekli, 60 karakter). Bu özet biçimi ASP.NET Core Identity'nin kendi (PBKDF2 tabanlı, base64) biçimiyle uyumsuzdur.
+Moodle 5.3.1'in gerçek parola özeti **SHA-512 crypt** (`$6$rounds=N$tuz$özet`, glibc `crypt(3)`), **bcrypt değil**. İlk taslakta "`hash_internal_user_password()` PHP'nin `password_hash($password, PASSWORD_DEFAULT)`'ını çağırır, bu yüzden bcrypt olmalı" diye akla yatkın ama **yanlış** bir varsayım yapılmıştı. 05.12.2026'da bu makinede zaten kurulu olan `moodle-docker` ortamı (`moodle-docker-db-1`) başlatılıp gerçek veritabanı sorgulandı:
+
+```sql
+SELECT username, left(password, 10) AS prefix, length(password) AS len FROM m_user
+WHERE username IN ('admin','ogretmen1','ogrenci1','danisman1','yonetici1');
+--  username  |   prefix   | len
+-- -----------+------------+-----
+--  admin     | $6$rounds= | 119
+--  danisman1 | $6$rounds= | 119
+--  ogrenci1  | $6$rounds= | 119
+--  ogretmen1 | $6$rounds= | 119
+--  yonetici1 | $6$rounds= | 119
+```
+
+Bu özet biçimi de ASP.NET Core Identity'nin kendi (PBKDF2 tabanlı, base64) biçimiyle uyumsuzdur.
 
 ### Yolu
 
-Ekip kararı: "Moodle'daki parola özetleri ASP.NET Identity biçimine uymuyor. Eski özeti tanıyan özel bir parola doğrulayıcı yazılacak: kullanıcı ilk girişte eski parolasıyla girer, doğrulayıcı `SuccessRehashNeeded` döndürür ve parola kendiliğinden yeni biçimle yeniden kaydedilir. Moodle'daki özetin biçimi (`$6$` mı, bcrypt mi) önce eski veritabanından kontrol edilecek." Bu oturumda gerçek Moodle veritabanına erişim yoktu (ayrı `moodle-docker` ortamı kurulu değildi); bu yüzden yalnızca bcrypt desteklendi, bu açıkça **doğrulanmamış bir varsayım** olarak kod ve bu kayıtta işaretlendi. Aktarım sırasında gerçek özetlerin öneki doğrulanmalı; `$6$` (glibc crypt) çıkarsa bu sınıfa ikinci bir dal eklenmesi gerekir — bu, Seray'ın veri aktarımı işiyle birlikte netleşecek bir açık nokta.
+Ekip kararı: "Moodle'daki parola özetleri ASP.NET Identity biçimine uymuyor. Eski özeti tanıyan özel bir parola doğrulayıcı yazılacak: kullanıcı ilk girişte eski parolasıyla girer, doğrulayıcı `SuccessRehashNeeded` döndürür ve parola kendiliğinden yeni biçimle yeniden kaydedilir. Moodle'daki özetin biçimi (`$6$` mı, bcrypt mi) önce eski veritabanından kontrol edilecek." İlk uygulamada bu kontrol atlanıp bcrypt varsayılmış, kod ve bu kayıtta "doğrulanmamış varsayım" diye açıkça işaretlenmişti. Kullanıcı (İrem) bunun nasıl doğrulanacağını sorunca gerçek ortamın bu makinede zaten kurulu olduğu fark edildi (`~/moodle-lab/moodle-docker`); yalnızca veritabanı container'ı (`bin/moodle-docker-compose up -d db`, tam webserver gerekmedi) başlatılıp yukarıdaki sorgu çalıştırıldı — gerçek biçim `$6$` çıktı. Kütüphane de buna göre değiştirildi: `BCrypt.Net-Next` kaldırıldı, SHA-512 crypt (glibc uyumlu) destekleyen **CryptSharpStandard** 1.0.0 eklendi.
 
 ### Yenide
 
-`MoodleLegacyPasswordHasher<TUser> : IPasswordHasher<TUser>` — `VerifyHashedPassword`, özet 60 karakter ve `$2a$`/`$2b$`/`$2y$` ile başlıyorsa (`IsLegacyMoodleBcryptHash`) `BCrypt.Net.BCrypt.Verify` ile doğrular, başarılıysa `PasswordVerificationResult.SuccessRehashNeeded` döner; aksi hâlde normal `PasswordHasher<TUser>`'a devreder. `HashPassword` her zaman Identity'nin kendi biçimini üretir (yeni kullanıcılar hiç bcrypt görmez). DI kaydı (`DependencyInjection.cs`) bilerek `AddIdentityCore<AppUser>(...)`'dan **önce** yapılır — Identity kendi varsayılanını `TryAddScoped` ile ekler, bu yüzden sonradan eklenen bir kayıt etkisiz kalırdı. `SuccessRehashNeeded` dönüşü `UserManager<AppUser>.CheckPasswordAsync`'in kendi içinde otomatik olarak işlenir; `AuthService.LoginAsync`'e hiçbir ek kod eklenmedi. [MoodleLegacyPasswordHasher.cs][password-hasher]
+`MoodleLegacyPasswordHasher<TUser> : IPasswordHasher<TUser>` — `VerifyHashedPassword`, özet `$6$` ile başlıyorsa (`IsLegacyMoodleCryptHash`) `CryptSharp.Crypter.CheckPassword` ile doğrular (özetteki tuz/round sayısıyla yeniden hesaplayıp karşılaştırır), başarılıysa `PasswordVerificationResult.SuccessRehashNeeded` döner; aksi hâlde normal `PasswordHasher<TUser>`'a devreder. `HashPassword` her zaman Identity'nin kendi biçimini üretir (yeni kullanıcılar hiç `$6$` görmez). DI kaydı (`DependencyInjection.cs`) bilerek `AddIdentityCore<AppUser>(...)`'dan **önce** yapılır — Identity kendi varsayılanını `TryAddScoped` ile ekler, bu yüzden sonradan eklenen bir kayıt etkisiz kalırdı. `SuccessRehashNeeded` dönüşü `UserManager<AppUser>.CheckPasswordAsync`'in kendi içinde otomatik olarak işlenir; `AuthService.LoginAsync`'e hiçbir ek kod eklenmedi. [MoodleLegacyPasswordHasher.cs][password-hasher]
 
 ### Kanıt
 
-Gereksinim kimliğine bağlı değil (ekip kararı, formal bir AUTH-FR/BR değil). **Yeni koşu:** 10 birim testi (`MoodleLegacyPasswordHasherTests`: doğru/yanlış eski parola, önek tanıma, zaten taşınmış özetin normal yoldan çalışması), 2 entegrasyon testi (`MoodleLegacyPasswordHasherIntegrationTests`, gerçek PostgreSQL + gerçek HTTP: `/api/v1/auth/login`'e doğrudan veritabanına yazılmış bir bcrypt özetiyle giriş yapılıyor, başarılı girişten sonra özetin artık bcrypt olmadığı ve aynı parolayla ikinci girişin hâlâ çalıştığı doğrulanıyor; yanlış parolayla özetin **değişmediği** ayrıca doğrulanıyor). WBS-5 bekliyor (gerçek Moodle veritabanı erişimi olmadığından eski sistemle doğrudan karşılaştırma yapılamadı).
+Gereksinim kimliğine bağlı değil (ekip kararı, formal bir AUTH-FR/BR değil).
+
+**En güçlü kanıt — gerçek Moodle özetiyle doğrudan doğrulama (05.12.2026):** `moodle-docker` ortamından `ogrenci1` kullanıcısının gerçek özeti çekildi (`$6$rounds=10000$HP5oyU.DuAoRJo7N$Ka...`, `ortam/ornek-veri.feature`'da şifresi kendisiyle aynı: `ogrenci1`). Ayrı, tek seferlik bir doğrulama betiğiyle `CryptSharp.Crypter.CheckPassword("ogrenci1", <bu gerçek özet>)` → **`True`**; `CheckPassword("yanlis-sifre", <aynı özet>)` → **`False`**. Bu, sahte/üretilmiş bir özetle değil, gerçek eski sistemin ürettiği bir özetle yapılmış doğrudan bir karşılaştırmadır.
+
+**Yeni koşu (birim/entegrasyon):** 9 birim testi (`MoodleLegacyPasswordHasherTests`: doğru/yanlış eski parola, `$6$` önek tanıma, zaten taşınmış özetin normal yoldan çalışması), 2 entegrasyon testi (`MoodleLegacyPasswordHasherIntegrationTests`, gerçek PostgreSQL + gerçek HTTP: `/api/v1/auth/login`'e doğrudan veritabanına yazılmış bir SHA-512 crypt özetiyle giriş yapılıyor, başarılı girişten sonra özetin artık `$6$` olmadığı ve aynı parolayla ikinci girişin hâlâ çalıştığı doğrulanıyor; yanlış parolayla özetin **değişmediği** ayrıca doğrulanıyor). WBS-5 bekliyor (eski sistemle uçtan uca, aynı HTTP akışıyla karşılaştırmalı bir koşu henüz yok — yalnızca özet biçimi doğrulandı).
 
 ## YZ kullanımı ve doğrulanabilir insan katkısı
 
@@ -110,6 +128,8 @@ WBS-3 §1.2, Claude Code (Claude Sonnet 5) kullanımını kaynak/gereksinim anal
 **YZ çalışma kaydı (05.12.2026):** Claude Code (Claude Sonnet 5) ile mevcut `AuthService.cs`, `CapabilityRules.cs`, `AuthAccessPolicy.cs`, `PasswordChangeRequiredMiddleware.cs`, `DependencyInjection.cs` okunarak derlendi; `docs/WBS-1-analiz.md` §4.1 ve `docs/izlenebilirlik.md` AUTH satırlarıyla çapraz kontrol edildi. Bu belge hazırlanırken build veya test çalıştırılmadı (salt dokümantasyon). Ayrıntılı süre ölçülmedi.
 
 **YZ çalışma kaydı (05.12.2026, takip — §5 eski parola doğrulayıcı):** Claude Code (Claude Sonnet 5) ile `MoodleLegacyPasswordHasher<TUser>` yazıldı, `BCrypt.Net-Next` 4.2.0 NuGet paketi eklendi, DI kaydının `AddIdentityCore`'dan önce gelmesi gerektiği (Identity'nin `TryAddScoped`'ı yüzünden) `UserManager`/`PasswordHasher<TUser>` kaynak kodu okunarak doğrulandı. 10 birim + 2 entegrasyon testi yazılıp çalıştırıldı (hepsi geçti); tüm paket (531 birim + AUTH entegrasyon alt kümesi 61) yeniden koşuldu, regresyon yok. İnsan incelemesi henüz tamamlanmadı.
+
+**Düzeltme (05.12.2026, aynı gün):** Kullanıcı (İrem) "bu varsayımı nasıl doğrularız" diye sorunca, bu makinede zaten kurulu olan `moodle-docker` ortamının (`~/moodle-lab/moodle-docker`, önceki bir oturumdan kalma) fark edilmediği anlaşıldı. Yalnızca veritabanı container'ı başlatılıp (`bin/moodle-docker-compose up -d db`) `m_user.password` sütunu doğrudan sorgulandı: gerçek biçim bcrypt **değil**, `$6$rounds=...` (SHA-512 crypt), 119 karakter. İlk varsayım (bcrypt) **yanlış çıktı**. `BCrypt.Net-Next` kaldırılıp `CryptSharpStandard` eklendi, `MoodleLegacyPasswordHasher` ve her iki test dosyası SHA-512 crypt'e göre yeniden yazıldı (`CryptSharp.Crypter.CheckPassword`, API'si `strings`+küçük bir yansıma (reflection) aracıyla DLL'den çıkarıldı çünkü ilk denenen `Crypt.Crypt`/`CryptSharp.Utility.Crypter` adları yanlış çıktı). En güçlü doğrulama olarak `ogrenci1`'in **gerçek** özeti çekilip ayrı bir betikle `Crypter.CheckPassword("ogrenci1", <gerçek özet>)` → `True`, yanlış şifreyle `False` olduğu doğrudan kanıtlandı (yukarıdaki "En güçlü kanıt" paragrafı). Tüm testler (530 birim + AUTH entegrasyonu 61) tekrar yeşil.
 
 [m-authn]: https://github.com/moodle/moodle/blob/cfe123f26fc7071981fe949cb16cd5a08a8234f1/public/lib/moodlelib.php#L3795
 [m-complete]: https://github.com/moodle/moodle/blob/cfe123f26fc7071981fe949cb16cd5a08a8234f1/public/lib/moodlelib.php#L4074

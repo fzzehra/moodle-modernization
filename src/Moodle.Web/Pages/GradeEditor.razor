@@ -6,7 +6,9 @@
 @* GRD-FR-01, GRD-BR-01, GRD-BR-02: öğretmenin ödev puanı ekranı. Deneme ?attempt= ile seçilir (varsayılan 0). *@
 <PageTitle>Ödev puanı · Moodle</PageTitle>
 <HeadContent><link rel="stylesheet" href="_content/Moodle.Web/grd.css" /></HeadContent>
-<nav class="crs-breadcrumb" aria-label="Not gezinme"><a href="grades">Notlar</a><span>/ Ödev puanı</span></nav>
+@* ?courseId= yalnızca not defterinden gelindiğinde dönüş bağlantısı içindir; yetki ve veri ödevden sunucuda belirlenir. *@
+<nav class="crs-breadcrumb" aria-label="Not gezinme"><a href="grades">Notlar</a>@if (GradebookHref is not null)
+    {<span>/</span><a href="@GradebookHref">Not defteri</a>}<span>/ Ödev puanı</span></nav>
 <div class="crs-heading"><div><h1>Ödev puanı</h1>
     <p>Ödev #@AssignmentId · Öğrenci #@LearnerId · Deneme @EffectiveAttempt</p></div>
 </div>
@@ -50,6 +52,10 @@
             </div>
             <div class="crs-actions">
                 <button type="submit" class="crs-primary">Kaydet</button>
+                @if (GradebookHref is not null)
+                {
+                    <a href="@GradebookHref" data-testid="back-to-gradebook">Not defterine dön</a>
+                }
             </div>
         </fieldset>
     </EditForm>
@@ -60,7 +66,10 @@
     [Parameter] public int LearnerId { get; set; }
     [SupplyParameterFromQuery(Name = "attempt")] public int? Attempt { get; set; }
 
+    [SupplyParameterFromQuery(Name = "courseId")] public int? CourseId { get; set; }
+
     private int EffectiveAttempt => Attempt ?? 0;
+    private string? GradebookHref => CourseId is > 0 ? $"courses/{CourseId}/gradebook" : null;
     private (int, int, int)? _requested;
     private GrdGradeView? _view;
     private GradeEditModel? _model;

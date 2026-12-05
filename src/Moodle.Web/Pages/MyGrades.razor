@@ -6,8 +6,7 @@
 @* GRD-FR-02, GRD-NFR-01: öğrenci yalnızca kendi görünür notlarını görür; öğrenci kimliği oturumdan gelir. *@
 <PageTitle>Notlarım · Moodle</PageTitle>
 <HeadContent><link rel="stylesheet" href="_content/Moodle.Web/grd.css" /></HeadContent>
-<nav class="crs-breadcrumb" aria-label="Not gezinme"><a href="grades">Notlar</a><span>/ Notlarım</span></nav>
-<div class="crs-heading"><div><h1>Notlarım</h1><p>Ders #@CourseId</p></div></div>
+<GrdCourseHeading CourseId="CourseId">Notlarım</GrdCourseHeading>
 <GrdNotice Loading="Loading" Busy="Busy" Error="Error" Success="@Success" OnRetry="RefreshAsync" />
 <noscript><p>Not raporu için JavaScript'i etkinleştirin.</p></noscript>
 

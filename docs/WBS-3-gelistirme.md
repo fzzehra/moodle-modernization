@@ -615,7 +615,7 @@ Tasarım: WBS-2 §4.4, kriter K17 (eşik yok, raporlanır). Bütün kod YZ ile y
 | Modül | Kapsam | Satır (boş ve yorum hariç) | Test satırı (boş ve yorum hariç) | Gerçek efor, YZ ile (saat) | COCOMO elle tahmini (saat) | Oran (gerçek / tahmin) | İnceleme ve testte bulunan hata | Hata / 1.000 satır | İnceleme turu | Kaynak |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | **1. sürüm** | | | | | | | | | | |
-| Altyapı | Ortak bileşenler (§1.1) | 729 | 505 | Bekliyor | 261,8 | Bekliyor | | | | |
+| Altyapı | Ortak bileşenler (§1.1) | 729 | 505 | ~1 | 261,8 | 0,0038 | 2※ | 2,74 | | `yz-kaydi-seray.md` §1–2 (oturum kaydı, alt sınır); PR #19, #25, #26 |
 | AUTH | Kimlik ve yetki (§1.2) | 646 | 318 | ~1 | 230,6 | 0,0043 | 6† | 9,29 | 1 | PR (şube: `irem/auth-wbs3`); `ManualAccountStatusCheck.cs`¶ |
 | CRS | Ders ve kayıt (§1.3) | 1.467 | 1.366 | 2,215 | 545,5 | 0,0041 | | | | §1.3, PR #20, #58 |
 | ASG | Ödev ve teslim (§1.4) | 703 | 1.176 | Bekliyor | 252,0 | Bekliyor | | | | |
@@ -640,6 +640,7 @@ Sinem'in bu iki satırdaki net YZ eforu, PR #58 efor kaydına göre sırasıyla 
 ‡ §2.1'deki YZ kaydından: seed verisini okuyan testin çalışma zamanı modelinde kırılması ve sahte dosya politikasının üretimde kayıtlı kalması (fail-closed kalıbına çevrildi). İnsan düzeltmesi yok. İnceleme turu sayısı kayıtta yok. Efor, kayıttaki "YZ ile çalışma: ~1 saat (oturum kaydı, alt sınır)" değeridir. Kayıtta ayrıca "İnsan: ~1 saat (tahmin)" yazılıdır.
 △ §2.5'teki YZ kaydında YZ'nin kendi düzelttikleri: örnek PDF'in `/Length` hesabı, kullanılmayan `using`, eksik `using` (build hatası) ve Türkçe karakter kodlaması nedeniyle başarısız olan barındırma testi. İnsan incelemesinde ayrıca 1 davranış düzeltmesi istendi (gizli derste öğrencinin ders dosyalarını okuması); bu sayıya dahil değildir.
 ¶ Bu dosyalar da aynı oturumda YZ ile üretilmiştir; incelemede ve testte hata bulunmamıştır (0 hata, 1 tur). Modülün YZ kodu olarak satır sayımına dahil edilir.
+※ `yz-kaydi-seray.md` §1 ve §2'deki YZ kayıtlarından: OpenAPI ve Mvc.Testing paketlerinin önizleme sürümüne (11.0.0) çözümlenip derleme hatası vermesi (10.0.13'e sabitlendi) ve tohumlama testindeki tablo satırı sayma hatası. İnsan düzeltmesi yok. İnceleme turu sayısı kayıtta yok. Efor, iki kayıttaki "YZ ile çalışma: ~0,5 saat (oturum kaydı)" değerlerinin toplamıdır (iskelet ve altyapı PR #19; tohumlama PR #25, CRS tohumlama PR #26). Oturum kaydında 15 dakikadan uzun aralar sayılmadığı için alt sınırdır; insan süresi (~2 saat, tahmin) dahil değildir. `Program.cs` ve `DependencyInjection.cs` gibi dosyalara başka modüllerin eklediği satırlar da bu satırda sayıldığından oran gösterge olarak okunmalıdır.
 
 **Ölçüm yöntemi (05.12.2026, Fatma Zehra, YZ ile):**
 

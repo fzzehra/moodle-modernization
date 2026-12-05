@@ -173,6 +173,7 @@ public sealed class AuthBusinessRuleTests
     [InlineData("mod/assign:view")]
     [InlineData("mod/assign:submit")]
     [InlineData("grade.view")]
+    [InlineData("course.content.view")]
     public async Task AUTH_BR_14_Course_content_requires_an_active_enrolment_in_that_course(string capability)
     {
         // Oturum açmış, sistem rolü olmayan kullanıcı yalnız 2 numaralı derste etkin öğrenci.

@@ -1,0 +1,142 @@
+{
+ "ortam": {
+  "zaman_utc": "2026-12-05T15:14:06+00:00",
+  "moodle": {
+   "url": "http://localhost:8000",
+   "revizyon": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+   "debug": {
+    "m_config": "debug=0 debugdisplay=0",
+    "config_php": "$CFG->debug = (E_ALL); // DEBUG_DEVELOPER | $CFG->debugdisplay = 1;",
+    "geçerli": "config.php"
+   }
+  },
+  "yeni": {
+   "url": "http://localhost:8080",
+   "depo_head": "745026561f09976363e46d0f0196d3b81d4f7d3a",
+   "çalışma_ağacı": "temiz",
+   "imaj": "sha256:dea4b738d11d05cc63b4712537e348658005c8f30fad88977da3da1f31ae8bbd",
+   "imaj_oluşturulma": "2026-12-05T14:30:32.76884558Z",
+   "imaj_kaynağı": "imaj kaynağı doğrulanmadı"
+  }
+ },
+ "senaryolar": [
+  {
+   "kimlik": "T-AUTH-02",
+   "gereksinim": "AUTH-FR-02",
+   "sınıf": "K",
+   "başlangıç": "Ortak örnek veri; `ogrenci1` SENG101 öğrencisi, `ogretmen1` düzenleyici öğretmen. Öğrenci ve oturumsuz kullanıcı SENG101 ders ayarlarını değiştirmeye çalışır.",
+   "beklenen": "Ders ayarlarına erişim reddedilir; düzenleme formu veya ders verisi dönmez, ders değişmez.",
+   "moodle": [
+    {
+     "senaryo": "T-AUTH-02",
+     "sistem": "moodle",
+     "tür": "doğrulama",
+     "kullanıcı": "ogretmen1",
+     "işlem": "GET /course/view.php?id=2 (ders kimliği doğrulama)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/course/view.php?id=2",
+     "mesaj": "SENG101 bulundu",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T15:13:29+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-02",
+     "sistem": "moodle",
+     "tür": "ret",
+     "kullanıcı": "ogrenci1",
+     "işlem": "GET /course/edit.php?id=2",
+     "http": 500,
+     "yönlendirme": null,
+     "son_http": 500,
+     "son_url": "/course/edit.php?id=2",
+     "mesaj": "Sorry, but you do not currently have permissions to do that (Update course settings).",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": true,
+     "zaman_utc": "2026-12-05T15:13:40+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-02",
+     "sistem": "moodle",
+     "tür": "ret",
+     "kullanıcı": "anonim",
+     "işlem": "GET /course/edit.php?id=2",
+     "http": 303,
+     "yönlendirme": "http://localhost:8000/login/index.php",
+     "son_http": 303,
+     "son_url": "/course/edit.php?id=2",
+     "mesaj": "başlık: Redirect",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": false,
+     "zaman_utc": "2026-12-05T15:13:42+00:00"
+    }
+   ],
+   "yeni": [
+    {
+     "senaryo": "T-AUTH-02",
+     "sistem": "yeni",
+     "tür": "ret",
+     "kullanıcı": "ogrenci1",
+     "işlem": "PATCH /api/v1/courses/1 fullName",
+     "http": 403,
+     "yönlendirme": null,
+     "son_http": 403,
+     "son_url": "/api/v1/courses/1",
+     "mesaj": "Bu işlem için yetkiniz yok.",
+     "hata_kodu": "forbidden",
+     "önce": {
+      "fullName": "Programlamaya Giriş"
+     },
+     "sonra": {
+      "fullName": "Programlamaya Giriş"
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": false,
+     "zaman_utc": "2026-12-05T15:13:59+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-02",
+     "sistem": "yeni",
+     "tür": "ret",
+     "kullanıcı": "anonim",
+     "işlem": "PATCH /api/v1/courses/1 fullName",
+     "http": 401,
+     "yönlendirme": null,
+     "son_http": 401,
+     "son_url": "/api/v1/courses/1",
+     "mesaj": "Oturum açmanız gerekiyor.",
+     "hata_kodu": "not_authenticated",
+     "önce": {
+      "fullName": "Programlamaya Giriş"
+     },
+     "sonra": {
+      "fullName": "Programlamaya Giriş"
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": false,
+     "zaman_utc": "2026-12-05T15:14:06+00:00"
+    }
+   ],
+   "notlar": [],
+   "durum": "Aynı",
+   "açıklama": "İki sistem de reddetti; korunan içerik dönmedi, veri değişmedi.",
+   "beklenen_durum": "Aynı"
+  }
+ ]
+}

@@ -108,10 +108,17 @@ Yeni işlev; kabul kriterleri [WBS-1 §4.3](WBS-1-analiz.md) bölümündedir. AD
 
 ## 8. PLAN kabul testleri (İrem)
 
-Yeni işlev; kabul kriterleri [WBS-1 §5](WBS-1-analiz.md) bölümündedir.
+Yeni işlev; kabul kriterleri [WBS-1 §5](WBS-1-analiz.md) bölümündedir. Girdi verisi ADV henüz yazılmadığından sahte gerçeklemeden gelir (`FakePrerequisiteQuery`/`FakeCapacityQuery`, bkz. [WBS-4 §3.2](WBS-4-yeni-islevler-aktarim.md)); sahte veri örnek veri setindeki gerçek kimliklerle tutarlıdır (SENG101=1→SENG201=2→CENG301=3, `ogrenci1`=6 SENG101'i tamamlamış).
 
 | Gereksinim | Kabul kriteri | Senaryo | Sonuç ve kanıt | Durum |
 | --- | --- | --- | --- | --- |
+| PLAN-FR-01 | Ön şartı sağlanmayan ders listede yer almaz. | `ogrenci1` (SENG101 tamamlanmış) için plan isteği | **Yeni koşu:** birim testi `PlanRecommendationServiceTests.Student_with_completed_prerequisite_gets_the_next_course_recommended_and_the_rest_blocked`; canlı doğrulama (`curl`, `localhost:8080`): SENG201 önerildi, CENG301 (SENG201 tamamlanmadığından) engellendi | Geçti (yeni işlev) |
+| PLAN-FR-02 | Yumuşak kısıtı sağlanmayan ders "önerilir, dikkat" etiketiyle listede kalır. | Hard sağlanmış, soft sağlanmamış öğrenci (test senaryosu) | **Yeni koşu:** `PlanRecommendationServiceTests.Unmet_soft_constraint_keeps_the_course_listed_but_flags_it_as_a_warning` | Geçti (yeni işlev) |
+| PLAN-FR-03 | Kontenjanı dolu ders "dolu" etiketiyle işaretlenir. | `AlwaysFullCapacity` sahte kontenjan | **Yeni koşu:** `PlanRecommendationServiceTests.Full_course_is_flagged_full_instead_of_recommended` | Geçti (yeni işlev) |
+| PLAN-FR-04 | Her ders satırında en az bir gerekçe metni vardır. | Tüm yukarıdaki senaryolar | **Yeni koşu:** yukarıdaki dört testin tamamı `Reasons`'ın boş olmadığını ayrıca denetler | Geçti (yeni işlev) |
+| PLAN-FR-05 | Danışman giriş yaptığında kendi öğrencisinin planını görebilir. | `danisman1` (5) → `ogrenci1`'in (6) planı | **Yeni koşu:** birim testi `PlanAuthorizationTests.Assigned_advisor_can_view_their_students_plan`; canlı doğrulama: 200 döndü, atanmadığı öğrenci (#8) için 403 | Geçti (yeni işlev) |
+| PLAN-NFR-01 | Yetkisiz istek reddedilir. | `ogrenci2` → `ogrenci1`'in planı; anonim istek | **Yeni koşu:** `PlanAuthorizationTests.Unrelated_user_is_rejected_with_403`, `Anonymous_caller_is_rejected_with_401`; canlı doğrulama: 403 | Geçti (yeni işlev) |
+| ADV-FR-07 | Reddedilen ders için en az bir alternatif ders önerisi listelenir. | `ogrenci1` için CENG301 reddi senaryosu | **Yeni koşu:** `PlanRecommendationServiceTests.SuggestAlternatives_returns_recommended_courses_other_than_the_rejected_one`; canlı doğrulama: `alternatives/3` → SENG201 döndü | Geçti (yeni işlev) |
 
 ## 9. Özet: K1–K3 (Fatma Zehra)
 

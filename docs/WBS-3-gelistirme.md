@@ -236,6 +236,15 @@ madde incelendi:
   advisory kilitler aynı anahtarda birbirini bloklar. Yani yükleme ile temizlik görevi artık aynı içerik
   üzerinde yarışmıyor; §2.5 yazıldığındaki `EnsureBlobRowAsync` yolu Aslı Ceren'in PR'ıyla zaten devre dışı
   kalmış, sadece ölü kod olarak duruyordu. Bu oturumda ölü kod silindi, davranışta değişiklik yok.
+  **Düzeltme (05.12.2026):** Yukarıdaki "zaten kapanmış" değerlendirmesi eksikti — yalnızca upload
+  (`DraftUploadService`) ile temizlik (`FileMaintenanceService`) çiftini kapsıyordu. `FileService.cs`'teki
+  **silme** yolu (`SoftDeleteAsync`, `DeleteAsync`/`DeleteFromDraftAsync`/`CommitAsync`'in replace dalından
+  çağrılır) aynı `file_blob.OrphanedAt` alanını **kilitsiz** bir check-then-set ile işaretliyordu; temizlik
+  görevi tam o anda aynı içeriği zaten kullanılmıyor sayıp silebilirdi. Bu oturumda `SoftDeleteAsync`'e de
+  aynı içerik-hash'i tabanlı `pg_advisory_xact_lock` eklendi (çağıranlar artık bir ambient transaction açıp
+  kilidi `SaveChangesAsync`+commit'e kadar tutuyor). Gerçek Postgres oturumları arası kilit bekleşimini
+  kanıtlayan test: `tests/Moodle.IntegrationTests/FileDeleteBlobLockTests.cs`. `docs/izlenebilirlik.md`
+  FILE-BUG-04 satırı buna göre güncellendi.
 - **`course.managefiles` tanımsızlığı — zaten tanımlı.** Aslı Ceren aynı gün (PR #52,
   `a7eb58e`) `CapabilityRules.cs`'e `"course.managefiles" => isSiteManager || isEditingTeacher` satırını
   eklemiş; §2.5'teki not o PR'dan önceki duruma aitti. Ek iş gerekmedi.

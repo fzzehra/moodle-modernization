@@ -254,6 +254,34 @@ def cmd_cloc(args: argparse.Namespace) -> None:
     print(f"cloc {summary['cloc_version']}: {summary['total_files']} dosya, {summary['total_code']} kod satırı", file=sys.stderr)
 
 
+def sonar_error_detail(error: urllib.error.HTTPError) -> str:
+    # Server messages may echo request values. Emit only fixed descriptions.
+    try:
+        payload = json.loads(error.read(8192))
+    except (ValueError, OSError):
+        return "API yanıtı okunabilir bir hata ayrıntısı içermiyor"
+    errors = payload.get("errors") if isinstance(payload, dict) else None
+    if isinstance(errors, list):
+        for entry in errors:
+            message = entry.get("msg") if isinstance(entry, dict) else None
+            if not isinstance(message, str):
+                continue
+            message = message.lower()
+            if "is not of type long" in message:
+                return "API, dalın uzun ömürlü olmadığını bildirdi"
+            if re.search(r"branch.*(?:not found|does not exist)|could not find.*branch", message):
+                return "API, dalın bulunamadığını bildirdi"
+            if re.search(r"project.*(?:not found|does not exist)|could not find.*project", message):
+                return "API, projenin bulunamadığını bildirdi"
+            if "insufficient privileges" in message or "browse permission" in message:
+                return "API, proje erişim yetkisinin yetersiz olduğunu bildirdi"
+            if "parameter" in message:
+                for name in ("project", "branch", "pullrequest", "organization", "p", "ps"):
+                    if re.search(rf"['\"]{name}['\"]", message):
+                        return f"API, `{name}` parametresiyle ilgili hata bildirdi"
+    return "API hata ayrıntısı güvenli biçimde özetlenemedi"
+
+
 class Sonar:
     def __init__(self, base_url: str, organization: str | None):
         self.base = base_url.rstrip("/")
@@ -273,7 +301,9 @@ class Sonar:
                 if error.code in (429, 500, 502, 503, 504) and attempt < 5:
                     time.sleep(5 * (attempt + 1))
                     continue
-                raise RuntimeError(f"SonarCloud API {error.code}: {path}") from None
+                with error:
+                    detail = sonar_error_detail(error)
+                raise RuntimeError(f"SonarCloud API {error.code}: {path} ({detail})") from None
             except urllib.error.URLError as error:
                 if attempt < 5:
                     time.sleep(5 * (attempt + 1))

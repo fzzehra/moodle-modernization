@@ -142,14 +142,21 @@ def yeni(baglam: Baglam) -> list[Gozlem]:
         if geri != ('', ''):
             raise RuntimeError(f'SENG101 Ödev 1 (yeni sistem) tarihleri özgün değerine geri alınamadı: {geri}')
 
-    yanit2 = ogrenci.istek('PUT', sub_yol, {'text': METIN_REOPEN, 'version': 0})
-    sonra2 = ogrenci.istek('GET', sub_yol).json() or {}
-    sonra2_sub = sonra2.get('submission') or {}
-    gozlemler.append(Gozlem(
-        KIMLIK, 'yeni', 'kabul', KULLANICI, f'PUT {sub_yol} (yeniden açılınca)', http=yanit2.kod, son_http=yanit2.kod,
-        sonra={'durum': sonra2.get('status'), 'metin': sonra2_sub.get('text')},
-        korunan_içerik_döndü=yanit2.kod in (200, 201) and sonra2.get('status') == 'submitted'
-        and sonra2_sub.get('text') == METIN_REOPEN))
+    try:
+        yanit2 = ogrenci.istek('PUT', sub_yol, {'text': METIN_REOPEN, 'version': 0})
+        sonra2 = ogrenci.istek('GET', sub_yol).json() or {}
+        sonra2_sub = sonra2.get('submission') or {}
+        gozlemler.append(Gozlem(
+            KIMLIK, 'yeni', 'kabul', KULLANICI, f'PUT {sub_yol} (yeniden açılınca)', http=yanit2.kod,
+            son_http=yanit2.kod, sonra={'durum': sonra2.get('status'), 'metin': sonra2_sub.get('text')},
+            korunan_içerik_döndü=yanit2.kod in (200, 201) and sonra2.get('status') == 'submitted'
+            and sonra2_sub.get('text') == METIN_REOPEN))
+    finally:
+        # Pozitif kontrol gerçek bir teslim yaratır; T-ASG-03'ün güvendiği 6/4 örnek veri dağılımını
+        # kirletmemek için temizlenir (bkz. t_asg_01.py'deki aynı gerekçe).
+        yeni_sql(f'DELETE FROM "Submissions" WHERE "LearnerId" = '
+                f"(SELECT \"Id\" FROM \"AspNetUsers\" WHERE \"UserName\" = '{KULLANICI}') "
+                f'AND "AssignmentId" = {odev_id}')
     return gozlemler
 
 

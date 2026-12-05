@@ -132,8 +132,8 @@ public static class DependencyInjection
         // bu aşamada yoktur; sahteler kapalıyken bu arayüzleri istemek açık bir hata verir, sahte asla devreye girmez.
         // useDevelopmentFakes yalnızca Development/Testing ortamında açıkça istenirse true olur (DevelopmentConfiguration).
         // ADV kalıcılığı (K6). Gerçek servisler sonraki aşamada bu bağlamı ve AdvCourseCapacityLock'u (K1) kullanır.
-        services.AddDbContext<Moodle.Infrastructure.Advising.AdvDbContext>(options =>
-            options.UseNpgsql(Moodle.Infrastructure.Advising.AdvDatabaseConfiguration.ConnectionString));
+        services.AddDbContext<Moodle.Infrastructure.Advising.AdvDbContext>(
+            Moodle.Infrastructure.Advising.AdvDatabaseConfiguration.Configure);
         services.AddSingleton<FakeAdvisingState>();
         services.AddScoped<ICourseEnrolmentCommand>(sp => DevelopmentOnly(sp, useDevelopmentFakes,
             () => ActivatorUtilities.CreateInstance<FakeCourseEnrolmentCommand>(sp)));

@@ -1,0 +1,116 @@
+name: SonarCloud (eski Moodle)
+
+# Eski Moodle 5.3.1 için K6 ve K13–K15 statik analizi; yalnız elle tetiklenir.
+# Revizyon sabittir. Kapsam: quality/scope/legacy.scope (Kapsam A).
+# Analiz işi, SONAR_ORGANIZATION ve SONAR_PROJECT_KEY_LEGACY repository variable'ları tanımlanana kadar atlanır.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sonarcloud-legacy
+  cancel-in-progress: false
+
+env:
+  MOODLE_REPOSITORY: moodle/moodle
+  MOODLE_COMMIT: cfe123f26fc7071981fe949cb16cd5a08a8234f1
+  MOODLE_VERSION: 5.3.1
+  SCOPE_FILE: quality/scope/legacy.scope
+
+jobs:
+  scope:
+    name: Kapsam ve cloc (eski Moodle)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.MOODLE_REPOSITORY }}
+          ref: ${{ env.MOODLE_COMMIT }}
+          path: legacy
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Revizyonu doğrula
+        run: test "$(git -C legacy rev-parse HEAD)" = "$MOODLE_COMMIT"
+      - name: cloc kur
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq cloc
+      - name: Beklenen dosya listesi
+        run: python3 quality/scripts/scope.py list --scope "$SCOPE_FILE" --root legacy --out out/expected-files.txt
+      - name: cloc
+        run: python3 quality/scripts/scope.py cloc --list out/expected-files.txt --root legacy --out-dir out
+      - name: Rapor
+        run: >
+          python3 quality/scripts/scope.py report --expected out/expected-files.txt --cloc-dir out
+          --title "Eski Moodle kapsamı" --revision "$MOODLE_COMMIT" --out-dir out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sonar-scope-legacy
+          path: out/
+          if-no-files-found: error
+
+  analyze:
+    name: SonarCloud analizi (eski Moodle)
+    needs: scope
+    if: vars.SONAR_ORGANIZATION != '' && vars.SONAR_PROJECT_KEY_LEGACY != ''
+    runs-on: ubuntu-latest
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      SONAR_HOST_URL: https://sonarcloud.io
+      SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION }}
+      SONAR_PROJECT_KEY: ${{ vars.SONAR_PROJECT_KEY_LEGACY }}
+    steps:
+      - name: Token kontrolü
+        run: |
+          if [ -z "$SONAR_TOKEN" ]; then
+            echo "::error::SONAR_TOKEN repository secret'ı tanımlı değil."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.MOODLE_REPOSITORY }}
+          ref: ${{ env.MOODLE_COMMIT }}
+          path: legacy
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Revizyonu doğrula
+        run: test "$(git -C legacy rev-parse HEAD)" = "$MOODLE_COMMIT"
+      - uses: actions/download-artifact@v4
+        id: scope_artifact
+        with:
+          name: sonar-scope-legacy
+          path: out
+      - name: Kapsam özellikleri
+        env:
+          SONAR_PROJECT_VERSION: ${{ env.MOODLE_VERSION }}-cfe123f
+        run: >
+          python3 quality/scripts/scope.py sonar-props --scope "$SCOPE_FILE" --root legacy
+          --properties-file legacy/sonar-project.properties --sources .
+          --set "sonar.scm.revision=$MOODLE_COMMIT" --set sonar.sourceEncoding=UTF-8
+      - name: Analiz
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        with:
+          projectBaseDir: legacy
+      - name: SonarCloud ölçülerini indir
+        id: export
+        env:
+          EXPECTED_REVISION: ${{ env.MOODLE_COMMIT }}
+        run: python3 quality/scripts/scope.py sonar-export --report-task legacy/.scannerwork/report-task.txt --out-dir out
+      - name: Kapsam karşılaştırması ve rapor
+        if: ${{ !cancelled() && steps.scope_artifact.outcome == 'success' }}
+        run: >
+          python3 quality/scripts/scope.py report --expected out/expected-files.txt --cloc-dir out --sonar-dir out
+          --title "SonarCloud: eski Moodle" --revision "$MOODLE_COMMIT" --out-dir out --strict
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sonar-report-legacy-${{ github.run_id }}-${{ github.run_attempt }}
+          path: out/
+          if-no-files-found: warn

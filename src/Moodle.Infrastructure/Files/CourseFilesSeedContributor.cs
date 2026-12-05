@@ -1,5 +1,7 @@
 using System.Text;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using Moodle.Application.Files;
 using Moodle.Application.Seeding;
 using Moodle.Infrastructure.Courses;
@@ -11,9 +13,11 @@ namespace Moodle.Infrastructure.Files;
 /// alanına küçük bir PDF ekler (FILE-FR-13; T-FILE-03, T-FILE-05). Dosyayı dersin düzenleyen öğretmeni
 /// <c>ogretmen1</c> ekler; yazma yetkisi <see cref="CourseFilePolicy"/>'den geçer. Ders kimliği CRS tablosundan
 /// kısa adla bulunur; bu yüzden CRS tohumlamasından (Order 20) sonra çalışır. Tekrar çalıştırılabilir
-/// (<c>replace: true</c>), yinelenen kayıt birikmez.
+/// (<c>replace: true</c>), yinelenen kayıt birikmez. Virüs tarayıcısı hazır değilse <see cref="SeedScannerWait"/>
+/// kadar bekler; yine hazır değilse uyarı yazıp atlar, uygulamayı çökertmez.
 /// </summary>
-public sealed class CourseFilesSeedContributor(IFileService files, CrsDbContext courses) : ISeedContributor
+public sealed class CourseFilesSeedContributor(IFileService files, CrsDbContext courses, SeedScannerWait? scannerWait = null,
+    TimeProvider? clock = null, ILogger<CourseFilesSeedContributor>? logger = null) : ISeedContributor
 {
     public const string CourseShortName = "SENG101";
     public const string FileName = "SENG101 Ders Notları.pdf";
@@ -29,7 +33,12 @@ public sealed class CourseFilesSeedContributor(IFileService files, CrsDbContext 
         var teacherId = data.UserId("ogretmen1");
 
         var draft = await files.CreateDraftAsync(teacherId, ct);
-        await files.AddToDraftAsync(teacherId, draft.DraftId, FileName, SamplePdf(), overwrite: true, ct: ct);
+        var added = await ScannerAwareSeed.TryAddAsync(SamplePdf,
+            content => files.AddToDraftAsync(teacherId, draft.DraftId, FileName, content, overwrite: true, ct: ct),
+            scannerWait ?? new SeedScannerWait(), clock ?? TimeProvider.System,
+            (ILogger?)logger ?? NullLogger.Instance, Name, ct);
+        // Eklenemediyse kaydetme: boş taslağı replace ile kaydetmek alandaki mevcut dosyayı silerdi.
+        if (!added) return;
         await files.CommitAsync(teacherId, draft.DraftId, CourseFilePolicy.AreaFor(courseId), replace: true, ct: ct);
     }
 

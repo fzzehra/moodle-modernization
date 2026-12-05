@@ -275,7 +275,7 @@ public class AssignmentApiTests(AsgFixture fixture) : IClassFixture<AsgFixture>
         {
             var html = await owner.GetStringAsync(path);
             Assert.DoesNotContain("role=\"alert\"", html);
-            Assert.Contains("<h1>", html);
+            Assert.Matches("<h1(?:\\s[^>]*)?>", html);
         }
         var list = WebUtility.HtmlDecode(await teacher.GetStringAsync($"/assignments/{a.Id}/submissions"));
         Assert.Contains("Taslak", list); Assert.Contains("Teslim edilmedi", list);

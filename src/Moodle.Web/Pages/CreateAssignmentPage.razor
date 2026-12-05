@@ -3,11 +3,12 @@
 @using Moodle.Web.Assignments
 @using Microsoft.AspNetCore.Components.Forms
 @inject AsgClient Api
-<h1>Ödev oluştur</h1>
-<p>Ders: @CourseId. Tarihleri UTC olarak girin. Metin ve dosya teslimi desteklenir.</p>
-@if (error is not null) { <p role="alert">@error</p> }
-@if (created is not null) { <p role="status">Ödev oluşturuldu. <a href="@($"/assignments/{created.Id}")">Ödevi aç</a></p> }
-<EditForm Model="Form" OnValidSubmit="Create" FormName="createAssignment">
+<section class="asg-page" aria-labelledby="asg-page-title">
+<h1 id="asg-page-title">Ödev oluştur</h1>
+<p class="crs-muted" id="asg-create-help">Ders: @CourseId. Tarihleri UTC olarak girin. Metin ve dosya teslimi desteklenir.</p>
+@if (error is not null) { <p class="crs-notice crs-error" role="alert">@error</p> }
+@if (created is not null) { <p class="crs-notice" role="status">Ödev oluşturuldu. <a href="@($"/assignments/{created.Id}")">Ödevi aç</a></p> }
+<EditForm class="crs-panel asg-form" aria-describedby="asg-create-help" Model="Form" OnValidSubmit="Create" FormName="createAssignment">
     <DataAnnotationsValidator /><ValidationSummary />
     <p><label>Bölüm kimliği <InputNumber @bind-Value="Form!.SectionId" /></label></p>
     <p><label>Başlık <InputText @bind-Value="Form!.Title" /></label></p>
@@ -18,8 +19,9 @@
     <p><label><InputCheckbox @bind-Value="Form!.RequiresConfirmation" /> Gönderme onayı gerekli</label></p>
     <p><label><InputCheckbox @bind-Value="Form!.TextEnabled" /> Metin teslimi</label>
     <label><InputCheckbox @bind-Value="Form!.FileEnabled" /> Dosya teslimi</label></p>
-    <button type="submit">Oluştur</button>
+    <button class="crs-primary" type="submit">Oluştur</button>
 </EditForm>
+</section>
 @code {
     [Parameter] public int CourseId { get; set; }
     [SupplyParameterFromForm] public CreateForm? Form { get; set; }

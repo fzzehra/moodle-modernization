@@ -1,0 +1,153 @@
+{
+ "ortam": {
+  "zaman_utc": "2026-12-05T19:01:28+00:00",
+  "moodle": {
+   "url": "http://localhost:8000",
+   "revizyon": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+   "debug": {
+    "m_config": "debug=0 debugdisplay=0",
+    "config_php": "$CFG->debug = (E_ALL); // DEBUG_DEVELOPER | $CFG->debugdisplay = 1;",
+    "geçerli": "config.php"
+   }
+  },
+  "yeni": {
+   "url": "http://localhost:8080",
+   "depo_head": "558a2ff0b6f8bcd0d652b36177fa0bc4fd9edb35",
+   "çalışma_ağacı": "kirli",
+   "imaj": "sha256:b3fe6b5840083299d07ceda405992c655881f83be2eaf457668f187431b0d40a",
+   "imaj_oluşturulma": "2026-12-05T18:45:52.800527837Z",
+   "imaj_kaynağı": "imaj bu koşuda HEAD'den derlendi (beyan)"
+  }
+ },
+ "senaryolar": [
+  {
+   "kimlik": "T-ASG-02",
+   "gereksinim": "ASG-FR-01",
+   "sınıf": "K",
+   "başlangıç": "Ortak örnek veri; SENG101'de `ogretmen1` düzenleyici öğretmen, `ogrenci1` öğrenci. Ders zaten \"SENG101 Ödev 1\" ödevini içerir. `ogretmen1` ve `ogrenci1` dersi ve ödevi açar.",
+   "beklenen": "Ödev, belirtilen derste ve bölümde hem öğretmene hem derse kayıtlı öğrenciye görünür.",
+   "moodle": [
+    {
+     "senaryo": "T-ASG-02",
+     "sistem": "moodle",
+     "tür": "kabul",
+     "kullanıcı": "ogretmen1",
+     "işlem": "GET /mod/assign/view.php?id=1",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": null,
+     "mesaj": "SENG101: SENG101 Ödev 1 | moodlelab",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": false,
+     "zaman_utc": "2026-12-05T19:01:22+00:00"
+    },
+    {
+     "senaryo": "T-ASG-02",
+     "sistem": "moodle",
+     "tür": "kabul",
+     "kullanıcı": "ogrenci1",
+     "işlem": "GET /course/view.php?id=2 (bölümde ödev bağlantısı)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": null,
+     "mesaj": "Course: Programlamaya Giriş | moodlelab",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": false,
+     "zaman_utc": "2026-12-05T19:01:26+00:00"
+    },
+    {
+     "senaryo": "T-ASG-02",
+     "sistem": "moodle",
+     "tür": "kabul",
+     "kullanıcı": "ogrenci1",
+     "işlem": "GET /mod/assign/view.php?id=1",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": null,
+     "mesaj": "SENG101: SENG101 Ödev 1 | moodlelab",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": false,
+     "zaman_utc": "2026-12-05T19:01:27+00:00"
+    }
+   ],
+   "yeni": [
+    {
+     "senaryo": "T-ASG-02",
+     "sistem": "yeni",
+     "tür": "kabul",
+     "kullanıcı": "ogretmen1",
+     "işlem": "GET /api/v1/courses/1/assignments",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/api/v1/courses/1/assignments",
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": false,
+     "zaman_utc": "2026-12-05T19:01:27+00:00"
+    },
+    {
+     "senaryo": "T-ASG-02",
+     "sistem": "yeni",
+     "tür": "kabul",
+     "kullanıcı": "ogrenci1",
+     "işlem": "GET /api/v1/courses/1/assignments",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/api/v1/courses/1/assignments",
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": false,
+     "zaman_utc": "2026-12-05T19:01:27+00:00"
+    },
+    {
+     "senaryo": "T-ASG-02",
+     "sistem": "yeni",
+     "tür": "kabul",
+     "kullanıcı": "ogrenci1",
+     "işlem": "GET /api/v1/assignments/1",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/api/v1/assignments/1",
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": false,
+     "zaman_utc": "2026-12-05T19:01:27+00:00"
+    }
+   ],
+   "notlar": [],
+   "durum": "Aynı",
+   "açıklama": "İki sistemde de izin ve ret kararları beklenene uydu; veri değişmedi.",
+   "beklenen_durum": "Aynı"
+  }
+ ]
+}

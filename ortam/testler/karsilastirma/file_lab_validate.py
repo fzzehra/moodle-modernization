@@ -11,10 +11,10 @@ for n in range(1,17):
  outcome,_=decision(n,[Gozlem(**g) for g in s['moodle']],[Gozlem(**g) for g in s['yeni']]);assert outcome==s['durum'],n;results.append(s)
 assert summarize()==json.loads((BASE/'evidence/t-file-15/comparison.json').read_text())
 for p in BASE.rglob('*.py'):ast.parse(p.read_text())
-old=subprocess.check_output(['git','show','558a2ff:docs/WBS-5-karsilastirmali-test.md'],cwd=ROOT,text=True);new=(ROOT/'docs/WBS-5-karsilastirmali-test.md').read_text()
+old=subprocess.check_output(['git','show','d6e64d83f6d1addd574f03d98270d8904d80baab:docs/WBS-5-karsilastirmali-test.md'],cwd=ROOT,text=True);new=(ROOT/'docs/WBS-5-karsilastirmali-test.md').read_text()
 assert old[:old.index('## 6. FILE')]==new[:new.index('## 6. FILE')]
 assert old[old.index('## 7. ADV'):]==new[new.index('## 7. ADV'):]
-old=subprocess.check_output(['git','show','558a2ff:docs/izlenebilirlik.md'],cwd=ROOT,text=True).splitlines();new=(ROOT/'docs/izlenebilirlik.md').read_text().splitlines();assert len(old)==len(new)
+old=subprocess.check_output(['git','show','d6e64d83f6d1addd574f03d98270d8904d80baab:docs/izlenebilirlik.md'],cwd=ROOT,text=True).splitlines();new=(ROOT/'docs/izlenebilirlik.md').read_text().splitlines();assert len(old)==len(new)
 for a,b in zip(old,new):
  if a==b:continue
  assert a.startswith('| FILE-');a=a.split('|');b=b.split('|');assert a[:7]==b[:7] and a[8:]==b[8:]

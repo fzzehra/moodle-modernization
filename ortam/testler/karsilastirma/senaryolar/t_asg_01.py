@@ -18,7 +18,7 @@ from __future__ import annotations
 from urllib.parse import urlencode
 from urllib.request import Request
 
-from karsilastirma import AYNI, BEKLIYOR, FARK, Baglam, Bekliyor, Gozlem, Senaryo, form_verisi
+from karsilastirma import AYNI, BEKLIYOR, FARK, Baglam, Bekliyor, Gozlem, Senaryo, form_verisi, yeni_sql
 
 from senaryolar._asg_izole import izole_sql
 
@@ -112,7 +112,21 @@ def yeni(baglam: Baglam) -> list[Gozlem]:
     _, odevler = _ders_ve_odevler(ogretmen)
     ogrenci = baglam.yeni(KULLANICI)
     gozlemler = []
+    try:
+        gozlemler = _yeni_dene(ogrenci, odevler)
+    finally:
+        # Moodle tarafı izole kopyayla temizlenir (bkz. _asg_izole.py); yeni sistemin kendi test
+        # veritabanı kalıcıdır — bu senaryo başka senaryoların (ör. T-ASG-03) güvendiği 6/4 örnek veri
+        # dağılımını kirletmesin diye burada yarattığı teslimleri siler (T-AUTH-06/10'daki `yeni_sql`
+        # geri alma deseniyle aynı ilke).
+        yeni_sql(f'DELETE FROM "Submissions" WHERE "LearnerId" = '
+                f"(SELECT \"Id\" FROM \"AspNetUsers\" WHERE \"UserName\" = '{KULLANICI}') "
+                f"AND \"AssignmentId\" IN ({odevler['SENG101 Ödev 1']}, {odevler['SENG101 Ödev 2']})")
+    return gozlemler
 
+
+def _yeni_dene(ogrenci, odevler: dict[str, int]) -> list[Gozlem]:
+    gozlemler = []
     yol1 = f"/api/v1/assignments/{odevler['SENG101 Ödev 1']}/my-submission"
     once1 = ogrenci.istek('GET', yol1).json() or {}
     yanit1 = ogrenci.istek('PUT', yol1, {'text': METIN_DOGRUDAN, 'version': 0})

@@ -94,27 +94,69 @@ PLAN-FR-01–05, PLAN-NFR-01; ADV-FR-07 (PLAN ile ortak kısıt sözlüğü); ö
 
 ### 3.1 Kapsam ve gereksinimler
 
-_Doldurulacak._
+| Kimlik | Sınıf | Öncelik | Açıklama |
+| --- | --- | --- | --- |
+| PLAN-FR-01 | Y | M | Zorunlu ön şartları sağlanan dersleri listeleme. |
+| PLAN-FR-02 | Y | S | Yumuşak kısıtı sağlanmayan dersi uyarı etiketiyle listede tutma. |
+| PLAN-FR-03 | Y | S | Kontenjanı dolu dersi "dolu" etiketiyle işaretleme. |
+| PLAN-FR-04 | Y | M | Her önerilen/engellenen ders için en az bir gerekçe. |
+| PLAN-FR-05 | Y | C | Danışman/yönetici salt okunur görünüm. |
+| PLAN-NFR-01 | Y | M | Başka öğrencinin plan verisine yetkisiz erişimin reddi. |
+| ADV-FR-07 | Y | C | Reddedilen derse alternatif öneri (PLAN'ın kendi önerilen listesinden). |
+
+Moodle parola doğrulayıcı ayrı bir gereksinim kimliğine bağlı değildir; ekip kararı tablosundaki "Parolalar" satırının uygulamasıdır (bu bölümün girişi).
 
 ### 3.2 Tasarım
 
-_Doldurulacak._
+PLAN kendi kısıt modelini tanımlamaz; ADV'nin (Sinem, henüz yazılmadı) ürettiği `hard`/`soft` ön şart kurallarını ve CRS'nin (gerçek) müfredatını tüketir. Veritabanı tablosu yok — PLAN-FR-01–04'ün hepsi "şu an hesapla ve göster" türünden, kalıcı durum gerektirmiyor.
+
+Bağlı arayüzler (hepsi `src/Moodle.Application/Abstractions/`):
+- `IPrerequisiteQuery`, `ICapacityQuery` — Sinem'in yayımladığı [ADV ortak sözleşmeleri](ADV-Ortak-Sozlesmeler-v3.md) §5.1/§5.2 ile birebir; ADV henüz yazılmadığından `Moodle.Infrastructure.Fakes.FakePrerequisiteQuery`/`FakeCapacityQuery` ile karşılanır (CRS hazır olmadan önce `IEnrolmentQuery`→`FakeEnrolmentQuery` ile aynı desen).
+- `ICourseCatalogQuery` — CRS'ye eklendi (`CrsService.ListAllAsync`), **sahte değil**; CRS zaten gerçek.
+- `IAdvisorAssignmentQuery` — Sinem'in 5 sözleşmesinde karşılığı yok ("öğrencinin aktif danışmanı kim" sorusu hiçbirinin kapsamında değil); PLAN-FR-05 için gerekli olduğundan kendi küçük arayüzüm olarak eklendi, `FakeAdvisorAssignmentQuery` ile karşılanır. ADV gerçek `AdvisorAssignment` varlığını sunduğunda buraya bağlanabilir ya da ekip bunu 6. ortak arayüz olarak ADV'nin kendi listesine eklemeyi tercih edebilir — **ekibe açık bir not.**
+
+Yetkilendirme genel `CapabilityRules`/`ContextRef.ForCourse` ders modelini kullanmaz: PLAN'ın doğal bağlamı bir öğrencidir, ders değil. `PlanAuthorization` kendi dar kuralını uygular: sahibi, atanmış danışmanı (yukarıdaki `IAdvisorAssignmentQuery`) veya yeni `plan.viewall` yetkisine (`CapabilityRules`, yalnızca site yöneticisi) sahip biri.
+
+**K-4/U-6 (ADV yetkisinin `CapabilityRules`'a nereye ekleneceği) açık bırakıldı.** `plan.viewall` yalnızca PLAN'a özgüdür, danışman rolünden bağımsızdır. "Danışman" rolü ve ona ait karar/onay yetenekleri (ADV-FR-04/05) Fatma Zehra'nın ADV 2 görevine yazılı; o rol modeli netleşmeden `CapabilityRules`'a ADV'ye özgü bir yetenek eklemek erken olur. Öneri: K-4'e ekip cevabı Fatma Zehra'nın ADV 2 PR'ında verilsin.
+
+Moodle parola doğrulayıcı: `IPasswordHasher<AppUser>` özel gerçeklemesi, eski (Moodle) hash biçimini tanıyıp `PasswordVerificationResult.SuccessRehashNeeded` döndürerek ASP.NET Identity'nin otomatik yeniden-hash'lemesini tetikler (`AuthService`'te ek kod gerekmez). *Henüz uygulanmadı, bkz. §3.6.*
 
 ### 3.3 Uygulama
 
-_Doldurulacak._
+| Katman | Dosyalar |
+| --- | --- |
+| Öneri motoru | `src/Moodle.Application/Planning/PlanRecommendationService.cs` — `BuildPlanAsync` (PLAN-FR-01–04), `SuggestAlternativesAsync` (ADV-FR-07) |
+| API | `src/Moodle.Api/Planning/PlanEndpoints.cs` (`GET /students/me/plan`, `GET /students/me/plan/alternatives/{id}`, `GET /students/{studentId}/plan`), `PlanAuthorization.cs` (PLAN-NFR-01, PLAN-FR-05) |
+| Sayfa | `src/Moodle.Web/Pages/Plan.razor` (kendi planım), `AdvisorPlan.razor` (danışman salt okunur), `src/Moodle.Web/Plan/` (API client, page base, bileşenler) |
+| Domain | `src/Moodle.Domain/Advising/PrerequisiteKind.cs` — sözleşmenin derlenmesi için eklenen tek tip; diğer dört ADV varlığı ve migration Sinem'in iskelet PR'ının kapsamındadır |
+| Yetki | `src/Moodle.Application/Auth/CapabilityRules.cs`'e `plan.viewall` eklendi |
+
+Migration/tablo yok (PLAN'ın kendi kalıcı durumu yok). PR'lar bu dalda: `irem/wbs4-plan-module`, `irem/wbs4-plan-adv-contracts-alignment` (ADV sözleşme hizalaması, bkz. §3.5).
 
 ### 3.4 Testler
 
-_Doldurulacak._
+5 birim testi (`PlanRecommendationServiceTests`, saf öneri motoru), 7 birim testi (`PlanAuthorizationTests`, sahip/danışman/yönetici/yabancı/anonim dallanması) — **Yeni koşu**, 521 birim testinin tamamı yeşil.
+
+**Yeni koşu (05.12.2026), canlı sistemde (`localhost:8080`) `curl` ile uçtan uca doğrulama:** `ogrenci1` (SENG101 tamamlanmış) → SENG201 önerildi, CENG301 engellendi; `danisman1` kendi öğrencisinin (#6) planını görebildi, atanmadığı öğrencinin (#8) planında 403 aldı; `ogrenci2` başka öğrencinin planında 403 aldı; `alternatives/3` (CENG301 reddi) → SENG201 döndü.
 
 ### 3.5 YZ kaydı
 
-_Doldurulacak._
+**Model ve sürüm:** Claude Code (Claude Sonnet 5).
+**Kullanılan adım(lar):** Kodun anlaşılması (GRD'nin my-grades/authorization/API-client deseni, CRS'nin ICourseDirectory/IEnrolmentQuery deseni), gereksinim eşleştirmesi (WBS-1 §5.5, §4.3.9), hedef dilde kod üretme, test senaryosu üretme.
+**Verilen bağlam:** WBS-1 §5 (PLAN), §4.3 (ADV), WBS-2 §3.3 (ADV veri/API tasarımı, İrem'in kendi önceki tasarımı), mevcut `GrdEndpoints.cs`/`GrdAuthorization.cs`/`GrdService.cs`/`MyGrades.razor`/`GrdApiClient.cs`/`GrdPageBase.cs` (desen), `CrsService.cs`, `DependencyInjection.cs`'teki Fake/DI deseni.
+**Yapılan iş:** 4 yeni arayüz + 4 sahte gerçekleme, `CrsService`'e `ICourseCatalogQuery` eklenmesi, öneri motoru, API+yetki, Blazor sayfaları, 12 birim testi; tamamı tek oturumda üretildi.
+**Yapılan düzeltmeler:** İlk kapasite testinde (`Full_course_is_flagged_full_instead_of_recommended`) `AlwaysFullCapacity` sahtesinin TÜM dersleri dolu saydığı unutulup yalnızca tek bir "dolu" ders beklenmişti; test, CENG301'in zaten hard ön şart yüzünden engellendiğini de hesaba katacak şekilde düzeltildi. İlk taslaktaki kullanılmayan/derlenmeyen bir yardımcı arayüz (`ICapacityQueryOverride`) temizlendi.
+**İnsan incelemesi:** Henüz tamamlanmadı (döngüsel kural: Seray → İrem → Sinem → Aslı Ceren → Fatma Zehra → Seray).
+**Harcanan süre:** Ölçülmedi.
+**Kanıt:** Bu PR'ın dalları (`irem/wbs4-plan-module`); 521 birim + 510 entegrasyon testi (tüm paket) yeşil.
+
+**Takip (05.12.2026, aynı gün): ADV sözleşme hizalaması.** PLAN ilk kez main'e birleştirildikten kısa süre sonra Sinem'in [ADV ortak sözleşmeleri](ADV-Ortak-Sozlesmeler-v3.md) (PR #72) push'landığı fark edildi — ilk taslağımdaki `IPrerequisiteQuery`/`ICapacityQuery` (basit `string Kind`/`bool IsFullAsync`) onun yayımladığı gerçek sözleşmeden farklıydı. Kullanıcıyla (İrem) birlikte karar verildi: hemen hizala. Arayüzler ve Fake'ler Sinem'in §5.1/§5.2'siyle birebir değiştirildi, `PlanRecommendationService` ön şart tatmin mantığını kendisi yorumlamayıp ADV'nin `EvaluateAsync`'ine devredecek şekilde sadeleştirildi. Tüm testler tekrar yeşil. **Kanıt:** dal `irem/wbs4-plan-adv-contracts-alignment`.
 
 ### 3.6 Sınırlılıklar
 
-_Doldurulacak._
+- **Moodle parola doğrulayıcısı henüz yazılmadı.** Bu bölümün kapsamında olmasına rağmen oturum PLAN'a odaklandı; ayrı bir takip işi olarak kalıyor.
+- **`IAdvisorAssignmentQuery` örnek veriye gömülü sabit verilerle çalışıyor** (danışman-öğrenci ataması kod içinde sabit), gerçek ADV `AdvisorAssignment` tablosu gelene kadar.
+- **ADV'nin gerçek `EvaluateAsync`/`GetAsync` davranışı doğrulanmadı** — yalnızca sahte gerçeklemeye karşı test edildi; Sinem'in gerçek servisi bağlanınca WBS-5 karşılaştırması gerekir.
 
 ## 4. Veri aktarımı 1 ve regresyon paketi (Seray)
 

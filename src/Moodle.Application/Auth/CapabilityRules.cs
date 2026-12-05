@@ -10,6 +10,9 @@ namespace Moodle.Application.Auth;
 /// </summary>
 public static class CapabilityRules
 {
+    /// <summary>PLAN-FR-05: başka bir öğrencinin planını görüntüleme (danışman ataması dışında, ör. yönetici).</summary>
+    public const string PlanViewAll = "plan.viewall";
+
     public const string SiteAdmin = "SiteAdmin";
     public const string Manager = "Manager";
     public const string EditingTeacher = "EditingTeacher";
@@ -29,6 +32,7 @@ public static class CapabilityRules
         "course.role.assign:" + EditingTeacher, "course.role.assign:" + Teacher, "course.role.assign:" + Student,
         "grade.edit", "grade.view", "grade.viewall",
         "mod/assign:view", "mod/assign:submit", "mod/assign:grade", "mod/assign:addinstance", "moodle/course:manageactivities",
+        PlanViewAll,
     ];
 
     /// <param name="capability">Yetenek adı (ör. <c>course.update</c>, <c>course.role.assign:Teacher</c>).</param>
@@ -87,6 +91,10 @@ public static class CapabilityRules
 
             // Kişisel not raporu: dersin kayıtlı herhangi bir katılımcısı kendi notunu görebilir (GRD-FR-02).
             "grade.view" => isSiteManager || isEnrolled,
+
+            // PLAN-FR-05: başka bir öğrencinin planını görme (öğrenci bağlamı, ders değil) yalnızca site
+            // yöneticisine açıktır; danışman erişimi PlanAuthorization'da ayrıca (ADV verisiyle) denetlenir.
+            PlanViewAll => isSiteManager,
 
             // Bilinmeyen yetenek: güvenli taraf, yalnızca yönetici (AUTH-NFR-02: yetkisiz erişim reddedilir).
             _ => isSiteManager,

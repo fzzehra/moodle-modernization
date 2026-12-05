@@ -1,0 +1,34 @@
+@* Tek ders satırı: kısa ad, tam ad, durum rozeti ve en az bir gerekçe (PLAN-FR-04). *@
+<div class="plan-row">
+    <div class="plan-row-title">
+        <strong>@Course.ShortName</strong>
+        <span class="plan-badge plan-badge-@Badge">@BadgeLabel</span>
+    </div>
+    <p class="plan-row-name">@Course.FullName</p>
+    <ul class="plan-reasons">
+        @foreach (var reason in Course.Reasons)
+        {
+            <li>@reason</li>
+        }
+    </ul>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public PlannedCourse Course { get; set; } = default!;
+
+    private string Badge => Course.Status switch
+    {
+        PlanStatus.Recommended => "recommended",
+        PlanStatus.SoftWarning => "soft",
+        PlanStatus.Full => "full",
+        _ => "blocked",
+    };
+
+    private string BadgeLabel => Course.Status switch
+    {
+        PlanStatus.Recommended => "Önerilir",
+        PlanStatus.SoftWarning => "Önerilir, dikkat",
+        PlanStatus.Full => "Kontenjan dolu",
+        _ => "Engellendi",
+    };
+}

@@ -1,0 +1,21 @@
+@page "/plan"
+@rendermode InteractiveServer
+@using Moodle.Web.Plan
+@inherits PlanPageBase
+
+@* PLAN-FR-01–04, PLAN-NFR-01: öğrencinin kendi planı; kimlik oturumdan gelir. *@
+<PageTitle>Planım · Moodle</PageTitle>
+<HeadContent><link rel="stylesheet" href="_content/Moodle.Web/plan.css" /></HeadContent>
+<div class="crs-heading"><div><h1>Planım</h1><p>Gelecek dönem alabileceğiniz dersler ve gerekçeleri.</p></div></div>
+<PlanNotice Loading="Loading" Busy="Busy" Error="Error" OnRetry="RefreshAsync" />
+<noscript><p>Plan için JavaScript'i etkinleştirin.</p></noscript>
+
+@if (HasData)
+{
+    <PlanView Result="_plan" />
+}
+
+@code {
+    private PlanResult? _plan;
+    protected override async Task LoadAsync() => _plan = await Api.MyPlanAsync(Token);
+}

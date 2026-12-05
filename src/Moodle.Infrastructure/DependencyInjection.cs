@@ -104,6 +104,16 @@ public static class DependencyInjection
         services.AddScoped<ICourseDirectory>(sp => sp.GetRequiredService<CrsService>());
         services.AddScoped<IEnrolmentQuery>(sp => sp.GetRequiredService<CrsService>());
         services.AddScoped<IAssignmentLearnerQuery>(sp => sp.GetRequiredService<CrsService>());
+
+        // PLAN: İrem (WBS-4). Müfredat girdisi CRS'nin gerçek ICourseCatalogQuery'sindendir. ADV henüz
+        // yazılmadığından (Sinem/Fatma Zehra, WBS-4) IPrerequisiteQuery/ICapacityQuery/IAdvisorAssignmentQuery
+        // şimdilik sahte gerçeklemeyle karşılanır — tıpkı CRS hazır olmadan önce IEnrolmentQuery'nin
+        // FakeEnrolmentQuery ile karşılanması gibi. ADV'nin gerçek servisi bağlanınca bu üç kayıt ona
+        // yönlendirilecektir; tüketiciler (PlanRecommendationService) zaten arayüze bağlıdır.
+        services.AddScoped<ICourseCatalogQuery>(sp => sp.GetRequiredService<CrsService>());
+        services.AddScoped<IPrerequisiteQuery, FakePrerequisiteQuery>();
+        services.AddScoped<ICapacityQuery, FakeCapacityQuery>();
+        services.AddScoped<IAdvisorAssignmentQuery, FakeAdvisorAssignmentQuery>();
         // CRS-FR-11 / CRS-NFR-06: Crs:BackgroundDeletion:Enabled (varsayılan false) / PollIntervalMilliseconds / MaxAttempts.
         services.AddSingleton(sp => CrsBackgroundDeletionOptions.FromConfiguration(sp.GetRequiredService<IConfiguration>()));
         services.AddScoped<CrsCourseDeletionJobs>();

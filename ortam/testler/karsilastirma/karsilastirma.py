@@ -8,6 +8,7 @@ from __future__ import annotations
 import dataclasses
 import datetime
 import html
+from html.parser import HTMLParser
 import json
 import os
 import re
@@ -25,6 +26,7 @@ MODERN_URL = os.environ.get('MODERN_URL', 'http://localhost:8080').rstrip('/')
 MOODLE_WEB_CONTAINER = os.environ.get('MOODLE_WEB_CONTAINER', 'moodle-docker-webserver-1')
 MOODLE_DB_CONTAINER = os.environ.get('MOODLE_DB_CONTAINER', 'moodle-docker-db-1')
 MODERN_CONTAINER = os.environ.get('MODERN_CONTAINER', 'docker-modern-1')
+MODERN_DB_CONTAINER = os.environ.get('MODERN_DB_CONTAINER', 'docker-modern-db-1')
 REPO = Path(__file__).resolve().parents[3]
 
 # WBS-5 §1 durumları.
@@ -41,7 +43,15 @@ _MOODLE_IZIN = re.compile(r'do not currently have permissions|nopermissions|requ
 
 
 class Bekliyor(Exception):
-    """Senaryonun ön koşulu sağlanmadı; sonuç 'Bekliyor' olarak kaydedilir."""
+    """Senaryonun ön koşulu sağlanmadı; sonuç 'Bekliyor' olarak kaydedilir.
+
+    `gozlemler` o ana kadarki kayıtlardır ve aynı liste nesnesi tutulur: finally'de eklenen
+    'geri alma' kaydı da kayda girer.
+    """
+
+    def __init__(self, neden: str, gozlemler: list | None = None):
+        super().__init__(neden)
+        self.gozlemler = gozlemler if gozlemler is not None else []
 
 
 def simdi() -> str:
@@ -70,12 +80,149 @@ def moodle_mesaji(govde: str) -> str | None:
     return f'başlık: {etiketsiz(m.group(1))}' if m else None
 
 
+def moodle_giris_mesaji(govde: str) -> str | None:
+    """Moodle giriş sayfasındaki hata kutusu (#loginerrormessage) ya da zorunlu parola uyarısı."""
+    m = re.search(r'id="loginerrormessage"[^>]*>(.*?)</div>', govde, re.S)
+    if m:
+        return etiketsiz(m.group(1))[:300]
+    m = re.search(r'You must change your password[^<]*', govde)
+    return m.group(0).strip() if m else None
+
+
+def sayfa_basligi(govde: str) -> str | None:
+    m = re.search(r'<title>(.*?)</title>', govde, re.S)
+    return etiketsiz(m.group(1)) if m else None
+
+
+def yol(url: str | None) -> str | None:
+    """Mutlak adresin yol ve sorgu kısmı."""
+    return re.sub(r'^https?://[^/]+', '', url) if url else url
+
+
+# ---------------------------------------------------------------- Moodle formları
+
+_ATLANAN_INPUT = frozenset({'submit', 'button', 'image', 'reset', 'file'})
+
+
+class _FormAyristirici(HTMLParser):
+    """İlk `form.mform` (method=post) içindeki alanları belge sırasıyla toplar."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.action: str | None = None
+        self.alanlar: list[dict[str, Any]] = []
+        self._icinde = self._bitti = False
+        self._select: dict[str, Any] | None = None
+        self._secenek: dict[str, Any] | None = None
+        self._textarea: dict[str, Any] | None = None
+
+    def handle_starttag(self, tag, attrs):
+        a = {k: (v if v is not None else '') for k, v in attrs}
+        if tag == 'form' and not self._icinde and not self._bitti:
+            if 'mform' in a.get('class', '').split() and a.get('method', '').lower() == 'post':
+                self._icinde, self.action = True, a.get('action')
+            return
+        if not self._icinde:
+            return
+        if tag == 'input' and a.get('name'):
+            self.alanlar.append({'tür': 'input', 'tip': a.get('type', 'text').lower(), 'ad': a['name'],
+                                 'değer': a.get('value', ''), 'işaretli': 'checked' in a,
+                                 'devre_dışı': 'disabled' in a})
+        elif tag == 'select' and a.get('name'):
+            self._select = {'tür': 'select', 'ad': a['name'], 'çoklu': 'multiple' in a,
+                            'devre_dışı': 'disabled' in a, 'seçenekler': []}
+            self.alanlar.append(self._select)
+        elif tag == 'option' and self._select is not None:
+            self._secenek = {'değer': a.get('value'), 'metin': '', 'seçili': 'selected' in a}
+            self._select['seçenekler'].append(self._secenek)
+        elif tag == 'textarea' and a.get('name'):
+            self._textarea = {'tür': 'textarea', 'ad': a['name'], 'değer': '', 'devre_dışı': 'disabled' in a}
+            self.alanlar.append(self._textarea)
+
+    def handle_endtag(self, tag):
+        if tag == 'form' and self._icinde:
+            self._icinde, self._bitti = False, True
+        elif tag == 'select':
+            self._select = self._secenek = None
+        elif tag == 'option':
+            self._secenek = None
+        elif tag == 'textarea':
+            self._textarea = None
+
+    def handle_data(self, data):
+        if self._textarea is not None:
+            self._textarea['değer'] += data  # convert_charrefs: HTML karakterleri çözülmüş gelir
+        elif self._secenek is not None:
+            self._secenek['metin'] += data
+
+
+def form_verisi(govde: str, degisiklikler: dict[str, Any],
+                gonder: str = 'submitbutton') -> tuple[str | None, list[tuple[str, str]]]:
+    """Tarayıcının göndereceği ad–değer çiftleri (belge sırası).
+
+    Kurallar: submit/button/image/reset/file atlanır, yalnızca `gonder` adlı düğme eklenir; işaretsiz
+    checkbox/radio ve devre dışı alanlar gönderilmez; tekli select'te seçili yoksa ilk seçenek, çoklu
+    select'te yalnızca seçililer. `degisiklikler`: checkbox adı için True/False (işaretle/kaldır), diğer
+    alanlar için yeni metin. Aynı adlı gizli alan (Moodle advcheckbox'ın 0 değeri) korunur.
+    """
+    p = _FormAyristirici()
+    p.feed(govde)
+    if p.action is None:
+        raise ValueError('mform formu bulunamadı')
+    ciftler: list[tuple[str, str]] = []
+    dugme = None
+    for alan in p.alanlar:
+        ad = alan['ad']
+        if alan.get('devre_dışı'):
+            continue
+        if alan['tür'] == 'input':
+            tip = alan['tip']
+            if tip in _ATLANAN_INPUT:
+                if ad == gonder and tip == 'submit':
+                    dugme = (ad, alan['değer'])
+                continue
+            if tip in ('checkbox', 'radio'):
+                isaretli = alan['işaretli']
+                if tip == 'checkbox' and ad in degisiklikler:
+                    isaretli = bool(degisiklikler[ad])
+                if isaretli:
+                    ciftler.append((ad, alan['değer'] or 'on'))
+                continue
+            if tip != 'hidden' and ad in degisiklikler:
+                ciftler.append((ad, str(degisiklikler[ad])))
+            else:
+                ciftler.append((ad, alan['değer']))
+        elif alan['tür'] == 'select':
+            secenekler = alan['seçenekler']
+            secili = [s for s in secenekler if s['seçili']]
+            if not alan['çoklu'] and not secili and secenekler:
+                secili = secenekler[:1]
+            for s in secili:
+                ciftler.append((ad, s['değer'] if s['değer'] is not None else s['metin'].strip()))
+        else:
+            ciftler.append((ad, str(degisiklikler.get(ad, alan['değer']))))
+    if dugme is None:
+        raise ValueError(f'{gonder} düğmesi bulunamadı')
+    ciftler.append(dugme)
+    return p.action, ciftler
+
+
+def form_hatasi(govde: str) -> str | None:
+    """Gönderilen mform yeniden açıldıysa içindeki doğrulama hatası (yalnızca form içinde aranır)."""
+    m = re.search(r'<form[^>]*class="[^"]*\bmform\b[^"]*"[^>]*>(.*?)</form>', govde, re.S)
+    if not m:
+        return None
+    hata = re.search(r'<div[^>]*class="[^"]*(?:invalid-feedback|\berror\b)[^"]*"[^>]*>(.*?)</div>', m.group(1), re.S)
+    metin = etiketsiz(hata.group(1)) if hata else ''
+    return metin[:300] or None
+
+
 @dataclasses.dataclass
 class Gozlem:
     """Tek bir denemenin kaydı. Alan adları ortam/testler/legacy-comparison/evidence/k4-*.json ile aynıdır."""
     senaryo: str
     sistem: str  # 'moodle' | 'yeni'
-    tür: str  # 'ret' | 'doğrulama' | 'okuma' | 'geri alma'
+    tür: str  # 'ret' | 'kabul' | 'doğrulama' | 'okuma' | 'hazırlık' | 'geri alma'
     kullanıcı: str
     işlem: str
     http: int | None = None
@@ -135,16 +282,43 @@ class MoodleIstemci(_Istemci):
     def get(self, yol: str, takip: bool = False) -> _Yanit:
         return self._ac(Request(self.temel + yol), takip)
 
-    def giris(self, parola: str) -> None:
+    def giris_dene(self, parola: str) -> _Yanit:
+        """Giriş formunu gönderir ve yönlendirmeleri izler; sonucu yorumlamaz."""
         form = self.get('/login/index.php', takip=True).govde
         belirtec = re.search(r'name="logintoken"[^>]*value="([^"]+)"', form)
         if not belirtec:
             raise Bekliyor('Moodle giriş formunda logintoken yok')
         veri = urlencode({'username': self.kullanici, 'password': parola,
                           'logintoken': belirtec.group(1)}).encode()
-        yanit = self._ac(Request(self.temel + '/login/index.php', data=veri), takip=True)
+        return self._ac(Request(self.temel + '/login/index.php', data=veri), takip=True)
+
+    def giris(self, parola: str) -> None:
+        yanit = self.giris_dene(parola)
         if yanit.kod != 200 or '/login/' in yanit.url:
             raise Bekliyor(f'Moodle girişi başarısız: {self.kullanici}')
+
+    def sesskey(self, sayfa: str = '/my/') -> str:
+        m = re.search(r'"sesskey":"(\w+)"', self.get(sayfa, takip=True).govde)
+        if not m:
+            raise Bekliyor(f'Moodle sesskey bulunamadı ({self.kullanici})')
+        return m.group(1)
+
+    def durum_degistir(self, yol_: str, sayfa: str = '/admin/user.php') -> _Yanit:
+        """Moodle'ın sesskey'li yazma bağlantısını açar (ör. admin/user.php?suspend=ID). VERİ YAZAR:
+        yalnızca README'deki kullanıcı durumu senaryoları kullanır."""
+        ayrac = '&' if '?' in yol_ else '?'
+        return self.get(f'{yol_}{ayrac}sesskey={self.sesskey(sayfa)}', takip=True)
+
+    def form_gonder(self, yol_: str, degisiklikler: dict[str, Any]) -> _Yanit:
+        """Formu açar, tarayıcı gibi doldurup gönderir (bkz. form_verisi). VERİ YAZAR: yalnızca README'deki
+        kullanıcı durumu senaryoları kullanır. Form yeniden açılırsa doğrulama hatası olarak ValueError."""
+        sayfa = self.get(yol_, takip=True)
+        hedef, ciftler = form_verisi(sayfa.govde, degisiklikler)
+        yanit = self._ac(Request(hedef or (self.temel + yol_), data=urlencode(ciftler).encode()), takip=True)
+        hata = form_hatasi(yanit.govde)
+        if hata or yol(yanit.url).split('?')[0] == yol_.split('?')[0]:
+            raise ValueError(f'Form kaydedilmedi: {hata or yol(yanit.url)}')
+        return yanit
 
 
 class YeniIstemci(_Istemci):
@@ -164,6 +338,13 @@ class YeniIstemci(_Istemci):
         if yontem not in ('GET', 'HEAD') and self._csrf:
             basliklar['X-CSRF-TOKEN'] = self._csrf
         return self._ac(Request(self.temel + yol, data=veri, headers=basliklar, method=yontem), takip=False)
+
+    def giris_dene(self, parola: str) -> _Yanit:
+        """Giriş isteği; sonucu yorumlamaz. Başarılıysa antiforgery belirteci alınır."""
+        yanit = self.istek('POST', '/api/v1/auth/login', {'username': self.kullanici, 'password': parola})
+        if yanit.kod == 200 and (yanit.json() or {}).get('authenticated'):
+            self._csrf = (self.istek('GET', '/api/v1/antiforgery').json() or {}).get('token')
+        return yanit
 
     def giris(self, parola: str) -> None:
         yanit = self.istek('POST', '/api/v1/auth/login', {'username': self.kullanici, 'password': parola})
@@ -207,6 +388,9 @@ class Baglam:
     def __init__(self, kimlik: dict[str, dict[str, str]]):
         self._kimlik = kimlik
 
+    def parola(self, sistem: str, kullanici: str) -> str:
+        return self._parola(sistem, kullanici)
+
     def _parola(self, sistem: str, kullanici: str) -> str:
         try:
             return self._kimlik[sistem][kullanici]
@@ -238,6 +422,8 @@ class Senaryo:
     eski: Callable[[Baglam], list[Gozlem]]
     yeni: Callable[[Baglam], list[Gozlem]]
     karar: Callable[[list[Gozlem], list[Gozlem]], tuple[str, str]]
+    # Moodle tarafı Bekliyor kalırsa yeni sistemin kendi kabul ölçütüne göre kısa değerlendirmesi.
+    yeni_degerlendirme: Callable[[list[Gozlem]], str] | None = None
 
 
 def beklenen_durum(sinif: str) -> str | None:
@@ -249,7 +435,11 @@ def moodle_reddetti(g: Gozlem) -> bool:
     if g.korunan_içerik_döndü:
         return False
     giris = bool(g.yönlendirme and '/login/' in g.yönlendirme)
-    return giris or bool(g.mesaj and _MOODLE_IZIN.search(g.mesaj))
+    # require_login kayıtsız kullanıcıyı kayıt sayfasına, zorunlu parola değişikliği bekleyeni parola
+    # sayfasına gönderir; başarısız giriş giriş formunda kalır.
+    hedef = f'{g.yönlendirme or ""} {g.son_url or ""}'
+    engel = any(s in hedef for s in ('/enrol/index.php', '/login/change_password.php', '/login/index.php'))
+    return giris or engel or bool(g.mesaj and _MOODLE_IZIN.search(g.mesaj))
 
 
 def yeni_reddetti(g: Gozlem) -> bool | None:
@@ -281,6 +471,71 @@ def ret_karari(eski: list[Gozlem], yeni: list[Gozlem]) -> tuple[str, str]:
     if not eski_tamam and yeni_tamam:
         return DUZELDI, 'Eski sistem reddetmedi veya veri değişti; yeni sistem reddetti.'
     return FARK, 'Yeni sistem reddetmedi veya veri değişti.'
+
+
+def beklenen_karari(yeni_ret_kodlari: frozenset[str] | set[str] = YENI_RET_KODLARI):
+    """Gözlem türüne göre karar: 'kabul' izin, 'ret' ret bekler; diğer türler karara girmez.
+
+    Moodle kabulü: son HTTP 200 ve senaryonun işaretlediği korunan içerik döndü. Yeni kabul: 2xx ve korunan
+    içerik. Yeni ret: hata kodu `yeni_ret_kodlari` içinde; başka bir hata kodu ölçülemez (Bekliyor).
+    """
+    kodlar = frozenset(yeni_ret_kodlari)
+
+    def moodle_uydu(g: Gozlem) -> bool:
+        if g.tür == 'kabul':
+            return g.son_http == 200 and bool(g.korunan_içerik_döndü)
+        return moodle_reddetti(g) and g.değişmedi is not False
+
+    def yeni_uydu(g: Gozlem) -> bool | None:
+        if g.tür == 'kabul':
+            return g.http is not None and 200 <= g.http < 300 and bool(g.korunan_içerik_döndü)
+        if g.korunan_içerik_döndü or g.değişmedi is False:
+            return False
+        if g.hata_kodu in kodlar:
+            return True
+        return None if g.hata_kodu else False
+
+    def karar(eski: list[Gozlem], yeni: list[Gozlem]) -> tuple[str, str]:
+        eski_k = [g for g in eski if g.tür in ('kabul', 'ret')]
+        yeni_k = [g for g in yeni if g.tür in ('kabul', 'ret')]
+        if not eski_k or not yeni_k:
+            return BEKLIYOR, 'Bir sistemde kabul/ret denemesi kaydı yok.'
+        yeni_sonuc = [yeni_uydu(g) for g in yeni_k]
+        if None in yeni_sonuc:
+            olcülemeyen = sorted({g.hata_kodu for g, s in zip(yeni_k, yeni_sonuc) if s is None})
+            return BEKLIYOR, f'Yeni sistem beklenmeyen bir hata kodu döndü: {", ".join(olcülemeyen)}.'
+        eski_tamam = all(moodle_uydu(g) for g in eski_k)
+        yeni_tamam = all(yeni_sonuc)
+        if eski_tamam and yeni_tamam:
+            return AYNI, 'İki sistemde de izin ve ret kararları beklenene uydu; veri değişmedi.'
+        if not eski_tamam and yeni_tamam:
+            return DUZELDI, 'Eski sistem beklenene uymadı; yeni sistem uydu.'
+        return FARK, 'Yeni sistemde en az bir izin/ret kararı beklenene uymadı.'
+
+    return karar
+
+
+# ---------------------------------------------------------------- SQL (docker exec, stdin)
+
+def _psql(konteyner: str, sql: str, varsayilan_db: str) -> list[str]:
+    cikti = subprocess.run(
+        ['docker', 'exec', '-i', konteyner, 'sh', '-c',
+         f'psql -X -v ON_ERROR_STOP=1 -Aqt -U "${{POSTGRES_USER:-moodle}}" -d "${{POSTGRES_DB:-{varsayilan_db}}}"'],
+        input=sql, capture_output=True, text=True, encoding='utf-8', timeout=60,
+        env={**os.environ, 'MSYS_NO_PATHCONV': '1'})
+    if cikti.returncode != 0:
+        raise RuntimeError(f'psql ({konteyner}) başarısız: {cikti.stderr.strip()[:300]}')
+    return [s for s in cikti.stdout.splitlines() if s.strip()]
+
+
+def moodle_sql(sql: str) -> list[str]:
+    """Moodle veritabanında salt okunur sorgu: gövde her zaman BEGIN READ ONLY ... COMMIT içindedir."""
+    return _psql(MOODLE_DB_CONTAINER, f'BEGIN READ ONLY;\n{sql.rstrip().rstrip(";")};\nCOMMIT;\n', 'moodle')
+
+
+def yeni_sql(sql: str) -> list[str]:
+    """Yeni sistemin kendi Docker veritabanı (yalnızca test bayraklarını kurup geri almak ve okumak için)."""
+    return _psql(MODERN_DB_CONTAINER, sql, 'moodle_modern')
 
 
 # ---------------------------------------------------------------- ortam bilgisi
@@ -353,9 +608,12 @@ def calistir(senaryo: Senaryo, baglam: Baglam) -> dict[str, Any]:
         try:
             sonuc[sistem] = [dataclasses.asdict(g) for g in adim(baglam)]
         except Bekliyor as neden:
+            sonuc[sistem] = [dataclasses.asdict(g) for g in neden.gozlemler]
             sonuc['notlar'].append(f'{sistem}: {neden}')
     if sonuc['notlar']:
         durum, aciklama = BEKLIYOR, '; '.join(sonuc['notlar'])
+        if senaryo.yeni_degerlendirme and sonuc['yeni'] and not any(n.startswith('yeni:') for n in sonuc['notlar']):
+            aciklama += '; yeni sistem: ' + senaryo.yeni_degerlendirme([Gozlem(**g) for g in sonuc['yeni']])
     else:
         durum, aciklama = senaryo.karar([Gozlem(**g) for g in sonuc['moodle']],
                                         [Gozlem(**g) for g in sonuc['yeni']])
@@ -370,9 +628,9 @@ def _hucre(gozlemler: list[dict[str, Any]]) -> str:
         if g['tür'] == 'okuma':  # izinli okuma senaryoları (ör. T-GRD-03): gözlenen içerik mesajda özetlenir.
             satirlar.append(f"{g['kullanıcı']}: HTTP {g['http']}, {g.get('mesaj') or '—'}")
             continue
-        if g['tür'] != 'ret':
+        if g['tür'] not in ('ret', 'kabul', 'yönlendirme'):
             continue
-        parcalar = [f"{g['kullanıcı']}: HTTP {g['http']}"]
+        parcalar = [f"{g['kullanıcı']} ({g['tür']}, {g['işlem']}): HTTP {g['http']}"]
         if g.get('hata_kodu'):
             parcalar.append(f"`{g['hata_kodu']}`")
         if g.get('yönlendirme'):

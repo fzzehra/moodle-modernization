@@ -26,7 +26,7 @@ public static class CapabilityRules
     public static IReadOnlyList<string> KnownCapabilities { get; } =
     [
         "category.view", "category.manage",
-        "course.view", "course.viewhidden", "course.create", "course.update", "course.delete",
+        "course.view", "course.content.view", "course.viewhidden", "course.create", "course.update", "course.delete",
         "enrolment.view", "enrolment.create", "enrolment.update", "enrolment.delete",
         "course.role.assign",
         "course.role.assign:" + EditingTeacher, "course.role.assign:" + Teacher, "course.role.assign:" + Student,
@@ -59,6 +59,9 @@ public static class CapabilityRules
             // Moodle'da da misafir/öğrenci kategori ve görünür dersleri görebilir).
             "category.view" => true,
             "course.view" => true,
+            // AUTH-BR-14: ders içeriği (ör. bölümler) oturumla değil, o dersteki etkin kayıtla açılır;
+            // site yöneticisi kayıtsız da görür (Moodle require_login($course) ve moodle/course:view).
+            "course.content.view" => isSiteManager || isEnrolled,
 
             // Site/kategori düzeyi yönetim: yalnızca yönetici (site yöneticisi veya manager).
             "category.manage" => isSiteManager,

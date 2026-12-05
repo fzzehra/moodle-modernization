@@ -228,31 +228,169 @@ _Doldurulacak._
 
 ## 5. Veri aktarımı 2 (Aslı Ceren)
 
-Ödevler, teslimler, notlar; dosyalar `moodledata/filedir`'den okunup SHA-256 ile yeniden özetlenir; sayı ve özet karşılaştırması. Aktarım aracı iskeletine bağlıdır.
+Ödevler, öğrenciye özel teslim kuralları, bireysel teslimler, ödev puanları, not defteri ve bu teslimlerin yerel dosyaları için **bağımsız aktarım hazırlığı**. Ürün aktarım kodu yazılmadı; kaynak/hedef veritabanına bağlanılmadı ve gerçek import çalıştırılmadı. WBS-4 aktarım kabulü açık; WBS-7 V kontrol maddeleri tamamlanmış sayılmaz.
 
 ### 5.1 Kapsam ve gereksinimler
 
-_Doldurulacak._
+ASG-FR-01/02, ASG-BR-01/02; GRD-FR-01–04 ve GRD-BR-01; FILE-BR-01/02/03/06 ile ilgili mevcut verinin korunması hedeflenir. Bu hazırlık gereksinimleri karşılanmış saymaz. Yeni işlev, GRD ürün davranışı, ortak runner ve ASG arayüzü bu çalışmada geliştirilmedi.
 
-### 5.2 Tasarım
+**Taban ve kanıt:** başlangıç `origin/main=d2428d0bf5f787659a733885157b7ee0d227736e`; son bilinen taban `122643f` sonrasındaki #68 SonarCloud değişiklikleri incelendi. Hazırlık sırasında #101 K16/K18 belgeleri geldi ve dal `61c3bb0` main sürümüne fast-forward edildi; aktarım şeması değişmedi. Son fetch sırasında #99 ASG izole karşılaştırmaları `main=4dcc3d916410a74d6385b381f00dcc50adea6c4a` sürümüne alındı; dal bu tabana ilerletildi, ürün şema hash'leri değişmedi ve kontroller tekrarlandı. Yerel Moodle kaynağı `cfe123f26fc7071981fe949cb16cd5a08a8234f1`. Alan envanteri ve incelenen dosyaların SHA-256 değerleri [şema kanıtında](../ortam/testler/asg-grd/aktarim-hazirlik/schema-evidence.json) bulunur. Bunlar canlı veritabanı keşfi veya import kanıtı değildir.
 
-_Doldurulacak._
+**Ortak altyapı durumu:** yayımlanmış Seray dalları ve `origin/main` üzerinde IMigrationStep/alternatif veri okuyan runner, Moodle kaynak bağlantısı, kullanıcı/rol/kategori/ders/kayıt import adımları, kalıcı ID eşlemesi ve aktarım checkpoint/hata raporu bulunamadı. Gerçek `SeedRunner` yalnız sıralı `ISeedContributor` çağırıp sentetik `SeedDataset` yükler; EF migration dosyaları şema değişikliğidir, Moodle veri aktarımı değildir. `CompletionSource.MoodleImport` bir enum etiketidir. Bu sınırlar ve ekip farkları [hazırlık notunda](../ortam/testler/asg-grd/aktarim-hazirlik/README.md) kayıtlıdır. Özel/yayımlanmamış ekip çalışmaları hakkında hazır/yok iddiası kurulmaz.
 
-### 5.3 Uygulama
+### 5.2 Tasarım: kaynak–hedef eşlemeleri
 
-_Doldurulacak._
+Aşağıdaki tabloların makine tarafından kontrol edilen karşılığı [mappings.json](../ortam/testler/asg-grd/aktarim-hazirlik/mappings.json). `Dxx` kararları §5.3'teki **onaylanmamış önerilerdir**. Fixture hedefleri bu kararlara tabidir.
 
-### 5.4 Testler ve aktarım raporları
+Kaynak kanıt anahtarları, yukarıda sabitlenen Moodle commit'inin `public/` köküne göredir: **S1** `lib/db/install.xml`; **S2** `mod/assign/db/install.xml` ve `mod/assign/locallib.php`; **S3** `mod/assign/submission/onlinetext/db/install.xml`; **S4** `mod/assign/submission/file/db/install.xml` ve `locallib.php`; **S5** `lib/grade/constants.php`; **S6** `lib/grade/grade_grade.php` ve `grade_item.php`; **S7** `lib/filestorage/file_system_filedir.php`. Dağıtım tablo öneki sabit varsayılmaz.
 
-_Doldurulacak._
+Hedef kanıt: **T1** [ASG modelleri](../src/Moodle.Domain/Assignments/Assignment.cs), [teslim](../src/Moodle.Domain/Assignments/Submission.cs), [kural](../src/Moodle.Domain/Assignments/SubmissionRule.cs), [EF kısıtları](../src/Moodle.Infrastructure/Persistence/MoodleDbContext.cs) ve aynı klasördeki migration'lar; **T2** [GRD modelleri](../src/Moodle.Domain/Grading/GradingEntities.cs), [EF konfigürasyonu](../src/Moodle.Infrastructure/Grading/GrdDbContext.cs) ve `Grading/Migrations`; **T3** [FILE modelleri](../src/Moodle.Domain/Files/FileEntities.cs), [EF konfigürasyonu](../src/Moodle.Infrastructure/Files/FilesDbContext.cs), `Files/Migrations`, `AssignmentFilePolicy` ve `LocalDiskFileStore` (kesin dosya yolları şema kanıtında). Migration'lar ve EF tablo adları birlikte incelendi; gerçek DB introspection yapılmadı.
+
+#### A. Ödevler
+
+| Kaynak tablo | Kaynak alan | Hedef tablo | Hedef alan | Veri tipi ve dönüşüm kuralı | İlişki ve bağımlılık | Null ve varsayılan | Desteklenmeyen durum | Hata yönetimi gereksinimi | Kabul kriteri | Test ve kaynak kanıtı | Açık ekip kararı |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| assign | id, course | Assignments | Id, CourseId | int64 → int32; sınır kontrolü; kimlik koruma | Önce AUTH/CRS kullanıcı, ders ve bölüm aktarımı | Pozitif ve var olan kimlik; uydurma yok | Taşan veya çakışan ID | Birim engellenir ve kaynak anahtar raporlanır | ID=101, CourseId=41 | F01; S1/T1 | — |
+| course_modules | module, instance, course, section | Assignments | SectionId | modules.name=assign; instance=assign.id; section=course_sections.id | Dersler eşit; bölüm aynı derse ait | Tek ve etkin modül ilişkisi gerekir | Eksik/çoklu modül veya silinmekte olan etkinlik | D06 ile durdur | SectionId=501; section sıra numarası 2 değildir | F01; S1/S2/T1 | D06 |
+| course_sections | id, course, section | Assignments | SectionId | ID korunur; section yalnız sıra numarasıdır | CRS bölüm kimlik sözleşmesi gerekir | Pozitif ID; sıra 0 olabilir | Sadece bölüm adına/sırasına göre eşleme | Bölüm sözleşmesi gelmeden import yok | 501→501, hiçbir zaman 2 | F01; S1/T1 | D06 |
+| assign | name, intro, introformat | Assignments | Title, Instructions | Metni koru; biçim kodunu yorumla; düz metin fixture güvenli altküme | Rich text sanitizer ve gömülü dosya envanteri | Boş intro=""; boş başlık reddedilir | HTML/@@PLUGINFILE@@ ve desteklenmeyen biçim | D04; kaynak metin kaybolmadan hata raporu | Başlık ve açıklama eşit | F01; S2/T1 | D04 |
+| assign | allowsubmissionsfromdate, duedate, cutoffdate | Assignments | OpensAt, DueAt, CutoffAt | Unix saniye→UTC DateTimeOffset; 0→null; tarih sırasını doğrula | CK_Assignment_Dates | Kaynak 0 tarih yok demektir | Ters sıra, negatif/taşan tarih | Satırı engelle; now() ile doldurma | F01 UTC değerleri tam eşit | F01/F06; S2/T1 | — |
+| assign | submissiondrafts | Assignments | RequiresConfirmation | 0→false, 1→true; hedef onaysız gönderim akışı ayrıca kabul testine bağlı | Teslim durum eşlemesi | Varsayılanla değiştirme yok | requiresubmissionstatement ayrı beyan özelliğidir | Desteklenmeyen beyan davranışını D09 raporuna koy | Kaynak draft onayı korunur | F01; S2/T1 | D09 |
+| assign_plugin_config | assignment, plugin, subtype, name, value | Assignments | EnabledSubmissionTypes | assignsubmission/onlinetext ve file için enabled=1 → text/file | Ödev başına eklenti birleşimi | Kapalı eklenti eklenmez; otomatik text varsayma | Üçüncü taraf eklenti, boyut/sayı kısıtları | D09; bilinmeyen değerler raporlu engel | Fixture türleri text,file | F01/F03; S2/T1 | D09 |
+| assign | id | Assignments | Version | Yeni yerel concurrency sürümü için 1 önerisi; kaynak sürümü değildir | Runner initial/version+identity sequence sözleşmesi | Hedef ASG Version>0; GRD yerel sürüm | Kaynak IDyi Version yapma | Sözleşme netleşmeden yazıcı yok | Tekrar koşu sürümü sebepsiz artırmamalı | F01/F18; T1/T2 | Ortak sözleşme |
+
+#### B. Öğrenciye özel teslim kuralları
+
+| Kaynak tablo | Kaynak alan | Hedef tablo | Hedef alan | Veri tipi ve dönüşüm kuralı | İlişki ve bağımlılık | Null ve varsayılan | Desteklenmeyen durum | Hata yönetimi gereksinimi | Kabul kriteri | Test ve kaynak kanıtı | Açık ekip kararı |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| assign_user_flags | assignment, userid | SubmissionRules | AssignmentId, LearnerId | Kaynak kimlikleri korunur | AUTH öğrenci ve Assignments varlığı; bileşik PK | Eksik referans doldurulmaz | Kaybolmuş kullanıcı/ödev, yinelenen anahtar | D06; referans anahtarlarıyla engelle | İlişkiler var ve tekil | F05/F13; S2/T1 | D06 |
+| assign_user_flags | locked, extensionduedate | SubmissionRules | Locked, ExtendedUntil | locked 0/1→bool; Unix→UTC; 0→null | Ödev ve öğrenci bazında | Kilit ve uzatma birbirinden bağımsız | mailed/workflowstate hedefte yok | Desteklenmeyen alanı kayıp raporunda belirt | Locked=true ve uzatma korunur | F05; S2/T1 | D09 |
+
+#### C. Ödev teslimleri
+
+| Kaynak tablo | Kaynak alan | Hedef tablo | Hedef alan | Veri tipi ve dönüşüm kuralı | İlişki ve bağımlılık | Null ve varsayılan | Desteklenmeyen durum | Hata yönetimi gereksinimi | Kabul kriteri | Test ve kaynak kanıtı | Açık ekip kararı |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| assign_submission | id, assignment, userid | Submissions | Id, AssignmentId, LearnerId | int aralık kontrolü; bireysel referansları koru | AUTH, ASG; (AssignmentId,LearnerId,Attempt) tekil | userid=0 için sahte kullanıcı yaratma | Grup teslimi, eksik kullanıcı | D02/D06 ile engelle | Geçerli bireysel teslim | F02/F13/F15; S2/T1 | D02,D06 |
+| assign_submission | attemptnumber, latest, groupid | Submissions | Attempt | Yalnız attemptnumber=0 ve groupid=0 destekli altküme | latest tek başına tarihçeyi atma izni değildir | 0 korunur | Çoklu deneme veya grup | Sıfıra indirgeyip birleştirme yok | F14/F15 sıfır önerilen hedef satır | F14/F15; S2/T1 | D01,D02 |
+| assign_submission | status | Submissions | Status, SubmittedAt | draft→draft/null; submitted için doğrulanmış gönderim zamanı şart | CK_Submission_State ve Values | new/boş satır hedefe uydurulmaz | new,reopened,boş,kanıtsız submitted zamanı | D03/D05 ile engelle | Draft içerik korunur; gerçek gönderim zamanı uydurulmaz | F02/F06; S2/T1 | D03,D05 |
+| assign_submission | timecreated, timemodified, timestarted | Submissions | UpdatedAt | timemodified→UTC UpdatedAt; oluşturulma/başlama zamanı hedefte ayrı yok | Tarih aralığı doğrulaması | 0 ve eksik için now() yok; engel | timemodified gerçek SubmittedAt kanıtı değildir | D05; ek kaynak günlük kanıtı ve kararı gerekir | 1 ve 2000000000 saniye tam dönüşür | F06; S2/T1 | D05 |
+| assignsubmission_onlinetext | assignment, submission, onlinetext, onlineformat | Submissions | Text | submission.id üzerinden birleştir; biçim doğrula; ham HTML düz metin sayılmaz | Ödev eşleşmeli; bir teslimde tek kayıt | Eklenti kaydı yoksa Text="" | Zengin metin/gömülü dosya | D04; güvenli metin altkümesi dışında kabul yok | F02 metin aynı | F02/F04; S3/T1 | D04 |
+| assignsubmission_file | assignment, submission, numfiles | Submissions | FileCount | FileCount=onaylı etkin normal file_entry sayısı; numfiles kontrol toplamı | G eşlemesi tamamlanmalı; klasör . sayılmaz | Dosyasız 0; uyumsuzluğu gizleme | Eksik/bozuk/atlanan dosya | Bütün teslimin kabulünü durdur | F09 metadata=2/FileCount=2/blob=1 | F03/F09/F10; S4/T1 | D12 |
+| assign_submission | id | Submissions | Version | Yeni yerel concurrency sürümü için 1 önerisi; kaynak sürümü değildir | Runner initial/version+identity sequence sözleşmesi | Hedef ASG Version>0; GRD yerel sürüm | Kaynak IDyi Version yapma | Sözleşme netleşmeden yazıcı yok | Tekrar koşu sürümü sebepsiz artırmamalı | F01/F18; T1/T2 | Ortak sözleşme |
+
+#### D. Ödev puanları
+
+| Kaynak tablo | Kaynak alan | Hedef tablo | Hedef alan | Veri tipi ve dönüşüm kuralı | İlişki ve bağımlılık | Null ve varsayılan | Desteklenmeyen durum | Hata yönetimi gereksinimi | Kabul kriteri | Test ve kaynak kanıtı | Açık ekip kararı |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| assign_grades | id, assignment, userid, grader, attemptnumber | grd_assignment_grades | Id, AssignmentId, LearnerId, GraderId, Attempt | Kimlik koruma; int sınırı; yalnız destekli deneme | AUTH öğrenci/değerlendirici; ASG ödev; çapraz FK DBde yok | grader yoksa mevcut öğretmenle doldurma yok | Silinmiş değerlendirici ve çoklu deneme | D01/D06; açık eşleme olmadan engelle | Tüm kullanıcı ve ödev referansları gerçek | F07/F13/F14; S2/T2 | D01,D06 |
+| assign_grades | grade | grd_assignment_grades | Score | decimal(10,5); null≠0; kaynak -1 ungraded sentinelini yalnız doğrulanmış kural+onayla null yap | assign.grade>0 sayısal aralık; grade<0 ölçek | Nullable extraction null→null; 0→0 | Ölçek, geçersiz/aralık dışı değer, hassasiyet kaybı | D07; clamp/yuvarlama/sıfıra dönüşüm yok | Null ve sıfır ayrı | F07; S2/T2 | D07 |
+| assign_grades | timemodified, timecreated | grd_assignment_grades | GradedAt | timemodified→son değerlendirme zamanı UTC; ilk değerlendirme iddiası yok | Değerlendirme satırı geçerli olmalı | 0/eksik zamanı now() ile doldurma yok | İlk tarih kaybı | Kayıp raporunda timecreated tut | F07 zaman eşit | F07; S2/T2 | D05 |
+| assign_grades | penalty | grd_assignment_grades | Feedback | Penalty için doğrudan hedef yok; Feedback bu alandan üretilmez | Feedback ayrı feedback eklentileriyle gelir | Feedback fixture null; gerçek dolu feedback envanteri şart | Ceza, rubrik, yorum eklentileri | D09; bilinmeyen veriyi sessiz atma | Desteklenmeyen bilgi gerekçeli rapor | F07; S2/T2 | D09 |
+| assign_grades | id | grd_assignment_grades | Version | Yeni yerel concurrency sürümü için 1 önerisi; kaynak sürümü değildir | Runner initial/version+identity sequence sözleşmesi | Hedef ASG Version>0; GRD yerel sürüm | Kaynak IDyi Version yapma | Sözleşme netleşmeden yazıcı yok | Tekrar koşu sürümü sebepsiz artırmamalı | F01/F18; T1/T2 | Ortak sözleşme |
+
+#### E. Not defteri
+
+| Kaynak tablo | Kaynak alan | Hedef tablo | Hedef alan | Veri tipi ve dönüşüm kuralı | İlişki ve bağımlılık | Null ve varsayılan | Desteklenmeyen durum | Hata yönetimi gereksinimi | Kabul kriteri | Test ve kaynak kanıtı | Açık ekip kararı |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| grade_categories | id, courseid, parent, fullname | grd_categories | Id, CourseId, ParentId, Name | ID koru; parent null kök; ebeveynler önce | Aynı ders bileşik FK; döngü kontrolü | Null parent korunur; boş ad açıklanır | Döngü/çapraz ders kategori | D06; topolojik sıralama sağlanmazsa engel | F08 kategori 801 ders41 | F08; S1/T2 | D06 |
+| grade_categories | aggregation | grd_categories | Aggregation | 0 Mean;2 Median;4 Lowest;6 Highest;10 WeightedMean;13 Natural; sayısal enum cast yok | Moodle constants.php; GRD toplama davranışı ayrıca doğrulanır | Bilinmeyene Natural varsayma yok | 8/11/12 ve ağırlık, keephigh/droplow varyantları | D07/D09; aynı isim aynı sonuç kanıtı değildir | F08 13→Natural | F08; S1/S5/T2 | D07,D09 |
+| grade_items | id, courseid, categoryid, itemtype, itemmodule, iteminstance, itemnumber | grd_items | Id, CourseId, CategoryId, AssignmentId, Type | course/category/manual; mod+assign+itemnumber=0→Assignment; iteminstance=assign.id | Aynı ders kategori; tek ödev ana kalemi | Manual AssignmentId=null; course/category özel semantik için GRD kararı | Diğer modül/çoklu kalem | D09; olmayan kategori/ödev için D06 | Her kaynak kalem sınıflanır; yanlış FK üretilmez | F08; S1/T2 | D06,D09 |
+| grade_items | itemname, grademin, grademax, gradetype | grd_items | Name, MinScore, MaxScore | Sayısal gradetype=1 decimal(10,5); min≤max | assign.grade=0 ise var olan kalem taranır, otomatik not kalemi uydurulmaz | Nullable itemname için kaynak ilişki+onay gereklidir | gradetype=0/2/3; ölçek; puanlanmamış ödev | D07; kalem var/yok durumu kayıp raporunda | F08 0..100 korunur | F08; S1/S5/T2 | D07 |
+| grade_items | hidden, locked, locktime | grd_items | Hidden, HiddenUntil, Locked, LockAt | hidden=0 false/null;1 true/null;>1 false/UTC; locked!=0→true; locktime=0 null,>0 UTC | GRD görünürlük/kilit değerlendirmesi | 0/1 ile tarih ayrılır | Kilitlenme anı hedefte yok | D08; kaynak kilit zamanı kayıp raporuna | Anlık gizlilik/kilit ve planlı tarihler korunmalı | F08; S1/S6/T2 | D08 |
+| grade_items | calculation, sortorder, aggregationcoef, aggregationcoef2, weightoverride | grd_items | Karşılığı yok | Hedefte formül/sıralama/ağırlık alanı yok | GRD sahibinin kapsam kararı gerekir | Boş formül sayısal kalem altkümesi | Hesaplanan kalem, özel ağırlık, sıralama | D07/D09; recalculation yapıp kaynak finali ezme | Her taşınmayan alan raporlu | F08; S1/T2 | D07,D09 |
+| grade_grades | id, itemid, userid | grd_grades | Id, ItemId, LearnerId | ID ve tekil item/user çifti korunur | Not kalemi ve AUTH kullanıcıları önce | Eksik kullanıcıyı silme yok | Bozuk FK/çift satır | D06; açık hata | F08 ilişkiler tekil | F08/F13; S1/T2 | D06 |
+| grade_grades | rawgrade, finalgrade | grd_grades | RawScore, FinalScore | decimal(10,5); raw ve final ayrı, nullable; 0 geçerli | Kaynak aralık ve ölçekler denetlenir | Null aynen null; final hamdan türetilmez | rawscaleid ve hassasiyet kaybı | D07; kaynak değeri değiştirme yok | F08 raw0 final12 | F07/F08; S1/T2 | D07 |
+| grade_grades | hidden, locked, locktime, overridden, timemodified | grd_grades | Hidden, HiddenUntil, Locked, LockAt, Overridden, UpdatedAt | Gizlilik/kilit E kuralı; overridden!=0 bool; timemodified UTC | Hedef ürün override/lock davranışı GRD sahibine ait | 0→false/null; override tarihini raporda sakla | excluded, feedback/information ve override zamanı hedefte yok | D08/D09; aktarım sonrası yeniden hesaplama ile ezme yok | F08 raw0/final12/locked/overridden korunur | F08; S1/S6/T2 | D08,D09 |
+| grade_grades | id | grd_grades | Version | Yeni yerel concurrency sürümü için 1 önerisi; kaynak sürümü değildir | Runner initial/version+identity sequence sözleşmesi | Hedef ASG Version>0; GRD yerel sürüm | Kaynak IDyi Version yapma | Sözleşme netleşmeden yazıcı yok | Tekrar koşu sürümü sebepsiz artırmamalı | F01/F18; T1/T2 | Ortak sözleşme |
+
+#### F. Fiziksel dosya aktarımı
+
+| Kaynak tablo | Kaynak alan | Hedef tablo | Hedef alan | Veri tipi ve dönüşüm kuralı | İlişki ve bağımlılık | Null ve varsayılan | Desteklenmeyen durum | Hata yönetimi gereksinimi | Kabul kriteri | Test ve kaynak kanıtı | Açık ekip kararı |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| files | contenthash, filesize | file_blob | ContentHash, SizeBytes, StorageKey | Kaynak40hex SHA1; filedir/ab/cd/SHA1 oku; boyut+SHA1 doğrula; akışta SHA256 üret; hedef64hex | Salt okunur kaynak kökü; hedef IFileStore sözleşmesi | Boş/eksik hash kabul edilmez | Eksik/bozuk dosya; boyut uyuşmazlığı | D12; metadata commit edilmeden birimi engelle | Kaynak SHA1 ve hedef SHA256 aynı byte dizisini doğrular | F03/F11/F12; S1/S7/T3 | D12 |
+| files | contenthash | file_blob | ContentHash, StorageKey, OrphanedAt | SHA256 anahtarına tekilleştir; hedef ab/cd/SHA256; etkin referansta OrphanedAt=null | IFileStore ve FILE ortak hash kilidi; cleanup ile yarışmama | Her metadata için fiziksel kopya üretme | Kesinti, çakışma, yarım içerik | Runner rollback/checkpoint ve staged blob sözleşmesi gerekir | F09 iki metadata tekblob; F19 tanımsız artık yok | F09/F18/F19; S7/T3 | D12 |
+
+#### G. Dosya metadata ve referansları
+
+| Kaynak tablo | Kaynak alan | Hedef tablo | Hedef alan | Veri tipi ve dönüşüm kuralı | İlişki ve bağımlılık | Null ve varsayılan | Desteklenmeyen durum | Hata yönetimi gereksinimi | Kabul kriteri | Test ve kaynak kanıtı | Açık ekip kararı |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| context | id, contextlevel, instanceid | file_entry | ContextId | contextlevel=70; instanceid=course_modules.id; modules assign; cm.instance=assign.id→ContextId | Kaynak contextID901 hedef assignmentID101 ile aynı alan değildir | Doğrudan contextid kopyalama yok | Yanlış bağlam/modül/ders | D06; zincir tam değilse engel | 901→301→101; hedef101 | F03; S1/S4/T3 | D06 |
+| files | id, component, filearea, itemid | file_entry | Id, Component, Area, ItemId | assignsubmission_file/submission_files/itemid=assign_submission.id → mod_assign/submission/SubmissionId | assignsubmission_file.assignment/submission ilişkileri ve context zinciri | ID koruma; itemid açık teslim IDsi | draft/intro/feedback veya diğer alan | D13; ayrı envanter, otomatik submission sayma yok | F03 Id401, Context101, Item201 | F03/F16; S1/S4/T3 | D13 |
+| files | filepath, filename | file_entry | Path, Name | Kaynak yolu/adı kayıpsız koruma önerisi; max1024/255, traversal ve unicode/çakışma kontrolü | Etkin tuple(Context,Component,Area,Item,Path,Name) tekil | Root /; Name=. klasör ayrı envanter; FileCounta katılmaz | Nested path canlı upload politikasıyla farklı; çakışma | D10; flatten/rename/sanitize ile sessiz kayıp yok | F17 /a/same ve /b/same ayrı; karar bekliyor | F17; S1/T3 | D10 |
+| files | userid, filesize, mimetype | file_entry | OwnerUserId, SizeBytes, MimeType | Owner kaynak kullanıcı; bytes blob ile aynı; MIME uzunluk/içerik doğrulaması | AUTH sahiplik; owner ile learner farkı yetkiyle incelenir | Owner null mümkün ama eksik IDyi null yapma; MIME bilinmiyorsa raporlu öneri | Kayıp sahip, farklı kullanıcı, geçersiz MIME | D06; yetki kararı olmadan kullanıcının üstüne yazma yok | Boyut blob ile eşit; sahiplik doğru | F03/F13; S1/T3 | D06 |
+| files | timecreated, timemodified, source, author, license, sortorder, status | file_entry | CreatedAt, UpdatedAt, Source, Author, License, SortOrder, Status, DeletedAt | Unix→UTC; nullable metadata ve sortorder koru; status=0→active,DeletedAt=null önerisi | Hedef uzunluklar 255; kaynak status semantiği kontrol edilir | Kaynak null metadata korunur; otomatik tarih yok | Nonzero status ve taşan metadata | D09; truncation yok; kaynak PII ürün loglarına kopyalanmaz | F03 metadata/tarih birebir | F03; S1/T3 | D09 |
+| files | referencefileid | file_entry | ReferenceId | Kaynak files_reference anahtarı hedefte kullanılır referans değildir | Dış depo nesnesi ve erişilebilir byte çözümü gerekir | Normal yerel dosyada null | Harici reference ve erişilemeyen içerik | D11; referans IDsini doğrudan kopyalama yok | Dış referans sınıflanır; çözülmeden blob üretilmez | S1/T3 | D11 |
+
+Tüm kaynak alanları [şema envanterinde](../ortam/testler/asg-grd/aktarim-hazirlik/schema-evidence.json) listelenir. Tablolarda doğrudan eşlenmeyen alanların otomatik atılması onaylanmış değildir: özellikle `assign` takım/anonim/marking/statement ayarları, kategori ağırlık ve görünürlüğü, kalem hesaplamaları/sırası, not açıklamaları ve dosya dış referansları gerçek veri envanterinde raporlanmalıdır. `grade_items.sortorder` hedef modelde yoktur; varmış gibi eşlenmedi. `grade_items.itemtype=category` için kaynak `iteminstance` kategori toplamını ifade eder; hedefte ayrı kategori-toplam ilişkisi yoktur, GRD kararı gerektirir.
+
+### 5.3 Hata, bilgi kaybı ve açık kararlar
+
+Karar sahibi, kararsız yapılabilecek/yapılamayacak işler, doğrulama kanıtı ve **yalnız ilgili kayıt türüne etkisi** [D01–D13 ve ortak sözleşmeler tablosunda](../ortam/testler/asg-grd/aktarim-hazirlik/decisions-and-contracts.md) ayrıntılıdır. Her D kararı bütün aktarımı durdurmaz; ortak runner/bağlantı/ID sözleşmesi yokluğu bütünleşik yazımı engeller.
+
+Aşağıdaki tercihler **ekipçe onaylanmadı**. Önerilen engelleme davranışı, kaynağı koruyup import kabulünü durdurmayı ifade eder; ortak runner'ın transaction sınırını belirlemez.
+
+| Karar | Durum | Seçenekler | Risk | Öneri ve karar sahibi |
+| --- | --- | --- | --- | --- |
+| D01 | Çoklu teslim denemesi | Hedef modeli genişlet / yalnız son denemeyi ayrı onayla aktar / engelle | Tarihçe ve not-deneme ilişkisi kaybı; unique çakışması | ASG+GRD kararı gelene dek engelle; attempt'i 0'a çevirmeme |
+| D02 | Grup teslimi | Grup modeli ekle / onaylı bireyselleştirme / engelle | Sahiplik ve puan çoğaltılması | ASG kararı bekle; userid=0 için sahte kullanıcı yok |
+| D03 | new veya boş teslim | Model genişlet / gerekçeli dışlama / engelle | Hedef içerik CHECK ihlali ve geçmiş kaybı | ASG açık kararı; boş metin/dosya uydurma yok |
+| D04 | Rich text ve gömülü dosya | Biçim+URL dönüşümü / ayrı arşiv / engelle | XSS, kırık @@PLUGINFILE@@ ve açıklama kaybı | ASG+FILE biçim/alan envanterini onaylasın; düz metin fixture dışında kabul yok |
+| D05 | Gerçek teslim zamanı | Güvenilir olay günlüğüyle ilişkilendir / açık belirsiz zaman modeli / engelle | timemodified son düzenleme olabilir; ilk gönderim iddiası yanlış | Kaynak kanıtı ve ASG kararı olmadan SubmittedAt üretme |
+| D06 | Eksik referans | Kaynağı düzelt / belgeli dışlama / engelle | Yetkisiz sahiplik, yetim kayıt, yanlış ders/bölüm | AUTH/CRS/ASG/GRD sahipleri eşlemeyi netleştirsin; sahte ID veya öğretmen atama yok |
+| D07 | Puan/ölçek/geçersiz aralık | Modeli genişlet / onaylı dönüşüm / engelle | null/0/-1 karışması, ölçek/precision/formül kaybı | GRD sayısal altküme ve sentinel politikasını onaylasın; clamp/yuvarlama yok |
+| D08 | Gizli/kilitli/override not | Bayrak+tarih koru / ek kayıp raporu / engelle | Gizli notun açılması; final notun yeniden hesaplamayla ezilmesi | GRD kabulü; mevcut ürün davranışını değiştirme; sıra/override zamanını raporda tut |
+| D09 | Desteklenmeyen eklenti/ayar | Ek alan/step / belgeli kapsam dışı / engelle | Yorum, rubrik, ceza, anonimlik, ağırlık ve davranış kaybı | ASG+GRD+FILE sahipleri satır/alan envanteri üzerinden karar versin |
+| D10 | Alt yol ve ad çakışması | Kayıpsız path destekleme / açık ad eşleme / engelle | Flatten ile aynı tuple; traversal ve unicode çakışması | FILE sahibi politikayı netleştirene kadar nested path engeli; sessiz ad değiştirme yok |
+| D11 | Dış dosya referansı | Yetkili byte çözümleme / ayrı arşiv / engelle | Ulaşılamayan içerik ve anlamsız reference ID | FILE+altyapı kararı; çözmeden file_blob üretme |
+| D12 | Eksik/bozuk fiziksel dosya | Kaynağı onar / gerekçeli dışlama / engelle | Metadata mevcutken içerik kaybı; FileCount tutarsızlığı | İlgili teslimi kabul etme; kaynak SHA1+boyut hatasını raporla |
+| D13 | Kapsam dışı dosya alanı | Sahibinin ayrı step'i / açık arşiv / engelle | intro/feedback/draft dosyasını öğrenci teslimi sanma | FILE+ilgili modül sahibi sınıflandırsın; otomatik submission dönüşümü yok |
+
+### 5.4 Fixture, kabul ve mutabakat tasarımı
+
+[19 sentetik fixture](../ortam/testler/asg-grd/aktarim-hazirlik/fixtures.json) birbirinden bağımsızdır; her biri kaynak tablo satırları, önce var olması gereken hedef kullanıcı/ders/bölüm kimlikleri, önerilen hedef kayıtları, tablo sayıları, benzersiz içerik hash'leri ve kabul koşullarını içerir. `executed_import=false`: bunlar import çıktısı değildir. F01 normal ödev; F02 metin; F03 dosya; F04 ikisi; F05 kilit/uzatma; F06 eski/gelecek tarih; F07 null/0 not; F08 kilit/override; F09 aynı içerik iki metadata; F10 iki ayrı içerik; F11 eksik dosya; F12 bozuk SHA1; F13 eksik FK; F14 çoklu deneme; F15 grup; F16 kapsam dışı alan; F17 yol/ad çakışması; F18 ikinci koşu; F19 fiziksel aşamadan sonra kesinti tasarımı. F19'da hata enjekte edilmedi.
+
+[Manifest](../ortam/testler/asg-grd/aktarim-hazirlik/manifest.json): iki geçerli küçük içerik, bir bilerek bozulmuş içerik ve bir bilerek eksik dosya. Eksik/bozuk olanların tespit edilmesi fixture doğrulamasının beklenen sonucudur; başarılı dosya aktarımı sayılmaz. F09 iki metadata / bir blob / FileCount=2; F10 iki metadata / iki blob / FileCount=2. F11–F17 ve F19 için sıfır hedef satır önerisi, izole fixture biriminin preflight engelidir; ortak runner adına bütün veritabanı rollback kararı değildir. F08'de korunamayan sıra/override zamanı açık karara tabidir. Geçmiş submitted zamanının doğrulanamaması D05 olarak açık kalır.
+
+**Gerçek uygulama sırası ve bağımlılıklar:**
+
+1. Seray'ın yayımlanmış runner/step ve bağlantı sözleşmesini incele; ortak altyapıyı yeniden yazma. Boş, seed kapalı hedef ve salt okunur/sabitlenmiş kaynak snapshot şartlarını doğrula.
+2. AUTH kullanıcı/rol; CRS kategori/ders/kayıt ve özellikle bölüm-ID sonuçlarını al. Ödev/öğrenci/değerlendirici referanslarını ve kimlik aralıklarını preflight ile doğrula. Kaynak ID koruma ve hedef sequence ilerletme sorumluluğu netleşmeli.
+3. D01–D13 için gerçek kaynak envanterini üret; yalnız ekipçe onaylı altkümenin yazıcısını tasarla. Rich text/gömülü içerik, submitted zamanı ve unsupported eklentiler çözülmeden ilgili kayıtları kabul etme.
+4. Ödevler ve öğrenci kuralları; ardından bireysel destekli teslimler. Not kategorilerini ebeveyn önce, not kalemlerini ve öğrenci notlarını daha sonra; ödev değerlendirmelerini ödev/öğrenci/değerlendirici/deneme ilişkisi doğrulanarak aktar. Puanlanmamış ödeve otomatik kalem ekleme.
+5. Dosya metadata preflight; kaynak fiziksel SHA1/boyut kontrolü; SHA256 üretimi ve FILE store üzerinden içerik; metadata ve FileCount mutabakatı. Dosyalı teslimin nonempty CHECK'i nedeniyle Submissions/FileEntries/Count yazma biriminin ortak runner sözleşmesinde birlikte ele alınması gerekir; yarım teslim kabul edilmez.
+6. İzole kopyada ortak runner'a bağlı entegrasyon; tekrar koşu ve farklı aşamalarda kesinti testleri; sayı/ilişki/not/hash mutabakatı; insan incelemesi. Ardından aktarılmış veriyle ASG/GRD/FILE kabul testleri; WBS-7 V maddeleri ancak gerçek kanıtla değerlendirilir.
+
+**Runner'dan gerekenler (Seray adına seçilmemiştir):** kaynak/hedef bağlantı sağlayıcısı ve sürüm/snapshot kimliği; step adı/sırası ve bağımlılık sonucu; ID koruma/eşleme API'si ve bölüm sözleşmesi; transaction sahibi ve çapraz DbContext paylaşımı; fiziksel staging ile DB commit ilişkisinin tanımı; checkpoint'in kalıcılık zamanı, resume/rollback ve yeniden koşu anahtarı; iptal/timeout/yeniden deneme davranışı; kaynak anahtarı+gerekçe içeren başarılı/atlanan/başarısız/bekleyen satır raporu; kişisel veri içermeyen sayısal mutabakat çıktısı. FILE ortak hash kilidi, antivirüs, kota ve temizlik görevleriyle yarışma sözleşmesi ayrıca gereklidir. Yeni alternatif framework yazılmadı.
+
+**Mutabakat ve kabul planı:**
+
+- Her tablo için aynı snapshot'taki kapsamlı kaynak sayısı = başarılı + gerekçeli/onaylı atlanan + başarısız + karar bekleyen; kümeler ayrık olmalı. Hedef artışı ve source-ID eşlemesi başarılı satırlara karşılaştırılır. Kapsam dışı kaynak satırları ayrı envanterde tutulur; açıklanamayan fark kabulü durdurur. Engellenen bağımlı satırlar başarı sayılmaz.
+- Ödev→ders/bölüm, kural/teslim→ödev/öğrenci, not→ödev/öğrenci/değerlendirici ve kalem→kategori zincirleri ayrı sorgularla denetlenir; çapraz modül EF FK yokluğu doğrulama ihtiyacını kaldırmaz. Kategori ağacında döngü ve çapraz ders yoktur. Bütün IDler ve sequence'ler kontrol edilir.
+- Her notun raw/final/null/0, numeric aralık/precision, gizlilik/kilit/override ve kaynak-kayıp raporu kontrol edilir. Sonradan GRD recalculation değerleri sessizce değiştiremez. Kapsam dışı ölçek/formül ve notsuz ödev sayısı gerekçelendirilir.
+- Metadata sayısı, normal etkin dosya sayısı, klasör sayısı ve benzersiz fiziksel içerik sayısı ayrı tutulur. Her kabul edilen dosyanın source SHA1+size ve target SHA256+size doğrulaması; her entry→blob→store zinciri; her submission.FileCount = doğru context/item altındaki etkin normal entry sayısı. Aynı içerik N metadata için tek blob olabilir; fiziksel sayı eşitsizliği tek başına hata değildir.
+- İkinci koşuda sabit ID ve hash, sıfır duplicate/istenmeyen update ve sabit sonuç; checkpoint öncesi/sonrası ve fiziksel staging/DB commit arasında kontrollü kesinti; yeniden başlatınca referanssız/izlenemeyen dosya veya yarım teslim olmaması. Bunlar gelecek runner testleridir, henüz yapılmadı.
+
+**Çalıştırılan kontroller:** yalnız fixture yapısı/beklenen sayılar ve hedef alanları, şema alanlarının varlığı, manifestin yeniden hesaplanması, yerel bağlantılar ve diff kapsamı. Ayrıntılı tekrar üretim [README](../ortam/testler/asg-grd/aktarim-hazirlik/README.md); sonuç [validation.json](../ortam/testler/asg-grd/aktarim-hazirlik/validation.json). Uçtan uca import, gerçek migration runner, performans, gerçek veri doğruluğu ve kesinti testi çalıştırılmadı.
+
+**Taslak PR öncesi güncel kontrol:** `dd8ca18` tabanında #100/#103/#104 gerçek belge/CI farkları incelendi; ASG/GRD/FILE şemaları değişmedi. Orijinal 774 kontrolün raporu korundu; yeni koşu [ayrı raporda](../ortam/testler/asg-grd/aktarim-hazirlik/validation-prepr-dd8ca18.json) tutulur. Kontroller yalnız statiktir, gerçek import/kesinti/rollback testi değildir. D01–D13'ün kapsamı ve dokuz ortak sözleşme ihtiyacı [ayrıntılı tabloda](../ortam/testler/asg-grd/aktarim-hazirlik/decisions-and-contracts.md) yer alır. Gerçek aktarım ve bütünleşik üretim uygulaması açık; bu paket taslak hazırlık PR'ıdır.
+
+**Son main etkisi:** #102 GRD karşılaştırmaları `45955b2` sürümüne alındı; üretim şeması aynı. Yeni taban üzerinde [ayrı son doğrulama](../ortam/testler/asg-grd/aktarim-hazirlik/validation-prepr-45955b2.json) üretildi. T-GRD-03 notsuz ödev/kalem oluşturma sorunu ürün tarafında açık; D07/D09 ile ilişkili ve bu import hazırlığında düzeltilmedi. #102 karşılaştırmaları D08 göç eşlemesinin onayı veya gerçek import testi değildir.
 
 ### 5.5 YZ kaydı
 
-_Doldurulacak._
+**Model ve sürüm:** Codex oturumu (GPT-6 tabanlı; kesin alt sürüm bilgisi görünür değil).
+**Kullanılan adımlar:** kaynak kodu/şema okuma, alan eşleme ve kayıp analizi, sentetik test tasarımı, fixture ve yerel doğrulama betiği hazırlama, dokümantasyon.
+**Verilen bağlam:** kullanıcının onayladığı WBS-4 bağımsız hazırlık kapsamı; WBS-4 §0/§5; yerel Moodle XML/PHP; hedef ASG/GRD/FILE modelleri, EF ve migration'lar; yayımlanmış ekip dalları ve PR durumları.
+**Yapılan iş:** yedi kapsamda 40 eşleme satırı; 13 açık karar; 19 bağımsız sentetik senaryo; hash manifesti, şema kanıtı ve yeniden üretilebilir kontroller.
+**İnsan kararları:** kullanıcı yalnız hazırlığı onayladı; veri kaybı/sadeleştirme önerileri ekip onayı değildir. Ortak altyapı ve ürün davranışı değiştirilmedi.
+**Yapılan düzeltmeler:** kaynak bölüm sırası ile kimliği ayrıldı; SubmittedAt için timemodified varsayımı yapılmadı; hedef Attempt=0/nonempty kısıtları ve kayıp alanlar açıklandı.
+**İnsan incelemesi:** bu hazırlık henüz incelenmedi; döngüsel inceleme tamamlanmış sayılmaz.
+**Harcanan süre:** aktif YZ eforu ölçülmedi; süre uydurulmadı.
+**Kanıt:** bu bölüm ve bağlı sentetik hazırlık dosyaları; bu hazırlık taslak PR olarak sunulur; gerçek import ve bütünleşik üretim aktarım uygulaması açık kalır.
 
-### 5.6 Sınırlılıklar ve kaybolan bilgi
+### 5.6 Sınırlılıklar ve gerçek uygulama ön koşulları
 
-_Doldurulacak._
+Ortak aktarım altyapısı, bağlantı ve ID/bölüm/transaction/checkpoint/rapor sözleşmesi; gerçek veri altkümesini etkileyen D01–D13 ekip kararları; salt okunur tutarlı kaynak snapshot ve tam dosya deposu; boş/seed kapalı izole hedef; gerçek referans ve desteklenmeyen veri envanteri; FILE servis güvenlik/lock/staging koşulları; insan incelemesi bekleniyor. Bu hazırlık gerçek aktarımın veya WBS-4 görevinin tamamlandığını göstermez. WBS-5/6 ham kanıtları, eski stash ve yedekler değiştirilmedi. Diğer ekip üyelerinin §1–4 ve §6–7 bölümleri korunur.
 
 ## 6. Dosya geri alma (Seray)
 

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "alpha",
+    "path": "filedir/c1/83/c183b8ed8aa8506c337d72633a15f5fa0cc17321",
+    "expected_sha1": "c183b8ed8aa8506c337d72633a15f5fa0cc17321",
+    "expected_sha256": "ebeb6a4bdd427f7a92007d070f998bc66ad1574c88af074b20c95a22f9ccae32",
+    "expected_size": 26,
+    "state": "valid",
+    "actual_sha1": "c183b8ed8aa8506c337d72633a15f5fa0cc17321",
+    "actual_sha256": "ebeb6a4bdd427f7a92007d070f998bc66ad1574c88af074b20c95a22f9ccae32",
+    "actual_size": 26
+  },
+  {
+    "id": "beta",
+    "path": "filedir/36/ec/36ec9595af2337d3183121067e7ca457b9f34676",
+    "expected_sha1": "36ec9595af2337d3183121067e7ca457b9f34676",
+    "expected_sha256": "3e7056b20d3bfc75ded2fd9e73b0a8d276c4ba8e46f25ed82ce6c51d39676a29",
+    "expected_size": 25,
+    "state": "valid",
+    "actual_sha1": "36ec9595af2337d3183121067e7ca457b9f34676",
+    "actual_sha256": "3e7056b20d3bfc75ded2fd9e73b0a8d276c4ba8e46f25ed82ce6c51d39676a29",
+    "actual_size": 25
+  },
+  {
+    "id": "corrupt",
+    "path": "filedir/df/aa/dfaa95f1f820a473a04be5c2f45648783f523b31",
+    "expected_sha1": "dfaa95f1f820a473a04be5c2f45648783f523b31",
+    "expected_sha256": "723ca39996eff044af607b74bf192206a88ad661f5ceeabad78d74cfb4599bc0",
+    "expected_size": 26,
+    "state": "sha1_size_mismatch",
+    "actual_sha1": "f8438db3d3461bf6c7fa453ccde750e200fcdcf4",
+    "actual_sha256": "afbea8d5d563ef8e0b38844e5f0e62d8b09ac6e3a4d930098eb4b9694a5e07ed",
+    "actual_size": 28
+  },
+  {
+    "id": "missing",
+    "path": "filedir/90/d4/90d4149ba61428e54b27799e7e9ce1efab563add",
+    "expected_sha1": "90d4149ba61428e54b27799e7e9ce1efab563add",
+    "expected_sha256": "7316682cac293dbab3e9a3c0c1ebe0e722b0998160b924d76bd8ba45a091e2fc",
+    "expected_size": 25,
+    "state": "missing",
+    "actual_sha1": null,
+    "actual_sha256": null,
+    "actual_size": null
+  }
+]

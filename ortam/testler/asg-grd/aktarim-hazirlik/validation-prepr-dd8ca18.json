@@ -1,0 +1,3137 @@
+{
+  "scope": "Static fixture/schema/manifest validation only; no import, database, rollback, resume or load test executed.",
+  "target_schema_commit": "4dcc3d916410a74d6385b381f00dcc50adea6c4a",
+  "moodle_source_commit": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+  "validated_worktree_base_commit": "dd8ca183294c9498e7234bdf16d19ec8fc163894",
+  "moodle_checkout_rehashed": true,
+  "fixtures": 19,
+  "mapping_rows": 40,
+  "checks_passed": 781,
+  "checks_failed": 0,
+  "checks": [
+    {
+      "check": "mapping groups A-G",
+      "passed": true
+    },
+    {
+      "check": "mapping 1: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 2: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 3: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 4: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 5: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 6: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 7: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 8: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 9: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 10: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 11: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 12: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 13: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 14: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 15: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 16: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 17: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 18: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 19: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 20: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 21: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 22: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 23: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 24: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 25: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 26: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 27: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 28: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 29: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 30: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 31: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 32: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 33: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 34: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 35: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 36: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 37: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 38: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 39: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "mapping 40: source and target fields exist",
+      "passed": true
+    },
+    {
+      "check": "target source hash: src/Moodle.Domain/Assignments/Assignment.cs",
+      "passed": true
+    },
+    {
+      "check": "target source hash: src/Moodle.Domain/Assignments/Submission.cs",
+      "passed": true
+    },
+    {
+      "check": "target source hash: src/Moodle.Domain/Assignments/SubmissionRule.cs",
+      "passed": true
+    },
+    {
+      "check": "target source hash: src/Moodle.Domain/Grading/GradingEntities.cs",
+      "passed": true
+    },
+    {
+      "check": "target source hash: src/Moodle.Domain/Files/FileEntities.cs",
+      "passed": true
+    },
+    {
+      "check": "target source hash: src/Moodle.Infrastructure/Persistence/MoodleDbContext.cs",
+      "passed": true
+    },
+    {
+      "check": "target source hash: src/Moodle.Infrastructure/Grading/GrdDbContext.cs",
+      "passed": true
+    },
+    {
+      "check": "target source hash: src/Moodle.Infrastructure/Files/FilesDbContext.cs",
+      "passed": true
+    },
+    {
+      "check": "target source hash: src/Moodle.Application/Seeding/SeedRunner.cs",
+      "passed": true
+    },
+    {
+      "check": "target source hash: src/Moodle.Infrastructure/Persistence/Migrations/20261117103930_AsgInitial.cs",
+      "passed": true
+    },
+    {
+      "check": "target source hash: src/Moodle.Infrastructure/Persistence/Migrations/20261119151545_AsgFileSubmission.cs",
+      "passed": true
+    },
+    {
+      "check": "target source hash: src/Moodle.Infrastructure/Persistence/Migrations/20261121173057_AsgDeletedCourses.cs",
+      "passed": true
+    },
+    {
+      "check": "target source hash: src/Moodle.Infrastructure/Grading/Migrations/20261118175111_InitialGrd.cs",
+      "passed": true
+    },
+    {
+      "check": "target source hash: src/Moodle.Infrastructure/Files/Migrations/20261118201202_InitialFiles.cs",
+      "passed": true
+    },
+    {
+      "check": "target source hash: src/Moodle.Infrastructure/Files/Migrations/20261119120420_FileEntryUniqueActiveOnly.cs",
+      "passed": true
+    },
+    {
+      "check": "target source hash: src/Moodle.Infrastructure/Files/Migrations/20261120194844_FileEntryDeletedAtIndex.cs",
+      "passed": true
+    },
+    {
+      "check": "target source hash: src/Moodle.Infrastructure/Assignments/AssignmentFilePolicy.cs",
+      "passed": true
+    },
+    {
+      "check": "target source hash: src/Moodle.Infrastructure/Files/LocalDiskFileStore.cs",
+      "passed": true
+    },
+    {
+      "check": "target source hash: src/Moodle.Application/Files/UploadValidation.cs",
+      "passed": true
+    },
+    {
+      "check": "target source hash: src/Moodle.Application/Assignments/AssignmentService.cs",
+      "passed": true
+    },
+    {
+      "check": "Moodle source hash: lib/db/install.xml",
+      "passed": true
+    },
+    {
+      "check": "Moodle source hash: mod/assign/db/install.xml",
+      "passed": true
+    },
+    {
+      "check": "Moodle source hash: mod/assign/submission/onlinetext/db/install.xml",
+      "passed": true
+    },
+    {
+      "check": "Moodle source hash: mod/assign/submission/file/db/install.xml",
+      "passed": true
+    },
+    {
+      "check": "Moodle source hash: mod/assign/locallib.php",
+      "passed": true
+    },
+    {
+      "check": "Moodle source hash: mod/assign/submission/file/locallib.php",
+      "passed": true
+    },
+    {
+      "check": "Moodle source hash: lib/grade/constants.php",
+      "passed": true
+    },
+    {
+      "check": "Moodle source hash: lib/grade/grade_grade.php",
+      "passed": true
+    },
+    {
+      "check": "Moodle source hash: lib/grade/grade_item.php",
+      "passed": true
+    },
+    {
+      "check": "Moodle source hash: lib/filestorage/file_system_filedir.php",
+      "passed": true
+    },
+    {
+      "check": "Moodle XML field snapshot: course_modules",
+      "passed": true
+    },
+    {
+      "check": "Moodle XML field snapshot: course_sections",
+      "passed": true
+    },
+    {
+      "check": "Moodle XML field snapshot: modules",
+      "passed": true
+    },
+    {
+      "check": "Moodle XML field snapshot: context",
+      "passed": true
+    },
+    {
+      "check": "Moodle XML field snapshot: grade_categories",
+      "passed": true
+    },
+    {
+      "check": "Moodle XML field snapshot: grade_items",
+      "passed": true
+    },
+    {
+      "check": "Moodle XML field snapshot: grade_grades",
+      "passed": true
+    },
+    {
+      "check": "Moodle XML field snapshot: files",
+      "passed": true
+    },
+    {
+      "check": "Moodle XML field snapshot: assign",
+      "passed": true
+    },
+    {
+      "check": "Moodle XML field snapshot: assign_submission",
+      "passed": true
+    },
+    {
+      "check": "Moodle XML field snapshot: assign_grades",
+      "passed": true
+    },
+    {
+      "check": "Moodle XML field snapshot: assign_plugin_config",
+      "passed": true
+    },
+    {
+      "check": "Moodle XML field snapshot: assign_user_flags",
+      "passed": true
+    },
+    {
+      "check": "Moodle XML field snapshot: assignsubmission_onlinetext",
+      "passed": true
+    },
+    {
+      "check": "Moodle XML field snapshot: assignsubmission_file",
+      "passed": true
+    },
+    {
+      "check": "manifest alpha: addressed path",
+      "passed": true
+    },
+    {
+      "check": "manifest alpha: actual bytes match recorded hashes/size",
+      "passed": true
+    },
+    {
+      "check": "manifest alpha: declared valid/corrupt status",
+      "passed": true
+    },
+    {
+      "check": "manifest beta: addressed path",
+      "passed": true
+    },
+    {
+      "check": "manifest beta: actual bytes match recorded hashes/size",
+      "passed": true
+    },
+    {
+      "check": "manifest beta: declared valid/corrupt status",
+      "passed": true
+    },
+    {
+      "check": "manifest corrupt: addressed path",
+      "passed": true
+    },
+    {
+      "check": "manifest corrupt: actual bytes match recorded hashes/size",
+      "passed": true
+    },
+    {
+      "check": "manifest corrupt: declared valid/corrupt status",
+      "passed": true
+    },
+    {
+      "check": "manifest missing: addressed path",
+      "passed": true
+    },
+    {
+      "check": "missing fixture is actually absent",
+      "passed": true
+    },
+    {
+      "check": "19 unique mandatory fixtures",
+      "passed": true
+    },
+    {
+      "check": "F01: design only and synthetic",
+      "passed": true
+    },
+    {
+      "check": "F01: source counts",
+      "passed": true
+    },
+    {
+      "check": "F01: target counts",
+      "passed": true
+    },
+    {
+      "check": "F01: declared acceptance",
+      "passed": true
+    },
+    {
+      "check": "F01: source field names assign",
+      "passed": true
+    },
+    {
+      "check": "F01: source field names modules",
+      "passed": true
+    },
+    {
+      "check": "F01: source field names course_sections",
+      "passed": true
+    },
+    {
+      "check": "F01: source field names course_modules",
+      "passed": true
+    },
+    {
+      "check": "F01: source field names context",
+      "passed": true
+    },
+    {
+      "check": "F01: source field names assign_plugin_config",
+      "passed": true
+    },
+    {
+      "check": "F01: source field names assign_submission",
+      "passed": true
+    },
+    {
+      "check": "F01: source field names assignsubmission_onlinetext",
+      "passed": true
+    },
+    {
+      "check": "F01: source field names assignsubmission_file",
+      "passed": true
+    },
+    {
+      "check": "F01: source field names assign_user_flags",
+      "passed": true
+    },
+    {
+      "check": "F01: source field names assign_grades",
+      "passed": true
+    },
+    {
+      "check": "F01: source field names grade_categories",
+      "passed": true
+    },
+    {
+      "check": "F01: source field names grade_items",
+      "passed": true
+    },
+    {
+      "check": "F01: source field names grade_grades",
+      "passed": true
+    },
+    {
+      "check": "F01: source field names files",
+      "passed": true
+    },
+    {
+      "check": "F01: target field names Assignments",
+      "passed": true
+    },
+    {
+      "check": "F01: target field names SubmissionRules",
+      "passed": true
+    },
+    {
+      "check": "F01: target field names Submissions",
+      "passed": true
+    },
+    {
+      "check": "F01: target field names grd_assignment_grades",
+      "passed": true
+    },
+    {
+      "check": "F01: target field names grd_categories",
+      "passed": true
+    },
+    {
+      "check": "F01: target field names grd_items",
+      "passed": true
+    },
+    {
+      "check": "F01: target field names grd_grades",
+      "passed": true
+    },
+    {
+      "check": "F01: target field names file_blob",
+      "passed": true
+    },
+    {
+      "check": "F01: target field names file_entry",
+      "passed": true
+    },
+    {
+      "check": "F01: assignment ID versus section ordinal",
+      "passed": true
+    },
+    {
+      "check": "F01: assignment nullable date order",
+      "passed": true
+    },
+    {
+      "check": "F01: metadata unique tuple",
+      "passed": true
+    },
+    {
+      "check": "F01: physical counts distinct from metadata",
+      "passed": true
+    },
+    {
+      "check": "F02: design only and synthetic",
+      "passed": true
+    },
+    {
+      "check": "F02: source counts",
+      "passed": true
+    },
+    {
+      "check": "F02: target counts",
+      "passed": true
+    },
+    {
+      "check": "F02: declared acceptance",
+      "passed": true
+    },
+    {
+      "check": "F02: source field names assign",
+      "passed": true
+    },
+    {
+      "check": "F02: source field names modules",
+      "passed": true
+    },
+    {
+      "check": "F02: source field names course_sections",
+      "passed": true
+    },
+    {
+      "check": "F02: source field names course_modules",
+      "passed": true
+    },
+    {
+      "check": "F02: source field names context",
+      "passed": true
+    },
+    {
+      "check": "F02: source field names assign_plugin_config",
+      "passed": true
+    },
+    {
+      "check": "F02: source field names assign_submission",
+      "passed": true
+    },
+    {
+      "check": "F02: source field names assignsubmission_onlinetext",
+      "passed": true
+    },
+    {
+      "check": "F02: source field names assignsubmission_file",
+      "passed": true
+    },
+    {
+      "check": "F02: source field names assign_user_flags",
+      "passed": true
+    },
+    {
+      "check": "F02: source field names assign_grades",
+      "passed": true
+    },
+    {
+      "check": "F02: source field names grade_categories",
+      "passed": true
+    },
+    {
+      "check": "F02: source field names grade_items",
+      "passed": true
+    },
+    {
+      "check": "F02: source field names grade_grades",
+      "passed": true
+    },
+    {
+      "check": "F02: source field names files",
+      "passed": true
+    },
+    {
+      "check": "F02: target field names Assignments",
+      "passed": true
+    },
+    {
+      "check": "F02: target field names SubmissionRules",
+      "passed": true
+    },
+    {
+      "check": "F02: target field names Submissions",
+      "passed": true
+    },
+    {
+      "check": "F02: target field names grd_assignment_grades",
+      "passed": true
+    },
+    {
+      "check": "F02: target field names grd_categories",
+      "passed": true
+    },
+    {
+      "check": "F02: target field names grd_items",
+      "passed": true
+    },
+    {
+      "check": "F02: target field names grd_grades",
+      "passed": true
+    },
+    {
+      "check": "F02: target field names file_blob",
+      "passed": true
+    },
+    {
+      "check": "F02: target field names file_entry",
+      "passed": true
+    },
+    {
+      "check": "F02: assignment ID versus section ordinal",
+      "passed": true
+    },
+    {
+      "check": "F02: assignment nullable date order",
+      "passed": true
+    },
+    {
+      "check": "F02: submission CHECK and FK",
+      "passed": true
+    },
+    {
+      "check": "F02: exact UTC modified time",
+      "passed": true
+    },
+    {
+      "check": "F02: source file plugin count",
+      "passed": true
+    },
+    {
+      "check": "F02: metadata unique tuple",
+      "passed": true
+    },
+    {
+      "check": "F02: physical counts distinct from metadata",
+      "passed": true
+    },
+    {
+      "check": "F03: design only and synthetic",
+      "passed": true
+    },
+    {
+      "check": "F03: source counts",
+      "passed": true
+    },
+    {
+      "check": "F03: target counts",
+      "passed": true
+    },
+    {
+      "check": "F03: declared acceptance",
+      "passed": true
+    },
+    {
+      "check": "F03: source field names assign",
+      "passed": true
+    },
+    {
+      "check": "F03: source field names modules",
+      "passed": true
+    },
+    {
+      "check": "F03: source field names course_sections",
+      "passed": true
+    },
+    {
+      "check": "F03: source field names course_modules",
+      "passed": true
+    },
+    {
+      "check": "F03: source field names context",
+      "passed": true
+    },
+    {
+      "check": "F03: source field names assign_plugin_config",
+      "passed": true
+    },
+    {
+      "check": "F03: source field names assign_submission",
+      "passed": true
+    },
+    {
+      "check": "F03: source field names assignsubmission_onlinetext",
+      "passed": true
+    },
+    {
+      "check": "F03: source field names assignsubmission_file",
+      "passed": true
+    },
+    {
+      "check": "F03: source field names assign_user_flags",
+      "passed": true
+    },
+    {
+      "check": "F03: source field names assign_grades",
+      "passed": true
+    },
+    {
+      "check": "F03: source field names grade_categories",
+      "passed": true
+    },
+    {
+      "check": "F03: source field names grade_items",
+      "passed": true
+    },
+    {
+      "check": "F03: source field names grade_grades",
+      "passed": true
+    },
+    {
+      "check": "F03: source field names files",
+      "passed": true
+    },
+    {
+      "check": "F03: target field names Assignments",
+      "passed": true
+    },
+    {
+      "check": "F03: target field names SubmissionRules",
+      "passed": true
+    },
+    {
+      "check": "F03: target field names Submissions",
+      "passed": true
+    },
+    {
+      "check": "F03: target field names grd_assignment_grades",
+      "passed": true
+    },
+    {
+      "check": "F03: target field names grd_categories",
+      "passed": true
+    },
+    {
+      "check": "F03: target field names grd_items",
+      "passed": true
+    },
+    {
+      "check": "F03: target field names grd_grades",
+      "passed": true
+    },
+    {
+      "check": "F03: target field names file_blob",
+      "passed": true
+    },
+    {
+      "check": "F03: target field names file_entry",
+      "passed": true
+    },
+    {
+      "check": "F03: assignment ID versus section ordinal",
+      "passed": true
+    },
+    {
+      "check": "F03: assignment nullable date order",
+      "passed": true
+    },
+    {
+      "check": "F03: submission CHECK and FK",
+      "passed": true
+    },
+    {
+      "check": "F03: exact UTC modified time",
+      "passed": true
+    },
+    {
+      "check": "F03: source file plugin count",
+      "passed": true
+    },
+    {
+      "check": "F03: metadata context/item/owner/hash",
+      "passed": true
+    },
+    {
+      "check": "F03: metadata unique tuple",
+      "passed": true
+    },
+    {
+      "check": "F03: physical counts distinct from metadata",
+      "passed": true
+    },
+    {
+      "check": "F04: design only and synthetic",
+      "passed": true
+    },
+    {
+      "check": "F04: source counts",
+      "passed": true
+    },
+    {
+      "check": "F04: target counts",
+      "passed": true
+    },
+    {
+      "check": "F04: declared acceptance",
+      "passed": true
+    },
+    {
+      "check": "F04: source field names assign",
+      "passed": true
+    },
+    {
+      "check": "F04: source field names modules",
+      "passed": true
+    },
+    {
+      "check": "F04: source field names course_sections",
+      "passed": true
+    },
+    {
+      "check": "F04: source field names course_modules",
+      "passed": true
+    },
+    {
+      "check": "F04: source field names context",
+      "passed": true
+    },
+    {
+      "check": "F04: source field names assign_plugin_config",
+      "passed": true
+    },
+    {
+      "check": "F04: source field names assign_submission",
+      "passed": true
+    },
+    {
+      "check": "F04: source field names assignsubmission_onlinetext",
+      "passed": true
+    },
+    {
+      "check": "F04: source field names assignsubmission_file",
+      "passed": true
+    },
+    {
+      "check": "F04: source field names assign_user_flags",
+      "passed": true
+    },
+    {
+      "check": "F04: source field names assign_grades",
+      "passed": true
+    },
+    {
+      "check": "F04: source field names grade_categories",
+      "passed": true
+    },
+    {
+      "check": "F04: source field names grade_items",
+      "passed": true
+    },
+    {
+      "check": "F04: source field names grade_grades",
+      "passed": true
+    },
+    {
+      "check": "F04: source field names files",
+      "passed": true
+    },
+    {
+      "check": "F04: target field names Assignments",
+      "passed": true
+    },
+    {
+      "check": "F04: target field names SubmissionRules",
+      "passed": true
+    },
+    {
+      "check": "F04: target field names Submissions",
+      "passed": true
+    },
+    {
+      "check": "F04: target field names grd_assignment_grades",
+      "passed": true
+    },
+    {
+      "check": "F04: target field names grd_categories",
+      "passed": true
+    },
+    {
+      "check": "F04: target field names grd_items",
+      "passed": true
+    },
+    {
+      "check": "F04: target field names grd_grades",
+      "passed": true
+    },
+    {
+      "check": "F04: target field names file_blob",
+      "passed": true
+    },
+    {
+      "check": "F04: target field names file_entry",
+      "passed": true
+    },
+    {
+      "check": "F04: assignment ID versus section ordinal",
+      "passed": true
+    },
+    {
+      "check": "F04: assignment nullable date order",
+      "passed": true
+    },
+    {
+      "check": "F04: submission CHECK and FK",
+      "passed": true
+    },
+    {
+      "check": "F04: exact UTC modified time",
+      "passed": true
+    },
+    {
+      "check": "F04: source file plugin count",
+      "passed": true
+    },
+    {
+      "check": "F04: metadata context/item/owner/hash",
+      "passed": true
+    },
+    {
+      "check": "F04: metadata unique tuple",
+      "passed": true
+    },
+    {
+      "check": "F04: physical counts distinct from metadata",
+      "passed": true
+    },
+    {
+      "check": "F05: design only and synthetic",
+      "passed": true
+    },
+    {
+      "check": "F05: source counts",
+      "passed": true
+    },
+    {
+      "check": "F05: target counts",
+      "passed": true
+    },
+    {
+      "check": "F05: declared acceptance",
+      "passed": true
+    },
+    {
+      "check": "F05: source field names assign",
+      "passed": true
+    },
+    {
+      "check": "F05: source field names modules",
+      "passed": true
+    },
+    {
+      "check": "F05: source field names course_sections",
+      "passed": true
+    },
+    {
+      "check": "F05: source field names course_modules",
+      "passed": true
+    },
+    {
+      "check": "F05: source field names context",
+      "passed": true
+    },
+    {
+      "check": "F05: source field names assign_plugin_config",
+      "passed": true
+    },
+    {
+      "check": "F05: source field names assign_submission",
+      "passed": true
+    },
+    {
+      "check": "F05: source field names assignsubmission_onlinetext",
+      "passed": true
+    },
+    {
+      "check": "F05: source field names assignsubmission_file",
+      "passed": true
+    },
+    {
+      "check": "F05: source field names assign_user_flags",
+      "passed": true
+    },
+    {
+      "check": "F05: source field names assign_grades",
+      "passed": true
+    },
+    {
+      "check": "F05: source field names grade_categories",
+      "passed": true
+    },
+    {
+      "check": "F05: source field names grade_items",
+      "passed": true
+    },
+    {
+      "check": "F05: source field names grade_grades",
+      "passed": true
+    },
+    {
+      "check": "F05: source field names files",
+      "passed": true
+    },
+    {
+      "check": "F05: target field names Assignments",
+      "passed": true
+    },
+    {
+      "check": "F05: target field names SubmissionRules",
+      "passed": true
+    },
+    {
+      "check": "F05: target field names Submissions",
+      "passed": true
+    },
+    {
+      "check": "F05: target field names grd_assignment_grades",
+      "passed": true
+    },
+    {
+      "check": "F05: target field names grd_categories",
+      "passed": true
+    },
+    {
+      "check": "F05: target field names grd_items",
+      "passed": true
+    },
+    {
+      "check": "F05: target field names grd_grades",
+      "passed": true
+    },
+    {
+      "check": "F05: target field names file_blob",
+      "passed": true
+    },
+    {
+      "check": "F05: target field names file_entry",
+      "passed": true
+    },
+    {
+      "check": "F05: assignment ID versus section ordinal",
+      "passed": true
+    },
+    {
+      "check": "F05: assignment nullable date order",
+      "passed": true
+    },
+    {
+      "check": "F05: rule references",
+      "passed": true
+    },
+    {
+      "check": "F05: metadata unique tuple",
+      "passed": true
+    },
+    {
+      "check": "F05: physical counts distinct from metadata",
+      "passed": true
+    },
+    {
+      "check": "F06: design only and synthetic",
+      "passed": true
+    },
+    {
+      "check": "F06: source counts",
+      "passed": true
+    },
+    {
+      "check": "F06: target counts",
+      "passed": true
+    },
+    {
+      "check": "F06: declared acceptance",
+      "passed": true
+    },
+    {
+      "check": "F06: source field names assign",
+      "passed": true
+    },
+    {
+      "check": "F06: source field names modules",
+      "passed": true
+    },
+    {
+      "check": "F06: source field names course_sections",
+      "passed": true
+    },
+    {
+      "check": "F06: source field names course_modules",
+      "passed": true
+    },
+    {
+      "check": "F06: source field names context",
+      "passed": true
+    },
+    {
+      "check": "F06: source field names assign_plugin_config",
+      "passed": true
+    },
+    {
+      "check": "F06: source field names assign_submission",
+      "passed": true
+    },
+    {
+      "check": "F06: source field names assignsubmission_onlinetext",
+      "passed": true
+    },
+    {
+      "check": "F06: source field names assignsubmission_file",
+      "passed": true
+    },
+    {
+      "check": "F06: source field names assign_user_flags",
+      "passed": true
+    },
+    {
+      "check": "F06: source field names assign_grades",
+      "passed": true
+    },
+    {
+      "check": "F06: source field names grade_categories",
+      "passed": true
+    },
+    {
+      "check": "F06: source field names grade_items",
+      "passed": true
+    },
+    {
+      "check": "F06: source field names grade_grades",
+      "passed": true
+    },
+    {
+      "check": "F06: source field names files",
+      "passed": true
+    },
+    {
+      "check": "F06: target field names Assignments",
+      "passed": true
+    },
+    {
+      "check": "F06: target field names SubmissionRules",
+      "passed": true
+    },
+    {
+      "check": "F06: target field names Submissions",
+      "passed": true
+    },
+    {
+      "check": "F06: target field names grd_assignment_grades",
+      "passed": true
+    },
+    {
+      "check": "F06: target field names grd_categories",
+      "passed": true
+    },
+    {
+      "check": "F06: target field names grd_items",
+      "passed": true
+    },
+    {
+      "check": "F06: target field names grd_grades",
+      "passed": true
+    },
+    {
+      "check": "F06: target field names file_blob",
+      "passed": true
+    },
+    {
+      "check": "F06: target field names file_entry",
+      "passed": true
+    },
+    {
+      "check": "F06: assignment ID versus section ordinal",
+      "passed": true
+    },
+    {
+      "check": "F06: assignment nullable date order",
+      "passed": true
+    },
+    {
+      "check": "F06: submission CHECK and FK",
+      "passed": true
+    },
+    {
+      "check": "F06: exact UTC modified time",
+      "passed": true
+    },
+    {
+      "check": "F06: source file plugin count",
+      "passed": true
+    },
+    {
+      "check": "F06: submission CHECK and FK",
+      "passed": true
+    },
+    {
+      "check": "F06: exact UTC modified time",
+      "passed": true
+    },
+    {
+      "check": "F06: source file plugin count",
+      "passed": true
+    },
+    {
+      "check": "F06: metadata unique tuple",
+      "passed": true
+    },
+    {
+      "check": "F06: physical counts distinct from metadata",
+      "passed": true
+    },
+    {
+      "check": "F07: design only and synthetic",
+      "passed": true
+    },
+    {
+      "check": "F07: source counts",
+      "passed": true
+    },
+    {
+      "check": "F07: target counts",
+      "passed": true
+    },
+    {
+      "check": "F07: declared acceptance",
+      "passed": true
+    },
+    {
+      "check": "F07: source field names assign",
+      "passed": true
+    },
+    {
+      "check": "F07: source field names modules",
+      "passed": true
+    },
+    {
+      "check": "F07: source field names course_sections",
+      "passed": true
+    },
+    {
+      "check": "F07: source field names course_modules",
+      "passed": true
+    },
+    {
+      "check": "F07: source field names context",
+      "passed": true
+    },
+    {
+      "check": "F07: source field names assign_plugin_config",
+      "passed": true
+    },
+    {
+      "check": "F07: source field names assign_submission",
+      "passed": true
+    },
+    {
+      "check": "F07: source field names assignsubmission_onlinetext",
+      "passed": true
+    },
+    {
+      "check": "F07: source field names assignsubmission_file",
+      "passed": true
+    },
+    {
+      "check": "F07: source field names assign_user_flags",
+      "passed": true
+    },
+    {
+      "check": "F07: source field names assign_grades",
+      "passed": true
+    },
+    {
+      "check": "F07: source field names grade_categories",
+      "passed": true
+    },
+    {
+      "check": "F07: source field names grade_items",
+      "passed": true
+    },
+    {
+      "check": "F07: source field names grade_grades",
+      "passed": true
+    },
+    {
+      "check": "F07: source field names files",
+      "passed": true
+    },
+    {
+      "check": "F07: target field names Assignments",
+      "passed": true
+    },
+    {
+      "check": "F07: target field names SubmissionRules",
+      "passed": true
+    },
+    {
+      "check": "F07: target field names Submissions",
+      "passed": true
+    },
+    {
+      "check": "F07: target field names grd_assignment_grades",
+      "passed": true
+    },
+    {
+      "check": "F07: target field names grd_categories",
+      "passed": true
+    },
+    {
+      "check": "F07: target field names grd_items",
+      "passed": true
+    },
+    {
+      "check": "F07: target field names grd_grades",
+      "passed": true
+    },
+    {
+      "check": "F07: target field names file_blob",
+      "passed": true
+    },
+    {
+      "check": "F07: target field names file_entry",
+      "passed": true
+    },
+    {
+      "check": "F07: assignment ID versus section ordinal",
+      "passed": true
+    },
+    {
+      "check": "F07: assignment nullable date order",
+      "passed": true
+    },
+    {
+      "check": "F07: assignment grade references",
+      "passed": true
+    },
+    {
+      "check": "F07: assignment grade references",
+      "passed": true
+    },
+    {
+      "check": "F07: metadata unique tuple",
+      "passed": true
+    },
+    {
+      "check": "F07: physical counts distinct from metadata",
+      "passed": true
+    },
+    {
+      "check": "F08: design only and synthetic",
+      "passed": true
+    },
+    {
+      "check": "F08: source counts",
+      "passed": true
+    },
+    {
+      "check": "F08: target counts",
+      "passed": true
+    },
+    {
+      "check": "F08: declared acceptance",
+      "passed": true
+    },
+    {
+      "check": "F08: source field names assign",
+      "passed": true
+    },
+    {
+      "check": "F08: source field names modules",
+      "passed": true
+    },
+    {
+      "check": "F08: source field names course_sections",
+      "passed": true
+    },
+    {
+      "check": "F08: source field names course_modules",
+      "passed": true
+    },
+    {
+      "check": "F08: source field names context",
+      "passed": true
+    },
+    {
+      "check": "F08: source field names assign_plugin_config",
+      "passed": true
+    },
+    {
+      "check": "F08: source field names assign_submission",
+      "passed": true
+    },
+    {
+      "check": "F08: source field names assignsubmission_onlinetext",
+      "passed": true
+    },
+    {
+      "check": "F08: source field names assignsubmission_file",
+      "passed": true
+    },
+    {
+      "check": "F08: source field names assign_user_flags",
+      "passed": true
+    },
+    {
+      "check": "F08: source field names assign_grades",
+      "passed": true
+    },
+    {
+      "check": "F08: source field names grade_categories",
+      "passed": true
+    },
+    {
+      "check": "F08: source field names grade_items",
+      "passed": true
+    },
+    {
+      "check": "F08: source field names grade_grades",
+      "passed": true
+    },
+    {
+      "check": "F08: source field names files",
+      "passed": true
+    },
+    {
+      "check": "F08: target field names Assignments",
+      "passed": true
+    },
+    {
+      "check": "F08: target field names SubmissionRules",
+      "passed": true
+    },
+    {
+      "check": "F08: target field names Submissions",
+      "passed": true
+    },
+    {
+      "check": "F08: target field names grd_assignment_grades",
+      "passed": true
+    },
+    {
+      "check": "F08: target field names grd_categories",
+      "passed": true
+    },
+    {
+      "check": "F08: target field names grd_items",
+      "passed": true
+    },
+    {
+      "check": "F08: target field names grd_grades",
+      "passed": true
+    },
+    {
+      "check": "F08: target field names file_blob",
+      "passed": true
+    },
+    {
+      "check": "F08: target field names file_entry",
+      "passed": true
+    },
+    {
+      "check": "F08: assignment ID versus section ordinal",
+      "passed": true
+    },
+    {
+      "check": "F08: assignment nullable date order",
+      "passed": true
+    },
+    {
+      "check": "F08: category course and parent",
+      "passed": true
+    },
+    {
+      "check": "F08: grade item constraints",
+      "passed": true
+    },
+    {
+      "check": "F08: learner grade references",
+      "passed": true
+    },
+    {
+      "check": "F08: learner grade references",
+      "passed": true
+    },
+    {
+      "check": "F08: metadata unique tuple",
+      "passed": true
+    },
+    {
+      "check": "F08: physical counts distinct from metadata",
+      "passed": true
+    },
+    {
+      "check": "F09: design only and synthetic",
+      "passed": true
+    },
+    {
+      "check": "F09: source counts",
+      "passed": true
+    },
+    {
+      "check": "F09: target counts",
+      "passed": true
+    },
+    {
+      "check": "F09: declared acceptance",
+      "passed": true
+    },
+    {
+      "check": "F09: source field names assign",
+      "passed": true
+    },
+    {
+      "check": "F09: source field names modules",
+      "passed": true
+    },
+    {
+      "check": "F09: source field names course_sections",
+      "passed": true
+    },
+    {
+      "check": "F09: source field names course_modules",
+      "passed": true
+    },
+    {
+      "check": "F09: source field names context",
+      "passed": true
+    },
+    {
+      "check": "F09: source field names assign_plugin_config",
+      "passed": true
+    },
+    {
+      "check": "F09: source field names assign_submission",
+      "passed": true
+    },
+    {
+      "check": "F09: source field names assignsubmission_onlinetext",
+      "passed": true
+    },
+    {
+      "check": "F09: source field names assignsubmission_file",
+      "passed": true
+    },
+    {
+      "check": "F09: source field names assign_user_flags",
+      "passed": true
+    },
+    {
+      "check": "F09: source field names assign_grades",
+      "passed": true
+    },
+    {
+      "check": "F09: source field names grade_categories",
+      "passed": true
+    },
+    {
+      "check": "F09: source field names grade_items",
+      "passed": true
+    },
+    {
+      "check": "F09: source field names grade_grades",
+      "passed": true
+    },
+    {
+      "check": "F09: source field names files",
+      "passed": true
+    },
+    {
+      "check": "F09: target field names Assignments",
+      "passed": true
+    },
+    {
+      "check": "F09: target field names SubmissionRules",
+      "passed": true
+    },
+    {
+      "check": "F09: target field names Submissions",
+      "passed": true
+    },
+    {
+      "check": "F09: target field names grd_assignment_grades",
+      "passed": true
+    },
+    {
+      "check": "F09: target field names grd_categories",
+      "passed": true
+    },
+    {
+      "check": "F09: target field names grd_items",
+      "passed": true
+    },
+    {
+      "check": "F09: target field names grd_grades",
+      "passed": true
+    },
+    {
+      "check": "F09: target field names file_blob",
+      "passed": true
+    },
+    {
+      "check": "F09: target field names file_entry",
+      "passed": true
+    },
+    {
+      "check": "F09: assignment ID versus section ordinal",
+      "passed": true
+    },
+    {
+      "check": "F09: assignment nullable date order",
+      "passed": true
+    },
+    {
+      "check": "F09: submission CHECK and FK",
+      "passed": true
+    },
+    {
+      "check": "F09: exact UTC modified time",
+      "passed": true
+    },
+    {
+      "check": "F09: source file plugin count",
+      "passed": true
+    },
+    {
+      "check": "F09: metadata context/item/owner/hash",
+      "passed": true
+    },
+    {
+      "check": "F09: metadata context/item/owner/hash",
+      "passed": true
+    },
+    {
+      "check": "F09: metadata unique tuple",
+      "passed": true
+    },
+    {
+      "check": "F09: physical counts distinct from metadata",
+      "passed": true
+    },
+    {
+      "check": "F10: design only and synthetic",
+      "passed": true
+    },
+    {
+      "check": "F10: source counts",
+      "passed": true
+    },
+    {
+      "check": "F10: target counts",
+      "passed": true
+    },
+    {
+      "check": "F10: declared acceptance",
+      "passed": true
+    },
+    {
+      "check": "F10: source field names assign",
+      "passed": true
+    },
+    {
+      "check": "F10: source field names modules",
+      "passed": true
+    },
+    {
+      "check": "F10: source field names course_sections",
+      "passed": true
+    },
+    {
+      "check": "F10: source field names course_modules",
+      "passed": true
+    },
+    {
+      "check": "F10: source field names context",
+      "passed": true
+    },
+    {
+      "check": "F10: source field names assign_plugin_config",
+      "passed": true
+    },
+    {
+      "check": "F10: source field names assign_submission",
+      "passed": true
+    },
+    {
+      "check": "F10: source field names assignsubmission_onlinetext",
+      "passed": true
+    },
+    {
+      "check": "F10: source field names assignsubmission_file",
+      "passed": true
+    },
+    {
+      "check": "F10: source field names assign_user_flags",
+      "passed": true
+    },
+    {
+      "check": "F10: source field names assign_grades",
+      "passed": true
+    },
+    {
+      "check": "F10: source field names grade_categories",
+      "passed": true
+    },
+    {
+      "check": "F10: source field names grade_items",
+      "passed": true
+    },
+    {
+      "check": "F10: source field names grade_grades",
+      "passed": true
+    },
+    {
+      "check": "F10: source field names files",
+      "passed": true
+    },
+    {
+      "check": "F10: target field names Assignments",
+      "passed": true
+    },
+    {
+      "check": "F10: target field names SubmissionRules",
+      "passed": true
+    },
+    {
+      "check": "F10: target field names Submissions",
+      "passed": true
+    },
+    {
+      "check": "F10: target field names grd_assignment_grades",
+      "passed": true
+    },
+    {
+      "check": "F10: target field names grd_categories",
+      "passed": true
+    },
+    {
+      "check": "F10: target field names grd_items",
+      "passed": true
+    },
+    {
+      "check": "F10: target field names grd_grades",
+      "passed": true
+    },
+    {
+      "check": "F10: target field names file_blob",
+      "passed": true
+    },
+    {
+      "check": "F10: target field names file_entry",
+      "passed": true
+    },
+    {
+      "check": "F10: assignment ID versus section ordinal",
+      "passed": true
+    },
+    {
+      "check": "F10: assignment nullable date order",
+      "passed": true
+    },
+    {
+      "check": "F10: submission CHECK and FK",
+      "passed": true
+    },
+    {
+      "check": "F10: exact UTC modified time",
+      "passed": true
+    },
+    {
+      "check": "F10: source file plugin count",
+      "passed": true
+    },
+    {
+      "check": "F10: metadata context/item/owner/hash",
+      "passed": true
+    },
+    {
+      "check": "F10: metadata context/item/owner/hash",
+      "passed": true
+    },
+    {
+      "check": "F10: metadata unique tuple",
+      "passed": true
+    },
+    {
+      "check": "F10: physical counts distinct from metadata",
+      "passed": true
+    },
+    {
+      "check": "F11: design only and synthetic",
+      "passed": true
+    },
+    {
+      "check": "F11: source counts",
+      "passed": true
+    },
+    {
+      "check": "F11: target counts",
+      "passed": true
+    },
+    {
+      "check": "F11: declared acceptance",
+      "passed": true
+    },
+    {
+      "check": "F11: source field names assign",
+      "passed": true
+    },
+    {
+      "check": "F11: source field names modules",
+      "passed": true
+    },
+    {
+      "check": "F11: source field names course_sections",
+      "passed": true
+    },
+    {
+      "check": "F11: source field names course_modules",
+      "passed": true
+    },
+    {
+      "check": "F11: source field names context",
+      "passed": true
+    },
+    {
+      "check": "F11: source field names assign_plugin_config",
+      "passed": true
+    },
+    {
+      "check": "F11: source field names assign_submission",
+      "passed": true
+    },
+    {
+      "check": "F11: source field names assignsubmission_onlinetext",
+      "passed": true
+    },
+    {
+      "check": "F11: source field names assignsubmission_file",
+      "passed": true
+    },
+    {
+      "check": "F11: source field names assign_user_flags",
+      "passed": true
+    },
+    {
+      "check": "F11: source field names assign_grades",
+      "passed": true
+    },
+    {
+      "check": "F11: source field names grade_categories",
+      "passed": true
+    },
+    {
+      "check": "F11: source field names grade_items",
+      "passed": true
+    },
+    {
+      "check": "F11: source field names grade_grades",
+      "passed": true
+    },
+    {
+      "check": "F11: source field names files",
+      "passed": true
+    },
+    {
+      "check": "F11: target field names Assignments",
+      "passed": true
+    },
+    {
+      "check": "F11: target field names SubmissionRules",
+      "passed": true
+    },
+    {
+      "check": "F11: target field names Submissions",
+      "passed": true
+    },
+    {
+      "check": "F11: target field names grd_assignment_grades",
+      "passed": true
+    },
+    {
+      "check": "F11: target field names grd_categories",
+      "passed": true
+    },
+    {
+      "check": "F11: target field names grd_items",
+      "passed": true
+    },
+    {
+      "check": "F11: target field names grd_grades",
+      "passed": true
+    },
+    {
+      "check": "F11: target field names file_blob",
+      "passed": true
+    },
+    {
+      "check": "F11: target field names file_entry",
+      "passed": true
+    },
+    {
+      "check": "F11: blocked design has no accepted rows",
+      "passed": true
+    },
+    {
+      "check": "F11: physical counts distinct from metadata",
+      "passed": true
+    },
+    {
+      "check": "F12: design only and synthetic",
+      "passed": true
+    },
+    {
+      "check": "F12: source counts",
+      "passed": true
+    },
+    {
+      "check": "F12: target counts",
+      "passed": true
+    },
+    {
+      "check": "F12: declared acceptance",
+      "passed": true
+    },
+    {
+      "check": "F12: source field names assign",
+      "passed": true
+    },
+    {
+      "check": "F12: source field names modules",
+      "passed": true
+    },
+    {
+      "check": "F12: source field names course_sections",
+      "passed": true
+    },
+    {
+      "check": "F12: source field names course_modules",
+      "passed": true
+    },
+    {
+      "check": "F12: source field names context",
+      "passed": true
+    },
+    {
+      "check": "F12: source field names assign_plugin_config",
+      "passed": true
+    },
+    {
+      "check": "F12: source field names assign_submission",
+      "passed": true
+    },
+    {
+      "check": "F12: source field names assignsubmission_onlinetext",
+      "passed": true
+    },
+    {
+      "check": "F12: source field names assignsubmission_file",
+      "passed": true
+    },
+    {
+      "check": "F12: source field names assign_user_flags",
+      "passed": true
+    },
+    {
+      "check": "F12: source field names assign_grades",
+      "passed": true
+    },
+    {
+      "check": "F12: source field names grade_categories",
+      "passed": true
+    },
+    {
+      "check": "F12: source field names grade_items",
+      "passed": true
+    },
+    {
+      "check": "F12: source field names grade_grades",
+      "passed": true
+    },
+    {
+      "check": "F12: source field names files",
+      "passed": true
+    },
+    {
+      "check": "F12: target field names Assignments",
+      "passed": true
+    },
+    {
+      "check": "F12: target field names SubmissionRules",
+      "passed": true
+    },
+    {
+      "check": "F12: target field names Submissions",
+      "passed": true
+    },
+    {
+      "check": "F12: target field names grd_assignment_grades",
+      "passed": true
+    },
+    {
+      "check": "F12: target field names grd_categories",
+      "passed": true
+    },
+    {
+      "check": "F12: target field names grd_items",
+      "passed": true
+    },
+    {
+      "check": "F12: target field names grd_grades",
+      "passed": true
+    },
+    {
+      "check": "F12: target field names file_blob",
+      "passed": true
+    },
+    {
+      "check": "F12: target field names file_entry",
+      "passed": true
+    },
+    {
+      "check": "F12: blocked design has no accepted rows",
+      "passed": true
+    },
+    {
+      "check": "F12: physical counts distinct from metadata",
+      "passed": true
+    },
+    {
+      "check": "F13: design only and synthetic",
+      "passed": true
+    },
+    {
+      "check": "F13: source counts",
+      "passed": true
+    },
+    {
+      "check": "F13: target counts",
+      "passed": true
+    },
+    {
+      "check": "F13: declared acceptance",
+      "passed": true
+    },
+    {
+      "check": "F13: source field names assign",
+      "passed": true
+    },
+    {
+      "check": "F13: source field names modules",
+      "passed": true
+    },
+    {
+      "check": "F13: source field names course_sections",
+      "passed": true
+    },
+    {
+      "check": "F13: source field names course_modules",
+      "passed": true
+    },
+    {
+      "check": "F13: source field names context",
+      "passed": true
+    },
+    {
+      "check": "F13: source field names assign_plugin_config",
+      "passed": true
+    },
+    {
+      "check": "F13: source field names assign_submission",
+      "passed": true
+    },
+    {
+      "check": "F13: source field names assignsubmission_onlinetext",
+      "passed": true
+    },
+    {
+      "check": "F13: source field names assignsubmission_file",
+      "passed": true
+    },
+    {
+      "check": "F13: source field names assign_user_flags",
+      "passed": true
+    },
+    {
+      "check": "F13: source field names assign_grades",
+      "passed": true
+    },
+    {
+      "check": "F13: source field names grade_categories",
+      "passed": true
+    },
+    {
+      "check": "F13: source field names grade_items",
+      "passed": true
+    },
+    {
+      "check": "F13: source field names grade_grades",
+      "passed": true
+    },
+    {
+      "check": "F13: source field names files",
+      "passed": true
+    },
+    {
+      "check": "F13: target field names Assignments",
+      "passed": true
+    },
+    {
+      "check": "F13: target field names SubmissionRules",
+      "passed": true
+    },
+    {
+      "check": "F13: target field names Submissions",
+      "passed": true
+    },
+    {
+      "check": "F13: target field names grd_assignment_grades",
+      "passed": true
+    },
+    {
+      "check": "F13: target field names grd_categories",
+      "passed": true
+    },
+    {
+      "check": "F13: target field names grd_items",
+      "passed": true
+    },
+    {
+      "check": "F13: target field names grd_grades",
+      "passed": true
+    },
+    {
+      "check": "F13: target field names file_blob",
+      "passed": true
+    },
+    {
+      "check": "F13: target field names file_entry",
+      "passed": true
+    },
+    {
+      "check": "F13: blocked design has no accepted rows",
+      "passed": true
+    },
+    {
+      "check": "F13: physical counts distinct from metadata",
+      "passed": true
+    },
+    {
+      "check": "F14: design only and synthetic",
+      "passed": true
+    },
+    {
+      "check": "F14: source counts",
+      "passed": true
+    },
+    {
+      "check": "F14: target counts",
+      "passed": true
+    },
+    {
+      "check": "F14: declared acceptance",
+      "passed": true
+    },
+    {
+      "check": "F14: source field names assign",
+      "passed": true
+    },
+    {
+      "check": "F14: source field names modules",
+      "passed": true
+    },
+    {
+      "check": "F14: source field names course_sections",
+      "passed": true
+    },
+    {
+      "check": "F14: source field names course_modules",
+      "passed": true
+    },
+    {
+      "check": "F14: source field names context",
+      "passed": true
+    },
+    {
+      "check": "F14: source field names assign_plugin_config",
+      "passed": true
+    },
+    {
+      "check": "F14: source field names assign_submission",
+      "passed": true
+    },
+    {
+      "check": "F14: source field names assignsubmission_onlinetext",
+      "passed": true
+    },
+    {
+      "check": "F14: source field names assignsubmission_file",
+      "passed": true
+    },
+    {
+      "check": "F14: source field names assign_user_flags",
+      "passed": true
+    },
+    {
+      "check": "F14: source field names assign_grades",
+      "passed": true
+    },
+    {
+      "check": "F14: source field names grade_categories",
+      "passed": true
+    },
+    {
+      "check": "F14: source field names grade_items",
+      "passed": true
+    },
+    {
+      "check": "F14: source field names grade_grades",
+      "passed": true
+    },
+    {
+      "check": "F14: source field names files",
+      "passed": true
+    },
+    {
+      "check": "F14: target field names Assignments",
+      "passed": true
+    },
+    {
+      "check": "F14: target field names SubmissionRules",
+      "passed": true
+    },
+    {
+      "check": "F14: target field names Submissions",
+      "passed": true
+    },
+    {
+      "check": "F14: target field names grd_assignment_grades",
+      "passed": true
+    },
+    {
+      "check": "F14: target field names grd_categories",
+      "passed": true
+    },
+    {
+      "check": "F14: target field names grd_items",
+      "passed": true
+    },
+    {
+      "check": "F14: target field names grd_grades",
+      "passed": true
+    },
+    {
+      "check": "F14: target field names file_blob",
+      "passed": true
+    },
+    {
+      "check": "F14: target field names file_entry",
+      "passed": true
+    },
+    {
+      "check": "F14: blocked design has no accepted rows",
+      "passed": true
+    },
+    {
+      "check": "F14: physical counts distinct from metadata",
+      "passed": true
+    },
+    {
+      "check": "F15: design only and synthetic",
+      "passed": true
+    },
+    {
+      "check": "F15: source counts",
+      "passed": true
+    },
+    {
+      "check": "F15: target counts",
+      "passed": true
+    },
+    {
+      "check": "F15: declared acceptance",
+      "passed": true
+    },
+    {
+      "check": "F15: source field names assign",
+      "passed": true
+    },
+    {
+      "check": "F15: source field names modules",
+      "passed": true
+    },
+    {
+      "check": "F15: source field names course_sections",
+      "passed": true
+    },
+    {
+      "check": "F15: source field names course_modules",
+      "passed": true
+    },
+    {
+      "check": "F15: source field names context",
+      "passed": true
+    },
+    {
+      "check": "F15: source field names assign_plugin_config",
+      "passed": true
+    },
+    {
+      "check": "F15: source field names assign_submission",
+      "passed": true
+    },
+    {
+      "check": "F15: source field names assignsubmission_onlinetext",
+      "passed": true
+    },
+    {
+      "check": "F15: source field names assignsubmission_file",
+      "passed": true
+    },
+    {
+      "check": "F15: source field names assign_user_flags",
+      "passed": true
+    },
+    {
+      "check": "F15: source field names assign_grades",
+      "passed": true
+    },
+    {
+      "check": "F15: source field names grade_categories",
+      "passed": true
+    },
+    {
+      "check": "F15: source field names grade_items",
+      "passed": true
+    },
+    {
+      "check": "F15: source field names grade_grades",
+      "passed": true
+    },
+    {
+      "check": "F15: source field names files",
+      "passed": true
+    },
+    {
+      "check": "F15: target field names Assignments",
+      "passed": true
+    },
+    {
+      "check": "F15: target field names SubmissionRules",
+      "passed": true
+    },
+    {
+      "check": "F15: target field names Submissions",
+      "passed": true
+    },
+    {
+      "check": "F15: target field names grd_assignment_grades",
+      "passed": true
+    },
+    {
+      "check": "F15: target field names grd_categories",
+      "passed": true
+    },
+    {
+      "check": "F15: target field names grd_items",
+      "passed": true
+    },
+    {
+      "check": "F15: target field names grd_grades",
+      "passed": true
+    },
+    {
+      "check": "F15: target field names file_blob",
+      "passed": true
+    },
+    {
+      "check": "F15: target field names file_entry",
+      "passed": true
+    },
+    {
+      "check": "F15: blocked design has no accepted rows",
+      "passed": true
+    },
+    {
+      "check": "F15: physical counts distinct from metadata",
+      "passed": true
+    },
+    {
+      "check": "F16: design only and synthetic",
+      "passed": true
+    },
+    {
+      "check": "F16: source counts",
+      "passed": true
+    },
+    {
+      "check": "F16: target counts",
+      "passed": true
+    },
+    {
+      "check": "F16: declared acceptance",
+      "passed": true
+    },
+    {
+      "check": "F16: source field names assign",
+      "passed": true
+    },
+    {
+      "check": "F16: source field names modules",
+      "passed": true
+    },
+    {
+      "check": "F16: source field names course_sections",
+      "passed": true
+    },
+    {
+      "check": "F16: source field names course_modules",
+      "passed": true
+    },
+    {
+      "check": "F16: source field names context",
+      "passed": true
+    },
+    {
+      "check": "F16: source field names assign_plugin_config",
+      "passed": true
+    },
+    {
+      "check": "F16: source field names assign_submission",
+      "passed": true
+    },
+    {
+      "check": "F16: source field names assignsubmission_onlinetext",
+      "passed": true
+    },
+    {
+      "check": "F16: source field names assignsubmission_file",
+      "passed": true
+    },
+    {
+      "check": "F16: source field names assign_user_flags",
+      "passed": true
+    },
+    {
+      "check": "F16: source field names assign_grades",
+      "passed": true
+    },
+    {
+      "check": "F16: source field names grade_categories",
+      "passed": true
+    },
+    {
+      "check": "F16: source field names grade_items",
+      "passed": true
+    },
+    {
+      "check": "F16: source field names grade_grades",
+      "passed": true
+    },
+    {
+      "check": "F16: source field names files",
+      "passed": true
+    },
+    {
+      "check": "F16: target field names Assignments",
+      "passed": true
+    },
+    {
+      "check": "F16: target field names SubmissionRules",
+      "passed": true
+    },
+    {
+      "check": "F16: target field names Submissions",
+      "passed": true
+    },
+    {
+      "check": "F16: target field names grd_assignment_grades",
+      "passed": true
+    },
+    {
+      "check": "F16: target field names grd_categories",
+      "passed": true
+    },
+    {
+      "check": "F16: target field names grd_items",
+      "passed": true
+    },
+    {
+      "check": "F16: target field names grd_grades",
+      "passed": true
+    },
+    {
+      "check": "F16: target field names file_blob",
+      "passed": true
+    },
+    {
+      "check": "F16: target field names file_entry",
+      "passed": true
+    },
+    {
+      "check": "F16: blocked design has no accepted rows",
+      "passed": true
+    },
+    {
+      "check": "F16: physical counts distinct from metadata",
+      "passed": true
+    },
+    {
+      "check": "F17: design only and synthetic",
+      "passed": true
+    },
+    {
+      "check": "F17: source counts",
+      "passed": true
+    },
+    {
+      "check": "F17: target counts",
+      "passed": true
+    },
+    {
+      "check": "F17: declared acceptance",
+      "passed": true
+    },
+    {
+      "check": "F17: source field names assign",
+      "passed": true
+    },
+    {
+      "check": "F17: source field names modules",
+      "passed": true
+    },
+    {
+      "check": "F17: source field names course_sections",
+      "passed": true
+    },
+    {
+      "check": "F17: source field names course_modules",
+      "passed": true
+    },
+    {
+      "check": "F17: source field names context",
+      "passed": true
+    },
+    {
+      "check": "F17: source field names assign_plugin_config",
+      "passed": true
+    },
+    {
+      "check": "F17: source field names assign_submission",
+      "passed": true
+    },
+    {
+      "check": "F17: source field names assignsubmission_onlinetext",
+      "passed": true
+    },
+    {
+      "check": "F17: source field names assignsubmission_file",
+      "passed": true
+    },
+    {
+      "check": "F17: source field names assign_user_flags",
+      "passed": true
+    },
+    {
+      "check": "F17: source field names assign_grades",
+      "passed": true
+    },
+    {
+      "check": "F17: source field names grade_categories",
+      "passed": true
+    },
+    {
+      "check": "F17: source field names grade_items",
+      "passed": true
+    },
+    {
+      "check": "F17: source field names grade_grades",
+      "passed": true
+    },
+    {
+      "check": "F17: source field names files",
+      "passed": true
+    },
+    {
+      "check": "F17: target field names Assignments",
+      "passed": true
+    },
+    {
+      "check": "F17: target field names SubmissionRules",
+      "passed": true
+    },
+    {
+      "check": "F17: target field names Submissions",
+      "passed": true
+    },
+    {
+      "check": "F17: target field names grd_assignment_grades",
+      "passed": true
+    },
+    {
+      "check": "F17: target field names grd_categories",
+      "passed": true
+    },
+    {
+      "check": "F17: target field names grd_items",
+      "passed": true
+    },
+    {
+      "check": "F17: target field names grd_grades",
+      "passed": true
+    },
+    {
+      "check": "F17: target field names file_blob",
+      "passed": true
+    },
+    {
+      "check": "F17: target field names file_entry",
+      "passed": true
+    },
+    {
+      "check": "F17: blocked design has no accepted rows",
+      "passed": true
+    },
+    {
+      "check": "F17: physical counts distinct from metadata",
+      "passed": true
+    },
+    {
+      "check": "F18: design only and synthetic",
+      "passed": true
+    },
+    {
+      "check": "F18: source counts",
+      "passed": true
+    },
+    {
+      "check": "F18: target counts",
+      "passed": true
+    },
+    {
+      "check": "F18: declared acceptance",
+      "passed": true
+    },
+    {
+      "check": "F18: source field names assign",
+      "passed": true
+    },
+    {
+      "check": "F18: source field names modules",
+      "passed": true
+    },
+    {
+      "check": "F18: source field names course_sections",
+      "passed": true
+    },
+    {
+      "check": "F18: source field names course_modules",
+      "passed": true
+    },
+    {
+      "check": "F18: source field names context",
+      "passed": true
+    },
+    {
+      "check": "F18: source field names assign_plugin_config",
+      "passed": true
+    },
+    {
+      "check": "F18: source field names assign_submission",
+      "passed": true
+    },
+    {
+      "check": "F18: source field names assignsubmission_onlinetext",
+      "passed": true
+    },
+    {
+      "check": "F18: source field names assignsubmission_file",
+      "passed": true
+    },
+    {
+      "check": "F18: source field names assign_user_flags",
+      "passed": true
+    },
+    {
+      "check": "F18: source field names assign_grades",
+      "passed": true
+    },
+    {
+      "check": "F18: source field names grade_categories",
+      "passed": true
+    },
+    {
+      "check": "F18: source field names grade_items",
+      "passed": true
+    },
+    {
+      "check": "F18: source field names grade_grades",
+      "passed": true
+    },
+    {
+      "check": "F18: source field names files",
+      "passed": true
+    },
+    {
+      "check": "F18: target field names Assignments",
+      "passed": true
+    },
+    {
+      "check": "F18: target field names SubmissionRules",
+      "passed": true
+    },
+    {
+      "check": "F18: target field names Submissions",
+      "passed": true
+    },
+    {
+      "check": "F18: target field names grd_assignment_grades",
+      "passed": true
+    },
+    {
+      "check": "F18: target field names grd_categories",
+      "passed": true
+    },
+    {
+      "check": "F18: target field names grd_items",
+      "passed": true
+    },
+    {
+      "check": "F18: target field names grd_grades",
+      "passed": true
+    },
+    {
+      "check": "F18: target field names file_blob",
+      "passed": true
+    },
+    {
+      "check": "F18: target field names file_entry",
+      "passed": true
+    },
+    {
+      "check": "F18: assignment ID versus section ordinal",
+      "passed": true
+    },
+    {
+      "check": "F18: assignment nullable date order",
+      "passed": true
+    },
+    {
+      "check": "F18: submission CHECK and FK",
+      "passed": true
+    },
+    {
+      "check": "F18: exact UTC modified time",
+      "passed": true
+    },
+    {
+      "check": "F18: source file plugin count",
+      "passed": true
+    },
+    {
+      "check": "F18: metadata context/item/owner/hash",
+      "passed": true
+    },
+    {
+      "check": "F18: metadata unique tuple",
+      "passed": true
+    },
+    {
+      "check": "F18: physical counts distinct from metadata",
+      "passed": true
+    },
+    {
+      "check": "F19: design only and synthetic",
+      "passed": true
+    },
+    {
+      "check": "F19: source counts",
+      "passed": true
+    },
+    {
+      "check": "F19: target counts",
+      "passed": true
+    },
+    {
+      "check": "F19: declared acceptance",
+      "passed": true
+    },
+    {
+      "check": "F19: source field names assign",
+      "passed": true
+    },
+    {
+      "check": "F19: source field names modules",
+      "passed": true
+    },
+    {
+      "check": "F19: source field names course_sections",
+      "passed": true
+    },
+    {
+      "check": "F19: source field names course_modules",
+      "passed": true
+    },
+    {
+      "check": "F19: source field names context",
+      "passed": true
+    },
+    {
+      "check": "F19: source field names assign_plugin_config",
+      "passed": true
+    },
+    {
+      "check": "F19: source field names assign_submission",
+      "passed": true
+    },
+    {
+      "check": "F19: source field names assignsubmission_onlinetext",
+      "passed": true
+    },
+    {
+      "check": "F19: source field names assignsubmission_file",
+      "passed": true
+    },
+    {
+      "check": "F19: source field names assign_user_flags",
+      "passed": true
+    },
+    {
+      "check": "F19: source field names assign_grades",
+      "passed": true
+    },
+    {
+      "check": "F19: source field names grade_categories",
+      "passed": true
+    },
+    {
+      "check": "F19: source field names grade_items",
+      "passed": true
+    },
+    {
+      "check": "F19: source field names grade_grades",
+      "passed": true
+    },
+    {
+      "check": "F19: source field names files",
+      "passed": true
+    },
+    {
+      "check": "F19: target field names Assignments",
+      "passed": true
+    },
+    {
+      "check": "F19: target field names SubmissionRules",
+      "passed": true
+    },
+    {
+      "check": "F19: target field names Submissions",
+      "passed": true
+    },
+    {
+      "check": "F19: target field names grd_assignment_grades",
+      "passed": true
+    },
+    {
+      "check": "F19: target field names grd_categories",
+      "passed": true
+    },
+    {
+      "check": "F19: target field names grd_items",
+      "passed": true
+    },
+    {
+      "check": "F19: target field names grd_grades",
+      "passed": true
+    },
+    {
+      "check": "F19: target field names file_blob",
+      "passed": true
+    },
+    {
+      "check": "F19: target field names file_entry",
+      "passed": true
+    },
+    {
+      "check": "F19: blocked design has no accepted rows",
+      "passed": true
+    },
+    {
+      "check": "F19: physical counts distinct from metadata",
+      "passed": true
+    },
+    {
+      "check": "null versus zero and pending sentinel decision",
+      "passed": true
+    },
+    {
+      "check": "locked override and true source null retained",
+      "passed": true
+    },
+    {
+      "check": "dedup two metadata one physical content",
+      "passed": true
+    },
+    {
+      "check": "second run design has zero inserts",
+      "passed": true
+    },
+    {
+      "check": "interruption not claimed executed",
+      "passed": true
+    },
+    {
+      "check": "negative fixture missing learner is real",
+      "passed": true
+    },
+    {
+      "check": "negative fixture multi-attempt is real",
+      "passed": true
+    },
+    {
+      "check": "negative fixture group is real",
+      "passed": true
+    },
+    {
+      "check": "negative fixture unsupported area is real",
+      "passed": true
+    },
+    {
+      "check": "negative fixture flattening collision is real",
+      "passed": true
+    },
+    {
+      "check": "common WBS4 other sections byte-equivalent text",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: WBS-1-analiz.md",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: WBS-2-tasarim.md",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: izlenebilirlik.md",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: donusum/_sablon.md",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: ADV-Ortak-Sozlesmeler-v3.md",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: ADV-Ortak-Sozlesmeler-v3.md#8-cevap-bekleyen-teknik-öneriler-onaylanmadı",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: crs-veritabani.md#kaydı-yapan-ve-kayıt-zamanı-adv-br-01",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: crs-api.md",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: ADV-Ortak-Sozlesmeler-v3.md",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: crs-veritabani.md#kaydı-yapan-ve-kayıt-zamanı-adv-br-01",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: ADV-Ortak-Sozlesmeler-v3.md",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: ADV-Ortak-Sozlesmeler-v3.md",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: donusum/AUTH.md",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: donusum/AUTH.md",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: ADV-Ortak-Sozlesmeler-v3.md",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: donusum/AUTH.md",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: ../ortam/testler/asg-grd/aktarim-hazirlik/schema-evidence.json",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: ../ortam/testler/asg-grd/aktarim-hazirlik/README.md",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: ../ortam/testler/asg-grd/aktarim-hazirlik/mappings.json",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: ../src/Moodle.Domain/Assignments/Assignment.cs",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: ../src/Moodle.Domain/Assignments/Submission.cs",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: ../src/Moodle.Domain/Assignments/SubmissionRule.cs",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: ../src/Moodle.Infrastructure/Persistence/MoodleDbContext.cs",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: ../src/Moodle.Domain/Grading/GradingEntities.cs",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: ../src/Moodle.Infrastructure/Grading/GrdDbContext.cs",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: ../src/Moodle.Domain/Files/FileEntities.cs",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: ../src/Moodle.Infrastructure/Files/FilesDbContext.cs",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: ../ortam/testler/asg-grd/aktarim-hazirlik/schema-evidence.json",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: ../ortam/testler/asg-grd/aktarim-hazirlik/decisions-and-contracts.md",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: ../ortam/testler/asg-grd/aktarim-hazirlik/fixtures.json",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: ../ortam/testler/asg-grd/aktarim-hazirlik/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: ../ortam/testler/asg-grd/aktarim-hazirlik/README.md",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: ../ortam/testler/asg-grd/aktarim-hazirlik/validation.json",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: ../ortam/testler/asg-grd/aktarim-hazirlik/validation-prepr-dd8ca18.json",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: ../ortam/testler/asg-grd/aktarim-hazirlik/decisions-and-contracts.md",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: WBS-1-analiz.md",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: wbs5-grd-karsilastirma.md",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: ../../../../docs/WBS-4-yeni-islevler-aktarim.md#5-veri-aktarımı-2-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: decisions-and-contracts.md",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: ../../../../docs/WBS-4-yeni-islevler-aktarim.md#5-veri-aktarımı-2-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: fixtures.json",
+      "passed": true
+    },
+    {
+      "check": "local Markdown link: README.md",
+      "passed": true
+    }
+  ]
+}

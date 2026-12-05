@@ -44,17 +44,34 @@ python -I -m unittest discover -s ortam/testler/karsilastirma -t ortam/testler/k
 - `--derlendi`: yeni sistem imajını aynı koşuda `--build` ile derlediğinizi beyan eder. Verilmezse ortam bloğunda "imaj kaynağı doğrulanmadı" yazar; çünkü deponun HEAD'i çalışan imajın kaynağını kanıtlamaz.
 - Çıkış kodu: K sınıfında "Aynı", D sınıfında "Düzeldi" çıkmayan senaryo varsa 1.
 
+### Geçici ön koşullu senaryolar (`gecici_ayar.py`)
+
+T-AUTH-06 ve T-AUTH-10'un Moodle ön koşulu yerel kurulumda sağlanmaz. Bu iki senaryo `gecici_ayar.py` ile koşulur: araç ön koşulu kurar, yalnızca verilen senaryoyu koşar ve `finally` içinde özgün hâle döner, dönüşü okuyarak doğrular. Doğrulanamazsa çıkış kodu 1'dir. `run.*` dizinine `kayit.json` ve `tablo.md` ile birlikte `gecici_ayar.json` yazılır (ayarın önce, geçici ve sonra değerleri).
+
+```bash
+python -I ortam/testler/karsilastirma/gecici_ayar.py site-ayari lockoutthreshold 3 --senaryo T-AUTH-06
+python -I ortam/testler/karsilastirma/gecici_ayar.py config-debug --senaryo T-AUTH-10
+```
+
+- `site-ayari`: Moodle `admin` hesabıyla (`KARSILASTIRMA_CREDENTIALS` içinde `moodle.admin`) web arayüzünden en küçük kaydetme isteği gönderilir. İstek `admin/settings.php`'ye gider: `action=save-settings` ve yalnızca hedef `s__<ad>` alanı (`public/admin/settings.php:57`, `public/lib/adminlib.php:918`). Yalnızca `lockoutthreshold` desteklenir. Tüm `m_config` önce ve sonra salt okunur karşılaştırılır. Hedef dışı bir ayar değişirse senaryo koşulmaz; o ayarların eski değerleri depo dışında `~/moodle-lab/yedek/` altına yazılır, ekrana yalnızca adları çıkar.
+- `config-debug`: `config.php` bayt kipinde okunur. Tam yedeği depo ve webroot dışında `~/moodle-lab/yedek/config.php.<zaman>` dosyasına yazılır (veritabanı parolası içerir; depoya ve kanıta girmez). Yalnızca `$CFG->debug` ve `$CFG->debugdisplay` satırları `0` yapılır ve dosya yerinde `cat >` ile yazılır. Koşudan sonra özgün baytlar geri yazılır ve bayt bayt karşılaştırılır. Moodle ret sayfasında hâlâ yığın izi varsa (ör. opcache) kayıtta `uyarı` çıkar; bu durumda kayıt kanıt sayılmaz.
+
 ## Eski sisteme dokunma kuralları
 
 - Eski sistemde veri yazan istek gönderilmez: senaryolar yalnızca GET, giriş formu ve çıkış bağlantısı kullanır. Giriş ve çıkış Moodle'ın kendi oturum ve günlük kayıtlarını yazar; bu, uygulamanın kendi davranışıdır.
-- **Tek istisna, kullanıcı durumu senaryolarıdır** (T-AUTH-04 askıya alma, T-AUTH-09 zorunlu parola değişikliği). Yalnızca `ogrenci10` değişir; değişikliği örnek verinin manager kullanıcısı `yonetici1` Moodle web arayüzüyle yapar (`MoodleIstemci.durum_degistir`, `form_gonder`) ve `finally` içinde geri alır. Önce ve sonra durum salt okunur SELECT ile okunur; geri alma doğrulanamazsa koşu `RuntimeError` ile kırmızı biter. Site ayarı, admin hesabı ve başka kullanıcılar değişmez; parola değiştirilmez.
-- Site ayarı gerektiren ön koşullar (T-AUTH-06 `lockoutthreshold`, T-AUTH-10 `config.php` debug) değiştirilmez; Moodle tarafı "Bekliyor" kalır, okunan ayar kayda yazılır. Başka veri değiştiren bir eski sistem senaryosu gerekiyorsa [ASG/GRD işlevsel testindeki](../asg-grd/README.md) gibi izole bir veritabanı kopyasında çalıştırılmalıdır (`MOODLE_URL` ile kopyanın adresi verilir).
+- **Birinci istisna, kullanıcı durumu senaryolarıdır** (T-AUTH-04 askıya alma, T-AUTH-06 kilit açma, T-AUTH-09 zorunlu parola değişikliği). Yalnızca `ogrenci10` değişir; değişikliği örnek verinin manager kullanıcısı `yonetici1` Moodle web arayüzüyle yapar (`MoodleIstemci.durum_degistir`, `form_gonder`) ve `finally` içinde geri alır. Önce ve sonra durum salt okunur SELECT ile okunur; geri alma doğrulanamazsa koşu `RuntimeError` ile kırmızı biter. Admin hesabı yalnızca `gecici_ayar.py site-ayari` ile ayar kaydetmek için oturum açar. Başka kullanıcılar değişmez, parola değiştirilmez.
+- **İkinci istisna, geçici ön koşullardır** (T-AUTH-06 `lockoutthreshold`, T-AUTH-10 `config.php` debug). Yalnızca `gecici_ayar.py` ile değişir ve aynı komutta geri alınır. `calistir.py` ile koşulursa ayar değişmez: Moodle tarafı "Bekliyor" kalır, okunan ayar kayda yazılır.
+- T-AUTH-06'nın Moodle yan etkileri DB'ye yazmadan geri alınamaz: `login_failed_count_since_success` artar, `login_lockout_secret` oluşur ve `ogrenci10`'a kilit açma bağlantılı e-posta gönderilir (yerel mailpit). Bunlar `geri alma` kaydının `mesaj` alanında yazılır. Kilidin kendisi (`login_lockout`, `login_failed_count`, `login_failed_last`) `yonetici1` tarafından açılır ve doğrulanır.
+- Başka veri değiştiren bir eski sistem senaryosu gerekiyorsa [ASG/GRD işlevsel testindeki](../asg-grd/README.md) gibi izole bir veritabanı kopyasında çalıştırılmalıdır (`MOODLE_URL` ile kopyanın adresi verilir).
 - Moodle veritabanına doğrudan yalnızca `BEGIN READ ONLY` işlem içinde SELECT ile bağlanılır (`moodle_sql`, debug ayarı). Veritabanı kullanıcı adı ve parolası konteynerin kendi ortamından alınır, çıktıya yazılmaz.
 - Yeni sistemde askıya alma, zorunlu parola ve kilit açma için arayüz yoktur. Bu bayraklar yeni sistemin kendi Docker test veritabanında (`yeni_sql`, `MODERN_DB_CONTAINER`, varsayılan `docker-modern-db-1`) kurulur ve önce okunan özgün değere geri yazılır. Bir ret başarısız olur ve veri değişirse senaryo özgün değeri geri yazar; ikisi de `tür: "geri alma"` kaydı olarak eklenir.
 
 ### Geri alma başarısız olursa (elle)
 
 - Moodle askısı: `yonetici1` ile *Site administration › Users › Browse list of users* sayfasında `ogrenci10` için "Activate" (ya da `admin/user.php?unsuspend=<id>&sesskey=…`).
+- Moodle kilidi: `yonetici1` ile *Browse list of users* sayfasında `ogrenci10` için "Unlock" (ya da `admin/user.php?unlock=<id>&sesskey=…`).
+- Moodle `lockoutthreshold`: `admin` ile *Site administration › Security › Site security settings* sayfasında "Account lockout threshold" değerini `gecici_ayar.json` içindeki `önce` değerine getirin.
+- Moodle `config.php`: depo dışı yedeği yerine yazın: `docker exec -i moodle-docker-webserver-1 sh -c 'cat > /var/www/html/config.php' < ~/moodle-lab/yedek/config.php.<zaman>`. Yedek yoksa `gecici_ayar.json` içindeki özgün `$CFG->debug` ve `$CFG->debugdisplay` satırlarını geri koyun.
 - Moodle zorunlu parola: `yonetici1` ile `user/editadvanced.php?id=<id>` formunda "Force password change" kutusunu kaldırıp kaydedin.
 - Yeni sistem: `docker exec -i docker-modern-db-1 psql -U moodle -d moodle_modern` içinde `UPDATE "AspNetUsers" SET "Suspended"=false, "RequirePasswordChange"=false, "AccessFailedCount"=0, "LockoutEnd"=NULL WHERE "UserName"='ogrenci10';`
 
@@ -64,7 +81,7 @@ python -I -m unittest discover -s ortam/testler/karsilastirma -t ortam/testler/k
 - Ortam bloğu Moodle revizyonunu ve geçerli debug ayarını (`config.php`'deki değer `m_config`'i geçersiz kılar), yeni sistemin depo HEAD'ini, çalışma ağacı durumunu ve imaj kimliğini kaydeder.
 - Durumlar WBS-5 §1 ile aynıdır: **Aynı**, **Düzeldi**, **Fark**, **Bekliyor**. İzin ve ret birlikte ölçülen senaryolar `beklenen_karari(yeni_ret_kodlari)` kullanır: `kabul` türündeki gözlemde izin (Moodle 200 ve korunan içerik, yeni sistem 2xx ve korunan içerik), `ret` türündekinde ret beklenir. Moodle reddi giriş sayfasına, kayıt sayfasına (`/enrol/index.php`) ya da parola sayfasına yönlendirme, başarısız girişte giriş formunda kalma veya izin hatasıdır; yeni sistem reddi senaryonun verdiği hata kodlarıdır (ör. `invalid_credentials`, `account_locked`, `password_change_required`). Moodle tarafı ön koşul yüzünden Bekliyor kalırsa `yeni_degerlendirme` yeni sistemin kabul ölçütünü açıklamaya ekler. Yalnızca yetkisiz işlem ölçen senaryolar ortak `ret_karari` fonksiyonunu kullanır: iki sistem de reddetmeli, korunan içerik dönmemeli, veri değişmemelidir. Yeni sistemde yalnızca `forbidden` ve `not_authenticated` hata kodları ret sayılır; `password_change_required`, `invalid_csrf`, `auth_not_ready` gibi kodlar "Bekliyor" verir.
 - İzinli okuma senaryoları (`tür: "okuma"`, ör. T-GRD-03) gözlenen içeriği `mesaj` ve `sonra` alanlarında özetler; tablo hücresinde `mesaj` gösterilir ve senaryo kendi karar fonksiyonunu verir.
-- `yığın_izi` K3 için ayrı kaydedilir, yetki kararına girmez. Yerel moodle-docker kurulumu `config.php`'de DEBUG_DEVELOPER ile çalıştığı için Moodle izin hatalarını yığın iziyle (HTTP 500) gösterebilir.
+- `yığın_izi` K3 için ayrı kaydedilir, yetki kararına girmez. Yerel moodle-docker kurulumu `config.php`'de DEBUG_DEVELOPER ile çalıştığı için Moodle izin hatalarını yığın iziyle (HTTP 500) gösterir. Moodle her sayfanın JS dil tablosunda `"debuginfo":"Debug info"` ve `"stacktrace":"Stack trace"` dizgilerini taşır; bunlar yığın izi sayılmaz. T-AUTH-10 Moodle ret gözleminin `sonra` alanı sayfa türünü ve en çok üç yığın izi satırını (yalnızca dosya:satır) içerir.
 
 ## Senaryo ekleme
 

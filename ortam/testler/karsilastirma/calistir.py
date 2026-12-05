@@ -15,6 +15,8 @@ SENARYOLAR = {f'T-AUTH-{n:02d}': f'senaryolar.t_auth_{n:02d}' for n in range(1, 
 SENARYOLAR.update({'T-GRD-03': 'senaryolar.t_grd_03', 'T-GRD-05': 'senaryolar.t_grd_05'})
 
 
+SENARYOLAR.update({f'T-FILE-{n:02d}': f'senaryolar.t_file_{n:02d}' for n in range(1,17)})
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('senaryo', nargs='*', default=list(SENARYOLAR))

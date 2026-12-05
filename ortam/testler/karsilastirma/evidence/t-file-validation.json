@@ -1,0 +1,14 @@
+{
+  "scenarios": 16,
+  "categories": {
+    "Aynı": 12,
+    "Fark": 2,
+    "Düzeldi": 2
+  },
+  "performance_recalculation": "exact_match",
+  "other_owner_sections": "preserved",
+  "old_traceability_columns": "preserved",
+  "python_ast": "passed",
+  "local_link_paths": 122,
+  "new_load_from_validation": false
+}

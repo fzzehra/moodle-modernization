@@ -45,7 +45,8 @@ public sealed class CrsService(CrsDbContext db)
     private static CourseEnrolment? CopyEnrolment(CourseEnrolment? x) => x is null ? null : new()
     {
         Id = x.Id, CourseId = x.CourseId, UserId = x.UserId, Suspended = x.Suspended,
-        Role = x.Role, StartsAt = x.StartsAt, EndsAt = x.EndsAt
+        Role = x.Role, StartsAt = x.StartsAt, EndsAt = x.EndsAt,
+        EnrolledBy = x.EnrolledBy, EnrolledAt = x.EnrolledAt
     };
 
     public Task<CourseCategory?> FindCategoryAsync(int id, CancellationToken ct = default) =>
@@ -274,10 +275,19 @@ public sealed class CrsService(CrsDbContext db)
         }, ct);
     }
 
+    // Kaydı yapan bilinmiyorsa EnrolledBy null kalır; kayıt zamanı yine yazılır.
+    public Task<CourseEnrolment> EnrolAsync(
+        CourseEnrolment enrolment, CancellationToken ct = default) =>
+        EnrolAsync(enrolment, enrolledByUserId: null, ct);
+
     // YZ taslağıdır; elle geliştirilmiş olarak raporlanmamalıdır.
+    // ADV-BR-01 (U-10 önerisi): EnrolledBy ve EnrolledAt yalnızca burada, sunucu tarafında yazılır; çağıranın
+    // varlıkta gönderdiği değerler dikkate alınmaz. Güncelleme yolları bu iki alanı değiştirmez.
     public async Task<CourseEnrolment> EnrolAsync(
-        CourseEnrolment enrolment, CancellationToken ct = default)
+        CourseEnrolment enrolment, int? enrolledByUserId, CancellationToken ct = default)
     {
+        if (enrolledByUserId is <= 0)
+            throw new ArgumentException("Geçersiz kaydı yapan kullanıcı.");
         CourseValidation.ValidateRole(enrolment.Role);
         enrolment.StartsAt = enrolment.StartsAt?.ToUniversalTime();
         enrolment.EndsAt = enrolment.EndsAt?.ToUniversalTime();
@@ -295,9 +305,18 @@ public sealed class CrsService(CrsDbContext db)
                  x.UserId == enrolment.UserId, ct))
             throw new CrsConflictException("enrolment_conflict", "Kullanıcı zaten kayıtlı.");
 
+        enrolment.EnrolledBy = enrolledByUserId;
+        enrolment.EnrolledAt = UtcNowAtDatabasePrecision();
         db.Enrolments.Add(enrolment);
         await db.SaveChangesAsync(ct);
         return enrolment;
+    }
+
+    // PostgreSQL timestamptz mikrosaniye saklar; yanıttaki değer veritabanındakiyle aynı olsun diye kırpılır.
+    private static DateTimeOffset UtcNowAtDatabasePrecision()
+    {
+        var now = DateTimeOffset.UtcNow;
+        return now.AddTicks(-(now.Ticks % 10));
     }
 
     // Durum ve rol günceller; kayıt tarihleri değişmez.

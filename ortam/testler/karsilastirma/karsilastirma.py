@@ -625,6 +625,9 @@ def calistir(senaryo: Senaryo, baglam: Baglam) -> dict[str, Any]:
 def _hucre(gozlemler: list[dict[str, Any]]) -> str:
     satirlar = []
     for g in gozlemler:
+        if g['tür'] == 'okuma':  # izinli okuma senaryoları (ör. T-GRD-03): gözlenen içerik mesajda özetlenir.
+            satirlar.append(f"{g['kullanıcı']}: HTTP {g['http']}, {g.get('mesaj') or '—'}")
+            continue
         if g['tür'] not in ('ret', 'kabul', 'yönlendirme'):
             continue
         parcalar = [f"{g['kullanıcı']} ({g['tür']}, {g['işlem']}): HTTP {g['http']}"]

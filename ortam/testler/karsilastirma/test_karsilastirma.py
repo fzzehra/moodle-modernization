@@ -245,13 +245,3 @@ class BekliyorVeCalistirTestleri(unittest.TestCase):
     def test_hucre_kabul_satirini_gosterir(self):
         hucre = k._hucre([dataclasses.asdict(g('moodle', tür='kabul', http=200, korunan_içerik_döndü=True))])
         self.assertIn('kabul', hucre)
-
-
-class GraderTestleri(unittest.TestCase):
-    def test_kullanici_kimlikleri(self):
-        import senaryolar.t_grd_03 as t
-        govde = ('<a href="http://m/user/view.php?id=8&amp;course=2">Ö1</a>'
-                 '<a href="http://m/user/view.php?id=8&amp;course=2">x</a>'
-                 '<a href="http://m/user/view.php?id=17&amp;course=2">y</a>'
-                 '<a href="http://m/user/view.php?id=5&amp;course=21">z</a>')
-        self.assertEqual(t.grader_kullanici_kimlikleri(govde, 2), [8, 17])

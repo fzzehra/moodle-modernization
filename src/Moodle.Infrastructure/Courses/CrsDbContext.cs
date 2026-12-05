@@ -59,6 +59,10 @@ public sealed class CrsDbContext(
                 .HasForeignKey(x => x.CourseId)
                 .OnDelete(DeleteBehavior.Cascade);
             e.Property(x => x.Role).HasMaxLength(50).IsRequired();
+            // ADV-BR-01: kaydı kimin ve ne zaman yaptığı. Nullable ve varsayılansız: migration öncesi kayıtlar
+            // geçmiş bilgi uydurulmadan null kalır. Kullanıcı AUTH bağlamında olduğundan FK tanımlanmaz.
+            e.Property(x => x.EnrolledBy).IsRequired(false);
+            e.Property(x => x.EnrolledAt).IsRequired(false);
         });
     }
 }

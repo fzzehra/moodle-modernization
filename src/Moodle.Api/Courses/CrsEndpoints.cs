@@ -170,17 +170,19 @@ public static class CrsEndpoints
             return TypedResults.Ok(await RequireEnrolmentAsync(service, courseId, enrolmentId, ct));
         });
 
-        api.MapPost("/courses/{courseId:int}/enrolments", async (int courseId, EnrolmentRequest request, CrsService service, CrsAuthorization auth, CancellationToken ct) =>
+        api.MapPost("/courses/{courseId:int}/enrolments", async (int courseId, EnrolmentRequest request, CrsService service,
+            ICurrentUser user, CrsAuthorization auth, CancellationToken ct) =>
         {
             await auth.RequireAsync("enrolment.create", ContextRef.ForCourse(courseId), ct);
             await RequireCourseAsync(service, courseId, ct);
             CourseValidation.ValidateRole(request.Role);
             await auth.RequireRoleAssignmentAsync(request.Role, courseId, ct);
+            // ADV-BR-01: kaydı yapan oturumdaki kullanıcıdır; istek gövdesi EnrolledBy/EnrolledAt taşıyamaz.
             var enrolment = await service.EnrolAsync(new()
             {
                 CourseId = courseId, UserId = request.UserId, Role = request.Role, Suspended = request.Suspended,
                 StartsAt = request.StartsAt, EndsAt = request.EndsAt
-            }, ct);
+            }, user.UserId, ct);
             return TypedResults.Created($"/api/v1/courses/{courseId}/enrolments/{enrolment.Id}", enrolment);
         });
 

@@ -1,6 +1,6 @@
-# ADV ortak sözleşmeleri: paylaşım sürümü (v3, main `3da13b1` ile karşılaştırıldı)
+# ADV ortak sözleşmeleri: paylaşım sürümü (v3, main `623ede2` ile karşılaştırıldı)
 
-**Durum:** Beş ortak arayüzün imzaları iş bölümü gereği kodlamadan önce paylaşılıyor. Repoda henüz ADV kodu yok (`Advising/` klasörleri boş). §8'deki K-1…K-7 teknik önerilerine ekipten cevap bekleniyor; onaylanmış sayılmaz. §9'daki main uyumsuzlukları da karara bağlanmadı.
+**Durum:** K1–K7 ekipçe karara bağlandı (§8). İskelet (§3) bu kararlarla uyumlu: beş varlık, sözleşme türleri, beş arayüz, yalnızca geliştirme/test sahteleri, `AdvDbContext` ve `InitialAdv` migration'ı. Gerçek servisler, API ve sayfalar sonraki aşamadadır; K1 kilit protokolü (§6) onlar için bağlayıcıdır.
 **Dayanak:** WBS-1 §4.3, WBS-2 §3.3, WBS-4–7 iş bölümü ve "Ekipçe alınan kararlar" tablosu.
 
 ## 1. Kesinleşmiş ekip kararları (iş bölümü belgesi)
@@ -8,7 +8,7 @@
 | Konu | Karar | Bu metinde |
 |---|---|---|
 | ADV ortak arayüzleri | `IPrerequisiteQuery` (PLAN da kullanır), `ICapacityQuery`, `IEnrolmentRequestService`, `IAdvisorDecisionService`, `ICourseEnrolmentCommand`. İmzaları Sinem kodlamadan önce paylaşır. | §5 |
-| Kontenjan | ADV'de ders başına ayrı tablo. Sayım: dersin etkin öğrenci kayıtlarının tamamı (ADV-BUG-04 düzelir). Bekleyen talepler sayılmaz. Danışman onayında kontenjan satırı `FOR UPDATE` ile kilitlenip yeniden kontrol edilir; doluysa `409`. | §4 `CourseCapacity`, §5.2, §6 |
+| Kontenjan | ADV'de ders başına ayrı tablo. Sayım: yalnızca etkin Student kayıtları (K2; ADV-BUG-04 düzelir). Bekleyen talepler sayılmaz. Onayda kontenjan kilit altında yeniden kontrol edilir; doluysa `409`. Kilit yöntemi K1 ile ders başına ADV danışma kilidi oldu (§6). | §4 `CourseCapacity`, §5.2, §6 |
 | Ön şart tamamlama | ADV'de "tamamlanan dersler" tablosu (öğrenci, ders, tarih, kaynak). Öğretmen veya yönetici işaretler. Moodle `course_completions` aktarımla taşınır. | §4 `CompletedCourse`, §7 |
 | ADV-BR-01 | Karar bilgisi (karar veren, zaman, gerekçe) ADV kayıt talebinde. Kaydı kimin/ne zaman yaptığı CRS kayıt tablosuna `EnrolledBy`/`EnrolledAt` olarak eklenir; aktarımda `user_enrolments.modifierid`/`timecreated`'dan dolar, eski kayıtlarda boş kalabilir. | §4, §5.3, §7 |
 | Onayda yetki | Onaylanmış talepte yetkiyi ADV kontrol eder; `ICourseEnrolmentCommand` ile yapılan kayıtta CRS `course.role.assign` yetkisini tekrar kontrol etmez. | §5.3, §5.6 |
@@ -22,9 +22,9 @@
 | İskelet PR; ADV-FR-01, 02, 03, 06; ADV-BR-01–04; `IPrerequisiteQuery`, `ICapacityQuery`, `IEnrolmentRequestService`; CRS `ICourseEnrolmentCommand` + `EnrolledBy/EnrolledAt` migration'ı; `course_completions` aktarım adımı | Sinem |
 | ADV-FR-04, 05, ADV-NFR-01; danışman rolü; `IAdvisorDecisionService` gerçeklemesi; onay sayfası | Fatma Zehra (Sinem'in iskelet PR'ını bekler) |
 | ADV-FR-07 (alternatif öneri); PLAN-FR-01–05, PLAN-NFR-01; plan sayfaları | İrem (sahte gerçeklemeyle başlar, kimseyi beklemez) |
-| ADV yeteneklerinin `CapabilityRules`'a eklenmesi | **Açık** (§9 U-6, K-4) |
+| ADV yeteneklerinin `CapabilityRules`'a eklenmesi | İrem (K4; main'e birleşti) |
 
-**Fatma Zehra için gerekenler:** `IAdvisorDecisionService` (§5.6), `AdvisingContracts.cs` içindeki `EnrolmentRequestInfo`, `AdvisorDecision`, `AdvisorDecisionRequest`, `AdvErrorCodes` (§5.4), `EnrolmentRequest`, `AdvisorAssignment`, `CourseCapacity` varlıkları (§4), çağıracağı `ICourseEnrolmentCommand` ve sonuç türleri (§5.3), onay ve kontenjan protokolü (§6), `FakeCourseEnrolmentCommand`. K-7 onaylanırsa `IPrerequisiteQuery.EvaluateAsync` de gerekir.
+**Fatma Zehra için gerekenler:** `IAdvisorDecisionService` (§5.6), `AdvisingContracts.cs` içindeki `EnrolmentRequestInfo`, `AdvisorDecision`, `AdvisorDecisionRequest`, `AdvErrorCodes` (§5.4), `EnrolmentRequest`, `AdvisorAssignment`, `CourseCapacity` varlıkları (§4), çağıracağı `ICourseEnrolmentCommand` ve sonuç türleri (§5.3), onay ve kontenjan protokolü (§6), `FakeCourseEnrolmentCommand`, `IPrerequisiteQuery.EvaluateAsync` (K7), `AdvDbContext` ve `AdvCourseCapacityLock` (K1).
 
 **İrem için gerekenler:** `IPrerequisiteQuery` (tekli ve toplu), `PrerequisiteRuleInfo`, `PrerequisiteEvaluation`, `CompletedCourseInfo` (§5.1); `ICapacityQuery` (tekli ve toplu), `CourseCapacityInfo` (§5.2); `PrerequisiteKind` (§4); `FakePrerequisiteQuery`, `FakeCapacityQuery`. ADV-FR-07 sözleşmelere alan eklemez; toplu overload'lar yeterlidir. Geçişli ön şart zincirini PLAN kendisi kurar.
 
@@ -33,9 +33,9 @@
 1. `src/Moodle.Domain/Advising/`: enum'lar ve 5 entity (§4).
 2. `src/Moodle.Application/Abstractions/`: `IPrerequisiteQuery`, `ICapacityQuery`, `ICourseEnrolmentCommand`.
 3. `src/Moodle.Application/Advising/`: `IEnrolmentRequestService`, `IAdvisorDecisionService`, `AdvisingContracts.cs`.
-4. `src/Moodle.Infrastructure/Fakes/`: `FakePrerequisiteQuery`, `FakeCapacityQuery`, `FakeCourseEnrolmentCommand`, `FakeEnrolmentRequestService`, `FakeAdvisorDecisionService`. Bellekte çalışır; `useDevelopmentFakes` ile DI'ye kaydedilir (varsayılan yapılandırma için §9 U-7).
+4. `src/Moodle.Infrastructure/Fakes/`: `FakePrerequisiteQuery`, `FakeCapacityQuery`, `FakeCourseEnrolmentCommand`, `FakeEnrolmentRequestService`, `FakeAdvisorDecisionService`. Bellekte çalışır. Yalnızca `useDevelopmentFakes` açıkken çözülür; bu bayrak yalnızca Development/Testing ortamında `Development:UseFakeIdentity=true` ile açılır. Kapalıyken ADV arayüzleri açık `InvalidOperationException` verir, sessizce sahteye düşmez.
 5. Sahteler için birim testleri; mevcut `ArchitectureTests` geçmeli.
-6. (K-6 onaylanırsa) `AdvDbContext` ve `InitialAdv` migration'ı.
+6. `src/Moodle.Infrastructure/Advising/`: `AdvDbContext`, `InitialAdv` migration'ı (K6), `AdvCourseCapacityLock` (K1). `Database:Initialize` açıkken başlangıçta uygulanır.
 
 PR'a dahil değil: gerçek servisler, API, sayfalar; CRS `CourseEnrolment.EnrolledBy/EnrolledAt`. Bu iki alan, migration'larıyla birlikte ayrı `sinem/crs-enrolment-audit` dalında eklendi (§9 U-1, U-10). `ICourseEnrolmentCommand` gerçeklemesi ileride bu alanları kullanacak.
 
@@ -59,12 +59,14 @@ public sealed class PrerequisiteRule
     public long Version { get; set; }
 }
 
-/// <summary>Ders başına kontenjan (ADV-FR-06, BR-03). PK CourseId. MaxActiveStudents null = sınırsız, değer verilmişse ≥ 1 (CHECK).
-/// Danışman onayında bu satır FOR UPDATE ile kilitlenir (ekip kararı; ayrıntı §6).</summary>
+/// <summary>Ders başına ADV ayarı: kontenjan (ADV-FR-06, BR-03) ve danışman onayı (K5). PK CourseId.
+/// Satır yoksa ders sınırsızdır ve danışman onayı istemez. MaxActiveStudents null = sınırsız, değer verilmişse ≥ 1 (CHECK).
+/// Eşzamanlılık bu satırla değil, ders başına ADV danışma kilidiyle sağlanır (K1, §6).</summary>
 public sealed class CourseCapacity
 {
     public int CourseId { get; set; }
     public int? MaxActiveStudents { get; set; }
+    public bool RequiresAdvisorApproval { get; set; }   // K5: ders bazlı, varsayılan false
     public long Version { get; set; }
 }
 
@@ -106,6 +108,8 @@ public sealed class AdvisorAssignment
     public bool Active { get; set; }
 }
 ```
+
+**Veritabanı (`InitialAdv`):** tablolar `adv_prerequisite_rules`, `adv_course_capacities`, `adv_completed_courses`, `adv_enrolment_requests`, `adv_advisor_assignments`. Enum'lar sayısal saklanır ve CHECK ile sınırlanır. Kısıtlar: yukarıdaki benzersiz ve kısmi benzersiz indeksler, ön şartta kendine başvuru yasağı, kontenjan ≥ 1, ret gerekçesi zorunlu. Kararla ilgili CHECK'ler: `DecidedAt` yalnızca Pending'de boştur; `DecidedByUserId` yalnızca Approved/Rejected'da doludur; danışman kendine atanamaz. `Version` sütunları eşzamanlılık belirtecidir. Yabancı anahtar yoktur.
 
 ## 5. Ortak arayüzler ve DTO'lar
 
@@ -198,16 +202,18 @@ namespace Moodle.Application.Abstractions;
 
 /// <param name="EnrolledByUserId">Otomatik onayda öğrencinin kendisi, danışman onayında kararı veren kişi.
 /// CRS bu kişinin yetkisini kontrol etmez.</param>
-/// <param name="MaxActiveStudents">Çağıran bu değeri kontenjan satırını FOR UPDATE ile kilitlemiş bir
-/// transaction'da okumuş olmalı ve kilidi komut dönene kadar tutmalıdır (§6). null = sınırsız.</param>
-public sealed record StudentEnrolmentCommand(int CourseId, int StudentUserId, int EnrolledByUserId, int? MaxActiveStudents);
+/// <param name="MaxActiveStudents">Çağıran bu değeri ADV kontenjan kilidini aldığı ADV transaction'ında okumuş
+/// olmalı ve kilidi komut dönene kadar tutmalıdır (§6). null = sınırsız.</param>
+/// <param name="AllowOverCapacity">K3: yetkili manuel kayıt kontenjanı aşabilir; aşım loglanır. Kilit protokolü aynıdır.</param>
+public sealed record StudentEnrolmentCommand(
+    int CourseId, int StudentUserId, int EnrolledByUserId, int? MaxActiveStudents, bool AllowOverCapacity = false);
 
 public enum StudentEnrolmentOutcome
 {
     Enrolled = 1,             // yeni Student kaydı yazıldı
     AlreadyActiveStudent = 2, // etkin Student kaydı zaten var; onay sayılır
     ConflictingEnrolment = 3, // askıda, süresi geçmiş, henüz başlamamış ya da başka rolde kayıt var; onay SAYILMAZ, hiçbir şey değiştirilmez
-    CapacityReached = 4,      // kilit altındaki sayımda kontenjan dolu
+    CapacityReached = 4,      // kilit altındaki sayımda kontenjan dolu (AllowOverCapacity = false iken)
 }
 
 public sealed record ExistingEnrolmentInfo(
@@ -223,8 +229,9 @@ public sealed record StudentEnrolmentResult(
 /// CRS (Sinem): öğrenciyi tek örtük manuel yöntemle Student rolüyle kaydeden iç komut.
 /// HTTP'ye açılmaz. Yetki kontrolünü ADV yapar; bu komut IAccessPolicy'yi çağırmaz ve
 /// course.role.assign yetkisini tekrar kontrol etmez.
-/// Tek CRS transaction'ı içinde ders başına kilit alınır, sonra sırasıyla
-/// (1) mevcut kayıt, (2) kontenjan kontrol edilir, (3) kayıt eklenir; EnrolledBy ve EnrolledAt yazılır.
+/// Tek CRS transaction'ı içinde mevcut CRS ders kilidi (crs_courses satırı FOR UPDATE) alınır, sonra sırasıyla
+/// (1) mevcut kayıt, (2) kontenjan (yalnızca etkin Student, K2) kontrol edilir, (3) kayıt eklenir; EnrolledBy ve
+/// EnrolledAt yazılır. Komut ADV kontenjan kilidini ALMAZ ve ADV'yi çağırmaz (K1, §6).
 /// Mevcut kayıt kontrolü kontenjan kontrolünden önce geldiği için tekrar denemeler idempotenttir.
 /// Beklenen iş sonuçları exception değil, sonuç olarak döner. Ders yoksa veya silinmekteyse
 /// AppException.NotFound; geçersiz girdi AppException.Validation.
@@ -275,6 +282,7 @@ public static class AdvErrorCodes
     public const string RequestPending = "adv_request_pending";          // 409
     public const string RequestNotPending = "adv_request_not_pending";   // 409
     public const string ReasonRequired = "adv_reason_required";          // 422
+    public const string PrerequisiteNoLongerMet = "adv_prerequisite_no_longer_met"; // 409 (K7), talep Pending kalır
 }
 ```
 
@@ -292,9 +300,10 @@ public interface IEnrolmentRequestService
     /// <summary>
     /// Kontrol sırası: 401 → 404 → 409 adv_already_enrolled / adv_enrolment_conflict → 409 adv_request_pending
     /// → 422 adv_prerequisite_not_met (talep oluşturulmaz) → 409 adv_course_full.
-    /// Danışman onayı gerekiyorsa sonuç Pending olur. Gerekmiyorsa Pending satırı commit edilir, ardından komut
-    /// çağrılır (kontenjan kilidinin otomatik onayda da alınması K-1'e bağlıdır): Enrolled veya
-    /// AlreadyActiveStudent → AutoApproved; CapacityReached veya ConflictingEnrolment → satır silinir ve 409 döner.
+    /// Danışman onayı (ders bazlı, varsayılan false; K5) gerekiyorsa sonuç Pending olur. Gerekmiyorsa Pending satırı
+    /// commit edilir; ardından yeni bir ADV transaction'ında ADV kontenjan kilidi alınır, sınır kilit altında okunur ve
+    /// komut çağrılır (K1, §6): Enrolled veya AlreadyActiveStudent → AutoApproved; CapacityReached veya
+    /// ConflictingEnrolment → satır silinir ve 409 döner.
     /// Yarım kalmış kendi Pending talebi varsa ve öğrenci etkin Student olarak kayıtlıysa, talep AutoApproved
     /// olarak tamamlanıp döner.
     /// </summary>
@@ -323,24 +332,39 @@ public interface IAdvisorDecisionService
     /// Talep satırı FOR UPDATE ile kilitlenir → 401 → 404 → 403 (ADV-NFR-01) → 409 version_conflict
     /// → 409 adv_request_not_pending → 422 adv_reason_required (yalnızca Reject).
     /// Reject: öğrenci derste zaten etkin Student olarak kayıtlıysa 409 adv_already_enrolled.
-    /// Approve (§6): Enrolled veya AlreadyActiveStudent → Approved; CapacityReached → 409 adv_course_full;
-    /// ConflictingEnrolment → 409 adv_enrolment_conflict. 409 durumlarında talep Pending kalır.
+    /// Approve (§6): ADV kontenjan kilidi alınır; zorunlu ön şart yeniden değerlendirilir (K7), sağlanmıyorsa
+    /// 409 adv_prerequisite_no_longer_met. Sınır kilit altında okunup komuta verilir: Enrolled veya AlreadyActiveStudent
+    /// → Approved; CapacityReached → 409 adv_course_full; ConflictingEnrolment → 409 adv_enrolment_conflict.
+    /// 409 durumlarında talep Pending kalır.
     /// </summary>
     Task<EnrolmentRequestInfo> DecideAsync(int requestId, AdvisorDecisionRequest decision, CancellationToken ct = default);
 }
 ```
 
-## 6. Onay ve kontenjan protokolü (danışman onayı)
+## 6. Kontenjan kilit protokolü (K1, kesin)
 
-Tek bir ADV transaction'ında:
-1. Talep satırı `FOR UPDATE` ile kilitlenir; yetki, sürüm ve durum kontrolleri yapılır.
-2. Kontenjan satırı `SELECT … FOR UPDATE` ile kilitlenir (**ekip kararı**). Kilitten önce satırın `INSERT … MaxActiveStudents = NULL ON CONFLICT DO NOTHING` ile oluşturulması **K-1'e bağlıdır, onaylanmadı**.
-3. `ICourseEnrolmentCommand` çağrılır; CRS'de ayrı bir transaction'da, ders kilidi altında çalışır.
-4. Talep güncellenir ve commit edilir (`CancellationToken.None`).
+**Kilit:** ders başına ADV kontenjan kilidi `pg_advisory_xact_lock(0x41445643 'ADVC', courseId)`. Yalnızca `AdvCourseCapacityLock.AcquireAsync` ile, `AdvDbContext`'in açık transaction'ında alınır. Transaction bitince kendiliğinden bırakılır. Kontenjan satırının var olmasını gerektirmez; satır yoksa ders sınırsızdır.
 
-Kilit sırası: talep satırı → kontenjan satırı → CRS ders kilidi. CRS kilidi tutarken ADV'yi çağırmaz (main'de `course.deleted` uzantıları commit sonrası işçiyle iletiliyor, bu kurala uyuyor).
+**Tek sahip kuralı:** bu anahtarı yalnızca ADV bağlantısı ister. CRS, `ICourseEnrolmentCommand` dahil, bu anahtarı asla istemez. CRS kendi bağlantısında yalnızca mevcut ders kilidini (`crs_courses … FOR UPDATE`) alır.
 
-Kısmi başarısızlıkta (CRS commit edildi, ADV edilemedi) talep `Pending` kalır. Sonraki onay `AlreadyActiveStudent` alır ve talebi `Approved` yapar; ret 409 alır. Tutarsız durum yalnızca onaya dönüşebilir.
+**Gerekçe:** ADV ve CRS ayrı `DbContext`/bağlantı/transaction kullanır. Aynı istek ADV bağlantısında tuttuğu bir kilidi (danışma kilidi ya da `crs_courses` satırı) CRS bağlantısında yeniden isterse, ikinci bağlantı ilkini bekler. İlki de uygulama kodunda ikincinin dönmesini bekler. PostgreSQL bu bekleyişi göremez, deadlock tespit edilmez ve istek askıda kalır (Zehra'nın uyarısı). İki ayrı kaynak ve sabit sıra bu durumu dışlar:
+- ADV danışma kilidi sınırı dondurur. Kontenjan değiştirme de aynı kilidi alır; bu yüzden komuta verilen sınır, komut dönene kadar bayatlamaz.
+- CRS ders kilidi sayımı dondurur. Sayım ve ekleme aynı CRS transaction'ında yapılır; kilidi almayan elle kayıt yolları da bu kilitle sıralanır, böylece sayım her zaman doğrudur.
+- Danışma kilidi, eski K-1 önerisindeki `FOR UPDATE` satır kilidinin "satır yoksa kilit yok" açığını taşımaz; satırı önceden oluşturmak gerekmez.
+- Kilitler aynı veritabanında olmalıdır: `ADV_CONNECTION_STRING` ile `CRS_CONNECTION_STRING` aynı veritabanını göstermelidir (varsayılan `ConnectionStrings__Default`).
+
+**Kilit sırası (bütün yollar):** talep satırı (`FOR UPDATE`, ADV) → ADV kontenjan kilidi (ADV) → CRS ders kilidi (CRS, komutun içinde). CRS kilit tutarken ADV'yi çağırmaz ve ADV kilidi istemez (`course.deleted` uzantıları commit sonrası işçiyle iletilir).
+
+| Yol | ADV transaction'ında | Ardından |
+|---|---|---|
+| Danışman onayı (ADV 2) | talep `FOR UPDATE` → yetki/sürüm/durum → ADV kilidi → K7 ön şart yeniden değerlendirme → sınır okunur | komut (`AllowOverCapacity = false`); talep güncellenir, commit (`CancellationToken.None`) |
+| Otomatik onay (ADV 1) | (1. tx) Pending satırı commit edilir; (2. tx) ADV kilidi → sınır okunur | komut; talep AutoApproved ya da satır silinir, commit |
+| Yetkili manuel Student kaydı (K3) | ADV kilidi → sınır okunur | komut (`AllowOverCapacity = true`); aşım komutta uyarı olarak loglanır |
+| Kontenjan / onay ayarı değiştirme | ADV kilidi → `CourseCapacity` güncellenir | commit |
+
+**Kısmi başarısızlık:** CRS commit edilir ama ADV edilemezse talep `Pending` kalır. Sonraki onay `AlreadyActiveStudent` alır ve talebi `Approved` yapar; ret `409` alır. Tutarsız durum yalnızca onaya dönüşebilir.
+
+**Testler:** `AdvPostgresTests`. Kilit açık transaction ister; aynı ders commit edilene kadar sıralanır, başka ders bağımsızdır; aynı bağlantıda yeniden alınabilir.
 
 ## 7. Aktarım eşlemesi (WBS-4)
 
@@ -352,17 +376,17 @@ Kısmi başarısızlıkta (CRS commit edildi, ADV edilemedi) talep `Pending` kal
 
 **Not (sabit Moodle revizyonundan doğrulandı):** Moodle `user_enrolments.modifierid` alanını kayıt oluşturulurken yazar (`enrollib.php:2145-2147`). `update_user_enrol()` her güncellemede bu alanın üzerine yazar (`enrollib.php:2261-2262`). Bu nedenle sonradan güncellenmiş Moodle kayıtlarında aktarılan `EnrolledBy` ilk kaydı yapanı değil, son değiştireni gösterir. Eşleme ekip kararıdır ve değiştirilmedi. Fark aktarım raporunda belirtilmeli (Seray'ın kapsamı).
 
-## 8. Cevap bekleyen teknik öneriler (onaylanmadı)
+## 8. Ekip kararları (K1–K7)
 
-| # | Konu | Öneri | Karar veren | Durum |
-|---|---|---|---|---|
-| K-1 | Kontenjan satırında FOR UPDATE: satır yoksa kilit oluşmaz; otomatik onay da aynı riski taşır | Kilitten önce satır `MaxActiveStudents = NULL` ile oluşturulsun; aynı protokol otomatik onayda da uygulansın | Ekip | Cevap bekliyor |
-| K-2 | Etkin öğrenci sayısının kaynağı | `IEnrolmentQuery`'ye `CountActiveStudentsAsync` ve toplu sürümü eklensin (yeni arayüz değil) | Ekip / Sinem | Cevap bekliyor |
-| K-3 | CRS elle kayıt ucu ve kontenjan | Aynı ders kilidini alsın ama kontenjanı uygulamasın; öğretmen ve yönetici kontenjanı aşabilsin | Ekip | Cevap bekliyor |
-| K-4 | ADV yetenek adları ve rol eşlemesi | Yönetim yetenekleri `course.update` ile aynı rollere; karar yeteneği danışman ve yönetici rollerine | İrem (bkz. U-6) | Cevap bekliyor |
-| K-5 | `RequiresAdvisorApproval` nerede tutulacak? | Ders başına ADV ayarı; tablo yeri ADV 2 ile birlikte belirlensin | Fatma Zehra / Sinem | Cevap bekliyor |
-| K-6 | İskelet PR `AdvDbContext` + `InitialAdv` migration'ını içersin mi? | Evet; ADV 1 ve ADV 2 çakışan migration üretmesin | Ekip | Cevap bekliyor |
-| K-7 | Onay anında zorunlu ön şart yeniden kontrol edilsin mi? | Evet; sağlanmıyorsa 422 | Fatma Zehra | Cevap bekliyor |
+| # | Konu | Karar | Uygulandığı yer |
+|---|---|---|---|
+| K1 | Kontenjan yarışı | Zehra `pg_advisory_xact_lock` önerdi, yöntem seçimini bize bıraktı. Ders başına ADV danışma kilidi, tek sahip ADV bağlantısı; CRS kendi ders kilidini alır, ADV kilidini asla almaz | §6, `AdvCourseCapacityLock` |
+| K2 | Sayılan kayıtlar | Yalnızca etkin Student kayıtları; askıdaki, tarih aralığı dışındaki ve diğer roller sayılmaz | §5.2, §5.3, sahte komut |
+| K3 | Yetkili manuel kayıt | Kontenjanı aşabilir, aynı kilit protokolüne katılır, aşım loglanır | `StudentEnrolmentCommand.AllowOverCapacity`, §6 |
+| K4 | Yetenekler | `adv.request.create` öğrenci, `adv.request.decide` atanmış danışman, `adv.prerequisite.manage` ve `adv.capacity.manage` öğretmen/yönetici. Danışmanlık ders rolü değildir; ADV atama verisiyle ayrıca doğrulanır | `CapabilityRules` (İrem, main'de) |
+| K5 | `RequiresAdvisorApproval` | Ders bazlı, varsayılan false | `CourseCapacity.RequiresAdvisorApproval` (DB varsayılanı false) |
+| K6 | Kalıcılık | `AdvDbContext` ve `InitialAdv` iskelet PR'ına dahil | `src/Moodle.Infrastructure/Advising/` |
+| K7 | Onayda yeniden kontrol | Zorunlu ön şart ve kontenjan yeniden kontrol edilir; başarısızlıkta 409, talep Pending kalır | §5.6, `adv_prerequisite_no_longer_met` |
 
 ## 9. Güncel main ile uyumsuzluklar ve ek açık noktalar
 
@@ -371,12 +395,12 @@ Main ile uyumlu bulunanlar: Application → Domain bağımlılığı `Architectu
 | # | Konu | Main'deki durum | Etkisi | Durum |
 |---|---|---|---|---|
 | U-1 | `EnrolledBy`/`EnrolledAt` | `sinem/crs-enrolment-audit` dalında eklendi: nullable, varsayılansız sütunlar ve `20261205134752_CrsEnrolmentAudit` migration'ı | Ekip kararının (ADV-BR-01) CRS tarafı. Bu sütunları `ICourseEnrolmentCommand` gerçeklemesi ayrıca yazacak; o gerçekleme bu dala dahil değil | Bu dalda yapıldı |
-| U-2 | CRS ders kilidi | `CrsService.EnrolAsync` kilit almıyor. Kilit `CrsCourseOperationRegistry.WithCourseLockAsync` içinde (`crs_courses … FOR UPDATE`, internal), ders silme de aynı kilidi kullanıyor | Komut gerçeklemesi bu kilidi almalı; elle kayıt ucu için K-3 | Açık (K-3) |
+| U-2 | CRS ders kilidi | `CrsService.EnrolAsync` kilit almıyor. Kilit `CrsCourseOperationRegistry.WithCourseLockAsync` içinde (`crs_courses … FOR UPDATE`, internal), ders silme de aynı kilidi kullanıyor | Komut gerçeklemesi bu kilidi almalı. Elle kayıt ucu (`EnrolAsync`) ve Student'ı etkinleştiren güncellemeler de aynı kilidi almalı (§6) | K1/K3 ile karara bağlandı; CRS gerçeklemesi sonraki aşamada |
 | U-3 | CRS hata türleri | `CrsService` `ArgumentException` / `KeyNotFoundException` / `CrsConflictException` fırlatıyor; `AppException`'a çeviri yalnız HTTP `CrsEndpointFilter`'da | Komut HTTP dışında çağrıldığı için `AppException`'ı kendisi fırlatmalı (§5.3 sözleşmesi) | Gerçeklemede dikkat |
 | U-4 | `AppException` fabrikaları | Yalnız `NotFound`, `Validation(code, message)`, `Conflict`; 401/403 fabrikası yok | v3'teki tek argümanlı `Validation("invalid_user")` iki argümana düzeltildi (§5.1) | Düzeltildi |
-| U-5 | Etkin öğrenci sayımı | Sayım metodu yok. `IEnrolmentQuery.ListEnrolledUserIdsAsync` tüm rolleri döndürür, kullanılmamalı. Doğru tanım ASG sözleşmesi `IAssignmentLearnerQuery`'de | `ICapacityQuery` gerçeklemesinin kaynağı belirsiz | Açık (K-2) |
-| U-6 | ADV yetkisi | `CapabilityRules`'ta danışman rolü ve ADV yeteneği yok. v3 bunu İrem'e veriyor; iş bölümü "danışman rolü"nü Fatma Zehra'nın ADV 2 işine yazıyor, `CapabilityRules` AUTH kodu | Kimin ekleyeceği ve rol modeli belirsiz | Açık (K-4 ile birlikte ekip cevabı) |
-| U-7 | Varsayılan DI kaydı | `useDevelopmentFakes` yalnız `Development:UseFakeIdentity` açıkken true. v3 ADV sahtelerini yalnız bu bayrakla kaydediyor | Gerçek servisler gelene kadar varsayılan yapılandırmada ADV/PLAN servisleri çözümlenemez (ASG'de `Unavailable*` fallback örneği var) | Açık |
+| U-5 | Etkin öğrenci sayımı | Sayım metodu yok. `IEnrolmentQuery.ListEnrolledUserIdsAsync` tüm rolleri döndürür, kullanılmamalı. Doğru tanım ASG sözleşmesi `IAssignmentLearnerQuery`'de | `ICapacityQuery` gerçeklemesinin kaynağı belirsiz | Tanım K2 ile kesin; sayım metodunun yeri gerçek servis aşamasında |
+| U-6 | ADV yetkisi | `CapabilityRules`'ta danışman rolü ve ADV yeteneği yok. v3 bunu İrem'e veriyor; iş bölümü "danışman rolü"nü Fatma Zehra'nın ADV 2 işine yazıyor, `CapabilityRules` AUTH kodu | Kimin ekleyeceği ve rol modeli belirsiz | K4 ile kapandı (İrem, main'de) |
+| U-7 | Varsayılan DI kaydı | `useDevelopmentFakes` yalnız `Development:UseFakeIdentity` açıkken true. v3 ADV sahtelerini yalnız bu bayrakla kaydediyor | Gerçek servisler gelene kadar varsayılan yapılandırmada ADV/PLAN servisleri açık hata verir; sessizce sahteye düşmez | Kapandı (bilinçli; main'de PLAN için de aynı desen) |
 | U-8 | Ders silme | ADV tabloları `CourseId`'ye FK'siz bağlı (ayrı DbContext). Main `course.deleted`'ı `ICrsEventExtension` ile iletiyor; v3'te ADV uzantısı yok | Silinen dersin talep, kontenjan, ön şart ve tamamlama satırları kalır | Açık |
 | U-9 | Aktarım sahipliği ve kontenjan eşlemesi | v3 §6 aktarımı WBS-7/Sinem altında gösteriyordu; iş bölümünde aktarım WBS-4, `EnrolledBy/EnrolledAt` Seray'da. `customint3` Moodle'da self-enrol örneği başınadır (ADV-BUG-04); bir derste birden çok örnek olabilir | Sahiplik §7'de düzeltildi; `customint3` eşlemesi ekip kararı değil | Sahiplik düzeltildi, eşleme açık |
 | U-10 | `EnrolledBy/EnrolledAt`'in kapsamı | Ekip kararı CRS kayıt tablosunun genelinden söz ediyor; v3 yalnız komutun yazdığını söylüyor | **Önerilen çözüm (Sinem'in alanı, `sinem/crs-enrolment-audit`):** mevcut elle kayıt ucu `POST /courses/{id}/enrolments` da iki alanı doldurur. `EnrolledBy` oturumdaki kullanıcı, `EnrolledAt` sunucu zamanıdır. İstemci bu alanları gönderemez (`400`). Güncellemeler bu alanları değiştirmez. Eski kayıtlar ve örnek veri `null` kalır | Öneri uygulandı; ekip cevabı bekleniyor |

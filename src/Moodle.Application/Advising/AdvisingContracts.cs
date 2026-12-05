@@ -1,0 +1,49 @@
+using Moodle.Application.Abstractions;
+using Moodle.Domain.Advising;
+
+namespace Moodle.Application.Advising;
+
+// YZ destekli (Claude Code): docs/ADV-Ortak-Sozlesmeler-v3.md §5.4 ile birebir.
+
+public sealed record EnrolmentRequestInfo(
+    int Id, int CourseId, int StudentUserId, EnrolmentRequestStatus Status, bool RequiresAdvisorApproval,
+    int? DecidedByUserId, DateTimeOffset? DecidedAt, string? Reason, DateTimeOffset CreatedAt, long Version);
+
+public sealed record EnrolmentRequestResult(EnrolmentRequestInfo Request, IReadOnlyList<PrerequisiteRuleInfo> SoftWarnings);
+
+public sealed record EnrolmentEligibility(
+    int CourseId,
+    PrerequisiteEvaluation Prerequisites,
+    CourseCapacityInfo Capacity,
+    bool RequiresAdvisorApproval,
+    bool AlreadyActiveStudent,
+    bool HasConflictingEnrolment,
+    EnrolmentRequestInfo? PendingRequest)
+{
+    public bool CanSubmit => Prerequisites.HardSatisfied && !Capacity.IsFull
+        && !AlreadyActiveStudent && !HasConflictingEnrolment && PendingRequest is null;
+}
+
+public enum AdvisorDecision { Approve = 1, Reject = 2 }
+
+public sealed record AdvisorDecisionRequest(AdvisorDecision Decision, string? Reason, long Version);
+
+public static class AdvErrorCodes
+{
+    /// <summary>422; mesaj sağlanmayan dersleri adıyla sayar.</summary>
+    public const string PrerequisiteNotMet = "adv_prerequisite_not_met";
+    /// <summary>409.</summary>
+    public const string CourseFull = "adv_course_full";
+    /// <summary>409.</summary>
+    public const string AlreadyEnrolled = "adv_already_enrolled";
+    /// <summary>409.</summary>
+    public const string EnrolmentConflict = "adv_enrolment_conflict";
+    /// <summary>409.</summary>
+    public const string RequestPending = "adv_request_pending";
+    /// <summary>409.</summary>
+    public const string RequestNotPending = "adv_request_not_pending";
+    /// <summary>422.</summary>
+    public const string ReasonRequired = "adv_reason_required";
+    /// <summary>409 (K7): danışman onayı anında zorunlu ön şart artık sağlanmıyor; talep Pending kalır.</summary>
+    public const string PrerequisiteNoLongerMet = "adv_prerequisite_no_longer_met";
+}

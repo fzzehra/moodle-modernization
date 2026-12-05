@@ -53,6 +53,10 @@ Bu koşullardan biri sağlanmazsa analiz işi başarısız olur. PR analizleri y
 
 **K6 sınıflandırması.** Birincil sınıflandırma, SonarCloud'un software quality etkisidir: `SECURITY`. Kritik/yüksek sayılan önem dereceleri `BLOCKER` ve `HIGH`'tır. SonarCloud belgelerine göre tipler kullanımdan kalkmıştır. Kullanımdan kalkan `VULNERABILITY` tipi ve `BLOCKER`/`CRITICAL` önemi yalnız çapraz kontrol için raporlanır. İki sınıflama farklı sonuç verirse rapor bunu işaretler. Security hotspot'lar bulgu sayısına girmez, ayrı raporlanır.
 
+## Yeni sistemde test kapsamı
+
+SonarCloud analizi, tarayıcının başlangıç ve bitiş adımları arasında çözümdeki birim ve entegrasyon testlerini çalıştırır. Entegrasyon testleri, CI'daki gibi Docker üzerinden Testcontainers ile PostgreSQL 17 başlatır. Mevcut ClamAV kabul testi, `CLAMAV_TEST_HOST` tanımlı olmadığında atlandığını test sonucunda bildirir. Coverlet, OpenCover raporlarını `coverage/**/coverage.opencover.xml` yoluna yazar ve tarayıcı bu dosyaları `sonar.cs.opencover.reportsPaths` ile PR ve main analizlerine alır. Ayrı CI iş akışı kendi Cobertura raporunu üretmeye devam eder.
+
 ## Yerel kullanım (K13–K15)
 
 ```bash

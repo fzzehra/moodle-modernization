@@ -1,3 +1,4 @@
+using CryptSharp;
 using Microsoft.AspNetCore.Identity;
 
 namespace Moodle.Infrastructure.Auth;
@@ -10,13 +11,15 @@ namespace Moodle.Infrastructure.Auth;
 /// yeniden yazar (<c>AuthService</c>'te ek kod gerekmez) — zaten Identity biçiminde olan (yeni kaydedilmiş
 /// veya zaten taşınmış) kullanıcılar olağan <see cref="PasswordHasher{TUser}"/> yoluyla doğrulanmaya devam eder.
 ///
-/// <para><b>Varsayım, doğrulanmadı:</b> Moodle'ın çekirdek <c>hash_internal_user_password()</c>'ı
-/// (<c>public/lib/moodlelib.php</c>) PHP'nin <c>password_hash($password, PASSWORD_DEFAULT)</c>'ını çağırır;
-/// <c>PASSWORD_DEFAULT</c> PHP 5.5'ten beri (dolayısıyla Moodle 3.x'ten beri) bcrypt'tir (<c>$2y$</c> önekli).
-/// Ekibin kendi kararı "özet biçimi önce eski veritabanından kontrol edilecek" diyor; bu oturumda gerçek
-/// Moodle veritabanına erişim yoktu (ayrı <c>moodle-docker</c> ortamı kurulu değildi), bu yüzden yalnızca
-/// bcrypt desteklendi. Aktarım sırasında gerçek özetlerin <c>$2y$</c>/<c>$2a$</c>/<c>$2b$</c> ile başladığı
-/// doğrulanmalı; başlamıyorsa (ör. eski <c>$6$</c> crypt biçimi) bu sınıfa ikinci bir dal eklenmelidir.</para>
+/// <para><b>Format, 05.12.2026'da bu makinede kurulu <c>moodle-docker</c> ortamındaki gerçek
+/// <c>m_user.password</c> sütunu sorgulanarak doğrulandı</b> (ekibin "önce eski veritabanından kontrol
+/// edilecek" kararı gereği): tüm örnek kullanıcılar (admin, ogretmen1, ogrenci1, danisman1, yonetici1)
+/// <c>$6$rounds=...</c> önekli, 119 karakterlik **SHA-512 crypt** (glibc <c>crypt(3)</c>) özetine sahip —
+/// bcrypt **değil**. İlk taslakta "Moodle'ın <c>PASSWORD_DEFAULT</c> kullandığı için bcrypt olmalı"
+/// varsayımı yapılmıştı; bu varsayım yanlış çıktı ve gerçek veriyle düzeltildi (muhtemelen örnek veri
+/// `generator`/CLI betiğiyle oluşturulduğundan PHP'nin <c>password_hash()</c>'i değil, Moodle'ın daha eski
+/// <c>auth/manual</c>/CLI kullanıcı oluşturma yolundaki bir crypt() çağrısından geçmiş olabilir — kesin
+/// neden bu oturumda araştırılmadı, yalnızca gözlemlenen biçim doğrulandı).</para>
 /// </summary>
 public sealed class MoodleLegacyPasswordHasher<TUser>(PasswordHasher<TUser> identityHasher) : IPasswordHasher<TUser>
     where TUser : class
@@ -27,22 +30,23 @@ public sealed class MoodleLegacyPasswordHasher<TUser>(PasswordHasher<TUser> iden
 
     public PasswordVerificationResult VerifyHashedPassword(TUser user, string hashedPassword, string providedPassword)
     {
-        if (!IsLegacyMoodleBcryptHash(hashedPassword))
+        if (!IsLegacyMoodleCryptHash(hashedPassword))
             return identityHasher.VerifyHashedPassword(user, hashedPassword, providedPassword);
 
-        return BCrypt.Net.BCrypt.Verify(providedPassword, hashedPassword)
+        // Crypter.CheckPassword, hashedPassword'deki öneğe (ör. "$6$rounds=...$salt$...") bakarak doğru
+        // algoritmayı (burada SHA-512 crypt) seçer, aynı tuz/round sayısıyla yeniden hesaplar ve sabit
+        // zamanlı karşılaştırır — glibc crypt(3) doğrulamasının CryptSharp'taki karşılığı.
+        return Crypter.CheckPassword(providedPassword, hashedPassword)
             ? PasswordVerificationResult.SuccessRehashNeeded
             : PasswordVerificationResult.Failed;
     }
 
     /// <summary>
-    /// Identity'nin kendi özeti her zaman base64'tür (<c>=</c> dolgusuyla bitebilir, <c>$</c> içermez);
-    /// bcrypt özeti her zaman <c>$2a$</c>/<c>$2b$</c>/<c>$2y$</c> ile başlar ve toplam 60 karakterdir. İki
-    /// biçim asla çakışmaz, bu yüzden önek kontrolü güvenlidir.
+    /// Identity'nin kendi özeti her zaman base64'tür (<c>$</c> içermez); Moodle'ın SHA-512 crypt özeti her
+    /// zaman <c>$6$</c> ile başlar ve (round sayısı gösterimine bağlı olarak) 106-123 karakter arasındadır
+    /// (sabit bir uzunluk yoktur, tuz ve round sayısı değişken uzunlukta olabilir — bu yüzden bcrypt'teki
+    /// gibi tam uzunluk kontrolü yapılmaz, yalnızca önek kontrolü yeterlidir; iki biçim asla çakışmaz).
     /// </summary>
-    public static bool IsLegacyMoodleBcryptHash(string hashedPassword) =>
-        hashedPassword.Length == 60 &&
-        (hashedPassword.StartsWith("$2a$", StringComparison.Ordinal) ||
-         hashedPassword.StartsWith("$2b$", StringComparison.Ordinal) ||
-         hashedPassword.StartsWith("$2y$", StringComparison.Ordinal));
+    public static bool IsLegacyMoodleCryptHash(string hashedPassword) =>
+        hashedPassword.StartsWith("$6$", StringComparison.Ordinal);
 }

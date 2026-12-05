@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+using CryptSharp;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Moodle.Api.Auth;
@@ -8,26 +9,27 @@ using Moodle.Infrastructure.Auth;
 namespace Moodle.IntegrationTests;
 
 /// <summary>
-/// Ekip kararı ("Parolalar", WBS-4-7 iş bölümü): aktarılmış bir kullanıcı Moodle'ın (burada bcrypt
-/// varsayımıyla) eski parola özetiyle gelir; ilk girişte doğrulanıp sessizce Identity biçimine çevrilir.
-/// Gerçek PostgreSQL + gerçek HTTP ile uçtan uca: <c>AuthService.LoginAsync</c>'e hiç dokunulmadan,
-/// yalnızca <see cref="MoodleLegacyPasswordHasher{TUser}"/>'ın DI kaydı sayesinde çalıştığını kanıtlar.
+/// Ekip kararı ("Parolalar", WBS-4-7 iş bölümü): aktarılmış bir kullanıcı Moodle'ın gerçek eski parola
+/// özetiyle (05.12.2026'da bu makinedeki <c>moodle-docker</c> ortamındaki <c>m_user.password</c> sütunu
+/// sorgulanarak doğrulanan SHA-512 crypt/<c>$6$</c> biçimi) gelir; ilk girişte doğrulanıp sessizce Identity
+/// biçimine çevrilir. Gerçek PostgreSQL + gerçek HTTP ile uçtan uca: <c>AuthService.LoginAsync</c>'e hiç
+/// dokunulmadan, yalnızca <see cref="MoodleLegacyPasswordHasher{TUser}"/>'ın DI kaydı sayesinde çalıştığını kanıtlar.
 /// </summary>
 public sealed class MoodleLegacyPasswordHasherIntegrationTests(AuthPostgresFixture fixture) : IClassFixture<AuthPostgresFixture>
 {
     private static string Unique(string prefix) => $"{prefix}-{Guid.NewGuid():N}";
 
     [Fact]
-    public async Task Legacy_bcrypt_hash_authenticates_and_is_silently_rehashed_to_identity_format()
+    public async Task Legacy_sha512_crypt_hash_authenticates_and_is_silently_rehashed_to_identity_format()
     {
         var factory = fixture.CreateFactory();
         var username = Unique("tasinan");
         var user = await AuthPostgresFixture.SeedUserAsync(factory, username, "gecici-parola");
 
         // Aktarım senaryosunu simüle et: UserManager'ın ürettiği Identity özetinin üzerine, Moodle'dan
-        // gelmiş gibi gerçek bir bcrypt özeti yaz (aktarım aracının yapacağı tam olarak budur).
+        // gelmiş gibi gerçek bir SHA-512 crypt özeti yaz (aktarım aracının yapacağı tam olarak budur).
         const string legacyPassword = "eski-moodle-parolasi";
-        var legacyHash = BCrypt.Net.BCrypt.HashPassword(legacyPassword);
+        var legacyHash = Crypter.Sha512.Crypt(legacyPassword);
         await using (var db = fixture.CreateContext())
         {
             var row = await db.Users.SingleAsync(u => u.Id == user.Id);
@@ -43,11 +45,11 @@ public sealed class MoodleLegacyPasswordHasherIntegrationTests(AuthPostgresFixtu
         var body = (await login.Content.ReadFromJsonAsync<LoginResponse>())!;
         Assert.True(body.Authenticated);
 
-        // Özet artık bcrypt değil, Identity'nin kendi biçiminde (SuccessRehashNeeded otomatik yeniden yazdı).
+        // Özet artık $6$ değil, Identity'nin kendi biçiminde (SuccessRehashNeeded otomatik yeniden yazdı).
         await using (var db = fixture.CreateContext())
         {
             var row = await db.Users.SingleAsync(u => u.Id == user.Id);
-            Assert.False(MoodleLegacyPasswordHasher<AppUser>.IsLegacyMoodleBcryptHash(row.PasswordHash!));
+            Assert.False(MoodleLegacyPasswordHasher<AppUser>.IsLegacyMoodleCryptHash(row.PasswordHash!));
             Assert.NotEqual(legacyHash, row.PasswordHash);
         }
 
@@ -63,7 +65,7 @@ public sealed class MoodleLegacyPasswordHasherIntegrationTests(AuthPostgresFixtu
         var factory = fixture.CreateFactory();
         var username = Unique("tasinan");
         var user = await AuthPostgresFixture.SeedUserAsync(factory, username, "gecici-parola");
-        var legacyHash = BCrypt.Net.BCrypt.HashPassword("eski-moodle-parolasi");
+        var legacyHash = Crypter.Sha512.Crypt("eski-moodle-parolasi");
         await using (var db = fixture.CreateContext())
         {
             var row = await db.Users.SingleAsync(u => u.Id == user.Id);

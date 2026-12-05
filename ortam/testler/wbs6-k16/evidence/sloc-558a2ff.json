@@ -1,0 +1,28 @@
+{
+  "revizyon": "558a2ff0b6f8bcd0d652b36177fa0bc4fd9edb35",
+  "dosya_sayisi": 327,
+  "src_dosya": 211,
+  "tests_dosya": 116,
+  "src_sloc": 8789,
+  "tests_sloc": 13586,
+  "size_basis": "src",
+  "cocomo2_bastan_yazma": {
+    "model": "COCOMO II.2000 Post-Architecture, baþtan yazma, tüm faktörler Nominal",
+    "A": 2.94,
+    "B": 0.91,
+    "olcek_faktorleri": {
+      "PREC": 3.72,
+      "FLEX": 3.04,
+      "RESL": 4.24,
+      "TEAM": 3.29,
+      "PMAT": 4.68
+    },
+    "sf_toplam": 18.97,
+    "E": 1.0997,
+    "EAF": 1.0,
+    "saat_per_kisi_ay": 152,
+    "ksloc": 8.789,
+    "kisi_ay": 32.09,
+    "saat": 4878.0
+  }
+}

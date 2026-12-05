@@ -16,7 +16,7 @@ Yöntem, [WBS-5 GRD karşılaştırmasında](wbs5-grd-karsilastirma.md) kullanı
   - **Yeni koşu:** bu karşılaştırma için çalıştırılan koşu; tarih ve revizyonla yazılır.
   - **Kaynak testi:** testin depoda bulunması; başarılı koşu kanıtı sayılmaz.
 - **Durum:** Aynı (K sınıfında beklenen), Düzeldi (D sınıfında beklenen: eskide kalır, yenide geçer), Fark (bilinçli sadeleştirme ya da hata; açıklanır), Bekliyor.
-- **Ortak çatı:** Aynı senaryoyu iki sistemde çalıştırıp sonuçları yan yana yazan ortak yapı ayrı bir işte eklenecek; bu bölüm o zaman bağlantıyla güncellenir.
+- **Ortak çatı:** [Karşılaştırmalı test çatısı](../ortam/testler/karsilastirma/README.md) aynı senaryoyu iki sistemde çalıştırır, her denemeyi aynı alanlarla kaydeder ve aşağıdaki tablo satırını üretir. Örnek: [T-AUTH-02 kanıtı](../ortam/testler/karsilastirma/evidence/t-auth-02/tablo.md).
 
 Her modül bölümündeki sonuç tablosu:
 

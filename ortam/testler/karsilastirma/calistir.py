@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I bayrağı betik k
 import karsilastirma as k  # noqa: E402
 
 SENARYOLAR = {f'T-AUTH-{n:02d}': f'senaryolar.t_auth_{n:02d}' for n in range(1, 11)}
-SENARYOLAR.update({'T-GRD-03': 'senaryolar.t_grd_03', 'T-GRD-05': 'senaryolar.t_grd_05'})
+SENARYOLAR.update({f'T-GRD-{n:02d}': f'senaryolar.t_grd_{n:02d}' for n in (1, 2, 3, 4, 5)})
 
 
 def main() -> int:

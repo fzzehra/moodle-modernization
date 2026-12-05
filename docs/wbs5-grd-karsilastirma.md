@@ -1,6 +1,6 @@
 # WBS-5 GRD eski–yeni karşılaştırması
 
-**03.12.2026 · Geçici çalışma kaydı.** Ortak WBS-5 şablonu erişilebilir Git geçmişinde ve uzak dal listesinde bulunmadı.
+**03.12.2026 · Ayrıntılı çalışma kaydı.** Bu kayıt ortak WBS-5 şablonundan önce hazırlandı. Özet ve 05.12.2026 ortak çatı koşusu: [WBS-5 §5](WBS-5-karsilastirmali-test.md#5-grd-karşılaştırmalı-testleri-sinem).
 
 ## Revizyon ve ortam
 
@@ -38,6 +38,13 @@ Düzeltme öncesinde `GrdService.GetGradebookAsync`, `IEnrolmentQuery.ListEnroll
 **Düzeltme sonrası, 03.12.2026:** `cf1a66a` tabanı üzerindeki çalışma ağacıyla yeni regresyon testi geçti. İlgili entegrasyon koşusu 80/80, birim ve bileşen koşusu 79/79 başarılı oldu. İki koşuda da başarısız ve atlanan test yok. [Entegrasyon TRX](../TestResults/t-grd-03-after-integration.trx) · [Birim TRX](../TestResults/t-grd-03-after-unit.trx)
 
 Aynı sentetik SENG101 verisinin ayrı veritabanı kopyasıyla çalışan güncellenmiş .NET uygulamasında öğretmen Ödev 1'i ve yalnızca 10 öğrenci satırını gördü. `limit=4` ile sayfalar `6–9`, `10–13` ve `14–15`, sonraki sayfa imleçleri sırasıyla `9`, `13` ve `null` döndü. Öğretmen (2) ve asistan (4) listelenmedi. Yeni sistemde T-GRD-03 öğrenci kapsamı ve sayfalama düzeltmesi doğrulandı. Moodle karşılığı bu turda yeniden çalıştırılmadı. [İzole .NET doğrulaması](../TestResults/t-grd-03-after-live.log)
+
+## 05.12.2026 ortak çatı koşusu
+
+T-GRD-03 ve T-GRD-05 [ortak karşılaştırma çatısına](../ortam/testler/karsilastirma/README.md) eklendi ve iki sistemde yeniden çalıştırıldı. Moodle `localhost:8000` üzerinde çalıştı ve yalnızca GET yapıldı. Yeni sistem `0651a2a` HEAD'inden derlendi ve ayrı Compose projesinde temiz örnek veriyle (`localhost:8187`) çalıştı. Ortam ayrıntıları: [WBS-5 §5.1](WBS-5-karsilastirmali-test.md#51-revizyon-ve-ortam).
+
+- **T-GRD-03, Fark (kalem):** Öğrenci kapsamı uyumlu: yeni sistem yalnızca 10 etkin öğrenciyi döndürdü, öğretmen ve asistan yoktu. Ancak yeni sistemin not defterinde hiç kalem yoktu, Moodle ise Ödev 1'i gösterdi. Kök neden: yeni sistemde not kalemi ödevin ilk puan kaydında oluşturuluyor. [Kanıt](../ortam/testler/karsilastirma/evidence/t-grd-03/tablo.md)
+- **T-GRD-05, Aynı:** Moodle “Cannot view grades.” ve “View grader report” izin hatası verdi (HTTP 500, DEBUG_DEVELOPER). Yeni sistem `learner_selection_not_allowed` (400) ve `forbidden` (403) döndürdü. İki sistemde de başka öğrencinin not verisi dönmedi. [Kanıt](../ortam/testler/karsilastirma/evidence/t-grd-05/tablo.md)
 
 ## T-GRD-06 tarayıcı kontrolü
 

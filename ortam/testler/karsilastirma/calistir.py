@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I bayrağı betik k
 
 import karsilastirma as k  # noqa: E402
 
-SENARYOLAR = {'T-AUTH-02': 'senaryolar.t_auth_02'}
+SENARYOLAR = {'T-AUTH-02': 'senaryolar.t_auth_02', 'T-GRD-03': 'senaryolar.t_grd_03', 'T-GRD-05': 'senaryolar.t_grd_05'}
 
 
 def main() -> int:

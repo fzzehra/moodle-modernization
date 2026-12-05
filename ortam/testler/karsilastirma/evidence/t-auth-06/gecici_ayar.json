@@ -1,0 +1,19 @@
+{
+ "tür": "site ayarı",
+ "ad": "lockoutthreshold",
+ "geçici": "3",
+ "yöntem": "admin web arayüzü, admin/settings.php section=sitepolicies, yalnızca s__lockoutthreshold",
+ "zaman_utc": {
+  "başlangıç": "2026-12-05T18:07:58+00:00",
+  "senaryo": "2026-12-05T18:08:23+00:00",
+  "bitiş": "2026-12-05T18:09:41+00:00"
+ },
+ "önce": "0",
+ "kaydetme_http": 200,
+ "değişiklik_sonrası": "3",
+ "diğer_fark_adları": [],
+ "geri_alma_http": 200,
+ "sonra": "0",
+ "geri_alma_farkı": [],
+ "geri_alındı": true
+}

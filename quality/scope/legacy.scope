@@ -1,0 +1,63 @@
+# K6 ve K13–K15 ortak üretim kodu kapsamı: eski Moodle 5.3.1 (PHP, JavaScript), Kapsam A.
+# Revizyon: moodle/moodle cfe123f26fc7071981fe949cb16cd5a08a8234f1 (iş akışında sabit).
+# Desenler SonarQube biçimindedir ve Moodle deposunun köküne görelidir.
+# Yalnız yeni sistemde karşılığı olan işlevler alınır. lib/moodlelib.php Kapsam B'ye aittir.
+
+[extensions]
+.php
+.js
+
+[include]
+# AUTH
+public/login/**
+public/auth/manual/**
+public/lib/accesslib.php
+public/lib/sessionlib.php
+public/lib/classes/session/**
+# CRS
+public/course/**
+public/enrol/*
+public/enrol/manual/**
+public/lib/enrollib.php
+# ASG
+public/mod/assign/**
+# GRD
+public/grade/report/user/**
+public/grade/report/grader/**
+public/lib/gradelib.php
+public/lib/grade/**
+# FILE
+public/lib/filestorage/**
+public/lib/filelib.php
+public/pluginfile.php
+public/draftfile.php
+public/repository/upload/**
+public/repository/draftfiles_ajax.php
+public/files/**
+
+[exclude]
+# Test, şema/yükseltme, dil dizgileri, üretilmiş ve küçültülmüş kod
+**/tests/**
+**/db/**
+**/lang/**
+**/amd/build/**
+**/yui/build/**
+**/*.min.js
+**/vendor/**
+# Yeni sistemde karşılığı olmayan rapor oluşturucu ve yedekleme/geri yükleme (alt eklentiler dahil)
+public/**/classes/reportbuilder/**
+public/mod/assign/**/backup/**
+# CRS: ders biçimleri
+public/course/format/**
+# ASG: yalnız onlinetext ve file teslim eklentileri; geri bildirim eklentileri hariç
+public/mod/assign/submission/comments/**
+public/mod/assign/feedback/**
+# FILE: arşiv paketleyicileri
+public/lib/filestorage/*packer.php
+public/lib/filestorage/file_archive.php
+public/lib/filestorage/zip_archive.php
+public/lib/filestorage/tgz_extractor.php
+
+[thirdparty]
+# thirdpartylibs.xml dosyalarındaki ve kapsamla kesişen konumlar otomatik hariç tutulur.
+moodle

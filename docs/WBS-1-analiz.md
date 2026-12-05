@@ -1760,18 +1760,18 @@ Modüller birbirine yalnızca arayüzlerle bağlanır (WBS-2 §2.3). Bu sayede b
 
 ### 9.4 Son tutarlılık kontrolü
 
-Belgeler bu bölüm yazılırken birbirine karşı okunmuştur. Bulgular ve sorumluları:
+İlk kontrol bu bölüm yazılırken yapıldı. Tablo 05.12.2026'da depo durumuna göre yeniden yapıldı. Kimlikler, WBS-1 gereksinim tablolarındaki satırlarla [izlenebilirlik matrisi](izlenebilirlik.md) satırları karşılaştırılarak sayıldı. Önceki bulgular Git geçmişindedir.
 
-| Kontrol | Durum | Sorumlu |
+| Kontrol | Durum (05.12.2026) | Sorumlu |
 | --- | --- | --- |
-| Gereksinim kimlikleri §2.5 biçimine uygun mu? | Uygun. ADV'de `ADV-BUG` kimlikleri eksik özellikleri gösterir ve Y sınıfı FR'lere kaynak olarak bağlanmıştır; biçimden sapma bilinçlidir | — |
-| Her gereksinimin testi var mı? | FILE-BR-14 dışında var. FILE-BR-14'ün testi WBS-3 2. sürümde yazılacak | İrem |
-| İzlenebilirlik matrisi doldurulmuş mu? | Bu bölüm yazıldığında: ADV, PLAN, ASG, GRD, FILE dolu; **AUTH ve CRS tabloları boş**. Güncel durum (21.11.2026): AUTH tablosu WBS-3 AUTH teslimiyle (PR #28) dolduruldu; AUTH-FR-06 ve FR-09 satırları ile CRS tablosunun tüm FR/NFR satırları PR #48 ile eklendi. Bazı satırlarda son test sonuçları henüz işlenmedi | Sinem |
-| Eski sistem test sonuçları yazılmış mı? | AUTH, CRS, ASG, GRD, ADV, PLAN yazılmış. **FILE'ın 31 satırı "Bekliyor"** | Seray |
-| Kullanıcı ihtiyaçları anketi | Tasarlandı, **sonuçlar bekleniyor** (§3.4) | İrem |
-| Literatür taraması | **Boş** (§7) | Seray |
-| WBS-2 sürüm planı bu bölümle uyumlu mu? | Uyumlu (WBS-2 §1, §2.7) | — |
-| WBS-2 tasarımları yeniden yazım varsayımıyla mı? | Uyumlu; §3.1, §3.2 ve §6 düzeltildi | — |
-| Modül analizlerindeki sürüm önerileri bu kararlarla çelişiyor mu? | §4.3.11 (ADV kısmi) ve §4.6.11 (FILE çekirdeği 1. sürümde) önerilerinin yerine K-04 ve K-05 geçer | — |
+| Gereksinim kimlikleri §2.5 biçimine uygun mu? | Uygun. Matristeki bütün kimlikler `<MODÜL>-<FR\|NFR\|BR\|BUG>-NN` biçiminde. ADV'de `ADV-BUG` kimlikleri eksik özellikleri gösterir ve Y sınıfı FR'lere kaynak olarak bağlanmıştır; biçimden sapma bilinçlidir. | — |
+| Her gereksinimin testi var mı? | FILE-BR-14'ün testi (T-FILE-07) WBS-3 2. sürümde eklendi. **Açık:** AUTH-BR-04, 05 ve 09–14 hiçbir FR'ye bağlı değil ve test kimlikleri yok. Bunların hangi testle doğrulandığı belirtilmeli. FILE-BUG-04 eski sistemde bilinçli olarak testsiz (kod incelemesi); matriste yeni sistem testleri (`FileMaintenanceTests`, `FileDeleteBlobLockTests`) bağlandı. | Sinem (AUTH analizi) |
+| İzlenebilirlik matrisi doldurulmuş mu? | WBS-1'deki 128 kimliğin 93'ü matriste satır olarak var (92 satır, AUTH-NFR-01 ve 02 tek satırda). Satırı olmayan 35 kimlik: <br>• ADV-BUG-01–05: bilinçli, Y sınıfı FR satırlarında kaynak olarak geçiyor. <br>• CRS-BR-01–13: ayrı satır yok, CRS-FR satırları üzerinden izleniyor (WBS-1 §4.2 FR tablosu). <br>• AUTH-BR-01, 02, 04–14 ve AUTH-BUG-01, 02: ayrı satır yok. AUTH-BR-01, 02, 06, 07, 08 FR satırları üzerinden izleniyor. <br>• ADV-BR-02, 04: ADV WBS-4'te geliştiriliyor; satırlar o işte eklenmeli. <br>Boş hücreler: <br>• ADV'nin 9 satırında "Yeni sonuç" ve "PR" boş; WBS-4'te dolacak. <br>• CRS-FR-10 ve CRS-NFR-01–05, 07, 08 satırlarında "Eski sonuç" boş. <br>• FILE-FR-06, FILE-BR-01–03 ve FILE-NFR-02 satırlarında "Yeni sonuç" ve "PR" boş, FILE-BR-02'de "Yeni kod" de boş. <br>PR sütununda numara yerine "(bu şube)" veya "(bu oturum)" yazan satırlar: AUTH 9, FILE 13, PLAN 6, ADV 1. Bunlara PR numarası yazılmalı. | AUTH: İrem, Sinem · CRS ve ADV: Sinem · FILE altyapısı (FR-06, BR-01–03, NFR-02): Seray · FILE kaydetme, indirme, silme ve kota: İrem · PLAN: İrem |
+| Eski sistem test sonuçları yazılmış mı? | AUTH, ASG, GRD, ADV ve PLAN için yazılmış. FILE'da "Bekliyor" sayısı 31'den 5'e düştü (FR-04, FR-10, BR-08, BR-12, BR-14). CRS'de 8 satırda "Eski sonuç" boş (yukarıda). | Seray (FILE), Sinem (CRS) |
+| Kullanıcı ihtiyaçları anketi | Tamamlandı. 17–23 Kasım 2026 arasında 16 yanıt toplandı (14 öğrenci, 2 öğretmen; öğretmen hedefi 3'tü). Sonuçlar §3.4'te. | — |
+| Literatür taraması | Yazıldı (§7.1–7.5, kaynakça dahil). Taramanın sistematik olmadığı §7.4'te sınırlılık olarak belirtildi. | — |
+| WBS-2 sürüm planı bu bölümle uyumlu mu? | Uyumlu (WBS-2 §1, §2.7). | — |
+| WBS-2 tasarımları yeniden yazım varsayımıyla mı? | Uyumlu; §3.1, §3.2 ve §6 düzeltildi. | — |
+| Modül analizlerindeki sürüm önerileri bu kararlarla çelişiyor mu? | §4.3.11 (ADV kısmi) ve §4.6.11 (FILE çekirdeği 1. sürümde) önerilerinin yerine K-04 ve K-05 geçer. | — |
 
 Açık maddeler kapandıkça bu tablo güncellenir.

@@ -43,15 +43,210 @@ _Doldurulacak._
 
 ### 4.1 Karar listeleri
 
-_Doldurulacak._
+**İnceleme tarihi:** 05.12.2026. **Main tabanı:** `dff5292180a27c265235d21179c13bb68894d825`. Bu bölüm WBS-2 §6 süreç taslağına karar ve kontrol kapıları ekler; diğer sahiplerin süreç adımlarını veya şablonlarını yeniden tanımlamaz.
+
+**Süreç uyumu:** WBS-2 §6.2 altı aşama tanımlar: mevcut sistem analizi, hedef tasarım, planlama, geliştirme, test/doğrulama, aktarım/geçiş/değerlendirme [K2]. WBS-7 §1–2 ise ilk ve son dört adımın sahipliğini ayırır; adlar henüz doldurulmamıştır. Altı aşamanın sekiz adımlık iş bölümüne nihai eşlemesi Seray/Sinem tarafından belirlenmelidir. Buradaki kontrol alanları bu eşlemeyi peşinen değiştirmez. §3 şablonları İrem'in, §5 nihai raporu Fatma Zehra'nın sorumluluğundadır.
+
+**Kanıt ve karar ayrımı:** Kaynak testinin bulunması, çalıştırılmış test, insan incelemesi ve ekip kabulü ayrı kanıtlardır. Aşağıdaki seçenekler başka projelerde sorulacak karar sorularıdır; hepsinin bu projede geçmişte ekipçe tartışıldığı iddia edilmez. Genellemeler başka sistemlerde deneysel doğrulama değildir.
+
+**Açık PR kaynakları:** 05.12.2026 kontrolünde [#59], [P59], [#60], [P60], [#90], [P90] ve [#94], [P94] açık ve merge edilmemiştir. Sabit commit bağlantıları bu dalların içeriğini kaynak gösterir; main'e alınmış veya insan tarafından kabul edilmiş sonuç sayılmaz. Görünen CI kontrolleri başarılı, insan review/değişiklik talebi ve satır içi insan yorumu yoktur; #59/#60'ta yalnız SonarCloud bot yorumu vardır. Dört PR için GitHub `mergeable=true/clean` döndürdü; main ile salt okunur üçlü karşılaştırma da sıfır çatışma işareti verdi. Önceki `false` bildirimi şu anki gerçek dosya çakışması olarak doğrulanmadı; geçmiş sorgunun nedeni kanıtsız biçimde atanmaz.
+
+| Gerçek proje bulgusu | Sonuç | Kullanım sınırı |
+| --- | --- | --- |
+| WBS-5 FILE, #94, uygulama `558a2ff` [K7], [K8] | 16 karşılaştırma: 12 Aynı, 2 Düzeldi, 2 Fark, 0 Bekliyor. Ayrı 205 geliştirme testi: 61 entegrasyon + 78 birim + 66 Python. | T-FILE-02 taslağın kalması/tüketilmesi ve T-FILE-12 ad temizleme/ret açık kararlardır. Birim testleri karşılaştırma paydasına eklenmez. |
+| T-FILE-08/10/14/16 [K8] | Etkin taslak ve kota hatalarının düzelmesi; gerçek ClamAV temiz kontrol/EICAR; kontrollü yükleme kesintisi sonrası DB/depo gözlemi. | Kesinti: 5 MiB bildirilen yüklemenin 1 MiB'ından sonra TCP kapatma, beş saniye son gözlem. Süreç çökmesi veya belirsiz commit garantisi değildir. |
+| T-FILE-15 [K9] | Aynı 1 MiB içerikte p95 medyanı eski 90,57 / yeni 42,57 ms; 4.399/4.500 doğrulanan indirme, hata %0. | Tek sentetik hesaba ait 50 ayrı oturum; 50 farklı kişi/hesap değil. Aynı host, sabit sıra, sıcak cache ve örneklenmiş kaynak tepeleri sınırlıdır. Eski tek oturumlu ölçümle doğrudan yüzde karşılaştırılmaz. |
+| WBS-6, #90, uygulama `9b99f11`, 02–03.12 [K10], [K11] | 160 koşu. HTML K8/K9 8/8; browser katalog/50 VU hata %2,49; ders/ödev/not 50 VU p95 >1 sn, katalog sansürlü. HTML K10 5/8, browser 1/8; genel kabul yok. | HTML kabuğu içerik-hazır süresi değildir. Güncel main performans kabulü açıktır; tarihsel değerler yeni revizyona aktarılmaz. |
+| ASG dönüşümü ve kilit takibi [K5], [K6] | Özellik başına Eskide/Yolu/Yenide/Kanıt; süreçler arası kilit doğrulaması ve #74'te silme yolunun protokole katılması. | Teknik benimseme, yüklemede advisory yerine birebir blob FOR UPDATE tarifinin açık ekip kabulü değildir. |
+
+Her karar için aşağıdaki iki tablo birlikte okunur. Aynı D kimliği seçenek/kriter/yaklaşım ile gerekçe, ön koşul, sahip, doğrulama, gerçek kanıt, sınırlılık ve kabul durumunu birleştirir.
+
+| Kimlik / karar konusu | Değerlendirilen seçenekler | Karar kriterleri | Seçilen yaklaşım | Gerekçe |
+| --- | --- | --- | --- | --- |
+| D01 Gereksinim sınıfı | Koru (K), düzelt (D), yeni geliştir (Y). | Eski gözlem, hata kanıtı, kullanıcı ihtiyacı ve kimlik. | WBS-1 sınıf/öncelik ve gereksinim kimliklerini kullan. | Davranış koruma ile iyileştirme başarısını karıştırmamak. |
+| D02 Kapsam | Tüm eklentiler, sınırlı çekirdek veya kademeli sürümler. | İhtiyaç, M/S/C önceliği, bağımlılık ve risk. | Kapsamı ve dışlamaları gerekçesiyle yaz. | Dar örneği tam Moodle eşdeğerliği saymamak. |
+| D03 Davranış değişikliği | Aynen koru, bilinçli sadeleştir, hatayı düzelt, kararı ertele. | Kullanıcı çıktısı, veri kaybı, iş kuralı ve karşılaştırma. | Farkı kaydet; yalnız açık sahip/onay kaydıyla kabul edilmiş sapma yap. | Teknik farkın sessizce gereksinim değişikliğine dönüşmesini önlemek. |
+| D04 PHP/Moodle → C#/.NET | Yerinde iyileştirme, aşamalı değiştirme, bağımsız yeniden geliştirme. | İş kuralı, teknoloji yetkinliği, bakım ve kapsam. | Davranışı referans alarak .NET 10/ASP.NET Core/EF Core/Identity/Blazor ile yeniden uygula. | Sözcüğü sözcüğüne kod çevirisi yerine özellik/kural eşlemesi. |
+| D05 Modüler monolit | Tek katman, modüler monolit, dağıtık servisler. | Modül sahipliği, transaction sınırı, operasyon ve dağıtım maliyeti. | Katmanları ve modül arayüzlerini açık tutan modüler monolit. | Bağımlılıkları görünür ve test edilebilir yapmak. |
+| D06 Rol/yetki | Yalnız oturum, global rol veya kaynak bağlamlı yetenek. | Aktif kayıt, sahiplik, ders bağlamı, en az yetki. | Kimlik doğrulamayı kaynak yetkisinden; okumayı yönetimden ayır. | Giriş yapmak her dersin içeriğini yönetme hakkı değildir. |
+| D07 Transaction/tutarlılık | DB transaction, telafi/temizlik, dağıtık transaction. | Rollback, hata anı, commit belirsizliği, sahipsiz içerik. | İlişkili DB yazımlarını transaction'a al; fiziksel yazı/silmeyi ayrıca gözle. | DB transaction'ı dosya sistemiyle dağıtık ACID sağlamaz. |
+| D08 SHA-1 → SHA-256 | Eski anahtarı taşı, baytı yeniden özetle, iki hash için eşleme tut. | Bayt özdeşliği, depo sözleşmesi, deduplikasyon. | Ekip kararı: dosyayı okuyup SHA-256 üret; eski SHA-1'i hedef hash diye kullanma. | Farklı algoritmaların özetleri doğrudan eşitlenemez. |
+| D09 Dosya yarışlarının kapsamı | Süreç içi kilit, ortak DB protokolü, tekrar/telafi. | Çok süreç, referans ömrü, fiziksel silme zamanı. | Bütün yükleme/silme/bakım yazıcılarını ortak protokole ve sıra testlerine kat. | Yalnız yükleme–temizlik çiftini incelemek silme yolunu kaçırabilir. |
+| D10 Advisory / FOR UPDATE | Yalnız satır; transaction advisory; session advisory + satır. | Satırın henüz bulunmaması, commit sonrası disk aralığı, bağlantı/kilit ömrü. | Yükleme/silmede transaction advisory; temizlikte session advisory + blob FOR UPDATE. | Session kilidi DB commit'i sonrası fiziksel silmeyi de kapsar. |
+| D11 Karşılaştırma | Tarihsel kıyas, eşlenmiş yeni koşu, yardımcı kaynak/birim testi. | Aynı girdi/rol/ayar/kaynak/katman ve yan etkiler. | Ortak çatıyla gerçek iki sistem gözlemini ve kararını kaydet. | Sahte sağlayıcı/geçmiş testi yeni karşılaştırma saymamak. |
+| D12 Performans | HTML, içerik-hazır browser, API/dosya indirme. | Kullanıcı işi, veri eşdeğerliği, oturum ve üretici kapasitesi. | Katmanları ayır; p95/hata/throughput/CPU/RAM ve revizyonu kaydet. | HTML kabuğu ile dolu sayfayı aynı kullanıcı işi saymamak. |
+| D13 YZ/insan denetimi | Otomatik kabul, kaynak/test/insan incelemesi, erteleme. | Doğruluk, güvenlik, bağımsız inceleme, ölçülebilir efor. | YZ taslağını denetle; insan incelemesi ve ekip kararını ayrıca kaydet. | CI başarısı insan kabulü veya doğrulanmış efor değildir. |
+
+| Kimlik | Ön koşullar | Sorumlu rol | Doğrulama yöntemi | Gerçek örnek / kanıt | Sınırlılıklar | Açık karar / kabul durumu |
+| --- | --- | --- | --- | --- | --- | --- |
+| D01 | Sabit eski revizyon ve gözlem. | Analist + modül sahibi. | Her gereksinime senaryo ve beklenen karar türü; eksik gözlem Bekliyor. | FILE-BUG-01/02, T-FILE-10/08 [K1], [K7], [K8]. | Kaynak incelemesi koşu değildir. | K/D/Y çerçevesi mevcut; yeni farkın sınıf değişimi onay ister. |
+| D02 | Analiz/anket ve kapsam kaydı. | Gereksinim sahibi + ekip. | Her dışlama için gerekçe ve etkilenen kabul maddesi. | ASG hatırlatması kapsam dışı; çoklu deneme/grup/eklenti sınırları [K4], [K5]. | Anket önerisi otomatik gereksinim olmaz. | Hatırlatma dışlaması ekip belgesinde; yeni kapsam değişimi ayrı karar. |
+| D03 | Eşdeğer fixture, davranış sahibi. | Gereksinim ve modül sahipleri. | Çıktı/DB/depo farkı; kabul veya düzeltmeye bağlı PR/karar kaydı. | T-FILE-02/12 [K7], [K8]. | HTTP kodunun aynı olması gerekmez; 5xx yokluğu eşdeğerlik değildir. | İki FILE farkı AÇIK. CRS tek kayıt yöntemi sadeleştirmesi ise WBS-4 §0'da onaylı [K4]. |
+| D04 | WBS-1/2 ve kaynak revizyonu. | Mimar + modül sahipleri. | Eski kaynak → yeni uygulama → test zinciri. | ASG dönüşüm kaydı [K2], [K5]. | Dil değişimi tek başına hız/güvenlik nedeni sayılmaz. | Proje yaklaşımı mevcut; başka sistemde teknoloji seçimi yeniden yapılır. |
+| D05 | Katman ve arayüz sözleşmeleri. | Mimar + sağlayıcı/tüketici sahipleri. | Mimari testler ve gerçek sağlayıcı entegrasyonu. | ASG ICourseSectionQuery; PLAN'ın sahte ADV sağlayıcı sınırı [K2], [K4], [K5]. | Aynı süreç/DB fiziksel modül izolasyonu değildir. | Gerçek ADV/aktarım bağımlılıkları açık; sahteyle test üretim entegrasyonu sayılmaz. |
+| D06 | Rol/yetenek matrisi, gerçek oturum. | AUTH/CRS ve ilgili modül sahibi. | Pozitif izin + anonim/başkası/yanlış rol reddi; veri değişmezliği. | course.content.view, T-FILE-01/04/05, CourseFilePolicy [K7], [K12], [K13]. | 404/403/303 farklılığı içerik ve veriyle birlikte yorumlanır. | Tam Moodle yetenek kümesi doğrulandı denmez. |
+| D07 | Açık transaction sınırı, arıza planı. | ASG/FILE + veri sorumlusu. | DB önce/sonra, geçici/kalıcı depo, hash, rollback ve retry. | ASG dosya bağlama; T-FILE-16; disk silme hata yolu [K5], [K6], [K8], [K14]. | Beş saniyede kalıntı görmemek her arızayı kapsamaz. | Ölçülen yol kanıtlı; belirsiz commit/tüm çökme durumları açık. |
+| D08 | Kaynak filedir, şema/kimlik eşlemesi, boş test hedefi. | Aktarım altyapısı ve ASG/GRD/FILE aktarım sahipleri. | Kaynak bayt–eski anahtar–yeniden SHA-256–hedef ilişkisi; sayı/boyut/hash mutabakatı. | WBS-4 §0 kararı ve FILE indirme hash'i [K4], [K7]. | İndirme hash testi gerçek aktarımın kanıtı değildir. | Karar mevcut; gerçek aktarım/mutabakat BEKLİYOR. |
+| D09 | Tüm yazıcı/bakım yolları envanteri. | FILE sahibi + eşzamanlılık inceleyicisi. | Ayrı süreç/bağlantı; iki sıra × başarı/hata/iptal, son bayt/DB kontrolü. | #74 SoftDeleteAsync; FileCrossProcessTests, FileDeleteBlobLockTests [K6], [K14], [K15]. | SemaphoreSlim çok süreç güvenliği kanıtı değildir. | Teknik kullanım var; açık ekip kabulü ayrı kayıttır. |
+| D10 | PostgreSQL ortak içerik anahtarı; tüm yazıcılar aynı protokolde; finally unlock. | FILE sahibi + DB uzmanı + görev kabul sahibi. | Kilit bekleşimi, iptal/hata ve commit sonrası disk kontrolü. | DraftUploadService, FileService, FileMaintenanceService [K6], [K14], [K15]. | Taslak FOR UPDATE blob kilidi değildir; farklı DB semantiği yeniden doğrulanır. | #74 merge teknik benimsenme; görev tarifinin yerine açık kabul bulunmadı. |
+| D11 | İzole DB/depo; sentetik hesap; doğru debug/AV/limit. | Bağımsız karşılaştırma ve ortam sorumluları. | HTTP/kullanıcı çıktısı, DB/depo önce/sonra; Aynı/Düzeldi/Fark/Bekliyor. | 16 karşılaştırma ve ayrı 205 geliştirme testi [K7], [K8]. | CLI/File API tam tarayıcı form kabulü değildir. | Yöntem uygulanmış; T-FILE-02/12 kararı açık. |
+| D12 | Sabit imaj/fixture/kota; setup dışarıda; içerik kontrolü. | Performans ve ortam sorumluları. | Tekrarlar, ham özet/kaynaklar, üretici kapasitesi; sansürlü seriyi koru, gerektiğinde AB/BA. | WBS-6 K8 HTML 8/8, browser %2,49 ve K10 olumsuzluğu; FILE 50 oturum [K9], [K10], [K11]. | Aynı host, sabit sıra, küçük veri ve farklı iş yükü nedenselliği sınırlar. | `9b99f11` ölçümü mevcut; güncel sürüm kabulü AÇIK. |
+| D13 | Bağlam/model/değişiklik/test kaydı, bağımsız reviewer. | Geliştirici + insan reviewer + karar sahibi. | WBS-2 §4.3 alanları, review/karar ve doğrulanabilir süre kaynağı. | 5:19:16 işlem toplamı aktif efor değil; açık PR'larda insan review yok [K2], [K6], [K16]. | Takvim/token/araç süresi aktif efora veya kapsam dağılımına çevrilmez. | Bu bölüm de insan incelemesi bekler; aktif efor ölçülmedi. |
 
 ### 4.2 Kontrol listeleri
 
-_Doldurulacak._
+Bu listeler uygulanabilir **geçiş kriterleridir**, proje genelinde tamamlandı işaretleri değildir. Her kullanımda madde kimliği, gerçek sonuç, tarih/revizyon, kanıt ve kontrol eden kişi kaydedilir. Kanıt yoksa Bekliyor; başarısızlık varsa Fark/açık sorun yazılır. İstisna ancak gerekçe ve karar sahibiyle kapatılır. Aşağıdaki alanlar WBS-2 §6 aşamalarına bağlanır; Seray/Sinem'in adım adlarını veya İrem'in şablonlarını yeniden üretmez.
+
+**Mevcut sistem analizi**
+
+| Madde | Geçiş kriteri | Beklenen kanıt | Sorumlu rol / proje örneği |
+| --- | --- | --- | --- |
+| A01 Kaynak/şema | Kapsamdaki her özellik için eski dosya/fonksiyon ve tablo/anahtar revizyonla eşlenmiş. | Sabit kaynak bağlantısı, şema ve veri sözlüğü. | Analist + veri sorumlusu; ASG dönüşüm eşlemesi [K1], [K5]. |
+| A02 Sınıf/kapsam | Her gereksinimde kimlik, K/D/Y, M/S/C ve kapsam dışı gerekçesi var. | WBS-1 ve izlenebilirlik satırı. | Gereksinim sahibi; FILE-BUG ve ASG dışlamaları [K1], [K4]. |
+| A03 Roller | Her korunan işlemde kaynak bağlamı, izinli ve reddedilen roller belirli. | Rol/yetenek matrisi ve pozitif/negatif test. | AUTH/CRS + modül sahibi [K12], [K13]. |
+| A04 Hata/sınırlar | D olarak işaretlenen her hata için tekrarlanabilir eski gözlem veya açık kaynak-inceleme sınırı var. | Girdi, beklenen/gerçek sonuç, ayar ve revizyon. | Analist/testçi; T-FILE-08/10 [K8]. |
+| A05 Bağımlılık | Her tüketicinin arayüzü, sağlayıcısı, hazır/sahte/açık durumu listeli. | Sözleşme ve bağımlılık kaydı. | Mimar + sağlayıcı sahipleri; PLAN/ADV, aktarım [K2], [K4]. |
+
+**Hedef mimari ve geliştirme**
+
+| Madde | Geçiş kriteri | Beklenen kanıt | Sorumlu rol / proje örneği |
+| --- | --- | --- | --- |
+| G01 İzlenebilirlik | Her kapsam gereksinimi mimari karar, kod ve testle bağlı; eksik halka açık. | Matris, kod/test kimliği ve PR. | Modül sahibi [K3], [K5]. |
+| G02 Sözleşme | İmza, null/hata/yetki ve transaction beklentileri sağlayıcı/tüketicide uyumlu. | Sözleşme kontrolü, gerçek sağlayıcı entegrasyonu. | Arayüz sahipleri; sahte test ayrıca etiketlenir [K2], [K4]. |
+| G03 İnsan/YZ | YZ bağlamı ve değişiklikler kaydedilmiş; bağımsız insan incelemesi/eksikliği açık. | WBS-2 §4.3 kaydı ve gerçek review. | Geliştirici + reviewer; CI insan onayı sayılmaz [K2], [K16]. |
+| G04 Yetki/bütünlük | İzinli kontrol çalışır; yetkisiz işlem veri/içerik sızdırmaz veya değiştirmez. | HTTP ve DB önce/sonra; gerçek oturum. | Güvenlik/modül sahibi [K7], [K12]. |
+| G05 Transaction/yarış | Yazıcı listesi, kilit sırası/ömrü ve fiziksel sınırlar belirli; iki sıra/hata/iptal denenmiş. | Ayrı süreç/bağlantı, rollback/retry ve disk kanıtı. | FILE/DB sahibi; #59/#74 [K6], [K14], [K15]. |
+| G06 Hata/sınır testi | Normal/sınır/hatalı/ret girdileri ayrı; test sınıfı, koşu revizyonu, geçen/kalan/atlanan sayıları var. | Birim/entegrasyon TRX ve hata kaydı; çalıştırılmayan açık. | Geliştirici/testçi; kaynak testi koşu sayılmaz [K6], [K8]. |
+
+**Veri aktarımı — tamamı gerçek aktarımda doğrulanacak, bugün başarılı sayılmıyor**
+
+| Madde | Geçiş kriteri | Kapanışta gerekli kanıt | Sorumlu rol |
+| --- | --- | --- | --- |
+| V01 Araç/şema | IMigrationStep ve bağımlılık sırası uygulanmış; her alan için kaynak/hedef/dönüşüm/null kuralı var. | Araç commit'i, sözleşme ve kaynak–hedef eşleme tablosu. | Seray altyapısı + her modül aktarım sahibi [K4]. |
+| V02 Kimlik/ilişki | Boş, seed kapalı hedefte kimlik kararı uygulanmış; yetim kullanıcı/ders/ödev/teslim/not/dosya ilişkisi yok. | ID eşleme/koruma raporu, FK/ilişki sorguları ve sıfır açıklanamayan yetim. | Veri sorumlusu; ASG/GRD/FILE kısmı Aslı Ceren [K4]. |
+| V03 Parola | Kaynaktaki her hesap/özet biçimi sınıflandırılmış; desteklenmeyen auth eklentileri ayrılmış. | Özetin kendisini paylaşmadan biçim sayımları, ilk giriş/rehash ve ret testleri. | AUTH + kullanıcı aktarım sahibi; tek `$6$` gözlemi evrensel kabul değil [K17]. |
+| V04 Dosya | Her kaynak baytı okunmuş; eski SHA-1 ve hedef SHA-256 kaydı dosyayla ilişkilendirilmiş. | Dosya bazında boyut/hash manifesti; sıfır açıklanamayan eksik/değişen içerik. | FILE aktarım sahibi [K4]. |
+| V05 Mutabakat | Tablo/iş nesnesi sayıları, özetler ve referanslar beklenen sadeleştirmelerle açıklanıyor. | Aktarım öncesi/sonrası sayı ve hash raporu; istisnalar onaylı. | Ortak aktarım ve modül sahipleri. |
+| V06 Tekrar | Aynı girdide tekrar çalıştırma çoğaltmıyor; kesintiden devam tutarlı. | İki koşu ve kesinti/devam raporu, değişmeyen iş anahtarları. | Aktarım aracı sahibi + testçi. |
+| V07 Bilgi kaybı | Taşınmayan/farklı taşınan her alan ve davranış gerekçeli, sahibi/onayı belirli. | Kayıp bilgi/istisna listesi; ör. tek kayıt yöntemi ve modifierid anlam farkı. | Veri/gereksinim sahipleri [K4]. |
+| V08 Geri dönüş/geçiş | Yedek gerçekten geri yüklenmiş; kesme ölçütü, geri dönüş sahibi ve kabul kapısı test edilmiş. | İzole geri yükleme provası, eski–yeni iş akışı kabulü ve ekip imzası. | Geçiş sorumlusu + modül sahipleri; Sinem'in geçiş planıyla uyumlu. |
+
+05.12.2026 taramasında yayımlanmış C# dallarında IMigrationStep uygulaması bulunmadı; WBS-4 §4–5 uygulama/rapor alanları iskelettir [K4]. V01–V08 kapanmış değildir. Altyapı sonradan gelirse önce sözleşme/kimlik etkisi incelenir; bu WBS-7 bölümü aktarım uygulamasına geçiş yetkisi vermez.
+
+**Karşılaştırmalı doğrulama**
+
+| Madde | Geçiş kriteri | Beklenen kanıt | Sorumlu rol / proje örneği |
+| --- | --- | --- | --- |
+| T01 Eşdeğerlik | İki tarafta girdi, rol, veri, limit/debug/AV ve ölçüm katmanı belirtilmiş; dosya fixture sayısı/içeriği doğrulanmış. Sağlık ucunun açılması tek başına fixture kabulü değil. | Ortam/imaj/fixture ve ön koşul kaydı. | Bağımsız testçi + ortam sahibi [K7], [K8]. |
+| T02 Senaryo kapsamı | Normal, sınır, hatalı ve yetkisiz yollar kimliklerle eşlenmiş. | Senaryo listesi; eksik ön koşul Bekliyor. | Testçi; T-FILE-01–16 [K8]. |
+| T03 Sonuç/yan etki | HTTP/kullanıcı sonucu ile gerekli DB ve fiziksel depo önce/sonrası birlikte kayıtlı. | Ret sonrası değişmezlik; silme/temizlik/kalıntı listesi. | Testçi; kota, AV ve kesinti [K8]. |
+| T04 İçerik | İndirilen doğru dosyanın boyutu ve bayt SHA-256'sı doğrulanmış; referanslar açıklanıyor. | Hash/byte sayısı ve yetkili kontrol. | FILE testçisi; T-FILE-03/07/15 [K8], [K9]. |
+| T05 Karar | Aynı/Düzeldi/Fark/Bekliyor gözlemden yeniden hesaplanıyor; farklar onaysız kapanmıyor. | Ortak kayit.json/tablo.md, karar fonksiyonu, açık karar sahibi. | Testçi + gereksinim sahibi; T-FILE-02/12 [K7], [K8]. |
+| T06 Kanıt türü | Tarihsel, yeni koşu, kaynak testi ve geliştirme testleri ayrı; aynı sonuç iki paydada sayılmıyor. | Tarih/revizyon ve açık kapsam; yeniden üretim komutu. | Test/rapor sahibi; 16 karşılaştırma ≠ 205 geliştirme testi [K8]. |
+
+**Kalite ve performans**
+
+| Madde | Geçiş kriteri | Beklenen kanıt | Sorumlu rol / proje örneği |
+| --- | --- | --- | --- |
+| Q01 Revizyon | Uygulama commit'i, imaj kimliği, veri ve kaynak kotaları kaydedilmiş. | Manifest; farklı sürümlerin sonuçları ayrı. | Performans/ortam sahibi; `9b99f11` ve `558a2ff` ayrımı [K9], [K10]. |
+| Q02 Oturum/üretici | Bağımsız oturum sayısı doğrulanmış; hesap sayısı ayrıca yazılmış; üretici kapasitesi ölçülmüş. | Oturum değerleri paylaşılmadan adet kanıtı; CPU/RAM örnekleri. | Performans sahibi; tek hesap/50 ayrı oturum [K9]. |
+| Q03 Metrikler | p95, hata, throughput, CPU/RAM aynı pencere ve bileşen tanımıyla hesaplanmış. | Ham özet, tekrarlar ve hesap betiği; ısınma/setup ayrı. | Performans sahibi; ortalama/tepe ve örnekleme sınırı [K9], [K11]. |
+| Q04 Kullanıcı işi | HTML yanıtı, görünür içerik ve dosya/API süresi ayrı; beklenen içerik doğrulanmış. | HTML ve browser ayrı tablolar; doğru hedef/rol/puan kontrolü. | Performans + arayüz sahibi [K10]. |
+| Q05 Olumsuz sonuç | Timeout, sansür ve başarısız eşikler kaybolmuyor; genel ortalama başarısız senaryoyu örtmüyor. | Browser katalog %2,49 ve K10 olumsuzlukları; geçersiz araç koşusu gerekçeli arşiv. | Performans/rapor sahibi [K10], [K11]. |
+| Q06 Yorum | Bulgular mimari kararla ilişkili; profiling yoksa nedensellik iddiası yok. | WBS-2 bağlantısı, kapsam daralması/aynı host/sıra ve tekrar planı. | Mimar + performans sahibi; güncel sürüm kabulü açık [K2], [K10]. |
+
+**Teslim ve sürdürülebilirlik**
+
+| Madde | Geçiş kriteri | Beklenen kanıt | Sorumlu rol / proje örneği |
+| --- | --- | --- | --- |
+| S01 İzlenebilirlik/dönüşüm | Gereksinim–eski kaynak–yeni kod–test–sonuç bağlantıları var; açık PR main sayılmıyor. | Matris ve özellik bazlı dönüşüm kaydı. | Modül sahibi; ASG #60 [K3], [K5]. |
+| S02 Yeniden üretim | Girdi, ön koşul, araç sürümü, izolasyon, komut ve sınırlılık yazılmış. | README ve temiz izole tekrarda doğrulama; özel veri paylaşılmaz. | Test/ortam sahibi [K7], [K10]. |
+| S03 Kanıt/gizlilik | Manifest hash'leri eşleşiyor; sır/oturum/kişisel veri taranmış; gerekli ham kanıt korunmuş. | Redakte çıktılar ve bütünlük raporu; özel yedek yolu, gerçek sır içermez. | Teslim sahibi + reviewer [K8], [K11]. |
+| S04 Belge/CI/insan | Yerel yollar/bağlantılar ve diff temiz; gerçek CI sonucu ve review durumu ayrı. | Link/diff denetimi, CI URL'si ve insan review; bekleyen CI başarılı yazılmaz. | PR sahibi + reviewer [P59], [P60], [P90], [P94]. |
+| S05 Efor | Aktif eforun tanımı/kaynağı doğrulanabilir; yoksa ölçülmedi, sıfır değil. | WBS-2 §4.3 kaydı; işlem süresi ayrıca etiketli. | Her geliştirici + rapor sahibi [K16]. |
+| S06 Açık kararlar | Her fark/bağımlılıkta sahip, kapanış kanıtı ve kabul/erteleme gerekçesi var. | T-FILE-02/12 kararı, advisory kabulü, V01–V08 açık listesi. | Gereksinim/ekip karar sahipleri; teknik test insan onayı değildir. |
 
 ### 4.3 Aktarılabilirlik
 
-_Doldurulacak._
+Bu sınıflandırma kanıta dayalı bir yöntem önerisidir; başka eski sistemlerde denenmiş başarı oranı veya otomatik dönüşüm garantisi değildir. “Doğrudan” süreç ilkesinin taşınmasını ifade eder, proje değerlerinin/teknoloji seçiminin kopyalanmasını değil.
+
+**A — Doğrudan aktarılabilecek genel yöntemler**
+
+| Unsur / düzey | Gerekli uyarlama | Ön koşul | Risk | Ek doğrulama | Gerçek proje örneği |
+| --- | --- | --- | --- | --- | --- |
+| Gereksinim izlenebilirliği / A | Yeni alanın kimlik ve öncelik sözlüğü. | Analiz sahibi, sürüm kontrolü. | Eksik satırın tamamlandı sanılması. | Her kapsam kimliğinin kaynak/kod/test bağı; eksiklerin açık listesi. | WBS-1 ve matris [K1], [K3]. |
+| Özellik bazlı dönüşüm / A | Alan diline göre özellik adları. | Sabit eski/yeni kaynaklar. | Kaynak yorumu gerçek koşu sanılabilir. | Eskide/Yolu/Yenide/Kanıt zinciri ve kanıt türü. | Açık ASG kaydı ve mevcut şablon; şablon yeniden üretilmez [K5], [K18]. |
+| İzole karşılaştırma / A | Yeni sistemin fixture/çalıştırma adaptörü. | Ayrı DB/depo, sentetik veri. | Paylaşılan veriye yazma veya eşdeğer olmayan başlangıç. | Pozitif kontrol, önce/sonra ve geri alma/izolasyon denetimi. | FILE laboratuvarı [K7], [K8]. |
+| Açık kabul ve fark kaydı / A | Alanın başarı/hata ölçütleri. | Gereksinim/karar sahibi. | HTTP eşitliği veya tek toplamla yanlış kabul. | Aynı/Düzeldi/Fark/Bekliyor ve karar gerekçesi. | T-FILE-02/12 açık farkları [K8]. |
+| Revizyonla etiketli ölçüm / A | Yeni araç/imaj/veri manifesti. | Tekrarlanabilir build ve korunmuş ham kayıt. | Eski sonucu yeni sürüme atfetme. | Commit–imaj–koşu bağı, ayrı kampanya çıktısı. | WBS-6 `9b99f11`, FILE `558a2ff` [K9], [K10]. |
+| İnsan denetimi / A | Bağımsız reviewer ve karar akışı. | Yetkili insan/alan uzmanı. | CI veya YZ öz denetiminin insan onayı sayılması. | Gerçek review ve karar kaydı. | Dört açık PR'da review eksikliği; efor ayrımı [K16]. |
+| Kanıt bütünlüğü / A | Saklama, redaksiyon ve erişim politikası. | Hash manifesti ve güvenli özel alan. | Sır sızıntısı veya silinen başarısız koşular. | Hash yeniden hesabı, gizlilik ve kayıp dosya kontrolü. | FILE manifesti ve WBS-6 ham veri/redaksiyon denetimi [K8], [K11]. |
+
+**B — Hedef sisteme uyarlanarak aktarılabilecek yöntemler**
+
+| Unsur / düzey | Gerekli uyarlama | Ön koşul | Risk | Ek doğrulama | Gerçek proje örneği |
+| --- | --- | --- | --- | --- | --- |
+| Modüler sınırlar / B | Alan modülleri, arayüzler, dağıtım modeli. | Bağımlılık ve transaction haritası. | Yanlış servis ayrımı veya aynı DB'de gizli bağımlılık. | Mimari test ve gerçek sağlayıcı entegrasyonu. | ASG/CRS arayüzleri, PLAN/ADV sınırı [K2], [K4], [K5]. |
+| Transaction + telafi / B | DB/depo/mesajlaşma arıza modeli. | Açık commit ve fiziksel sınır. | Çift yazma, sahipsiz dosya, belirsiz commit. | Kesinti/rollback/retry ve fiziksel tarama; gerekli ek crash testleri. | FILE T-FILE-16'nın sınırlı gözlemi [K8], [K14]. |
+| İçerik adresleme / B | Hash algoritması, anahtar eşlemesi, dedup ve kota kuralları. | Kaynak baytlara erişim ve veri sözleşmesi. | Algoritma farkını içerik farkı sanma; referans kaybı. | Bayt/hash/sayı/ilişki mutabakatı. | SHA-1→SHA-256 kararı, gerçek aktarım açık [K4]. |
+| Yük/kalite değerlendirme / B | Gerçek kullanıcı işi, eşikler, araç, veri ve üretici kapasitesi. | Temsil gücü olan veri ve eşdeğer ortam. | Üretici darboğazı veya HTML kabuğuyla yanıltıcı hızlanma. | İçerik-hazır ölçüm, ayrı metrikler ve kalibre tekrarlar. | WBS-6 olumsuz browser/K10 sonuçları; FILE oturum ayrımı [K9], [K10]. |
+
+**C — Sistem/teknolojiye özgü, yeniden doğrulanacak unsurlar**
+
+| Unsur / düzey | Gerekli uyarlama | Ön koşul | Risk | Ek doğrulama | Gerçek proje örneği |
+| --- | --- | --- | --- | --- | --- |
+| Moodle context/filearea / C | Hedef nesne sahipliği, dosya alanı ve erişim bağı. | Kaynak bağlam şeması ve hedef politikalar. | Yanlış nesne/başka kullanıcı erişimi. | İzinli/anonim/başkası/yanlış rol matrisi. | T-FILE-01/04/05, CourseFilePolicy [K8], [K13]. |
+| Taslak/cron/trash / C | Zaman, son etkinlik, retention ve kalıcılaştırma semantiği. | Gerçek zaman ve cron davranışı. | Aktif taslağın silinmesi veya beklenmeyen kalıntı. | Genç/eski/aktif taslak, son referans ve süre öncesi/sonrası. | T-FILE-02/07/08 [K8]. |
+| Rol/yetenek sistemi / C | Alan rolü ile kaynak yeteneği eşlemesi. | İş sahibi onayı ve aktif kayıt tanımı. | Fazla yetki veya geçerli kullanıcının reddi. | Pozitif/negatif kaynak yetki testleri. | course.content.view ve yönetim/okuma ayrımı [K12], [K13]. |
+| Parola/auth biçimleri / C | Algoritma, doğrulama eklentileri ve ilk giriş politikası. | Gerçek kaynak biçim envanteri. | Desteklenmeyen hesap veya yanlış rehash. | Biçim başına kontrollü giriş/ret/rehash; sırlar rapora alınmaz. | `$6$` tanıyan hasher; tüm kurulumlara genellenmez [K17]. |
+| SHA-1 filedir düzeni / C | Fiziksel yol, çöp alanı, referans ve dizin sözleşmesi. | Kaynak dataroot kopyası ve erişim. | Hash'i yeniden üretmeden eski dosya yolunu hedefe kopyalama. | Eski yolu baytla eşleştir; hedef SHA-256 ve referansları doğrula. | WBS-4 dosya kararı; gerçek import bekliyor [K4]. |
+| Eklenti kapsamı / C | Kuruluma özgü auth/submission/grade eklentileri. | Kullanılan eklentilerin envanteri. | Çekirdek örneğini bütün kurulum sanma. | Eklenti başına kapsam/kural/test veya gerekçeli dışlama. | ASG çoklu deneme/grup ve auth eklenti sınırları [K5], [K12]. |
+| PostgreSQL advisory/FOR UPDATE / C | Hedef DB izolasyon, kilit anahtarı, transaction/session ve bağlantı ömrü. | DB uzmanı ve bütün yazıcıların ortak protokolü. | Deadlock, erken bırakma veya commit sonrası disk yarışı. | Ayrı süreç/bağlantı, hata/iptal ve kilit sırası testleri. | Yükleme transaction, temizlik session+satır, silme transaction kilidi [K6], [K14], [K15]. |
+
+**Açık bağımlılıklar ve kapanış kanıtı**
+
+| Açık madde | Bugünkü durum | Kapanışta gereken kanıt | Sahip / geçiş etkisi |
+| --- | --- | --- | --- |
+| Gerçek aktarım aracı | IMigrationStep/kullanıcı-ders-kayıt import uygulaması yayımlanmış kodda bulunmadı. | Arayüz ve araç commit'i, bağımlılık sırası, gerçek test koşusu. | Seray; V01 kapanmadan bütünleşik import kabulü yok. |
+| Kimlik/ilişki mutabakatı | Karar var, gerçek aktarım raporu yok. | Korunan/eşlenen ID listesi ve ilişki sorguları. | Seray + modül aktarım sahipleri; V02. |
+| Dosya sayısı/hash mutabakatı | HTTP indirme kanıtı var; gerçek import kanıtı yok. | Dosya bazlı kaynak/yeniden hash/hedef manifesti ve sayım. | Aslı Ceren, ortak araç sonrası; V04/V05. |
+| Tekrar çalıştırma | Tasarlanacak/doğrulanacak. | İkinci koşu, kesinti/devam ve çoğalmama kanıtı. | Araç/modül sahipleri; V06. |
+| Bilgi kaybı | Bazı sadeleştirme kararları belgeli; gerçek kayıp raporu yok. | Alan/nesne bazlı kayıp ve istisna raporu, iş sahibi kabulü. | Veri/gereksinim sahipleri; V07. |
+| Geri dönüş | Başarılı gerçek geçiş/geri yükleme iddiası yok. | Yedekten izole geri yükleme ve tutarlılık provası. | Geçiş sorumlusu; V08. |
+| Geçiş kabulü | Seray/Sinem adım eşlemesi ve gerçek geçiş sonucu açık. | Ortak süreç/kapı eşlemesi, import ve uçtan uca kabul/onay. | Seray/Sinem + ekip; bu bölüm onların geçiş planını yazmaz. |
+| Davranış ve kilit kabulü | T-FILE-02/12 ile advisory teknik tarif kabulü açık. | Gereksinim sahibi kararı ve gerekiyorsa doğrulanmış düzeltme. | İlgili modül/ekip karar sahipleri; teknik test tek başına kapatmaz. |
+| Güncel performans | Eski revizyonda ölçüm paketi var. | Güncel imaj/fixture, üretici kalibrasyonu ve ayrı eşlenmiş kampanya. | Performans/ortam sahibi; WBS-6 kapsamı bu tur uygulanmaz. |
+
+**YZ kullanım kaydı — bu bölüm:** Araç/model Codex, gpt-6.1-sol. Adımlar: güncel kod/PR/belge okuma, karar ve kontrol listesi taslağı, kanıt türü/sınırı denetimi, aktarılabilirlik sınıflandırması ve belge kontrolü. Bağlam: WBS-1/2/3/4–7, açık #59/#60/#90/#94 sabit kaynakları, FILE kilit ve parola kodu, izlenebilirlik/YZ kayıtları. İnsan kararı: kullanıcı yalnız §4 uygulamasını onayladı; diğer sahiplerin işleri ve WBS-4/arayüz kapsamı alınmadı. İnsan incelemesi: bu taslak incelemeye sunulacak, bağımsız kabul yapılmış sayılmadı. Aktif YZ/insan eforu ölçülmedi; araç/işlem/test süreleri efora çevrilmedi. Bu belge turunda ürün testi/yük ölçümü yeniden yapılmaz; önceki sonuçlar yalnız kendi revizyonlarıyla kullanılır. Kontrol yöntemi: §4 dışı içerik eşitliği, kaynak dosyası/commit ve bağlantı kontrolü, sayısal iddia–JSON eşlemesi, `git diff --check`.
+
+**Çalışma sırasındaki güncelleme:** #95 ile Seray'ın WBS-3 altyapı efor satırı main'e alındı; belge tabanı `a07209a` olarak güncellendi. Bu kayıt Seray'ın oturum alt sınırıdır; Aslı Ceren'in aktif eforuna veya tamamlanmış veri aktarımına dönüştürülmez. WBS-7'nin diğer sahip bölümleri değişmedi.
+
+**Teslim öncesi #96 etkisi:** Main `dff5292` ile gelen [SeedScannerWait](../src/Moodle.Infrastructure/Files/SeedScannerWait.cs), tarayıcı hazır olmadığında örnek dosya yüklemesini sınırlı süre tekrarlar; süre dolunca dosyaları uyarıyla atlayıp uygulamayı açabilir. Bu, gerçek import aracı değildir. Karşılaştırma ve güncel performans kampanyasında AV hazırlığı ile beklenen dosya sayısı/içeriği ayrıca doğrulanmalıdır (T01, Q01). Eski `558a2ff`/`9b99f11` sonuçları bu yeni sürüme atfedilmez. [PR #96](https://github.com/fzzehra/moodle-modernization/pull/96) dışında bu teslimde ürün kodu/testi değiştirilmedi veya yeniden çalıştırılmadı.
+
+**Kanıt dizini:** Main'deki göreli kaynaklar bu bölümün `dff5292` inceleme tabanına aittir. Açık PR dosyaları aşağıda sabit commit ile bağlanır; çalışma tabanına birleştirilmemiştir. PR durumları değişebileceğinden teslim anında yeniden kontrol edilir.
+
+[K1]: WBS-1-analiz.md
+[K2]: WBS-2-tasarim.md
+[K3]: izlenebilirlik.md
+[K4]: WBS-4-yeni-islevler-aktarim.md
+[K5]: https://github.com/fzzehra/moodle-modernization/blob/199b871f5da0701fe7d96ff77dc7c544927f3047/docs/donusum/ASG.md
+[K6]: https://github.com/fzzehra/moodle-modernization/blob/768ed440d82606627788fb07cbaa16c5451ead36/docs/asg-file-wbs3/WBS3-FINAL-FOLLOWUP.md
+[K7]: https://github.com/fzzehra/moodle-modernization/blob/face188bf6f823de4b1aea24231352ead4a5f79d/docs/WBS-5-karsilastirmali-test.md
+[K8]: https://github.com/fzzehra/moodle-modernization/tree/face188bf6f823de4b1aea24231352ead4a5f79d/ortam/testler/karsilastirma/evidence
+[K9]: https://github.com/fzzehra/moodle-modernization/blob/face188bf6f823de4b1aea24231352ead4a5f79d/ortam/testler/karsilastirma/evidence/t-file-15/comparison.json
+[K10]: https://github.com/fzzehra/moodle-modernization/blob/fb5cec940723fca2b5cb056ca518ed567c5f3a06/docs/WBS-6-performans-asli-ceren.md
+[K11]: https://github.com/fzzehra/moodle-modernization/blob/fb5cec940723fca2b5cb056ca518ed567c5f3a06/ortam/testler/wbs6/evidence/verification.json
+[K12]: ../src/Moodle.Application/Auth/CapabilityRules.cs
+[K13]: ../src/Moodle.Infrastructure/Files/CourseFilePolicy.cs
+[K14]: ../src/Moodle.Infrastructure/Files/FileMaintenanceService.cs
+[K15]: ../src/Moodle.Infrastructure/Files/FileService.cs
+[K16]: asg-wbs3/YZ-SURE-DEGERLENDIRMESI.md
+[K17]: ../src/Moodle.Infrastructure/Auth/MoodleLegacyPasswordHasher.cs
+[K18]: donusum/_sablon.md
+[P59]: https://github.com/fzzehra/moodle-modernization/pull/59
+[P60]: https://github.com/fzzehra/moodle-modernization/pull/60
+[P90]: https://github.com/fzzehra/moodle-modernization/pull/90
+[P94]: https://github.com/fzzehra/moodle-modernization/pull/94
 
 ## 5. Nihai proje raporu (Fatma Zehra)
 

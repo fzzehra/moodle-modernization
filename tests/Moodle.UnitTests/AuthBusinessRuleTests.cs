@@ -5,24 +5,61 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moodle.Application.Abstractions;
 using Moodle.Application.Auth;
 using Moodle.Domain.Auth;
+using Moodle.Infrastructure;
 using Moodle.Infrastructure.Auth;
 
 namespace Moodle.UnitTests;
 
 /// <summary>
-/// YZ destekli (Claude Code): WBS-1 §4.1.4 AUTH iş kuralları AUTH-BR-04, 05, 10, 13 ve 14'ün üretim
+/// YZ destekli (Claude Code): WBS-1 §4.1.4 AUTH iş kuralları AUTH-BR-02, 03, 04, 05, 10, 13 ve 14'ün üretim
 /// kodundaki karşılıkları (WBS-1 §9.4 izlenebilirlik eksiği). Veritabanı bağlantısı açılmaz:
 /// <see cref="AuthService"/> güvenlik olaylarını EF Core değişiklik izleyicisinden okunur,
-/// Identity yöneticileri test ikizleridir. Gerçek oturum çerezi ve PostgreSQL yazımı
+/// Identity yöneticileri test ikizleridir. Gerçek oturum çerezi ve PostgreSQL yazımı <c>AuthSecurityEventPostgresTests</c> ve
 /// <c>AuthEndpointTests</c> (entegrasyon) kapsamındadır.
 /// </summary>
 public sealed class AuthBusinessRuleTests
 {
     private static readonly DateTimeOffset Now = new(2026, 12, 5, 10, 0, 0, TimeSpan.Zero);
+
+    // ---------------------------------------------------------------- AUTH-BR-02
+
+    [Theory]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    public async Task AUTH_BR_02_Suspended_or_deleted_user_with_an_open_session_gets_no_capability(bool suspended, bool deleted)
+    {
+        // Hesap oturum açıkken askıya alınsa veya silinse de ders rolü yetki vermez.
+        var policy = PolicyFor(new AppUser { Id = 9, UserName = "ogrenci1", Suspended = suspended, Deleted = deleted }, [],
+            new Enrolments { [(9, 2)] = CapabilityRules.EditingTeacher });
+
+        Assert.False(await policy.HasCapabilityAsync(9, "course.update", ContextRef.ForCourse(2)));
+        Assert.False(await policy.HasCapabilityAsync(9, "grade.view", ContextRef.ForCourse(2)));
+    }
+
+    // ---------------------------------------------------------------- AUTH-BR-03
+
+    [Fact]
+    public void AUTH_BR_03_Account_lockout_is_enabled_with_the_configured_threshold()
+    {
+        var configuration = new ConfigurationBuilder().Build();
+        var services = new ServiceCollection()
+            .AddLogging()
+            .AddSingleton<IConfiguration>(configuration);
+        services.AddInfrastructure();
+        using var provider = services.BuildServiceProvider();
+
+        var lockout = provider.GetRequiredService<Microsoft.Extensions.Options.IOptions<IdentityOptions>>().Value.Lockout;
+
+        Assert.True(lockout.AllowedForNewUsers);
+        Assert.Equal(5, lockout.MaxFailedAccessAttempts);
+        Assert.Equal(TimeSpan.FromMinutes(5), lockout.DefaultLockoutTimeSpan);
+    }
 
     // ---------------------------------------------------------------- AUTH-BR-04
 

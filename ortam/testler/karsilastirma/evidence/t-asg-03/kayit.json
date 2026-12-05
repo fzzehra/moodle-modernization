@@ -1,0 +1,89 @@
+{
+ "ortam": {
+  "zaman_utc": "2026-12-05T19:01:32+00:00",
+  "moodle": {
+   "url": "http://localhost:8000",
+   "revizyon": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+   "debug": {
+    "m_config": "debug=0 debugdisplay=0",
+    "config_php": "$CFG->debug = (E_ALL); // DEBUG_DEVELOPER | $CFG->debugdisplay = 1;",
+    "geçerli": "config.php"
+   }
+  },
+  "yeni": {
+   "url": "http://localhost:8080",
+   "depo_head": "558a2ff0b6f8bcd0d652b36177fa0bc4fd9edb35",
+   "çalışma_ağacı": "kirli",
+   "imaj": "sha256:b3fe6b5840083299d07ceda405992c655881f83be2eaf457668f187431b0d40a",
+   "imaj_oluşturulma": "2026-12-05T18:45:52.800527837Z",
+   "imaj_kaynağı": "imaj bu koşuda HEAD'den derlendi (beyan)"
+  }
+ },
+ "senaryolar": [
+  {
+   "kimlik": "T-ASG-03",
+   "gereksinim": "ASG-FR-03",
+   "sınıf": "K",
+   "başlangıç": "Ortak örnek veri; SENG101 Ödev 1'e 6 öğrenci teslim etti, 4'ü etmedi. `ogretmen1` teslim listesini açar.",
+   "beklenen": "Liste teslim eden ve teslim etmeyen öğrencileri doğru sayıda ayırt eder.",
+   "moodle": [
+    {
+     "senaryo": "T-ASG-03",
+     "sistem": "moodle",
+     "tür": "okuma",
+     "kullanıcı": "ogretmen1",
+     "işlem": "GET /mod/assign/view.php?id=1&action=grading",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/mod/assign/view.php?id=1&action=grading",
+     "mesaj": "10 öğrenci satırı: 6 teslim etti, 4 teslim etmedi",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "toplam": 10,
+      "teslim": 6,
+      "teslimsiz": 4,
+      "diğer_durum": 0
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T19:01:32+00:00"
+    }
+   ],
+   "yeni": [
+    {
+     "senaryo": "T-ASG-03",
+     "sistem": "yeni",
+     "tür": "okuma",
+     "kullanıcı": "ogretmen1",
+     "işlem": "GET /api/v1/assignments/1/submissions?limit=4 (3 sayfa)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/api/v1/assignments/1/submissions",
+     "mesaj": "10 satır (10 aktif öğrenci kaydı): 6 submitted, 4 notSubmitted, 0 diğer",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "toplam": 10,
+      "beklenen_toplam": 10,
+      "teslim": 6,
+      "teslimsiz": 4,
+      "diğer_durum": 0,
+      "yinelenen": false
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T19:01:32+00:00"
+    }
+   ],
+   "notlar": [],
+   "durum": "Aynı",
+   "açıklama": "İki sistem de 10 öğrenciyi 6 teslim etti / 4 teslim etmedi olarak ayırt etti.",
+   "beklenen_durum": "Aynı"
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+NAME                  IMAGE                  COMMAND                  SERVICE     CREATED          STATUS                             PORTS
+wbs6k18-clamav-1      clamav/clamav:stable   "/init"                  clamav      24 seconds ago   Up 22 seconds (health: starting)   3310/tcp, 7357/tcp
+wbs6k18-modern-1      wbs6k18-modern         "dotnet Moodle.Api.d…"   modern      24 seconds ago   Up 11 seconds                      127.0.0.1:8080->8080/tcp
+wbs6k18-modern-db-1   postgres:17            "docker-entrypoint.s…"   modern-db   24 seconds ago   Up 22 seconds (healthy)            127.0.0.1:55432->5432/tcp

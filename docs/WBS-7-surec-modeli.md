@@ -11,12 +11,30 @@ Her süreç adımı aynı tabloyla tanımlanır:
 
 ## 1. Süreç modeli: ilk dört adım (Seray)
 
-Kapsam seçimi, mevcut sistem analizi, hedef mimari, YZ destekli geliştirme.
+İlk dört adım, eski sistemi anlamaktan yeni kodun yazılmasına kadar olan kısmı kapsar. Adımlar [WBS-2 §6.2](WBS-2-tasarim.md)'deki aşamalara dayanır. Bir farkla: kapsam seçimi ayrı bir adım olarak öne alındı ve WBS-2'deki "geliştirme planlaması" aşaması bu adımla hedef mimari adımının içine dağıtıldı. Adımlar sıralıdır; ama bir adımda bulunan hata önceki adıma geri dönülerek düzeltilir (ör. WBS-3'te bulunan bir tasarım sapması WBS-2'ye ve izlenebilirliğe işlenir).
 
 | Adım | Girdi | Faaliyet | Sorumlu | Çıktı | Geçiş kriteri |
 | --- | --- | --- | --- | --- | --- |
+| 1. Kapsam seçimi | Eski sistemin kaynak kodu ve çalışan kurulumu; kullanıcı ihtiyaçları (anket); hocanın iş paketi tanımı | Modernize edilecek alt fonksiyonları seçmek, modüller arası bağımlılık haritasını çıkarmak, sürümleri ana akışa göre sıralamak (önce en küçük çalışan akış), kapsam dışı bırakılanları gerekçesiyle yazmak | Proje yöneticisi; kararı tüm ekip verir | Seçilen modüller listesi, bağımlılık haritası, sürüm planı, karar kaydı | Her seçilen modülün bir sahibi var; bağımlılık haritasında döngü yok; ilk sürüm tek başına çalışan bir akış oluşturuyor; kararlar ekipçe onaylandı |
+| 2. Mevcut sistem analizi | Adım 1'in kapsamı; eski sistemin kaynak kodu (sabit bir revizyon), veritabanı şeması ve test ortamı | Her modül için davranışı kaynak koddan çıkarmak; gereksinimleri yazmak ve sınıflandırmak (K korunacak / D düzeltilecek / Y yeni; M/S/C öncelik); her gereksinim için eski sistemde test senaryosu çalıştırmak; bulunan hataları kanıtla kaydetmek; başlangıç ölçümlerini almak (performans, güvenlik) | Modül sahibi (analiz); başka bir ekip üyesi (doğrulama) | Gereksinim listesi (SRS), eski sistem test sonuçları, doğrulanmış hata listesi (BUG), başlangıç ölçümleri | Her gereksinimin eski kod referansı (dosya:satır) ve bir test senaryosu var; her BUG eski sistemde yeniden üretildi; YZ'nin ürettiği her teknik iddia kaynak kodla veya testle doğrulandı |
+| 3. Hedef mimari | Adım 2'nin gereksinimleri ve ölçümleri; ekibin teknoloji bilgisi | Hedef dil ve teknolojiyi aday karşılaştırmasıyla seçmek; mimari biçimi seçmek; katmanları, modül sınırlarını ve modüller arası arayüzleri tanımlamak; her modülün veri modelini ve API sözleşmesini yazmak; eski veriden yeniye aktarım ilkelerini belirlemek; gereksinimleri tasarım bileşenleriyle eşlemek; görevleri ve kabul kriterlerini dağıtmak | Mimari: teknoloji sorumlusu; modül tasarımları: modül sahipleri | Teknoloji seçimi ve gerekçesi, mimari ve dağıtım diyagramı, modül arayüzleri, veri modeli, API sözleşmeleri, izlenebilirlik matrisinin ilk sütunları, görev dağılımı | Her M gereksinimi en az bir tasarım bileşenine eşlendi; modüller birbirine yalnızca arayüzle bağlanıyor; açık noktalar listelendi ve sahibi belli; ekip incelemesinden geçti |
+| 4. YZ destekli geliştirme | Adım 3'ün tasarımı ve görevleri; ilgili gereksinimler ve eski kod referansları | Önce ortak iskeleti (proje yapısı, CI, hata biçimi, mimari testi, tohum verisi) kurmak; her görevi ayrı branch'te YZ ile geliştirmek: YZ'ye gereksinimi, tasarımı ve eski kod parçasını bağlam olarak vermek; çıktıyı okuyup düzeltmek; birim ve entegrasyon testlerini yazmak; YZ kaydını tutmak; PR açıp başka bir ekip üyesine inceletmek | Görev sahibi (geliştirme); döngüsel sıradaki ekip üyesi (inceleme) | İncelenmiş ve birleştirilmiş kod, testler, izlenebilirlik matrisinde "Yeni kod" ve "Test" sütunları, YZ kaydı (model, bağlam, düzeltmeler, süre) | CI'daki tüm testler ve güvenlik taraması geçti; en az bir inceleme onayı var; izlenebilirlik ve YZ kaydı güncellendi; tasarımdan sapma varsa gerekçesiyle yazıldı |
 
-_Açıklamalar ve projedeki örnekler: doldurulacak._
+### 1.1 Projedeki uygulama
+
+| Adım | Bu projede | Kanıt |
+| --- | --- | --- |
+| 1. Kapsam seçimi | Moodle 5.3.1'den AUTH, CRS, ASG, GRD ve FILE seçildi; ADV ve PLAN yeni modül olarak eklendi. Sıralama "giriş → derse kayıt → ödev teslimi → not". 1. sürüm yalnızca M gereksinimleri ve metin teslimi; FILE 2. sürümde (K-03, K-04) | [WBS-1 §9.1–9.3](WBS-1-analiz.md) |
+| 2. Mevcut sistem analizi | Revizyon `cfe123f2` sabitlendi; moodle-docker ile yerel kurulum ve ortak örnek veri. Örnek: FILE analizinde 4 hata adayı bulundu, T-FILE-01–16 eski sistemde çalıştırıldı, FILE-BUG-01/02/03 doğrulandı, T-FILE-15'te p95 = 20,4 sn ölçüldü | [WBS-1 §4](WBS-1-analiz.md), [§8](WBS-1-analiz.md), [WBS-1 §4.6](WBS-1-analiz.md) |
+| 3. Hedef mimari | C# / .NET 10, Blazor, EF Core, PostgreSQL 17 seçildi (K-01); modüler monolit ve ayrı veritabanı (K-02); modüller `IAccessPolicy`, `IEnrolmentQuery`, `IFileService` gibi arayüzlerle bağlandı; her modülün API'si ve veri modeli yazıldı | [WBS-2 §1–3](WBS-2-tasarim.md), [izlenebilirlik](izlenebilirlik.md) |
+| 4. YZ destekli geliştirme | Önce iskelet, CI, CodeQL ve mimari testi; sonra modüller iki sürümde. Her iş ayrı branch ve PR ile geldi, korumalı main'e inceleme sonrası birleşti. Örnek: FILE altyapısı PR #27, #35, #39; birden çok süreçte aynı içeriğin yazılmasındaki eşzamanlılık sorunu #39'da teşhis edilip testle düzeltildi | [WBS-3](WBS-3-gelistirme.md), [YZ kaydı](yz-kaydi-seray.md) |
+
+### 1.2 Başka bir projede uygularken dikkat
+
+- **Kapsam seçimi:** Bağımlılık haritası çıkarılmadan sürüm planı yapılmamalı. Bu projede ASG'nin dosya teslimi FILE'a bağlı olduğu için ya ikisi aynı sürüme alınmalı ya da teslim metinle sınırlanmalıydı; ikinci yol seçildi.
+- **Analiz:** YZ eski kodu hızlı açıklar ama satır numaralarında ve kenar durumlarda yanılabilir. Her iddia eski sistemde bir testle doğrulanmadan gereksinime dönüşmemeli.
+- **Hedef mimari:** Modüller arası sözleşmeler (arayüzler) kodlamadan önce yazılırsa herkes sahte gerçeklemeyle paralel çalışabilir. Bu projede ASG, FILE hazır olmadan `FakeFileService` ile geliştirilebildi.
+- **Geliştirme:** Tek süreçte doğru çalışan kod, çok süreçli ortamda bozulabilir (#39). Eşzamanlılık ve veri bütünlüğü için gerçek veritabanıyla entegrasyon testi şart.
 
 ## 2. Süreç modeli: son dört adım ve geçiş planı (Sinem)
 
@@ -43,9 +61,9 @@ _Doldurulacak._
 
 ### 4.1 Karar listeleri
 
-**İnceleme tarihi:** 05.12.2026. **Main tabanı:** `dff5292180a27c265235d21179c13bb68894d825`. Bu bölüm WBS-2 §6 süreç taslağına karar ve kontrol kapıları ekler; diğer sahiplerin süreç adımlarını veya şablonlarını yeniden tanımlamaz.
+**İnceleme tarihi:** 05.12.2026. **Main tabanı:** `122643fd4220bfe6c04d8c6b944709df61e75f1c`. Bu bölüm WBS-2 §6 süreç taslağına karar ve kontrol kapıları ekler; diğer sahiplerin süreç adımlarını veya şablonlarını yeniden tanımlamaz.
 
-**Süreç uyumu:** WBS-2 §6.2 altı aşama tanımlar: mevcut sistem analizi, hedef tasarım, planlama, geliştirme, test/doğrulama, aktarım/geçiş/değerlendirme [K2]. WBS-7 §1–2 ise ilk ve son dört adımın sahipliğini ayırır; adlar henüz doldurulmamıştır. Altı aşamanın sekiz adımlık iş bölümüne nihai eşlemesi Seray/Sinem tarafından belirlenmelidir. Buradaki kontrol alanları bu eşlemeyi peşinen değiştirmez. §3 şablonları İrem'in, §5 nihai raporu Fatma Zehra'nın sorumluluğundadır.
+**Süreç uyumu:** WBS-2 §6.2 altı aşama tanımlar: mevcut sistem analizi, hedef tasarım, planlama, geliştirme, test/doğrulama, aktarım/geçiş/değerlendirme [K2]. Seray'ın #98 ile doldurduğu §1'de ilk dört adım artık Kapsam seçimi → Mevcut sistem analizi → Hedef mimari → YZ destekli geliştirmedir. §1'e göre kapsam ayrı öne alınmış, WBS-2 geliştirme planlaması kapsam ve hedef mimariye dağıtılmıştır. D02 kapsam adımını, A kontrolleri analizi, G kontrolleri mimari/geliştirmeyi destekler; yeni bir süreç sırası dayatmaz. Sinem'in §2 son dört adımı henüz doldurulmadığından bütün sekiz adımın nihai eşlemesi tamamlanmış sayılmaz. §3 şablonları İrem'in, §5 nihai raporu Fatma Zehra'nın sorumluluğundadır.
 
 **Kanıt ve karar ayrımı:** Kaynak testinin bulunması, çalıştırılmış test, insan incelemesi ve ekip kabulü ayrı kanıtlardır. Aşağıdaki seçenekler başka projelerde sorulacak karar sorularıdır; hepsinin bu projede geçmişte ekipçe tartışıldığı iddia edilmez. Genellemeler başka sistemlerde deneysel doğrulama değildir.
 
@@ -219,11 +237,13 @@ Bu sınıflandırma kanıta dayalı bir yöntem önerisidir; başka eski sisteml
 
 **YZ kullanım kaydı — bu bölüm:** Araç/model Codex, gpt-6.1-sol. Adımlar: güncel kod/PR/belge okuma, karar ve kontrol listesi taslağı, kanıt türü/sınırı denetimi, aktarılabilirlik sınıflandırması ve belge kontrolü. Bağlam: WBS-1/2/3/4–7, açık #59/#60/#90/#94 sabit kaynakları, FILE kilit ve parola kodu, izlenebilirlik/YZ kayıtları. İnsan kararı: kullanıcı yalnız §4 uygulamasını onayladı; diğer sahiplerin işleri ve WBS-4/arayüz kapsamı alınmadı. İnsan incelemesi: bu taslak incelemeye sunulacak, bağımsız kabul yapılmış sayılmadı. Aktif YZ/insan eforu ölçülmedi; araç/işlem/test süreleri efora çevrilmedi. Bu belge turunda ürün testi/yük ölçümü yeniden yapılmaz; önceki sonuçlar yalnız kendi revizyonlarıyla kullanılır. Kontrol yöntemi: §4 dışı içerik eşitliği, kaynak dosyası/commit ve bağlantı kontrolü, sayısal iddia–JSON eşlemesi, `git diff --check`.
 
-**Çalışma sırasındaki güncelleme:** #95 ile Seray'ın WBS-3 altyapı efor satırı main'e alındı; belge tabanı `a07209a` olarak güncellendi. Bu kayıt Seray'ın oturum alt sınırıdır; Aslı Ceren'in aktif eforuna veya tamamlanmış veri aktarımına dönüştürülmez. WBS-7'nin diğer sahip bölümleri değişmedi.
+**Çalışma sırasındaki güncelleme:** #95 ile Seray'ın WBS-3 altyapı efor satırı main'e alındı; belge tabanı `a07209a` olarak güncellendi. Bu kayıt Seray'ın oturum alt sınırıdır; Aslı Ceren'in aktif eforuna veya tamamlanmış veri aktarımına dönüştürülmez. Bu #95 güncellemesi aktarım veya süreç uygulaması değildir.
 
 **Teslim öncesi #96 etkisi:** Main `dff5292` ile gelen [SeedScannerWait](../src/Moodle.Infrastructure/Files/SeedScannerWait.cs), tarayıcı hazır olmadığında örnek dosya yüklemesini sınırlı süre tekrarlar; süre dolunca dosyaları uyarıyla atlayıp uygulamayı açabilir. Bu, gerçek import aracı değildir. Karşılaştırma ve güncel performans kampanyasında AV hazırlığı ile beklenen dosya sayısı/içeriği ayrıca doğrulanmalıdır (T01, Q01). Eski `558a2ff`/`9b99f11` sonuçları bu yeni sürüme atfedilmez. [PR #96](https://github.com/fzzehra/moodle-modernization/pull/96) dışında bu teslimde ürün kodu/testi değiştirilmedi veya yeniden çalıştırılmadı.
 
-**Kanıt dizini:** Main'deki göreli kaynaklar bu bölümün `dff5292` inceleme tabanına aittir. Açık PR dosyaları aşağıda sabit commit ile bağlanır; çalışma tabanına birleştirilmemiştir. PR durumları değişebileceğinden teslim anında yeniden kontrol edilir.
+**Son süreç entegrasyonu:** [PR #98](https://github.com/fzzehra/moodle-modernization/pull/98) ile main'e gelen Seray §1 metni değiştirilmeden korundu; §4 terminolojisi bu dört adıma uyarlandı. Sinem §2 ve İrem §3 hâlâ iskelet; onların işi tamamlanmış gösterilmez. Bu teslimin tabanı `122643f`; yalnız §4 farkı sunulur.
+
+**Kanıt dizini:** Main'deki göreli kaynaklar bu bölümün `122643f` inceleme tabanına aittir. Açık PR dosyaları aşağıda sabit commit ile bağlanır; çalışma tabanına birleştirilmemiştir. PR durumları değişebileceğinden teslim anında yeniden kontrol edilir.
 
 [K1]: WBS-1-analiz.md
 [K2]: WBS-2-tasarim.md

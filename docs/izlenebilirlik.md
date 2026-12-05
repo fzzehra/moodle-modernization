@@ -58,7 +58,7 @@ Kurallar: [WBS-2 §5](WBS-2-tasarim.md). Eski kod referansları Moodle 5.3.1, re
 
 | Gereksinim | Sınıf | Eski kod | Yeni kod | Test | Eski sonuç | Yeni sonuç | Üretim | PR |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ADV-BR-01 | K | `public/lib/enrollib.php:2113` | [REST tasarımı](WBS-2-tasarim.md#331-veri-tasarımı) | T-ADV-E01 | Geçti | | YZ | |
+| ADV-BR-01 | K | `public/lib/enrollib.php:2113` (`modifierid`/`timecreated`, satır 2145–2147) | [REST tasarımı](WBS-2-tasarim.md#331-veri-tasarımı). CRS tarafı (Sinem): `CourseEnrolment.EnrolledBy`/`EnrolledAt`, `CrsDbContext`, migration `20261205134752_CrsEnrolmentAudit`, `CrsService.EnrolAsync` (yalnız oluşturmada, sunucu tarafında yazar), `POST /courses/{id}/enrolments` (oturum kullanıcısı). ADV kayıt talebindeki karar bilgisi henüz yok | T-ADV-E01; birim: `CrsEnrolmentAuditTests`; entegrasyon: `CrsEnrolmentAuditPostgresTests` | Geçti | Kısmen. CRS tarafı: 05.12.2026, `CrsEnrolmentAuditTests` 4/4, `CrsEnrolmentAuditPostgresTests` 6/6, CRS entegrasyon koşusu 212/212 başarılı. ADV kayıt talebindeki karar bilgisi bekliyor. Bağımsız WBS-5 karşılaştırması yapılmadı | YZ | `sinem/crs-enrolment-audit` |
 | ADV-BR-03 | K | `public/enrol/self/lib.php:334-339` | [REST tasarımı](WBS-2-tasarim.md#331-veri-tasarımı) | T-ADV-E01 | Geçti | | YZ | |
 | ADV-FR-01 | Y | Kaynak: ADV-BUG-01 (eski kod referansı yok, Moodle'da karşılığı yok) | [REST tasarımı](WBS-2-tasarim.md#332-rest-api) | T-ADV-01 | — (yeni fonksiyon) | | YZ | |
 | ADV-FR-02 | Y | Kaynak: ADV-BUG-01; `public/availability/condition/completion/classes/condition.php:135` (yalnızca ders içi) | [REST tasarımı](WBS-2-tasarim.md#332-rest-api) | T-ADV-02, T-ADV-E02 | Geçti (E02) | | YZ | |

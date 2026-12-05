@@ -37,7 +37,7 @@
 5. Sahteler için birim testleri; mevcut `ArchitectureTests` geçmeli.
 6. (K-6 onaylanırsa) `AdvDbContext` ve `InitialAdv` migration'ı.
 
-PR'a dahil değil: gerçek servisler, API, sayfalar; CRS `CourseEnrolment.EnrolledBy/EnrolledAt` (migration olmadan EF snapshot'ı bozar; `ICourseEnrolmentCommand` gerçeklemesiyle aynı PR'da gelir).
+PR'a dahil değil: gerçek servisler, API, sayfalar; CRS `CourseEnrolment.EnrolledBy/EnrolledAt`. Bu iki alan, migration'larıyla birlikte ayrı `sinem/crs-enrolment-audit` dalında eklendi (§9 U-1, U-10). `ICourseEnrolmentCommand` gerçeklemesi ileride bu alanları kullanacak.
 
 ## 4. Veri modeli: `src/Moodle.Domain/Advising/`
 
@@ -350,6 +350,8 @@ Kısmi başarısızlıkta (CRS commit edildi, ADV edilemedi) talep `Pending` kal
 | `course_completions` (`timecompleted` dolu) | `CompletedCourse`, `Source = MoodleImport` | Sinem (Seray'ın aktarım iskeletini bekler) | Ekip kararı |
 | `enrol.customint3` (self) | `CourseCapacity.MaxActiveStudents`; `0` → `null` | Sinem | Ekip kararı değil, Sinem'in önerisi (§9 U-9) |
 
+**Not (sabit Moodle revizyonundan doğrulandı):** Moodle `user_enrolments.modifierid` alanını kayıt oluşturulurken yazar (`enrollib.php:2145-2147`). `update_user_enrol()` her güncellemede bu alanın üzerine yazar (`enrollib.php:2261-2262`). Bu nedenle sonradan güncellenmiş Moodle kayıtlarında aktarılan `EnrolledBy` ilk kaydı yapanı değil, son değiştireni gösterir. Eşleme ekip kararıdır ve değiştirilmedi. Fark aktarım raporunda belirtilmeli (Seray'ın kapsamı).
+
 ## 8. Cevap bekleyen teknik öneriler (onaylanmadı)
 
 | # | Konu | Öneri | Karar veren | Durum |
@@ -368,7 +370,7 @@ Main ile uyumlu bulunanlar: Application → Domain bağımlılığı `Architectu
 
 | # | Konu | Main'deki durum | Etkisi | Durum |
 |---|---|---|---|---|
-| U-1 | `EnrolledBy`/`EnrolledAt` | `CourseEnrolment`'te yok | Ekip kararı gereği migration ile eklenecek (§3) | Planlı |
+| U-1 | `EnrolledBy`/`EnrolledAt` | `sinem/crs-enrolment-audit` dalında eklendi: nullable, varsayılansız sütunlar ve `20261205134752_CrsEnrolmentAudit` migration'ı | Ekip kararının (ADV-BR-01) CRS tarafı. Bu sütunları `ICourseEnrolmentCommand` gerçeklemesi ayrıca yazacak; o gerçekleme bu dala dahil değil | Bu dalda yapıldı |
 | U-2 | CRS ders kilidi | `CrsService.EnrolAsync` kilit almıyor. Kilit `CrsCourseOperationRegistry.WithCourseLockAsync` içinde (`crs_courses … FOR UPDATE`, internal), ders silme de aynı kilidi kullanıyor | Komut gerçeklemesi bu kilidi almalı; elle kayıt ucu için K-3 | Açık (K-3) |
 | U-3 | CRS hata türleri | `CrsService` `ArgumentException` / `KeyNotFoundException` / `CrsConflictException` fırlatıyor; `AppException`'a çeviri yalnız HTTP `CrsEndpointFilter`'da | Komut HTTP dışında çağrıldığı için `AppException`'ı kendisi fırlatmalı (§5.3 sözleşmesi) | Gerçeklemede dikkat |
 | U-4 | `AppException` fabrikaları | Yalnız `NotFound`, `Validation(code, message)`, `Conflict`; 401/403 fabrikası yok | v3'teki tek argümanlı `Validation("invalid_user")` iki argümana düzeltildi (§5.1) | Düzeltildi |
@@ -377,4 +379,4 @@ Main ile uyumlu bulunanlar: Application → Domain bağımlılığı `Architectu
 | U-7 | Varsayılan DI kaydı | `useDevelopmentFakes` yalnız `Development:UseFakeIdentity` açıkken true. v3 ADV sahtelerini yalnız bu bayrakla kaydediyor | Gerçek servisler gelene kadar varsayılan yapılandırmada ADV/PLAN servisleri çözümlenemez (ASG'de `Unavailable*` fallback örneği var) | Açık |
 | U-8 | Ders silme | ADV tabloları `CourseId`'ye FK'siz bağlı (ayrı DbContext). Main `course.deleted`'ı `ICrsEventExtension` ile iletiyor; v3'te ADV uzantısı yok | Silinen dersin talep, kontenjan, ön şart ve tamamlama satırları kalır | Açık |
 | U-9 | Aktarım sahipliği ve kontenjan eşlemesi | v3 §6 aktarımı WBS-7/Sinem altında gösteriyordu; iş bölümünde aktarım WBS-4, `EnrolledBy/EnrolledAt` Seray'da. `customint3` Moodle'da self-enrol örneği başınadır (ADV-BUG-04); bir derste birden çok örnek olabilir | Sahiplik §7'de düzeltildi; `customint3` eşlemesi ekip kararı değil | Sahiplik düzeltildi, eşleme açık |
-| U-10 | `EnrolledBy/EnrolledAt`'in kapsamı | Ekip kararı CRS kayıt tablosunun genelinden söz ediyor; v3 yalnız komutun yazdığını söylüyor | Mevcut elle kayıt ucunun da doldurup doldurmayacağı belirsiz (Sinem'in alanı) | Açık |
+| U-10 | `EnrolledBy/EnrolledAt`'in kapsamı | Ekip kararı CRS kayıt tablosunun genelinden söz ediyor; v3 yalnız komutun yazdığını söylüyor | **Önerilen çözüm (Sinem'in alanı, `sinem/crs-enrolment-audit`):** mevcut elle kayıt ucu `POST /courses/{id}/enrolments` da iki alanı doldurur. `EnrolledBy` oturumdaki kullanıcı, `EnrolledAt` sunucu zamanıdır. İstemci bu alanları gönderemez (`400`). Güncellemeler bu alanları değiştirmez. Eski kayıtlar ve örnek veri `null` kalır | Öneri uygulandı; ekip cevabı bekleniyor |

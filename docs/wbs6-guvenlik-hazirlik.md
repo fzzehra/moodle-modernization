@@ -158,6 +158,6 @@ Ortak kurallar düşükte `10021` (X-Content-Type-Options), `10063` (Permissions
 
 ## Ortak şablona aktarım
 
-Her ölçüt için **revizyon ve kapsam, eşik, tarihsel referans, yeni koşu, kanıt, fark ve karar** alanlarını taşıyın. Yeni çıktılar için tarih, ortam, komut, kapsam ve rapor bağlantısı doldurulduğunda kabul değerlendirmesi yapılabilir. K4 ortak matrisi iki sistemde tamamlandı. En az kalan iş K6 için PHP temel değerini edinmektir. K7 oturumsuz baseline karşılaştırması tamamlandı; oturumlu yüzey için ayrı karar gerekir.
+Her ölçüt için **revizyon ve kapsam, eşik, tarihsel referans, yeni koşu, kanıt, fark ve karar** alanlarını taşıyın. Yeni çıktılar için tarih, ortam, komut, kapsam ve rapor bağlantısı doldurulduğunda kabul değerlendirmesi yapılabilir. K4 ortak matrisi iki sistemde tamamlandı. En az kalan iş K6 için PHP temel değerini edinmektir. K7 oturumsuz baseline karşılaştırması tamamlandı; oturumlu yüzey için ayrı karar gerekir. **05.12.2026:** K4, K6 (CodeQL) ve K7 sonuçları ile mimari etki tablosu ortak raporun [WBS-6 §1](WBS-6-kalite-olcumu.md#1-güvenlik-k4-k6-k7-sinem) bölümüne aktarıldı. K6 SonarCloud karşılaştırması bekliyor.
 
 **Çalışma kaydı.** Codex önceki analiz ve depo kanıtlarını bu geçici belgede topladı. Belge hazırlanırken build, test veya tarama çalıştırılmadı. K4 ve K7 ölçüm sonuçları sonradan ilgili bölümlere eklendi.

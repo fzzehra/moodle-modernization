@@ -38,6 +38,8 @@ YENI_RET_KODLARI = frozenset({'forbidden', 'not_authenticated'})
 _YIGIN_IZI = re.compile(
     r'stack trace|debuginfo|#\d+ /var/www/|\.php:\d+\]|\bat Moodle\.[\w.]+\(|'
     r'System\.\w+Exception|   at \w[\w.]*\(', re.IGNORECASE)
+# Moodle her sayfanın JS dil tablosuna "debuginfo":"Debug info" ve "stacktrace":"Stack trace" yazar; yığın izi değildir.
+_MOODLE_DIL_DIZGISI = re.compile(r'"(?:debuginfo|stacktrace)":"[^"]*"')
 _MOODLE_IZIN = re.compile(r'do not currently have permissions|nopermissions|required_capability_exception',
                           re.IGNORECASE)
 
@@ -60,7 +62,7 @@ def simdi() -> str:
 
 def yigin_izi_var(govde: str) -> bool:
     """Yanıt gövdesinde PHP/.NET çağrı yığını veya hata ayıklama bilgisi var mı (K3)."""
-    return bool(_YIGIN_IZI.search(govde or ''))
+    return bool(_YIGIN_IZI.search(_MOODLE_DIL_DIZGISI.sub('', govde or '')))
 
 
 def etiketsiz(parca: str) -> str:

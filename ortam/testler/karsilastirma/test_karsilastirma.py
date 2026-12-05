@@ -66,6 +66,8 @@ class AyristirmaTestleri(unittest.TestCase):
         self.assertTrue(k.yigin_izi_var('Stack trace: 1. x /var/www/html/public/lib/accesslib.php:875'))
         self.assertTrue(k.yigin_izi_var('System.InvalidOperationException: x\n   at Moodle.Api.Foo()'))
         self.assertFalse(k.yigin_izi_var('{"error":{"code":"forbidden","message":"Bu işlem için yetkiniz yok."}}'))
+        # Moodle'ın her sayfadaki JS dil tablosu yığın izi sayılmaz (T-AUTH-10 debug=0 koşusu).
+        self.assertFalse(k.yigin_izi_var('"debug":{"debuginfo":"Debug info","line":"Line","stacktrace":"Stack trace"}'))
 
     def test_moodle_mesaji_debug_kapali(self):
         govde = f'<div class="box errorbox"><p class="errormessage">{IZIN}</p></div>'

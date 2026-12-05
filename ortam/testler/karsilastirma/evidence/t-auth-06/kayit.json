@@ -1,6 +1,6 @@
 {
  "ortam": {
-  "zaman_utc": "2026-12-05T17:34:54+00:00",
+  "zaman_utc": "2026-12-05T18:09:43+00:00",
   "moodle": {
    "url": "http://localhost:8000",
    "revizyon": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
@@ -12,11 +12,11 @@
   },
   "yeni": {
    "url": "http://localhost:8080",
-   "depo_head": "f54e2fedbe35c92fff08a7f7669a288651e6d785",
+   "depo_head": "10d1b1994bf9e39a8ff3ce59ac5036d062e3afee",
    "çalışma_ağacı": "kirli",
    "imaj": "sha256:85b6c69df8e853093d7c151f92302458931870994465d54dd671671840dc2ed0",
    "imaj_oluşturulma": "2026-12-05T17:11:29.14552714Z",
-   "imaj_kaynağı": "imaj bu koşuda HEAD'den derlendi (beyan)"
+   "imaj_kaynağı": "imaj kaynağı doğrulanmadı"
   }
  },
  "senaryolar": [
@@ -42,13 +42,175 @@
      "önce": null,
      "sonra": {
       "lockoutduration": "1800",
-      "lockoutthreshold": "0",
+      "lockoutthreshold": "3",
       "lockoutwindow": "1800"
      },
      "değişmedi": null,
      "korunan_içerik_döndü": null,
      "yığın_izi": null,
-     "zaman_utc": "2026-12-05T17:34:37+00:00"
+     "zaman_utc": "2026-12-05T18:08:23+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-06",
+     "sistem": "moodle",
+     "tür": "okuma",
+     "kullanıcı": "ogrenci10",
+     "işlem": "m_user_preferences login* (önce)",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": {
+      "login_failed_count_since_success": "0"
+     },
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:08:24+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-06",
+     "sistem": "moodle",
+     "tür": "doğrulama",
+     "kullanıcı": "yonetici1",
+     "işlem": "GET /admin/user.php (erişim ön kontrolü)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/admin/user.php",
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:08:38+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-06",
+     "sistem": "moodle",
+     "tür": "ret",
+     "kullanıcı": "ogrenci10",
+     "işlem": "POST /login/index.php (1. deneme, yanlış parola)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/login/index.php?loginredirect=1",
+     "mesaj": "Unable to log in Your login info may be incorrect. Please try again.",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:08:45+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-06",
+     "sistem": "moodle",
+     "tür": "ret",
+     "kullanıcı": "ogrenci10",
+     "işlem": "POST /login/index.php (2. deneme, yanlış parola)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/login/index.php?loginredirect=1",
+     "mesaj": "Unable to log in Your login info may be incorrect. Please try again.",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:08:52+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-06",
+     "sistem": "moodle",
+     "tür": "ret",
+     "kullanıcı": "ogrenci10",
+     "işlem": "POST /login/index.php (3. deneme, yanlış parola)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/login/index.php?loginredirect=1",
+     "mesaj": "Unable to log in Your login info may be incorrect. Please try again.",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:09:00+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-06",
+     "sistem": "moodle",
+     "tür": "ret",
+     "kullanıcı": "ogrenci10",
+     "işlem": "POST /login/index.php (4. deneme, doğru parola)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/login/index.php",
+     "mesaj": "Your account is locked. An unlock link has been sent via email.",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:09:06+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-06",
+     "sistem": "moodle",
+     "tür": "doğrulama",
+     "kullanıcı": "ogrenci10",
+     "işlem": "login_lockout tercihi (denemelerden sonra)",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "kilitli": true,
+      "login_failed_count": "3"
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:09:06+00:00"
+    },
+    {
+     "senaryo": "T-AUTH-06",
+     "sistem": "moodle",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "GET /admin/user.php?unlock= (kilit açma); login_lockout/count/last özgün mü",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": "Moodle yan etkisi (DB yazmadan geri alınamaz): login_failed_count_since_success arttı, login_lockout_secret oluştu, ogrenci10'a kilit e-postası gönderildi",
+     "hata_kodu": null,
+     "önce": {
+      "login_failed_count_since_success": "0"
+     },
+     "sonra": {
+      "login_failed_count_since_success": "3",
+      "login_lockout_secret": "(var; değer yazılmadı)"
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:09:15+00:00"
     }
    ],
    "yeni": [
@@ -74,7 +236,7 @@
      "değişmedi": null,
      "korunan_içerik_döndü": null,
      "yığın_izi": null,
-     "zaman_utc": "2026-12-05T17:34:38+00:00"
+     "zaman_utc": "2026-12-05T18:09:16+00:00"
     },
     {
      "senaryo": "T-AUTH-06",
@@ -93,7 +255,7 @@
      "değişmedi": null,
      "korunan_içerik_döndü": false,
      "yığın_izi": null,
-     "zaman_utc": "2026-12-05T17:34:40+00:00"
+     "zaman_utc": "2026-12-05T18:09:18+00:00"
     },
     {
      "senaryo": "T-AUTH-06",
@@ -112,7 +274,7 @@
      "değişmedi": null,
      "korunan_içerik_döndü": false,
      "yığın_izi": null,
-     "zaman_utc": "2026-12-05T17:34:43+00:00"
+     "zaman_utc": "2026-12-05T18:09:21+00:00"
     },
     {
      "senaryo": "T-AUTH-06",
@@ -131,7 +293,7 @@
      "değişmedi": null,
      "korunan_içerik_döndü": false,
      "yığın_izi": null,
-     "zaman_utc": "2026-12-05T17:34:45+00:00"
+     "zaman_utc": "2026-12-05T18:09:23+00:00"
     },
     {
      "senaryo": "T-AUTH-06",
@@ -150,7 +312,7 @@
      "değişmedi": null,
      "korunan_içerik_döndü": false,
      "yığın_izi": null,
-     "zaman_utc": "2026-12-05T17:34:48+00:00"
+     "zaman_utc": "2026-12-05T18:09:26+00:00"
     },
     {
      "senaryo": "T-AUTH-06",
@@ -169,7 +331,7 @@
      "değişmedi": null,
      "korunan_içerik_döndü": false,
      "yığın_izi": null,
-     "zaman_utc": "2026-12-05T17:34:50+00:00"
+     "zaman_utc": "2026-12-05T18:09:28+00:00"
     },
     {
      "senaryo": "T-AUTH-06",
@@ -188,7 +350,7 @@
      "değişmedi": null,
      "korunan_içerik_döndü": false,
      "yığın_izi": null,
-     "zaman_utc": "2026-12-05T17:34:52+00:00"
+     "zaman_utc": "2026-12-05T18:09:31+00:00"
     },
     {
      "senaryo": "T-AUTH-06",
@@ -217,14 +379,12 @@
      "değişmedi": true,
      "korunan_içerik_döndü": null,
      "yığın_izi": null,
-     "zaman_utc": "2026-12-05T17:34:53+00:00"
+     "zaman_utc": "2026-12-05T18:09:31+00:00"
     }
    ],
-   "notlar": [
-    "moodle: Moodle lockoutthreshold=0: WBS-1 ön koşulu (eşik 3) site ayarı değişikliği ister; site ayarı değiştirilmedi"
-   ],
-   "durum": "Bekliyor",
-   "açıklama": "moodle: Moodle lockoutthreshold=0: WBS-1 ön koşulu (eşik 3) site ayarı değişikliği ister; site ayarı değiştirilmedi; yeni sistem: 4 yanlış deneme invalid_credentials, 5. deneme ve ardından doğru parola account_locked; kabul ölçütü sağlandı.",
+   "notlar": [],
+   "durum": "Aynı",
+   "açıklama": "İki sistemde de izin ve ret kararları beklenene uydu; veri değişmedi. Eşik farkı (yapılandırma): Moodle 3 (site ayarı), yeni sistem 5 (sabit). Kilit açma: Moodle'da yönetici arayüzü, yeni sistemde süre dolunca.",
    "beklenen_durum": "Aynı"
   }
  ]

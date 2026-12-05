@@ -1,0 +1,32 @@
+{
+ "tür": "config.php",
+ "yöntem": "yalnızca $CFG->debug ve $CFG->debugdisplay satırları",
+ "zaman_utc": {
+  "başlangıç": "2026-12-05T18:12:30+00:00",
+  "senaryo": "2026-12-05T18:12:32+00:00",
+  "bitiş": "2026-12-05T18:13:09+00:00"
+ },
+ "önce": [
+  "$CFG->debug = (E_ALL); // DEBUG_DEVELOPER",
+  "$CFG->debugdisplay = 1;"
+ ],
+ "geçici": [
+  "$CFG->debug = 0;",
+  "$CFG->debugdisplay = 0;"
+ ],
+ "geçerli_debug": {
+  "m_config": "debug=0 debugdisplay=0",
+  "config_php": "$CFG->debug = 0; | $CFG->debugdisplay = 0;",
+  "geçerli": "config.php"
+ },
+ "sonra": [
+  "$CFG->debug = (E_ALL); // DEBUG_DEVELOPER",
+  "$CFG->debugdisplay = 1;"
+ ],
+ "geri_alındı": true,
+ "sonra_geçerli_debug": {
+  "m_config": "debug=0 debugdisplay=0",
+  "config_php": "$CFG->debug = (E_ALL); // DEBUG_DEVELOPER | $CFG->debugdisplay = 1;",
+  "geçerli": "config.php"
+ }
+}

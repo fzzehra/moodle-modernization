@@ -1,16 +1,61 @@
 @page "/grades"
 @rendermode InteractiveServer
+@using System.Net
+@using Moodle.Web.Crs
 @using Moodle.Web.Grd
+@implements IDisposable
+@inject CrsApiClient Courses
 
-@* Menüdeki "Notlar" bağlantısının hedefi. GRD sayfaları ders kimliği ister ve CRS ders sayfalarına
-   (Sinem) GRD bağlantısı eklenmediği için ders burada seçilir. API çağrısı yapmaz. *@
+@* GRD-FR-02, GRD-FR-03: menüdeki "Notlar" bağlantısının hedefi. Görüntüleme yetkisi olan dersler CRS'nin
+   mevcut ucundan (GET courses; sunucu course.view ile süzer) listelenir. Her ders için iki rapora bağlantı
+   verilir; rapor yetkisi (öğrenci yalnızca kendi notu, not defteri yalnızca değerlendirici) GRD uçlarında denetlenir.
+   Ders kimliğiyle açma alanı her durumda kalır. *@
 <PageTitle>Notlar · Moodle</PageTitle>
 <HeadContent><link rel="stylesheet" href="_content/Moodle.Web/grd.css" /></HeadContent>
-<div class="crs-heading"><div><h1>Notlar</h1><p>Ders kimliğini girip notlarınızı ya da dersin not defterini açın.</p></div></div>
+<div class="crs-heading"><div><h1>Notlar</h1><p>Bir ders seçip notlarınızı ya da dersin not defterini açın.</p></div></div>
 
-<section class="crs-panel grd-form" aria-label="Ders seçimi">
+@if (_loading)
+{
+    <p role="status" class="crs-notice">Dersler yükleniyor…</p>
+}
+else if (_error is not null)
+{
+    <section class="crs-notice crs-error" role="alert" data-error-code="@_error.Code">
+        <h2>Dersler listelenemedi</h2>
+        <p>@ErrorText(_error)</p>
+        <button type="button" @onclick="LoadAsync">Yeniden dene</button>
+    </section>
+}
+else if (_courses is { Count: 0 })
+{
+    <p class="crs-panel">Görüntüleyebileceğiniz ders bulunmuyor.</p>
+}
+else if (_courses is not null)
+{
+    <div class="crs-table-wrap"><table class="grd-table grd-course-list">
+        <caption>Dersleriniz</caption>
+        <thead><tr><th scope="col">Ders</th><th scope="col">Raporlar</th></tr></thead>
+        <tbody>
+            @foreach (var course in _courses)
+            {
+                <tr @key="course.Id" data-course-id="@course.Id">
+                    <th scope="row">@course.FullName<span class="crs-secondary">@course.ShortName · Ders #@course.Id</span></th>
+                    <td>
+                        <span class="grd-links">
+                            <a href="@($"courses/{course.Id}/my-grades")" aria-label="@($"{course.FullName}: Notlarım")">Notlarım</a>
+                            <a href="@($"courses/{course.Id}/gradebook")" aria-label="@($"{course.FullName}: Not defteri")">Not defteri</a>
+                        </span>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table></div>
+    <p class="crs-muted">Not defterini yalnızca dersin değerlendiricileri açabilir; öğrenciler yalnızca kendi notlarını görür.</p>
+}
+
+<section class="crs-panel grd-form" aria-label="Ders kimliğiyle aç">
     <div class="grd-field">
-        <label for="grades-course">Ders kimliği</label>
+        <label for="grades-course">Ders kimliğiyle aç</label>
         <input id="grades-course" type="number" min="1" step="1" inputmode="numeric" @bind="_courseId" @bind:event="oninput" />
     </div>
     @if (_courseId is > 0)
@@ -27,5 +72,48 @@
 </section>
 
 @code {
+    private readonly CancellationTokenSource _lifetime = new();
     private int? _courseId;
+    private List<CrsCourse>? _courses;
+    private CrsApiException? _error;
+    private bool _loading = true;
+    private bool _started;
+    private bool _disposed;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_started) return;
+        _started = true;
+        await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        if (_disposed) return;
+        _loading = true;
+        _error = null;
+        try { _courses = await Courses.CoursesAsync(_lifetime.Token); }
+        catch (CrsApiException ex) { _error = ex; _courses = null; }
+        catch (OperationCanceledException) { return; }
+        _loading = false;
+        if (!_disposed) StateHasChanged();
+    }
+
+    // CRS metinleri "ders ve kayıt işlemleri"nden söz eder; bu sayfa not bağlamında kendi metnini kullanır.
+    private static string ErrorText(CrsApiException error) => (error.Status, error.Code) switch
+    {
+        (HttpStatusCode.ServiceUnavailable, "auth_not_ready") =>
+            "Not işlemleri şu anda kullanılamıyor. Kimlik ve yetkilendirme sistemi (AUTH) henüz hazır değil.",
+        (HttpStatusCode.Unauthorized, _) => "Derslerinizi görmek için oturum açmanız gerekiyor. Oturum açıp yeniden deneyin.",
+        (HttpStatusCode.Forbidden, _) => "Ders listesini görüntüleme yetkiniz yok.",
+        (0, "connection_failed") => "Sunucuya ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin.",
+        _ => "Ders listesi alınamadı. Ders kimliğiyle açabilir ya da daha sonra yeniden deneyebilirsiniz.",
+    };
+
+    public void Dispose()
+    {
+        _disposed = true;
+        _lifetime.Cancel();
+        _lifetime.Dispose();
+    }
 }

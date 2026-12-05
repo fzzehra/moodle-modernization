@@ -4,6 +4,7 @@ using Bunit;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.Extensions.DependencyInjection;
+using Moodle.Web.Crs;
 using Moodle.Web.Grd;
 using Moodle.Web.Pages;
 using static Moodle.UnitTests.GrdWebTestSupport;
@@ -328,13 +329,13 @@ public sealed class GrdBlazorTests
 
         // Ödev hücresi değerlendirme ekranına, en son deneme ile bağlanır.
         var lockedCell = page.Find("tr[data-learner-id='3'] td[data-item-id='1']");
-        Assert.Equal("assignments/10/learners/3/grade?attempt=1", lockedCell.QuerySelector("a")!.GetAttribute("href"));
+        Assert.Equal("assignments/10/learners/3/grade?attempt=1&courseId=7", lockedCell.QuerySelector("a")!.GetAttribute("href"));
         Assert.Equal("85", lockedCell.QuerySelector("a")!.TextContent);
         Assert.NotNull(lockedCell.QuerySelector("[data-flag=locked]"));
         Assert.Null(lockedCell.QuerySelector("[data-flag=overridden]"));
 
         var overriddenCell = page.Find("tr[data-learner-id='4'] td[data-item-id='1']");
-        Assert.Equal("assignments/10/learners/4/grade", overriddenCell.QuerySelector("a")!.GetAttribute("href"));
+        Assert.Equal("assignments/10/learners/4/grade?courseId=7", overriddenCell.QuerySelector("a")!.GetAttribute("href"));
         Assert.NotNull(overriddenCell.QuerySelector("[data-flag=overridden]"));
         Assert.Null(overriddenCell.QuerySelector("[data-flag=locked]"));
         Assert.Contains("Elle değiştirilmiş", overriddenCell.TextContent);
@@ -426,5 +427,177 @@ public sealed class GrdBlazorTests
         Assert.Equal("courses/7/my-grades", page.Find("a[href$='my-grades']").GetAttribute("href"));
         Assert.Equal("courses/7/gradebook", page.Find("a[href$='gradebook']").GetAttribute("href"));
         Assert.Empty(handler.Requests);
+    }
+
+    // ---- Görev 11: ders listesi, ders adı ve yetki kuralları ----
+
+    [Fact]
+    public async Task GRD_FR_02_grades_page_lists_visible_courses_with_report_links()
+    {
+        using var handler = Handler();
+        using var crs = Handler(request => request.PathAndQuery == CoursesPath
+            ? Json(new List<CrsCourse> { Course, Course with { Id = 9, FullName = "Veri Yapıları", ShortName = "VY201" } })
+            : Error(HttpStatusCode.NotFound, "not_found"));
+        await using var context = Context(handler, crs);
+        var page = context.Render<Grades>();
+
+        page.WaitForAssertion(() => Assert.Equal(2, page.FindAll("tr[data-course-id]").Count));
+        var row = page.Find("tr[data-course-id='9']");
+        Assert.Contains("Veri Yapıları", row.TextContent);
+        Assert.Contains("VY201", row.TextContent);
+        Assert.Equal("courses/9/my-grades", row.QuerySelector("a[href$='my-grades']")!.GetAttribute("href"));
+        Assert.Equal("courses/9/gradebook", row.QuerySelector("a[href$='gradebook']")!.GetAttribute("href"));
+        Assert.Equal("Veri Yapıları: Notlarım", row.QuerySelector("a[href$='my-grades']")!.GetAttribute("aria-label"));
+        // Liste yalnızca CRS'den okunur; sayfa GRD verisi istemez, ders kimliği alanı da durur.
+        Assert.Equal(new GrdWebRequest("GET", CoursesPath, null), Assert.Single(crs.Requests));
+        Assert.Empty(handler.Requests);
+        Assert.NotNull(page.Find("#grades-course"));
+    }
+
+    [Theory]
+    [InlineData(401, "not_authenticated", "oturum açmanız gerekiyor")]
+    [InlineData(503, "auth_not_ready", "AUTH")]
+    [InlineData(500, "internal_error", "Ders kimliğiyle açabilir")]
+    public async Task GRD_FR_02_grades_page_explains_course_list_errors_and_keeps_the_id_field(int status, string code, string text)
+    {
+        using var handler = Handler();
+        using var crs = Handler(_ => Error((HttpStatusCode)status, code));
+        await using var context = Context(handler, crs);
+        var page = context.Render<Grades>();
+
+        page.WaitForAssertion(() => Assert.Contains(text, page.Find("[role=alert]").TextContent));
+        Assert.Equal(code, page.Find("[role=alert]").GetAttribute("data-error-code"));
+        Assert.DoesNotContain("private detail", page.Markup);
+        Assert.Empty(page.FindAll("tr[data-course-id]"));
+        page.Find("#grades-course").Input("7");
+        Assert.Equal("courses/7/gradebook", page.Find("a[href$='gradebook']").GetAttribute("href"));
+    }
+
+    [Fact]
+    public async Task GRD_FR_02_grades_page_with_no_courses_says_so()
+    {
+        using var handler = Handler();
+        using var crs = Handler(_ => Json(new List<CrsCourse>()));
+        await using var context = Context(handler, crs);
+        var page = context.Render<Grades>();
+        page.WaitForAssertion(() => Assert.Contains("Görüntüleyebileceğiniz ders bulunmuyor", page.Markup));
+        Assert.Empty(page.FindAll("table"));
+    }
+
+    [Fact]
+    public async Task GRD_FR_02_my_grades_heading_uses_the_course_name()
+    {
+        using var handler = Handler();
+        using var crs = Handler(request => request.PathAndQuery == CoursePath ? Json(Course) : Error(HttpStatusCode.NotFound, "not_found"));
+        await using var context = Context(handler, crs);
+        var page = RenderPage(context, typeof(MyGrades));
+
+        page.WaitForAssertion(() => Assert.Equal("Yazılım Mühendisliği (YM101)", page.Find("[data-testid=course-label]").TextContent));
+        Assert.Equal("Notlarım", page.Find("h1").TextContent);
+        Assert.Equal("courses/7", page.Find("[data-testid=course-link]").GetAttribute("href"));
+        page.WaitForAssertion(() => Assert.Equal(2, page.FindAll("tbody tr").Count));
+    }
+
+    [Fact]
+    public async Task GRD_FR_02_course_name_failure_falls_back_to_the_id_without_an_error()
+    {
+        using var handler = Handler();
+        using var crs = Handler(_ => Error(HttpStatusCode.Forbidden, "forbidden"));
+        await using var context = Context(handler, crs);
+        var page = RenderPage(context, typeof(MyGrades));
+
+        page.WaitForAssertion(() => Assert.Equal(2, page.FindAll("tbody tr").Count));
+        page.WaitForAssertion(() => Assert.Single(crs.Requests));
+        Assert.Equal("Ders #7", page.Find("[data-testid=course-label]").TextContent);
+        Assert.Empty(page.FindAll("[data-testid=course-link]"));
+        Assert.Empty(page.FindAll("[role=alert]"));
+    }
+
+    [Fact]
+    public async Task GRD_NFR_01_student_report_sends_no_learner_id_and_never_opens_the_gradebook()
+    {
+        using var handler = Handler();
+        using var crs = Handler(request => request.PathAndQuery == CoursePath ? Json(Course) : Error(HttpStatusCode.NotFound, "not_found"));
+        await using var context = Context(handler, crs);
+        var page = RenderPage(context, typeof(MyGrades));
+
+        page.WaitForAssertion(() => Assert.Equal(2, page.FindAll("tbody tr").Count));
+        page.WaitForAssertion(() => Assert.Contains("YM101", page.Markup));
+        // Öğrenci kimliği istekte yok (sorgu da gövde de boş); başka bir öğrencinin raporu seçilemez.
+        Assert.Equal(new GrdWebRequest("GET", MyGradesPath, null), Assert.Single(handler.Requests));
+        Assert.All(crs.Requests, x => Assert.Equal(new GrdWebRequest("GET", CoursePath, null), x));
+        // Kişisel raporda düzenleme bağlantısı ve öğrenci sütunu yoktur.
+        Assert.Empty(page.FindAll("a[href*='/grade']"));
+        Assert.DoesNotContain("Öğrenci #", page.Markup);
+    }
+
+    [Fact]
+    public async Task GRD_FR_03_student_opening_the_gradebook_sees_forbidden_and_no_grades()
+    {
+        using var handler = Handler(request => request.PathAndQuery.StartsWith(GradebookPath)
+            ? Error(HttpStatusCode.Forbidden, "forbidden")
+            : Default(request));
+        await using var context = Context(handler);
+        var page = RenderPage(context, typeof(Gradebook));
+
+        page.WaitForAssertion(() => Assert.Contains("yetkiniz yok", page.Find("[role=alert]").TextContent));
+        Assert.Empty(page.FindAll("table"));
+        Assert.Empty(page.FindAll("a[href^='assignments/']"));
+        Assert.Empty(page.FindAll("button.crs-primary"));
+        Assert.Equal(new GrdWebRequest("GET", GradebookPath, null), Assert.Single(handler.Requests));
+    }
+
+    [Fact]
+    public async Task GRD_FR_01_user_without_grading_permission_sees_no_form_and_sends_no_write()
+    {
+        using var handler = Handler(_ => Error(HttpStatusCode.Forbidden, "forbidden"));
+        await using var context = Context(handler);
+        var page = RenderPage(context, typeof(GradeEditor));
+
+        page.WaitForAssertion(() => Assert.Contains("yetkiniz yok", page.Find("[role=alert]").TextContent));
+        Assert.Empty(page.FindAll("form"));
+        Assert.Empty(page.FindAll("[data-testid=current-score]"));
+        Assert.DoesNotContain(handler.Requests, x => x.Method == "PUT");
+    }
+
+    [Fact]
+    public async Task GRD_FR_03_course_name_is_fetched_once_while_paging_the_gradebook()
+    {
+        using var handler = Handler();
+        using var crs = Handler(request => request.PathAndQuery == CoursePath ? Json(Course) : Error(HttpStatusCode.NotFound, "not_found"));
+        await using var context = Context(handler, crs);
+        var page = RenderPage(context, typeof(Gradebook));
+        page.WaitForAssertion(() => Assert.Equal(2, page.FindAll("tbody tr").Count));
+        page.WaitForAssertion(() => Assert.Contains("YM101", page.Find("[data-testid=course-label]").TextContent));
+
+        await page.Find("button.crs-primary").ClickAsync(new MouseEventArgs());
+        page.WaitForAssertion(() => Assert.NotNull(page.Find("tr[data-learner-id='5']")));
+        Assert.Equal("Not defteri", page.Find("h1").TextContent);
+        Assert.Single(crs.Requests);
+    }
+
+    [Fact]
+    public async Task GRD_FR_01_editor_links_back_to_the_gradebook_when_the_course_is_known()
+    {
+        using var handler = Handler();
+        await using var context = Context(handler);
+        context.Services.GetRequiredService<NavigationManager>().NavigateTo("assignments/10/learners/3/grade?courseId=7");
+        var page = RenderPage(context, typeof(GradeEditor));
+
+        page.WaitForAssertion(() => Assert.NotNull(page.Find("[data-testid=back-to-gradebook]")));
+        Assert.Equal("courses/7/gradebook", page.Find("[data-testid=back-to-gradebook]").GetAttribute("href"));
+        Assert.Equal("courses/7/gradebook", page.Find(".crs-breadcrumb a[href$='gradebook']").GetAttribute("href"));
+        // Ders kimliği yalnızca gezinme içindir; GRD isteği değişmez.
+        Assert.Equal(GradePath, Assert.Single(handler.Requests).PathAndQuery);
+    }
+
+    [Fact]
+    public async Task GRD_FR_01_editor_without_course_has_no_gradebook_link()
+    {
+        using var handler = Handler();
+        await using var context = Context(handler);
+        var page = RenderPage(context, typeof(GradeEditor));
+        page.WaitForAssertion(() => Assert.NotNull(page.Find("form")));
+        Assert.Empty(page.FindAll("a[href$='gradebook']"));
     }
 }

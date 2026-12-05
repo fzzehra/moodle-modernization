@@ -45,7 +45,7 @@ Koda elle düzeltme gerekmedi ([WBS-3 §1.5](../WBS-3-gelistirme.md)).
 
 ### Yenide
 
-`GET`/`PUT /api/v1/assignments/{assignmentId}/learners/{learnerId}/attempts/{attempt}/grade` uçları ([GrdEndpoints][n-endpoints]) ödevin ders bağlamında `grade.edit` ister. `GrdService.SaveAssignmentGradeAsync` ([GrdService][n-service]) sırasıyla denemeyi ve puanı doğrular, sürümü karşılaştırır (`409 version_conflict`), kalem veya öğrenci notu kilitliyse (`GradeValidation.IsLocked`, `LockAt` sunucu saatine göre) ya da elle değiştirilmişse `409` döndürür, puanı `grd_assignment_grades` tablosuna yazar ve deneme en son deneme ise `grd_grades` içindeki ham ve nihai puanı günceller. İlk kayıtta ödevin `grd_items` kalemi 0–100 sınırıyla oluşturulur. Tablolar ve kısıtlar ([GrdDbContext][n-db]): `grd_assignment_grades (AssignmentId, LearnerId, Attempt)` benzersiz, `grd_items.AssignmentId` benzersiz ve `MinScore <= MaxScore` CHECK kısıtı, `grd_grades (ItemId, LearnerId)` benzersiz. Arayüz: `/assignments/{AssignmentId}/learners/{LearnerId}/grade` ([GradeEditor.razor][n-editor]).
+`GET`/`PUT /api/v1/assignments/{assignmentId}/learners/{learnerId}/attempts/{attempt}/grade` uçları ([GrdEndpoints][n-endpoints]) ödevin ders bağlamında `grade.edit` ister. `GrdService.SaveAssignmentGradeAsync` ([GrdService][n-service]) sırasıyla denemeyi ve puanı doğrular, sürümü karşılaştırır (`409 version_conflict`), kalem veya öğrenci notu kilitliyse (`GradeValidation.IsLocked`, `LockAt` sunucu saatine göre) ya da elle değiştirilmişse `409` döndürür, puanı `grd_assignment_grades` tablosuna yazar ve deneme en son deneme ise `grd_grades` içindeki ham ve nihai puanı günceller. İlk kayıtta ödevin `grd_items` kalemi 0–100 sınırıyla oluşturulur. Tablolar ve kısıtlar ([GrdDbContext][n-db]): `grd_assignment_grades (AssignmentId, LearnerId, Attempt)` benzersiz, `grd_items.AssignmentId` benzersiz ve `MinScore <= MaxScore` CHECK kısıtı, `grd_grades (ItemId, LearnerId)` benzersiz. Arayüz: `/assignments/{AssignmentId}/learners/{LearnerId}/grade` ([GradeEditor.razor][n-editor]); not defterinden gelinince `?courseId=` ile not defterine dönüş bağlantısı gösterilir (yalnız gezinme; yetki ödevden sunucuda belirlenir).
 
 ### Kanıt
 
@@ -66,7 +66,7 @@ Kullanıcı raporu ders bağlamında `gradereport/user:view` ister; başka kulla
 
 ### Yenide
 
-`GET /api/v1/courses/{courseId}/my-grades` `grade.view` ister; sorguda veya gövdede öğrenci seçimi `400` ile reddedilir ve not verisi dönmez ([GrdEndpoints][n-endpoints]). `GrdService.GetMyGradesAsync` öğrenciyi `ICurrentUser`'dan alır, yalnız doğrudan notlanan kalemleri (`ReportableItemsAsync`) ve `GradeVisibility.IsHidden` ile görünür olanları döndürür ([GrdService][n-service], [GradeVisibility][n-visibility]). Arayüz: `/courses/{CourseId}/my-grades` ([MyGrades.razor][n-mygrades]); `grd-api.js` bu istekte öğrenci parametresi göndermez.
+`GET /api/v1/courses/{courseId}/my-grades` `grade.view` ister; sorguda veya gövdede öğrenci seçimi `400` ile reddedilir ve not verisi dönmez ([GrdEndpoints][n-endpoints]). `GrdService.GetMyGradesAsync` öğrenciyi `ICurrentUser`'dan alır, yalnız doğrudan notlanan kalemleri (`ReportableItemsAsync`) ve `GradeVisibility.IsHidden` ile görünür olanları döndürür ([GrdService][n-service], [GradeVisibility][n-visibility]). Arayüz: `/grades` (`src/Moodle.Web/Pages/Grades.razor`) görüntülenebilir dersleri CRS'nin mevcut `GET /api/v1/courses` ucundan (`CrsApiClient`) listeler ve her ders için Notlarım / Not defteri bağlantısı verir; ders kimliğiyle açma alanı da durur. `/courses/{CourseId}/my-grades` ([MyGrades.razor][n-mygrades]) başlıkta ders adını `src/Moodle.Web/Grd/GrdCourseHeading.razor` ile (`GET /api/v1/courses/{id}`, ders başına bir kez, alınamazsa "Ders #id") gösterir; `grd-api.js` bu istekte öğrenci parametresi göndermez.
 
 ### Kanıt
 
@@ -87,7 +87,7 @@ Notlandırıcı raporu `gradereport/grader:view` ve `moodle/grade:viewall` ister
 
 ### Yenide
 
-`GET /api/v1/courses/{courseId}/gradebook?cursor=&limit=` ders bağlamında `grade.viewall` ister; `groupId` yok sayılır ([GrdEndpoints][n-endpoints]). `GrdService.GetGradebookAsync` öğrencileri `IAssignmentLearnerQuery` ile alır, `GradebookPaging` ile imleçli sayfalar (varsayılan 50, 1–200; imleç önceki sayfanın son öğrenci kimliği) ve her hücre için puanı, gizli, kilitli ve elle değiştirilmiş bayraklarını döndürür ([GrdService][n-service], [GradebookPaging][n-paging]). Arayüz: `/courses/{CourseId}/gradebook` ([Gradebook.razor][n-gradebook]); hücreden not düzenleme sayfasına bağlantı verilir.
+`GET /api/v1/courses/{courseId}/gradebook?cursor=&limit=` ders bağlamında `grade.viewall` ister; `groupId` yok sayılır ([GrdEndpoints][n-endpoints]). `GrdService.GetGradebookAsync` öğrencileri `IAssignmentLearnerQuery` ile alır, `GradebookPaging` ile imleçli sayfalar (varsayılan 50, 1–200; imleç önceki sayfanın son öğrenci kimliği) ve her hücre için puanı, gizli, kilitli ve elle değiştirilmiş bayraklarını döndürür ([GrdService][n-service], [GradebookPaging][n-paging]). Arayüz: `/courses/{CourseId}/gradebook` ([Gradebook.razor][n-gradebook]); başlıkta ders adı (`GrdCourseHeading.razor`), hücreden not düzenleme sayfasına `courseId` ile bağlantı verilir. Ders seçimi `/grades` ([Grades.razor](../../src/Moodle.Web/Pages/Grades.razor)).
 
 ### Kanıt
 

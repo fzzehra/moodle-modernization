@@ -1,0 +1,3 @@
+| Senaryo ve başlangıç | Beklenen sonuç | Moodle gerçekleşen ve kanıt | Yeni sistem gerçekleşen ve kanıt | Fark / durum |
+| --- | --- | --- | --- | --- |
+| **T-ASG-03** (ASG-FR-03, K). Ortak örnek veri; SENG101 Ödev 1'e 6 öğrenci teslim etti, 4'ü etmedi. `ogretmen1` teslim listesini açar. | Liste teslim eden ve teslim etmeyen öğrencileri doğru sayıda ayırt eder. | **Yeni koşu (2026-12-05):** ogretmen1: HTTP 200, 10 öğrenci satırı: 6 teslim etti, 4 teslim etmedi [kayıt](kayit.json) | **Yeni koşu (2026-12-05):** ogretmen1: HTTP 200, 10 satır (10 aktif öğrenci kaydı): 6 submitted, 4 notSubmitted, 0 diğer [kayıt](kayit.json) | **Aynı.** İki sistem de 10 öğrenciyi 6 teslim etti / 4 teslim etmedi olarak ayırt etti. |

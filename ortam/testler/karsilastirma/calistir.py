@@ -1,0 +1,38 @@
+"""Karşılaştırmalı senaryoları çalıştırır: python -I ortam/testler/karsilastirma/calistir.py [--cikti DIR] [--derlendi] [SENARYO...]"""
+from __future__ import annotations
+
+import argparse
+import importlib
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I bayrağı betik klasörünü sys.path'e eklemez.
+
+import karsilastirma as k  # noqa: E402
+
+SENARYOLAR = {f'T-AUTH-{n:02d}': f'senaryolar.t_auth_{n:02d}' for n in range(1, 11)}
+SENARYOLAR.update({'T-GRD-03': 'senaryolar.t_grd_03', 'T-GRD-05': 'senaryolar.t_grd_05'})
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument('senaryo', nargs='*', default=list(SENARYOLAR))
+    ap.add_argument('--cikti', help='Depo dışındaki çıktı üst dizini')
+    ap.add_argument('--derlendi', action='store_true', help='Yeni sistem imajı bu koşuda --build ile derlendi (beyan)')
+    arg = ap.parse_args()
+    sys.stdout.reconfigure(encoding='utf-8')
+    dizin = k.cikti_dizini(arg.cikti)
+    baglam = k.Baglam(k.kimlik_bilgileri())
+    sonuclar = [k.calistir(importlib.import_module(SENARYOLAR[s]).SENARYO, baglam) for s in arg.senaryo]
+    kayit = {'ortam': k.ortam(arg.derlendi), 'senaryolar': sonuclar}
+    (dizin / 'kayit.json').write_text(json.dumps(kayit, ensure_ascii=False, indent=1), encoding='utf-8')
+    (dizin / 'tablo.md').write_text(k.tablo(sonuclar), encoding='utf-8')
+    print(f'Çıktı: {dizin}')
+    for s in sonuclar:
+        print(f"{s['kimlik']}: {s['durum']} (beklenen: {s['beklenen_durum'] or '—'}) {s['açıklama']}")
+    return 0 if all(s['durum'] == s['beklenen_durum'] for s in sonuclar if s['beklenen_durum']) else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

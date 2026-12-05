@@ -16,7 +16,7 @@ Temiz `main` üzerinde `git fetch origin` ve `git pull --ff-only origin main` uy
 
 `docs/asg-wbs3/YZ-SURE-KANITI.json` içindeki ASG/FILE kapsamına ait 26 turn_id, eski yerel `rollout-2026-11-17T13-22-51-01a1e907-e592-7480-acb5-dd8f820e38f8.jsonl` dosyasındaki `event_msg/task_complete` kayıtlarıyla yeniden eşleştirildi. Kimliğe göre tekilleştirilmiş 26 kaydın duration_ms toplamı **19.156.067 ms = 5:19:16.067**; eski JSON ile eşleşir. Yalnız bu kesit incelendi; sonradan büyümüş oturum dosyasının tamamına aynı hash veya eksiksizlik iddiası yapılmaz. Ham konuşmalar/parolalar repository'ye kopyalanmadı.
 
-Bu toplam işlem süresidir: araç/test/onay beklemelerini içerebilir. Aktif model veya insan eforunu ve §1.4 / FILE yükleme §2.4 / ASG dosyalı teslim §2.4 dağılımını doğrulamaz. Bu nedenle üç efor satırı “Doğrulanamadı” olarak açıklandı; ortak toplam hiçbir satıra atanmadı. Kayıt boşluğu sıfır kabul edilmedi; araç dışı süre veya commit aralıklarından saat türetilmedi. Hata ve düzeltme anlatıları YZ-KAYDI'nda mevcut; kapsam bazında tekilleştirilmiş hata/bağımsız insan inceleme sayısı yoktur. SLOC ve COCOMO ortak hesaplamaya bırakıldı. Bugünkü test süresi geçmiş geliştirme eforuna eklenmedi.
+Bu toplam işlem süresidir: araç/test/onay beklemelerini içerebilir. Aktif model veya insan eforunu ve §1.4 / FILE yükleme §2.4 / ASG dosyalı teslim §2.4 dağılımını doğrulamaz. Bu nedenle üç efor satırı “Doğrulanamadı” olarak açıklandı; ortak toplam hiçbir satıra atanmadı. Kayıt boşluğu sıfır kabul edilmedi; araç dışı süre veya commit aralıklarından saat türetilmedi. Hata ve düzeltme anlatıları YZ-KAYDI'nda mevcut; kapsam bazında tekilleştirilmiş hata/bağımsız insan inceleme sayısı yoktur. 05.12.2026 tarihinde Fatma Zehra ortak SLOC/test satırı/COCOMO hesabını 47a4105 tabanında tamamladı; bu takipte sayısal değerler ve yöntem aynen korundu. Bugünkü test süresi geçmiş geliştirme eforuna eklenmedi.
 
 ## Yükleme–temizlik kilidi ve teknik tarif farkı
 
@@ -32,7 +32,7 @@ Kaynaklar: `src/Moodle.Infrastructure/Files/DraftUploadService.cs`, `FileMainten
 
 **Ekip kabulü bekleyen nokta:** Görev dağılımı yüklemede de `file_blob FOR UPDATE` tarif ederken mevcut çözüm yüklemede transaction advisory, temizlikte session advisory + satır kilidi kullanır. Davranış hedefinin bu çözümle karşılandığının Aslı Ceren/İrem ve görev kaydı sorumlusu tarafından kabul edilmesi gerekir. Teknik inceleme veya geçen test, ekip onayı yerine yazılmadı. İzlenebilirlikte başkasına ait FILE-BUG-04 satırı değiştirilmedi; ASG kapsamındaki takip notuyla eski açık-yarış ifadesi açıklığa kavuşturuldu.
 
-## Bu takipte testler
+## Tarihsel testler — 02.12.2026
 
 - Windows .NET SDK 10.0.403 ile Release derlendi; UNC üzerindeki DLL yükleme Windows Uygulama Denetimi (0x800711C7) tarafından engellendi. Test başarı sonucu değildir.
 - İlk Windows Docker mount denemesinde kaynak proje bulunamadı (MSB1009); testler başlamadı. WSL mutlak yoluyla tekrarlandı.
@@ -49,6 +49,35 @@ Tam Playwright, gerçek ClamAV ve tam regresyon bu belge takibinde yeniden çal�
 
 `git diff` incelendi; değişiklikler yalnız WBS-3 §1.4/§2.4/§3, ASG izlenebilirlik takip notu ve bu rapordadır. Diğer üyelerin tablo satırları değiştirilmedi. `git diff --check` geçti. Yeni rapor da boşluk/yerel Markdown bağlantıları açısından kontrol edildi.
 
-Aktif YZ eforu ve üç kapsam arasındaki süre dağılımı halen doğrulanamıyor. Ekip, advisory çözümünün görev dağılımındaki teknik tarif yerine kabulünü kayda geçirmelidir. Ortak satır sayımı/COCOMO ve başka sorumlunun eski FILE-BUG-04 notunun kendi sahibi tarafından güncellenmesi kalır. Bunlar tamamlanmış gösterilmedi.
+Aktif YZ eforu ve üç kapsam arasındaki süre dağılımı halen doğrulanamıyor. Ekip, advisory çözümünün görev dağılımındaki teknik tarif yerine kabulünü kayda geçirmelidir. Ortak satır sayımı/COCOMO #81 ile ve FILE-BUG-04 silme takibi #74 ile güncellendi; bu işleri tekrar yapmak gerekmiyor. Aktif efor ve açık kabul kaydı hâlâ eksik.
 
 Önerilen commit: `docs(asg-file): finalize WBS-3 follow-up and verify shared content locking`
+
+## Güncel uzlaştırma — 05.12.2026
+
+İnceleme tabanı: `8f2502322bfa473f168e70599eefdefa12e7bc20`. Yalnız merge edilmiş main çalışmaları alındı; açık #60/#90/#91 dalları birleştirilmedi. Fatma Zehra'nın tablo başlıkları, test satırları, SLOC/COCOMO değerleri ve hesap yöntemi korunur. ASG ödev/teslim 703/1.176 satır ve 252,0 saat tahmin; FILE yükleme/antivirüs 286/1.000 ve 98,0; ASG dosyalı teslim 409/549 ve 142,7. Bunlar geçmiş tabanlı tahminlerdir; aktif efor değildir. Yeni doğrulanabilir aktif süre bulunmadı.
+
+### Güncel yükleme, temizlik ve silme protokolü
+
+- **Yükleme:** `DraftUploadService.AddAsync` taslak satırını `FOR UPDATE` ile kilitler; içerik SHA-256 anahtarında transaction advisory kilidi blob sorgusu/fiziksel yazma öncesinde alınır. Taslak kilidi ile blob satır kilidi aynı şey değildir. İçerik kilidi transaction sonuna kadar tutulur.
+- **Temizlik:** `FileMaintenanceService.PurgeOrphanedBlobsAsync` aynı içerik anahtarında session advisory kilidi alır. `TryDeleteBlobRowAsync` blob satırını ayrıca `FOR UPDATE` ile kilitler; zaman/kullanım kontrolünü tekrarlar. Advisory kilit DB commit'inden sonraki fiziksel silmeyi de kapsar ve finally içinde iptalden bağımsız bırakılır.
+- **Silme:** İrem'in merge edilmiş [PR #74](https://github.com/fzzehra/moodle-modernization/pull/74), `FileService.SoftDeleteAsync` içine aynı anahtarda `pg_advisory_xact_lock` ekledi. `DeleteAsync`, `DeleteFromDraftAsync` ve `CommitAsync` replace yolu açık transaction içinde SaveChanges/commit yapar. Son etkin referans silinince OrphanedAt işaretlenir; mantıksal silme anında disk silinmez. Bu, 02.12 yükleme/temizlik denetiminden sonra eklenen ayrı korumadır.
+- **Yarış sınırı:** Henüz blob satırı yokken veya DB commit'i ile disk silme arasında yalnız `FOR UPDATE` yeterli değildir; aynı anahtardaki advisory protokolü bu aralığı kapsar. Protokole katılmayan yazıcılar için garanti verilmez. Disk silme başarısız olursa DB satırı geri gelmez; kayıtsız fiziksel içerik kalabilir ve hata raporlanır. DB/disk arasında dağıtık ACID iddiası yoktur.
+
+**Ekip kararı:** #74'ün merge edilmesi protokolün başka ekip üyesince kullanıldığının kanıtıdır. #59/#60 incelemelerinde açık insan onayı/karar kaydı bulunmadı. Görev tarifindeki yükleme blob `FOR UPDATE` yerine advisory protokolünün açık kabulü beklemeye devam eder. Teknik test başarısı ekip onayı sayılmaz.
+
+### Yeni hedefli test koşusu — 05.12.2026
+
+Uygulama/test tabanı `8f2502322bfa473f168e70599eefdefa12e7bc20` + yalnız belge uzlaştırması. Linux SDK 10.0 Docker konteynerinde kaynak salt okunur bağlandı ve /tmp/work kopyasında Release derlendi. Docker socket + Testcontainers PostgreSQL 17 kullanıldı; mevcut uygulama DB/ölçüm volume'ları kullanılmadı. Test sonuçları bu koşuya aittir; 02.12 tarihli 102 sonuçla birleştirilmez.
+
+- integration: 40 başarılı, 0 başarısız, 0 çalıştırılmayan. TRX: `coverage/wbs3-reconcile/integration.trx` (ignored). SHA-256: `39d80a4a0dcca6e8f61f92b03208d0105de6764c628d24561088191b0bba61d2`.
+- unit: 63 başarılı, 0 başarısız, 0 çalıştırılmayan. TRX: `coverage/wbs3-reconcile/unit.trx` (ignored). SHA-256: `7530106a968303e9955863ef61b7c0527e46dcfa1678c5f41c011e3654cf4b78`.
+- `FileUploadV2Tests`: {'Passed': 24}.
+- `FileMaintenanceTests`: {'Passed': 8}.
+- `CourseSectionIntegrationTests`: {'Passed': 1}.
+- `FileCrossProcessTests`: {'Passed': 6}.
+- `FileDeleteBlobLockTests`: {'Passed': 1}.
+
+Birim filtresi: AssignmentServiceTests, UploadValidationTests, FileRetentionRulesTests. Entegrasyon filtresi: FileCrossProcessTests, FileDeleteBlobLockTests, FileUploadV2Tests, CourseSectionIntegrationTests, FileMaintenanceTests. Yeniden üretim: yukarıdaki dotnet test komutlarında bu sınıfları FullyQualifiedName filtresiyle seçin; kaynak kopyası/Docker socket/TESTCONTAINERS_HOST_OVERRIDE=host.docker.internal koşullarıyla çalıştırın. Yerel çalıştırıcı coverage/wbs3-reconcile/run.sh; günlük run.log. Mevcut LocalDiskFileStoreTests xUnit2031 uyarısı görüldü; üretim/test kodu değiştirilmedi. Tam regresyon, Playwright, JS, gerçek ClamAV ve WBS-5 karşılaştırmaları bu görevde çalıştırılmadı.
+
+**YZ teslim kaydı:** Codex gpt-6.1-sol; kullanıcı onaylı #59 uzlaştırması, gerçek kaynak incelemesi, hedefli testler ve belge kontrolleri. Aktif YZ/insan eforu ölçülmedi. Kullanıcının uygulama onayı, teknik kilit tasarımının bağımsız ekip kabulü yerine yazılmadı.

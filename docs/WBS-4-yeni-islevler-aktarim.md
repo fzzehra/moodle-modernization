@@ -1,0 +1,295 @@
+# WBS-4 Yeni İşlevlerin Geliştirilmesi ve Moodle Verisinin Aktarımı
+
+Bu iş paketi Moodle'da bulunmayan işlevleri (ADV danışmanlık, PLAN eğitim planı, dosya geri alma) ve GRD-FR-04'ü geliştirir, Moodle verisini yeni sisteme aktarır ve regresyon testlerini CI'a bağlar. Kapsam ve sahipler WBS-4–7 iş bölümüne (01.12.2026) göredir. Önceki karar: Moodle'da var olan işlevler WBS-3'te, yeni işlevler ve veri aktarımı WBS-4'te geliştirilir ([WBS-1 §9](WBS-1-analiz.md)).
+
+Herkes yalnızca kendi bölümünü düzenler. Her bölümde [WBS-2 §4.3](WBS-2-tasarim.md) şablonuyla yapay zekâ kaydı bulunur; yalnızca YZ ile harcanan gerçek süre yazılır. Gereksinim ve test bağlantıları [izlenebilirlik.md](izlenebilirlik.md) dosyasında tutulur, özellik bazında dönüşüm kayıtları [donusum/](donusum/_sablon.md) altındadır.
+
+## 0. Ekipçe alınan kararlar
+
+Kaynak: WBS-4–7 iş bölümü, "Ekipçe alınan kararlar". ADV arayüz imzaları: [ADV ortak sözleşmeleri](ADV-Ortak-Sozlesmeler-v3.md).
+
+| Konu | Karar |
+| --- | --- |
+| Parolalar | Moodle özetleri Identity biçimine uymaz. Eski özeti tanıyan özel `IPasswordHasher`; ilk girişte `SuccessRehashNeeded` ile yeni biçime geçilir. Özet biçimi önce eski veritabanından kontrol edilir. |
+| Kimlikler | Aktarım, örnek veri yüklemesi kapalı boş bir veritabanına yapılır; Moodle id'leri korunur. |
+| Roller ve kayıt yöntemleri | Aynı derste birden fazla rolde en yetkili rol seçilir. Self ve manuel kayıt tek yönteme düşer (CRS-FR-06 sapması onaylandı). Kaybolan bilgi "bilinçli sadeleştirme" olarak raporlanır. |
+| Kontenjan | ADV'de ders başına ayrı tablo. Sayım: etkin öğrenci kayıtlarının tamamı; bekleyen talepler sayılmaz. Onayda kontenjan satırı `FOR UPDATE` ile kilitlenip yeniden kontrol edilir; doluysa `409`. |
+| Ön şart tamamlama | ADV'de "tamamlanan dersler" tablosu (öğrenci, ders, tarih, kaynak); öğretmen veya yönetici işaretler. Moodle `course_completions` aktarımla taşınır. |
+| ADV-BR-01 | Karar bilgileri ADV kayıt talebinde. CRS kayıt tablosuna `EnrolledBy`, `EnrolledAt`; aktarımda `user_enrolments.modifierid` ve `timecreated` ile doldurulur (eski kayıtlarda boş olabilir). |
+| ADV ortak arayüzleri | `IPrerequisiteQuery` (PLAN da kullanır), `ICapacityQuery`, `IEnrolmentRequestService`, `IAdvisorDecisionService`, `ICourseEnrolmentCommand`. |
+| Onayda yetki | Onaylanmış talepte yetkiyi ADV kontrol eder; `ICourseEnrolmentCommand` ile kayıtta CRS `course.role.assign` yetkisini tekrar kontrol etmez. |
+| Dosya özetleri | Moodle SHA-1, yeni sistem SHA-256; aktarımda her dosya okunup yeniden özetlenir. |
+| K6 statik analiz | İki sistem SonarCloud ile ölçülür. Kapsam: iki sistemde karşılığı olan üretim kodu; testler, migration'lar, üretilmiş kod ve üçüncü taraf kütüphaneler hariç. Moodle'da yalnızca proje kapsamındaki modüller taranır, taranan dosya listesi rapora yazılır. |
+
+**Kapsam dışı:** ASG gecikme hatırlatması (ankette öneri olarak çıktı, ekip kararıyla alınmadı; nihai raporda belirtilir).
+
+Her bölüm aşağıdaki alt başlıkları kullanır:
+
+- **Kapsam ve gereksinimler:** gereksinim kimlikleri, sınıf (K/D/Y) ve öncelik (M/S/C).
+- **Tasarım:** veri modeli, API, yetki, bağlı arayüzler (hazır değilse sahte gerçekleme).
+- **Uygulama:** sınıflar, uçlar, tablolar, migration'lar, PR'lar.
+- **Testler:** birim, entegrasyon, kabul testleri ve sonuçları (yalnızca çalıştırılmış koşular).
+- **YZ kaydı:** WBS-2 §4.3 şablonu.
+- **Sınırlılıklar.**
+
+## 1. ADV 1: Ön şart, kontenjan ve ders tamamlama (Sinem)
+
+ADV veri modeli, beş ortak arayüz ve sahte gerçeklemeleri; ADV-FR-01, 02, 03, 06; ADV-BR-01–04; "tamamlanan dersler" tablosu ve `course_completions` aktarım adımı; CRS `EnrolledBy`/`EnrolledAt` ve `ICourseEnrolmentCommand`; ön şart tanımlama ve öğrenci kayıt talebi sayfaları.
+
+**Durum (05.12.2026).** Bu bölümde yalnızca CRS `EnrolledBy`/`EnrolledAt` geliştirmesi yapıldı. ADV veri modeli, `AdvDbContext`, gerçek servisler, `ICourseEnrolmentCommand`, sayfalar ve `course_completions` aktarımı başlatılmadı. Bunlar [ADV ortak sözleşmeleri](ADV-Ortak-Sozlesmeler-v3.md#8-cevap-bekleyen-teknik-öneriler-onaylanmadı) §8'deki ekip kararlarını (K-1…K-7) bekliyor.
+
+### 1.1 Kapsam ve gereksinimler
+
+| Kimlik | Sınıf | Öncelik | Bu bölümdeki durum |
+| --- | --- | --- | --- |
+| ADV-BR-01 | K | M | **Kısmen.** CRS tarafı yapıldı: kayıt satırında kaydı yapan ve kayıt zamanı tutuluyor. ADV kayıt talebindeki karar bilgisi (karar veren, zaman, gerekçe) yok. ADV-BR-01 karşılanmış sayılmaz. |
+| ADV-FR-01, 02, 03, 06; ADV-BR-02–04 | Y/K | — | Başlanmadı (ekip kararı bekliyor). |
+
+Ekip kararı (§0, ADV-BR-01): CRS kayıt tablosuna `EnrolledBy` ve `EnrolledAt` eklenir. Aktarımda bu alanlar `user_enrolments.modifierid` ve `timecreated` ile doldurulur, eski kayıtlarda boş olabilir. Mevcut elle kayıt ucunun da bu alanları doldurması Sinem'in önerisidir (U-10) ve ekip cevabı bekliyor.
+
+### 1.2 Tasarım
+
+- **Veri modeli:** `crs_enrolments` tablosunda iki yeni nullable sütun var. `EnrolledBy` (`integer`) AUTH kullanıcı kimliğidir. Kullanıcı başka bağlamda olduğu için FK yok. `EnrolledAt` (`timestamp with time zone`) UTC zamandır. Varsayılan değer yok. Migration öncesi satırlar ve örnek veri `null` kalır; geçmiş bilgi uydurulmaz. [CRS veritabanı](crs-veritabani.md#kaydı-yapan-ve-kayıt-zamanı-adv-br-01)
+- **Yazma kuralı:** Değerleri yalnızca `CrsService.EnrolAsync` yazar, o da yalnızca kayıt oluşturulurken. `EnrolledBy` oturumdaki kullanıcıdır (kaydedilen kullanıcı değil), `EnrolledAt` sunucu zamanıdır. Rol, durum ve tarih güncellemeleri bu alanları değiştirmez.
+- **API:** Kayıt yanıtları `enrolledBy` ve `enrolledAt` döndürür. İstemci bu alanları `POST` veya `PATCH` gövdesinde gönderirse bilinmeyen alan olarak `400` alır. [CRS API](crs-api.md)
+- **Olay:** `enrolment.created` olayının `ChangedFields` listesi yeni sütunları içerir. Güncelleme olaylarında görünmezler, çünkü değişmezler.
+
+### 1.3 Uygulama
+
+| Katman | Dosyalar |
+| --- | --- |
+| Domain | `src/Moodle.Domain/Courses/CourseEntities.cs` (`CourseEnrolment.EnrolledBy`, `EnrolledAt`) |
+| Veri erişimi | `src/Moodle.Infrastructure/Courses/CrsDbContext.cs`; migration `src/Moodle.Infrastructure/Courses/Migrations/20261205134752_CrsEnrolmentAudit.cs` (yalnız `AddColumn`/`DropColumn`, veri güncellemesi yok) ve model anlık görüntüsü |
+| Servis | `src/Moodle.Infrastructure/Courses/CrsService.cs` (`EnrolAsync` oluşturmada yazar; geçersiz kullanıcı kimliği veritabanına gitmeden reddedilir) |
+| API | `src/Moodle.Api/Courses/CrsEndpoints.cs` (`POST /courses/{id}/enrolments` oturum kullanıcısını iletir) |
+
+**PR durumu:** Migration PR'ı henüz açılmadı. Değişiklikler yerel `sinem/crs-enrolment-audit` dalında ve commit edilmemiş durumda. Dal uzak depoya gönderilmedi.
+
+### 1.4 Testler
+
+Yeni koşu, 05.12.2026, yerel çalışma ağacında (`0651a2a` tabanı ve commit edilmemiş değişiklikler):
+
+| Test | Kapsam | Sonuç |
+| --- | --- | --- |
+| `CrsEnrolmentAuditTests` (birim) | Sütunların nullable, varsayılansız ve FK'siz olması; geçersiz kullanıcı kimliğinin veritabanına gitmeden reddi | 4/4 başarılı |
+| `CrsEnrolmentAuditPostgresTests` (entegrasyon, gerçek PostgreSQL) | Elle kayıtta oturum kullanıcısı ve sunucu zamanı yazılır. İstemci alanları gönderemez ve değiştiremez. Durum, rol ve tarih güncellemeleri ilk değerleri korur. Eski satırlar güncelleme sonrası `null` kalır. Servis çağıranın verdiği değerleri yok sayar. Migration nullable sütun ekler ve mevcut satırları `null` bırakır. | 6/6 başarılı |
+| CRS entegrasyon koşusu (regresyon) | Mevcut CRS testleri | 212/212 başarılı (aynı gün, geliştirme sırasında; bu bölüm yazılırken yeniden çalıştırılmadı) |
+
+Bağımsız WBS-5 karşılaştırması yapılmadı. Aktarılmış veriyle doğrulama, aktarım adımı yazılınca yapılabilir.
+
+### 1.5 YZ kaydı
+
+**Model ve sürüm:** Claude Code (Claude Opus 5.5).
+**Kullanılan adım(lar):** Kodun anlaşılması (CRS kayıt akışı, olay tetikleyicisi), Moodle kaynağında `modifierid` yazımının doğrulanması, hedef dilde kod üretme, migration üretimi (`dotnet ef`) ve gözden geçirme, test senaryosu üretme, belge güncelleme.
+**Verilen bağlam:** WBS-4–7 iş bölümündeki ADV-BR-01 kararı, [ADV ortak sözleşmeleri](ADV-Ortak-Sozlesmeler-v3.md) U-1 ve U-10, mevcut CRS kodu ve testleri, Moodle 5.3.1 `enrollib.php`.
+**Yapılan iş:** İki alan, migration, servis ve uç değişikliği, 4 birim ve 6 entegrasyon testi, CRS API ve veritabanı belgeleri.
+**İnsan kararları:** Kapsam yalnız CRS alanları ve elle kayıt ucuyla sınırlandı (`ICourseEnrolmentCommand`, ADV servisleri ve K-1…K-7 hariç). Eski kayıtlar için bilgi uydurulmadı. Seray'ın aktarım koduna dokunulmadı.
+**İnsan incelemesi:** Henüz yapılmadı (döngüsel kural).
+**Harcanan süre:** Ölçülmedi.
+**Kanıt:** Yerel `sinem/crs-enrolment-audit` dalı; ayrıntılı kayıt [CRS veritabanı](crs-veritabani.md#kaydı-yapan-ve-kayıt-zamanı-adv-br-01) belgesinde.
+
+### 1.6 Sınırlılıklar
+
+- **ADV-BR-01 tamamlanmadı.** Karar bilgisini taşıyan ADV kayıt talebi ve onaylanan talebi kaydeden `ICourseEnrolmentCommand` yok. Komut gerçeklemesi aynı alanları ayrıca yazmalıdır.
+- **`modifierid` son düzenleyeni gösterebilir.** Moodle `user_enrolments.modifierid` alanını kayıt oluşturulurken yazar (`public/lib/enrollib.php:2145-2147`), ancak `update_user_enrol()` her güncellemede üzerine yazar (`public/lib/enrollib.php:2261-2262`). Yeni sistemde `EnrolledBy` yalnız ilk kaydı yapanı tutar. Ekip kararındaki `modifierid → EnrolledBy` eşlemesi değiştirilmedi. Bu yüzden sonradan güncellenmiş Moodle kayıtlarında aktarılan değer, ilk kaydı yapanı değil son değiştireni gösterir. Moodle satırında ilk kaydı yapanı ayrıca tutan bir alan yok. `timecreated → EnrolledAt` eşlemesinde bu sorun yok. Bu fark aktarımın kaybolan veya değişen bilgi raporunda belirtilmeli (Seray, §4.6). [ADV ortak sözleşmeleri §7](ADV-Ortak-Sozlesmeler-v3.md)
+- **U-10 açık.** Elle kayıt ucunun da alanları doldurması ekip kararı değil, uygulanmış bir öneridir.
+- Örnek veri kayıtları ve migration öncesi satırlar `null` döner. Arayüzde bu alanlar gösterilmiyor.
+
+## 2. ADV 2: Danışman onay akışı (Fatma Zehra)
+
+ADV-FR-04, 05, ADV-NFR-01: danışman rolü, onay/red, karar kaydı (karar veren, zaman, gerekçe), yetkisiz kişinin karar verememesi; onayda kontenjanın `FOR UPDATE` ile yeniden kontrolü; onaylanan talebin `ICourseEnrolmentCommand` ile CRS'ye kaydı; danışmanın bekleyen talepler ve onay/red sayfası. ADV 1 iskeletine bağlıdır.
+
+### 2.1 Kapsam ve gereksinimler
+
+_Doldurulacak._
+
+### 2.2 Tasarım
+
+_Doldurulacak._
+
+### 2.3 Uygulama
+
+_Doldurulacak._
+
+### 2.4 Testler
+
+_Doldurulacak._
+
+### 2.5 YZ kaydı
+
+_Doldurulacak._
+
+### 2.6 Sınırlılıklar
+
+_Doldurulacak._
+
+## 3. PLAN, alternatif ders önerisi ve Moodle parola doğrulayıcı (İrem)
+
+PLAN-FR-01–05, PLAN-NFR-01; ADV-FR-07 (PLAN ile ortak kısıt sözlüğü); öğrencinin plan sayfası ve danışmanın salt okunur görünümü; Moodle parola doğrulayıcı (`IPasswordHasher`, `SuccessRehashNeeded`). ADV'ye sahte gerçeklemeyle bağlanır.
+
+### 3.1 Kapsam ve gereksinimler
+
+| Kimlik | Sınıf | Öncelik | Açıklama |
+| --- | --- | --- | --- |
+| PLAN-FR-01 | Y | M | Zorunlu ön şartları sağlanan dersleri listeleme. |
+| PLAN-FR-02 | Y | S | Yumuşak kısıtı sağlanmayan dersi uyarı etiketiyle listede tutma. |
+| PLAN-FR-03 | Y | S | Kontenjanı dolu dersi "dolu" etiketiyle işaretleme. |
+| PLAN-FR-04 | Y | M | Her önerilen/engellenen ders için en az bir gerekçe. |
+| PLAN-FR-05 | Y | C | Danışman/yönetici salt okunur görünüm. |
+| PLAN-NFR-01 | Y | M | Başka öğrencinin plan verisine yetkisiz erişimin reddi. |
+| ADV-FR-07 | Y | C | Reddedilen derse alternatif öneri (PLAN'ın kendi önerilen listesinden). |
+
+Moodle parola doğrulayıcı ayrı bir gereksinim kimliğine bağlı değildir; ekip kararı tablosundaki "Parolalar" satırının uygulamasıdır (bu bölümün girişi).
+
+### 3.2 Tasarım
+
+PLAN kendi kısıt modelini tanımlamaz; ADV'nin (Sinem, henüz yazılmadı) ürettiği `hard`/`soft` ön şart kurallarını ve CRS'nin (gerçek) müfredatını tüketir. Veritabanı tablosu yok — PLAN-FR-01–04'ün hepsi "şu an hesapla ve göster" türünden, kalıcı durum gerektirmiyor.
+
+Bağlı arayüzler (hepsi `src/Moodle.Application/Abstractions/`):
+- `IPrerequisiteQuery`, `ICapacityQuery` — Sinem'in yayımladığı [ADV ortak sözleşmeleri](ADV-Ortak-Sozlesmeler-v3.md) §5.1/§5.2 ile birebir; ADV henüz yazılmadığından `Moodle.Infrastructure.Fakes.FakePrerequisiteQuery`/`FakeCapacityQuery` ile karşılanır (CRS hazır olmadan önce `IEnrolmentQuery`→`FakeEnrolmentQuery` ile aynı desen).
+- `ICourseCatalogQuery` — CRS'ye eklendi (`CrsService.ListAllAsync`), **sahte değil**; CRS zaten gerçek.
+- `IAdvisorAssignmentQuery` — Sinem'in 5 sözleşmesinde karşılığı yok ("öğrencinin aktif danışmanı kim" sorusu hiçbirinin kapsamında değil); PLAN-FR-05 için gerekli olduğundan kendi küçük arayüzüm olarak eklendi, `FakeAdvisorAssignmentQuery` ile karşılanır. ADV gerçek `AdvisorAssignment` varlığını sunduğunda buraya bağlanabilir ya da ekip bunu 6. ortak arayüz olarak ADV'nin kendi listesine eklemeyi tercih edebilir — **ekibe açık bir not.**
+
+Yetkilendirme genel `CapabilityRules`/`ContextRef.ForCourse` ders modelini kullanmaz: PLAN'ın doğal bağlamı bir öğrencidir, ders değil. `PlanAuthorization` kendi dar kuralını uygular: sahibi, atanmış danışmanı (yukarıdaki `IAdvisorAssignmentQuery`) veya yeni `plan.viewall` yetkisine (`CapabilityRules`, yalnızca site yöneticisi) sahip biri.
+
+**K-4/U-6 (ADV yetkisinin `CapabilityRules`'a nereye ekleneceği) açık bırakıldı.** `plan.viewall` yalnızca PLAN'a özgüdür, danışman rolünden bağımsızdır. "Danışman" rolü ve ona ait karar/onay yetenekleri (ADV-FR-04/05) Fatma Zehra'nın ADV 2 görevine yazılı; o rol modeli netleşmeden `CapabilityRules`'a ADV'ye özgü bir yetenek eklemek erken olur. Öneri: K-4'e ekip cevabı Fatma Zehra'nın ADV 2 PR'ında verilsin.
+
+Moodle parola doğrulayıcı: `IPasswordHasher<AppUser>` özel gerçeklemesi (`MoodleLegacyPasswordHasher<TUser>`), eski (Moodle) hash biçimini (**SHA-512 crypt/`$6$`**, bu makinedeki gerçek `moodle-docker` veritabanı sorgulanarak doğrulandı — bkz. [AUTH dönüşüm kaydı §5](donusum/AUTH.md)) tanıyıp `PasswordVerificationResult.SuccessRehashNeeded` döndürerek ASP.NET Identity'nin otomatik yeniden-hash'lemesini tetikler (`AuthService`'te ek kod gerekmez). DI kaydı bilerek `AddIdentityCore`'dan **önce** yapılır (Identity'nin `TryAddScoped` kaydını geçersiz kılmaması için).
+
+### 3.3 Uygulama
+
+| Katman | Dosyalar |
+| --- | --- |
+| Öneri motoru | `src/Moodle.Application/Planning/PlanRecommendationService.cs` — `BuildPlanAsync` (PLAN-FR-01–04), `SuggestAlternativesAsync` (ADV-FR-07) |
+| API | `src/Moodle.Api/Planning/PlanEndpoints.cs` (`GET /students/me/plan`, `GET /students/me/plan/alternatives/{id}`, `GET /students/{studentId}/plan`), `PlanAuthorization.cs` (PLAN-NFR-01, PLAN-FR-05) |
+| Sayfa | `src/Moodle.Web/Pages/Plan.razor` (kendi planım), `AdvisorPlan.razor` (danışman salt okunur), `src/Moodle.Web/Plan/` (API client, page base, bileşenler) |
+| Domain | `src/Moodle.Domain/Advising/PrerequisiteKind.cs` — sözleşmenin derlenmesi için eklenen tek tip; diğer dört ADV varlığı ve migration Sinem'in iskelet PR'ının kapsamındadır |
+| Yetki | `src/Moodle.Application/Auth/CapabilityRules.cs`'e `plan.viewall` eklendi |
+| Parola doğrulayıcı | `src/Moodle.Infrastructure/Auth/MoodleLegacyPasswordHasher.cs`; `Moodle.Infrastructure.csproj`'a `CryptSharpStandard` 1.0.0 paketi eklendi (SHA-512 crypt/`$6$` desteği); DI kaydı `DependencyInjection.cs`'te |
+
+Migration/tablo yok (PLAN'ın kendi kalıcı durumu yok). PR'lar bu dalda: `irem/wbs4-plan-module`, `irem/wbs4-plan-adv-contracts-alignment` (ADV sözleşme hizalaması, bkz. §3.5), `irem/wbs4-moodle-password-hasher`.
+
+### 3.4 Testler
+
+5 birim testi (`PlanRecommendationServiceTests`, saf öneri motoru), 7 birim testi (`PlanAuthorizationTests`, sahip/danışman/yönetici/yabancı/anonim dallanması) — **Yeni koşu**, 521 birim testinin tamamı yeşil.
+
+**Yeni koşu (05.12.2026), canlı sistemde (`localhost:8080`) `curl` ile uçtan uca doğrulama:** `ogrenci1` (SENG101 tamamlanmış) → SENG201 önerildi, CENG301 engellendi; `danisman1` kendi öğrencisinin (#6) planını görebildi, atanmadığı öğrencinin (#8) planında 403 aldı; `ogrenci2` başka öğrencinin planında 403 aldı; `alternatives/3` (CENG301 reddi) → SENG201 döndü.
+
+**Parola doğrulayıcı:** gerçek `moodle-docker` veritabanından `ogrenci1`'in gerçek özeti çekilip ayrı bir betikle doğrudan doğrulandı: `Crypter.CheckPassword("ogrenci1", <gerçek özet>)` → `True`, yanlış şifreyle `False` (ayrıntı: [AUTH dönüşüm kaydı §5](donusum/AUTH.md)). 9 birim testi (`MoodleLegacyPasswordHasherTests`), 2 entegrasyon testi (`MoodleLegacyPasswordHasherIntegrationTests`, gerçek PostgreSQL + gerçek HTTP: SHA-512 crypt özetiyle veritabanına yazılmış kullanıcı `/api/v1/auth/login`'e eski parolasıyla giriş yapıyor, başarılı girişten sonra özetin Identity biçimine döndüğü ve aynı parolayla ikinci girişin çalıştığı doğrulanıyor; yanlış parolada özetin değişmediği de ayrıca doğrulanıyor). Tüm paket (530 birim + AUTH entegrasyon alt kümesi 61) yeniden koşuldu, regresyon yok.
+
+### 3.5 YZ kaydı
+
+**Model ve sürüm:** Claude Code (Claude Sonnet 5).
+**Kullanılan adım(lar):** Kodun anlaşılması (GRD'nin my-grades/authorization/API-client deseni, CRS'nin ICourseDirectory/IEnrolmentQuery deseni), gereksinim eşleştirmesi (WBS-1 §5.5, §4.3.9), hedef dilde kod üretme, test senaryosu üretme.
+**Verilen bağlam:** WBS-1 §5 (PLAN), §4.3 (ADV), WBS-2 §3.3 (ADV veri/API tasarımı, İrem'in kendi önceki tasarımı), mevcut `GrdEndpoints.cs`/`GrdAuthorization.cs`/`GrdService.cs`/`MyGrades.razor`/`GrdApiClient.cs`/`GrdPageBase.cs` (desen), `CrsService.cs`, `DependencyInjection.cs`'teki Fake/DI deseni.
+**Yapılan iş:** 4 yeni arayüz + 4 sahte gerçekleme, `CrsService`'e `ICourseCatalogQuery` eklenmesi, öneri motoru, API+yetki, Blazor sayfaları, 12 birim testi; tamamı tek oturumda üretildi.
+**Yapılan düzeltmeler:** İlk kapasite testinde (`Full_course_is_flagged_full_instead_of_recommended`) `AlwaysFullCapacity` sahtesinin TÜM dersleri dolu saydığı unutulup yalnızca tek bir "dolu" ders beklenmişti; test, CENG301'in zaten hard ön şart yüzünden engellendiğini de hesaba katacak şekilde düzeltildi. İlk taslaktaki kullanılmayan/derlenmeyen bir yardımcı arayüz (`ICapacityQueryOverride`) temizlendi.
+**İnsan incelemesi:** Henüz tamamlanmadı (döngüsel kural: Seray → İrem → Sinem → Aslı Ceren → Fatma Zehra → Seray).
+**Harcanan süre:** Ölçülmedi.
+**Kanıt:** Bu PR'ın dalları (`irem/wbs4-plan-module`); 521 birim + 510 entegrasyon testi (tüm paket) yeşil.
+
+**Takip (05.12.2026, aynı gün): ADV sözleşme hizalaması.** PLAN ilk kez main'e birleştirildikten kısa süre sonra Sinem'in [ADV ortak sözleşmeleri](ADV-Ortak-Sozlesmeler-v3.md) (PR #72) push'landığı fark edildi — ilk taslağımdaki `IPrerequisiteQuery`/`ICapacityQuery` (basit `string Kind`/`bool IsFullAsync`) onun yayımladığı gerçek sözleşmeden farklıydı. Kullanıcıyla (İrem) birlikte karar verildi: hemen hizala. Arayüzler ve Fake'ler Sinem'in §5.1/§5.2'siyle birebir değiştirildi, `PlanRecommendationService` ön şart tatmin mantığını kendisi yorumlamayıp ADV'nin `EvaluateAsync`'ine devredecek şekilde sadeleştirildi. Tüm testler tekrar yeşil. **Kanıt:** dal `irem/wbs4-plan-adv-contracts-alignment`.
+
+**Takip (05.12.2026): Moodle parola doğrulayıcı.** `MoodleLegacyPasswordHasher<TUser>` yazıldı (ayrıntı: [AUTH dönüşüm kaydı §5](donusum/AUTH.md)); ilk sürümde özet biçimi bcrypt varsayılmıştı. **Takip (aynı gün):** bu makinede zaten kurulu `moodle-docker` veritabanı container'ı başlatılıp `m_user.password` sorgulandı — gerçek biçim bcrypt değil, **`$6$rounds=...` (SHA-512 crypt)** çıktı; ilk varsayım yanlıştı. `BCrypt.Net-Next` → `CryptSharpStandard`'a geçildi, doğrulayıcı yeniden yazıldı ve `ogrenci1`'in gerçek özetiyle doğrudan doğrulandı. **Kanıt:** dal `irem/wbs4-moodle-password-hasher`.
+
+### 3.6 Sınırlılıklar
+
+- **Moodle parola doğrulayıcısının özet biçimi artık doğrulanmış durumda** (bu makinedeki gerçek `moodle-docker` veritabanı, bkz. yukarı) — ancak yalnızca tek bir Moodle kurulumu/örnek veri setinde gözlemlendi. Gerçek aktarım sırasında (Seray'ın işi) her kullanıcının gerçek özetinin de `$6$` ile başladığı ayrıca teyit edilmeli; farklı bir doğrulama eklentisi (`auth_*`) kullanan hesaplar varsa farklı bir biçim çıkabilir.
+- **`IAdvisorAssignmentQuery` örnek veriye gömülü sabit verilerle çalışıyor** (danışman-öğrenci ataması kod içinde sabit), gerçek ADV `AdvisorAssignment` tablosu gelene kadar.
+- **ADV'nin gerçek `EvaluateAsync`/`GetAsync` davranışı doğrulanmadı** — yalnızca sahte gerçeklemeye karşı test edildi; Sinem'in gerçek servisi bağlanınca WBS-5 karşılaştırması gerekir.
+
+## 4. Veri aktarımı 1 ve regresyon paketi (Seray)
+
+Aktarım aracının iskeleti ve `IMigrationStep` arayüzü; kullanıcılar, roller, kategoriler, dersler, kayıtlar (id'ler korunur, en yetkili rol, `EnrolledBy`/`EnrolledAt`); tekrar çalıştırılabilirlik, sayı karşılaştırma raporu ve kaybolan bilgi raporu. Regresyon paketi: Playwright ve JS testlerinin CI'a eklenmesi.
+
+### 4.1 Kapsam ve gereksinimler
+
+_Doldurulacak._
+
+### 4.2 Tasarım
+
+_Doldurulacak._
+
+### 4.3 Uygulama
+
+_Doldurulacak._
+
+### 4.4 Testler ve aktarım raporları
+
+_Doldurulacak._
+
+### 4.5 YZ kaydı
+
+_Doldurulacak._
+
+### 4.6 Sınırlılıklar ve kaybolan bilgi
+
+_Doldurulacak._
+
+## 5. Veri aktarımı 2 (Aslı Ceren)
+
+Ödevler, teslimler, notlar; dosyalar `moodledata/filedir`'den okunup SHA-256 ile yeniden özetlenir; sayı ve özet karşılaştırması. Aktarım aracı iskeletine bağlıdır.
+
+### 5.1 Kapsam ve gereksinimler
+
+_Doldurulacak._
+
+### 5.2 Tasarım
+
+_Doldurulacak._
+
+### 5.3 Uygulama
+
+_Doldurulacak._
+
+### 5.4 Testler ve aktarım raporları
+
+_Doldurulacak._
+
+### 5.5 YZ kaydı
+
+_Doldurulacak._
+
+### 5.6 Sınırlılıklar ve kaybolan bilgi
+
+_Doldurulacak._
+
+## 6. Dosya geri alma (Seray)
+
+`POST /files/{id}/restore` (Y/C), çöp kutusu listeleme ucu, aynı adda dosya varsa `409`, `OrphanedAt` temizliği, kota kontrolü ve testler. Veri aktarımı 1'den sonra yapılır.
+
+### 6.1 Kapsam ve gereksinimler
+
+_Doldurulacak._
+
+### 6.2 Tasarım
+
+_Doldurulacak._
+
+### 6.3 Uygulama
+
+_Doldurulacak._
+
+### 6.4 Testler
+
+_Doldurulacak._
+
+### 6.5 YZ kaydı
+
+_Doldurulacak._
+
+### 6.6 Sınırlılıklar
+
+_Doldurulacak._
+
+## 7. GRD-FR-04: Kilitli ve elle değiştirilmiş notların ayırt edilmesi (Sinem)
+
+Kabul ölçütleri [WBS-1 §4.5.9](WBS-1-analiz.md) bölümündedir. T-GRD-06 karşılaştırması: [WBS-5 GRD](wbs5-grd-karsilastirma.md).
+
+### 7.1 Kapsam ve kabul
+
+_Doldurulacak._
+
+### 7.2 YZ kaydı
+
+_Doldurulacak._

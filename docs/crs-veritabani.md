@@ -5,6 +5,38 @@ tablolarını kullanır. `InitialCrs` migration'ı bu tabloları, yabancı anaht
 ve benzersiz indeksleri oluşturur. Uygulama başlangıcında otomatik migration
 çalıştırılmaz; veritabanı güncellemesi açıkça yapılır.
 
+## Kaydı yapan ve kayıt zamanı (ADV-BR-01)
+
+`20261205134752_CrsEnrolmentAudit` migration'ı `crs_enrolments` tablosuna iki
+sütun ekler:
+
+| Sütun | Tür | Boş olabilir | Varsayılan | Anlamı |
+| --- | --- | --- | --- | --- |
+| `EnrolledBy` | `integer` | Evet | Yok | Kaydı oluşturan kullanıcı (AUTH kullanıcı kimliği). Kullanıcı AUTH bağlamında olduğundan FK yok. |
+| `EnrolledAt` | `timestamp with time zone` | Evet | Yok | Kaydın oluşturulduğu an (UTC, mikrosaniye). |
+
+- Sütunlar varsayılan değer almaz. Migration öncesindeki kayıtlar `null` kalır;
+  geçmiş bilgi uydurulmaz.
+- Değerleri yalnızca `CrsService.EnrolAsync` yazar, o da yalnızca kayıt oluşturulurken.
+  Rol, durum ve tarih güncellemeleri bu sütunlara dokunmaz.
+- Örnek veri yükleyicisinin (`CrsSeedContributor`) eklediği kayıtlarda iki sütun `null` kalır.
+- Moodle aktarımında `user_enrolments.modifierid` ve `timecreated` buraya
+  taşınacaktır. Bu, Seray'ın aktarım işinin kapsamındadır.
+- CRS olay tetikleyicisi yeni sütunları `enrolment.created` olayının
+  `ChangedFields` listesine ekler. Güncelleme olaylarında görünmezler, çünkü değişmezler.
+
+**YZ kaydı (05.12.2026, Sinem, `sinem/crs-enrolment-audit`).**
+- **Araç ve bağlam:** Claude Code (Claude Opus 5.5). Bağlam: WBS-4–7 iş bölümündeki ADV-BR-01 ekip kararı, [ADV ortak sözleşmeleri](ADV-Ortak-Sozlesmeler-v3.md) U-1 ve U-10, mevcut CRS kodu ve testleri.
+- **İnsan kararları:**
+  - Kapsam: yalnız CRS alanları ve elle kayıt ucu; `ICourseEnrolmentCommand`, ADV servisleri ve K-1…K-7 hariç.
+  - Eski kayıtlar için bilgi uydurulmaması.
+  - Seray'ın aktarım koduna dokunulmaması.
+- **YZ'nin seçimleri:**
+  - Alanların yalnız serviste, oluşturma sırasında yazılması.
+  - Zamanın veritabanı hassasiyetine kırpılması.
+  - Migration'ın `dotnet ef` ile üretilip gözden geçirilmesi.
+- **Doğrulama:** Bu bölümün başındaki testler. Süre ayrıca ölçülmedi.
+
 ## Yerel kurulum (PowerShell)
 
 Depo kökünde, .NET 10 SDK ve çalışan Docker Desktop ile:

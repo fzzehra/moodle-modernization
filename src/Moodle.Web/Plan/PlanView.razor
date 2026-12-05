@@ -1,0 +1,51 @@
+@using Moodle.Web.Plan
+@* PLAN-FR-01–04: önerilen, yumuşak uyarılı ve engellenen ders listeleri, her satırda en az bir gerekçeyle. *@
+@if (Result is not null)
+{
+    <section class="plan-section">
+        <h2>Önerilen dersler</h2>
+        @if (Result.Recommended.Count == 0)
+        {
+            <p class="crs-muted">Şu anda önerilen ders yok.</p>
+        }
+        else
+        {
+            <ul class="plan-list">
+                @foreach (var course in Result.Recommended)
+                {
+                    <li @key="course.CourseId"><PlanCourseRow Course="course" /></li>
+                }
+            </ul>
+        }
+    </section>
+
+    @if (Result.SoftWarnings.Count > 0)
+    {
+        <section class="plan-section">
+            <h2>Dikkat ile önerilen dersler</h2>
+            <ul class="plan-list">
+                @foreach (var course in Result.SoftWarnings)
+                {
+                    <li @key="course.CourseId"><PlanCourseRow Course="course" /></li>
+                }
+            </ul>
+        </section>
+    }
+
+    @if (Result.Blocked.Count > 0)
+    {
+        <section class="plan-section">
+            <h2>Engellenen dersler</h2>
+            <ul class="plan-list">
+                @foreach (var course in Result.Blocked)
+                {
+                    <li @key="course.CourseId"><PlanCourseRow Course="course" /></li>
+                }
+            </ul>
+        </section>
+    }
+}
+
+@code {
+    [Parameter] public PlanResult? Result { get; set; }
+}

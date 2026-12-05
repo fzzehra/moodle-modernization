@@ -37,6 +37,11 @@ public static class DependencyInjection
         // diğer modüller AUTH'tan bağımsız denenebilir; aksi hâlde — Production dâhil — her zaman gerçek AUTH kullanılır.
         services.AddDbContext<AuthDbContext>(options => options.UseNpgsql(AuthDatabaseConfiguration.ConnectionString));
         services.AddHttpContextAccessor();
+        // Ekip kararı ("Parolalar"): aktarılmış kullanıcılar Moodle'ın eski parola özetiyle gelir. Bu kayıt
+        // AddIdentityCore'dan ÖNCE yapılmalı — Identity kendi varsayılanını TryAddScoped ile ekler, bu yüzden
+        // önceden eklenmiş bir kayıt varsa onu geçersiz kılmaz (AddIdentityCore'dan SONRA eklenen bir kayıt
+        // ise etkisiz kalır, çünkü TryAdd zaten yer tutmuş olur).
+        services.AddScoped<IPasswordHasher<AppUser>, MoodleLegacyPasswordHasher<AppUser>>();
         services.AddIdentityCore<AppUser>(options =>
         {
             // Örnek veri kuralı (ortam/ornek-veri.feature): şifre kullanıcı adıyla aynıdır (ör. "ogrenci1").
@@ -104,6 +109,16 @@ public static class DependencyInjection
         services.AddScoped<ICourseDirectory>(sp => sp.GetRequiredService<CrsService>());
         services.AddScoped<IEnrolmentQuery>(sp => sp.GetRequiredService<CrsService>());
         services.AddScoped<IAssignmentLearnerQuery>(sp => sp.GetRequiredService<CrsService>());
+
+        // PLAN: İrem (WBS-4). Müfredat girdisi CRS'nin gerçek ICourseCatalogQuery'sindendir. ADV henüz
+        // yazılmadığından (Sinem/Fatma Zehra, WBS-4) IPrerequisiteQuery/ICapacityQuery/IAdvisorAssignmentQuery
+        // şimdilik sahte gerçeklemeyle karşılanır — tıpkı CRS hazır olmadan önce IEnrolmentQuery'nin
+        // FakeEnrolmentQuery ile karşılanması gibi. ADV'nin gerçek servisi bağlanınca bu üç kayıt ona
+        // yönlendirilecektir; tüketiciler (PlanRecommendationService) zaten arayüze bağlıdır.
+        services.AddScoped<ICourseCatalogQuery>(sp => sp.GetRequiredService<CrsService>());
+        services.AddScoped<IPrerequisiteQuery, FakePrerequisiteQuery>();
+        services.AddScoped<ICapacityQuery, FakeCapacityQuery>();
+        services.AddScoped<IAdvisorAssignmentQuery, FakeAdvisorAssignmentQuery>();
         // CRS-FR-11 / CRS-NFR-06: Crs:BackgroundDeletion:Enabled (varsayılan false) / PollIntervalMilliseconds / MaxAttempts.
         services.AddSingleton(sp => CrsBackgroundDeletionOptions.FromConfiguration(sp.GetRequiredService<IConfiguration>()));
         services.AddScoped<CrsCourseDeletionJobs>();

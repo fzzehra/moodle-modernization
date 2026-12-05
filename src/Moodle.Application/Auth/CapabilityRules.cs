@@ -10,6 +10,9 @@ namespace Moodle.Application.Auth;
 /// </summary>
 public static class CapabilityRules
 {
+    /// <summary>PLAN-FR-05: başka bir öğrencinin planını görüntüleme (danışman ataması dışında, ör. yönetici).</summary>
+    public const string PlanViewAll = "plan.viewall";
+
     public const string SiteAdmin = "SiteAdmin";
     public const string Manager = "Manager";
     public const string EditingTeacher = "EditingTeacher";
@@ -23,12 +26,13 @@ public static class CapabilityRules
     public static IReadOnlyList<string> KnownCapabilities { get; } =
     [
         "category.view", "category.manage",
-        "course.view", "course.viewhidden", "course.create", "course.update", "course.delete",
+        "course.view", "course.content.view", "course.viewhidden", "course.create", "course.update", "course.delete",
         "enrolment.view", "enrolment.create", "enrolment.update", "enrolment.delete",
         "course.role.assign",
         "course.role.assign:" + EditingTeacher, "course.role.assign:" + Teacher, "course.role.assign:" + Student,
         "grade.edit", "grade.view", "grade.viewall",
         "mod/assign:view", "mod/assign:submit", "mod/assign:grade", "mod/assign:addinstance", "moodle/course:manageactivities",
+        PlanViewAll,
     ];
 
     /// <param name="capability">Yetenek adı (ör. <c>course.update</c>, <c>course.role.assign:Teacher</c>).</param>
@@ -55,6 +59,9 @@ public static class CapabilityRules
             // Moodle'da da misafir/öğrenci kategori ve görünür dersleri görebilir).
             "category.view" => true,
             "course.view" => true,
+            // AUTH-BR-14: ders içeriği (ör. bölümler) oturumla değil, o dersteki etkin kayıtla açılır;
+            // site yöneticisi kayıtsız da görür (Moodle require_login($course) ve moodle/course:view).
+            "course.content.view" => isSiteManager || isEnrolled,
 
             // Site/kategori düzeyi yönetim: yalnızca yönetici (site yöneticisi veya manager).
             "category.manage" => isSiteManager,
@@ -87,6 +94,10 @@ public static class CapabilityRules
 
             // Kişisel not raporu: dersin kayıtlı herhangi bir katılımcısı kendi notunu görebilir (GRD-FR-02).
             "grade.view" => isSiteManager || isEnrolled,
+
+            // PLAN-FR-05: başka bir öğrencinin planını görme (öğrenci bağlamı, ders değil) yalnızca site
+            // yöneticisine açıktır; danışman erişimi PlanAuthorization'da ayrıca (ADV verisiyle) denetlenir.
+            PlanViewAll => isSiteManager,
 
             // Bilinmeyen yetenek: güvenli taraf, yalnızca yönetici (AUTH-NFR-02: yetkisiz erişim reddedilir).
             _ => isSiteManager,

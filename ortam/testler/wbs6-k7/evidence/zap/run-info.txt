@@ -1,0 +1,9 @@
+K7 yeni sistem ZAP baseline koşusu
+Hedef commit: 15a4da0d38ddfe123b3dd4c0b4e0c77bea7d0ccf
+Başlangıç (UTC): 2026-12-03T18:11:59Z
+Bitiş (UTC): 2026-12-03T18:21:01Z
+Ortam: docker/docker-compose.yml, ayrı Compose projesi wbs6-k7-zap, host portları kapalı, yeni boş veri birimleri.
+Uygulama: ASPNETCORE_ENVIRONMENT=Development, Development__UseFakeIdentity=false, Database__Initialize=true, SEED_SAMPLE_DATA=false, ClamAV başlatılmadı.
+Hedef: http://localhost:8080, ZAP container'ı modern container'ının ağ ad alanında.
+Komut: zap-baseline.py -t http://localhost:8080 -m 1 -r baseline.html -J baseline.json
+Oturum: yok. Kural yapılandırması: varsayılan pasif kurallar.

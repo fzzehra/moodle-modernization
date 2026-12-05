@@ -1,3 +1,4 @@
+using System.Buffers.Binary;
 using Microsoft.EntityFrameworkCore;
 using Moodle.Application.Errors;
 using Moodle.Application.Files;
@@ -48,9 +49,13 @@ public sealed class FileService(FilesDbContext db, IFileStore store, IFilePolicy
             e => e.Id == fileId && e.DeletedAt == null && e.ContextId == area.ContextId
                 && e.Component == area.Component && e.Area == area.Area && e.ItemId == area.ItemId, ct)
             ?? throw AppException.NotFound();
+        // FILE-BUG-04: file_blob'u kilitlenmiş aralıkta yazmak için yarış koruması, bkz. SoftDeleteAsync.
+        await using var transaction = db.Database.CurrentTransaction is null
+            ? await db.Database.BeginTransactionAsync(ct) : null;
         await SoftDeleteAsync(entry, ct);
         draft.LastActivityAt = clock.GetUtcNow(); // FILE-BUG-02: taslaktan silme de etkinliktir
         await db.SaveChangesAsync(ct);
+        if (transaction is not null) await transaction.CommitAsync(ct);
     }
 
     // FILE-FR-02: taslaktaki dosyalar kalıcı alana taşınır.
@@ -61,7 +66,10 @@ public sealed class FileService(FilesDbContext db, IFileStore store, IFilePolicy
         if (!await CanWriteAsync(userId, target, ct)) throw AppException.NotFound();
         // Real course files must commit before CRS deletion, or be rejected after it.
         var courseTarget = policies.Find(target.Component) is CourseFilePolicy;
-        await using var courseTransaction = courseTarget && db.Database.CurrentTransaction is null
+        // FILE-BUG-04: replace=true soft-deletes old file_blob-referencing entries below (SoftDeleteAsync),
+        // which needs the same advisory-lock-then-save-then-commit ordering as upload/cleanup; always ensure
+        // an ambient transaction, not only for course targets.
+        await using var courseTransaction = db.Database.CurrentTransaction is null
             ? await db.Database.BeginTransactionAsync(ct) : null;
         if (courseTarget)
         {
@@ -116,8 +124,12 @@ public sealed class FileService(FilesDbContext db, IFileStore store, IFilePolicy
         var entry = await db.Entries.SingleOrDefaultAsync(e => e.Id == fileId && e.DeletedAt == null, ct)
             ?? throw AppException.NotFound();
         if (!await CanWriteAsync(userId, AreaOf(entry), ct)) throw AppException.NotFound();
+        // FILE-BUG-04: file_blob'u kilitlenmiş aralıkta yazmak için yarış koruması, bkz. SoftDeleteAsync.
+        await using var transaction = db.Database.CurrentTransaction is null
+            ? await db.Database.BeginTransactionAsync(ct) : null;
         await SoftDeleteAsync(entry, ct);
         await db.SaveChangesAsync(ct);
+        if (transaction is not null) await transaction.CommitAsync(ct);
     }
 
     // FILE-FR-09, BR-10, BUG-01: kalıcı (taslak olmayan) dosyaların toplamı; her kayıt tekil sayılır
@@ -165,9 +177,17 @@ public sealed class FileService(FilesDbContext db, IFileStore store, IFilePolicy
             e.ContextId == area.ContextId && e.Component == area.Component && e.Area == area.Area
             && e.ItemId == area.ItemId && e.Path == path && e.Name == name && e.DeletedAt == null, ct);
 
+    // FILE-BUG-04: upload (DraftUploadService) ve temizlik (FileMaintenanceService) aynı içerik hash'i
+    // üzerinde pg_advisory_xact_lock/pg_advisory_lock alıyor; silme de aynı anahtar uzayını kilitlemeden
+    // file_blob.OrphanedAt'ı işaretlerse, temizlik tam o anda aynı içeriği zaten silinmiş sayıp (yarış)
+    // kaydı olup dosyası olmayan içerik üretebilirdi. Çağıranlar bu metodu her zaman açık bir transaction
+    // içinde çağırır (bkz. DeleteAsync/DeleteFromDraftAsync/CommitAsync) ki kilit, SaveChangesAsync ile aynı
+    // commit'e kadar tutulsun — FileCourseDeletedExtension'daki ile aynı desen.
     private async Task SoftDeleteAsync(FileEntry entry, CancellationToken ct)
     {
         entry.DeletedAt = clock.GetUtcNow();
+        var key = BinaryPrimitives.ReadInt64BigEndian(Convert.FromHexString(entry.ContentHash));
+        await db.Database.ExecuteSqlAsync($"SELECT pg_advisory_xact_lock({key})", ct);
         var stillUsed = await db.Entries.AnyAsync(
             e => e.ContentHash == entry.ContentHash && e.Id != entry.Id && e.DeletedAt == null, ct);
         if (!stillUsed)

@@ -29,4 +29,16 @@ public sealed class CourseEnrolment
     public DateTimeOffset? StartsAt { get; set; }
     public DateTimeOffset? EndsAt { get; set; }
     public string Role { get; set; } = "Student";
+
+    /// <summary>
+    /// ADV-BR-01: kaydı oluşturan kullanıcı. Yalnızca kayıt oluşturulurken yazılır; rol, durum veya tarih
+    /// güncellemesi değiştirmez. Bu alan eklenmeden önceki ve kaynağında bilgi bulunmayan aktarılmış kayıtlarda null.
+    /// </summary>
+    public int? EnrolledBy { get; set; }
+
+    /// <summary>
+    /// ADV-BR-01: kaydın oluşturulduğu an (UTC). Yalnızca kayıt oluşturulurken yazılır; sonraki güncellemeler
+    /// değiştirmez. Bu alan eklenmeden önceki ve kaynağında bilgi bulunmayan aktarılmış kayıtlarda null.
+    /// </summary>
+    public DateTimeOffset? EnrolledAt { get; set; }
 }

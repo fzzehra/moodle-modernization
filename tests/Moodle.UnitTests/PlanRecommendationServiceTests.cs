@@ -1,4 +1,6 @@
+using Moodle.Application.Abstractions;
 using Moodle.Application.Planning;
+using Moodle.Domain.Advising;
 using Moodle.Infrastructure.Fakes;
 
 namespace Moodle.UnitTests;
@@ -100,17 +102,47 @@ public class PlanRecommendationServiceTests
         Assert.DoesNotContain(alternatives, c => c.CourseId == 2);
     }
 
-    private sealed class CompletedOnly(IReadOnlyList<int> completedCourseIds) : Moodle.Application.Abstractions.IPrerequisiteQuery
+    /// <summary>Kurallar gerçek FakePrerequisiteQuery'den, tamamlama kümesi ise test senaryosundan gelir.</summary>
+    private sealed class CompletedOnly(IReadOnlyList<int> completedCourseIds) : IPrerequisiteQuery
     {
-        public Task<IReadOnlyList<Moodle.Application.Abstractions.PrerequisiteRule>> ListForCourseAsync(int courseId, CancellationToken ct = default) =>
-            new FakePrerequisiteQuery().ListForCourseAsync(courseId, ct);
+        private readonly FakePrerequisiteQuery _rules = new();
 
-        public Task<IReadOnlyList<int>> ListCompletedCourseIdsAsync(int studentId, CancellationToken ct = default) =>
-            Task.FromResult(completedCourseIds);
+        public Task<IReadOnlyList<PrerequisiteRuleInfo>> ListRulesAsync(int courseId, CancellationToken ct = default) =>
+            _rules.ListRulesAsync(courseId, ct);
+
+        public Task<IReadOnlyList<PrerequisiteRuleInfo>> ListRulesAsync(IReadOnlyCollection<int> courseIds, CancellationToken ct = default) =>
+            _rules.ListRulesAsync(courseIds, ct);
+
+        public Task<IReadOnlyList<CompletedCourseInfo>> ListCompletedCoursesAsync(int studentUserId, CancellationToken ct = default) =>
+            Task.FromResult<IReadOnlyList<CompletedCourseInfo>>(
+                completedCourseIds.Select(id => new CompletedCourseInfo(studentUserId, id, DateTimeOffset.UtcNow, CompletionSource.Manual)).ToList());
+
+        public async Task<PrerequisiteEvaluation> EvaluateAsync(int studentUserId, int courseId, CancellationToken ct = default)
+        {
+            var completed = completedCourseIds.ToHashSet();
+            var rules = await ListRulesAsync(courseId, ct);
+            var unmetHard = rules.Where(r => r.Kind == PrerequisiteKind.Hard && !completed.Contains(r.RequiredCourseId)).ToList();
+            var unmetSoft = rules.Where(r => r.Kind == PrerequisiteKind.Soft && !completed.Contains(r.RequiredCourseId)).ToList();
+            return new PrerequisiteEvaluation(studentUserId, courseId, PrerequisiteEvaluationStatus.Evaluated, unmetHard, unmetSoft);
+        }
+
+        public async Task<IReadOnlyList<PrerequisiteEvaluation>> EvaluateAsync(
+            int studentUserId, IReadOnlyCollection<int> courseIds, CancellationToken ct = default)
+        {
+            var results = new List<PrerequisiteEvaluation>();
+            foreach (var courseId in courseIds.Distinct())
+                results.Add(await EvaluateAsync(studentUserId, courseId, ct));
+            return results;
+        }
     }
 
-    private sealed class AlwaysFullCapacity : Moodle.Application.Abstractions.ICapacityQuery
+    private sealed class AlwaysFullCapacity : ICapacityQuery
     {
-        public Task<bool> IsFullAsync(int courseId, CancellationToken ct = default) => Task.FromResult(true);
+        public Task<CourseCapacityInfo?> GetAsync(int courseId, CancellationToken ct = default) =>
+            Task.FromResult<CourseCapacityInfo?>(new CourseCapacityInfo(courseId, MaxActiveStudents: 1, ActiveStudents: 1));
+
+        public Task<IReadOnlyList<CourseCapacityInfo>> GetAsync(IReadOnlyCollection<int> courseIds, CancellationToken ct = default) =>
+            Task.FromResult<IReadOnlyList<CourseCapacityInfo>>(
+                courseIds.Distinct().Select(id => new CourseCapacityInfo(id, 1, 1)).ToList());
     }
 }

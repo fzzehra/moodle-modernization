@@ -39,7 +39,7 @@ public sealed class PlanRecommendationService(
     public async Task<PlanResult> BuildPlanAsync(int studentId, CancellationToken ct = default)
     {
         var courses = await catalog.ListAllAsync(ct);
-        var completed = (await prerequisites.ListCompletedCourseIdsAsync(studentId, ct)).ToHashSet();
+        var completed = (await prerequisites.ListCompletedCoursesAsync(studentId, ct)).Select(c => c.CourseId).ToHashSet();
 
         var recommended = new List<PlannedCourse>();
         var softWarnings = new List<PlannedCourse>();
@@ -49,32 +49,33 @@ public sealed class PlanRecommendationService(
         {
             if (completed.Contains(course.Id)) continue;
 
-            var rules = await prerequisites.ListForCourseAsync(course.Id, ct);
-            var unmetHard = rules.Where(r => r.Kind == "hard" && !completed.Contains(r.RequiredCourseId)).ToList();
-            if (unmetHard.Count > 0)
+            // ADV'nin EvaluateAsync'i uygunluk kararını verir (docs/ADV-Ortak-Sozlesmeler-v3.md §5.1);
+            // PLAN burada ön şart kurallarını kendisi yorumlamaz.
+            var evaluation = await prerequisites.EvaluateAsync(studentId, course.Id, ct);
+            if (!evaluation.HardSatisfied)
             {
                 blocked.Add(new PlannedCourse(course.Id, course.ShortName, course.FullName, PlanStatus.Blocked,
-                    unmetHard.Select(r => $"Zorunlu ön şart sağlanmadı: ders #{r.RequiredCourseId} tamamlanmamış.").ToList()));
+                    evaluation.UnmetHard.Select(r => $"Zorunlu ön şart sağlanmadı: ders #{r.RequiredCourseId} tamamlanmamış.").ToList()));
                 continue;
             }
 
-            if (await capacity.IsFullAsync(course.Id, ct))
+            var capacityInfo = await capacity.GetAsync(course.Id, ct);
+            if (capacityInfo?.IsFull == true)
             {
                 blocked.Add(new PlannedCourse(course.Id, course.ShortName, course.FullName, PlanStatus.Full,
                     ["Kontenjan dolu."]));
                 continue;
             }
 
-            var unmetSoft = rules.Where(r => r.Kind == "soft" && !completed.Contains(r.RequiredCourseId)).ToList();
-            if (unmetSoft.Count > 0)
+            if (evaluation.UnmetSoft.Count > 0)
             {
                 softWarnings.Add(new PlannedCourse(course.Id, course.ShortName, course.FullName, PlanStatus.SoftWarning,
-                    unmetSoft.Select(r => $"Önerilir: ders #{r.RequiredCourseId} önce tamamlanmış olmalı.").ToList()));
+                    evaluation.UnmetSoft.Select(r => $"Önerilir: ders #{r.RequiredCourseId} önce tamamlanmış olmalı.").ToList()));
                 continue;
             }
 
             recommended.Add(new PlannedCourse(course.Id, course.ShortName, course.FullName, PlanStatus.Recommended,
-                rules.Count == 0 ? ["Ön şartı yok."] : ["Tüm zorunlu ön şartlar sağlandı."]));
+                ["Tüm zorunlu ön şartlar sağlandı."]));
         }
 
         return new PlanResult(recommended, softWarnings, blocked);

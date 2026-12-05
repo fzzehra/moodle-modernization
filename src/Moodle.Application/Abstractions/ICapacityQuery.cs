@@ -1,13 +1,25 @@
 namespace Moodle.Application.Abstractions;
 
+/// <param name="MaxActiveStudents">null = sınırsız.</param>
+/// <param name="ActiveStudents">Rol Student, askıda değil, tarih aralığında olan tüm kayıtlar. Bekleyen talepler sayılmaz.</param>
+public sealed record CourseCapacityInfo(int CourseId, int? MaxActiveStudents, int ActiveStudents)
+{
+    public bool IsFull => MaxActiveStudents is { } max && ActiveStudents >= max;
+    public int? Remaining => MaxActiveStudents is { } max ? Math.Max(0, max - ActiveStudents) : null;
+}
+
 /// <summary>
-/// Bir dersin kontenjanının dolu olup olmadığını sorar (ADV-FR-06/BUG-04, WBS-1 §5.2 ve §4.3.5). Gerçek
-/// gerçekleme CRS'nin toplam etkin kayıt verisine dayanmalıdır: Moodle'ın kontenjan sayacı yalnızca tek bir
-/// kayıt yöntemine (self-enrolment örneği) kayıtlı kullanıcıları sayıyordu (ADV-BUG-04, T-ADV-E01'de
-/// doğrulandı) — bu hata yeni sistemde tekrarlanmamalıdır. ADV/CRS tarafı henüz bu sorguyu sunmadığından
-/// <c>Moodle.Infrastructure.Fakes.FakeCapacityQuery</c> kullanılır.
+/// ADV (Sinem, bkz. docs/ADV-Ortak-Sozlesmeler-v3.md §5.2 — bu dosya o öneriyle birebir aynıdır): kilit
+/// almadan okunan anlık kontenjan görüntüsü; gösterim, erken red ve PLAN için kullanılır. Bağlayıcı değildir:
+/// bağlayıcı değer ADV servislerince kilit altında okunur ve bağlayıcı kontrolü ICourseEnrolmentCommand yapar.
+/// ADV henüz yazılmadığından (ADV-BUG-04, WBS-1 §4.3.5) gerçek gerçekleme yoktur; bu arayüz
+/// <see cref="Moodle.Infrastructure.Fakes.FakeCapacityQuery"/> ile karşılanır.
 /// </summary>
 public interface ICapacityQuery
 {
-    Task<bool> IsFullAsync(int courseId, CancellationToken ct = default);
+    /// <returns>Ders yoksa null.</returns>
+    Task<CourseCapacityInfo?> GetAsync(int courseId, CancellationToken ct = default);
+
+    /// <summary>Bilinmeyen dersler sonuçta yer almaz.</summary>
+    Task<IReadOnlyList<CourseCapacityInfo>> GetAsync(IReadOnlyCollection<int> courseIds, CancellationToken ct = default);
 }

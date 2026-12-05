@@ -98,8 +98,20 @@ jobs:
           /d:sonar.scm.revision="$GITHUB_SHA"
           /d:sonar.inclusions="$SONAR_INCLUSIONS"
           /d:sonar.exclusions="$SONAR_EXCLUSIONS"
+          /d:sonar.cs.opencover.reportsPaths="coverage/**/coverage.opencover.xml"
       - name: Derle
         run: dotnet build Moodle.slnx -c Release
+      - name: Birim ve entegrasyon testleri (Testcontainers) ve OpenCover
+        run: |
+          docker info --format '{{.OSType}}'
+          dotnet test Moodle.slnx --no-build -c Release \
+            --collect:"XPlat Code Coverage" --results-directory ./coverage \
+            -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
+          report_count=$(find coverage -name coverage.opencover.xml -type f -size +0c | wc -l)
+          if [ "$report_count" -lt 2 ]; then
+            echo "::error::Birim ve entegrasyon testlerinin OpenCover raporları eksik."
+            exit 1
+          fi
       - name: Analizi bitir
         run: dotnet sonarscanner end /d:sonar.token="$SONAR_TOKEN"
       - name: SonarCloud ölçülerini indir

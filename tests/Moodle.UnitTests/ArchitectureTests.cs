@@ -74,4 +74,14 @@ public class ArchitectureTests
         Assert.DoesNotContain(names, n => n.StartsWith("Microsoft.EntityFrameworkCore", StringComparison.Ordinal)
                                           || n.StartsWith("Npgsql", StringComparison.Ordinal));
     }
+
+    [Fact]
+    public void Migration_araci_Api_ve_Webe_bagli_degildir()
+    {
+        // Aktarım aracı (WBS-4) konsol uygulamasıdır; yalnızca Application ve Infrastructure'ı bilir.
+        var asm = System.Reflection.Assembly.Load("Moodle.Migration");
+        var refs = MoodleRefs(asm);
+        Assert.DoesNotContain("Moodle.Api", refs);
+        Assert.DoesNotContain("Moodle.Web", refs);
+    }
 }

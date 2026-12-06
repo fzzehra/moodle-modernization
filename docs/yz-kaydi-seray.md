@@ -65,3 +65,13 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Yapılan düzeltmeler:** Düzeltme gerekmedi. İnsan düzeltmesi: yok.
 **Harcanan süre:** İnsan: ~0,3 saat (tahmin) · YZ ile çalışma: ~0,3 saat (tahmin; oturum kaydı alt sınırı ~0,1 saat)
 **Kanıt:** `seray/file-course-deleted`
+
+## 6. WBS-4 AUTH/CRS aktarım adımları ve ADV bağlantısı
+
+**Model ve sürüm:** Claude Sonnet 5.5 / Opus 5.5 (Claude Code, bulut oturumu)
+**Kullanılan adım(lar):** Kod üretimi (6 aktarım adımı, CLI kaydı, `--only`), test yazımı ve koşusu
+**Verilen bağlam:** `IMigrationStep` iskeleti (PR #115), Sinem'in `CourseCompletionsStep` adımı (#118), Aslı Ceren'in PR #105 aktarım kodu (`crs.sections` eşlemesi beklentisi), AUTH/CRS DbContext ve modelleri
+**Yapılan iş:** `auth.users`, `auth.roles`, `crs.categories`, `crs.courses`, `crs.sections`, `crs.enrolments` adımları; CLI'da AdvDbContext ve `adv.completed_courses` kaydı, `--only`; 2 Testcontainers entegrasyon testi ve 1 birim testi
+**Yapılan düzeltmeler:** İlk testte kayıt sayısı beklentim yanlıştı (aynı ders-kullanıcı çifti tek kayıt olduğundan 3, 4 değil); test düzeltildi. İnsan düzeltmesi: yok.
+**Harcanan süre:** İnsan: ~0,2 saat (tahmin) · YZ ile çalışma: ~0,3 saat (oturum süresi, tahmin)
+**Kanıt:** `seray/wbs4-auth-crs-adimlari` (commit bekliyor), `tests/Moodle.IntegrationTests/AuthCrsMigrationTests.cs`

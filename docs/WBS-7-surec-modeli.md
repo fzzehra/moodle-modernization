@@ -108,11 +108,13 @@ Temel model [WBS-2 §4.2](WBS-2-tasarim.md)'deki beş kontrol noktasıdır: kod 
 
 ## 4. Karar ve kontrol listeleri, aktarılabilirlik (Aslı Ceren)
 
+**Güncellik notu (06.12.2026, main `f790d60`):** §2 süreç adımları ve İrem’in §3 şablon/kontrol eşlemeleri yayımlandı. İlk incelemenin sabit kanıt revizyonları ve sayıları korunur; bu not yeni karşılaştırma, kalite kabulü veya aktarım koşusu değildir. Seray’ın ortak migration iskeleti ve Sinem’in course_completions adımı main’de bulunuyor; ASG/GRD/FILE gerçek import/mutabakatı yapılmadı. WBS-4 Draft #105, V01 için hazırlık sağlar; V01 kısmi, V02–V08 gerçek aktarım/kabul kanıtı bekler. Bu çalışma bu maddeleri tamamlandı işaretlemez.
+
 ### 4.1 Karar listeleri
 
 **İnceleme tarihi:** 05.12.2026. **Main tabanı:** `122643fd4220bfe6c04d8c6b944709df61e75f1c`. Bu bölüm WBS-2 §6 süreç taslağına karar ve kontrol kapıları ekler; diğer sahiplerin süreç adımlarını veya şablonlarını yeniden tanımlamaz.
 
-**Süreç uyumu:** WBS-2 §6.2 altı aşama tanımlar: mevcut sistem analizi, hedef tasarım, planlama, geliştirme, test/doğrulama, aktarım/geçiş/değerlendirme [K2]. Seray'ın #98 ile doldurduğu §1'de ilk dört adım artık Kapsam seçimi → Mevcut sistem analizi → Hedef mimari → YZ destekli geliştirmedir. §1'e göre kapsam ayrı öne alınmış, WBS-2 geliştirme planlaması kapsam ve hedef mimariye dağıtılmıştır. D02 kapsam adımını, A kontrolleri analizi, G kontrolleri mimari/geliştirmeyi destekler; yeni bir süreç sırası dayatmaz. Sinem'in §2 son dört adımı henüz doldurulmadığından bütün sekiz adımın nihai eşlemesi tamamlanmış sayılmaz. §3 şablonları İrem'in, §5 nihai raporu Fatma Zehra'nın sorumluluğundadır.
+**Süreç uyumu:** WBS-2 §6.2 altı aşama tanımlar: mevcut sistem analizi, hedef tasarım, planlama, geliştirme, test/doğrulama, aktarım/geçiş/değerlendirme [K2]. Seray'ın #98 ile doldurduğu §1'de ilk dört adım artık Kapsam seçimi → Mevcut sistem analizi → Hedef mimari → YZ destekli geliştirmedir. §1'e göre kapsam ayrı öne alınmış, WBS-2 geliştirme planlaması kapsam ve hedef mimariye dağıtılmıştır. D02 kapsam adımını, A kontrolleri analizi, G kontrolleri mimari/geliştirmeyi destekler; yeni bir süreç sırası dayatmaz. Sinem’in §2 bölümünde son dört adım artık yayımlandı: 5. Veri aktarımı → 6. Doğrulama → 7. Kalite değerlendirmesi → 8. Yeni sisteme geçiş. V kontrolleri aktarımı, T doğrulamayı, Q kalite değerlendirmesini ve S teslim/geçiş kanıtlarını destekler; tanımlanmış adımların veya proje kabulünün tamamlandığı anlamına gelmez. §3 şablonları İrem'in, §5 nihai raporu Fatma Zehra'nın sorumluluğundadır.
 
 **Kanıt ve karar ayrımı:** Kaynak testinin bulunması, çalıştırılmış test, insan incelemesi ve ekip kabulü ayrı kanıtlardır. Aşağıdaki seçenekler başka projelerde sorulacak karar sorularıdır; hepsinin bu projede geçmişte ekipçe tartışıldığı iddia edilmez. Genellemeler başka sistemlerde deneysel doğrulama değildir.
 
@@ -316,6 +318,9 @@ Bu sınıflandırma kanıta dayalı bir yöntem önerisidir; başka eski sisteml
 [P60]: https://github.com/fzzehra/moodle-modernization/pull/60
 [P90]: https://github.com/fzzehra/moodle-modernization/pull/90
 [P94]: https://github.com/fzzehra/moodle-modernization/pull/94
+
+
+**06.12 YZ güncellik kaydı:** Codex ile yeni main ve yalnız Ceren §4 süreç bağlantıları incelendi; eski kanıt sayıları korundu, iki güncellik paragrafı güncellendi. Diğer ekip bölümlerinin aynılığı, yerel bağlantılar ve diff kontrol edildi. Yeni test/gerçek import veya V kabulü yapılmadı. İnsan incelemesi bekliyor; insan/YZ aktif eforu ölçülmedi.
 
 ## 5. Nihai proje raporu (Fatma Zehra)
 

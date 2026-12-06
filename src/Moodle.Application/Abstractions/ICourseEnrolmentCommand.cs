@@ -32,6 +32,8 @@ public sealed record ExistingEnrolmentInfo(
 
 /// <param name="EnrolledAt">Enrolled durumunda dolu. AlreadyActiveStudent durumunda, eski veya aktarılmış
 /// kayıtlarda null olabilir.</param>
+/// <param name="ActiveStudents">Kilit altındaki K2 sayımı: kontenjandan sayılan kayıtlar (ileri tarihli dahil). Alan adı
+/// sözleşme uyumu için korunur.</param>
 public sealed record StudentEnrolmentResult(
     StudentEnrolmentOutcome Outcome, int? EnrolmentId, DateTimeOffset? EnrolledAt,
     int ActiveStudents, ExistingEnrolmentInfo? Existing);
@@ -41,7 +43,7 @@ public sealed record StudentEnrolmentResult(
 /// HTTP'ye açılmaz. Yetki kontrolünü ADV yapar; bu komut IAccessPolicy'yi çağırmaz ve
 /// course.role.assign yetkisini tekrar kontrol etmez.
 /// Tek CRS transaction'ı içinde mevcut CRS ders kilidi (crs_courses satırı FOR UPDATE) alınır, sonra sırasıyla
-/// (1) mevcut kayıt, (2) kontenjan (yalnızca etkin Student kayıtları sayılır, K2) kontrol edilir, (3) kayıt eklenir;
+/// (1) mevcut kayıt, (2) kontenjan (K2: rol Student, askıda değil, süresi dolmamış kayıtlar sayılır; ileri tarihli dahil) kontrol edilir, (3) kayıt eklenir;
 /// EnrolledBy ve EnrolledAt yazılır. Komut ADV kontenjan kilidini ALMAZ ve ADV'yi çağırmaz (K1, sözleşme §6):
 /// o kilit çağıranın ADV bağlantısındadır; aynı kilidi ikinci bir bağlantıda istemek kendi kendini kilitler.
 /// Mevcut kayıt kontrolü kontenjan kontrolünden önce geldiği için tekrar denemeler idempotenttir.

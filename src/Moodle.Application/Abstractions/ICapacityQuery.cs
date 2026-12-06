@@ -12,8 +12,8 @@ public sealed record CourseCapacityInfo(int CourseId, int? MaxActiveStudents, in
 /// ADV (Sinem, bkz. docs/ADV-Ortak-Sozlesmeler-v3.md §5.2 — bu dosya o öneriyle birebir aynıdır): kilit
 /// almadan okunan anlık kontenjan görüntüsü; gösterim, erken red ve PLAN için kullanılır. Bağlayıcı değildir:
 /// bağlayıcı değer ADV servislerince kilit altında okunur ve bağlayıcı kontrolü ICourseEnrolmentCommand yapar.
-/// ADV henüz yazılmadığından (ADV-BUG-04, WBS-1 §4.3.5) gerçek gerçekleme yoktur; bu arayüz
-/// <see cref="Moodle.Infrastructure.Fakes.FakeCapacityQuery"/> ile karşılanır.
+/// Gerçek gerçekleme <c>Moodle.Infrastructure.Advising.AdvCapacityQuery</c>; geliştirme sahteleri açıkken
+/// <see cref="Moodle.Infrastructure.Fakes.FakeCapacityQuery"/>.
 /// </summary>
 public interface ICapacityQuery
 {

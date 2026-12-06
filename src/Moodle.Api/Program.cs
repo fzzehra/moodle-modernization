@@ -63,6 +63,7 @@ app.MapCrsEndpoints();
 app.MapGrdEndpoints();
 app.MapAuthEndpoints();
 app.MapFileEndpoints();
+app.MapFileTrashEndpoints();
 app.MapDraftEndpoints();
 app.MapPlanEndpoints();
 app.MapAdvEndpoints();

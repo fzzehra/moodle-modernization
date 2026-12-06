@@ -466,27 +466,61 @@ _Doldurulacak._
 
 ### 6.1 Kapsam ve gereksinimler
 
-_Doldurulacak._
+Silinen dosya (FILE-FR-05) `DeletedAt` ile çöpe taşınır; bu bölüm çöpteki kaydı bekleme süresi (`file_setting.TrashRetentionHours`, varsayılan 24 saat) dolmadan geri almayı ekler. Moodle'da kullanıcıya açık bir karşılığı yoktur (**Y** sınıfı, öncelik **C**, WBS-2 §3.6.6; WBS-1 K-07). Gereksinimler:
+
+| No | Gereksinim | Kabul |
+| --- | --- | --- |
+| R1 | Alanın çöpü listelenir: ad, yol, boyut, silinme anı, kalıcı silinme anı (`purgeAt`) | Yalnızca süresi dolmamış kayıtlar, en son silinen önce |
+| R2 | `POST /files/{id}/restore` kaydı aynı alan ve yola geri getirir | `200` meta veri; dosya listede ve indirilebilir |
+| R3 | Aynı adda etkin dosya varsa geri yükleme reddedilir | `409 file_name_conflict`; listede `nameTaken` ve önerilen ad (`suggestedName`) |
+| R4 | İstekte yeni ad verilebilir (aynı uzantı) | Uzantı değişirse veya ad geçersizse `400 invalid_name` |
+| R5 | Süresi dolmuş ama temizlik henüz silmemiş kayıt | `410 restore_expired` (WBS-2 §3.6.4) |
+| R6 | Yetkisiz kullanıcı, olmayan veya etkin kayıt | `404` (varlık sızdırılmaz, FILE-BR-11) |
+| R7 | Özel dosya geri gelince kotaya sayılır | Kota aşılırsa `422 quota_exceeded` (FILE-FR-09, BR-10) |
+| R8 | İçerik yeniden kullanımda sayılır | `file_blob.OrphanedAt` temizlenir (FILE-BR-03, BUG-04) |
+| R9 | Taslaktan silinen dosya geri alınmaz | Taslak alanının çöp ucu ve geri yüklemesi `404` |
 
 ### 6.2 Tasarım
 
-_Doldurulacak._
+| Uç | İstek | Yanıt |
+| --- | --- | --- |
+| `GET /api/v1/file-areas/{contextId}/{component}/{area}/{itemId}/trash` | — | `200 { "files": [ { fileId, name, path, sizeBytes, mimeType, deletedAt, purgeAt, nameTaken, suggestedName } ] }`; `401`, `404` |
+| `POST /api/v1/files/{fileId}/restore` | İsteğe bağlı `{ "name": "yeni ad.txt" }` | `200` meta veri; `400`, `401`, `404`, `409`, `410`, `422` |
+
+- **Yetki:** iki uç da bileşen politikasının `CanWriteAsync`'ini kullanır (silme ile aynı). Özel dosyada sahibi, ders dosyasında düzenleyen öğretmen ve yönetici. Kayıtsız bileşen reddedilir.
+- **Ayrı arayüz:** `IFileService`'e eklenmedi; `IFileTrashService` ayrı. Böylece `FakeFileService` ve testlerdeki taslak sahteleri değişmedi, İrem'in `FileService`'ine dokunulmadı.
+- **Eşzamanlılık:** kayıt satırı `FOR UPDATE` ile kilitlenir. Temizliğin çöp silmesi (`PurgeExpiredTrash`) ve ikinci bir geri yükleme bu işlemi bekler, sonra koşulu yeniden değerlendirir (ikinci istek `404` alır). İçerik için yükleme/silme/temizlikle aynı `pg_advisory_xact_lock` anahtarı alınır, `file_blob` satırı kilitlenip `OrphanedAt = null` yapılır. Aynı anda aynı ada yükleme olursa etkin kayıtların benzersiz dizini (`DeletedAt IS NULL`) `409`'a çevrilir.
+- **Süre sınırı:** temizlikle aynı kural (`FileRetentionRules.IsTrashExpired`): silinme anı + bekleme süresi anında dolmuş sayılır.
 
 ### 6.3 Uygulama
 
-_Doldurulacak._
+| Katman | Dosyalar |
+| --- | --- |
+| Application | `Files/IFileTrashService.cs` (arayüz, `TrashedFile`), `Files/FileTrashRules.cs` (saf kurallar: taslak çöpü yok, süre, ad, hata kodları) |
+| Infrastructure | `Files/FileTrashService.cs`, `DependencyInjection.cs` (kayıt) |
+| Api | `Files/FileTrashEndpoints.cs`, `Program.cs` (`MapFileTrashEndpoints`) |
+
+Veritabanı değişikliği yok (mevcut `DeletedAt`, `OrphanedAt` ve `DeletedAt IS NULL` süzgeçli benzersiz dizin yeterli).
 
 ### 6.4 Testler
 
-_Doldurulacak._
+| Test | Tür | Kapsam |
+| --- | --- | --- |
+| `FileTrashRulesTests` | Birim (13) | R4, R5 sınırı, R9, hata kodları |
+| `FileTrashEndpointTests` | Entegrasyon, PostgreSQL (7) | R1–R3, R5–R8, R9; eşzamanlı iki geri yüklemeden yalnız biri `200` |
+
+Koşu (06.12.2026, `565aa5a` tabanı + bu değişiklik, bulut): birim 657/657; entegrasyon FILE + hata gövdesi + duman filtresi 130 başarılı, 1 atlanan (ClamAV, `CLAMAV_TEST_HOST` yok). Tam entegrasyon paketi bu oturumda koşulmadı.
 
 ### 6.5 YZ kaydı
 
-_Doldurulacak._
+Model ve sürüm: Claude Opus 5.5 (Claude Code, bulut oturumu). Kullanılan adımlar: mevcut FILE kodu ve WBS-2 §3.6.4 tasarımının incelenmesi, kod üretimi, test yazımı ve koşusu, belge güncelleme. Düzeltmeler: ilk taslakta süresi dolmuş kayıt `404` dönüyordu; WBS-2'deki `410 restore_expired` ile uyumlu hale getirildi. Testler ilk koşuda geçti. İnsan incelemesi: henüz yapılmadı. Ayrıntı: [yz-kaydi-seray.md §8](yz-kaydi-seray.md).
 
 ### 6.6 Sınırlılıklar
 
-_Doldurulacak._
+- Arayüz sayfası (çöp kutusu / geri al düğmesi) yok; yalnızca API.
+- Ders dosyaları (`component=course`) için ayrı entegrasyon testi yazılmadı; yetki aynı `CourseFilePolicy.CanWriteAsync` üzerinden gider. Ders silinince kayıtlar `FileCourseDeletedExtension` ile kaldırıldığından geri yüklenemez.
+- Klasör kaydı (`"."`) geri yüklenir ama klasörün içindekiler tek tek geri yüklenmelidir; toplu geri yükleme yok.
+- Geliştirme sahteleri açıkken (`FakeFileService`) çöp uçları yine gerçek veritabanını okur; sahte serviste çöp kavramı yok.
 
 ## 7. GRD-FR-04: Kilitli ve elle değiştirilmiş notların ayırt edilmesi (Sinem)
 

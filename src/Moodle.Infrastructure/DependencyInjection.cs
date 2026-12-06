@@ -198,6 +198,7 @@ public static class DependencyInjection
         services.AddScoped<FileService>();                                  // İrem: gerçek dosya servisi (FR-02, 03, 04, 05, 09)
         services.AddScoped<IFileService>(sp => useDevelopmentFakes(sp)
             ? new FakeFileService(sp.GetRequiredService<IFileStore>()) : sp.GetRequiredService<FileService>());
+        services.AddScoped<IFileTrashService, FileTrashService>();          // Seray: çöp kutusu ve geri yükleme (WBS-4 §6; WBS-2 §3.6.4, Y sınıfı, öncelik C)
         // Fatma Zehra: temizlik görevi (FILE-FR-12). Files:CleanupEnabled / Files:CleanupIntervalMinutes.
         services.AddScoped<IFileMaintenance, FileMaintenanceService>();
         services.AddSingleton(sp => FileCleanupOptions.FromConfiguration(sp.GetRequiredService<IConfiguration>()));

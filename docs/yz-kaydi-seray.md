@@ -86,3 +86,13 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Test:** `LocalDiskFileStoreTests.Eszamanli_ayni_icerik_yazimi_tek_kopya_birakir` (20 eşzamanlı yazım: tek kopya, tek "yeni" sonucu). Koşu sonucu bu kayda yazılmamıştı; sayı verilmez.
 **Harcanan süre:** Ölçülmedi.
 **Kanıt:** PR #39 (main'de, birleştirme `1424b04`, commit `e2b50d0`, 20.11.2026)
+
+## 8. WBS-4 §6 Dosya geri alma (çöp kutusu ve restore)
+
+**Model ve sürüm:** Claude Opus 5.5 (Claude Code, bulut oturumu)
+**Kullanılan adım(lar):** Kod üretimi (servis, uçlar, saf kurallar), test yazımı ve koşusu, belge güncelleme (WBS-4 §6, WBS-2 §3.6.4–3.6.6)
+**Verilen bağlam:** WBS-2 §3.6.4 API tablosu (`restore`, `410 restore_expired`), `FileService`, `FileMaintenanceService`, `FileRetentionRules`, `FilesApiFixture`
+**Yapılan iş:** `IFileTrashService`, `FileTrashRules`, `FileTrashService`, `FileTrashEndpoints` (`GET .../trash`, `POST /files/{id}/restore`); 13 birim, 7 PostgreSQL entegrasyon testi
+**Yapılan düzeltmeler:** İlk taslakta süresi dolmuş kayıt `404` dönüyordu, WBS-2'deki `410 restore_expired` ile uyumlu hale getirildi. Testler ilk koşuda geçti. İnsan düzeltmesi: yok (inceleme bekliyor).
+**Harcanan süre:** İnsan: ~0,1 saat (tahmin) · YZ ile çalışma: ~0,5 saat (oturum süresi, tahmin)
+**Kanıt:** `seray/file-restore-cop-kutusu` (commit bekliyor), `tests/Moodle.IntegrationTests/FileTrashEndpointTests.cs`, `tests/Moodle.UnitTests/FileTrashRulesTests.cs`

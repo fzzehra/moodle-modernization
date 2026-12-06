@@ -154,20 +154,44 @@ Kanıt türleri §1'e göredir. K1 için yalnızca iki sistemin de yeni koşuyla
 
 ## 6. FILE karşılaştırmalı testleri (Aslı Ceren)
 
-T-FILE-\*.
-
 ### 6.1 Revizyon ve ortam
 
-_Doldurulacak._
+**Yeni koşular: 05.12.2026.** Uygulama `558a2ff0b6f8bcd0d652b36177fa0bc4fd9edb35`; Moodle `cfe123f26fc7071981fe949cb16cd5a08a8234f1`. HEAD'den derlenen ayrı .NET imajı, kaynak DB'den salt okunur cold-copy Moodle DB/dataroot, ayrı dosya depoları ve sentetik hesaplar kullanıldı. `ceren-file-*` dışındaki veriler değiştirilmedi. İmaj kimlikleri/kotalar ve test ön koşulları her kayıttaki ortam alanında bulunur. Moodle debug=0; gerçek ClamAV TCP hizmeti ve imzaları doğrulandı.
+
+[Çalıştırma ve sınırlılıklar](../ortam/testler/karsilastirma/FILE-README.md). Ortak Python Senaryo/Gozlem/kayıt/tablo düzeni kullanılır. Moodle'ın commit/silme/cron adımları File API/CLI düzeyindedir; HTTP upload/indirme ve ret ayrıca kaydedilir. Tarihsel 19.11 sonuçları ve WBS-3 geliştirme testleri bu yeni koşuların yerine sayılmaz.
+
+**Teslim entegrasyonu:** #92 sonrası `d6e64d83f6d1addd574f03d98270d8904d80baab` main'i alındı; ASG ve FILE kayıtları birlikte korundu. .NET üretim kodu değişmedi. Yeni HTTP/yük koşusu yapılmadı; yukarıdaki ölçüm revizyonu değiştirilmedi.
 
 ### 6.2 Sonuçlar
 
-| Senaryo ve başlangıç | Beklenen sonuç | Moodle gerçekleşen ve kanıt | Yeni sistem gerçekleşen ve kanıt | Fark / durum |
+| Senaryo | Gereksinim | Moodle / yeni sistem gerçek sonucu | Durum | Kanıt |
 | --- | --- | --- | --- | --- |
+| T-FILE-01 | FILE-FR-01;FILE-BR-12 | 1 MiB yükleme ve kendi içerik özeti doğru; diğer kullanıcı içerik alamadı. | **Aynı** | [Kayıt](../ortam/testler/karsilastirma/evidence/t-file-01/kayit.json), [tablo](../ortam/testler/karsilastirma/evidence/t-file-01/tablo.md) |
+| T-FILE-02 | FILE-FR-02 | İki sistemde kalıcı kayıt oluştu; Moodle taslağı tuttu, yeni sistem tüketti. | **Fark** | [Kayıt](../ortam/testler/karsilastirma/evidence/t-file-02/kayit.json), [tablo](../ortam/testler/karsilastirma/evidence/t-file-02/tablo.md) |
+| T-FILE-03 | FILE-FR-03 | Kalıcı içerik HTTP 200; boyut ve SHA-256 eşleşti. | **Aynı** | [Kayıt](../ortam/testler/karsilastirma/evidence/t-file-03/kayit.json), [tablo](../ortam/testler/karsilastirma/evidence/t-file-03/tablo.md) |
+| T-FILE-04 | FILE-FR-04 | Anonim istemci dosya içeriğini alamadı. | **Aynı** | [Kayıt](../ortam/testler/karsilastirma/evidence/t-file-04/kayit.json), [tablo](../ortam/testler/karsilastirma/evidence/t-file-04/tablo.md) |
+| T-FILE-05 | FILE-FR-13 | Öğretmen yönetimi geçti; öğrenci yönetimi reddedildi. Okuma ile yönetim aynı yetki sayılmadı. | **Aynı** | [Kayıt](../ortam/testler/karsilastirma/evidence/t-file-05/kayit.json), [tablo](../ortam/testler/karsilastirma/evidence/t-file-05/tablo.md) |
+| T-FILE-06 | FILE-FR-05 | Mantıksal silmeden sonra kalıcı dosya okunamadı; DB/depo durumu kaydedildi. | **Aynı** | [Kayıt](../ortam/testler/karsilastirma/evidence/t-file-06/kayit.json), [tablo](../ortam/testler/karsilastirma/evidence/t-file-06/tablo.md) |
+| T-FILE-07 | FILE-FR-06;FILE-BR-13/14;FILE-BUG-03 | Tek içerik ve kalan referans doğrulandı; son referans/çöp/temizlik kaydedildi. Retention farkı ayrıca açık. | **Aynı** | [Kayıt](../ortam/testler/karsilastirma/evidence/t-file-07/kayit.json), [tablo](../ortam/testler/karsilastirma/evidence/t-file-07/tablo.md) |
+| T-FILE-08 | FILE-FR-12;FILE-BUG-02 | Eski sistem son etkinliği yeni 5 günlük taslağı sildi; yeni korudu. Genç taslak korundu, gerçekten eski taslak temizlendi. | **Düzeldi** | [Kayıt](../ortam/testler/karsilastirma/evidence/t-file-08/kayit.json), [tablo](../ortam/testler/karsilastirma/evidence/t-file-08/tablo.md) |
+| T-FILE-09 | FILE-FR-07 | İkinci aynı adlı dosya benzersiz adla kabul edildi; ilk kayıt korundu. | **Aynı** | [Kayıt](../ortam/testler/karsilastirma/evidence/t-file-09/kayit.json), [tablo](../ortam/testler/karsilastirma/evidence/t-file-09/tablo.md) |
+| T-FILE-10 | FILE-FR-09;FILE-BUG-01 | Moodle iki klasörde aynı 600 KiB dosyayı 614.400 bayt saydı; yeni 1.228.800 saydı. Aşan yükleme reddi ve DB/disk değişmezliği doğrulandı. | **Düzeldi** | [Kayıt](../ortam/testler/karsilastirma/evidence/t-file-10/kayit.json), [tablo](../ortam/testler/karsilastirma/evidence/t-file-10/tablo.md) |
+| T-FILE-11 | FILE-FR-08 | 50 KiB sınırında 100 KiB reddedildi; DB/disk farkı yok. | **Aynı** | [Kayıt](../ortam/testler/karsilastirma/evidence/t-file-11/kayit.json), [tablo](../ortam/testler/karsilastirma/evidence/t-file-11/tablo.md) |
+| T-FILE-12 | FILE-FR-10 | 256 karakter ad reddedildi; geçersiz karakterleri Moodle temizledi, yeni sistem reddetti. 5xx yok. | **Fark** | [Kayıt](../ortam/testler/karsilastirma/evidence/t-file-12/kayit.json), [tablo](../ortam/testler/karsilastirma/evidence/t-file-12/tablo.md) |
+| T-FILE-13 | FILE-FR-10 | Boş multipart dosyası reddedildi; DB/disk kalıntısı yok. | **Aynı** | [Kayıt](../ortam/testler/karsilastirma/evidence/t-file-13/kayit.json), [tablo](../ortam/testler/karsilastirma/evidence/t-file-13/tablo.md) |
+| T-FILE-14 | FILE-FR-11 | Temiz kontrol kabul; EICAR Moodle enfeksiyon mesajı / yeni 422 virus_detected ile reddedildi. Kalıntı yok. | **Aynı** | [Kayıt](../ortam/testler/karsilastirma/evidence/t-file-14/kayit.json), [tablo](../ortam/testler/karsilastirma/evidence/t-file-14/tablo.md) |
+| T-FILE-15 | FILE-NFR-01 | 50 bağımsız oturum; 1 MiB/SHA-256 her yanıtta doğru. Eski/yeni p95 medyanı 90,57 / 42,57 ms; hata sıfır. | **Aynı** | [Kayıt](../ortam/testler/karsilastirma/evidence/t-file-15/kayit.json), [tablo](../ortam/testler/karsilastirma/evidence/t-file-15/tablo.md) |
+| T-FILE-16 | FILE-NFR-02 | 5 MiB bildirilen yüklemede 1 MiB sonrası TCP kesildi; 5 sn sonra DB/kalıcı/geçici upload depo farkı yok. | **Aynı** | [Kayıt](../ortam/testler/karsilastirma/evidence/t-file-16/kayit.json), [tablo](../ortam/testler/karsilastirma/evidence/t-file-16/tablo.md) |
 
-### 6.3 Bulgular
+### 6.3 Bulgular ve ölçüm sınırı
 
-_Doldurulacak._
+**12 Aynı, 2 Düzeldi, 2 Fark, 0 Bekliyor.** Farklar T-FILE-02 ve T-FILE-12; üretim koduna müdahale edilmedi. T-FILE-07 Aynı kararı paylaşılan içerik/son referans içindir; yeni retention davranışı eski anlık çöp temizliğiyle aynı gösterilmez. T-FILE-16 yalnız kontrollü kısmi HTTP yüklemesini ve belirtilen gözlem penceresini kapsar.
+
+T-FILE-15: üç koşu p95'inin medyanı eski 90,57 ms, yeni 42,57 ms. Eski 4.399/yeni 4.500 indirme; her yanıtta 1.048.576 bayt ve SHA-256 doğru, hata %0. Ortalama koşu throughput'u eski 47,51/yeni 49,13 istek/sn. Yeni sistemin üç p95'i 24,69 / 55,52 / 42,57 ms; NFR-01 1.000 ms koşulu bu kapsamda sağlandı. Generator örneklenen CPU tepesi eski %15,83/yeni %15,13 (iki CPU kotası %200); bu ölçümde CPU doygunluğu gözlenmedi. [Tüm CPU/RAM ve koşu verisi](../ortam/testler/karsilastirma/evidence/t-file-15/comparison.json). Isınmalar kabul hesabına katılmaz. Önceki tek oturumlu tarihsel ölçümlerle doğrudan hızlanma oranı hesaplanmadı.
+
+Ek geliştirme regresyonu: 61/61 .NET entegrasyon (gerçek ClamAV testi dahil), 78/78 birim; ortak çatı/adaptör testleri 66/66. Bunlar 16 karşılaştırmanın yerine sayılmaz. Mevcut xUnit2031 uyarısı var. TRX özet/hash'leri [teslim özetinde](../ortam/testler/karsilastirma/evidence/t-file-summary.json); ham günlükler private/ignored. Tam genel regresyon ve Playwright bu görevde çalıştırılmadı.
+
+**YZ kaydı:** Codex gpt-6.1-sol; eski/yeni kaynak ve sözleşme incelemesi, izole ortam, ortak çatı adaptörleri, gerçek HTTP/CLI/k6 koşuları, sonuç/hassas bilgi denetimi ve bu bölüm. İlk SiteAdmin parola ön koşulu ile yanlış rol/draft yolları ve cron çıktı ayrımı hazırlık hatalarıydı; arşivlendi ve düzeltilip tekrarlandı. Ürün farkları silinmedi. Aktif YZ/insan eforu ölçülmedi; işlem/test süreleri efor sayılmadı. İnsan incelemesi kullanıcıya sunulacak. WBS-4/7/arayüz ve genel K1–K3 oranlarına geçilmedi.
 
 ## 7. ADV kabul testleri (Sinem: ADV 1 · Fatma Zehra: ADV 2)
 

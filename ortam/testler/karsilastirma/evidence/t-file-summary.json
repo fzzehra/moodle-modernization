@@ -1,0 +1,55 @@
+{
+  "categories": {
+    "Aynı": 12,
+    "Fark": 2,
+    "Düzeldi": 2
+  },
+  "scenario_count": 16,
+  "application_commit": "558a2ff0b6f8bcd0d652b36177fa0bc4fd9edb35",
+  "supplementary_tests": {
+    "file-integration": {
+      "counters": {
+        "total": "61",
+        "executed": "61",
+        "passed": "61",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "sha256": "e7c08e17e08eed6be3d2b223aab267a9786f4cd08feb7981d11bf9a881cb4f26",
+      "local_ignored_path": "coverage/wbs5-file-private/file-integration.trx"
+    },
+    "file-unit": {
+      "counters": {
+        "total": "78",
+        "executed": "78",
+        "passed": "78",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "sha256": "3ed9145c219feaa4d74e5df1805c3764918f046f9d72e396eb2e6f4bff477aa3",
+      "local_ignored_path": "coverage/wbs5-file-private/file-unit.trx"
+    }
+  }
+}

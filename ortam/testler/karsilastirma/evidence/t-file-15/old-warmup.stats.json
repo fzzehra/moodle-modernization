@@ -1,0 +1,110 @@
+[
+  {
+    "time": "2026-12-05T18:52:27.150655+00:00",
+    "BlockIO": "338MB / 3.83MB",
+    "CPUPerc": "34.32%",
+    "Container": "ceren-file-old",
+    "ID": "5b73a9850062",
+    "MemPerc": "10.29%",
+    "MemUsage": "210.7MiB / 2GiB",
+    "Name": "ceren-file-old",
+    "NetIO": "10.5MB / 91.9MB",
+    "PIDs": "22"
+  },
+  {
+    "time": "2026-12-05T18:52:27.150713+00:00",
+    "BlockIO": "76.1MB / 14.1MB",
+    "CPUPerc": "13.36%",
+    "Container": "ceren-file-old-db",
+    "ID": "2f8b83b06ad1",
+    "MemPerc": "5.01%",
+    "MemUsage": "51.34MiB / 1GiB",
+    "Name": "ceren-file-old-db",
+    "NetIO": "5.07MB / 8.11MB",
+    "PIDs": "6"
+  },
+  {
+    "time": "2026-12-05T18:52:27.150727+00:00",
+    "BlockIO": "53.8MB / 0B",
+    "CPUPerc": "7.18%",
+    "Container": "ceren-file-load",
+    "ID": "bddf7bb1c508",
+    "MemPerc": "6.03%",
+    "MemUsage": "61.79MiB / 1GiB",
+    "Name": "ceren-file-load",
+    "NetIO": "58.8MB / 105kB",
+    "PIDs": "8"
+  },
+  {
+    "time": "2026-12-05T18:52:30.211520+00:00",
+    "BlockIO": "338MB / 4.11MB",
+    "CPUPerc": "106.86%",
+    "Container": "ceren-file-old",
+    "ID": "5b73a9850062",
+    "MemPerc": "14.65%",
+    "MemUsage": "300MiB / 2GiB",
+    "Name": "ceren-file-old",
+    "NetIO": "11.1MB / 184MB",
+    "PIDs": "70"
+  },
+  {
+    "time": "2026-12-05T18:52:30.211626+00:00",
+    "BlockIO": "76.1MB / 14.2MB",
+    "CPUPerc": "58.97%",
+    "Container": "ceren-file-old-db",
+    "ID": "2f8b83b06ad1",
+    "MemPerc": "5.05%",
+    "MemUsage": "51.68MiB / 1GiB",
+    "Name": "ceren-file-old-db",
+    "NetIO": "5.48MB / 8.89MB",
+    "PIDs": "6"
+  },
+  {
+    "time": "2026-12-05T18:52:30.211652+00:00",
+    "BlockIO": "53.8MB / 0B",
+    "CPUPerc": "15.85%",
+    "Container": "ceren-file-load",
+    "ID": "bddf7bb1c508",
+    "MemPerc": "12.69%",
+    "MemUsage": "130MiB / 1GiB",
+    "Name": "ceren-file-load",
+    "NetIO": "203MB / 326kB",
+    "PIDs": "8"
+  },
+  {
+    "time": "2026-12-05T18:52:33.284582+00:00",
+    "BlockIO": "338MB / 4.11MB",
+    "CPUPerc": "76.61%",
+    "Container": "ceren-file-old",
+    "ID": "5b73a9850062",
+    "MemPerc": "14.89%",
+    "MemUsage": "305MiB / 2GiB",
+    "Name": "ceren-file-old",
+    "NetIO": "12MB / 341MB",
+    "PIDs": "68"
+  },
+  {
+    "time": "2026-12-05T18:52:33.284641+00:00",
+    "BlockIO": "76.1MB / 14.2MB",
+    "CPUPerc": "46.43%",
+    "Container": "ceren-file-old-db",
+    "ID": "2f8b83b06ad1",
+    "MemPerc": "5.01%",
+    "MemUsage": "51.34MiB / 1GiB",
+    "Name": "ceren-file-old-db",
+    "NetIO": "5.82MB / 9.57MB",
+    "PIDs": "6"
+  },
+  {
+    "time": "2026-12-05T18:52:33.284653+00:00",
+    "BlockIO": "53.8MB / 0B",
+    "CPUPerc": "10.60%",
+    "Container": "ceren-file-load",
+    "ID": "bddf7bb1c508",
+    "MemPerc": "13.26%",
+    "MemUsage": "135.8MiB / 1GiB",
+    "Name": "ceren-file-load",
+    "NetIO": "347MB / 537kB",
+    "PIDs": "8"
+  }
+]

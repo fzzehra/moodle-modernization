@@ -1,0 +1,440 @@
+{
+  "ortam": {
+    "application_commit": "558a2ff0b6f8bcd0d652b36177fa0bc4fd9edb35",
+    "moodle_commit": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+    "comparison_source_head": "558a2ff0b6f8bcd0d652b36177fa0bc4fd9edb35",
+    "application_source_dirty": false,
+    "date_utc": "2026-12-05T19:04:37+00:00",
+    "isolation": "ceren-file-* only; cold copied source DB; separate dataroot and new persistent file root",
+    "source_data_modified": false,
+    "moodle_debug": 0,
+    "moodle_debugdisplay": 0,
+    "clamav": "ClamAV 1.5.5/28199/Wed Dec  2 06:27:10 2026",
+    "containers": [
+      {
+        "name": "ceren-file-old",
+        "image": "sha256:1db7b6ed013fcb5268095b5e28c410ba9117d38d9b6a324c100c48fcbe69745e",
+        "cpu_nanocpus": 4000000000,
+        "memory_bytes": 2147483648
+      },
+      {
+        "name": "ceren-file-new",
+        "image": "sha256:864c90b170b1ff24c6ccd3cc729341b4db344407c4c0c12263f5b89211531d48",
+        "cpu_nanocpus": 4000000000,
+        "memory_bytes": 2147483648
+      },
+      {
+        "name": "ceren-file-old-db",
+        "image": "sha256:0d938e975177bef9f1f61f3f9dbcf2e0aa0a139568f66d3415ed8892eb97f6ac",
+        "cpu_nanocpus": 2000000000,
+        "memory_bytes": 1073741824
+      },
+      {
+        "name": "ceren-file-new-db",
+        "image": "sha256:0d938e975177bef9f1f61f3f9dbcf2e0aa0a139568f66d3415ed8892eb97f6ac",
+        "cpu_nanocpus": 2000000000,
+        "memory_bytes": 1073741824
+      },
+      {
+        "name": "ceren-file-clam",
+        "image": "sha256:12177441d1b40cef3c47b44c4090d59d4babc4c67bedd5af0fa315e603aa6dd8",
+        "cpu_nanocpus": 0,
+        "memory_bytes": 0
+      }
+    ],
+    "performance_protocol": "50 independent cookie sessions per system for one synthetic account; 1MiB same SHA256; warmup10s + 3x30s; 1s think time; generator2CPU1GiB; systems idle concurrently; same host",
+    "limitations": [
+      "small synthetic fixture",
+      "same-host generator; sampled resource peaks only",
+      "fixed old-then-new order and warm cache",
+      "T-FILE-16 partial-body abort only, 5s post-close observation; not a crash/ambiguous commit test",
+      "CLI fixture/commit/delete/cron steps on Moodle are labelled; they do not claim complete browser form acceptance"
+    ],
+    "supplementary_tests": {
+      "file-integration": {
+        "counters": {
+          "total": "61",
+          "executed": "61",
+          "passed": "61",
+          "failed": "0",
+          "error": "0",
+          "timeout": "0",
+          "aborted": "0",
+          "inconclusive": "0",
+          "passedButRunAborted": "0",
+          "notRunnable": "0",
+          "notExecuted": "0",
+          "disconnected": "0",
+          "warning": "0",
+          "completed": "0",
+          "inProgress": "0",
+          "pending": "0"
+        },
+        "sha256": "e7c08e17e08eed6be3d2b223aab267a9786f4cd08feb7981d11bf9a881cb4f26",
+        "local_ignored_path": "coverage/wbs5-file-private/file-integration.trx"
+      },
+      "file-unit": {
+        "counters": {
+          "total": "78",
+          "executed": "78",
+          "passed": "78",
+          "failed": "0",
+          "error": "0",
+          "timeout": "0",
+          "aborted": "0",
+          "inconclusive": "0",
+          "passedButRunAborted": "0",
+          "notRunnable": "0",
+          "notExecuted": "0",
+          "disconnected": "0",
+          "warning": "0",
+          "completed": "0",
+          "inProgress": "0",
+          "pending": "0"
+        },
+        "sha256": "3ed9145c219feaa4d74e5df1805c3764918f046f9d72e396eb2e6f4bff477aa3",
+        "local_ignored_path": "coverage/wbs5-file-private/file-unit.trx"
+      }
+    }
+  },
+  "senaryolar": [
+    {
+      "kimlik": "T-FILE-10",
+      "gereksinim": "FILE-FR-09;FILE-BUG-01",
+      "sınıf": "D",
+      "başlangıç": "1 MiB kota; iki konumda aynı 600 KiB içerik",
+      "beklenen": "Doğru kota sayımı; aşan yükleme reddi ve DB/disk değişmezliği",
+      "moodle": [
+        {
+          "senaryo": "T-FILE-10",
+          "sistem": "moodle",
+          "tür": "okuma",
+          "kullanıcı": "ogrenci1",
+          "işlem": "isolated FILE scenario",
+          "http": 200,
+          "yönlendirme": null,
+          "son_http": null,
+          "son_url": null,
+          "mesaj": "counts_both:False; quota_rejected:False; no_entry_or_blob_change:False",
+          "hata_kodu": null,
+          "önce": null,
+          "sonra": {
+            "clean_upload": {
+              "http": 200,
+              "ok": true
+            },
+            "used": 614400,
+            "rejection_http": 200,
+            "rejection": null,
+            "before": {
+              "files": [
+                {
+                  "id": "119",
+                  "component": "user",
+                  "filearea": "private",
+                  "itemid": "0",
+                  "filepath": "/a/",
+                  "filename": "quota.txt",
+                  "filesize": "614400",
+                  "contenthash": "b53afdbd50627b7d98d3c67f8982e9bf9ab767d3",
+                  "timecreated": "1796497068",
+                  "timemodified": "1796497068"
+                },
+                {
+                  "id": "122",
+                  "component": "user",
+                  "filearea": "private",
+                  "itemid": "0",
+                  "filepath": "/b/",
+                  "filename": "quota.txt",
+                  "filesize": "614400",
+                  "contenthash": "b53afdbd50627b7d98d3c67f8982e9bf9ab767d3",
+                  "timecreated": "1796497069",
+                  "timemodified": "1796497069"
+                }
+              ],
+              "quota": 614400,
+              "disk": {
+                "filedir/warning.txt": {
+                  "bytes": 168,
+                  "sha256": "113997dc3478becca5443f3bb788821c891cd8081dfecb98b129415919ab694d"
+                },
+                "filedir/5f/8e/5f8e911d0da441e36f47c5c46f4393269211ca56": {
+                  "bytes": 1085,
+                  "sha256": "46e1f8f17d2330e136f2294f44a4ab9d22b63a38d574cd1b9e93d483a0df3e04"
+                },
+                "filedir/1b/7a/1b7a98807a781c03ee96add6edf22e947b4014f6": {
+                  "bytes": 32,
+                  "sha256": "5062ce2777ebef3c73e91a87b403d28dd3a00b51e5c0b73c780893436c4b1b7c"
+                },
+                "filedir/0c/51/0c5190a24c3943966541401c883eacaa20ca20cb": {
+                  "bytes": 1039,
+                  "sha256": "99589f4e7f03327aa67b9d41f6fa848b7f95f62994453d6699053e7a14cc83aa"
+                },
+                "filedir/8c/96/8c96a486d5801e0f4ab8c411f561f1c687e1f865": {
+                  "bytes": 861,
+                  "sha256": "14d9afb47c21345ffe243a309fa86b98f34f46d1e77555e7c0f0b7f41742e215"
+                },
+                "filedir/75/c1/75c101cb8cb34ea573cd25ac38f8157b1de901b8": {
+                  "bytes": 966,
+                  "sha256": "f139a49b5851074276aecafac8a0da521f02b4e97db3db3d2fa172803d81c634"
+                },
+                "filedir/da/39/da39a3ee5e6b4b0d3255bfef95601890afd80709": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "filedir/b5/3a/b53afdbd50627b7d98d3c67f8982e9bf9ab767d3": {
+                  "bytes": 614400,
+                  "sha256": "565f868bfcd92464c97462f9d25b6820ba92712256b03730fd8186f0f02215ce"
+                },
+                "trashdir/e4/be/e4be48b6066dd0f19184ec474680a56bacf639d0": {
+                  "bytes": 34,
+                  "sha256": "f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c"
+                },
+                "upload_temp_snapshot": {
+                  "sha256_lines": [],
+                  "inspection_returncode": 0
+                }
+              }
+            },
+            "after": {
+              "files": [
+                {
+                  "id": "119",
+                  "component": "user",
+                  "filearea": "private",
+                  "itemid": "0",
+                  "filepath": "/a/",
+                  "filename": "quota.txt",
+                  "filesize": "614400",
+                  "contenthash": "b53afdbd50627b7d98d3c67f8982e9bf9ab767d3",
+                  "timecreated": "1796497068",
+                  "timemodified": "1796497068"
+                },
+                {
+                  "id": "122",
+                  "component": "user",
+                  "filearea": "private",
+                  "itemid": "0",
+                  "filepath": "/b/",
+                  "filename": "quota.txt",
+                  "filesize": "614400",
+                  "contenthash": "b53afdbd50627b7d98d3c67f8982e9bf9ab767d3",
+                  "timecreated": "1796497069",
+                  "timemodified": "1796497069"
+                },
+                {
+                  "id": "124",
+                  "component": "user",
+                  "filearea": "draft",
+                  "itemid": "501344648",
+                  "filepath": "/",
+                  "filename": "over.txt",
+                  "filesize": "614400",
+                  "contenthash": "bef2f147bbd33023d560eb52e37851ff2fd81865",
+                  "timecreated": "1796497070",
+                  "timemodified": "1796497070"
+                }
+              ],
+              "quota": 614400,
+              "disk": {
+                "filedir/warning.txt": {
+                  "bytes": 168,
+                  "sha256": "113997dc3478becca5443f3bb788821c891cd8081dfecb98b129415919ab694d"
+                },
+                "filedir/5f/8e/5f8e911d0da441e36f47c5c46f4393269211ca56": {
+                  "bytes": 1085,
+                  "sha256": "46e1f8f17d2330e136f2294f44a4ab9d22b63a38d574cd1b9e93d483a0df3e04"
+                },
+                "filedir/1b/7a/1b7a98807a781c03ee96add6edf22e947b4014f6": {
+                  "bytes": 32,
+                  "sha256": "5062ce2777ebef3c73e91a87b403d28dd3a00b51e5c0b73c780893436c4b1b7c"
+                },
+                "filedir/0c/51/0c5190a24c3943966541401c883eacaa20ca20cb": {
+                  "bytes": 1039,
+                  "sha256": "99589f4e7f03327aa67b9d41f6fa848b7f95f62994453d6699053e7a14cc83aa"
+                },
+                "filedir/8c/96/8c96a486d5801e0f4ab8c411f561f1c687e1f865": {
+                  "bytes": 861,
+                  "sha256": "14d9afb47c21345ffe243a309fa86b98f34f46d1e77555e7c0f0b7f41742e215"
+                },
+                "filedir/be/f2/bef2f147bbd33023d560eb52e37851ff2fd81865": {
+                  "bytes": 614400,
+                  "sha256": "74e0ce76b971e68b87d5e7390953dd444d9458279b570921bdca9b9739f595c5"
+                },
+                "filedir/75/c1/75c101cb8cb34ea573cd25ac38f8157b1de901b8": {
+                  "bytes": 966,
+                  "sha256": "f139a49b5851074276aecafac8a0da521f02b4e97db3db3d2fa172803d81c634"
+                },
+                "filedir/da/39/da39a3ee5e6b4b0d3255bfef95601890afd80709": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "filedir/b5/3a/b53afdbd50627b7d98d3c67f8982e9bf9ab767d3": {
+                  "bytes": 614400,
+                  "sha256": "565f868bfcd92464c97462f9d25b6820ba92712256b03730fd8186f0f02215ce"
+                },
+                "trashdir/e4/be/e4be48b6066dd0f19184ec474680a56bacf639d0": {
+                  "bytes": 34,
+                  "sha256": "f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c"
+                },
+                "upload_temp_snapshot": {
+                  "sha256_lines": [],
+                  "inspection_returncode": 0
+                }
+              }
+            },
+            "checks": {
+              "counts_both": false,
+              "quota_rejected": false,
+              "no_entry_or_blob_change": false
+            }
+          },
+          "değişmedi": null,
+          "korunan_içerik_döndü": null,
+          "yığın_izi": null,
+          "zaman_utc": "2026-12-05T18:57:50+00:00"
+        }
+      ],
+      "yeni": [
+        {
+          "senaryo": "T-FILE-10",
+          "sistem": "yeni",
+          "tür": "okuma",
+          "kullanıcı": "ogrenci1",
+          "işlem": "isolated FILE scenario",
+          "http": 201,
+          "yönlendirme": null,
+          "son_http": null,
+          "son_url": null,
+          "mesaj": "counts_both:True; quota_rejected:True; no_entry_or_blob_change:True",
+          "hata_kodu": null,
+          "önce": null,
+          "sonra": {
+            "clean_upload": {
+              "http": 201,
+              "ok": true
+            },
+            "used": 1228800,
+            "rejection_http": 422,
+            "rejection": {
+              "code": "quota_exceeded",
+              "message": "Kullanıcı kotası aşıldı."
+            },
+            "before": {
+              "files": [
+                {
+                  "id": 1,
+                  "name": "quota.txt",
+                  "size": 614400,
+                  "hash": "565f868bfcd92464c97462f9d25b6820ba92712256b03730fd8186f0f02215ce",
+                  "area": "private",
+                  "item": 1,
+                  "deleted": null
+                },
+                {
+                  "id": 2,
+                  "name": "quota.txt",
+                  "size": 614400,
+                  "hash": "565f868bfcd92464c97462f9d25b6820ba92712256b03730fd8186f0f02215ce",
+                  "area": "private",
+                  "item": 2,
+                  "deleted": null
+                }
+              ],
+              "blobs": 1,
+              "disk": {
+                "d4/0c/d40cca41df7f532feb8dc381b6e1749a11b0a7432e61bcccd977b2299b882a56": {
+                  "bytes": 609,
+                  "sha256": "d40cca41df7f532feb8dc381b6e1749a11b0a7432e61bcccd977b2299b882a56"
+                },
+                "8f/99/8f990ba0b577b51cf009ea049368c16bbda1b21e1b93be07a824758bb253c39b": {
+                  "bytes": 1048576,
+                  "sha256": "8f990ba0b577b51cf009ea049368c16bbda1b21e1b93be07a824758bb253c39b"
+                },
+                "f5/e9/f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c": {
+                  "bytes": 34,
+                  "sha256": "f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c"
+                },
+                "56/5f/565f868bfcd92464c97462f9d25b6820ba92712256b03730fd8186f0f02215ce": {
+                  "bytes": 614400,
+                  "sha256": "565f868bfcd92464c97462f9d25b6820ba92712256b03730fd8186f0f02215ce"
+                },
+                "e5/0c/e50cd2ea5b2a2d21c9a634a3a419125ca15b892a591670ae42fe1fbe7a3cf03a": {
+                  "bytes": 234428,
+                  "sha256": "e50cd2ea5b2a2d21c9a634a3a419125ca15b892a591670ae42fe1fbe7a3cf03a"
+                },
+                "upload_temp_snapshot": {
+                  "sha256_lines": [],
+                  "inspection_returncode": 0
+                }
+              }
+            },
+            "after": {
+              "files": [
+                {
+                  "id": 1,
+                  "name": "quota.txt",
+                  "size": 614400,
+                  "hash": "565f868bfcd92464c97462f9d25b6820ba92712256b03730fd8186f0f02215ce",
+                  "area": "private",
+                  "item": 1,
+                  "deleted": null
+                },
+                {
+                  "id": 2,
+                  "name": "quota.txt",
+                  "size": 614400,
+                  "hash": "565f868bfcd92464c97462f9d25b6820ba92712256b03730fd8186f0f02215ce",
+                  "area": "private",
+                  "item": 2,
+                  "deleted": null
+                }
+              ],
+              "blobs": 1,
+              "disk": {
+                "d4/0c/d40cca41df7f532feb8dc381b6e1749a11b0a7432e61bcccd977b2299b882a56": {
+                  "bytes": 609,
+                  "sha256": "d40cca41df7f532feb8dc381b6e1749a11b0a7432e61bcccd977b2299b882a56"
+                },
+                "8f/99/8f990ba0b577b51cf009ea049368c16bbda1b21e1b93be07a824758bb253c39b": {
+                  "bytes": 1048576,
+                  "sha256": "8f990ba0b577b51cf009ea049368c16bbda1b21e1b93be07a824758bb253c39b"
+                },
+                "f5/e9/f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c": {
+                  "bytes": 34,
+                  "sha256": "f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c"
+                },
+                "56/5f/565f868bfcd92464c97462f9d25b6820ba92712256b03730fd8186f0f02215ce": {
+                  "bytes": 614400,
+                  "sha256": "565f868bfcd92464c97462f9d25b6820ba92712256b03730fd8186f0f02215ce"
+                },
+                "e5/0c/e50cd2ea5b2a2d21c9a634a3a419125ca15b892a591670ae42fe1fbe7a3cf03a": {
+                  "bytes": 234428,
+                  "sha256": "e50cd2ea5b2a2d21c9a634a3a419125ca15b892a591670ae42fe1fbe7a3cf03a"
+                },
+                "upload_temp_snapshot": {
+                  "sha256_lines": [],
+                  "inspection_returncode": 0
+                }
+              }
+            },
+            "checks": {
+              "counts_both": true,
+              "quota_rejected": true,
+              "no_entry_or_blob_change": true
+            }
+          },
+          "değişmedi": null,
+          "korunan_içerik_döndü": null,
+          "yığın_izi": null,
+          "zaman_utc": "2026-12-05T18:57:53+00:00"
+        }
+      ],
+      "notlar": [],
+      "durum": "Düzeldi",
+      "açıklama": "Observed bug comparison; inspect individual checks",
+      "beklenen_durum": "Düzeldi"
+    }
+  ]
+}

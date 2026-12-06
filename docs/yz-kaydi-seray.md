@@ -64,4 +64,45 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Yapılan iş:** `FileCourseDeletedExtension` ve gerçek PostgreSQL ile 4 entegrasyon testi
 **Yapılan düzeltmeler:** Düzeltme gerekmedi. İnsan düzeltmesi: yok.
 **Harcanan süre:** İnsan: ~0,3 saat (tahmin) · YZ ile çalışma: ~0,3 saat (tahmin; oturum kaydı alt sınırı ~0,1 saat)
-**Kanıt:** `seray/file-course-deleted`
+**Kanıt:** PR #50 (main'de, birleştirme `4d53353`; commit'ler `b0c7cdd`, `96e5eaf`). İkinci commit `CrsApiFixture`'da `RemoveAll<ICrsEventExtension>` düzeltmesidir: CRS API testleri gerçek FILE uzantısını çalıştırmasın diye.
+
+## 6. WBS-4 AUTH/CRS aktarım adımları ve ADV bağlantısı
+
+**Model ve sürüm:** Claude Sonnet 5.5 / Opus 5.5 (Claude Code, bulut oturumu)
+**Kullanılan adım(lar):** Kod üretimi (6 aktarım adımı, CLI kaydı, `--only`), test yazımı ve koşusu
+**Verilen bağlam:** `IMigrationStep` iskeleti (PR #115), Sinem'in `CourseCompletionsStep` adımı (#118), Aslı Ceren'in PR #105 aktarım kodu (`crs.sections` eşlemesi beklentisi), AUTH/CRS DbContext ve modelleri
+**Yapılan iş:** `auth.users`, `auth.roles`, `crs.categories`, `crs.courses`, `crs.sections`, `crs.enrolments` adımları; CLI'da AdvDbContext ve `adv.completed_courses` kaydı, `--only`; 2 Testcontainers entegrasyon testi ve 1 birim testi
+**Yapılan düzeltmeler:** İlk testte kayıt sayısı beklentim yanlıştı (aynı ders-kullanıcı çifti tek kayıt olduğundan 3, 4 değil); test düzeltildi. İnsan düzeltmesi: yok.
+**Harcanan süre:** İnsan: ~0,2 saat (tahmin) · YZ ile çalışma: ~0,3 saat (oturum süresi, tahmin)
+**Kanıt:** PR #122 (main'de, birleştirme `565aa5a`), `tests/Moodle.IntegrationTests/AuthCrsMigrationTests.cs`. Yeni koşu (06.12.2026, `565aa5a`): aktarım birim testleri 10/10, `AuthCrsMigrationTests` + `CourseCompletionsMigrationTests` 3/3. Sonradan fark edilen eksik: `EnrolledBy` `modifierid`'den doldurulmuyordu; `seray/wbs4-enrolledby` dalında düzeltildi (Claude Opus 5.5; kod, 1 yeni entegrasyon testi, aktarım entegrasyon testleri 4/4, birim 10/10; süre ölçülmedi; [WBS-4 §4.6](WBS-4-yeni-islevler-aktarim.md)).
+
+## 7. `LocalDiskFileStore` eşzamanlı yazım düzeltmesi (PR #39)
+
+**Model ve sürüm:** Claude Opus 5.5 (Claude Code)
+**Kullanılan adım(lar):** Hata teşhisi, kod düzeltmesi, test koşusu
+**Verilen bağlam:** `LocalDiskFileStore`, `LocalDiskFileStoreTests`, PR #35 kodu
+**Yapılan iş:** Aynı içerik eşzamanlı yazıldığında birden çok çağrının `AlreadyExisted = false` alabildiği teşhis edildi: Unix'te `File.Move(overwrite: false)` önce hedef var mı diye bakar, sonra taşır; arada başka çağrı aynı yere yazabilir. "Var mı + taşı" adımı, özetin ilk baytına göre şeritlenmiş 64 `SemaphoreSlim` kilidiyle sıraya sokuldu (bellek büyümez). Kilit süreç içidir; süreçler arası koruma İrem'in PR #74'ündeki `pg_advisory_xact_lock` ile sağlanır.
+**Yapılan düzeltmeler:** İnsan düzeltmesi: yok.
+**Test:** `LocalDiskFileStoreTests.Eszamanli_ayni_icerik_yazimi_tek_kopya_birakir` (20 eşzamanlı yazım: tek kopya, tek "yeni" sonucu). Koşu sonucu bu kayda yazılmamıştı; sayı verilmez.
+**Harcanan süre:** Ölçülmedi.
+**Kanıt:** PR #39 (main'de, birleştirme `1424b04`, commit `e2b50d0`, 20.11.2026)
+
+## 8. WBS-4 §6 Dosya geri alma (çöp kutusu ve restore)
+
+**Model ve sürüm:** Claude Opus 5.5 (Claude Code, bulut oturumu)
+**Kullanılan adım(lar):** Kod üretimi (servis, uçlar, saf kurallar), test yazımı ve koşusu, belge güncelleme (WBS-4 §6, WBS-2 §3.6.4–3.6.6)
+**Verilen bağlam:** WBS-2 §3.6.4 API tablosu (`restore`, `410 restore_expired`), `FileService`, `FileMaintenanceService`, `FileRetentionRules`, `FilesApiFixture`
+**Yapılan iş:** `IFileTrashService`, `FileTrashRules`, `FileTrashService`, `FileTrashEndpoints` (`GET .../trash`, `POST /files/{id}/restore`); 13 birim, 7 PostgreSQL entegrasyon testi
+**Yapılan düzeltmeler:** İlk taslakta süresi dolmuş kayıt `404` dönüyordu, WBS-2'deki `410 restore_expired` ile uyumlu hale getirildi. Testler ilk koşuda geçti. İnsan düzeltmesi: yok (inceleme bekliyor).
+**Harcanan süre:** İnsan: ~0,1 saat (tahmin) · YZ ile çalışma: ~0,5 saat (oturum süresi, tahmin)
+**Kanıt:** `seray/file-restore-cop-kutusu` (commit bekliyor), `tests/Moodle.IntegrationTests/FileTrashEndpointTests.cs`, `tests/Moodle.UnitTests/FileTrashRulesTests.cs`
+
+## 9. WBS-5 §3 T-CRS-01–07 ve WBS-6 §4 K5/K15 ölçümü
+
+**Model ve sürüm:** Claude Opus 5.5 (Claude Code, bulut oturumu)
+**Kullanılan adım(lar):** Test senaryosu yazımı, ortam kurulumu, ölçüm koşusu, belge yazımı
+**Verilen bağlam:** WBS-1 §4.2 ve §6 (K5, K15), WBS-2 §3.2.7 T-CRS sonuçları, karşılaştırma çatısı (`karsilastirma.py`, GRD izole kopya koruması), `quality/` kapsam dosyaları, ortam/README kurulum adımları
+**Yapılan iş:** `senaryolar/_crs.py` ve `t_crs_01`–`t_crs_07` (her biri geçici ders oluşturur ve siler), 7 birim testi; bulutta izole Moodle 5.3.1 kurulumu ve örnek veri; yeni sistemin HEAD'den derlenip çalıştırılması; T-CRS koşusu (7/7 Aynı); `dotnet test` ile kapsam (K5) ve cloc ile kod büyüklüğü (K15); WBS-5 §3 ve WBS-6 §4 yazımı
+**Yapılan düzeltmeler:** İlk koşuda ders silme onay karması yanlış yerde arandı ve güncelleme formunda olmayan düğme (`saveandreturn`) kullanıldı; ikisi düzeltilip yeniden koşuldu. Mükerrer kısa ad mesajı boş okunuyordu; `alan_hatasi` eklendi. İnsan düzeltmesi: yok.
+**Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ~0,5 saat (oturum süresi, 06.12.2026 17:03–17:30 UTC)
+**Kanıt:** `seray/wbs5-wbs6-olcumler` (commit bekliyor), `ortam/testler/karsilastirma/evidence/t-crs-01-07/`, `ortam/testler/wbs6-k5/`, `ortam/testler/wbs6-k15/`. T-CRS `565aa5a`'da koşuldu; K5 ve K15 `fd142c7`'de (PR #126, #127 dahil) yeniden ölçüldü.

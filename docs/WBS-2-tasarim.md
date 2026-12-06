@@ -1226,7 +1226,8 @@ Hazır politikalar: **taslak** (yalnızca sahibi), **özel dosyalar** (yalnızca
 | GET | `/files/{fileId}` | — | `200` meta veri: ad, boyut, tür, yazar, lisans, tarih | `canRead` politikası |
 | GET | `/files/{fileId}/content` | Sorgu: `download=true\|false` | `200` dosya gövdesi, `Content-Disposition`, doğru `Content-Type`. Taslak dosyalar her zaman indirmeye zorlanır | `canRead` politikası; yetkisizse `404` |
 | DELETE | `/files/{fileId}` | — | `204`; dosya çöpe taşınır | `canWrite` politikası |
-| POST | `/files/{fileId}/restore` | — | `200` meta veri (bekleme süresi dolmadıysa), `410` süresi dolduysa | Dosya sahibi, düzenleyen öğretmen, yönetici |
+| GET | `/file-areas/{contextId}/{component}/{area}/{itemId}/trash` | — | `200` `{ "files": [ {fileId, name, path, sizeBytes, mimeType, deletedAt, purgeAt, nameTaken, suggestedName} ] }`; yalnızca süresi dolmamış çöp kayıtları (WBS-4 §6) | `canWrite` politikası |
+| POST | `/files/{fileId}/restore` | İsteğe bağlı `{ "name" }` (aynı uzantı) | `200` meta veri (bekleme süresi dolmadıysa), `410` süresi dolduysa, aynı adda etkin dosya varsa `409` | `canWrite` politikası (dosya sahibi, düzenleyen öğretmen, yönetici) |
 | GET | `/users/me/quota` | — | `200` `{ "limitBytes", "usedBytes", "unlimited" }` | Giriş yapmış her kullanıcı |
 | GET | `/admin/file-settings` | — | `200` `file_setting` | Yönetici |
 | PUT | `/admin/file-settings` | `file_setting` alanları | `200` | Yönetici |
@@ -1242,6 +1243,7 @@ Hazır politikalar: **taslak** (yalnızca sahibi), **özel dosyalar** (yalnızca
 | 413 | `file_too_large` | Dosya başına sınır aşıldı (FILE-BR-08) |
 | 415 | `type_not_allowed` | Alanın kabul etmediği tür (FILE-BR-09) |
 | 422 | `quota_exceeded`, `area_limit_exceeded`, `virus_detected` | Kota, alan sınırı veya antivirüs (FILE-BR-08, 09, 10) |
+| 409 | `file_name_conflict` | Geri yüklenen dosyayla aynı adda etkin dosya var (WBS-4 §6) |
 | 410 | `restore_expired` | Geri alma süresi dolmuş |
 
 #### 3.6.5 Gereksinim eşlemesi
@@ -1251,7 +1253,7 @@ Hazır politikalar: **taslak** (yalnızca sahibi), **özel dosyalar** (yalnızca
 | `POST /file-drafts`, `POST .../files` | FILE-FR-01, 07, 08, 09, 10, 11 |
 | `POST .../commit` | FILE-FR-02 |
 | `GET /files/{id}/content`, `GET /files/{id}` | FILE-FR-03, 04 |
-| `DELETE /files/{id}`, `POST .../restore` | FILE-FR-05, 06; FILE-BUG-03, 04 |
+| `DELETE /files/{id}`, `POST .../restore`, `GET .../trash` | FILE-FR-05, 06; FILE-BUG-03, 04 |
 | `GET /users/me/quota` | FILE-FR-09; FILE-BUG-01 |
 | `POST /admin/file-maintenance/run` | FILE-FR-12; FILE-BUG-02 |
 | Ders dosyaları (`component=course`) | FILE-FR-13 |
@@ -1259,7 +1261,7 @@ Hazır politikalar: **taslak** (yalnızca sahibi), **özel dosyalar** (yalnızca
 #### 3.6.6 Açık noktalar
 
 - Ödev teslim dosyalarının yetki politikası §3.4 ile birlikte kesinleştirilecek.
-- `restore` ucu eski sistemde yoktur (**Y**, öncelik **C**); ilk sürümde isteğe bağlıdır.
+- `restore` ucu eski sistemde yoktur (**Y**, öncelik **C**); WBS-4 §6'da çöp listeleme ucuyla birlikte eklendi.
 - Yedekleme ve geri yükleme paketleyicileri kapsam dışıdır.
 
 ## 4. Yapay zekâ kullanım yaklaşımı (İrem)

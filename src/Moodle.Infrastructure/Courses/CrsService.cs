@@ -314,7 +314,7 @@ public sealed class CrsService(CrsDbContext db, IStudentCapacityGate? gate = nul
 
             enrolment.EnrolledBy = enrolledByUserId;
             enrolment.EnrolledAt = UtcNowAtDatabasePrecision();
-            await LogIfOverCapacityAsync(enrolment, wasActiveStudent: false, max, ct);
+            await LogIfOverCapacityAsync(enrolment, wasCounted: false, max, ct);
             db.Enrolments.Add(enrolment);
             await db.SaveChangesAsync(ct);
             return enrolment;
@@ -334,11 +334,12 @@ public sealed class CrsService(CrsDbContext db, IStudentCapacityGate? gate = nul
     }
 
     // Çağıran CRS ders kilidini tutmalıdır; sayım ve ekleme/güncelleme aynı transaction'dadır.
-    private async Task LogIfOverCapacityAsync(CourseEnrolment after, bool wasActiveStudent, int? max, CancellationToken ct)
+    // K2: yalnızca kontenjandan sayılmayan bir durumdan sayılan duruma geçiş (ileri tarihli Student dahil) sayımı artırır.
+    private async Task LogIfOverCapacityAsync(CourseEnrolment after, bool wasCounted, int? max, CancellationToken ct)
     {
         var now = DateTimeOffset.UtcNow;
-        if (max is null || wasActiveStudent || !CrsCourseEnrolmentCommand.IsActiveStudent(after, now)) return;
-        var others = await CrsCourseEnrolmentCommand.CountActiveStudentsAsync(db, after.CourseId, now, after.UserId, ct);
+        if (max is null || wasCounted || !CrsCourseEnrolmentCommand.CountsTowardCapacity(after, now)) return;
+        var others = await CrsCourseEnrolmentCommand.CountCapacityStudentsAsync(db, after.CourseId, now, after.UserId, ct);
         if (others >= max)
             CrsCourseEnrolmentCommand.LogOverCapacity(log, after.CourseId, after.UserId, after.EnrolledBy, others + 1, max);
     }
@@ -386,19 +387,19 @@ public sealed class CrsService(CrsDbContext db, IStudentCapacityGate? gate = nul
         };
         var noOp = enrolment.Suspended == after.Suspended && enrolment.Role == after.Role
             && enrolment.StartsAt == after.StartsAt && enrolment.EndsAt == after.EndsAt;
-        // K1/K3: sonucu etkin Student olan her gerçek yazım protokole katılır; önceki durum kilit altında yeniden okunur.
-        // Böylece kilitsiz okumadan sonra eşzamanlı askıya alınan bir kayıt kilitsiz yoldan yeniden etkinleşemez.
-        // Değişmeyen güncelleme (NFR-05: bağlantı açılmaz) ve sonucu etkin Student olmayan güncelleme sayımı artıramaz.
-        if (!noOp && CrsCourseEnrolmentCommand.IsActiveStudent(after, now))
+        // K1/K2/K3: sonucu kontenjandan sayılan (ileri tarihli dahil) her gerçek yazım protokole katılır; önceki durum kilit
+        // altında yeniden okunur. Böylece kilitsiz okumadan sonra eşzamanlı askıya alınan bir kayıt kilitsiz yoldan yeniden
+        // sayılır hâle gelemez. Değişmeyen güncelleme (NFR-05: bağlantı açılmaz) ve sonucu sayılmayan güncelleme sayımı artıramaz.
+        if (!noOp && CrsCourseEnrolmentCommand.CountsTowardCapacity(after, now))
         {
             await WithEnrolmentProtocolAsync(enrolment.CourseId, affectsStudents: true, async max =>
             {
                 await db.Entry(enrolment).ReloadAsync(ct); // Kilit altında güncel satır.
                 if (db.Entry(enrolment).State == EntityState.Detached)
                     throw new KeyNotFoundException("Kayıt bulunamadı.");
-                var wasActiveStudent = CrsCourseEnrolmentCommand.IsActiveStudent(enrolment, DateTimeOffset.UtcNow);
+                var wasCounted = CrsCourseEnrolmentCommand.CountsTowardCapacity(enrolment, DateTimeOffset.UtcNow);
                 Apply(enrolment);
-                await LogIfOverCapacityAsync(enrolment, wasActiveStudent, max, ct);
+                await LogIfOverCapacityAsync(enrolment, wasCounted, max, ct);
                 await db.SaveChangesAsync(ct);
                 return true;
             }, ct);

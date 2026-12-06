@@ -33,7 +33,7 @@ public sealed class FakeCourseEnrolmentCommand(FakeAdvisingState state, ILogger<
         lock (state.EnrolmentGate)
         {
             var now = state.Time.GetUtcNow();
-            var active = state.EnrolmentsLocked.Count(e => e.CourseId == command.CourseId && e.IsActiveStudent(now));
+            var active = state.EnrolmentsLocked.Count(e => e.CourseId == command.CourseId && e.CountsTowardCapacity(now));
             var existing = state.EnrolmentsLocked.FirstOrDefault(e =>
                 e.CourseId == command.CourseId && e.UserId == command.StudentUserId);
             if (existing is not null)
@@ -51,7 +51,7 @@ public sealed class FakeCourseEnrolmentCommand(FakeAdvisingState state, ILogger<
             var created = state.InsertEnrolmentLocked(command.CourseId, command.StudentUserId, command.EnrolledByUserId, now);
             if (overCapacity)
                 _logger.LogWarning(
-                    "ADV K3: yetkili manuel kayıt kontenjanı aştı (ders {CourseId}, öğrenci {StudentUserId}, kaydeden {EnrolledBy}, etkin {Active}/{Max})",
+                    "ADV K3: yetkili manuel kayıt kontenjanı aştı (ders {CourseId}, öğrenci {StudentUserId}, kaydeden {EnrolledBy}, sayılan {Counted}/{Max})",
                     command.CourseId, command.StudentUserId, command.EnrolledByUserId, active + 1, command.MaxActiveStudents);
             return Task.FromResult(new StudentEnrolmentResult(
                 StudentEnrolmentOutcome.Enrolled, created.Id, created.EnrolledAt, active + 1, null));

@@ -27,6 +27,10 @@ public sealed class FakeAdvisingState
 
         public bool IsActiveStudent(DateTimeOffset now) =>
             Role == "Student" && !Suspended && (StartsAt is null || StartsAt <= now) && (EndsAt is null || now < EndsAt);
+
+        /// <summary>K2: kontenjandan sayılır (ileri tarihli dahil; askıdaki ve süresi dolan hariç).</summary>
+        public bool CountsTowardCapacity(DateTimeOffset now) =>
+            Role == "Student" && !Suspended && (EndsAt is null || now < EndsAt);
     }
 
     private readonly List<Enrolment> _enrolments = [];
@@ -76,7 +80,7 @@ public sealed class FakeAdvisingState
 
     internal int CountActiveStudents(int courseId, DateTimeOffset now)
     {
-        lock (EnrolmentGate) return _enrolments.Count(e => e.CourseId == courseId && e.IsActiveStudent(now));
+        lock (EnrolmentGate) return _enrolments.Count(e => e.CourseId == courseId && e.CountsTowardCapacity(now));
     }
 
     /// <summary>Çağıran <see cref="EnrolmentGate"/>'i tutmalıdır.</summary>

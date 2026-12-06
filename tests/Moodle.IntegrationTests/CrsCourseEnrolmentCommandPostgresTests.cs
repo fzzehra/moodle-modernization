@@ -48,21 +48,22 @@ public sealed class CrsCourseEnrolmentCommandPostgresTests(CrsPostgresFixture fi
     }
 
     private async Task<int> AddEnrolmentAsync(int courseId, int userId, string role = "Student", bool suspended = false,
-        DateTimeOffset? endsAt = null)
+        DateTimeOffset? endsAt = null, DateTimeOffset? startsAt = null)
     {
         await using var db = fixture.CreateContext();
-        var e = new CourseEnrolment { CourseId = courseId, UserId = userId, Role = role, Suspended = suspended, EndsAt = endsAt };
+        var e = new CourseEnrolment { CourseId = courseId, UserId = userId, Role = role, Suspended = suspended, StartsAt = startsAt, EndsAt = endsAt };
         db.Enrolments.Add(e);
         await db.SaveChangesAsync();
         return e.Id;
     }
 
+    /// <summary>K2 (güncel) sayımının bağımsız tanımı: Student, askıda değil, süresi dolmamış; ileri tarihli dahil.</summary>
     private async Task<int> ActiveStudentsAsync(int courseId)
     {
         await using var db = fixture.CreateContext();
         var now = DateTimeOffset.UtcNow;
         return await db.Enrolments.CountAsync(x => x.CourseId == courseId && x.Role == "Student" && !x.Suspended
-            && (x.StartsAt == null || x.StartsAt <= now) && (x.EndsAt == null || x.EndsAt > now));
+            && (x.EndsAt == null || x.EndsAt > now));
     }
 
     /// <summary>ADV akışı: kendi ADV bağlantısında kilit + sınır, kendi CRS bağlantısında komut.</summary>
@@ -77,12 +78,13 @@ public sealed class CrsCourseEnrolmentCommandPostgresTests(CrsPostgresFixture fi
     }
 
     /// <summary>Elle kayıt ucu yolu: CrsService + gerçek kapı, ayrı bağlantılar.</summary>
-    private async Task<CourseEnrolment> ManualEnrolAsync(int courseId, int userId, ILogger<CrsService>? logger = null)
+    private async Task<CourseEnrolment> ManualEnrolAsync(int courseId, int userId, ILogger<CrsService>? logger = null,
+        DateTimeOffset? startsAt = null)
     {
         await using var adv = fixture.CreateAdvContext();
         await using var crs = fixture.CreateContext();
         return await new CrsService(crs, new AdvStudentCapacityGate(adv, crs), logger)
-            .EnrolAsync(new CourseEnrolment { CourseId = courseId, UserId = userId, Role = "Student" }, 3);
+            .EnrolAsync(new CourseEnrolment { CourseId = courseId, UserId = userId, Role = "Student", StartsAt = startsAt }, 3);
     }
 
     // ------------------------------------------------------------- komut davranışı
@@ -113,6 +115,83 @@ public sealed class CrsCourseEnrolmentCommandPostgresTests(CrsPostgresFixture fi
         Assert.Equal(StudentEnrolmentOutcome.CapacityReached,
             (await command.EnrolStudentAsync(new(course, other, 77, MaxActiveStudents: 1))).Outcome);
         Assert.Equal(1, await ActiveStudentsAsync(course));
+    }
+
+    // ------------------------------------------------------------- K2: ileri tarihli Student kayıtları
+
+    [Fact]
+    public async Task K2_Future_dated_student_counts_toward_capacity_but_is_not_an_active_student()
+    {
+        var course = await CourseAsync(max: 1);
+        var future = NextUser();
+        await AddEnrolmentAsync(course, future, startsAt: DateTimeOffset.UtcNow.AddDays(7));
+
+        // Bağlayıcı sayım ve anlık görüntü aynı koşulu kullanır.
+        await using (var adv = fixture.CreateAdvContext())
+        await using (var crs = fixture.CreateContext())
+        {
+            var snapshot = (await new AdvCapacityQuery(adv, crs).GetAsync(course))!;
+            Assert.Equal((1, true), (snapshot.ActiveStudents, snapshot.IsFull));
+        }
+        var other = await AdvEnrolAsync(course, NextUser());
+        Assert.Equal((StudentEnrolmentOutcome.CapacityReached, 1), (other.Outcome, other.ActiveStudents));
+
+        // IsActiveStudent değişmedi: ileri tarihli kayıt "zaten etkin" değil, çakışan kayıttır.
+        var same = await AdvEnrolAsync(course, future);
+        Assert.Equal(StudentEnrolmentOutcome.ConflictingEnrolment, same.Outcome);
+        Assert.NotNull(same.Existing!.StartsAt);
+        Assert.Equal(1, await ActiveStudentsAsync(course));
+    }
+
+    [Fact]
+    public async Task K2_Suspended_and_expired_students_are_still_not_counted()
+    {
+        var course = await CourseAsync(max: 1);
+        await AddEnrolmentAsync(course, NextUser(), suspended: true, startsAt: DateTimeOffset.UtcNow.AddDays(7));
+        await AddEnrolmentAsync(course, NextUser(), endsAt: DateTimeOffset.UtcNow.AddDays(-1));
+        await AddEnrolmentAsync(course, NextUser(), role: "Teacher", startsAt: DateTimeOffset.UtcNow.AddDays(7));
+
+        var result = await AdvEnrolAsync(course, NextUser());
+        Assert.Equal((StudentEnrolmentOutcome.Enrolled, 1), (result.Outcome, result.ActiveStudents));
+    }
+
+    [Fact]
+    public async Task K2_K3_Manual_future_dated_enrolment_joins_the_protocol_and_overflow_is_logged()
+    {
+        var course = await CourseAsync(max: 1);
+        await AdvEnrolAsync(course, NextUser());
+        var log = new ListLogger<CrsService>();
+
+        await ManualEnrolAsync(course, NextUser(), log, startsAt: DateTimeOffset.UtcNow.AddDays(7));
+
+        Assert.Contains("sayılan 2/1", Assert.Single(log.Warnings));   // sınır kapıdan geldi: protokole katıldı
+        Assert.Equal(2, await ActiveStudentsAsync(course));
+        Assert.Equal(StudentEnrolmentOutcome.CapacityReached, (await AdvEnrolAsync(course, NextUser())).Outcome);
+    }
+
+    [Fact]
+    public async Task K2_Update_that_makes_a_future_dated_student_counted_joins_the_protocol_and_logs_overflow()
+    {
+        var course = await CourseAsync(max: 1);
+        await AdvEnrolAsync(course, NextUser());
+        var starts = DateTimeOffset.UtcNow.AddDays(7);
+        var suspendedId = await AddEnrolmentAsync(course, NextUser(), suspended: true, startsAt: starts);
+        var teacherId = await AddEnrolmentAsync(course, NextUser(), role: "Teacher", startsAt: starts);
+        var log = new ListLogger<CrsService>();
+
+        await using (var adv = fixture.CreateAdvContext())
+        await using (var crs = fixture.CreateContext())
+        {
+            var service = new CrsService(crs, new AdvStudentCapacityGate(adv, crs), log);
+            await service.UpdateEnrolmentAsync(suspendedId, suspended: false, "Student");   // askıdan çıkan ileri tarihli Student
+            await service.UpdateEnrolmentAsync(teacherId, suspended: false, "Student");     // rolü Student olan ileri tarihli kayıt
+            await service.UpdateEnrolmentAsync(suspendedId, suspended: false, "Student", DateTimeOffset.UtcNow.AddMinutes(-1), null); // zaten sayılıyor: yeni aşım değil
+            await service.UpdateEnrolmentAsync(teacherId, suspended: true, "Student");      // sayımdan çıkar: aşım değil
+        }
+
+        Assert.Equal(2, log.Warnings.Count);
+        Assert.All(log.Warnings, w => Assert.Contains("/1)", w));
+        Assert.Equal(2, await ActiveStudentsAsync(course));
     }
 
     [Theory]
@@ -249,7 +328,7 @@ public sealed class CrsCourseEnrolmentCommandPostgresTests(CrsPostgresFixture fi
         var commandLog = new ListLogger<CrsCourseEnrolmentCommand>();
         var over = await AdvEnrolAsync(course, NextUser(), allowOver: true, commandLog);
         Assert.Equal((StudentEnrolmentOutcome.Enrolled, 2), (over.Outcome, over.ActiveStudents));
-        Assert.Contains("etkin 2/1", Assert.Single(commandLog.Warnings));
+        Assert.Contains("sayılan 2/1", Assert.Single(commandLog.Warnings));
 
         // Askıdaki öğrenciyi yeniden etkinleştirme protokole katılır ve aşım loglanır; rol değişikliği de aynı.
         var suspendedId = await AddEnrolmentAsync(course, NextUser(), suspended: true);

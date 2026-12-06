@@ -1,0 +1,2 @@
+Passed!  - Failed:     0, Passed:   657, Skipped:     0, Total:   657, Duration: 3 s - Moodle.UnitTests.dll (net10.0)
+Passed!  - Failed:     0, Passed:   590, Skipped:     1, Total:   591, Duration: 2 m 56 s - Moodle.IntegrationTests.dll (net10.0)

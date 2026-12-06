@@ -121,12 +121,13 @@ public static class DependencyInjection
         // bu da üretimde (useDevelopmentFakes=false) PLAN'ın gerçek kullanıcılara sahte veri sunması
         // demekti. Diğer Fake/gerçek çiftleriyle (ICurrentUser, IAccessPolicy, IFileService) aynı desene
         // getirildi: üretimde ADV'nin gerçek servisi bağlanana kadar PLAN açıkça başarısız olur.
+        // ADV 1 (Sinem): üretimde gerçek ADV servisleri; geliştirme sahteleri açıkken sahte veri (sessiz düşüş yok).
         services.AddScoped<IPrerequisiteQuery>(sp => useDevelopmentFakes(sp) ? new FakePrerequisiteQuery()
-            : throw new InvalidOperationException("ADV'nin gerçek IPrerequisiteQuery'si henüz yok; üretimde PLAN kullanılamaz."));
+            : ActivatorUtilities.CreateInstance<Moodle.Infrastructure.Advising.AdvPrerequisiteQuery>(sp));
         services.AddScoped<ICapacityQuery>(sp => useDevelopmentFakes(sp) ? new FakeCapacityQuery()
-            : throw new InvalidOperationException("ADV'nin gerçek ICapacityQuery'si henüz yok; üretimde PLAN kullanılamaz."));
+            : ActivatorUtilities.CreateInstance<Moodle.Infrastructure.Advising.AdvCapacityQuery>(sp));
         services.AddScoped<IAdvisorAssignmentQuery>(sp => useDevelopmentFakes(sp) ? new FakeAdvisorAssignmentQuery()
-            : throw new InvalidOperationException("ADV'nin gerçek IAdvisorAssignmentQuery'si henüz yok; üretimde PLAN kullanılamaz."));
+            : ActivatorUtilities.CreateInstance<Moodle.Infrastructure.Advising.AdvAdvisorAssignmentQuery>(sp));
         // ADV iskeleti (Sinem, docs/ADV-Ortak-Sozlesmeler-v3.md §3): kayıt komutu ve ADV servislerinin bellek içi
         // sahteleri yalnızca geliştirme sahteleri açıkken çözülür. Gerçek gerçeklemeler (CRS komutu, ADV 1, ADV 2)
         // bu aşamada yoktur; sahteler kapalıyken bu arayüzleri istemek açık bir hata verir, sahte asla devreye girmez.
@@ -136,13 +137,17 @@ public static class DependencyInjection
             Moodle.Infrastructure.Advising.AdvDatabaseConfiguration.Configure);
         // K1: ADV kontenjan kapısı. Aynı veritabanı şartını kapı her çağrıda bağlantı dizeleri üzerinden doğrular.
         services.AddScoped<IStudentCapacityGate, Moodle.Infrastructure.Advising.AdvStudentCapacityGate>();
+        // ADV 1 yönetimi (Sinem): kontenjan ve danışman onayı ayarı; aynı ADV kilidi (K1). Sahtesi yok: API, AUTH yer
+        // tutucularıyla açılmaz (AdvAuthorization).
+        services.AddScoped<ICourseAdvisingSettingsService, Moodle.Infrastructure.Advising.AdvCourseAdvisingSettingsService>();
         services.AddSingleton<FakeAdvisingState>();
         // Gerçek CRS komutu; geliştirme sahteleri açıkken sahte ADV servisleriyle aynı bellek içi durumu paylaşan sahte.
         services.AddScoped<ICourseEnrolmentCommand>(sp => useDevelopmentFakes(sp)
             ? ActivatorUtilities.CreateInstance<FakeCourseEnrolmentCommand>(sp)
             : ActivatorUtilities.CreateInstance<CrsCourseEnrolmentCommand>(sp));
-        services.AddScoped<IEnrolmentRequestService>(sp => DevelopmentOnly(sp, useDevelopmentFakes,
-            () => ActivatorUtilities.CreateInstance<FakeEnrolmentRequestService>(sp)));
+        services.AddScoped<IEnrolmentRequestService>(sp => useDevelopmentFakes(sp)
+            ? ActivatorUtilities.CreateInstance<FakeEnrolmentRequestService>(sp)
+            : ActivatorUtilities.CreateInstance<Moodle.Infrastructure.Advising.AdvEnrolmentRequestService>(sp));
         services.AddScoped<IAdvisorDecisionService>(sp => DevelopmentOnly(sp, useDevelopmentFakes,
             () => ActivatorUtilities.CreateInstance<FakeAdvisorDecisionService>(sp)));
         // CRS-FR-11 / CRS-NFR-06: Crs:BackgroundDeletion:Enabled (varsayılan false) / PollIntervalMilliseconds / MaxAttempts.
@@ -193,6 +198,7 @@ public static class DependencyInjection
         services.AddScoped<FileService>();                                  // İrem: gerçek dosya servisi (FR-02, 03, 04, 05, 09)
         services.AddScoped<IFileService>(sp => useDevelopmentFakes(sp)
             ? new FakeFileService(sp.GetRequiredService<IFileStore>()) : sp.GetRequiredService<FileService>());
+        services.AddScoped<IFileTrashService, FileTrashService>();          // Seray: çöp kutusu ve geri yükleme (WBS-4 §6; WBS-2 §3.6.4, Y sınıfı, öncelik C)
         // Fatma Zehra: temizlik görevi (FILE-FR-12). Files:CleanupEnabled / Files:CleanupIntervalMinutes.
         services.AddScoped<IFileMaintenance, FileMaintenanceService>();
         services.AddSingleton(sp => FileCleanupOptions.FromConfiguration(sp.GetRequiredService<IConfiguration>()));

@@ -164,7 +164,10 @@ public sealed class AuthBusinessRuleTests
             .Where(c => CapabilityRules.Evaluate(c, new HashSet<string>(), courseRole: null))
             .Order();
 
-        Assert.Equal(["category.view", "course.view"], granted);
+        // adv.request.create de bu kullanıcıya açıktır: ADV K4'e göre, hedef derste henüz hiçbir rolü
+        // olmayan (courseRole=null) ve yönetici olmayan herkes bir kayıt talebi oluşturabilir — ör. ilk
+        // dersine kaydolacak, henüz başka bir yerde rolü olmayan yeni bir öğrenci.
+        Assert.Equal(["adv.request.create", "category.view", "course.view"], granted);
         Assert.False(CapabilityRules.Evaluate("unknown.write", new HashSet<string>(), null));
     }
 
@@ -177,9 +180,50 @@ public sealed class AuthBusinessRuleTests
     {
         var roles = new HashSet<string> { systemRole };
 
-        Assert.All(CapabilityRules.KnownCapabilities.Where(c => c != "mod/assign:submit"),
+        // adv.request.create de hariç: yönetici zaten enrolment.create ile doğrudan kaydedebilir, bir
+        // kayıt TALEBİ oluşturmasının anlamı yok (ADV K4, 06.12.2026).
+        Assert.All(CapabilityRules.KnownCapabilities.Where(c => c is not ("mod/assign:submit" or CapabilityRules.AdvRequestCreate)),
             c => Assert.True(CapabilityRules.Evaluate(c, roles, courseRole: null), c));
         Assert.False(CapabilityRules.Evaluate("mod/assign:submit", roles, courseRole: null));
+        Assert.False(CapabilityRules.Evaluate(CapabilityRules.AdvRequestCreate, roles, courseRole: null));
+    }
+
+    // ---------------------------------------------------------------- ADV K4 (06.12.2026)
+
+    [Theory]
+    [InlineData(null, true)] // hedef derste hiç rolü yok: talep oluşturabilir
+    [InlineData(CapabilityRules.Student, false)] // zaten o dersin öğrencisi: anlamsız
+    [InlineData(CapabilityRules.Teacher, false)] // zaten o dersin öğretmeni: anlamsız
+    [InlineData(CapabilityRules.EditingTeacher, false)]
+    public void ADV_K4_Request_create_requires_no_existing_role_in_the_target_course(string? courseRole, bool expected)
+        => Assert.Equal(expected, CapabilityRules.Evaluate(CapabilityRules.AdvRequestCreate, new HashSet<string>(), courseRole));
+
+    [Theory]
+    [InlineData(CapabilityRules.SiteAdmin)]
+    [InlineData(CapabilityRules.Manager)]
+    public void ADV_K4_Site_manager_cannot_request_their_own_enrolment(string systemRole)
+        => Assert.False(CapabilityRules.Evaluate(CapabilityRules.AdvRequestCreate, new HashSet<string> { systemRole }, courseRole: null));
+
+    [Fact]
+    public void ADV_K4_Request_decide_grants_only_the_site_manager_fallback_here()
+    {
+        // Atanmış danışman tarafı burada kasıtlı olarak değerlendirilmez (yorum, CapabilityRules.cs);
+        // Zehra'nın ADV 2 servisi bunu ADV'nin atama verisiyle ayrıca OR'lar.
+        Assert.True(CapabilityRules.Evaluate(CapabilityRules.AdvRequestDecide, new HashSet<string> { CapabilityRules.Manager }, courseRole: null));
+        Assert.False(CapabilityRules.Evaluate(CapabilityRules.AdvRequestDecide, new HashSet<string>(), courseRole: null));
+    }
+
+    [Theory]
+    [InlineData(CapabilityRules.EditingTeacher, true)]
+    [InlineData(CapabilityRules.Teacher, true)]
+    [InlineData(CapabilityRules.Student, false)]
+    [InlineData(null, false)]
+    public void ADV_K4_Prerequisite_capacity_and_completion_management_need_a_teacher_or_manager(string? courseRole, bool expected)
+    {
+        Assert.Equal(expected, CapabilityRules.Evaluate(CapabilityRules.AdvPrerequisiteManage, new HashSet<string>(), courseRole));
+        Assert.Equal(expected, CapabilityRules.Evaluate(CapabilityRules.AdvCapacityManage, new HashSet<string>(), courseRole));
+        Assert.Equal(expected, CapabilityRules.Evaluate(CapabilityRules.AdvCompletionManage, new HashSet<string>(), courseRole));
+        Assert.True(CapabilityRules.Evaluate(CapabilityRules.AdvPrerequisiteManage, new HashSet<string> { CapabilityRules.Manager }, courseRole));
     }
 
     [Theory]

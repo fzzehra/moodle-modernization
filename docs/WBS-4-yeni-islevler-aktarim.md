@@ -13,7 +13,7 @@ Kaynak: WBS-4–7 iş bölümü, "Ekipçe alınan kararlar". ADV arayüz imzalar
 | Parolalar | Moodle özetleri Identity biçimine uymaz. Eski özeti tanıyan özel `IPasswordHasher`; ilk girişte `SuccessRehashNeeded` ile yeni biçime geçilir. Özet biçimi önce eski veritabanından kontrol edilir. |
 | Kimlikler | Aktarım, örnek veri yüklemesi kapalı boş bir veritabanına yapılır; Moodle id'leri korunur. |
 | Roller ve kayıt yöntemleri | Aynı derste birden fazla rolde en yetkili rol seçilir. Self ve manuel kayıt tek yönteme düşer (CRS-FR-06 sapması onaylandı). Kaybolan bilgi "bilinçli sadeleştirme" olarak raporlanır. |
-| Kontenjan | ADV'de ders başına ayrı tablo. Sayım: yalnızca etkin Student kayıtları (K2); bekleyen talepler sayılmaz. Onayda kontenjan kilit altında yeniden kontrol edilir; doluysa `409`. Kilit yöntemi K1 ile ders başına ADV danışma kilidi oldu ([ADV ortak sözleşmeleri §6](ADV-Ortak-Sozlesmeler-v3.md#6-kontenjan-kilit-protokolü-k1-kesin)). |
+| Kontenjan | ADV'de ders başına ayrı tablo. Sayım: rol Student, askıda değil, süresi dolmamış kayıtlar; ileri tarihli kayıtlar dahil (K2, 06.12.2026 güncellemesi, §1.12); bekleyen talepler sayılmaz. Onayda kontenjan kilit altında yeniden kontrol edilir; doluysa `409`. Kilit yöntemi K1 ile ders başına ADV danışma kilidi oldu ([ADV ortak sözleşmeleri §6](ADV-Ortak-Sozlesmeler-v3.md#6-kontenjan-kilit-protokolü-k1-kesin)). |
 | Ön şart tamamlama | ADV'de "tamamlanan dersler" tablosu (öğrenci, ders, tarih, kaynak); öğretmen veya yönetici işaretler. Moodle `course_completions` aktarımla taşınır. |
 | ADV-BR-01 | Karar bilgileri ADV kayıt talebinde. CRS kayıt tablosuna `EnrolledBy`, `EnrolledAt`; aktarımda `user_enrolments.modifierid` ve `timecreated` ile doldurulur (eski kayıtlarda boş olabilir). |
 | ADV ortak arayüzleri | `IPrerequisiteQuery` (PLAN da kullanır), `ICapacityQuery`, `IEnrolmentRequestService`, `IAdvisorDecisionService`, `ICourseEnrolmentCommand`. |
@@ -36,14 +36,18 @@ Her bölüm aşağıdaki alt başlıkları kullanır:
 
 ADV veri modeli, beş ortak arayüz ve sahte gerçeklemeleri; ADV-FR-01, 02, 03, 06; ADV-BR-01–04; "tamamlanan dersler" tablosu ve `course_completions` aktarım adımı; CRS `EnrolledBy`/`EnrolledAt` ve `ICourseEnrolmentCommand`; ön şart tanımlama ve öğrenci kayıt talebi sayfaları.
 
-**Durum (06.12.2026).** CRS `EnrolledBy`/`EnrolledAt` geliştirmesi yapıldı. K1–K7 kararlarıyla uyumlu ADV iskeleti de hazır ([ADV ortak sözleşmeleri](ADV-Ortak-Sozlesmeler-v3.md) §3, §6, §8); ayrıntı §1.7'de. İskelet şunları içerir: beş varlık, enum'lar, DTO'lar, beş arayüz, yalnızca geliştirme/test sahteleri, `AdvDbContext`, `InitialAdv` migration'ı ve K1 kilit yardımcısı. Gerçek servisler (`ICourseEnrolmentCommand` CRS gerçeklemesi dahil), API ve sayfalar bu iskelet çalışmasına dahil değildi. Ders tamamlama aktarım adımının güncel durumu §1.8'de.
+**Durum (06.12.2026).** CRS `EnrolledBy`/`EnrolledAt` geliştirmesi yapıldı. K1–K7 kararlarıyla uyumlu ADV iskeleti de hazır ([ADV ortak sözleşmeleri](ADV-Ortak-Sozlesmeler-v3.md) §3, §6, §8); ayrıntı §1.7'de. İskelet şunları içerir: beş varlık, enum'lar, DTO'lar, beş arayüz, yalnızca geliştirme/test sahteleri, `AdvDbContext`, `InitialAdv` migration'ı ve K1 kilit yardımcısı. Gerçek CRS `ICourseEnrolmentCommand` ve K1 protokolü yapıldı (§1.8). ADV 1 gerçek servisleri (`IPrerequisiteQuery`, `ICapacityQuery`, `IEnrolmentRequestService`, `IAdvisorAssignmentQuery`) de yapıldı (§1.9). `course_completions` aktarım adımı ortak CLI'a bağlandı ve geçici PostgreSQL veritabanlarında örnek veriyle uçtan uca doğrulandı (§1.10). Gerçek Moodle verisiyle aktarım bekliyor. Kontenjan ve danışman onayı ayarı yönetimi servisi ve API'si yapıldı (§1.11, `adv.capacity.manage`). K2 güncellemesiyle ileri tarihli Student kayıtları da kontenjandan sayılıyor (§1.12). Henüz yapılmayanlar: öğrenci kayıt talebi API'si, ön şart yönetimi (ADV-FR-01, `adv.prerequisite.manage`), tamamlanan dersin öğretmen/yönetici tarafından işaretlenmesi ve ADV sayfaları. Bu üç iş ekip kararlarını bekliyor (§1.11).
 
 ### 1.1 Kapsam ve gereksinimler
 
 | Kimlik | Sınıf | Öncelik | Bu bölümdeki durum |
 | --- | --- | --- | --- |
-| ADV-BR-01 | K | M | **Kısmen.** CRS tarafı yapıldı: kayıt satırında kaydı yapan ve kayıt zamanı tutuluyor. ADV kayıt talebindeki karar bilgisi (karar veren, zaman, gerekçe) yok. ADV-BR-01 karşılanmış sayılmaz. |
-| ADV-FR-01, 02, 03, 06; ADV-BR-02–04 | Y/K | — | Başlanmadı (ekip kararı bekliyor). |
+| ADV-BR-01 | K | M | **Kısmen.** CRS tarafı yapıldı: kayıt satırında kaydı yapan ve kayıt zamanı tutuluyor. Otomatik onayda talep, karar zamanıyla `AutoApproved` olarak kaydedilir (§1.9). Danışman kararının bilgisi (karar veren, gerekçe) ADV 2'dedir. ADV-BR-01 karşılanmış sayılmaz. |
+| ADV-FR-01 | Y | — | Başlanmadı: ön şart tanımlama servisi, API'si ve sayfası yok. |
+| ADV-FR-02, 03, 06 | Y/K | — | **Kısmen.** Servisler ve PostgreSQL testleri hazır (§1.8, §1.9). API ve sayfa yok. |
+| ADV-BR-02 | K | — | **Kısmen.** CRS kaydı benzersiz. Aynı derste ikinci bekleyen talep `409 adv_request_pending` ile reddediliyor, eşzamanlı gönderimde de (§1.9). |
+| ADV-BR-03 | K | — | **Kısmen.** Kontenjan kontrolü K1 kilidi altında (§1.8, §1.9). Kontenjan yönetimi servisi ve API'si var (§1.11). Sayfa yok. |
+| ADV-BR-04 | K | — | **Kısmen.** Talebi yalnız sahibi, atanmış danışmanı ve site yöneticisi görüyor (§1.9). `adv.request.create` kuralı ekip kararı bekliyor. `adv.capacity.manage` ayar uçlarında ders bağlamında uygulanıyor (§1.11). `adv.prerequisite.manage` uçları yok. Danışman kararı yetkisi ADV 2'dedir. |
 
 Ekip kararı (§0, ADV-BR-01): CRS kayıt tablosuna `EnrolledBy` ve `EnrolledAt` eklenir. Aktarımda bu alanlar `user_enrolments.modifierid` ve `timecreated` ile doldurulur, eski kayıtlarda boş olabilir. Mevcut elle kayıt ucunun da bu alanları doldurması Sinem'in önerisidir (U-10) ve ekip cevabı bekliyor.
 
@@ -133,7 +137,26 @@ Bağımsız WBS-5 karşılaştırması yapılmadı. Aktarılmış veriyle doğru
 
 **YZ kaydı:** Model ve sürüm: Claude Code (Claude Opus 5.5). Kullanılan adımlar: güncel main ile farkın incelenmesi, onaylı fast-forward ve DI çakışmasının K6 korunarak çözümü, hedef dilde kod üretme, PostgreSQL eşzamanlılık testleri, belge güncelleme. İnsan kararları: fast-forward ve `stash apply` sırası kullanıcı onayıyla yapıldı; `StartsAt` konusu ekip kararına bırakıldı. İnsan incelemesi: henüz yapılmadı. Harcanan süre: ölçülmedi.
 
-### 1.8 Ders tamamlama verisinin aktarımı (Sinem)
+### 1.9 ADV 1 gerçek servisleri (06.12.2026)
+
+**Kapsam:** `IPrerequisiteQuery`, `ICapacityQuery`, `IEnrolmentRequestService` ve `IAdvisorAssignmentQuery` için gerçek servisler. Arayüzler değişmedi. API, sayfalar, ön şart/kontenjan yönetimi ve U-8 bu adımda yok; `course_completions` aktarımı ayrı çalışmadır (§1.10).
+
+| Servis | Dosya | Davranış |
+| --- | --- | --- |
+| `IPrerequisiteQuery` | `src/Moodle.Infrastructure/Advising/AdvPrerequisiteQuery.cs` | Doğrudan kurallar `CompletedCourse` kayıtlarına karşı değerlendirilir; bilinmeyen ders `CourseNotFound`; toplu sürüm her benzersiz ders için sonuç döner (PLAN, K7) |
+| `ICapacityQuery` | `AdvCapacityQuery.cs` | Sınır ADV'den (satır yoksa sınırsız), K2 sayımı CRS'den; bilinmeyen ders sonuçta yok; kilitsiz anlık görüntü |
+| `IAdvisorAssignmentQuery` | `AdvAdvisorAssignmentQuery.cs` | Öğrencinin etkin ADV ataması (K4; PLAN ve ADV 2) |
+| `IEnrolmentRequestService` | `AdvEnrolmentRequestService.cs` | §5.5 kontrol sırası; danışman onayı ders bazlı (K5) → Pending; aksi halde Pending commit edilir, K1 kapısı altında komut ve talep güncellemesi (§6); yarım kalan otomatik onay tamamlanır; talep kilit beklenirken eşzamanlı bir gönderimle tamamlanmışsa kilit altında yeniden okunur ve hatasız döner; başarısız komutta engelleyici satır kalmaz; talep sahibi, atanmış danışman ve site yöneticisi okuyabilir |
+
+DI: üretimde gerçek servisler, geliştirme sahteleri açıkken sahteler. PLAN'ın üç kaydı artık üretimde gerçek ADV servislerine çözülür; `PlanAdvFakesConfigurationTests` buna göre güncellendi. `IAdvisorDecisionService` (ADV 2) hâlâ yalnızca sahtedir.
+
+**Testler (06.12.2026, `011f1f6` tabanı ve commit edilmemiş değişiklikler):** `AdvServicesPostgresTests` 11/11. Kapsam: ön şart değerlendirmesi (tekli/toplu, bilinmeyen ders, geçersiz kullanıcı), K2 sayımı, danışman ataması, 401/404 (gizli ders dahil), 422 mesajında ders adı, yumuşak uyarılı otomatik onay ve `EnrolledBy`, K5 Pending ve eşzamanlı çift gönderim, çakışan kayıt ve dolu ders, 8 eşzamanlı otomatik onayda tam 2 kayıt ve artık Pending satırı kalmaması, yarım kalan onay, kilit beklenirken eşzamanlı tamamlanan otomatik onay (düzeltmeden önce başarısızdı), başarısız komut, K4 görünürlük. Tam paketler (son düzeltmeden önce): birim 643/643; entegrasyon 569 başarılı, 0 başarısız, 1 atlanan (ClamAV, `CLAMAV_TEST_HOST` yok).
+
+**Ekip kararı gerektiren konular:** (1) K4 `adv.request.create`: sözleşme §5.5'teki kontrol sırasında 403 yok; servis oturumu olan her kullanıcının kendi adına talep vermesine izin verir. "Öğrenci" sistemde nasıl tanımlanacak (ör. etkin danışman ataması şartı)? (2) Zehra'nın ihtiyaç duyabileceği "danışmanın öğrencilerini listele" gibi `IAdvisorAssignmentQuery` genişletmeleri ve bu arayüzün 6. ortak arayüz olup olmayacağı (WBS-4 §3) ekip kararıdır; arayüz değiştirilmedi.
+
+**YZ kaydı:** Model ve sürüm: Claude Code (Claude Opus 5.5). Kullanılan adımlar: sözleşme ve görev dağılımının incelenmesi, hedef dilde kod üretme, PostgreSQL eşzamanlılık testleri, belge güncelleme. İnsan kararları: kapsam ADV 1 servisleriyle sınırlandı (U-8, aktarım, `StartsAt` hariç). İnsan incelemesi: henüz yapılmadı. Harcanan süre: ölçülmedi.
+
+### 1.10 Ders tamamlama verisinin aktarımı (Sinem)
 
 `CourseCompletionsStep`, WBS-4 aktarım sözleşmesine göre `m_course_completions` kayıtlarını `adv_completed_courses` tablosuna taşır. [ADV ortak sözleşmeleri §7](ADV-Ortak-Sozlesmeler-v3.md#7-aktarım-eşlemesi-wbs-4)
 
@@ -146,7 +169,77 @@ Bağımsız WBS-5 karşılaştırması yapılmadı. Aktarılmış veriyle doğru
 
 Değişmiş tamamlama tarihi güncellenir. Aynı kaynakla ikinci koşuda yeni satır eklenmez. Hedef kimliği veya öğrenci-ders çifti çakışırsa adım hata verir ve elle eklenmiş kayıt korunur. Deneme modu hedef satırları, kimlik dizisini ve kalıcı eşlemeleri değiştirmez.
 
-**Durum:** Adım ve [PostgreSQL entegrasyon testi](../tests/Moodle.IntegrationTests/CourseCompletionsMigrationTests.cs) hazır. Test, öncül adımların üreteceği eşlemeleri test verisiyle sağlar. CLI kaydı, `auth.users` ve `crs.courses` adımları ortak yürütücüye eklendiğinde ve hedef `AdvDbContext` aynı hedef bağlantısıyla kaydedildiğinde yapılacak. Gerçek Moodle verisiyle uçtan uca aktarım henüz yapılmadı.
+**CLI doğrulaması (06.12.2026, main `428a126`).** Ortak CLI'da `AdvDbContext` hedef bağlantısıyla kayıtlı. `--only adv.completed_courses` seçimi `auth.users` → `crs.categories` → `crs.courses` → `adv.completed_courses` sırasıyla çalıştı. Kaynak ve hedef ayrı geçici PostgreSQL 17 veritabanlarıydı ve kaynakta örnek veri kullanıldı. CLI derlemesi başarılı, uçtan uca test 1/1 geçti. [CLI kaydı](../src/Moodle.Migration/Program.cs) · [Adım entegrasyon testi](../tests/Moodle.IntegrationTests/CourseCompletionsMigrationTests.cs)
+
+| Koşu | ADV sonucu | Kanıt |
+| --- | --- | --- |
+| Deneme | 3 kaynak satırı, 1 öngörülen ekleme, 2 atlama. Hedef modül tablolarına ve kimlik eşleme satırlarına veri yazılmadı. | [Markdown](../ortam/testler/aktarim/evidence/adv-course-completions/dry/report.md) · [JSON](../ortam/testler/aktarim/evidence/adv-course-completions/dry/report.json) |
+| İlk aktarım | 1 tamamlama eklendi, 2 satır atlandı (tamamlanmamış kayıt ve eşlemesi olmayan kullanıcı). Kimlik, kullanıcı/ders eşlemeleri, UTC tarih ve `MoodleImport` kaynağı doğrulandı. | [Markdown](../ortam/testler/aktarim/evidence/adv-course-completions/first/report.md) · [JSON](../ortam/testler/aktarim/evidence/adv-course-completions/first/report.json) |
+| Tekrar | 0 ekleme, 0 güncelleme, 3 atlama. Hedefte tek tamamlama kaydı kaldı. | [Markdown](../ortam/testler/aktarim/evidence/adv-course-completions/second/report.md) · [JSON](../ortam/testler/aktarim/evidence/adv-course-completions/second/report.json) |
+
+Gerçek Moodle verisiyle aktarım ve üretime geçiş bu doğrulamanın dışında kaldı.
+
+### 1.11 Kontenjan ve danışman onayı ayarı yönetimi (06.12.2026)
+
+**Kapsam:** Ders bazlı `MaxActiveStudents` ve `RequiresAdvisorApproval` (K5) için yönetim servisi ve API. Bu adımda yok: ön şart yönetimi, ders tamamlama yönetimi, öğrenci kayıt talebi API'si, sayfalar ve U-8.
+
+| Katman | Dosya |
+| --- | --- |
+| Sözleşme | `src/Moodle.Application/Advising/ICourseAdvisingSettingsService.cs` (yeni dosya; beş ortak arayüz ve `AdvisingContracts.cs` değişmedi) |
+| Servis | `src/Moodle.Infrastructure/Advising/AdvCourseAdvisingSettingsService.cs`; DI kaydı `DependencyInjection.cs` |
+| API | `src/Moodle.Api/Advising/AdvEndpoints.cs` (`AdvAuthorization`, `AdvisingSettingsRequest`); `Program.cs` |
+
+**API (geçici tasarım kararı):** WBS-2 §3.3.2 ve ADV ortak sözleşmeleri kontenjan yönetimi için yol tanımlamıyor. Aşağıdaki yollar geçici tasarım kararıdır ve ekip onayını bekler. Biçim mevcut sözleşmelere uyar: `/api/v1` öneki, `/courses/{courseId}/…` kaynak yolu, WBS-2 §3.6.4 hata gövdesi, GRD'deki gibi ilk kayıtta `version: 0` ve bilinmeyen alanda `400`.
+
+| Metot | Yol | Gövde | Yanıt |
+| --- | --- | --- | --- |
+| GET | `/api/v1/courses/{courseId}/advising-settings` | — | `200 {courseId, maxActiveStudents, requiresAdvisorApproval, version}`. Satır yoksa `null`, `false`, `0` |
+| PUT | `/api/v1/courses/{courseId}/advising-settings` | `{maxActiveStudents, requiresAdvisorApproval, version}`. Üç alan da zorunludur; `maxActiveStudents: null` sınırsız demektir | `200` güncel ayar |
+
+**Yetki:** İki uç da `adv.capacity.manage` yeteneğini ders bağlamında ister (`ContextRef.ForCourse`). K4'e göre bu yetenek site yöneticisinde ve o dersin öğretmeninde vardır. CRS'de olduğu gibi AUTH yer tutucularıyla API açılmaz (`503 auth_not_ready`). Kontrol sırası: `401` → `403` → `422` → `404` → `409 version_conflict`. Yetkisiz kullanıcı dersin var olup olmadığını öğrenemez.
+
+**Kilit ve veri bütünlüğü (K1, sözleşme §6 "Kontenjan / onay ayarı değiştirme"):** Yazım, ADV transaction'ında ders başına ADV kontenjan kilidini alır. Ardından dersin varlığını kilit altında yeniden doğrular. Ders satırı yoksa ya da bekleyen veya süren bir silme işi varsa (`crs_course_deletion_jobs`, CRS komutuyla aynı ölçüt) `404` döner. Sonra sürüm karşılaştırılır, satır eklenir ya da güncellenir ve commit edilir. CRS'de kilit alınmaz, düz okuma yapılır. Bu yüzden CRS ders kilidini tutan bir silme bu yazımı bekletmez, bu yazım da CRS'yi bekletmez. Kilit sırası §6 ile aynıdır. Süren bir otomatik onay ya da danışman onayı kapısı kilidi tuttuğu sürece ayar yazımı bekler. Kapının komuta verdiği sınır, komut dönene kadar bayatlamaz. Sınır kontenjandan sayılan öğrenci sayısının altına indirilebilir (K2, §1.12). Var olan kayıtlar çıkarılmaz (K2), yalnızca yeni kayıtlar engellenir.
+
+**Testler (06.12.2026, `604ff0b` tabanı ve commit edilmemiş değişiklikler):** `AdvCourseSettingsTests` 7/7. Kapsam:
+- `401` ve `403`; yetkinin `adv.capacity.manage` adıyla ve ders bağlamıyla sorulması; reddedilen yazımın iz bırakmaması.
+- Varsayılanlar, sürüm artışı, eski sürümde `409`, `422` (sınır 0, negatif sürüm), eksik ya da bilinmeyen alanda `400`, bilinmeyen derste `404`.
+- Sınırın etkin öğrenci sayısının altına indirilmesi.
+- Aynı sürümle 6 eşzamanlı yazımda tek kazanan.
+- Süren kapı bitene kadar yazımın beklemesi ve sonraki kapının yeni sınırı okuması.
+- Kilit beklenirken silinen derste `404` ve hiçbir satır yazılmaması.
+- Silme işi bekleyen derste `404`.
+
+Ek koşular: birim 643/643; `ApiSmokeTests`, `AssignmentApiTests`, `AssignmentRevisionTests`, `CrsEndpointTests`, ADV ve PLAN entegrasyon testleri 190/190. Tam entegrasyon paketi bu adımda çalıştırılmadı.
+
+**Bekleyen işler ve ekip kararları:**
+- Ön şart yönetimi, ders tamamlama yönetimi ve öğrenci kayıt talebi API'si ekip kararlarına kadar bekletildi. Kararlar: tamamlama işaretleme yetkisi, döngüsel ön şart, aktarılan tamamlamaların silinmesi, yol adları ve K4 "öğrenci" tanımı.
+- **Yetim kayıt riski (not; değiştirilmedi):** Danışman onayı gereken derste `AdvEnrolmentRequestService.SubmitAsync` Pending satırını ADV kilidi olmadan ekler. U-8 uzantısı silinen dersin taleplerini temizledikten sonra eklenen bir Pending satırı yetim kalabilir. Önerilen çözüm, eklemeyi ADV kilidi altında yapmak ve U-8 uzantısını §6 sırasına (talep satırları `FOR UPDATE` → ADV kilidi) bağlamaktır. U-8 ile ortak protokol kesinleşene kadar tek taraflı değiştirilmedi. Bu adımdaki ayar yazımı, U-8 uzantısı aynı ADV kilidini aldığı sürece yetim satır bırakmaz.
+
+**YZ kaydı:** Model ve sürüm: Claude Code (Claude Opus 5.5). Kullanılan adımlar: sözleşme, WBS-2 API tasarımı ve U-8 etkisinin incelenmesi, hedef dilde kod üretme, API ve PostgreSQL eşzamanlılık testleri, belge güncelleme. İnsan kararları: kapsam kontenjan ve onay ayarıyla sınırlandı; ön şart yönetimi, tamamlama yönetimi, talep API'si ve U-8 bekletildi. İnsan incelemesi: henüz yapılmadı. Harcanan süre: ölçülmedi.
+
+### 1.12 K2 güncellemesi: ileri tarihli Student kayıtları kontenjandan sayılır (06.12.2026)
+
+**Karar:** Ekip görüşmesi sonucunda K2 değişti. Kontenjandan sayılan kayıt: rol Student, askıda değil, süresi dolmamış (`EndsAt` boş ya da gelecekte). Başlangıcı ileri tarihli kayıtlar artık sayılır. Askıdaki, süresi dolmuş ve diğer rollerdeki kayıtlar sayılmamaya devam eder. Böylece [sözleşme §6](ADV-Ortak-Sozlesmeler-v3.md#6-kontenjan-kilit-protokolü-k1-kesin)'daki `StartsAt` açık konusu kapandı: ileri tarihli kayıt yazıldığı anda kilit altında sayılır, tarihi gelince kendiliğinden etkinleşmesi loglanmayan aşım oluşturmaz.
+
+| Dosya | Değişiklik |
+| --- | --- |
+| `src/Moodle.Infrastructure/Courses/CrsCourseEnrolmentCommand.cs` | Yeni `CountsTowardCapacity` koşulu, aynı koşulun sorgu biçimi `CountsTowardCapacityFilter` ve `CountCapacityStudentsAsync` (eski `CountActiveStudentsAsync`). `IsActiveStudent` değişmedi. K3 log metni "sayılan {Counted}/{Max}" oldu |
+| `src/Moodle.Infrastructure/Advising/AdvCapacityQuery.cs` | Anlık görüntü komutla aynı sorgu koşulunu kullanır |
+| `src/Moodle.Infrastructure/Courses/CrsService.cs` | Güncelleme, sonucu kontenjandan sayılan (ileri tarihli dahil) her gerçek yazımda K1 kapısından geçer. Aşım logu "sayılmayan → sayılan" geçişine bakar. Elle kayıt zaten her Student kaydında kapıdan geçiyordu; ileri tarihli kayıt artık logda da sayılır |
+| `src/Moodle.Infrastructure/Fakes/FakeAdvisingState.cs`, `FakeCourseEnrolmentCommand.cs` | Geliştirme sahteleri aynı K2 sayımını kullanır |
+| `ICapacityQuery.cs`, `ICourseEnrolmentCommand.cs`, `ICourseAdvisingSettingsService.cs` | Yalnızca belge yorumları. İmzalar değişmedi; `ActiveStudents` alan adı sözleşme uyumu için korundu, anlamı "kontenjandan sayılan" oldu |
+
+**Değişmeyenler:** "Zaten kayıtlı", yarım kalan onay ve danışman kararları `IsActiveStudent` ile verilir. İleri tarihli kayıt bu kararlarda çakışan kayıttır (`ConflictingEnrolment`, `409 adv_enrolment_conflict`). Kilit sırası (ADV kilidi → CRS ders kilidi) ve K6 yapılandırması değişmedi. CRS'nin ASG/GRD için kullandığı "etkin öğrenci" listeleri (`CrsService` öğrenci sorguları) kontenjan sayımı değildir ve değişmedi.
+
+**Testler (06.12.2026, `428a126` tabanı ve commit edilmemiş değişiklikler):** `CrsCourseEnrolmentCommandPostgresTests` ve `AdvServicesPostgresTests` 28/28. Güncellenenler: anlık görüntü testi (ileri tarihli kayıt artık sayılır) ve testlerdeki bağımsız sayım tanımı. Yeni regresyon testleri:
+- İleri tarihli kayıt sayılır; anlık görüntü ile bağlayıcı sayım aynı sonucu verir. Aynı öğrenci için komut `ConflictingEnrolment` döner.
+- Askıdaki, süresi dolmuş ve Teacher kayıtları ileri tarihli olsalar da sayılmaz.
+- İleri tarihli elle kayıt kapıdan geçer ve aşım loglanır.
+- Askıdan çıkan ya da rolü Student olan ileri tarihli kayıt kapıdan geçer ve aşım loglanır. Zaten sayılan kaydın güncellenmesi ve sayımdan çıkaran güncelleme log üretmez.
+
+Tam paketler: birim 657/657; entegrasyon 593 başarılı, 0 başarısız, 1 atlanan (ClamAV, `CLAMAV_TEST_HOST` yok).
+
+**YZ kaydı:** Model ve sürüm: Claude Code (Claude Opus 5.5). Kullanılan adımlar: K2 etki analizi, hedef dilde kod üretme, PostgreSQL regresyon testleri, sözleşme ve belge güncelleme. İnsan kararları: K2 değişikliği ekip kararıdır; kapsam K2 sayımıyla sınırlandı (U-8 ve diğer ADV yönetim görevleri hariç). İnsan incelemesi: henüz yapılmadı. Harcanan süre: ölçülmedi.
 
 ## 2. ADV 2: Danışman onay akışı (Fatma Zehra)
 
@@ -255,29 +348,123 @@ Migration/tablo yok (PLAN'ın kendi kalıcı durumu yok). PR'lar bu dalda: `irem
 
 Aktarım aracının iskeleti ve `IMigrationStep` arayüzü; kullanıcılar, roller, kategoriler, dersler, kayıtlar (id'ler korunur, en yetkili rol, `EnrolledBy`/`EnrolledAt`); tekrar çalıştırılabilirlik, sayı karşılaştırma raporu ve kaybolan bilgi raporu. Regresyon paketi: Playwright ve JS testlerinin CI'a eklenmesi.
 
+**Durum (06.12.2026, main `565aa5a`).** Aktarım aracı (PR #121) ve AUTH/CRS adımları (PR #122) main'de. Sayı ve kaybolan bilgi raporunu araç her koşuda üretir; ancak **gerçek Moodle verisiyle koşu henüz yapılmadı**, bu yüzden aşağıda gerçek veri sayısı yoktur. `EnrolledBy ← modifierid` eşlemesi ilk sürümde eksikti, `seray/wbs4-enrolledby` dalında eklendi (§4.6). Regresyon paketi (Playwright ve JS testlerinin CI'a eklenmesi) başlanmadı.
+
 ### 4.1 Kapsam ve gereksinimler
 
-_Doldurulacak._
+Aktarımın WBS-1'de ayrı gereksinim kimliği yoktur. Dayanak: [WBS-2](WBS-2-tasarim.md) "Moodle veri aktarımı" (tek yönlü, Moodle'a yazmaz, kimlik eşlemesi korunur), §0 ekip kararları (Parolalar, Kimlikler, Roller ve kayıt yöntemleri, ADV-BR-01) ve [ADV ortak sözleşmeleri §7](ADV-Ortak-Sozlesmeler-v3.md#7-aktarım-eşlemesi-wbs-4).
+
+| İş | Durum | Kanıt |
+| --- | --- | --- |
+| Aktarım aracı: `IMigrationStep`, bağımlılık sırası, `migration_id_map`, deneme modu (`--dry-run`), `--only`, boş hedef koruması, Markdown/JSON rapor | Yapıldı | PR #121, PR #122 (`--only`) |
+| `auth.users`: Moodle id korunur, misafir alınmaz, `$6$` parola özeti taşınır | Yapıldı | PR #122 |
+| `auth.roles`: `siteadmins` → SiteAdmin, sistem bağlamı `manager` → Manager | Yapıldı | PR #122 |
+| `crs.categories`, `crs.courses`, `crs.sections` (id korunur, site dersi alınmaz) | Yapıldı | PR #122 |
+| `crs.enrolments`: id korunur, aynı derste en yetkili rol, yöntemler tek kayda düşer | Yapıldı | PR #122 |
+| `EnrolledAt` ← `timecreated` | Yapıldı | PR #122 |
+| `EnrolledBy` ← `modifierid` (ekip kararı, ADV-BR-01) | Yapıldı (`seray/wbs4-enrolledby`, PR açılacak); #122'de eksikti | §4.6 |
+| Tekrar çalıştırılabilirlik (ikinci koşuda ekleme/güncelleme yok, parola ezilmez) | Yapıldı, test verisiyle | §4.4 |
+| Sayı karşılaştırma raporu | Kısmen: adım başına Moodle/eklenen/güncellenen/atlanan sayısı var; hedefte bağımsız sayım sorgusu yok; gerçek veriyle **ölçülmedi** | §4.4 |
+| Kaybolan bilgi raporu | Kısmen: rapor bölümü ve maddeler kodda; gerçek veriyle **üretilmedi** | §4.6 |
+| Regresyon paketi (Playwright, JS → CI) | Başlanmadı: `.github/workflows/ci.yml` yalnız .NET koşuyor | — |
 
 ### 4.2 Tasarım
 
-_Doldurulacak._
+- **Araç:** Ayrı konsol projesi `src/Moodle.Migration`. Moodle veritabanını yalnız okur, hedef PostgreSQL'e yazar. `dotnet run --project src/Moodle.Migration -- --source <moodle> --target <yeni> [--dry-run] [--only a,b] [--report-dir <klasör>]`.
+- **Adım sözleşmesi:** Her adım "Moodle id'sine göre varsa güncelle, yoksa ekle" yapar ve `migration_id_map(entity, moodle_id, new_id)` tablosuna eşleme yazar. AUTH ve CRS'de Moodle id'si korunduğu için `new_id = moodle_id`. Açık id ile eklemeden sonra kimlik sayacı `setval` ile ileri alınır. Adım hatasında o adım hiçbir satır yazmaz (tek transaction) ve ona bağlı adımlar atlanır.
+- **Sıra:** `auth.users` → `auth.roles`; `crs.categories` → `crs.courses` → `crs.sections`; `auth.users` + `crs.courses` → `crs.enrolments` → `adv.completed_courses` (Sinem, §1.10).
+- **Boş hedef koruması:** Hedefte kullanıcı veya ders varken eşleme tablosu boşsa (örnek veri yüklenmiş olabilir) araç başlamaz (§0 "Kimlikler").
+- **Rapor:** Her koşu `report.md` ve `report.json` yazar: adım başına durum, Moodle satır sayısı, eklenen, güncellenen, atlanan, hata; ardından "Kaybolan bilgi" ve "Hatalar" listeleri.
+
+**Eşleme özeti**
+
+| Moodle | Yeni sistem | Kural |
+| --- | --- | --- |
+| `user` | `AspNetUsers` | id korunur; `guest` alınmaz; `$6$` özeti olduğu gibi taşınır (ilk girişte Identity biçimine geçer, §3); başka biçimde parola boş, `RequirePasswordChange = true`; `auth = nologin` veya `suspended` → askıda; `deleted` → `Deleted = true`; yeniden koşuda parola özeti ezilmez |
+| `config.siteadmins`, `role_assignments` (sistem bağlamı) | `AspNetUserRoles` | SiteAdmin, Manager; diğer sistem rolleri alınmaz |
+| `course_categories` | `crs_categories` | id ve üst kategori korunur; ad 255 karaktere kısaltılır |
+| `course` | `crs_courses` | site dersi (kategori 0) alınmaz; kısa ad/idnumber çakışması veya uzunluk aşımı hata verir, veri kesilmez |
+| `course_sections` | `crs_sections` | adı boşsa 0 → "Genel", diğerleri → "Bölüm N"; `crs.sections` eşlemesini ASG adımı kullanır |
+| `user_enrolments` + `enrol` + `role_assignments` (ders bağlamı) | `crs_enrolments` | rol: editingteacher > teacher > student; rol ataması yoksa Student; aynı ders-kullanıcı çiftinin ikinci yöntemi atlanır; `status = 1` → askıda; `timestart`/`timeend` → `StartsAt`/`EndsAt`; `timecreated` → `EnrolledAt`; `modifierid` → `EnrolledBy` (`0` veya aktarılmamış kullanıcı → `null`); yeniden koşuda boş `EnrolledBy`/`EnrolledAt` doldurulur, dolu değer ezilmez |
 
 ### 4.3 Uygulama
 
-_Doldurulacak._
+| Katman | Dosyalar |
+| --- | --- |
+| Sözleşme | `src/Moodle.Application/Migration/` (`IMigrationStep`, `IIdMap`, `MigrationContext`, `MigrationReport`) |
+| Yürütücü | `src/Moodle.Infrastructure/Migration/MigrationRunner.cs`, `IdMaps.cs` (`NpgsqlIdMap`, `DryRunIdMap`), `MigrationHelpers.cs` |
+| AUTH adımları | `src/Moodle.Infrastructure/Migration/Auth/AuthUsersStep.cs`, `AuthRolesStep.cs` |
+| CRS adımları | `src/Moodle.Infrastructure/Migration/Crs/CrsCategoriesStep.cs`, `CrsCoursesStep.cs`, `CrsSectionsStep.cs`, `CrsEnrolmentsStep.cs`; kayıt: `AuthCrsMigrationRegistration.cs` |
+| CLI | `src/Moodle.Migration/Program.cs` (AUTH, CRS, ADV `DbContext`'leri ve `adv.completed_courses` kaydı) |
+
+Migration (şema) değişikliği yok; `migration_id_map` tablosunu araç ilk koşuda kendisi oluşturur. PR'lar: #121 (iskelet), #122 (AUTH/CRS adımları, CLI kaydı, `--only`).
 
 ### 4.4 Testler ve aktarım raporları
 
-_Doldurulacak._
+**Test verisiyle koşu.** `AuthCrsMigrationTests` gerçek PostgreSQL 17'de (Testcontainers) küçük bir Moodle tablo kümesi kurar (5 kullanıcı, 2 kategori, 3 ders, 4 bölüm, 4 kayıt) ve aracın sayılarını doğrular:
+
+| Adım | Moodle | Eklenen | Atlanan / not |
+| --- | --- | --- | --- |
+| `auth.users` | 5 | 4 | 1 (guest) |
+| `crs.categories` | 2 | 2 | 0 |
+| `crs.courses` | 2 | 2 | site dersi sayıma girmez, kaybolan bilgiye yazılır |
+| `crs.sections` | 4 | 3 | 1 (site dersinin bölümü) |
+| `crs.enrolments` | 4 | 3 | 1 (aynı ders-kullanıcı çiftinin ikinci yöntemi) |
+
+Aynı testte: deneme modu hiçbir şey yazmaz ama sonraki adımlar eşlemeyi görür; ikinci koşuda tüm adımlarda eklenen ve güncellenen 0'dır; kullanıcının sonradan değiştirdiği parola özeti ezilmez; kaynakta değişen ders adı ve soyadı üçüncü koşuda "güncellendi" sayılır; student + teacher rolü olan kullanıcı Teacher alır; `$2y$` özetli kullanıcıda parola boş ve parola değişikliği zorunludur. İkinci test: kaynakta yinelenen kısa ad hedefe hiçbir şey yazmadan hata verir. `AuthCrsPlanTests` (birim) adım sırasını denetler.
+
+**Yeni koşu (06.12.2026, main `565aa5a`, bulut ortamı, PostgreSQL 17 Testcontainers):** birim `FullyQualifiedName~Migration` filtresi 10/10 başarılı (`MigrationRunnerTests`, `AuthCrsPlanTests` dahil); entegrasyon `AuthCrsMigrationTests` + `CourseCompletionsMigrationTests` 3/3 başarılı, 0 atlanan. Tam paket bu bölüm için koşulmadı.
+
+**Gerçek Moodle verisiyle sayı karşılaştırma: ölçülmedi.** Araç eski Moodle'a (`moodle-docker`) karşı henüz çalıştırılmadı. Yapılınca bu bölüme `report.md` tablosu ve hedefte bağımsız sayım (ör. `SELECT count(*) FROM crs_enrolments` ↔ Moodle'da tekil ders-kullanıcı çifti sayısı) birlikte yazılmalı. Beklenen farklar: guest kullanıcı (−1), site dersi (−1) ve bölümleri, birden çok kayıt yöntemli ders-kullanıcı çiftleri.
 
 ### 4.5 YZ kaydı
 
-_Doldurulacak._
+**Model ve sürüm:** Claude Code (Claude Sonnet 5.5 / Opus 5.5).
+**Kullanılan adım(lar):** Kod üretimi (iskelet, 6 aktarım adımı, CLI), test senaryosu üretme ve koşusu, bu bölümün yazımı.
+**Verilen bağlam:** §0 ekip kararları, ADV ortak sözleşmeleri §7, Sinem'in `CourseCompletionsStep` adımı, Aslı Ceren'in aktarım kodunun `crs.sections` beklentisi, AUTH/CRS `DbContext` ve modelleri, Moodle 5.3.1 şeması.
+**Yapılan düzeltmeler:** İlk testte kayıt sayısı beklentisi yanlıştı (aynı ders-kullanıcı çifti tek kayıt olduğu için 3, 4 değil); test düzeltildi. Bu bölüm yazılırken `EnrolledBy` eşlemesinin koda girmediği fark edildi (§4.6). İnsan düzeltmesi: yok.
+**İnsan incelemesi:** PR #121 ve #122 main'e birleşti; döngüsel kurala göre inceleme İrem'de.
+**Harcanan süre:** Ayrıntılı kayıt [yz-kaydi-seray.md §6](yz-kaydi-seray.md); bu bölüm için ölçülmedi.
+**Kanıt:** PR #121, PR #122, `tests/Moodle.IntegrationTests/AuthCrsMigrationTests.cs`.
 
 ### 4.6 Sınırlılıklar ve kaybolan bilgi
 
-_Doldurulacak._
+**Kaybolan veya değişen bilgi.** Araç bu maddeleri her koşuda raporun "Kaybolan bilgi" bölümüne yazar. Gerçek veride kaç satırı etkilediği **ölçülmedi**.
+
+| Konu | Moodle | Yeni sistem | Tür |
+| --- | --- | --- | --- |
+| Misafir hesabı | `user` id 1 (`guest`) | Aktarılmaz | Bilinçli sadeleştirme (misafir rolü kapsam dışı) |
+| `$6$` dışı parola özetleri | bcrypt, md5 vb. | Parola boş, ilk girişte değişiklik zorunlu (sıfırlama gerekir) | Kayıp |
+| Kimlik doğrulama yöntemi | `auth` (manual dışı, ör. ldap) | Yalnız yerel parola; `nologin` → askıda | Kayıp |
+| Profil alanları | telefon, adres, dil, saat dilimi, resim vb. | Tutulmaz | Kayıp |
+| Özel roller ve yetenekler | `role_capabilities`, sistem bağlamında manager dışı roller | Alınmaz; yetkiler `CapabilityRules`'tan | Bilinçli sadeleştirme |
+| Ders bağlamında desteklenmeyen roller | ör. guest, özel roller | Alınmaz | Kayıp |
+| Kategori ayrıntıları | açıklama, idnumber, tema, `sortorder`, görünürlük | Tutulmaz; ad 255 karaktere kısaltılır | Kayıp |
+| Site dersi | `course` id 1 (kategori 0) ve bölümleri | Aktarılmaz | Bilinçli sadeleştirme |
+| Ders ayrıntıları | özet, biçim, ayarlar, grup modu, dil, tema, tamamlama izleme | Tutulmaz | Kayıp |
+| Bölüm ayrıntıları | özet, görünürlük, kullanılabilirlik koşulları, `sequence` | Tutulmaz; boş ada "Genel"/"Bölüm N" verilir | Kayıp / değişen |
+| Kayıt yöntemleri | `enrol` örnekleri (manual, self vb.), yöntem ayarları | Tek kayıt; aynı çiftin ikinci yöntemi atlanır | Bilinçli sadeleştirme (§0, CRS-FR-06 sapması onaylı) |
+| Birden çok ders rolü | aynı derste student + teacher vb. | En yetkili tek rol | Bilinçli sadeleştirme (§0) |
+| Rol ataması olmayan kayıt | `role_assignments` satırı yok | Student varsayılır | Değişen |
+| Gruplar | `groups_members` | Aktarılmaz | Kayıp |
+| Kaydı yapan | `user_enrolments.modifierid` | `EnrolledBy`; `0` veya aktarılmamış kullanıcı → `null`; sonradan değiştirilmiş kayıtta son değiştiren (aşağıya bakın) | Değişen (ekip kararı) |
+
+**`modifierid → EnrolledBy` farkı.** Ekip kararı (§0, ADV-BR-01) ve [ADV ortak sözleşmeleri §7](ADV-Ortak-Sozlesmeler-v3.md#7-aktarım-eşlemesi-wbs-4) `EnrolledBy`'ın `modifierid`'den (`0 → null`) doldurulmasını ister.
+
+1. **Uygulama (düzeltildi).** PR #122'deki ilk sürüm `modifierid`'yi okumuyor ve `EnrolledBy = null` yazıyordu. `seray/wbs4-enrolledby` dalında `CrsEnrolmentsStep` `modifierid`'yi `auth.users` eşlemesinden geçirir; `0` ise veya kullanıcı aktarılmamışsa (ör. guest) `null` bırakır ve sayılarını kaybolan bilgiye yazar. Eski sürümle aktarılmış satırlarda yeniden koşu boş `EnrolledBy`/`EnrolledAt`'i doldurur, dolu değeri ezmez.
+2. **Anlam farkı kalır** (Sinem, §1.6). Moodle `modifierid`'yi kayıt oluşturulurken yazar ama `update_user_enrol()` her güncellemede üzerine yazar ([`enrollib.php:2145-2147`, `2261-2262`](https://github.com/moodle/moodle/blob/cfe123f26fc7071981fe949cb16cd5a08a8234f1/public/lib/enrollib.php#L2145)). Yeni sistemde `EnrolledBy` yalnız ilk kaydı yapanı tutar. Bu yüzden sonradan güncellenmiş Moodle kayıtlarında aktarılan değer ilk kaydı yapanı değil son değiştireni gösterebilir. Moodle satırında ilk kaydı yapanı ayrıca tutan alan yok. Araç `timemodified > timecreated` olan kayıtları sayar ve bu uyarıyla rapora yazar. `timecreated → EnrolledAt` eşlemesinde bu sorun yok.
+
+**Testler (06.12.2026, bulut, PostgreSQL 17 Testcontainers):** `AuthCrsMigrationTests` ilk koşuda `modifierid` → `EnrolledBy` (`0 → null`), `timecreated` → `EnrolledAt` ve iki kaybolan bilgi maddesini doğrular; yeni test `EnrolledBy_bos_olan_eski_aktarim_kaydi_yeniden_kosuda_doldurulur_dolu_deger_ezilmez`. Aktarım entegrasyon testleri 4/4, aktarım birim testleri 10/10 başarılı.
+
+**Diğer sınırlılıklar**
+
+- Gerçek Moodle verisiyle uçtan uca koşu ve sayı karşılaştırması yapılmadı (§4.4).
+- Rapordaki sayılar adımın kendi sayımıdır; hedefte bağımsız doğrulama sorgusu yok.
+- [WBS-2](WBS-2-tasarim.md) ders kısa adlarında görünmeyen karakterlerin aktarımdan önce tespitini ister; `crs.courses` yalnız baştaki/sondaki boşluğu siler, görünmeyen karakter denetimi yok.
+- `enrol.customint3` → `CourseCapacity` kontenjan eşlemesi bu adımlarda yok (ekip kararı değil, Sinem'in önerisi; ADV sözleşmeleri U-9).
+- Yalnız `$6$` biçimi tanınıyor; İrem'in notuna göre (§3.6) gerçek aktarımda tüm özetlerin biçimi kontrol edilmeli. Araç `$6$` dışı sayısını kaybolan bilgiye yazar.
+- `crs.enrolments` yeniden koşuda `EnrolledAt`'i karşılaştırmıyor ve güncellemiyor; Moodle'da `timecreated` değişmediği için pratik etkisi beklenmez (tahmin).
+- Regresyon paketi (Playwright, JS testleri CI'da) başlanmadı.
 
 ## 5. Veri aktarımı 2 (Aslı Ceren)
 
@@ -466,27 +653,61 @@ Teknik engeller: AUTH/CRS gerçek import kayıtları ve bölüm eşlemesi; kayna
 
 ### 6.1 Kapsam ve gereksinimler
 
-_Doldurulacak._
+Silinen dosya (FILE-FR-05) `DeletedAt` ile çöpe taşınır; bu bölüm çöpteki kaydı bekleme süresi (`file_setting.TrashRetentionHours`, varsayılan 24 saat) dolmadan geri almayı ekler. Moodle'da kullanıcıya açık bir karşılığı yoktur (**Y** sınıfı, öncelik **C**, WBS-2 §3.6.6; WBS-1 K-07). Gereksinimler:
+
+| No | Gereksinim | Kabul |
+| --- | --- | --- |
+| R1 | Alanın çöpü listelenir: ad, yol, boyut, silinme anı, kalıcı silinme anı (`purgeAt`) | Yalnızca süresi dolmamış kayıtlar, en son silinen önce |
+| R2 | `POST /files/{id}/restore` kaydı aynı alan ve yola geri getirir | `200` meta veri; dosya listede ve indirilebilir |
+| R3 | Aynı adda etkin dosya varsa geri yükleme reddedilir | `409 file_name_conflict`; listede `nameTaken` ve önerilen ad (`suggestedName`) |
+| R4 | İstekte yeni ad verilebilir (aynı uzantı) | Uzantı değişirse veya ad geçersizse `400 invalid_name` |
+| R5 | Süresi dolmuş ama temizlik henüz silmemiş kayıt | `410 restore_expired` (WBS-2 §3.6.4) |
+| R6 | Yetkisiz kullanıcı, olmayan veya etkin kayıt | `404` (varlık sızdırılmaz, FILE-BR-11) |
+| R7 | Özel dosya geri gelince kotaya sayılır | Kota aşılırsa `422 quota_exceeded` (FILE-FR-09, BR-10) |
+| R8 | İçerik yeniden kullanımda sayılır | `file_blob.OrphanedAt` temizlenir (FILE-BR-03, BUG-04) |
+| R9 | Taslaktan silinen dosya geri alınmaz | Taslak alanının çöp ucu ve geri yüklemesi `404` |
 
 ### 6.2 Tasarım
 
-_Doldurulacak._
+| Uç | İstek | Yanıt |
+| --- | --- | --- |
+| `GET /api/v1/file-areas/{contextId}/{component}/{area}/{itemId}/trash` | — | `200 { "files": [ { fileId, name, path, sizeBytes, mimeType, deletedAt, purgeAt, nameTaken, suggestedName } ] }`; `401`, `404` |
+| `POST /api/v1/files/{fileId}/restore` | İsteğe bağlı `{ "name": "yeni ad.txt" }` | `200` meta veri; `400`, `401`, `404`, `409`, `410`, `422` |
+
+- **Yetki:** iki uç da bileşen politikasının `CanWriteAsync`'ini kullanır (silme ile aynı). Özel dosyada sahibi, ders dosyasında düzenleyen öğretmen ve yönetici. Kayıtsız bileşen reddedilir.
+- **Ayrı arayüz:** `IFileService`'e eklenmedi; `IFileTrashService` ayrı. Böylece `FakeFileService` ve testlerdeki taslak sahteleri değişmedi, İrem'in `FileService`'ine dokunulmadı.
+- **Eşzamanlılık:** kayıt satırı `FOR UPDATE` ile kilitlenir. Temizliğin çöp silmesi (`PurgeExpiredTrash`) ve ikinci bir geri yükleme bu işlemi bekler, sonra koşulu yeniden değerlendirir (ikinci istek `404` alır). İçerik için yükleme/silme/temizlikle aynı `pg_advisory_xact_lock` anahtarı alınır, `file_blob` satırı kilitlenip `OrphanedAt = null` yapılır. Aynı anda aynı ada yükleme olursa etkin kayıtların benzersiz dizini (`DeletedAt IS NULL`) `409`'a çevrilir.
+- **Süre sınırı:** temizlikle aynı kural (`FileRetentionRules.IsTrashExpired`): silinme anı + bekleme süresi anında dolmuş sayılır.
 
 ### 6.3 Uygulama
 
-_Doldurulacak._
+| Katman | Dosyalar |
+| --- | --- |
+| Application | `Files/IFileTrashService.cs` (arayüz, `TrashedFile`), `Files/FileTrashRules.cs` (saf kurallar: taslak çöpü yok, süre, ad, hata kodları) |
+| Infrastructure | `Files/FileTrashService.cs`, `DependencyInjection.cs` (kayıt) |
+| Api | `Files/FileTrashEndpoints.cs`, `Program.cs` (`MapFileTrashEndpoints`) |
+
+Veritabanı değişikliği yok (mevcut `DeletedAt`, `OrphanedAt` ve `DeletedAt IS NULL` süzgeçli benzersiz dizin yeterli).
 
 ### 6.4 Testler
 
-_Doldurulacak._
+| Test | Tür | Kapsam |
+| --- | --- | --- |
+| `FileTrashRulesTests` | Birim (13) | R4, R5 sınırı, R9, hata kodları |
+| `FileTrashEndpointTests` | Entegrasyon, PostgreSQL (7) | R1–R3, R5–R8, R9; eşzamanlı iki geri yüklemeden yalnız biri `200` |
+
+Koşu (06.12.2026, `565aa5a` tabanı + bu değişiklik, bulut): birim 657/657; entegrasyon FILE + hata gövdesi + duman filtresi 130 başarılı, 1 atlanan (ClamAV, `CLAMAV_TEST_HOST` yok). Tam entegrasyon paketi bu oturumda koşulmadı.
 
 ### 6.5 YZ kaydı
 
-_Doldurulacak._
+Model ve sürüm: Claude Opus 5.5 (Claude Code, bulut oturumu). Kullanılan adımlar: mevcut FILE kodu ve WBS-2 §3.6.4 tasarımının incelenmesi, kod üretimi, test yazımı ve koşusu, belge güncelleme. Düzeltmeler: ilk taslakta süresi dolmuş kayıt `404` dönüyordu; WBS-2'deki `410 restore_expired` ile uyumlu hale getirildi. Testler ilk koşuda geçti. İnsan incelemesi: henüz yapılmadı. Ayrıntı: [yz-kaydi-seray.md §8](yz-kaydi-seray.md).
 
 ### 6.6 Sınırlılıklar
 
-_Doldurulacak._
+- Arayüz sayfası (çöp kutusu / geri al düğmesi) yok; yalnızca API.
+- Ders dosyaları (`component=course`) için ayrı entegrasyon testi yazılmadı; yetki aynı `CourseFilePolicy.CanWriteAsync` üzerinden gider. Ders silinince kayıtlar `FileCourseDeletedExtension` ile kaldırıldığından geri yüklenemez.
+- Klasör kaydı (`"."`) geri yüklenir ama klasörün içindekiler tek tek geri yüklenmelidir; toplu geri yükleme yok.
+- Geliştirme sahteleri açıkken (`FakeFileService`) çöp uçları yine gerçek veritabanını okur; sahte serviste çöp kavramı yok.
 
 ## 7. GRD-FR-04: Kilitli ve elle değiştirilmiş notların ayırt edilmesi (Sinem)
 

@@ -24,12 +24,13 @@ public class PlanAdvFakesConfigurationTests
     }
 
     [Fact]
-    public void Production_without_ADV_fails_fast_instead_of_serving_fake_data()
+    public void Production_resolves_the_real_ADV_services_never_fake_data()
     {
+        // ADV 1 gerçek servisleri bağlandı (Sinem, WBS-4 §1.9): üretimde sahte veri asla sunulmaz.
         using var provider = new ServiceCollection().AddInfrastructure(useDevelopmentFakes: false).BuildServiceProvider();
         using var scope = provider.CreateScope();
-        Assert.Throws<InvalidOperationException>(() => scope.ServiceProvider.GetRequiredService<IPrerequisiteQuery>());
-        Assert.Throws<InvalidOperationException>(() => scope.ServiceProvider.GetRequiredService<ICapacityQuery>());
-        Assert.Throws<InvalidOperationException>(() => scope.ServiceProvider.GetRequiredService<IAdvisorAssignmentQuery>());
+        Assert.IsType<Moodle.Infrastructure.Advising.AdvPrerequisiteQuery>(scope.ServiceProvider.GetRequiredService<IPrerequisiteQuery>());
+        Assert.IsType<Moodle.Infrastructure.Advising.AdvCapacityQuery>(scope.ServiceProvider.GetRequiredService<ICapacityQuery>());
+        Assert.IsType<Moodle.Infrastructure.Advising.AdvAdvisorAssignmentQuery>(scope.ServiceProvider.GetRequiredService<IAdvisorAssignmentQuery>());
     }
 }

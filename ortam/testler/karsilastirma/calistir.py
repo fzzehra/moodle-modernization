@@ -18,6 +18,8 @@ SENARYOLAR.update({'T-ASG-02': 'senaryolar.t_asg_02', 'T-ASG-03': 'senaryolar.t_
 
 
 SENARYOLAR.update({f'T-FILE-{n:02d}': f'senaryolar.t_file_{n:02d}' for n in range(1,17)})
+# T-CRS-01–07 Moodle'a yazar; izole kopya ve MOODLE_IZOLE_KOPYA=1 olmadan Bekliyor döner (senaryolar/_crs.py).
+SENARYOLAR.update({f'T-CRS-{n:02d}': f'senaryolar.t_crs_{n:02d}' for n in range(1, 8)})
 
 def main() -> int:
     ap = argparse.ArgumentParser()

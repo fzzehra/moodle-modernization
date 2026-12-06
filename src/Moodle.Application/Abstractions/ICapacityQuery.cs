@@ -1,7 +1,8 @@
 namespace Moodle.Application.Abstractions;
 
 /// <param name="MaxActiveStudents">null = sınırsız.</param>
-/// <param name="ActiveStudents">Rol Student, askıda değil, tarih aralığında olan tüm kayıtlar. Bekleyen talepler sayılmaz.</param>
+/// <param name="ActiveStudents">Kontenjandan sayılan kayıtlar (K2): rol Student, askıda değil, süresi dolmamış; ileri tarihli
+/// kayıtlar dahil. Bekleyen talepler sayılmaz. Alan adı sözleşme uyumu için korunur.</param>
 public sealed record CourseCapacityInfo(int CourseId, int? MaxActiveStudents, int ActiveStudents)
 {
     public bool IsFull => MaxActiveStudents is { } max && ActiveStudents >= max;
@@ -12,8 +13,8 @@ public sealed record CourseCapacityInfo(int CourseId, int? MaxActiveStudents, in
 /// ADV (Sinem, bkz. docs/ADV-Ortak-Sozlesmeler-v3.md §5.2 — bu dosya o öneriyle birebir aynıdır): kilit
 /// almadan okunan anlık kontenjan görüntüsü; gösterim, erken red ve PLAN için kullanılır. Bağlayıcı değildir:
 /// bağlayıcı değer ADV servislerince kilit altında okunur ve bağlayıcı kontrolü ICourseEnrolmentCommand yapar.
-/// ADV henüz yazılmadığından (ADV-BUG-04, WBS-1 §4.3.5) gerçek gerçekleme yoktur; bu arayüz
-/// <see cref="Moodle.Infrastructure.Fakes.FakeCapacityQuery"/> ile karşılanır.
+/// Gerçek gerçekleme <c>Moodle.Infrastructure.Advising.AdvCapacityQuery</c>; geliştirme sahteleri açıkken
+/// <see cref="Moodle.Infrastructure.Fakes.FakeCapacityQuery"/>.
 /// </summary>
 public interface ICapacityQuery
 {

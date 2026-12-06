@@ -33,6 +33,7 @@ public sealed class AuthCrsIntegrationTests(AuthPostgresFixture auth, CrsPostgre
             services.RemoveAll<DbContextOptions<CrsDbContext>>();
             services.RemoveAll<IDbContextOptionsConfiguration<CrsDbContext>>();
             services.AddDbContext<CrsDbContext>(options => options.UseNpgsql(crsConnection));
+            services.UseAdvDatabase(crsConnection!); // K1: ADV kapısı aynı veritabanını şart koşar.
         }));
     }
 

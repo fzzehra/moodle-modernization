@@ -96,3 +96,13 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Yapılan düzeltmeler:** İlk taslakta süresi dolmuş kayıt `404` dönüyordu, WBS-2'deki `410 restore_expired` ile uyumlu hale getirildi. Testler ilk koşuda geçti. İnsan düzeltmesi: yok (inceleme bekliyor).
 **Harcanan süre:** İnsan: ~0,1 saat (tahmin) · YZ ile çalışma: ~0,5 saat (oturum süresi, tahmin)
 **Kanıt:** `seray/file-restore-cop-kutusu` (commit bekliyor), `tests/Moodle.IntegrationTests/FileTrashEndpointTests.cs`, `tests/Moodle.UnitTests/FileTrashRulesTests.cs`
+
+## 9. WBS-5 §3 T-CRS-01–07 ve WBS-6 §4 K5/K15 ölçümü
+
+**Model ve sürüm:** Claude Opus 5.5 (Claude Code, bulut oturumu)
+**Kullanılan adım(lar):** Test senaryosu yazımı, ortam kurulumu, ölçüm koşusu, belge yazımı
+**Verilen bağlam:** WBS-1 §4.2 ve §6 (K5, K15), WBS-2 §3.2.7 T-CRS sonuçları, karşılaştırma çatısı (`karsilastirma.py`, GRD izole kopya koruması), `quality/` kapsam dosyaları, ortam/README kurulum adımları
+**Yapılan iş:** `senaryolar/_crs.py` ve `t_crs_01`–`t_crs_07` (her biri geçici ders oluşturur ve siler), 7 birim testi; bulutta izole Moodle 5.3.1 kurulumu ve örnek veri; yeni sistemin HEAD'den derlenip çalıştırılması; T-CRS koşusu (7/7 Aynı); `dotnet test` ile kapsam (K5) ve cloc ile kod büyüklüğü (K15); WBS-5 §3 ve WBS-6 §4 yazımı
+**Yapılan düzeltmeler:** İlk koşuda ders silme onay karması yanlış yerde arandı ve güncelleme formunda olmayan düğme (`saveandreturn`) kullanıldı; ikisi düzeltilip yeniden koşuldu. Mükerrer kısa ad mesajı boş okunuyordu; `alan_hatasi` eklendi. İnsan düzeltmesi: yok.
+**Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ~0,5 saat (oturum süresi, 06.12.2026 17:03–17:30 UTC)
+**Kanıt:** `seray/wbs5-wbs6-olcumler` (commit bekliyor), `ortam/testler/karsilastirma/evidence/t-crs-01-07/`, `ortam/testler/wbs6-k5/`, `ortam/testler/wbs6-k15/`. T-CRS `565aa5a`'da koşuldu; K5 ve K15 `fd142c7`'de (PR #126, #127 dahil) yeniden ölçüldü.

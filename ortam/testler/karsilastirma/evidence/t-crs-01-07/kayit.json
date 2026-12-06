@@ -1,0 +1,1082 @@
+{
+ "ortam": {
+  "zaman_utc": "2026-12-06T17:25:41+00:00",
+  "moodle": {
+   "url": "http://localhost:8188",
+   "revizyon": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+   "debug": {
+    "m_config": "debug=0 debugdisplay=0",
+    "config_php": "$CFG->debug = (E_ALL); // DEBUG_DEVELOPER | $CFG->debugdisplay = 1;",
+    "geçerli": "config.php"
+   }
+  },
+  "yeni": {
+   "url": "http://localhost:8080",
+   "depo_head": "565aa5a4952c829b2a5771e1a1e1eb5d8cc7ea54",
+   "çalışma_ağacı": "kirli",
+   "imaj": "sha256:b6579712705009d6f0659c98d40820c05ab4a6ccb9f195372a56871052574e64",
+   "imaj_oluşturulma": "2026-12-06T17:20:03.963432885Z",
+   "imaj_kaynağı": "imaj bu koşuda HEAD'den derlendi (beyan)"
+  }
+ },
+ "senaryolar": [
+  {
+   "kimlik": "T-CRS-01",
+   "gereksinim": "CRS-FR-01",
+   "sınıf": "K",
+   "başlangıç": "İzole Moodle kopyası ve yeni sistem, ortak örnek veri; `yonetici1` (manager) Yazılım Mühendisliği (SENG) kategorisinde `TCRS01` kısa adlı geçici ders oluşturur; ders sonra silinir.",
+   "beklenen": "Ders seçilen kategoride oluşturulur ve açılır; ders sayısı bir artar.",
+   "moodle": [
+    {
+     "senaryo": "T-CRS-01",
+     "sistem": "moodle",
+     "tür": "kabul",
+     "kullanıcı": "yonetici1",
+     "işlem": "POST /course/edit.php?category=SENG (yeni ders)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": "http://localhost:8188/course/management.php?categoryid=3",
+     "mesaj": "ders sayfası HTTP 200",
+     "hata_kodu": null,
+     "önce": {
+      "ders_sayısı": 4
+     },
+     "sonra": {
+      "ders_sayısı": 5,
+      "ders": {
+       "id": 14,
+       "kategori": "SENG",
+       "tam_ad": "T-CRS-01 Deneme Dersi",
+       "kısa_ad": "TCRS01"
+      }
+     },
+     "değişmedi": false,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:11+00:00"
+    },
+    {
+     "senaryo": "T-CRS-01",
+     "sistem": "moodle",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TCRS01 silindi",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "m_course": 0,
+      "m_enrol": 0,
+      "m_user_enrolments": 0,
+      "m_context": 0
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:12+00:00"
+    }
+   ],
+   "yeni": [
+    {
+     "senaryo": "T-CRS-01",
+     "sistem": "yeni",
+     "tür": "kabul",
+     "kullanıcı": "yonetici1",
+     "işlem": "POST /api/v1/courses (yeni ders)",
+     "http": 201,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": {
+      "ders_sayısı": 3
+     },
+     "sonra": {
+      "ders_sayısı": 4,
+      "ders": {
+       "id": 11,
+       "categoryId": 2,
+       "fullName": "T-CRS-01 Deneme Dersi",
+       "shortName": "TCRS01",
+       "idNumber": null,
+       "visible": true,
+       "startDate": null,
+       "endDate": null
+      }
+     },
+     "değişmedi": false,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:12+00:00"
+    },
+    {
+     "senaryo": "T-CRS-01",
+     "sistem": "yeni",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TCRS01 silindi",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "crs_courses": 0,
+      "crs_enrolments": 0,
+      "crs_sections": 0
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:13+00:00"
+    }
+   ],
+   "notlar": [],
+   "durum": "Aynı",
+   "açıklama": "İki sistemde de ders SENG kategorisinde oluşturuldu ve açıldı; ders sayısı bir arttı.",
+   "beklenen_durum": "Aynı"
+  },
+  {
+   "kimlik": "T-CRS-02",
+   "gereksinim": "CRS-FR-04",
+   "sınıf": "K",
+   "başlangıç": "İzole Moodle kopyası ve yeni sistem; `yonetici1` `TCRS02` geçici dersini oluşturur ve tam adını değiştirir; ders sonra silinir.",
+   "beklenen": "Tam ad güncellenir; kısa ad ve kategori korunur.",
+   "moodle": [
+    {
+     "senaryo": "T-CRS-02",
+     "sistem": "moodle",
+     "tür": "hazırlık",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TCRS02 oluşturuldu",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "id": 15,
+      "kategori": "SENG",
+      "tam_ad": "T-CRS-02 Deneme Dersi",
+      "kısa_ad": "TCRS02"
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:14+00:00"
+    },
+    {
+     "senaryo": "T-CRS-02",
+     "sistem": "moodle",
+     "tür": "kabul",
+     "kullanıcı": "yonetici1",
+     "işlem": "POST /course/edit.php?id=15 (tam ad)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": {
+      "id": 15,
+      "kategori": "SENG",
+      "tam_ad": "T-CRS-02 Deneme Dersi",
+      "kısa_ad": "TCRS02"
+     },
+     "sonra": {
+      "id": 15,
+      "kategori": "SENG",
+      "tam_ad": "T-CRS-02 Deneme Dersi (güncellendi)",
+      "kısa_ad": "TCRS02"
+     },
+     "değişmedi": false,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:15+00:00"
+    },
+    {
+     "senaryo": "T-CRS-02",
+     "sistem": "moodle",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TCRS02 silindi",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "m_course": 0,
+      "m_enrol": 0,
+      "m_user_enrolments": 0,
+      "m_context": 0
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:16+00:00"
+    }
+   ],
+   "yeni": [
+    {
+     "senaryo": "T-CRS-02",
+     "sistem": "yeni",
+     "tür": "hazırlık",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TCRS02 oluşturuldu",
+     "http": 201,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "id": 12,
+      "categoryId": 2,
+      "fullName": "T-CRS-02 Deneme Dersi",
+      "shortName": "TCRS02",
+      "idNumber": null,
+      "visible": true,
+      "startDate": null,
+      "endDate": null
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:17+00:00"
+    },
+    {
+     "senaryo": "T-CRS-02",
+     "sistem": "yeni",
+     "tür": "kabul",
+     "kullanıcı": "yonetici1",
+     "işlem": "PATCH /api/v1/courses/12 (fullName)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": {
+      "id": 12,
+      "categoryId": 2,
+      "fullName": "T-CRS-02 Deneme Dersi",
+      "shortName": "TCRS02",
+      "idNumber": null,
+      "visible": true,
+      "startDate": null,
+      "endDate": null
+     },
+     "sonra": {
+      "id": 12,
+      "categoryId": 2,
+      "fullName": "T-CRS-02 Deneme Dersi (güncellendi)",
+      "shortName": "TCRS02",
+      "idNumber": null,
+      "visible": true,
+      "startDate": null,
+      "endDate": null
+     },
+     "değişmedi": false,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:17+00:00"
+    },
+    {
+     "senaryo": "T-CRS-02",
+     "sistem": "yeni",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TCRS02 silindi",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "crs_courses": 0,
+      "crs_enrolments": 0,
+      "crs_sections": 0
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:17+00:00"
+    }
+   ],
+   "notlar": [],
+   "durum": "Aynı",
+   "açıklama": "İki sistemde de tam ad güncellendi; kısa ad korundu.",
+   "beklenen_durum": "Aynı"
+  },
+  {
+   "kimlik": "T-CRS-03",
+   "gereksinim": "CRS-FR-02",
+   "sınıf": "K",
+   "başlangıç": "İzole Moodle kopyası ve yeni sistem, ortak örnek veri (SENG101 var); `yonetici1` aynı kısa adla yeni ders oluşturmayı dener.",
+   "beklenen": "Oluşturma hata mesajıyla reddedilir; SENG101 tek kalır, ders sayısı değişmez.",
+   "moodle": [
+    {
+     "senaryo": "T-CRS-03",
+     "sistem": "moodle",
+     "tür": "ret",
+     "kullanıcı": "yonetici1",
+     "işlem": "POST /course/edit.php?category=SENG (kısa ad SENG101)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": "Short name is already used for another course (Programlamaya Giriş)",
+     "hata_kodu": null,
+     "önce": {
+      "SENG101": 1,
+      "toplam": 4
+     },
+     "sonra": {
+      "SENG101": 1,
+      "toplam": 4
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:19+00:00"
+    }
+   ],
+   "yeni": [
+    {
+     "senaryo": "T-CRS-03",
+     "sistem": "yeni",
+     "tür": "ret",
+     "kullanıcı": "yonetici1",
+     "işlem": "POST /api/v1/courses (shortName SENG101)",
+     "http": 409,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": "Kısa ad benzersiz olmalıdır.",
+     "hata_kodu": "course_short_name_conflict",
+     "önce": {
+      "SENG101": 1,
+      "toplam": 3
+     },
+     "sonra": {
+      "SENG101": 1,
+      "toplam": 3
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:19+00:00"
+    }
+   ],
+   "notlar": [],
+   "durum": "Aynı",
+   "açıklama": "İki sistem de mükerrer kısa adı reddetti; ders sayısı değişmedi.",
+   "beklenen_durum": "Aynı"
+  },
+  {
+   "kimlik": "T-CRS-04",
+   "gereksinim": "CRS-FR-05",
+   "sınıf": "D",
+   "başlangıç": "İzole Moodle kopyası ve yeni sistem; `yonetici1` `TCRS04` geçici dersini oluşturur, `ogrenci6`'yı öğrenci olarak kaydeder ve dersi siler.",
+   "beklenen": "Ders silinir; ders satırı ve dersin kullanıcı kayıtları kalmaz.",
+   "moodle": [
+    {
+     "senaryo": "T-CRS-04",
+     "sistem": "moodle",
+     "tür": "hazırlık",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TCRS04 oluşturuldu",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "id": 16,
+      "kategori": "SENG",
+      "tam_ad": "T-CRS-04 Silinecek Ders",
+      "kısa_ad": "TCRS04"
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:21+00:00"
+    },
+    {
+     "senaryo": "T-CRS-04",
+     "sistem": "moodle",
+     "tür": "kabul",
+     "kullanıcı": "yonetici1",
+     "işlem": "GET /course/delete.php?id=16&delete=…&sesskey=…",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": {
+      "m_course": 1,
+      "m_enrol": 3,
+      "m_user_enrolments": 1,
+      "m_context": 1,
+      "ogrenci6_kaydı": {
+       "kayıt": 29,
+       "yöntem": "manual",
+       "durum": "etkin",
+       "roller": [
+        "student"
+       ]
+      }
+     },
+     "sonra": {
+      "m_course": 0,
+      "m_enrol": 0,
+      "m_user_enrolments": 0,
+      "m_context": 0
+     },
+     "değişmedi": false,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:23+00:00"
+    },
+    {
+     "senaryo": "T-CRS-04",
+     "sistem": "moodle",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "TCRS04 zaten yok",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:23+00:00"
+    }
+   ],
+   "yeni": [
+    {
+     "senaryo": "T-CRS-04",
+     "sistem": "yeni",
+     "tür": "hazırlık",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TCRS04 oluşturuldu",
+     "http": 201,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "id": 13,
+      "categoryId": 2,
+      "fullName": "T-CRS-04 Silinecek Ders",
+      "shortName": "TCRS04",
+      "idNumber": null,
+      "visible": true,
+      "startDate": null,
+      "endDate": null
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:24+00:00"
+    },
+    {
+     "senaryo": "T-CRS-04",
+     "sistem": "yeni",
+     "tür": "kabul",
+     "kullanıcı": "yonetici1",
+     "işlem": "DELETE /api/v1/courses/13",
+     "http": 204,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": "silme sonrası GET HTTP 404",
+     "hata_kodu": null,
+     "önce": {
+      "crs_courses": 1,
+      "crs_enrolments": 1,
+      "crs_sections": 0,
+      "ogrenci6_kaydı": {
+       "kayıt": 29,
+       "yöntem": "manual (tek örtük yöntem)",
+       "durum": "etkin",
+       "roller": [
+        "student"
+       ]
+      }
+     },
+     "sonra": {
+      "crs_courses": 0,
+      "crs_enrolments": 0,
+      "crs_sections": 0
+     },
+     "değişmedi": false,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:25+00:00"
+    },
+    {
+     "senaryo": "T-CRS-04",
+     "sistem": "yeni",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "TCRS04 zaten yok",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": null,
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:25+00:00"
+    }
+   ],
+   "notlar": [],
+   "durum": "Aynı",
+   "açıklama": "İki sistemde de ders silindi; ders satırı ve kayıtları kalmadı.",
+   "beklenen_durum": "Düzeldi"
+  },
+  {
+   "kimlik": "T-CRS-05",
+   "gereksinim": "CRS-FR-06",
+   "sınıf": "D",
+   "başlangıç": "İzole Moodle kopyası ve yeni sistem; `yonetici1` `TCRS05` geçici dersini oluşturur ve `ogrenci6`'yı öğrenci rolüyle kaydeder; ders sonra silinir.",
+   "beklenen": "Etkin bir kayıt oluşur ve öğrenci ders bağlamında Student rolünü alır.",
+   "moodle": [
+    {
+     "senaryo": "T-CRS-05",
+     "sistem": "moodle",
+     "tür": "hazırlık",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TCRS05 oluşturuldu",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "id": 17,
+      "kategori": "SENG",
+      "tam_ad": "T-CRS-05 Kayıt Dersi",
+      "kısa_ad": "TCRS05"
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:26+00:00"
+    },
+    {
+     "senaryo": "T-CRS-05",
+     "sistem": "moodle",
+     "tür": "kabul",
+     "kullanıcı": "yonetici1",
+     "işlem": "POST /enrol/manual/manage.php (ogrenci6, student)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "kayıt": 30,
+      "yöntem": "manual",
+      "durum": "etkin",
+      "roller": [
+       "student"
+      ]
+     },
+     "değişmedi": false,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:27+00:00"
+    },
+    {
+     "senaryo": "T-CRS-05",
+     "sistem": "moodle",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TCRS05 silindi",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "m_course": 0,
+      "m_enrol": 0,
+      "m_user_enrolments": 0,
+      "m_context": 0
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:29+00:00"
+    }
+   ],
+   "yeni": [
+    {
+     "senaryo": "T-CRS-05",
+     "sistem": "yeni",
+     "tür": "hazırlık",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TCRS05 oluşturuldu",
+     "http": 201,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "id": 14,
+      "categoryId": 2,
+      "fullName": "T-CRS-05 Kayıt Dersi",
+      "shortName": "TCRS05",
+      "idNumber": null,
+      "visible": true,
+      "startDate": null,
+      "endDate": null
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:29+00:00"
+    },
+    {
+     "senaryo": "T-CRS-05",
+     "sistem": "yeni",
+     "tür": "kabul",
+     "kullanıcı": "yonetici1",
+     "işlem": "POST /api/v1/courses/14/enrolments (ogrenci6, Student)",
+     "http": 201,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "kayıt": 30,
+      "yöntem": "manual (tek örtük yöntem)",
+      "durum": "etkin",
+      "roller": [
+       "student"
+      ]
+     },
+     "değişmedi": false,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:29+00:00"
+    },
+    {
+     "senaryo": "T-CRS-05",
+     "sistem": "yeni",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TCRS05 silindi",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "crs_courses": 0,
+      "crs_enrolments": 0,
+      "crs_sections": 0
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:30+00:00"
+    }
+   ],
+   "notlar": [],
+   "durum": "Aynı",
+   "açıklama": "İki sistemde de etkin kayıt ve Student rolü oluştu.",
+   "beklenen_durum": "Düzeldi"
+  },
+  {
+   "kimlik": "T-CRS-06",
+   "gereksinim": "CRS-FR-07",
+   "sınıf": "K",
+   "başlangıç": "İzole Moodle kopyası ve yeni sistem; `yonetici1` `TCRS06` geçici dersine `ogrenci6`'yı kaydeder ve kaydı askıya alır; ders sonra silinir.",
+   "beklenen": "Kayıt silinmeden askıda duruma geçer (Moodle `status = 1`, yeni sistem `Suspended = true`).",
+   "moodle": [
+    {
+     "senaryo": "T-CRS-06",
+     "sistem": "moodle",
+     "tür": "hazırlık",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TCRS06 oluşturuldu",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "id": 18,
+      "kategori": "SENG",
+      "tam_ad": "T-CRS-06 Kayıt Durumu Dersi",
+      "kısa_ad": "TCRS06"
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:31+00:00"
+    },
+    {
+     "senaryo": "T-CRS-06",
+     "sistem": "moodle",
+     "tür": "kabul",
+     "kullanıcı": "yonetici1",
+     "işlem": "POST /enrol/editenrolment.php?ue=31 (status=1)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": {
+      "kayıt": 31,
+      "yöntem": "manual",
+      "durum": "etkin",
+      "roller": [
+       "student"
+      ]
+     },
+     "sonra": {
+      "kayıt": 31,
+      "yöntem": "manual",
+      "durum": "askıda",
+      "roller": [
+       "student"
+      ]
+     },
+     "değişmedi": false,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:33+00:00"
+    },
+    {
+     "senaryo": "T-CRS-06",
+     "sistem": "moodle",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TCRS06 silindi",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "m_course": 0,
+      "m_enrol": 0,
+      "m_user_enrolments": 0,
+      "m_context": 0
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:34+00:00"
+    }
+   ],
+   "yeni": [
+    {
+     "senaryo": "T-CRS-06",
+     "sistem": "yeni",
+     "tür": "hazırlık",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TCRS06 oluşturuldu",
+     "http": 201,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "id": 15,
+      "categoryId": 2,
+      "fullName": "T-CRS-06 Kayıt Durumu Dersi",
+      "shortName": "TCRS06",
+      "idNumber": null,
+      "visible": true,
+      "startDate": null,
+      "endDate": null
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:34+00:00"
+    },
+    {
+     "senaryo": "T-CRS-06",
+     "sistem": "yeni",
+     "tür": "kabul",
+     "kullanıcı": "yonetici1",
+     "işlem": "PATCH /api/v1/courses/15/enrolments/31 (suspended=true)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": {
+      "kayıt": 31,
+      "yöntem": "manual (tek örtük yöntem)",
+      "durum": "etkin",
+      "roller": [
+       "student"
+      ]
+     },
+     "sonra": {
+      "kayıt": 31,
+      "yöntem": "manual (tek örtük yöntem)",
+      "durum": "askıda",
+      "roller": [
+       "student"
+      ]
+     },
+     "değişmedi": false,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:35+00:00"
+    },
+    {
+     "senaryo": "T-CRS-06",
+     "sistem": "yeni",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TCRS06 silindi",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "crs_courses": 0,
+      "crs_enrolments": 0,
+      "crs_sections": 0
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:35+00:00"
+    }
+   ],
+   "notlar": [],
+   "durum": "Aynı",
+   "açıklama": "İki sistemde de kayıt askıya alındı; kayıt satırı korundu.",
+   "beklenen_durum": "Aynı"
+  },
+  {
+   "kimlik": "T-CRS-07",
+   "gereksinim": "CRS-FR-08",
+   "sınıf": "D",
+   "başlangıç": "İzole Moodle kopyası ve yeni sistem; `yonetici1` `TCRS07` geçici dersine `ogrenci6`'yı kaydeder ve dersten çıkarır; ders sonra silinir.",
+   "beklenen": "Kayıt silinir; öğrencinin ders bağlamındaki rolü de kalmaz.",
+   "moodle": [
+    {
+     "senaryo": "T-CRS-07",
+     "sistem": "moodle",
+     "tür": "hazırlık",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TCRS07 oluşturuldu",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "id": 19,
+      "kategori": "SENG",
+      "tam_ad": "T-CRS-07 Kayıt Silme Dersi",
+      "kısa_ad": "TCRS07"
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:37+00:00"
+    },
+    {
+     "senaryo": "T-CRS-07",
+     "sistem": "moodle",
+     "tür": "kabul",
+     "kullanıcı": "yonetici1",
+     "işlem": "GET /enrol/unenroluser.php?ue=32&confirm=1&sesskey=…",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": {
+      "kayıt": 32,
+      "yöntem": "manual",
+      "durum": "etkin",
+      "roller": [
+       "student"
+      ]
+     },
+     "sonra": null,
+     "değişmedi": false,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:38+00:00"
+    },
+    {
+     "senaryo": "T-CRS-07",
+     "sistem": "moodle",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TCRS07 silindi",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "m_course": 0,
+      "m_enrol": 0,
+      "m_user_enrolments": 0,
+      "m_context": 0
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:40+00:00"
+    }
+   ],
+   "yeni": [
+    {
+     "senaryo": "T-CRS-07",
+     "sistem": "yeni",
+     "tür": "hazırlık",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TCRS07 oluşturuldu",
+     "http": 201,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "id": 16,
+      "categoryId": 2,
+      "fullName": "T-CRS-07 Kayıt Silme Dersi",
+      "shortName": "TCRS07",
+      "idNumber": null,
+      "visible": true,
+      "startDate": null,
+      "endDate": null
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:40+00:00"
+    },
+    {
+     "senaryo": "T-CRS-07",
+     "sistem": "yeni",
+     "tür": "kabul",
+     "kullanıcı": "yonetici1",
+     "işlem": "DELETE /api/v1/courses/16/enrolments/32",
+     "http": 204,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": {
+      "kayıt": 32,
+      "yöntem": "manual (tek örtük yöntem)",
+      "durum": "etkin",
+      "roller": [
+       "student"
+      ]
+     },
+     "sonra": null,
+     "değişmedi": false,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:40+00:00"
+    },
+    {
+     "senaryo": "T-CRS-07",
+     "sistem": "yeni",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TCRS07 silindi",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "crs_courses": 0,
+      "crs_enrolments": 0,
+      "crs_sections": 0
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-06T17:25:41+00:00"
+    }
+   ],
+   "notlar": [],
+   "durum": "Aynı",
+   "açıklama": "İki sistemde de kayıt ve ders rolü silindi.",
+   "beklenen_durum": "Düzeldi"
+  }
+ ]
+}

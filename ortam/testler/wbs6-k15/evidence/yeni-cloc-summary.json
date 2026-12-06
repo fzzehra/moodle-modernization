@@ -1,0 +1,25 @@
+{
+  "cloc_version": "1.98",
+  "languages": {
+    "C#": {
+      "files": 179,
+      "blank": 1219,
+      "comment": 1326,
+      "code": 8179
+    },
+    "Razor": {
+      "files": 37,
+      "blank": 132,
+      "comment": 42,
+      "code": 1797
+    },
+    "JavaScript": {
+      "files": 6,
+      "blank": 6,
+      "comment": 10,
+      "code": 226
+    }
+  },
+  "total_code": 10202,
+  "total_files": 222
+}

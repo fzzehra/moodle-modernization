@@ -1,0 +1,16 @@
+{
+  "mutation": "external-reference",
+  "result": {
+    "SourceCount": 3,
+    "Inserted": 0,
+    "Updated": 0,
+    "Skipped": 0,
+    "LostInfo": [],
+    "Errors": [
+      "D11: external file reference"
+    ],
+    "Failed": true
+  },
+  "product_rows": 0,
+  "source_unchanged": true
+}

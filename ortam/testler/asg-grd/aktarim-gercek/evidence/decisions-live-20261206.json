@@ -1,0 +1,240 @@
+{
+  "source_snapshot": "private full original Moodle cold copy;values/names/passwords excluded",
+  "decisions": {
+    "D01": {
+      "nonzero_submission_attempts": 0,
+      "nonzero_grade_attempts": 0
+    },
+    "D02": {
+      "group_assignments": 0,
+      "group_submissions": 0
+    },
+    "D03": {
+      "statuses": {
+        "submitted": 9,
+        "new": 4,
+        "draft": 1
+      },
+      "new_rows": 4
+    },
+    "D04": {
+      "rich_assignment_formats": 0,
+      "rich_submission_formats": 10,
+      "embedded_assignment_references": 0
+    },
+    "D05": {
+      "submitted_rows": 9,
+      "unique_matching_source_events": 9,
+      "unmatched_or_ambiguous": 0
+    },
+    "D06": {
+      "contract": "Real AUTH/CRS steps and sections/enrolment maps tested in19fixtures and real CLI;no fabricated prerequisites",
+      "assignment_section_relationships": 4
+    },
+    "D07": {
+      "negative_assignment_scores": 0,
+      "scale_assignments": 0,
+      "non_numeric_grade_items": 0,
+      "negative_grade_values": 0
+    },
+    "D08": {
+      "locked_items": 0,
+      "locked_or_overridden_grades": 0
+    },
+    "D09": {
+      "nonnull_unmapped_fields": {
+        "assign": {
+          "timelimit": 4,
+          "hidegrader": 4,
+          "markercount": 4,
+          "maxattempts": 4,
+          "blindmarking": 4,
+          "gradepenalty": 4,
+          "nosubmissions": 4,
+          "activityformat": 4,
+          "gradingduedate": 4,
+          "markingworkflow": 4,
+          "completionsubmit": 4,
+          "markinganonymous": 4,
+          "revealidentities": 4,
+          "markingallocation": 4,
+          "sendnotifications": 4,
+          "attemptreopenmethod": 4,
+          "optionalmarkercount": 4,
+          "alwaysshowdescription": 4,
+          "sendlatenotifications": 4,
+          "submissionattachments": 4,
+          "sendstudentnotifications": 4,
+          "teamsubmissiongroupingid": 4,
+          "requiresubmissionstatement": 4,
+          "preventsubmissionnotingroup": 4,
+          "requireallteammemberssubmit": 4
+        },
+        "modules": {
+          "cron": 23,
+          "search": 23,
+          "visible": 23,
+          "lastcron": 23
+        },
+        "course_sections": {
+          "name": 12,
+          "summary": 15,
+          "visible": 15,
+          "sequence": 15,
+          "timemodified": 15,
+          "summaryformat": 15
+        },
+        "course_modules": {
+          "added": 5,
+          "score": 5,
+          "indent": 5,
+          "visible": 5,
+          "idnumber": 5,
+          "groupmode": 5,
+          "completion": 5,
+          "groupingid": 5,
+          "visibleold": 5,
+          "completionview": 5,
+          "downloadcontent": 5,
+          "showdescription": 5,
+          "completionexpected": 5,
+          "deletioninprogress": 5,
+          "completionpassgrade": 5,
+          "visibleoncoursepage": 5
+        },
+        "context": {
+          "path": 81,
+          "depth": 81,
+          "locked": 81
+        },
+        "grade_categories": {
+          "path": 3,
+          "depth": 3,
+          "hidden": 3,
+          "droplow": 3,
+          "keephigh": 3,
+          "timecreated": 3,
+          "timemodified": 3,
+          "aggregateoutcomes": 3,
+          "aggregateonlygraded": 3
+        },
+        "grade_items": {
+          "display": 7,
+          "gradepass": 7,
+          "multfactor": 7,
+          "plusfactor": 7,
+          "needsupdate": 7,
+          "timecreated": 7,
+          "timemodified": 7,
+          "idnumber": 4
+        },
+        "grade_grades": {
+          "excluded": 24,
+          "exported": 24,
+          "rawgrademax": 24,
+          "rawgrademin": 24,
+          "deductedmark": 24,
+          "usermodified": 10,
+          "feedbackformat": 24,
+          "aggregationstatus": 24,
+          "aggregationweight": 15,
+          "informationformat": 24,
+          "timecreated": 5
+        },
+        "files": {
+          "pathnamehash": 9
+        }
+      },
+      "grade_sort_orders_without_target": 7
+    },
+    "D10": {
+      "nested_file_paths": 0
+    },
+    "D11": {
+      "external_references": 0
+    },
+    "D12": {
+      "physical_files_checked": 6,
+      "failed": 0,
+      "files": [
+        {
+          "source_file_id": 1,
+          "exists": true,
+          "declared_bytes": 1085,
+          "actual_bytes": 1085,
+          "source_sha1_matches": true,
+          "sha256": "46e1f8f17d2330e136f2294f44a4ab9d22b63a38d574cd1b9e93d483a0df3e04",
+          "size_matches": true
+        },
+        {
+          "source_file_id": 3,
+          "exists": true,
+          "declared_bytes": 966,
+          "actual_bytes": 966,
+          "source_sha1_matches": true,
+          "sha256": "f139a49b5851074276aecafac8a0da521f02b4e97db3db3d2fa172803d81c634",
+          "size_matches": true
+        },
+        {
+          "source_file_id": 4,
+          "exists": true,
+          "declared_bytes": 1039,
+          "actual_bytes": 1039,
+          "source_sha1_matches": true,
+          "sha256": "99589f4e7f03327aa67b9d41f6fa848b7f95f62994453d6699053e7a14cc83aa",
+          "size_matches": true
+        },
+        {
+          "source_file_id": 5,
+          "exists": true,
+          "declared_bytes": 861,
+          "actual_bytes": 861,
+          "source_sha1_matches": true,
+          "sha256": "14d9afb47c21345ffe243a309fa86b98f34f46d1e77555e7c0f0b7f41742e215",
+          "size_matches": true
+        },
+        {
+          "source_file_id": 6,
+          "exists": true,
+          "declared_bytes": 32,
+          "actual_bytes": 32,
+          "source_sha1_matches": true,
+          "sha256": "5062ce2777ebef3c73e91a87b403d28dd3a00b51e5c0b73c780893436c4b1b7c",
+          "size_matches": true
+        },
+        {
+          "source_file_id": 8,
+          "exists": true,
+          "declared_bytes": 32,
+          "actual_bytes": 32,
+          "source_sha1_matches": true,
+          "sha256": "5062ce2777ebef3c73e91a87b403d28dd3a00b51e5c0b73c780893436c4b1b7c",
+          "size_matches": true
+        }
+      ],
+      "target_transfer": "not claimed;ASG snapshot blocked;F03/F04/F09/F10 cover successful source/target SHA1/SHA256 cases"
+    },
+    "D13": {
+      "areas": [
+        {
+          "component": "assignfeedback_editpdf",
+          "area": "stamps",
+          "rows": 5
+        },
+        {
+          "component": "mod_resource",
+          "area": "content",
+          "rows": 2
+        },
+        {
+          "component": "user",
+          "area": "draft",
+          "rows": 2
+        }
+      ],
+      "directory_metadata_rows": 3,
+      "supported_submission_file_rows": 0
+    }
+  },
+  "policy": "No data-loss choice approved by inventory. Zero occurrence means no current-source blocker for that condition, not general support. Full acceptance remains false if full live CLI fails."
+}

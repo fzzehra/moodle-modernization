@@ -1,0 +1,9 @@
+{
+  "real_cli_process": true,
+  "missing_options_exit": 2,
+  "overlap_exit": 2,
+  "dry_exit": 0,
+  "first_exit": 0,
+  "second_exit": 0,
+  "source_unchanged": true
+}

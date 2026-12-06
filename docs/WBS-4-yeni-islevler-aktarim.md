@@ -647,6 +647,15 @@ Teknik engeller: AUTH/CRS gerçek import kayıtları ve bölüm eşlemesi; kayna
 
 [Gerçek test sonuçları ve kaynak hashleri](../ortam/testler/asg-grd/aktarim-gercek/evidence/test-results.json), [eski veri envanteri](../ortam/testler/asg-grd/aktarim-gercek/evidence/legacy-inventory.json), [tam protokol/yeniden üretim/YZ kaydı](../ortam/testler/asg-grd/aktarim-gercek/README.md). İlk başarısız derleme/bağlantı/null-ID koşuları özel loglarda korundu. Aktif YZ/insan eforu ölçülmedi. WBS-5/6 özgün kanıtları, stash ve yedekler değiştirilmedi; diğer ekip §0–4/§6–7 alanları korunur.
 
+
+### 5.8 Gerçek AUTH/CRS sonrası tam kaynak denemesi — 06.12.2026
+
+Seray #122/#127 gerçek adımları ve CLI ile62kaynak ID eşlemesi doğrulandı:16kullanıcı,4kategori,3ders,15bölüm,24kayıt;2sistem rolü. AUTH/CRS ilk koşu başarılı, tekrar0insert/update. Altyapı bekleme engeli kalktı. Yeni kaynakta78entegrasyon+8birim geçti;19gerçek öncül fixture, ortak CLI dry/import/tekrar ve iki gerçek süreç kesinti kanıtı vardır. Önceki55kanıtı ayrı korunur.
+
+Özgün Moodle soğuk kopyasında499tablo hashleri dry/ilk/tekrar aynı; ASG adımı D09 nedeniyle her üçünde başarısız, modülün9hedef tablosu0satır.4new,10HTML teslim,7not sırası ve dolu eşlenmeyen alanlar/onaysız alan kapsamı var.6fiziksel dosya SHA1/size/SHA256 geçti,gerçek submission_files0; diğer alanlar teslim diye taşınmadı.9submitted/9eşleşen gerçek olay var. D01/D02/D07/D08/D10/D11 bu kaynakta oluşmadı; D03/D04/D09 ve ilgiliD13 gerçek engellerdir. Tam kaynak kabulü/cutover kapatılmadı; Draft105 insan incelemesi değil bu veri temsili nedeniyle açık.
+
+[Gerçek kaynak ve test kanıtı](../ortam/testler/asg-grd/aktarim-gercek/README.md). Üretim/test source hashleri kayıtlı; aktif YZ/insan eforu ölçülmedi, hiçbir eski test yeni revizyonde çalışmış sayılmadı.
+
 ## 6. Dosya geri alma (Seray)
 
 `POST /files/{id}/restore` (Y/C), çöp kutusu listeleme ucu, aynı adda dosya varsa `409`, `OrphanedAt` temizliği, kota kontrolü ve testler. Veri aktarımı 1'den sonra yapılır.

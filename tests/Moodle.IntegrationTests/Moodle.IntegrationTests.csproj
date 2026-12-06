@@ -25,6 +25,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="../../src/Moodle.Migration/Moodle.Migration.csproj" ReferenceOutputAssembly="false" />
     <ProjectReference Include="../Moodle.MigrationProbe/Moodle.MigrationProbe.csproj" ReferenceOutputAssembly="false" />
     <Content Include="../../ortam/testler/asg-grd/aktarim-hazirlik/fixtures.json" Link="MigrationFixtures/fixtures.json" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../ortam/testler/asg-grd/aktarim-hazirlik/filedir/**/*" Link="MigrationFixtures/filedir/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />

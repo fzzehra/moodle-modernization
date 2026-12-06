@@ -18,7 +18,7 @@ namespace Moodle.Infrastructure.DataMigration.Asg;
 public sealed class AsgGrdFileMigrationStep(NpgsqlDataSource target, IFileStore store, AsgMigrationOptions options, IVirusScanner scanner) : IMigrationStep
 {
     public string Name => "asg.grd_file";
-    public IReadOnlyList<string> DependsOn { get; } = ["auth.users", "crs.courses"];
+    public IReadOnlyList<string> DependsOn { get; } = ["auth.users", "auth.roles", "crs.courses", "crs.sections", "crs.enrolments"];
 
     public async Task<MigrationStepResult> RunAsync(MigrationContext ctx, CancellationToken ct)
     {
@@ -30,7 +30,7 @@ public sealed class AsgGrdFileMigrationStep(NpgsqlDataSource target, IFileStore 
             count=source.Tables.Where(t=>t.Key is not ("modules" or "course_sections" or "course_modules" or "context" or "assign_plugin_config" or "assignsubmission_onlinetext" or "assignsubmission_file" or "assign_submission_events")).Sum(t=>t.Value.Count);
             var projection=new AsgMigrationProjection(ctx,options);
             await projection.BuildAsync(source,ct);
-            await ValidateReferencesAsync(projection,ct);
+            await ValidateReferencesAsync(ctx,projection,ct);
             return await ApplyAsync(ctx,source,projection,count,ct);
         }
         catch(OperationCanceledException) { throw; }
@@ -38,8 +38,11 @@ public sealed class AsgGrdFileMigrationStep(NpgsqlDataSource target, IFileStore 
         catch(Exception ex) { return new(count,0,0,0,[],[$"Import failed ({ex.GetType().Name}); no successful import claimed. Inspect private diagnostic context."]); }
     }
 
-    private async Task ValidateReferencesAsync(AsgMigrationProjection plan,CancellationToken ct)
+    private async Task ValidateReferencesAsync(MigrationContext ctx,AsgMigrationProjection plan,CancellationToken ct)
     {
+        // DryRunIdMap contains planned AUTH/CRS rows; these are deliberately not written yet.
+        // Source relationships/maps are checked by projection; physical references are mandatory on write.
+        if(ctx.DryRun)return;
         await using var connection=await target.OpenConnectionAsync(ct);
         foreach(var row in plan.Rows)
         {

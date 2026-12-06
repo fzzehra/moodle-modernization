@@ -336,6 +336,15 @@ K10 gerçek GC/cgroup/PostgreSQL profili ayrı tamamlandı; seçili iş tablolar
 
 Draft #105 güncel main ile uzlaştırılırken tek gerçek çakışma izlenebilirliğe eklenen iki bağımsız EOF kaydıydı; iki tam blok birlikte korundu. Yerel55 entegrasyon+8 birim kanıtı uygulama/test commit8b1ce64'e aittir; belge/main uyumu bu eski koşu güncel sürümde yeni testmiş gibi gösterilmez. Üretim/test kaynak hashleri ayrıca doğrulanır. AUTH/CRS gerçek import/bölüm eşlemeleri ve D01–D13 kayıpsız temsil engelleri sürer; Draft105 hazır/merge sayılmaz. Aktif YZ/insan eforu ölçülmedi, ek insan incelemesi beklenmiyor. Diğer sahiplerin §1–3 ve §5+ alanları korunur. Son uzlaştırmada statik hazırlık793/793 ve239 yerel bağlantı kontrolü geçti; bunlar yeni import/ürün testi değildir.
 
+
+### 4.8 Güncel gerçek aktarım kabul kontrolü — 06.12.2026
+
+Seray #122/#127 gerçek adımları ve CLI ile62kaynak ID eşlemesi doğrulandı:16kullanıcı,4kategori,3ders,15bölüm,24kayıt;2sistem rolü. AUTH/CRS ilk koşu başarılı, tekrar0insert/update. Altyapı bekleme engeli kalktı. Yeni kaynakta78entegrasyon+8birim geçti;19gerçek öncül fixture, ortak CLI dry/import/tekrar ve iki gerçek süreç kesinti kanıtı vardır. Önceki55kanıtı ayrı korunur.
+
+Özgün Moodle soğuk kopyasında499tablo hashleri dry/ilk/tekrar aynı; ASG adımı D09 nedeniyle her üçünde başarısız, modülün9hedef tablosu0satır.4new,10HTML teslim,7not sırası ve dolu eşlenmeyen alanlar/onaysız alan kapsamı var.6fiziksel dosya SHA1/size/SHA256 geçti,gerçek submission_files0; diğer alanlar teslim diye taşınmadı.9submitted/9eşleşen gerçek olay var. D01/D02/D07/D08/D10/D11 bu kaynakta oluşmadı; D03/D04/D09 ve ilgiliD13 gerçek engellerdir. Tam kaynak kabulü/cutover kapatılmadı; Draft105 insan incelemesi değil bu veri temsili nedeniyle açık.
+
+[Gerçek kaynak ve test kanıtı](../ortam/testler/asg-grd/aktarim-gercek/README.md). Üretim/test source hashleri kayıtlı; aktif YZ/insan eforu ölçülmedi, hiçbir eski test yeni revizyonde çalışmış sayılmadı.
+
 ## 5. Nihai proje raporu (Fatma Zehra)
 
 Nihai rapor ayrı bir dosyada hazırlanır; diğer parçalar bitince tamamlanır. Bu bölüm o zaman bağlantıyla güncellenir.

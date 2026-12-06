@@ -31,7 +31,7 @@ public sealed class AsgMigrationDatabase : IAsyncLifetime
         var name="migration_"+Guid.NewGuid().ToString("N");
         await using var admin=new NpgsqlConnection(Pg.GetConnectionString());await admin.OpenAsync();
         await using var create=new NpgsqlCommand($"CREATE DATABASE {name}",admin);await create.ExecuteNonQueryAsync();
-        return new NpgsqlConnectionStringBuilder(Pg.GetConnectionString()){Database=name}.ConnectionString;
+        return new NpgsqlConnectionStringBuilder(Pg.GetConnectionString()){Database=name,Pooling=false}.ConnectionString;
     }
 }
 
@@ -91,6 +91,74 @@ public sealed class AsgMigrationTests(AsgMigrationDatabase database) : IClassFix
             Assert.Equal(hash,Convert.ToHexStringLower(await SHA256.HashDataAsync(stream)));
         }
         await EvidenceAsync(id,new{outcome=id=="F19"?"handled_interruption_rollback_and_resume_verified":"import_repeat_and_reconciliation_verified",dry,first,second,counts=await lab.CountsAsync(),physical_hashes=await lab.HashesAsync(),source_sha256=Hash(before),source_unchanged=true});
+    }
+
+    [Theory]
+    [MemberData(nameof(Cases19))]
+    public async Task Real_AUTH_CRS_steps_produce_maps_for_all_19_ASG_cases(string id)
+    {
+        await using var lab=await LabAsync(Case(id),realPrerequisites:true);
+        await using var services=new ServiceCollection()
+            .AddDbContext<AuthDbContext>(o=>o.UseNpgsql(lab.TargetConnection))
+            .AddDbContext<CrsDbContext>(o=>o.UseNpgsql(lab.TargetConnection))
+            .AddAuthCrsMigration().BuildServiceProvider();
+        var steps=services.GetServices<IMigrationStep>().Append(lab.Step()).ToArray();
+        var before=await lab.SourceSnapshotAsync();
+        var runner=new MigrationRunner(steps);
+        var dry=await runner.RunAsync(lab.Context(true,services),default);
+        var first=await runner.RunAsync(lab.Context(false,services),default);
+        var own=first.Steps.Single(s=>s.Name=="asg.grd_file").Result;
+        var blocked=id is "F07" or "F08" or "F11" or "F12" or "F13" or "F14" or "F15" or "F16" or "F17";
+        Assert.Equal(blocked,own.Failed);
+        Assert.Equal(blocked,dry.Steps.Single(s=>s.Name=="asg.grd_file").Result.Failed);
+        Assert.Equal(501,await lab.Map.FindAsync("crs.sections",501,default));
+        Assert.Equal(710,await lab.Map.FindAsync("auth.users",710,default));
+        Assert.Equal(41,await lab.Map.FindAsync("crs.courses",41,default));
+        Assert.Equal(3,await lab.CountAsync("crs_enrolments"));
+        if(blocked) foreach(var table in Tables)Assert.Equal(0,await lab.CountAsync(table));
+        else
+        {
+            Assert.True(first.Success,first.ToJson());
+            var expected=id=="F19"?Case("F18")["expected"]!["records"]!.AsObject():lab.Case["expected"]!["records"]!.AsObject();
+            await lab.AssertRowsAsync(expected);
+            var second=await runner.RunAsync(lab.Context(false,services),default);Assert.True(second.Success,second.ToJson());
+            Assert.All(second.Steps,s=>Assert.Equal(0,s.Result.Inserted+s.Result.Updated));
+        }
+        Assert.Equal(before,await lab.SourceSnapshotAsync());
+        await EvidenceAsync("real-upstream-"+id,new{fixture=id,real_steps=steps.Select(s=>s.Name),first,blocked,source_unchanged=true});
+    }
+
+    [Fact]
+    public async Task Shared_CLI_validates_offline_paths_then_dry_runs_imports_and_repeats()
+    {
+        await using var lab=await LabAsync(Case("F01"),realPrerequisites:true);
+        var configuration=new DirectoryInfo(AppContext.BaseDirectory).Parent!.Name;
+        var cli=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../src/Moodle.Migration/bin",configuration,"net10.0/Moodle.Migration.dll"));
+        Assert.True(File.Exists(cli));
+        async Task<int> Run(string label,params string[] extra)
+        {
+            var start=new ProcessStartInfo(Environment.GetEnvironmentVariable("DOTNET_HOST_PATH")??"dotnet")
+            {RedirectStandardOutput=true,RedirectStandardError=true,UseShellExecute=false,CreateNoWindow=true};
+            foreach(var arg in new[]{cli,"--source",lab.SourceConnection,"--target",lab.TargetConnection,"--only","asg.grd_file","--report-dir",Path.Combine(lab.Root,label)})start.ArgumentList.Add(arg);
+            foreach(var arg in extra)start.ArgumentList.Add(arg);
+            using var child=Process.Start(start)!;var stdout=child.StandardOutput.ReadToEndAsync();var stderr=child.StandardError.ReadToEndAsync();
+            try { await child.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(90));await stdout;await stderr;return child.ExitCode; }
+            finally { if(!child.HasExited)child.Kill(entireProcessTree:true); }
+        }
+        var before=await lab.SourceSnapshotAsync();
+        var filedir=Path.Combine(FixtureRoot,"filedir");
+        Assert.Equal(2,await Run("missing"));
+        Assert.Equal(2,await Run("overlap","--source-filedir",filedir,"--target-filedir",filedir,"--offline-target"));
+        Assert.False(await lab.Map.AnyAsync(default));
+        string[] options=["--source-filedir",filedir,"--target-filedir",Path.Combine(lab.Root,"files"),"--offline-target"];
+        Assert.Equal(0,await Run("dry",[..options,"--dry-run"]));
+        Assert.False(await lab.Map.AnyAsync(default));Assert.Equal(0,await lab.CountAsync("AspNetUsers"));
+        Assert.Equal(0,await Run("first",options));
+        await lab.AssertRowsAsync(lab.Case["expected"]!["records"]!.AsObject());
+        Assert.Equal(0,await Run("second",options));
+        await lab.AssertRowsAsync(lab.Case["expected"]!["records"]!.AsObject());
+        Assert.Equal(before,await lab.SourceSnapshotAsync());
+        await EvidenceAsync("shared-cli",new{real_cli_process=true,missing_options_exit=2,overlap_exit=2,dry_exit=0,first_exit=0,second_exit=0,source_unchanged=true});
     }
 
     [Theory]
@@ -295,7 +363,7 @@ public sealed class AsgMigrationTests(AsgMigrationDatabase database) : IClassFix
         await lab.AssertRowsAsync(input["expected"]!["records"]!.AsObject());
     }
 
-    private async Task<Lab> LabAsync(JsonObject input,int offset=0)
+    private async Task<Lab> LabAsync(JsonObject input,int offset=0,bool realPrerequisites=false)
     {
         var targetConnection=await database.DatabaseAsync();var sourceConnection=await database.DatabaseAsync();
         var lab=new Lab(input,NpgsqlDataSource.Create(targetConnection),new(sourceConnection),Path.Combine(Path.GetTempPath(),"ceren-asg-migration-"+Guid.NewGuid().ToString("N")),targetConnection,sourceConnection);
@@ -303,22 +371,22 @@ public sealed class AsgMigrationTests(AsgMigrationDatabase database) : IClassFix
         await using(var auth=new AuthDbContext(new DbContextOptionsBuilder<AuthDbContext>().UseNpgsql(targetConnection).Options))
         {
             await auth.Database.MigrateAsync();
-            foreach(var id in new[]{710,711,720})auth.Users.Add(new AppUser{Id=id+offset,UserName="synthetic"+id,NormalizedUserName="SYNTHETIC"+id,SecurityStamp=Guid.NewGuid().ToString()});
+            if(!realPrerequisites) foreach(var id in new[]{710,711,720})auth.Users.Add(new AppUser{Id=id+offset,UserName="synthetic"+id,NormalizedUserName="SYNTHETIC"+id,SecurityStamp=Guid.NewGuid().ToString()});
             await auth.SaveChangesAsync();
         }
         await using(var crs=new CrsDbContext(new DbContextOptionsBuilder<CrsDbContext>().UseNpgsql(targetConnection).Options))
         {
-            await crs.Database.MigrateAsync();crs.Categories.Add(new(){Id=1,Name="Synthetic"});
+            await crs.Database.MigrateAsync();if(!realPrerequisites) {crs.Categories.Add(new(){Id=1,Name="Synthetic"});
             crs.Courses.Add(new(){Id=41+offset,CategoryId=1,FullName="Synthetic",ShortName="SYN101"});
             crs.Sections.Add(new(){Id=501+offset,CourseId=41+offset,Name="Synthetic"});
-            await crs.SaveChangesAsync();
+            await crs.SaveChangesAsync();}
         }
         await using(var asg=new MoodleDbContext(new DbContextOptionsBuilder<MoodleDbContext>().UseNpgsql(targetConnection).Options))await asg.Database.MigrateAsync();
         await using(var grd=new GrdDbContext(new DbContextOptionsBuilder<GrdDbContext>().UseNpgsql(targetConnection).Options))await grd.Database.MigrateAsync();
         await using(var files=lab.Files())await files.Database.MigrateAsync();
         await lab.Map.EnsureCreatedAsync(default);
-        foreach(var id in new[]{710,711,720})await lab.Map.SetAsync("auth.users",id,id+offset,default);
-        await lab.Map.SetAsync("crs.courses",41,41+offset,default);await lab.Map.SetAsync("crs.sections",501,501+offset,default);
+        if(!realPrerequisites) {foreach(var id in new[]{710,711,720})await lab.Map.SetAsync("auth.users",id,id+offset,default);
+        await lab.Map.SetAsync("crs.courses",41,41+offset,default);await lab.Map.SetAsync("crs.sections",501,501+offset,default);}
         foreach(var (name,rows) in input["source"]!.AsObject())
         {
             var all=Cases.SelectMany(c=>c!["source"]![name]!.AsArray()).Where(r=>r is not null).SelectMany(r=>r!.AsObject()).ToList();
@@ -330,6 +398,28 @@ public sealed class AsgMigrationTests(AsgMigrationDatabase database) : IClassFix
                 await using var insert=new NpgsqlCommand($"INSERT INTO m_{name} SELECT * FROM jsonb_populate_record(NULL::m_{name},$1)",lab.Source);
                 insert.Parameters.AddWithValue(NpgsqlDbType.Jsonb,row!.ToJsonString());await insert.ExecuteNonQueryAsync();
             }
+        }
+        if(realPrerequisites)
+        {
+            await using var setup=new NpgsqlCommand("""
+                CREATE TABLE m_user(id bigint,username text,password text,firstname text,lastname text,email text,suspended bigint,deleted bigint,auth text,confirmed bigint);
+                INSERT INTO m_user SELECT id,'synthetic'||id,'','Synthetic','Fixture','',0,0,'manual',1 FROM unnest(ARRAY[710,711,720]) id;
+                CREATE TABLE m_course_categories(id bigint,name text,parent bigint,depth bigint);
+                INSERT INTO m_course_categories VALUES(1,'Synthetic',0,1);
+                CREATE TABLE m_course(id bigint,category bigint,fullname text,shortname text,idnumber text,visible bigint,startdate bigint,enddate bigint);
+                INSERT INTO m_course VALUES(41,1,'Synthetic','SYN101','',1,0,0);
+                ALTER TABLE m_course_sections ADD COLUMN name text;
+                CREATE TABLE m_config(name text,value text);
+                CREATE TABLE m_role(id bigint,shortname text);
+                INSERT INTO m_role VALUES(1,'student'),(2,'editingteacher');
+                INSERT INTO m_context(id,contextlevel,instanceid) VALUES(9999950,50,41);
+                CREATE TABLE m_role_assignments(id bigint,roleid bigint,userid bigint,contextid bigint);
+                INSERT INTO m_role_assignments VALUES(1,1,710,9999950),(2,1,711,9999950),(3,2,720,9999950);
+                CREATE TABLE m_enrol(id bigint,courseid bigint);
+                INSERT INTO m_enrol VALUES(1,41);
+                CREATE TABLE m_user_enrolments(id bigint,enrolid bigint,userid bigint,status bigint,timestart bigint,timeend bigint,timecreated bigint,modifierid bigint,timemodified bigint);
+                INSERT INTO m_user_enrolments SELECT id,1,uid,0,0,0,1700000000,720,1700000000 FROM (VALUES(1,710),(2,711),(3,720)) v(id,uid);
+                """,lab.Source);await setup.ExecuteNonQueryAsync();
         }
         return lab;
     }
@@ -358,7 +448,7 @@ public sealed class AsgMigrationTests(AsgMigrationDatabase database) : IClassFix
         private readonly ServiceProvider services=new ServiceCollection().BuildServiceProvider();
         public AsgGrdFileMigrationStep Step(IVirusScanner? scanner=null)=>new(target,Store,new(Path.Combine(FixtureRoot,"filedir"),true),scanner??new ControlledScanner());
         public MigrationContext Context(bool dry,ServiceProvider? alternate=null)=>new(source,dry?new DryRunIdMap(Map):Map,dry,alternate??services);
-        public Task<MigrationReport> RunnerAsync()=>new MigrationRunner([new Prerequisite("auth.users"),new Prerequisite("crs.courses"),Step()]).RunAsync(Context(false),default);
+        public Task<MigrationReport> RunnerAsync()=>new MigrationRunner([new Prerequisite("auth.users"),new Prerequisite("crs.courses"),new Prerequisite("auth.roles"),new Prerequisite("crs.sections"),new Prerequisite("crs.enrolments"),Step()]).RunAsync(Context(false),default);
         public FilesDbContext Files()=>new(new DbContextOptionsBuilder<FilesDbContext>().UseNpgsql(targetConnection).Options);
         public async Task<int> CountAsync(string table){await using var c=target.CreateCommand($"SELECT count(*)::int FROM \"{table}\"");return (int)(await c.ExecuteScalarAsync())!;}
         public async Task<int> JournalCountAsync(){await using var c=target.CreateCommand("SELECT to_regclass('migration_asg_batches') IS NOT NULL");return (bool)(await c.ExecuteScalarAsync())!?await CountAsync("migration_asg_batches"):0;}

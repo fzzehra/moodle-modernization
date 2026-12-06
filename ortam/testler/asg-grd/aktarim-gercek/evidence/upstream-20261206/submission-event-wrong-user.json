@@ -1,0 +1,16 @@
+{
+  "variant": "wrong-user",
+  "result": {
+    "SourceCount": 2,
+    "Inserted": 0,
+    "Updated": 0,
+    "Skipped": 0,
+    "LostInfo": [],
+    "Errors": [
+      "D05: submission event identity/course/time mismatch"
+    ],
+    "Failed": true
+  },
+  "accepted": false,
+  "source_event_used_instead_of_timemodified": false
+}

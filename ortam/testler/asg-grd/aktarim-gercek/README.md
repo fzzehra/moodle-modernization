@@ -69,3 +69,28 @@ Gerçek scanner testi için `CLAMAV_TEST_HOST` bir clamd göstermeli; tanımlı 
 İlk SonarCloud kapısı SHA-1 S4790 nedeniyle D güvenlik derecesi verdi. Moodle kaynak filedir adresi SHA-1 olduğu için bu kontrolü SHA-256 diye değiştirmek kaynak adres doğrulamasını kaldırır. Yalnız LegacyMoodleAddressAsync yardımcısında gerekçeli SuppressMessage(S4790) vardır: bu checksum kimlik doğrulama/imza/hedef adresi değildir; kaynak değişmez offline kopyadır, hedef ve aktarılan bytes SHA-256 ile doğrulanır ve taranır. Kriptografik kaynak özgünlüğünün SHA-1 ile kanıtlandığı iddia edilmez.
 
 S2077 yalnız SelectSql identifier yardımcısında gerekçelendirilir: prefix sınırlı ASCII regex'inden geçer, tablo adları sabit listeden ve NpgsqlCommandBuilder.QuoteIdentifier ile oluşturulur; veri değerleri parametredir. İki identifier enjeksiyon girdisi engellendi; SQL metakarakterli başlık değer olarak birebir korundu. Global quality gate/eşik/exclusion değiştirilmedi; bulguların bağlamı gizlenmedi. Time nullable DateTimeOffset olarak türlendirildi, TheoryData ve paylaşılan JsonSerializerOptions kullanıldı. Bu değişikliklerden sonra55 entegrasyon +8 runner birim tekrar geçti.
+
+
+## Güncel gerçek AUTH/CRS ve CLI doğrulaması — 06.12.2026
+
+Önceki55+8 koşu ve özgün kanıtlar yukarıda tarihsel olarak korunur. Son kaynak sürümünde **78 entegrasyon +8 runner birim,0fail/0skip** geçti. Buna19 fixture'ın gerçek AddAuthCrsMigration adımlarıyla dry-run/import/tekrar doğrulaması ve gerçek ortak CLI süreci dahildir. CLI eksik/çakışan dizinleri DB yazımından önce reddeder. Auth/roles/categories/courses/sections/enrolments gerçek öncüllerdir; test-only hazır ID stub'ı bu19 bütünleşik vakada kullanılmaz. Destekli10/beklenen engelli9 sınıflaması değiştirilmedi. Yeni kayıtlar evidence/upstream-20261206 ve [kaynak hashli sonuç](evidence/current-test-results.json) içindedir. Eski55 koşunun hashleri yeni kaynak için kullanılmaz.
+
+İlk genişleyen koşuda64pass/13fail SQLSTATE53300 oldu: her geçici DB için EF havuzu birikip PostgreSQL istemci sınırına ulaştı. Yalnız test DB bağlantılarında Pooling=false ile izolasyon düzeltildi; üretim/performans pooling ayarı değişmedi. Özgün başarısız TRX/loglar ignored coverage/wbs4-session2-private içinde korundu. Sonar S3903 için kendi probe tipleri namespace'e taşındı; yeni suppress/gate/exclusion eklenmedi.
+
+Gerçek CLI örneği (ayrı/boş/seed kapalı hedefte bütün EF şemaları önceden migrate edilmelidir):
+
+```sh
+dotnet run --project src/Moodle.Migration -- --source '<salt-okunur kaynak bağlantısı>' --target '<izole hedef bağlantısı>' --only asg.grd_file --source-filedir /legacy/filedir --target-filedir /isolated/files --offline-target --clamav-host clamav --clamav-port 3310 --report-dir /private/report --dry-run
+```
+
+Kaynak DB/filedir değişmez kopya ve mümkünse OS read-only mount olmalı. Source/target dizinleri ayrı ve iç içe olmayan konumda olmalı; gerçek IVirusScanner kullanılır. `--dry-run` fiziksel olarak henüz yazılmamış planlanan AUTH/CRS IDlerini kullanır; gerçek yazımda fiziksel kullanıcı/ders/bölüm aidiyeti zorunlu kontrol edilir. `--dry-run` kaldırılarak ilk koşu/tekrar yapılır; kaynak ve hedef sırları yalnız özel ortamda kalır.
+
+### Özgün Moodle'ın tamamıyla gerçek deneme
+
+Özgün kapalı Moodle veritabanı hacmi read-only bağlanarak yeni hacme soğuk kopyalandı; benchmark parola değişiklikleri olan DB kullanılmadı. Yeni boş hedefte gerçek EF şemaları oluşturuldu. Kaynak bağlantısı default_transaction_read_only=on;499m_ tablosunun tamamı önce/dry/ilk/tekrar hashleriyle değişmez bulundu. [Gerçek CLI raporu](evidence/live-moodle-20261206.json), [62 gerçek ID eşlemesi](evidence/identity-maps-live-20261206.json), [13 kararın gerçek envanteri](evidence/decisions-live-20261206.json).
+
+AUTH/CRS ilk gerçek koşuda16 kullanıcı,4 kategori,3 ders,15 bölüm,24 kayıt ve2 sistem rolünü başarıyla işledi.62kimlik eşlemesinde source ID korundu; ikinci koşu bu altı adımda0insert/0update. Buna rağmen **ASG dry/ilk/tekrar exit1**, D09 dolu eşlenmeyen assign alanları nedeniyle başarısız. ASG/GRD/FILE hedef tablolarının dokuzunda0satır; dosya/mutabakat başarısı uydurulmadı. Gerçek kaynakta4new ve10HTML biçimli teslim,7sıra bilgili not kalemi ve desteklenmeyen dolu alanlar var. Bunlar onaysız atılmadı/dönüştürülmedi.
+
+Altı gerçek fiziksel dosyanın SHA-1, boyut ve SHA-256 envanteri geçti; gerçek ASG submission_files alanında0kaynak kayıt var. Stamps/resource/draft alanları teslim alanı diye yeniden etiketlenmedi. Hedefe başarılı FILE transferi19 fixture içindeki destekli dosyalı örneklerle kanıtlanır; gerçek tam kaynak için hedef kabulü verilmez.9submitted kaydın9gerçek eşleşen gönderim olayı var. D01/D02/D07/D08/D10/D11 koşulları bu kaynakta oluşmadı; bu, genel özellik desteği değildir. Kalan gerçek temsil/kapsam engelleri D03/D04/D09 ve ilgili D13'tür; AUTH/CRS altyapısı artık engel değildir.
+
+Yeni izole ortamda tekrar için prepare-schema test-only probe'u ve publish edilmiş CLI kullanılabilir. `live_validate.py --private-root coverage/<yeni-özel-ortam> --tools-root coverage/<publish-çıktısı> --output <yeni-json>` tam kaynak hashlerini/dry/ilk/tekrar kanıtını üretir. Private root altında source.env/target.env, ayrı PostgreSQL konteynerleri ceren-wbs4-real-source/target ve filedir kopyası gerekir; özgün konteynerleri çalıştırmaz. `inventory_live.py --snapshot <özel-source-before.jsonl> --filedir <özel-filedir> --output <yeni-json>` yalnız sayılar/alan adları/hashes yayımlar. Çıktılar üzerine yazılmaz. Raw source/rapor/.env/loglar Git dışında kalır. **#105 Draft; tam aktarım/kesme-geçiş kabulü açık.** Aktif YZ/insan eforu ölçülmedi; ek insan incelemesi beklenmiyor.

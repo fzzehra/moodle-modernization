@@ -32,3 +32,7 @@ Sonar ana dalının C security/reliability bulguları iş akışı logları ve g
 ## YZ ve efor kaydı
 
 Codex, GPT-6 tabanlı; kesin alt sürüm görünür değil. Bağlam: kullanıcının tek oturum/merge yetkisi,main ve ekip PR'ları,40/13/19,gerçek AUTH/CRS modelleri,önceki performans/AV/test kanıtları. YZ ile CLI entegrasyonu,gerçek kaynak/fixture denetimi,kendi Sonar düzeltmeleri,izlenebilirlik ve teslim hazırlandı. Kullanıcı adına veri kaybı veya ekip davranış kararı alınmadı. İnsan incelemesi yapılmış varsayılmadı; ayrıca bekleme koşulu sayılmadı. Aktif YZ/insan eforu ölçülmedi; test/CI saatleri efora çevrilmedi. Kaynak ve ham kanıtlar korunur.
+
+## 06.12.2026 — Güncel engel düzeltmesi (Aslı Ceren)
+
+[Son gerçek durum](asli-ceren-kalan-engeller.md). Önceki10format1metin gerçek HTML içeriği değildi;D04 literal metin ve mevcut sırayla aynı7not kalemi için kayıpsız uyumluluk çözüldü. #105 ec204a8:92entegrasyon+8birim geçti,gerçek tam kaynak dry/ilk/tekrar aktifbildirim nedeniyle exit1,499kaynak tablo aynı,9hedef tablo0satır. D03/D09/D13 zorunlu temsil/kapsam kararları açık; #105 Draft.50VU üreticisi yetersiz,K10 başarısızlıkları korunur. Codex GPT-6 tabanlı,kesin alt sürüm görünür değil;aktifYZ/insan eforu ölçülmedi. Bu belge yeni aktarım/performans kabulü değildir.

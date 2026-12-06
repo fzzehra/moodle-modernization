@@ -167,3 +167,8 @@ Kanıt: ortak WBS-6 §2, ayrıntılı raporun güncellik bölümü, ortam/testle
 Hedefli tekrar tamamlandı: yalnız browser için6 CPU üreticiyle taze eski/yeni40 resmi5 VU koşu,40/40 kapasite ve929/929 ham kontrol geçti. K8/K9 dört hedefte geçti;K10 dört hedefte DB RAM nedeniyle geçmedi. Önceki4 CPU kayıtları korundu;50 VU kapasite engeli ve genel kabul açık. İki serinin12 eşleşme duyarlılığı pHolm0,095238; yerelHolm4 ile başarı seçilmedi. Aktif YZ/insan eforu ölçülmedi.
 
 İlk teslim denetiminde henüz üretilmeyen kendi makbuzuna bağlantı kontrolü başarısız oldu; özgün denetim coverage/delivery-initial-bootstrap.json içinde korundu. Denetleyicinin bu üretilen hedefi tanıması düzeltildi; ham ölçüm verisi değiştirilmedi.
+
+
+## 06.12.2026 — Aslı Ceren son görev/sahiplik denetimi
+
+[Güncel gerçek sonuç ve efor kaydı](../asli-ceren-gorev-denetimi.md). Seray gerçek AUTH/CRS62 IDeşlemesi doğrulandı;78 entegrasyon+8 birim,gerçekCLI/19 fixture tamamlandı. Gerçek tam Moodle499 tablo aynı kaldı fakat ASG exit1/9 tabloda0 satır;D03/D04/D09/ilgiliD13 nedeniyle #105 Draft. Bağımsız kendi Sonar S8949/S3903 düzeltmeleri9gerçekHTTP/FILE testiyle doğrulandı. Yeterli50 VU üreticisi bulunmadığından geçersiz yük tekrarı yok;sonK10başarısızlıkları korunur. Kullanıcı ek insan onayı beklenmemesini yetkilendirdi; veri kaybı/kapsam kararı bununla uydurulmadı. Codex GPT-6 tabanlı,kesin alt sürüm görünür değil;aktifYZ/insan eforu ölçülmedi. Diğer ekip görevleri üstlenilmedi.

@@ -181,3 +181,8 @@ Uygulama12096949a23b07edc14f6a33c6c7f69a28ad816c; #109 main'e birleşmiş durumd
 K8/K9/K10 sonuçları ve kaynak boyutları [takip raporunda](WBS-6-performans-takip-asli-ceren.md). Ayrı6CPU50VU sekiz kalibrasyon pilotu yeni0/4 kapasite geçti; resmi50VU kabulü açık. Gerçek K10 GC/cgroup/PostgreSQL profili tamamlandı; seçili iş tabloları hashleri aynı, boşta bağlantılar50→1 ve DB cgroup belleği yaklaşık130→30,54MiB. Nedensellik/sızıntı yokluğu iddia edilmez; profiler resmi gecikme serisine katılmadı. Üretim/havuz ayarları değişmedi. K11/K12 kapsam dışıdır.
 
 Hedefli5 VU browser6 CPU tekrarı:40/40 kapasite,929/929 ham kontrol,0hedef hatası/0throttle;K8/K9 dört hedefte geçti,K10 dört hedefte DB ortalama/tepe RAM artışıyla geçmedi. [Yeni seri](../ortam/testler/wbs6-current5-browser6/README.md). HTML4 CPU serisiyle katman/kota karıştırılmaz;50 VU kabulü açık,Holm12 duyarlılığı0,095238.
+
+
+## 06.12.2026 — Aslı Ceren son görev/sahiplik denetimi
+
+[Güncel gerçek sonuç ve efor kaydı](asli-ceren-gorev-denetimi.md). Seray gerçek AUTH/CRS62 IDeşlemesi doğrulandı;78 entegrasyon+8 birim,gerçekCLI/19 fixture tamamlandı. Gerçek tam Moodle499 tablo aynı kaldı fakat ASG exit1/9 tabloda0 satır;D03/D04/D09/ilgiliD13 nedeniyle #105 Draft. Bağımsız kendi Sonar S8949/S3903 düzeltmeleri9gerçekHTTP/FILE testiyle doğrulandı. Yeterli50 VU üreticisi bulunmadığından geçersiz yük tekrarı yok;sonK10başarısızlıkları korunur. Kullanıcı ek insan onayı beklenmemesini yetkilendirdi; veri kaybı/kapsam kararı bununla uydurulmadı. Codex GPT-6 tabanlı,kesin alt sürüm görünür değil;aktifYZ/insan eforu ölçülmedi. Diğer ekip görevleri üstlenilmedi.

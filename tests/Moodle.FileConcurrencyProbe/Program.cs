@@ -1,3 +1,4 @@
+using Moodle.FileConcurrencyProbe;
 using System.Text;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
@@ -31,6 +32,8 @@ catch (Exception ex) when (ex is IOException or OperationCanceledException)
     Console.WriteLine(JsonSerializer.Serialize(new { ok = false, error = ex.GetType().Name }));
 }
 
+namespace Moodle.FileConcurrencyProbe
+{
 record ProbeConfig(string Connection, string Root, string Mode, string Outcome, long DraftId, string Content);
 sealed class CleanScanner : IVirusScanner
 {
@@ -69,4 +72,5 @@ sealed class GateStore(IFileStore inner, string mode, string outcome) : IFileSto
     public Task<Stream?> OpenReadAsync(string hash, CancellationToken ct = default) => inner.OpenReadAsync(hash, ct);
     public Task<bool> ExistsAsync(string hash, CancellationToken ct = default) => inner.ExistsAsync(hash, ct);
     public IAsyncEnumerable<string> ListHashesAsync(CancellationToken ct = default) => inner.ListHashesAsync(ct);
+}
 }

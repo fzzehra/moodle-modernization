@@ -64,7 +64,7 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Yapılan iş:** `FileCourseDeletedExtension` ve gerçek PostgreSQL ile 4 entegrasyon testi
 **Yapılan düzeltmeler:** Düzeltme gerekmedi. İnsan düzeltmesi: yok.
 **Harcanan süre:** İnsan: ~0,3 saat (tahmin) · YZ ile çalışma: ~0,3 saat (tahmin; oturum kaydı alt sınırı ~0,1 saat)
-**Kanıt:** `seray/file-course-deleted`
+**Kanıt:** PR #50 (main'de, birleştirme `4d53353`; commit'ler `b0c7cdd`, `96e5eaf`). İkinci commit `CrsApiFixture`'da `RemoveAll<ICrsEventExtension>` düzeltmesidir: CRS API testleri gerçek FILE uzantısını çalıştırmasın diye.
 
 ## 6. WBS-4 AUTH/CRS aktarım adımları ve ADV bağlantısı
 
@@ -74,4 +74,15 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Yapılan iş:** `auth.users`, `auth.roles`, `crs.categories`, `crs.courses`, `crs.sections`, `crs.enrolments` adımları; CLI'da AdvDbContext ve `adv.completed_courses` kaydı, `--only`; 2 Testcontainers entegrasyon testi ve 1 birim testi
 **Yapılan düzeltmeler:** İlk testte kayıt sayısı beklentim yanlıştı (aynı ders-kullanıcı çifti tek kayıt olduğundan 3, 4 değil); test düzeltildi. İnsan düzeltmesi: yok.
 **Harcanan süre:** İnsan: ~0,2 saat (tahmin) · YZ ile çalışma: ~0,3 saat (oturum süresi, tahmin)
-**Kanıt:** `seray/wbs4-auth-crs-adimlari` (commit bekliyor), `tests/Moodle.IntegrationTests/AuthCrsMigrationTests.cs`
+**Kanıt:** PR #122 (main'de, birleştirme `565aa5a`), `tests/Moodle.IntegrationTests/AuthCrsMigrationTests.cs`. Yeni koşu (06.12.2026, `565aa5a`): aktarım birim testleri 10/10, `AuthCrsMigrationTests` + `CourseCompletionsMigrationTests` 3/3. Sonradan fark edilen eksik: `EnrolledBy` `modifierid`'den doldurulmuyor ([WBS-4 §4.6](WBS-4-yeni-islevler-aktarim.md)).
+
+## 7. `LocalDiskFileStore` eşzamanlı yazım düzeltmesi (PR #39)
+
+**Model ve sürüm:** Claude Opus 5.5 (Claude Code)
+**Kullanılan adım(lar):** Hata teşhisi, kod düzeltmesi, test koşusu
+**Verilen bağlam:** `LocalDiskFileStore`, `LocalDiskFileStoreTests`, PR #35 kodu
+**Yapılan iş:** Aynı içerik eşzamanlı yazıldığında birden çok çağrının `AlreadyExisted = false` alabildiği teşhis edildi: Unix'te `File.Move(overwrite: false)` önce hedef var mı diye bakar, sonra taşır; arada başka çağrı aynı yere yazabilir. "Var mı + taşı" adımı, özetin ilk baytına göre şeritlenmiş 64 `SemaphoreSlim` kilidiyle sıraya sokuldu (bellek büyümez). Kilit süreç içidir; süreçler arası koruma İrem'in PR #74'ündeki `pg_advisory_xact_lock` ile sağlanır.
+**Yapılan düzeltmeler:** İnsan düzeltmesi: yok.
+**Test:** `LocalDiskFileStoreTests.Eszamanli_ayni_icerik_yazimi_tek_kopya_birakir` (20 eşzamanlı yazım: tek kopya, tek "yeni" sonucu). Koşu sonucu bu kayda yazılmamıştı; sayı verilmez.
+**Harcanan süre:** Ölçülmedi.
+**Kanıt:** PR #39 (main'de, birleştirme `1424b04`, commit `e2b50d0`, 20.11.2026)

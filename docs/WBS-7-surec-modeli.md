@@ -355,6 +355,12 @@ Seray #122/#127 gerçek adımları ve CLI ile62kaynak ID eşlemesi doğrulandı:
 
 Yeni boş hedefte gerçek Moodle dry/ilk/tekrar exit1: `assign.sendstudentnotifications=1` mevcut ürün davranışında temsil edilmiyor.499 kaynak tablosu hashleri önceki ve yeni önce/sonra aynı; kendi9hedef tablosu0satır.4boşnew için kayıpsız temsil, aktif bildirim/diğer eşlenmeyen davranış ve stamps/resource/draft alanlarının kapsam/yetki kararı gerekir (D03/D09/D13). Genel rich text desteği eklenmedi; kanıtlar/yerel eski hedef korunur. Tam kaynak sayı/hash/FK/kesinti kabulü verilemedi; fixture başarısı bunun yerine geçirilmedi. #105 Draft. Yeterli bağımsız50VU üreticisi yok; K10 başarısızlıkları ve eski geçerli ölçümler korunur. Aktif YZ/insan eforu ölçülmedi; diğer sahiplerin bölümleri değişmedi.
 
+### Güncel kalan engeller — 06.12.2026
+
+[Son gerçek tekrar ve karar ayrımı](asli-ceren-kalan-engeller.md). Draft #105 ec204a8 kaynaklarında92 entegrasyon+8 birim geçti,0fail/skip.10HTML biçim etiketli teslim aslında literal düz metin; birebir metin ve özgün biçim günlüğüyle bu kaynakta D04 çözüldü.7not kaleminin mevcut ID sırası kaynak sırasıyla aynı; şema/sıra değişmedi. Pasif/eşdeğer ayarlar açık listeyle korunur; aktif/bilinmeyen değerler engellenir.
+
+Yeni boş hedefte gerçek Moodle dry/ilk/tekrar exit1/`assign.sendstudentnotifications`;499kaynak tablo önceki/yeni önce-sonra aynı, kendi9hedef tablo0satır. Kalan ekip kararları D03 dört boşnew kaydın kayıpsız temsili, D09 aktif bildirim/diğer eşlenmeyen davranış, D13 stamps/resource/draft alan-kapsam-yetki eşlemesidir. Genel rich text desteği eklenmedi. Tam kaynak sayı/hash/FK/kesinti kabulü verilemedi; fixture başarısı yerine geçirilmedi. #105 Draft. Eski kanıt/yerel hedef korundu. Bağımsız kalibre50VU üreticisi yok; yeni geçersiz yük yok, K10 başarısızlığı korunur. Aktif YZ/insan eforu ölçülmedi. Önceki denetim kayıtları tarihseldir; güncel engel listesi bu kayıttır.
+
 ## 5. Nihai proje raporu (Fatma Zehra)
 
 Nihai rapor ayrı bir dosyada hazırlanır; diğer parçalar bitince tamamlanır. Bu bölüm o zaman bağlantıyla güncellenir.

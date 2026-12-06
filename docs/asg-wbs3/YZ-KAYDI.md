@@ -176,3 +176,7 @@ Hedefli tekrar tamamlandı: yalnız browser için6 CPU üreticiyle taze eski/yen
 ## 06.12.2026 — Kayıpsız aktarım uyumluluk tekrarı (Aslı Ceren)
 
 [Kaynak hashleri ve gerçek sonuçlar](../../ortam/testler/asg-grd/aktarim-gercek/COMPATIBLE-RETRY.md). ASG/GRD/FILE 92 entegrasyon+8 birim geçti; D04 literal10metin ve mevcut sırayla aynı7not kalemi çözüldü. Gerçek tam kaynak üç denemede aktif bildirim alanında güvenle engellendi;499kaynak tablo değişmedi,9hedef tablo0satır. D03/D09/D13 ekip kapsam/temsil kararları açık; #105 Draft. Yeni ürün/şema/API yok, eski kanıtlar korundu. 50VU için yeterli üretici yok; K10 başarısızlıkları korunur. Codex GPT-6 tabanlı,kesin alt sürüm görünür değil;aktifYZ/insan eforu ölçülmedi.
+
+## 06.12.2026 — Güncel engel düzeltmesi (Aslı Ceren)
+
+[Son gerçek durum](../asli-ceren-kalan-engeller.md). Önceki10format1metin gerçek HTML içeriği değildi;D04 literal metin ve mevcut sırayla aynı7not kalemi için kayıpsız uyumluluk çözüldü. #105 ec204a8:92entegrasyon+8birim geçti,gerçek tam kaynak dry/ilk/tekrar aktifbildirim nedeniyle exit1,499kaynak tablo aynı,9hedef tablo0satır. D03/D09/D13 zorunlu temsil/kapsam kararları açık; #105 Draft.50VU üreticisi yetersiz,K10 başarısızlıkları korunur. Codex GPT-6 tabanlı,kesin alt sürüm görünür değil;aktifYZ/insan eforu ölçülmedi. Bu belge yeni aktarım/performans kabulü değildir.

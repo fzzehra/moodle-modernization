@@ -137,6 +137,9 @@ public static class DependencyInjection
             Moodle.Infrastructure.Advising.AdvDatabaseConfiguration.Configure);
         // K1: ADV kontenjan kapısı. Aynı veritabanı şartını kapı her çağrıda bağlantı dizeleri üzerinden doğrular.
         services.AddScoped<IStudentCapacityGate, Moodle.Infrastructure.Advising.AdvStudentCapacityGate>();
+        // ADV 1 yönetimi (Sinem): kontenjan ve danışman onayı ayarı; aynı ADV kilidi (K1). Sahtesi yok: API, AUTH yer
+        // tutucularıyla açılmaz (AdvAuthorization).
+        services.AddScoped<ICourseAdvisingSettingsService, Moodle.Infrastructure.Advising.AdvCourseAdvisingSettingsService>();
         services.AddSingleton<FakeAdvisingState>();
         // Gerçek CRS komutu; geliştirme sahteleri açıkken sahte ADV servisleriyle aynı bellek içi durumu paylaşan sahte.
         services.AddScoped<ICourseEnrolmentCommand>(sp => useDevelopmentFakes(sp)

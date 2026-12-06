@@ -52,3 +52,10 @@ npx playwright test --reporter=line
 **Harcanan süre:** İnsan: ölçülmedi; YZ aktif çalışma: ölçülmedi.
 **İnsan incelemesi:** henüz yapılmadı.
 **Kanıt:** bu paket ve gerçek test sonuçları. WBS4 #105 ve Seray'ın aktarım işi değiştirilmedi; K11/K12 sonucu üretilmedi.
+
+
+## Son main ve ek ekran durum doğrulaması
+
+Main011f1f6 ile ekip GRD başlığı, ADV/CRS servisleri ve Seray'ın migration iskeleti korundu; migration aracı çalıştırılmadı. İlk76/63/25/2 test ve32 görüntü kanıtı korunur. [Son .NET sonucu](validation-latest.json) güncel kaynakta ilgili ASG/GRD altkümesini ve iki yeni anlamlı render testini içerir: boş/hatalı/dolu ders listesi ve rol eylemleri; dosyalı/metinli teslimin sahibi/öğretmen görünümü ve onay sonrası salt okunur ekran. Yeni API veya iş kuralı eklenmedi.
+
+İlk ortak Sonar akışında coverage importu olmadığından0% kapı hatası görüldü. Sinem #112 ile gerçek OpenCover üretimi/importu eklendi; rapor73,2% gösterdi. Eşik düşürülmedi veya üretim kodu dışlanmadı; eksik ekran durumları için gerçek entegrasyon testleri eklendi. Son GitHub kalite kapısı sonucu PR'da izlenir. Yeni entegrasyonun V2 scanner'ı kontrollü test double'dır; gerçek ClamAV kanıtı Chromium uçtan uca koşusundan ayrıdır. YZ/insan aktif eforu ölçülmedi.

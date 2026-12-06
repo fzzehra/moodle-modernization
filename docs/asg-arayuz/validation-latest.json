@@ -1,0 +1,24 @@
+{
+  "base_main": "011f1f60e28df7fd1b4abbd984d68996565d4c24",
+  "unit": {
+    "total": 124,
+    "executed": 124,
+    "passed": 124,
+    "failed": 0
+  },
+  "integration": {
+    "total": 65,
+    "executed": 65,
+    "passed": 65,
+    "failed": 0
+  },
+  "new_cases": [
+    "Empty/error/populated course screens retain safe titles and role-specific actions",
+    "Mixed file/text submission remains visible to owner/teacher and becomes readonly after confirmation"
+  ],
+  "new_integration_scanner": "existing controlled V2Fixture TestScanner; real ClamAV was separately exercised by25 browser tests",
+  "source_API_and_rules_changed_by_this_PR": false,
+  "initial_sonar_coverage": 73.2,
+  "quality_gate_required": 80,
+  "active_ai_effort": "not measured"
+}

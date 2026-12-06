@@ -6,8 +6,7 @@
 @* GRD-FR-03: değerlendiricinin ders not defteri. Satırlar etkin kayıtlı öğrenciler, sütunlar not kalemleri. *@
 <PageTitle>Not defteri · Moodle</PageTitle>
 <HeadContent><link rel="stylesheet" href="_content/Moodle.Web/grd.css" /></HeadContent>
-<nav class="crs-breadcrumb" aria-label="Not gezinme"><a href="grades">Notlar</a><span>/ Not defteri</span></nav>
-<div class="crs-heading"><div><h1>Not defteri</h1><p>Ders #@CourseId</p></div></div>
+<GrdCourseHeading CourseId="CourseId">Not defteri</GrdCourseHeading>
 <GrdNotice Loading="Loading" Busy="Busy" Error="Error" Success="@Success" OnRetry="RefreshAsync" />
 <noscript><p>Not defteri için JavaScript'i etkinleştirin.</p></noscript>
 
@@ -121,6 +120,7 @@
         if (Error is not null) _cursor = previous;
     }
 
-    private static string EditorHref(int assignmentId, int learnerId, int? attempt) =>
-        $"assignments/{assignmentId}/learners/{learnerId}/grade" + (attempt is > 0 ? $"?attempt={attempt}" : "");
+    // courseId yalnızca puan ekranından not defterine dönüş bağlantısı içindir; yetki sunucuda denetlenir.
+    private string EditorHref(int assignmentId, int learnerId, int? attempt) =>
+        $"assignments/{assignmentId}/learners/{learnerId}/grade?" + (attempt is > 0 ? $"attempt={attempt}&" : "") + $"courseId={CourseId}";
 }

@@ -2,16 +2,20 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using Moodle.Application.Abstractions;
 using Moodle.Application.Courses;
 using Moodle.Domain.Courses;
 
 namespace Moodle.Infrastructure.Courses;
 
-public sealed class CrsService(CrsDbContext db)
+// gate/logger: K1/K3 (docs/ADV-Ortak-Sozlesmeler-v3.md §6). gate null ise (ADV'siz birim testleri) yalnızca CRS ders kilidi alınır.
+public sealed class CrsService(CrsDbContext db, IStudentCapacityGate? gate = null, ILogger<CrsService>? logger = null)
     : ICourseDirectory, ICourseCatalogQuery, IEnrolmentQuery, IAssignmentLearnerQuery
 {
     private readonly CrsQueryCache cache = new();
+    private readonly ILogger log = logger ?? NullLogger<CrsService>.Instance;
 
     private bool BypassCache => db.Database.CurrentTransaction is not null ||
         System.Transactions.Transaction.Current is not null ||
@@ -300,20 +304,47 @@ public sealed class CrsService(CrsDbContext db)
 
         CourseValidation.ValidateEnrolmentDates(enrolment.StartsAt, enrolment.EndsAt);
 
-        if (await db.Enrolments.AnyAsync(
-            x => x.CourseId == enrolment.CourseId &&
-                 x.UserId == enrolment.UserId, ct))
-            throw new CrsConflictException("enrolment_conflict", "Kullanıcı zaten kayıtlı.");
+        // K1/K3: Student kaydı ADV kontenjan protokolüne katılır; yetkili elle kayıt kontenjanı aşabilir, aşım loglanır.
+        return await WithEnrolmentProtocolAsync(enrolment.CourseId, enrolment.Role == CrsCourseEnrolmentCommand.StudentRole, async max =>
+        {
+            if (await db.Enrolments.AnyAsync(
+                x => x.CourseId == enrolment.CourseId &&
+                     x.UserId == enrolment.UserId, ct))
+                throw new CrsConflictException("enrolment_conflict", "Kullanıcı zaten kayıtlı.");
 
-        enrolment.EnrolledBy = enrolledByUserId;
-        enrolment.EnrolledAt = UtcNowAtDatabasePrecision();
-        db.Enrolments.Add(enrolment);
-        await db.SaveChangesAsync(ct);
-        return enrolment;
+            enrolment.EnrolledBy = enrolledByUserId;
+            enrolment.EnrolledAt = UtcNowAtDatabasePrecision();
+            await LogIfOverCapacityAsync(enrolment, wasActiveStudent: false, max, ct);
+            db.Enrolments.Add(enrolment);
+            await db.SaveChangesAsync(ct);
+            return enrolment;
+        }, ct);
+    }
+
+    /// <summary>
+    /// K1 kilit sırası: Student'ı etkileyebilecek yazımda önce ADV kontenjan kilidi (gate, ADV bağlantısı), sonra
+    /// CRS ders kilidi (bu bağlantı). Diğer yazımlar yalnızca CRS ders kilidini alır. CRS kilidi tutarken ADV çağrılmaz.
+    /// </summary>
+    private Task<T> WithEnrolmentProtocolAsync<T>(int courseId, bool affectsStudents, Func<int?, Task<T>> write, CancellationToken ct)
+    {
+        var operations = new CrsCourseOperationRegistry(db);
+        return affectsStudents && gate is not null
+            ? gate.RunAsync(courseId, max => operations.WithCourseLockAsync(courseId, () => write(max), ct), ct)
+            : operations.WithCourseLockAsync(courseId, () => write(null), ct);
+    }
+
+    // Çağıran CRS ders kilidini tutmalıdır; sayım ve ekleme/güncelleme aynı transaction'dadır.
+    private async Task LogIfOverCapacityAsync(CourseEnrolment after, bool wasActiveStudent, int? max, CancellationToken ct)
+    {
+        var now = DateTimeOffset.UtcNow;
+        if (max is null || wasActiveStudent || !CrsCourseEnrolmentCommand.IsActiveStudent(after, now)) return;
+        var others = await CrsCourseEnrolmentCommand.CountActiveStudentsAsync(db, after.CourseId, now, after.UserId, ct);
+        if (others >= max)
+            CrsCourseEnrolmentCommand.LogOverCapacity(log, after.CourseId, after.UserId, after.EnrolledBy, others + 1, max);
     }
 
     // PostgreSQL timestamptz mikrosaniye saklar; yanıttaki değer veritabanındakiyle aynı olsun diye kırpılır.
-    private static DateTimeOffset UtcNowAtDatabasePrecision()
+    internal static DateTimeOffset UtcNowAtDatabasePrecision()
     {
         var now = DateTimeOffset.UtcNow;
         return now.AddTicks(-(now.Ticks % 10));
@@ -347,14 +378,46 @@ public sealed class CrsService(CrsDbContext db)
             CourseValidation.ValidateEnrolmentDates(startsAt, endsAt);
         }
 
-        enrolment.Suspended = suspended;
-        enrolment.Role = role;
-        if (updateDates)
+        var now = DateTimeOffset.UtcNow;
+        var after = new CourseEnrolment
         {
-            enrolment.StartsAt = startsAt;
-            enrolment.EndsAt = endsAt;
+            CourseId = enrolment.CourseId, UserId = enrolment.UserId, Role = role, Suspended = suspended,
+            StartsAt = updateDates ? startsAt : enrolment.StartsAt, EndsAt = updateDates ? endsAt : enrolment.EndsAt,
+        };
+        var noOp = enrolment.Suspended == after.Suspended && enrolment.Role == after.Role
+            && enrolment.StartsAt == after.StartsAt && enrolment.EndsAt == after.EndsAt;
+        // K1/K3: sonucu etkin Student olan her gerçek yazım protokole katılır; önceki durum kilit altında yeniden okunur.
+        // Böylece kilitsiz okumadan sonra eşzamanlı askıya alınan bir kayıt kilitsiz yoldan yeniden etkinleşemez.
+        // Değişmeyen güncelleme (NFR-05: bağlantı açılmaz) ve sonucu etkin Student olmayan güncelleme sayımı artıramaz.
+        if (!noOp && CrsCourseEnrolmentCommand.IsActiveStudent(after, now))
+        {
+            await WithEnrolmentProtocolAsync(enrolment.CourseId, affectsStudents: true, async max =>
+            {
+                await db.Entry(enrolment).ReloadAsync(ct); // Kilit altında güncel satır.
+                if (db.Entry(enrolment).State == EntityState.Detached)
+                    throw new KeyNotFoundException("Kayıt bulunamadı.");
+                var wasActiveStudent = CrsCourseEnrolmentCommand.IsActiveStudent(enrolment, DateTimeOffset.UtcNow);
+                Apply(enrolment);
+                await LogIfOverCapacityAsync(enrolment, wasActiveStudent, max, ct);
+                await db.SaveChangesAsync(ct);
+                return true;
+            }, ct);
+            return;
         }
+
+        Apply(enrolment);
         await db.SaveChangesAsync(ct);
+
+        void Apply(CourseEnrolment target)
+        {
+            target.Suspended = suspended;
+            target.Role = role;
+            if (updateDates)
+            {
+                target.StartsAt = startsAt;
+                target.EndsAt = endsAt;
+            }
+        }
     }
 
     public async Task UnenrolAsync(

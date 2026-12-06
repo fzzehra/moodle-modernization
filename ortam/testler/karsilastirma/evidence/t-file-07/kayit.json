@@ -1,0 +1,565 @@
+{
+  "ortam": {
+    "application_commit": "558a2ff0b6f8bcd0d652b36177fa0bc4fd9edb35",
+    "moodle_commit": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+    "comparison_source_head": "558a2ff0b6f8bcd0d652b36177fa0bc4fd9edb35",
+    "application_source_dirty": false,
+    "date_utc": "2026-12-05T19:04:37+00:00",
+    "isolation": "ceren-file-* only; cold copied source DB; separate dataroot and new persistent file root",
+    "source_data_modified": false,
+    "moodle_debug": 0,
+    "moodle_debugdisplay": 0,
+    "clamav": "ClamAV 1.5.5/28199/Wed Dec  2 06:27:10 2026",
+    "containers": [
+      {
+        "name": "ceren-file-old",
+        "image": "sha256:1db7b6ed013fcb5268095b5e28c410ba9117d38d9b6a324c100c48fcbe69745e",
+        "cpu_nanocpus": 4000000000,
+        "memory_bytes": 2147483648
+      },
+      {
+        "name": "ceren-file-new",
+        "image": "sha256:864c90b170b1ff24c6ccd3cc729341b4db344407c4c0c12263f5b89211531d48",
+        "cpu_nanocpus": 4000000000,
+        "memory_bytes": 2147483648
+      },
+      {
+        "name": "ceren-file-old-db",
+        "image": "sha256:0d938e975177bef9f1f61f3f9dbcf2e0aa0a139568f66d3415ed8892eb97f6ac",
+        "cpu_nanocpus": 2000000000,
+        "memory_bytes": 1073741824
+      },
+      {
+        "name": "ceren-file-new-db",
+        "image": "sha256:0d938e975177bef9f1f61f3f9dbcf2e0aa0a139568f66d3415ed8892eb97f6ac",
+        "cpu_nanocpus": 2000000000,
+        "memory_bytes": 1073741824
+      },
+      {
+        "name": "ceren-file-clam",
+        "image": "sha256:12177441d1b40cef3c47b44c4090d59d4babc4c67bedd5af0fa315e603aa6dd8",
+        "cpu_nanocpus": 0,
+        "memory_bytes": 0
+      }
+    ],
+    "performance_protocol": "50 independent cookie sessions per system for one synthetic account; 1MiB same SHA256; warmup10s + 3x30s; 1s think time; generator2CPU1GiB; systems idle concurrently; same host",
+    "limitations": [
+      "small synthetic fixture",
+      "same-host generator; sampled resource peaks only",
+      "fixed old-then-new order and warm cache",
+      "T-FILE-16 partial-body abort only, 5s post-close observation; not a crash/ambiguous commit test",
+      "CLI fixture/commit/delete/cron steps on Moodle are labelled; they do not claim complete browser form acceptance"
+    ],
+    "supplementary_tests": {
+      "file-integration": {
+        "counters": {
+          "total": "61",
+          "executed": "61",
+          "passed": "61",
+          "failed": "0",
+          "error": "0",
+          "timeout": "0",
+          "aborted": "0",
+          "inconclusive": "0",
+          "passedButRunAborted": "0",
+          "notRunnable": "0",
+          "notExecuted": "0",
+          "disconnected": "0",
+          "warning": "0",
+          "completed": "0",
+          "inProgress": "0",
+          "pending": "0"
+        },
+        "sha256": "e7c08e17e08eed6be3d2b223aab267a9786f4cd08feb7981d11bf9a881cb4f26",
+        "local_ignored_path": "coverage/wbs5-file-private/file-integration.trx"
+      },
+      "file-unit": {
+        "counters": {
+          "total": "78",
+          "executed": "78",
+          "passed": "78",
+          "failed": "0",
+          "error": "0",
+          "timeout": "0",
+          "aborted": "0",
+          "inconclusive": "0",
+          "passedButRunAborted": "0",
+          "notRunnable": "0",
+          "notExecuted": "0",
+          "disconnected": "0",
+          "warning": "0",
+          "completed": "0",
+          "inProgress": "0",
+          "pending": "0"
+        },
+        "sha256": "3ed9145c219feaa4d74e5df1805c3764918f046f9d72e396eb2e6f4bff477aa3",
+        "local_ignored_path": "coverage/wbs5-file-private/file-unit.trx"
+      }
+    }
+  },
+  "senaryolar": [
+    {
+      "kimlik": "T-FILE-07",
+      "gereksinim": "FILE-FR-06;FILE-BR-13/14;FILE-BUG-03",
+      "sınıf": "K",
+      "başlangıç": "Aynı içerikli iki kalıcı dosya; kontrollü temizlik",
+      "beklenen": "Bir referans silinince diğeri okunur; son referans ve fiziksel yaşam döngüsü doğrulanır",
+      "moodle": [
+        {
+          "senaryo": "T-FILE-07",
+          "sistem": "moodle",
+          "tür": "okuma",
+          "kullanıcı": "ogrenci1",
+          "işlem": "isolated FILE scenario",
+          "http": 200,
+          "yönlendirme": null,
+          "son_http": null,
+          "son_url": null,
+          "mesaj": "second_upload:True; dedup:True; remaining_content:True; trash_transition:True; physical_purged:True",
+          "hata_kodu": null,
+          "önce": null,
+          "sonra": {
+            "clean_upload": {
+              "http": 200,
+              "ok": true
+            },
+            "before": {
+              "files": [
+                {
+                  "id": "158",
+                  "component": "user",
+                  "filearea": "private",
+                  "itemid": "0",
+                  "filepath": "/",
+                  "filename": "proof.txt",
+                  "filesize": "34",
+                  "contenthash": "e4be48b6066dd0f19184ec474680a56bacf639d0",
+                  "timecreated": "1796497471",
+                  "timemodified": "1796497472"
+                },
+                {
+                  "id": "160",
+                  "component": "user",
+                  "filearea": "private",
+                  "itemid": "0",
+                  "filepath": "/",
+                  "filename": "other.txt",
+                  "filesize": "34",
+                  "contenthash": "e4be48b6066dd0f19184ec474680a56bacf639d0",
+                  "timecreated": "1796497472",
+                  "timemodified": "1796497472"
+                }
+              ],
+              "quota": 68,
+              "disk": {
+                "filedir/warning.txt": {
+                  "bytes": 168,
+                  "sha256": "113997dc3478becca5443f3bb788821c891cd8081dfecb98b129415919ab694d"
+                },
+                "filedir/5f/8e/5f8e911d0da441e36f47c5c46f4393269211ca56": {
+                  "bytes": 1085,
+                  "sha256": "46e1f8f17d2330e136f2294f44a4ab9d22b63a38d574cd1b9e93d483a0df3e04"
+                },
+                "filedir/1b/7a/1b7a98807a781c03ee96add6edf22e947b4014f6": {
+                  "bytes": 32,
+                  "sha256": "5062ce2777ebef3c73e91a87b403d28dd3a00b51e5c0b73c780893436c4b1b7c"
+                },
+                "filedir/0c/51/0c5190a24c3943966541401c883eacaa20ca20cb": {
+                  "bytes": 1039,
+                  "sha256": "99589f4e7f03327aa67b9d41f6fa848b7f95f62994453d6699053e7a14cc83aa"
+                },
+                "filedir/8c/96/8c96a486d5801e0f4ab8c411f561f1c687e1f865": {
+                  "bytes": 861,
+                  "sha256": "14d9afb47c21345ffe243a309fa86b98f34f46d1e77555e7c0f0b7f41742e215"
+                },
+                "filedir/75/c1/75c101cb8cb34ea573cd25ac38f8157b1de901b8": {
+                  "bytes": 966,
+                  "sha256": "f139a49b5851074276aecafac8a0da521f02b4e97db3db3d2fa172803d81c634"
+                },
+                "filedir/e4/be/e4be48b6066dd0f19184ec474680a56bacf639d0": {
+                  "bytes": 34,
+                  "sha256": "f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c"
+                },
+                "filedir/da/39/da39a3ee5e6b4b0d3255bfef95601890afd80709": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "trashdir/e4/be/e4be48b6066dd0f19184ec474680a56bacf639d0": {
+                  "bytes": 34,
+                  "sha256": "f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c"
+                },
+                "trashdir/86/56/8656ce73f7e53856f63d8f7a0e0ff48e32ec9c4f": {
+                  "bytes": 1048576,
+                  "sha256": "83c95b6a488b10ce5ef7efbe2012fe875b5464188af39ba1b52216625040ca8e"
+                },
+                "upload_temp_snapshot": {
+                  "sha256_lines": [],
+                  "inspection_returncode": 0
+                }
+              }
+            },
+            "first_delete": {
+              "deleted": true,
+              "filedir": true,
+              "trash": true
+            },
+            "remaining": {
+              "http": 200,
+              "bytes": 34,
+              "sha256": "f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c",
+              "redirect": false,
+              "matches": true
+            },
+            "last_delete": {
+              "deleted": true,
+              "filedir": false,
+              "trash": true
+            },
+            "after_last_delete": {
+              "files": [],
+              "quota": 0,
+              "disk": {
+                "filedir/warning.txt": {
+                  "bytes": 168,
+                  "sha256": "113997dc3478becca5443f3bb788821c891cd8081dfecb98b129415919ab694d"
+                },
+                "filedir/5f/8e/5f8e911d0da441e36f47c5c46f4393269211ca56": {
+                  "bytes": 1085,
+                  "sha256": "46e1f8f17d2330e136f2294f44a4ab9d22b63a38d574cd1b9e93d483a0df3e04"
+                },
+                "filedir/1b/7a/1b7a98807a781c03ee96add6edf22e947b4014f6": {
+                  "bytes": 32,
+                  "sha256": "5062ce2777ebef3c73e91a87b403d28dd3a00b51e5c0b73c780893436c4b1b7c"
+                },
+                "filedir/0c/51/0c5190a24c3943966541401c883eacaa20ca20cb": {
+                  "bytes": 1039,
+                  "sha256": "99589f4e7f03327aa67b9d41f6fa848b7f95f62994453d6699053e7a14cc83aa"
+                },
+                "filedir/8c/96/8c96a486d5801e0f4ab8c411f561f1c687e1f865": {
+                  "bytes": 861,
+                  "sha256": "14d9afb47c21345ffe243a309fa86b98f34f46d1e77555e7c0f0b7f41742e215"
+                },
+                "filedir/75/c1/75c101cb8cb34ea573cd25ac38f8157b1de901b8": {
+                  "bytes": 966,
+                  "sha256": "f139a49b5851074276aecafac8a0da521f02b4e97db3db3d2fa172803d81c634"
+                },
+                "filedir/da/39/da39a3ee5e6b4b0d3255bfef95601890afd80709": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "trashdir/e4/be/e4be48b6066dd0f19184ec474680a56bacf639d0": {
+                  "bytes": 34,
+                  "sha256": "f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c"
+                },
+                "trashdir/86/56/8656ce73f7e53856f63d8f7a0e0ff48e32ec9c4f": {
+                  "bytes": 1048576,
+                  "sha256": "83c95b6a488b10ce5ef7efbe2012fe875b5464188af39ba1b52216625040ca8e"
+                },
+                "upload_temp_snapshot": {
+                  "sha256_lines": [],
+                  "inspection_returncode": 0
+                }
+              }
+            },
+            "physical_last_delete": {
+              "deleted": true,
+              "filedir": false,
+              "trash": true
+            },
+            "after_cleanup": {
+              "files": [],
+              "quota": 0,
+              "disk": {
+                "filedir/warning.txt": {
+                  "bytes": 168,
+                  "sha256": "113997dc3478becca5443f3bb788821c891cd8081dfecb98b129415919ab694d"
+                },
+                "filedir/5f/8e/5f8e911d0da441e36f47c5c46f4393269211ca56": {
+                  "bytes": 1085,
+                  "sha256": "46e1f8f17d2330e136f2294f44a4ab9d22b63a38d574cd1b9e93d483a0df3e04"
+                },
+                "filedir/1b/7a/1b7a98807a781c03ee96add6edf22e947b4014f6": {
+                  "bytes": 32,
+                  "sha256": "5062ce2777ebef3c73e91a87b403d28dd3a00b51e5c0b73c780893436c4b1b7c"
+                },
+                "filedir/0c/51/0c5190a24c3943966541401c883eacaa20ca20cb": {
+                  "bytes": 1039,
+                  "sha256": "99589f4e7f03327aa67b9d41f6fa848b7f95f62994453d6699053e7a14cc83aa"
+                },
+                "filedir/8c/96/8c96a486d5801e0f4ab8c411f561f1c687e1f865": {
+                  "bytes": 861,
+                  "sha256": "14d9afb47c21345ffe243a309fa86b98f34f46d1e77555e7c0f0b7f41742e215"
+                },
+                "filedir/75/c1/75c101cb8cb34ea573cd25ac38f8157b1de901b8": {
+                  "bytes": 966,
+                  "sha256": "f139a49b5851074276aecafac8a0da521f02b4e97db3db3d2fa172803d81c634"
+                },
+                "filedir/da/39/da39a3ee5e6b4b0d3255bfef95601890afd80709": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "upload_temp_snapshot": {
+                  "sha256_lines": [],
+                  "inspection_returncode": 0
+                }
+              }
+            },
+            "checks": {
+              "second_upload": true,
+              "dedup": true,
+              "remaining_content": true,
+              "trash_transition": true,
+              "physical_purged": true
+            }
+          },
+          "değişmedi": null,
+          "korunan_içerik_döndü": null,
+          "yığın_izi": null,
+          "zaman_utc": "2026-12-05T19:04:35+00:00"
+        }
+      ],
+      "yeni": [
+        {
+          "senaryo": "T-FILE-07",
+          "sistem": "yeni",
+          "tür": "okuma",
+          "kullanıcı": "ogrenci1",
+          "işlem": "isolated FILE scenario",
+          "http": 201,
+          "yönlendirme": null,
+          "son_http": null,
+          "son_url": null,
+          "mesaj": "second_upload:True; dedup:True; remaining_content:True; fresh_trash_preserved:True; last_reference_purged:True; physical_purged:True",
+          "hata_kodu": null,
+          "önce": null,
+          "sonra": {
+            "clean_upload": {
+              "http": 201,
+              "ok": true
+            },
+            "before": {
+              "files": [
+                {
+                  "id": 1,
+                  "name": "proof.txt",
+                  "size": 34,
+                  "hash": "f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c",
+                  "area": "private",
+                  "item": 0,
+                  "deleted": null
+                },
+                {
+                  "id": 2,
+                  "name": "other.txt",
+                  "size": 34,
+                  "hash": "f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c",
+                  "area": "private",
+                  "item": 0,
+                  "deleted": null
+                }
+              ],
+              "blobs": 1,
+              "disk": {
+                "d4/0c/d40cca41df7f532feb8dc381b6e1749a11b0a7432e61bcccd977b2299b882a56": {
+                  "bytes": 609,
+                  "sha256": "d40cca41df7f532feb8dc381b6e1749a11b0a7432e61bcccd977b2299b882a56"
+                },
+                "8f/99/8f990ba0b577b51cf009ea049368c16bbda1b21e1b93be07a824758bb253c39b": {
+                  "bytes": 1048576,
+                  "sha256": "8f990ba0b577b51cf009ea049368c16bbda1b21e1b93be07a824758bb253c39b"
+                },
+                "f5/e9/f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c": {
+                  "bytes": 34,
+                  "sha256": "f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c"
+                },
+                "56/5f/565f868bfcd92464c97462f9d25b6820ba92712256b03730fd8186f0f02215ce": {
+                  "bytes": 614400,
+                  "sha256": "565f868bfcd92464c97462f9d25b6820ba92712256b03730fd8186f0f02215ce"
+                },
+                "83/c9/83c95b6a488b10ce5ef7efbe2012fe875b5464188af39ba1b52216625040ca8e": {
+                  "bytes": 1048576,
+                  "sha256": "83c95b6a488b10ce5ef7efbe2012fe875b5464188af39ba1b52216625040ca8e"
+                },
+                "e5/0c/e50cd2ea5b2a2d21c9a634a3a419125ca15b892a591670ae42fe1fbe7a3cf03a": {
+                  "bytes": 234428,
+                  "sha256": "e50cd2ea5b2a2d21c9a634a3a419125ca15b892a591670ae42fe1fbe7a3cf03a"
+                },
+                "upload_temp_snapshot": {
+                  "sha256_lines": [],
+                  "inspection_returncode": 0
+                }
+              }
+            },
+            "first_delete": {
+              "http": 204
+            },
+            "remaining": {
+              "http": 200,
+              "bytes": 34,
+              "sha256": "f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c",
+              "redirect": false,
+              "matches": true
+            },
+            "last_delete": {
+              "http": 204
+            },
+            "after_last_delete": {
+              "files": [
+                {
+                  "id": 1,
+                  "name": "proof.txt",
+                  "size": 34,
+                  "hash": "f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c",
+                  "area": "private",
+                  "item": 0,
+                  "deleted": "2026-12-05T19:04:36.092154+00:00"
+                },
+                {
+                  "id": 2,
+                  "name": "other.txt",
+                  "size": 34,
+                  "hash": "f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c",
+                  "area": "private",
+                  "item": 0,
+                  "deleted": "2026-12-05T19:04:36.103735+00:00"
+                }
+              ],
+              "blobs": 1,
+              "disk": {
+                "d4/0c/d40cca41df7f532feb8dc381b6e1749a11b0a7432e61bcccd977b2299b882a56": {
+                  "bytes": 609,
+                  "sha256": "d40cca41df7f532feb8dc381b6e1749a11b0a7432e61bcccd977b2299b882a56"
+                },
+                "8f/99/8f990ba0b577b51cf009ea049368c16bbda1b21e1b93be07a824758bb253c39b": {
+                  "bytes": 1048576,
+                  "sha256": "8f990ba0b577b51cf009ea049368c16bbda1b21e1b93be07a824758bb253c39b"
+                },
+                "f5/e9/f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c": {
+                  "bytes": 34,
+                  "sha256": "f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c"
+                },
+                "56/5f/565f868bfcd92464c97462f9d25b6820ba92712256b03730fd8186f0f02215ce": {
+                  "bytes": 614400,
+                  "sha256": "565f868bfcd92464c97462f9d25b6820ba92712256b03730fd8186f0f02215ce"
+                },
+                "83/c9/83c95b6a488b10ce5ef7efbe2012fe875b5464188af39ba1b52216625040ca8e": {
+                  "bytes": 1048576,
+                  "sha256": "83c95b6a488b10ce5ef7efbe2012fe875b5464188af39ba1b52216625040ca8e"
+                },
+                "e5/0c/e50cd2ea5b2a2d21c9a634a3a419125ca15b892a591670ae42fe1fbe7a3cf03a": {
+                  "bytes": 234428,
+                  "sha256": "e50cd2ea5b2a2d21c9a634a3a419125ca15b892a591670ae42fe1fbe7a3cf03a"
+                },
+                "upload_temp_snapshot": {
+                  "sha256_lines": [],
+                  "inspection_returncode": 0
+                }
+              }
+            },
+            "immediate_maintenance_http": 202,
+            "before_retention_expiry": {
+              "files": [
+                {
+                  "id": 1,
+                  "name": "proof.txt",
+                  "size": 34,
+                  "hash": "f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c",
+                  "area": "private",
+                  "item": 0,
+                  "deleted": "2026-12-05T19:04:36.092154+00:00"
+                },
+                {
+                  "id": 2,
+                  "name": "other.txt",
+                  "size": 34,
+                  "hash": "f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c",
+                  "area": "private",
+                  "item": 0,
+                  "deleted": "2026-12-05T19:04:36.103735+00:00"
+                }
+              ],
+              "blobs": 1,
+              "disk": {
+                "d4/0c/d40cca41df7f532feb8dc381b6e1749a11b0a7432e61bcccd977b2299b882a56": {
+                  "bytes": 609,
+                  "sha256": "d40cca41df7f532feb8dc381b6e1749a11b0a7432e61bcccd977b2299b882a56"
+                },
+                "8f/99/8f990ba0b577b51cf009ea049368c16bbda1b21e1b93be07a824758bb253c39b": {
+                  "bytes": 1048576,
+                  "sha256": "8f990ba0b577b51cf009ea049368c16bbda1b21e1b93be07a824758bb253c39b"
+                },
+                "f5/e9/f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c": {
+                  "bytes": 34,
+                  "sha256": "f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c"
+                },
+                "56/5f/565f868bfcd92464c97462f9d25b6820ba92712256b03730fd8186f0f02215ce": {
+                  "bytes": 614400,
+                  "sha256": "565f868bfcd92464c97462f9d25b6820ba92712256b03730fd8186f0f02215ce"
+                },
+                "83/c9/83c95b6a488b10ce5ef7efbe2012fe875b5464188af39ba1b52216625040ca8e": {
+                  "bytes": 1048576,
+                  "sha256": "83c95b6a488b10ce5ef7efbe2012fe875b5464188af39ba1b52216625040ca8e"
+                },
+                "e5/0c/e50cd2ea5b2a2d21c9a634a3a419125ca15b892a591670ae42fe1fbe7a3cf03a": {
+                  "bytes": 234428,
+                  "sha256": "e50cd2ea5b2a2d21c9a634a3a419125ca15b892a591670ae42fe1fbe7a3cf03a"
+                },
+                "upload_temp_snapshot": {
+                  "sha256_lines": [],
+                  "inspection_returncode": 0
+                }
+              }
+            },
+            "maintenance_http": 202,
+            "after_maintenance": {
+              "files": [],
+              "blobs": 0,
+              "disk": {
+                "d4/0c/d40cca41df7f532feb8dc381b6e1749a11b0a7432e61bcccd977b2299b882a56": {
+                  "bytes": 609,
+                  "sha256": "d40cca41df7f532feb8dc381b6e1749a11b0a7432e61bcccd977b2299b882a56"
+                },
+                "8f/99/8f990ba0b577b51cf009ea049368c16bbda1b21e1b93be07a824758bb253c39b": {
+                  "bytes": 1048576,
+                  "sha256": "8f990ba0b577b51cf009ea049368c16bbda1b21e1b93be07a824758bb253c39b"
+                },
+                "56/5f/565f868bfcd92464c97462f9d25b6820ba92712256b03730fd8186f0f02215ce": {
+                  "bytes": 614400,
+                  "sha256": "565f868bfcd92464c97462f9d25b6820ba92712256b03730fd8186f0f02215ce"
+                },
+                "83/c9/83c95b6a488b10ce5ef7efbe2012fe875b5464188af39ba1b52216625040ca8e": {
+                  "bytes": 1048576,
+                  "sha256": "83c95b6a488b10ce5ef7efbe2012fe875b5464188af39ba1b52216625040ca8e"
+                },
+                "e5/0c/e50cd2ea5b2a2d21c9a634a3a419125ca15b892a591670ae42fe1fbe7a3cf03a": {
+                  "bytes": 234428,
+                  "sha256": "e50cd2ea5b2a2d21c9a634a3a419125ca15b892a591670ae42fe1fbe7a3cf03a"
+                },
+                "upload_temp_snapshot": {
+                  "sha256_lines": [],
+                  "inspection_returncode": 0
+                }
+              }
+            },
+            "checks": {
+              "second_upload": true,
+              "dedup": true,
+              "remaining_content": true,
+              "fresh_trash_preserved": true,
+              "last_reference_purged": true,
+              "physical_purged": true
+            }
+          },
+          "değişmedi": null,
+          "korunan_içerik_döndü": null,
+          "yığın_izi": null,
+          "zaman_utc": "2026-12-05T19:04:37+00:00"
+        }
+      ],
+      "notlar": [],
+      "durum": "Aynı",
+      "açıklama": "Shared-content/last-reference lifecycle checked; old immediate trash purge and new retention differ by design",
+      "beklenen_durum": "Aynı"
+    }
+  ]
+}

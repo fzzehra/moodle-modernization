@@ -9,28 +9,50 @@ sayıda teslim eden ve etmeyen öğrenciyi ayırt ediyor mu. Okuma senaryosudur;
 """
 from __future__ import annotations
 
+import datetime
 import re
 
-from karsilastirma import AYNI, BEKLIYOR, FARK, Baglam, Bekliyor, Gozlem, Senaryo, etiketsiz
+from karsilastirma import AYNI, BEKLIYOR, FARK, Baglam, Bekliyor, Gozlem, Senaryo, moodle_sql
 
 KIMLIK = 'T-ASG-03'
+MOODLE_DERS_ID = 2  # SENG101; T-AUTH-02/T-GRD-03 ile aynı.
 MOODLE_ODEV_CMID = 1  # "SENG101 Ödev 1"; T-ASG-02 ile aynı, m_course_modules sorgusuyla doğrulandı.
 KISA_AD = 'SENG101'
 ODEV_ADI = 'SENG101 Ödev 1'
-_OGRENCI_ADI = re.compile(r'Öğrenci (\d+)\b')
+# Her tablo satırı mod_assign_grading-<kimlik>_r<satır>_c<sütun> kalıbıyla işaretlenir (Moodle 5.3.1
+# gradingtable şablonu); bu, adı ve durumu YALNIZCA o satırın içinde arayarak bir öğrencinin durumunun
+# bir sonraki öğrenciye sızmasını (önceki sürümdeki 1500 karakterlik pencere hatası) önler.
+_SATIR = re.compile(r'<tr[^>]*id="mod_assign_grading-[\w-]*_r\d+[^"]*"[^>]*>(.*?)</tr>', re.S)
+_OGRENCI_ADI = re.compile(r'Öğrenci (\d+)')
 _MOODLE_DURUM = re.compile(r'Submitted for grading|No submission')
 
 
 def moodle_durumlari(govde: str) -> dict[int, str]:
-    """Her "Öğrenci N" satırının en yakın takip eden durum dizgisi (tablo sırası korunur)."""
+    """Her tablo satırındaki öğrenci numarası → durum metni (tanınmayan durumlar da `satır metni (ilk 40
+    karakter)` olarak kaydedilir, sessizce atılmaz)."""
     sonuc: dict[int, str] = {}
-    for m in _OGRENCI_ADI.finditer(govde):
-        n = int(m.group(1))
-        pencere = govde[m.end():m.end() + 1500]
-        durum = _MOODLE_DURUM.search(pencere)
-        if durum:
-            sonuc[n] = durum.group(0)
+    for satir in _SATIR.finditer(govde):
+        icerik = satir.group(1)
+        ad = _OGRENCI_ADI.search(icerik)
+        if not ad:
+            continue
+        durum = _MOODLE_DURUM.search(icerik)
+        sonuc[int(ad.group(1))] = durum.group(0) if durum else f'bilinmeyen: {icerik[:40]!r}'
     return sonuc
+
+
+def _aktif_ogrenci_sayisi_moodle(ders_id: int) -> int:
+    """Course-context'te askıya alınmamış, etkin 'student' rol atamalı kayıt sayısı (yeni sistemdeki
+    `_aktif_ogrenci_sayisi`'nin Moodle karşılığı; aynı bağımsız doğrulama ilkesi)."""
+    satir = moodle_sql(f'''
+        SELECT count(*) FROM m_user_enrolments ue
+        JOIN m_enrol e ON e.id = ue.enrolid
+        JOIN m_context ctx ON ctx.instanceid = e.courseid AND ctx.contextlevel = 50
+        JOIN m_role_assignments ra ON ra.userid = ue.userid AND ra.contextid = ctx.id
+        JOIN m_role r ON r.id = ra.roleid AND r.shortname = 'student'
+        WHERE e.courseid = {ders_id} AND ue.status = 0 AND e.status = 0
+    ''')[0]
+    return int(satir)
 
 
 def eski(baglam: Baglam) -> list[Gozlem]:
@@ -42,13 +64,16 @@ def eski(baglam: Baglam) -> list[Gozlem]:
     durumlar = moodle_durumlari(yanit.govde)
     if not durumlar:
         raise Bekliyor('Moodle değerlendirme tablosunda öğrenci satırı bulunamadı')
+    beklenen_sayi = _aktif_ogrenci_sayisi_moodle(MOODLE_DERS_ID)
     teslim = sum(1 for d in durumlar.values() if d == 'Submitted for grading')
     teslimsiz = sum(1 for d in durumlar.values() if d == 'No submission')
+    diger = len(durumlar) - teslim - teslimsiz
     return [Gozlem(
         KIMLIK, 'moodle', 'okuma', 'ogretmen1', f'GET {yol}', http=yanit.kod, son_http=yanit.kod, son_url=yol,
-        mesaj=f'{len(durumlar)} öğrenci satırı: {teslim} teslim etti, {teslimsiz} teslim etmedi',
-        sonra={'toplam': len(durumlar), 'teslim': teslim, 'teslimsiz': teslimsiz,
-               'diğer_durum': len(durumlar) - teslim - teslimsiz},
+        mesaj=f'{len(durumlar)} öğrenci satırı ({beklenen_sayi} aktif öğrenci kaydı): {teslim} teslim etti, '
+              f'{teslimsiz} teslim etmedi, {diger} diğer',
+        sonra={'toplam': len(durumlar), 'beklenen_toplam': beklenen_sayi, 'teslim': teslim,
+               'teslimsiz': teslimsiz, 'diğer_durum': diger},
         korunan_içerik_döndü=True)]
 
 
@@ -66,11 +91,25 @@ def _ders_ve_odev(ogretmen) -> tuple[int, int]:
     return ders_id, odev_id
 
 
+def _tarih(deger: str | None) -> datetime.datetime | None:
+    return datetime.datetime.fromisoformat(deger.replace('Z', '+00:00')) if deger else None
+
+
 def _aktif_ogrenci_sayisi(ogretmen, ders_id: int) -> int:
+    """Yalnızca askıya alınmamış VE kayıt tarih aralığı içindeki Student kayıtları (bkz. T-GRD-03
+    `etkin_kayitlar`'daki aynı ilke: askıya alınmamış olmak tek başına "etkin" için yetmez)."""
     kayitlar = ogretmen.istek('GET', f'/api/v1/courses/{ders_id}/enrolments').json()
     if not isinstance(kayitlar, list):
         raise Bekliyor('Yeni sistem kayıt listesi okunamadı')
-    return sum(1 for k in kayitlar if k.get('role') == 'Student' and not k.get('suspended'))
+    simdi = datetime.datetime.now(datetime.timezone.utc)
+    sayi = 0
+    for k in kayitlar:
+        if k.get('role') != 'Student' or k.get('suspended'):
+            continue
+        bas, bit = _tarih(k.get('startsAt')), _tarih(k.get('endsAt'))
+        if (bas is None or bas <= simdi) and (bit is None or simdi < bit):
+            sayi += 1
+    return sayi
 
 
 def yeni(baglam: Baglam) -> list[Gozlem]:
@@ -108,8 +147,9 @@ def karar(eski_g: list[Gozlem], yeni_g: list[Gozlem]) -> tuple[str, str]:
     if len(eski_g) != 1 or len(yeni_g) != 1:
         return BEKLIYOR, 'Bir sistemde okuma kaydı yok.'
     e, y = eski_g[0].sonra, yeni_g[0].sonra
-    if e['diğer_durum']:
-        return FARK, 'Moodle değerlendirme tablosunda "Submitted for grading"/"No submission" dışında durum bulundu.'
+    if e['diğer_durum'] or e['toplam'] != e['beklenen_toplam']:
+        return FARK, ('Moodle değerlendirme tablosunda "Submitted for grading"/"No submission" dışında durum '
+                      'bulundu veya satır sayısı aktif öğrenci kaydı sayısından farklı.')
     if y['diğer_durum'] or y['yinelenen'] or y['toplam'] != y['beklenen_toplam']:
         return FARK, ('Yeni sistem listesi beklenmeyen durum, yinelenen öğrenci veya aktif kayıt sayısından '
                       'farklı bir toplam döndürdü.')

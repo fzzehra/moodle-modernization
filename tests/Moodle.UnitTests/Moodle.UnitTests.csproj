@@ -28,6 +28,7 @@
     <ProjectReference Include="..\..\src\Moodle.Infrastructure\Moodle.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\Moodle.Api\Moodle.Api.csproj" />
     <ProjectReference Include="..\..\src\Moodle.Web\Moodle.Web.csproj" />
+    <ProjectReference Include="..\..\src\Moodle.Migration\Moodle.Migration.csproj" />
   </ItemGroup>
 
 </Project>

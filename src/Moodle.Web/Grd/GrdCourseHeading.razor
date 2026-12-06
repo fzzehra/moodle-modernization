@@ -1,0 +1,57 @@
+@using Moodle.Web.Crs
+@implements IDisposable
+@inject CrsApiClient Courses
+
+@* GRD rapor sayfalarının ortak başlığı. h1 sayfa adıdır; ders adı alt başlıkta ve gezinme yolunda gösterilir.
+   Ders adı CRS'nin mevcut HTTP ucundan (GET courses/{id}) en fazla bir kez, notlardan bağımsız alınır.
+   Alınamazsa (yetki, ağ, AUTH) sessizce "Ders #id" gösterilir; not verisi ve hataları GRD ucundan gelir. *@
+<nav class="crs-breadcrumb" aria-label="Not gezinme">
+    <a href="grades">Notlar</a>
+    @if (_course is not null)
+    {
+        <span>/</span><a href="@($"courses/{CourseId}")" data-testid="course-link">@_course.ShortName</a>
+    }
+    <span>/ @ChildContent</span>
+</nav>
+<div class="crs-heading"><div><h1>@ChildContent</h1><p data-testid="course-label">@Label</p></div></div>
+
+@code {
+    [Parameter, EditorRequired] public int CourseId { get; set; }
+    /// <summary>Sayfa adı. Düz metin olarak verilir; literal içerik olduğu için ön render çıktısı sayfadaki gibi kalır.</summary>
+    [Parameter, EditorRequired] public RenderFragment? ChildContent { get; set; }
+
+    private readonly CancellationTokenSource _lifetime = new();
+    private int? _loadedFor;
+    private CrsCourse? _course;
+    private bool _disposed;
+
+    private string Label => _course is null ? $"Ders #{CourseId}" : $"{_course.FullName} ({_course.ShortName})";
+
+    protected override void OnParametersSet()
+    {
+        if (_course is not null && _course.Id != CourseId) _course = null;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_loadedFor == CourseId || CourseId <= 0 || _disposed) return;
+        var id = CourseId;
+        _loadedFor = id;
+        try
+        {
+            var course = await Courses.CourseAsync(id, _lifetime.Token);
+            if (_disposed || CourseId != id || course.Id != id) return;
+            _course = course;
+            StateHasChanged();
+        }
+        catch (CrsApiException) { }
+        catch (OperationCanceledException) { }
+    }
+
+    public void Dispose()
+    {
+        _disposed = true;
+        _lifetime.Cancel();
+        _lifetime.Dispose();
+    }
+}

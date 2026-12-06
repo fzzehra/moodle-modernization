@@ -3,40 +3,42 @@
 @using Microsoft.AspNetCore.Components.Forms
 @using Moodle.Web.Assignments
 @inject AsgClient Api
-<h1>Ödev teslimi</h1>
-<p><a href="@($"/assignments/{Id}")">Ödeve dön</a></p>
-@if (error is not null) { <p role="alert">@error</p> }
+<section class="asg-page" aria-labelledby="asg-page-title">
+<h1 id="asg-page-title">Ödev teslimi</h1>
+<nav class="crs-breadcrumb" aria-label="Teslim gezinmesi"><a href="@($"/assignments/{Id}")">Ödeve dön</a></nav>
+@if (error is not null) { <p class="crs-notice crs-error" role="alert">@error</p> }
 @if (conflict) { <p>Yazdığınız metin ve yüklediğiniz dosya taslağı aşağıda korunuyor. Kopyaladıktan sonra <a href="@($"/assignments/{Id}/submit")">güncel sürümü yükleyin</a>.</p> }
-@if (unavailableReason is not null) { <p role="status">@unavailableReason</p> }
-@if (message is not null) { <p role="status">@message</p> }
-@if (allowed && requiresConfirmation && status == "submitted") { <p>Gönderildi. Teslim düzenlemeye kapalı.</p><pre style="white-space: pre-wrap">@Form?.Text</pre> }
+@if (unavailableReason is not null) { <p class="crs-notice" role="status">@unavailableReason</p> }
+@if (message is not null) { <p class="crs-notice" role="status">@message</p> }
+@if (allowed && requiresConfirmation && status == "submitted") { <p>Gönderildi. Teslim düzenlemeye kapalı.</p><pre class="asg-content">@Form?.Text</pre> }
 @if (allowed && (!requiresConfirmation || status != "submitted"))
 {
     <p>Durum: @Labels.Status(status)</p>
-    <EditForm Model="Form" OnValidSubmit="Save" FormName="saveSubmission">
+    <EditForm class="crs-panel asg-form" Model="Form" OnValidSubmit="Save" FormName="saveSubmission">
         <DataAnnotationsValidator /><ValidationSummary />
         <InputNumber @bind-Value="Form!.Version" type="hidden" />
         @if (textEnabled) { <p><label>Teslim metni <InputTextArea @bind-Value="Form!.Text" /></label></p> }
         @if (fileEnabled) {
-            <section data-asg-upload>
+            <section class="asg-upload" aria-labelledby="asg-upload-title" data-asg-upload>
+                <h2 id="asg-upload-title">Teslim dosyaları</h2>
                                 <p>Dosyalar virüs taramasından sonra taslağa eklenir.</p>
                 @if(limits is not null) { <p>@string.Join(", ",limits.Extensions); en çok @limits.MaxFiles dosya, dosya başına @limits.MaxFileBytes bayt, toplam @limits.MaxAreaBytes bayt.</p> }
                 <input type="hidden" name="Form.FileDraftId" value="@Form!.FileDraftId" data-draft-id />
                 <label>Teslim dosyaları <input type="file" multiple disabled="@(!canSave)" data-file-input /></label>
                 <button type="button" data-upload-files disabled="@(!canSave)">Dosyaları yükle ve tara</button>
-                <p role="status" data-upload-status></p><ul data-draft-files>@if(draftFiles is not null) { @foreach(var file in draftFiles.Files) { <li>@file.Name (@file.SizeBytes bayt)</li> } }</ul>
+                <p role="status" aria-live="polite" data-upload-status></p><ul data-draft-files>@if(draftFiles is not null) { @foreach(var file in draftFiles.Files) { <li>@file.Name (@file.SizeBytes bayt)</li> } }</ul>
                 <p>Yükledikten sonra Kaydet'e basın. Yeni dosya taslağı mevcut teslim dosyalarının yerini alır.</p>
             </section>
         }
-        <button type="submit" disabled="@(!canSave)">Kaydet</button>
+        <button class="crs-primary" type="submit" disabled="@(!canSave)">Kaydet</button>
     </EditForm>
     @if (requiresConfirmation && status == "draft")
     {
-        <EditForm Model="Confirmation" OnValidSubmit="Submit" FormName="confirmSubmission">
+        <EditForm class="crs-panel asg-form" Model="Confirmation" OnValidSubmit="Submit" FormName="confirmSubmission">
             <DataAnnotationsValidator /><ValidationSummary />
             <InputNumber @bind-Value="Confirmation!.Version" type="hidden" />
             <label><InputCheckbox @bind-Value="Confirmation!.Confirmed" /> Teslimi göndermek istiyorum; gönderdikten sonra düzenleyemem.</label>
-            <button type="submit" disabled="@(!canSend)">Teslimi gönder</button>
+            <button class="crs-primary" type="submit" disabled="@(!canSend)">Teslimi gönder</button>
         </EditForm>
     }
 }
@@ -44,6 +46,7 @@
     <h2>Kayıtlı dosyalar</h2>
     <ul>@foreach(var file in savedFiles.Files) { <li><a href="@($"/api/v1/files/{file.FileId}/content?download=true")">@file.Name</a> (@file.SizeBytes bayt)</li> }</ul>
 }
+</section>
 @code {
     [Parameter] public int Id { get; set; }
     [SupplyParameterFromForm(FormName = "saveSubmission")] public TextForm? Form { get; set; }

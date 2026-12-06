@@ -1,0 +1,43 @@
+{
+  "before_application": "6c52f23",
+  "after_base_main": "d8190fc",
+  "viewports": [
+    375,
+    1280
+  ],
+  "screenshots": {
+    "evidence/after-create-1280.png": "0c67b3a3b3dbe5d2b173659c2cdadd7ec874ee8ba1cd6e46533da6a487a1f83a",
+    "evidence/before-student-assignment-1280.png": "f3f486c8c9dfb9cb208ed2e93e0fc6b7ed7aba13b943b692584702616e657af4",
+    "evidence/after-assignment-375.png": "1b4bfa5de243e31c1e0b38a987ad13ba35f61b537a70cbc3951928691b7544e1",
+    "evidence/after-student-assignment-375.png": "541ba047d174d439fa233b255d68b206b0b5cf300e5f049fcc15ae330802f005",
+    "evidence/before-detail-375.png": "ea430891dcf23fc7dc1da22d21a1c59aa8504fc9dbe352cbe795fc9b22197858",
+    "evidence/after-detail-375.png": "bf8261b712d4fad32fb419a91a41811ac159ca35bf5abbfb193005137977b3f5",
+    "evidence/before-submit-1280.png": "0e3eace615ac0a301ef92e165dd44cc75729a8202d224a495c227a53f66f7b9c",
+    "evidence/after-submissions-1280.png": "54ae1c82b52fed45d92df869c72d582d9f5d3780e329d5cd8d1663ce09a5e06e",
+    "evidence/before-submissions-1280.png": "136e06d0ab395b26c60376060a23867d37fde732d4a25b8ae4f597819c34d8df",
+    "evidence/before-submit-375.png": "2296db5c48699e44efde3d55c6d90f1278068b8510f6651889b25239814e87f6",
+    "evidence/after-list-375.png": "9810d626813dc483dbe587105e1d7865ede14980b8171a0a07be7c1ab6568348",
+    "evidence/after-submit-1280.png": "e40aa67c9a1acc91ff6830abe4ae14b1ea5c8541a7fc019edc69f228598cdbd3",
+    "evidence/before-assignment-375.png": "d3989d321ab5f6b94d0041029e7a053ce4ce4ede1c5a56925a46d9b4abe4d3b8",
+    "evidence/before-create-1280.png": "7c7a945ed5d47b105b12c564620e1e96e659b3590691217ad36dc44e86fd114e",
+    "evidence/before-student-assignment-375.png": "f26b9a99640bf3a1b66970c954d9bb31271079c57d68ddbcd714e9a68504565c",
+    "evidence/after-student-assignment-1280.png": "14c1c29224ead1fb1bc700e8b6cb5e3882c52af3abb3724880f1df2110f94e85",
+    "evidence/before-detail-1280.png": "f156299678b6e76489322b6ada07f79697544a08aa1a1f07f2c914551118c164",
+    "evidence/after-student-list-375.png": "5d378d00ac08ce357591c93ce97ece8807cf3ad4012cd6da0d704150c3b9ec50",
+    "evidence/before-student-list-1280.png": "a6f65ae0968eea5e32598ebc74fe38e8f2544417caebac35a0922acf20ddf2b9",
+    "evidence/before-create-375.png": "2aaaacdeeb2bc0fd022f8f325261da26fe77b83e0ab64c2e5ce1e6f98488d5b8",
+    "evidence/before-assignment-1280.png": "cfe0a08c6a1f302fe5c2dcdd1ab7aa7680975383547191f2097dbd98137801a6",
+    "evidence/before-submissions-375.png": "110965a2d05f31d32cd28537bf3892dc3e62792ec8083eca5980ca7dc7a504be",
+    "evidence/after-student-list-1280.png": "3e663bc56d05ac19bd46135ec9972c265d60fc1ad3b73476ac5a9d73e7637a3a",
+    "evidence/before-list-1280.png": "d3d3fd94a51726384a34afd1837e4bac547f8d82bed1be66e6a5ddb69244a260",
+    "evidence/after-create-375.png": "7346feed41ff8c794a6cfc4ec89c46f5f32dbeb0d3506c0cc00b2a4678d6999c",
+    "evidence/after-submissions-375.png": "44b0ab900934462aa6b847bbe4722923e463a359f3de4f2a2cda40fdb0fd0c75",
+    "evidence/after-assignment-1280.png": "045237b3b528c67d936249b203833699914268300474ef3e5d38ec5959af52db",
+    "evidence/after-submit-375.png": "363dd6c92916e55bed61a465571e643c77ceb4127be79f11c75f9630292e48fd",
+    "evidence/before-list-375.png": "788d6d1c4e219eae129c8b37d25069e679598171b694dd7eb7e08fbac7a21bc0",
+    "evidence/after-detail-1280.png": "184cb9395314b9325c4db342ebf393c9b55a61f1922315e04b5c14110384a3b2",
+    "evidence/before-student-list-375.png": "b2c2df1845cfda34661451df0742895a2338c01b2be92f51611d997f4bd6b58a",
+    "evidence/after-list-1280.png": "5bcde5ef4f162475c9f4316c8e9bcb852128a87f0b0c63978524fda29c6587b6"
+  },
+  "synthetic_accounts_only": true
+}

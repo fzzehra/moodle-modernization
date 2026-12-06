@@ -1,0 +1,43 @@
+{
+  "base_main": "d8190fc",
+  "before_image": "ceren-asg-before:6c52f23",
+  "tested_image": "ceren-asg-after:integrated",
+  "image_id": "sha256:ad91457a83ead9169ff0231fcdf84af18f82c18ec74bdfee992d6e9c33eda716",
+  "unit": {
+    "total": 76,
+    "executed": 76,
+    "passed": 76,
+    "failed": 0
+  },
+  "integration": {
+    "total": 63,
+    "executed": 63,
+    "passed": 63,
+    "failed": 0
+  },
+  "playwright": {
+    "passed": 25,
+    "failed": 0,
+    "layout": 16,
+    "existing_functional": 9,
+    "viewports": [
+      375,
+      1280
+    ]
+  },
+  "before_screenshots": 16,
+  "after_screenshots": 16,
+  "javascript": {
+    "passed": 2,
+    "failed": 0
+  },
+  "initial_failures": [
+    "Ryuk unreachable on host-network run; corrected Docker Desktop host override",
+    "mobile overflow8/16 on first layout; scoped navigation wrap fix",
+    "literal h1 assertion1/63; semantic h1 matcher retained authorization/XSS assertions"
+  ],
+  "initial_failures_resolved": true,
+  "api_and_authorization_changed": false,
+  "K11_K12_measured": false,
+  "ai_active_effort": "not measured"
+}

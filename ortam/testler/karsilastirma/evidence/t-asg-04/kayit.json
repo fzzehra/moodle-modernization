@@ -1,6 +1,6 @@
 {
  "ortam": {
-  "zaman_utc": "2026-12-05T19:32:04+00:00",
+  "zaman_utc": "2026-12-05T20:17:31+00:00",
   "moodle": {
    "url": "http://localhost:8000",
    "revizyon": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
@@ -12,8 +12,8 @@
   },
   "yeni": {
    "url": "http://localhost:8080",
-   "depo_head": "d6e64d83f6d1addd574f03d98270d8904d80baab",
-   "çalışma_ağacı": "temiz",
+   "depo_head": "87d98bb0d9b39ce6279da82e9cff7526223fefeb",
+   "çalışma_ağacı": "kirli",
    "imaj": "sha256:b3fe6b5840083299d07ceda405992c655881f83be2eaf457668f187431b0d40a",
    "imaj_oluşturulma": "2026-12-05T18:45:52.800527837Z",
    "imaj_kaynağı": "imaj kaynağı doğrulanmadı"
@@ -38,7 +38,7 @@
      "yönlendirme": null,
      "son_http": 500,
      "son_url": null,
-     "mesaj": "kesim/son tarih: ('0', '1796498993', '1796499053')",
+     "mesaj": "kesim/son tarih: ('0', '1796501720', '1796501780')",
      "hata_kodu": null,
      "önce": {
       "durum": null,
@@ -51,7 +51,7 @@
      "değişmedi": true,
      "korunan_içerik_döndü": false,
      "yığın_izi": true,
-     "zaman_utc": "2026-12-05T19:31:57+00:00"
+     "zaman_utc": "2026-12-05T20:17:24+00:00"
     },
     {
      "senaryo": "T-ASG-04",
@@ -73,7 +73,7 @@
      "değişmedi": null,
      "korunan_içerik_döndü": true,
      "yığın_izi": null,
-     "zaman_utc": "2026-12-05T19:32:03+00:00"
+     "zaman_utc": "2026-12-05T20:17:30+00:00"
     }
    ],
    "yeni": [
@@ -98,7 +98,7 @@
      "değişmedi": true,
      "korunan_içerik_döndü": false,
      "yığın_izi": null,
-     "zaman_utc": "2026-12-05T19:32:03+00:00"
+     "zaman_utc": "2026-12-05T20:17:31+00:00"
     },
     {
      "senaryo": "T-ASG-04",
@@ -120,7 +120,7 @@
      "değişmedi": null,
      "korunan_içerik_döndü": true,
      "yığın_izi": null,
-     "zaman_utc": "2026-12-05T19:32:04+00:00"
+     "zaman_utc": "2026-12-05T20:17:31+00:00"
     }
    ],
    "notlar": [],

@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -9,7 +10,7 @@ namespace Moodle.Infrastructure.Courses;
 
 /// <summary>
 /// YZ destekli (Claude Code): gerçek <see cref="ICourseEnrolmentCommand"/> (sözleşme §5.3, §6). Tek CRS transaction'ında
-/// mevcut CRS ders kilidi alınır; (1) mevcut kayıt, (2) etkin Student sayımı (K2), (3) ekleme ve EnrolledBy/EnrolledAt.
+/// mevcut CRS ders kilidi alınır; (1) mevcut kayıt, (2) kontenjandan sayılan Student kayıtlarının sayımı (K2), (3) ekleme ve EnrolledBy/EnrolledAt.
 /// ADV kontenjan kilidini almaz ve ADV'yi çağırmaz: o kilit çağıranın ADV bağlantısındadır (K1).
 /// </summary>
 public sealed class CrsCourseEnrolmentCommand(CrsDbContext db, ILogger<CrsCourseEnrolmentCommand>? logger = null)
@@ -39,7 +40,7 @@ public sealed class CrsCourseEnrolmentCommand(CrsDbContext db, ILogger<CrsCourse
                     throw AppException.NotFound("Ders bulunamadı.");
 
                 var now = DateTimeOffset.UtcNow;
-                var active = await CountActiveStudentsAsync(db, command.CourseId, now, excludingUserId: null, ct);
+                var active = await CountCapacityStudentsAsync(db, command.CourseId, now, excludingUserId: null, ct);
                 var existing = await db.Enrolments.AsNoTracking()
                     .SingleOrDefaultAsync(x => x.CourseId == command.CourseId && x.UserId == command.StudentUserId, ct);
                 if (existing is not null)
@@ -76,18 +77,29 @@ public sealed class CrsCourseEnrolmentCommand(CrsDbContext db, ILogger<CrsCourse
         }
     }
 
+    /// <summary>Şu anda derse erişen öğrenci: "zaten kayıtlı" ve yarım kalan onay kararları bunu kullanır. Kontenjan sayımı değildir.</summary>
     internal static bool IsActiveStudent(CourseEnrolment e, DateTimeOffset now) =>
         e.Role == StudentRole && !e.Suspended && (e.StartsAt is null || e.StartsAt <= now) && (e.EndsAt is null || e.EndsAt > now);
 
-    /// <summary>K2: yalnızca etkin Student kayıtları; askıdaki, tarih aralığı dışındaki ve diğer roller sayılmaz.</summary>
-    internal static Task<int> CountActiveStudentsAsync(CrsDbContext db, int courseId, DateTimeOffset now, int? excludingUserId, CancellationToken ct) =>
-        db.Enrolments.AsNoTracking().CountAsync(x => x.CourseId == courseId && x.Role == StudentRole && !x.Suspended
-            && (!x.StartsAt.HasValue || x.StartsAt <= now) && (!x.EndsAt.HasValue || x.EndsAt > now)
-            && (excludingUserId == null || x.UserId != excludingUserId), ct);
+    /// <summary>
+    /// K2 (güncel): kontenjandan sayılan kayıt. Rol Student, askıda değil, süresi dolmamış; ileri tarihli (StartsAt &gt; now)
+    /// kayıtlar da sayılır, çünkü yazım olmadan kendiliğinden etkinleşirler. <see cref="CountsTowardCapacityFilter"/> ile aynı koşul.
+    /// </summary>
+    internal static bool CountsTowardCapacity(CourseEnrolment e, DateTimeOffset now) =>
+        e.Role == StudentRole && !e.Suspended && (e.EndsAt is null || e.EndsAt > now);
+
+    /// <summary>Veritabanı sorguları için <see cref="CountsTowardCapacity"/> koşulu (komut ve AdvCapacityQuery ortak kullanır).</summary>
+    internal static Expression<Func<CourseEnrolment, bool>> CountsTowardCapacityFilter(DateTimeOffset now) =>
+        x => x.Role == StudentRole && !x.Suspended && (!x.EndsAt.HasValue || x.EndsAt > now);
+
+    /// <summary>K2: kontenjandan sayılan Student kayıtları (<see cref="CountsTowardCapacity"/>). Çağıran CRS ders kilidini tutmalıdır.</summary>
+    internal static Task<int> CountCapacityStudentsAsync(CrsDbContext db, int courseId, DateTimeOffset now, int? excludingUserId, CancellationToken ct) =>
+        db.Enrolments.AsNoTracking().Where(CountsTowardCapacityFilter(now))
+            .CountAsync(x => x.CourseId == courseId && (excludingUserId == null || x.UserId != excludingUserId), ct);
 
     /// <summary>K3: yalnızca tamsayı alanlar loglanır (kullanıcı metni yok, log enjeksiyonu yok).</summary>
-    internal static void LogOverCapacity(ILogger logger, int courseId, int studentUserId, int? enrolledBy, int active, int? max) =>
+    internal static void LogOverCapacity(ILogger logger, int courseId, int studentUserId, int? enrolledBy, int counted, int? max) =>
         logger.LogWarning(
-            "ADV K3: yetkili kayıt kontenjanı aştı (ders {CourseId}, öğrenci {StudentUserId}, kaydeden {EnrolledBy}, etkin {Active}/{Max})",
-            courseId, studentUserId, enrolledBy, active, max);
+            "ADV K3: yetkili kayıt kontenjanı aştı (ders {CourseId}, öğrenci {StudentUserId}, kaydeden {EnrolledBy}, sayılan {Counted}/{Max})",
+            courseId, studentUserId, enrolledBy, counted, max);
 }

@@ -17,7 +17,7 @@ public interface ICourseAdvisingSettingsService
 
     /// <summary>
     /// Kontrol sırası: 422 (sınır boş ya da ≥ 1, sürüm ≥ 0) → ADV kontenjan kilidi (K1) → kilit altında dersin varlığı
-    /// yeniden doğrulanır (404) → 409 version_conflict → yazım ve commit. Sınır mevcut etkin öğrenci sayısının altına
+    /// yeniden doğrulanır (404) → 409 version_conflict → yazım ve commit. Sınır kontenjandan sayılan öğrenci sayısının altına
     /// inebilir; var olan kayıtlara dokunulmaz (K2), yalnızca yeni kayıtlar engellenir.
     /// </summary>
     Task<CourseAdvisingSettings> UpdateAsync(int courseId, CourseAdvisingSettingsUpdate update, CancellationToken ct = default);

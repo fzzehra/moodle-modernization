@@ -156,7 +156,7 @@ public sealed class AdvServicesPostgresTests(CrsPostgresFixture fixture) : IClas
     // ------------------------------------------------------------- ICapacityQuery, IAdvisorAssignmentQuery
 
     [Fact]
-    public async Task Capacity_query_counts_only_active_students_and_omits_unknown_courses()
+    public async Task Capacity_query_counts_capacity_students_including_future_dated_and_omits_unknown_courses()
     {
         int limited = await CourseAsync(max: 2), open = await CourseAsync();
         var now = DateTimeOffset.UtcNow;
@@ -164,18 +164,18 @@ public sealed class AdvServicesPostgresTests(CrsPostgresFixture fixture) : IClas
         await EnrolAsync(limited, NextUser(), role: "Teacher");
         await EnrolAsync(limited, NextUser(), suspended: true);
         await EnrolAsync(limited, NextUser(), endsAt: now.AddDays(-1));
-        await EnrolAsync(limited, NextUser(), startsAt: now.AddDays(5));  // K2: henüz başlamamış sayılmaz
+        await EnrolAsync(limited, NextUser(), startsAt: now.AddDays(5));  // K2 (güncel): ileri tarihli Student sayılır
         await using var s = Open(NextUser());
         var query = new AdvCapacityQuery(s.Adv, s.Crs);
 
         var info = (await query.GetAsync(limited))!;
-        Assert.Equal((2, 1, false, (int?)1), (info.MaxActiveStudents!.Value, info.ActiveStudents, info.IsFull, info.Remaining));
+        Assert.Equal((2, 2, true, (int?)0), (info.MaxActiveStudents!.Value, info.ActiveStudents, info.IsFull, info.Remaining));
         Assert.Equal((null, 0), ((await query.GetAsync(open))!.MaxActiveStudents, (await query.GetAsync(open))!.ActiveStudents));
         Assert.Null(await query.GetAsync(int.MaxValue));
         Assert.Equal([limited, open], (await query.GetAsync([limited, int.MaxValue, open, limited])).Select(c => c.CourseId));
 
         await EnrolAsync(limited, NextUser());
-        Assert.True((await query.GetAsync(limited))!.IsFull);
+        Assert.Equal(3, (await query.GetAsync(limited))!.ActiveStudents);
     }
 
     [Fact]

@@ -1,7 +1,8 @@
 namespace Moodle.Application.Abstractions;
 
 /// <param name="MaxActiveStudents">null = sınırsız.</param>
-/// <param name="ActiveStudents">Rol Student, askıda değil, tarih aralığında olan tüm kayıtlar. Bekleyen talepler sayılmaz.</param>
+/// <param name="ActiveStudents">Kontenjandan sayılan kayıtlar (K2): rol Student, askıda değil, süresi dolmamış; ileri tarihli
+/// kayıtlar dahil. Bekleyen talepler sayılmaz. Alan adı sözleşme uyumu için korunur.</param>
 public sealed record CourseCapacityInfo(int CourseId, int? MaxActiveStudents, int ActiveStudents)
 {
     public bool IsFull => MaxActiveStudents is { } max && ActiveStudents >= max;

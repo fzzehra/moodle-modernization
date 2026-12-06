@@ -36,7 +36,7 @@ Her bölüm aşağıdaki alt başlıkları kullanır:
 
 ADV veri modeli, beş ortak arayüz ve sahte gerçeklemeleri; ADV-FR-01, 02, 03, 06; ADV-BR-01–04; "tamamlanan dersler" tablosu ve `course_completions` aktarım adımı; CRS `EnrolledBy`/`EnrolledAt` ve `ICourseEnrolmentCommand`; ön şart tanımlama ve öğrenci kayıt talebi sayfaları.
 
-**Durum (06.12.2026).** CRS `EnrolledBy`/`EnrolledAt` geliştirmesi yapıldı. K1–K7 kararlarıyla uyumlu ADV iskeleti de hazır ([ADV ortak sözleşmeleri](ADV-Ortak-Sozlesmeler-v3.md) §3, §6, §8); ayrıntı §1.7'de. İskelet şunları içerir: beş varlık, enum'lar, DTO'lar, beş arayüz, yalnızca geliştirme/test sahteleri, `AdvDbContext`, `InitialAdv` migration'ı ve K1 kilit yardımcısı. Gerçek CRS `ICourseEnrolmentCommand` ve K1 protokolü yapıldı (§1.8). ADV 1 gerçek servisleri (`IPrerequisiteQuery`, `ICapacityQuery`, `IEnrolmentRequestService`, `IAdvisorAssignmentQuery`) de yapıldı (§1.9). `course_completions` aktarım adımı geliştirildi ve PostgreSQL entegrasyon testi hazır; CLI entegrasyonu ve gerçek Moodle verisiyle uçtan uca doğrulama bekliyor (§1.10). Henüz yapılmayanlar: ADV API'si ve sayfaları, ön şart ve kontenjan yönetimi (ADV-FR-01, `adv.prerequisite.manage`, `adv.capacity.manage`) ve tamamlanan dersin öğretmen/yönetici tarafından işaretlenmesi.
+**Durum (06.12.2026).** CRS `EnrolledBy`/`EnrolledAt` geliştirmesi yapıldı. K1–K7 kararlarıyla uyumlu ADV iskeleti de hazır ([ADV ortak sözleşmeleri](ADV-Ortak-Sozlesmeler-v3.md) §3, §6, §8); ayrıntı §1.7'de. İskelet şunları içerir: beş varlık, enum'lar, DTO'lar, beş arayüz, yalnızca geliştirme/test sahteleri, `AdvDbContext`, `InitialAdv` migration'ı ve K1 kilit yardımcısı. Gerçek CRS `ICourseEnrolmentCommand` ve K1 protokolü yapıldı (§1.8). ADV 1 gerçek servisleri (`IPrerequisiteQuery`, `ICapacityQuery`, `IEnrolmentRequestService`, `IAdvisorAssignmentQuery`) de yapıldı (§1.9). `course_completions` aktarım adımı geliştirildi ve PostgreSQL entegrasyon testi hazır; CLI entegrasyonu ve gerçek Moodle verisiyle uçtan uca doğrulama bekliyor (§1.10). Kontenjan ve danışman onayı ayarı yönetimi servisi ve API'si yapıldı (§1.11, `adv.capacity.manage`). Henüz yapılmayanlar: öğrenci kayıt talebi API'si, ön şart yönetimi (ADV-FR-01, `adv.prerequisite.manage`), tamamlanan dersin öğretmen/yönetici tarafından işaretlenmesi ve ADV sayfaları. Bu üç iş ekip kararlarını bekliyor (§1.11).
 
 ### 1.1 Kapsam ve gereksinimler
 
@@ -46,8 +46,8 @@ ADV veri modeli, beş ortak arayüz ve sahte gerçeklemeleri; ADV-FR-01, 02, 03,
 | ADV-FR-01 | Y | — | Başlanmadı: ön şart tanımlama servisi, API'si ve sayfası yok. |
 | ADV-FR-02, 03, 06 | Y/K | — | **Kısmen.** Servisler ve PostgreSQL testleri hazır (§1.8, §1.9). API ve sayfa yok. |
 | ADV-BR-02 | K | — | **Kısmen.** CRS kaydı benzersiz. Aynı derste ikinci bekleyen talep `409 adv_request_pending` ile reddediliyor, eşzamanlı gönderimde de (§1.9). |
-| ADV-BR-03 | K | — | **Kısmen.** Kontenjan kontrolü K1 kilidi altında (§1.8, §1.9). Kontenjan yönetimi (`adv.capacity.manage`) ve API yok. |
-| ADV-BR-04 | K | — | **Kısmen.** Talebi yalnız sahibi, atanmış danışmanı ve site yöneticisi görüyor (§1.9). `adv.request.create` kuralı ekip kararı bekliyor. `adv.prerequisite.manage` ve `adv.capacity.manage` uçları yok. Danışman kararı yetkisi ADV 2'dedir. |
+| ADV-BR-03 | K | — | **Kısmen.** Kontenjan kontrolü K1 kilidi altında (§1.8, §1.9). Kontenjan yönetimi servisi ve API'si var (§1.11). Sayfa yok. |
+| ADV-BR-04 | K | — | **Kısmen.** Talebi yalnız sahibi, atanmış danışmanı ve site yöneticisi görüyor (§1.9). `adv.request.create` kuralı ekip kararı bekliyor. `adv.capacity.manage` ayar uçlarında ders bağlamında uygulanıyor (§1.11). `adv.prerequisite.manage` uçları yok. Danışman kararı yetkisi ADV 2'dedir. |
 
 Ekip kararı (§0, ADV-BR-01): CRS kayıt tablosuna `EnrolledBy` ve `EnrolledAt` eklenir. Aktarımda bu alanlar `user_enrolments.modifierid` ve `timecreated` ile doldurulur, eski kayıtlarda boş olabilir. Mevcut elle kayıt ucunun da bu alanları doldurması Sinem'in önerisidir (U-10) ve ekip cevabı bekliyor.
 
@@ -170,6 +170,44 @@ DI: üretimde gerçek servisler, geliştirme sahteleri açıkken sahteler. PLAN'
 Değişmiş tamamlama tarihi güncellenir. Aynı kaynakla ikinci koşuda yeni satır eklenmez. Hedef kimliği veya öğrenci-ders çifti çakışırsa adım hata verir ve elle eklenmiş kayıt korunur. Deneme modu hedef satırları, kimlik dizisini ve kalıcı eşlemeleri değiştirmez.
 
 **Durum:** Adım ve [PostgreSQL entegrasyon testi](../tests/Moodle.IntegrationTests/CourseCompletionsMigrationTests.cs) hazır. Test, öncül adımların üreteceği eşlemeleri test verisiyle sağlar. CLI kaydı, `auth.users` ve `crs.courses` adımları ortak yürütücüye eklendiğinde ve hedef `AdvDbContext` aynı hedef bağlantısıyla kaydedildiğinde yapılacak. Gerçek Moodle verisiyle uçtan uca aktarım henüz yapılmadı.
+
+### 1.11 Kontenjan ve danışman onayı ayarı yönetimi (06.12.2026)
+
+**Kapsam:** Ders bazlı `MaxActiveStudents` ve `RequiresAdvisorApproval` (K5) için yönetim servisi ve API. Bu adımda yok: ön şart yönetimi, ders tamamlama yönetimi, öğrenci kayıt talebi API'si, sayfalar ve U-8.
+
+| Katman | Dosya |
+| --- | --- |
+| Sözleşme | `src/Moodle.Application/Advising/ICourseAdvisingSettingsService.cs` (yeni dosya; beş ortak arayüz ve `AdvisingContracts.cs` değişmedi) |
+| Servis | `src/Moodle.Infrastructure/Advising/AdvCourseAdvisingSettingsService.cs`; DI kaydı `DependencyInjection.cs` |
+| API | `src/Moodle.Api/Advising/AdvEndpoints.cs` (`AdvAuthorization`, `AdvisingSettingsRequest`); `Program.cs` |
+
+**API (geçici tasarım kararı):** WBS-2 §3.3.2 ve ADV ortak sözleşmeleri kontenjan yönetimi için yol tanımlamıyor. Aşağıdaki yollar geçici tasarım kararıdır ve ekip onayını bekler. Biçim mevcut sözleşmelere uyar: `/api/v1` öneki, `/courses/{courseId}/…` kaynak yolu, WBS-2 §3.6.4 hata gövdesi, GRD'deki gibi ilk kayıtta `version: 0` ve bilinmeyen alanda `400`.
+
+| Metot | Yol | Gövde | Yanıt |
+| --- | --- | --- | --- |
+| GET | `/api/v1/courses/{courseId}/advising-settings` | — | `200 {courseId, maxActiveStudents, requiresAdvisorApproval, version}`. Satır yoksa `null`, `false`, `0` |
+| PUT | `/api/v1/courses/{courseId}/advising-settings` | `{maxActiveStudents, requiresAdvisorApproval, version}`. Üç alan da zorunludur; `maxActiveStudents: null` sınırsız demektir | `200` güncel ayar |
+
+**Yetki:** İki uç da `adv.capacity.manage` yeteneğini ders bağlamında ister (`ContextRef.ForCourse`). K4'e göre bu yetenek site yöneticisinde ve o dersin öğretmeninde vardır. CRS'de olduğu gibi AUTH yer tutucularıyla API açılmaz (`503 auth_not_ready`). Kontrol sırası: `401` → `403` → `422` → `404` → `409 version_conflict`. Yetkisiz kullanıcı dersin var olup olmadığını öğrenemez.
+
+**Kilit ve veri bütünlüğü (K1, sözleşme §6 "Kontenjan / onay ayarı değiştirme"):** Yazım, ADV transaction'ında ders başına ADV kontenjan kilidini alır. Ardından dersin varlığını kilit altında yeniden doğrular. Ders satırı yoksa ya da bekleyen veya süren bir silme işi varsa (`crs_course_deletion_jobs`, CRS komutuyla aynı ölçüt) `404` döner. Sonra sürüm karşılaştırılır, satır eklenir ya da güncellenir ve commit edilir. CRS'de kilit alınmaz, düz okuma yapılır. Bu yüzden CRS ders kilidini tutan bir silme bu yazımı bekletmez, bu yazım da CRS'yi bekletmez. Kilit sırası §6 ile aynıdır. Süren bir otomatik onay ya da danışman onayı kapısı kilidi tuttuğu sürece ayar yazımı bekler. Kapının komuta verdiği sınır, komut dönene kadar bayatlamaz. Sınır mevcut etkin öğrenci sayısının altına indirilebilir. Var olan kayıtlar çıkarılmaz (K2), yalnızca yeni kayıtlar engellenir.
+
+**Testler (06.12.2026, `604ff0b` tabanı ve commit edilmemiş değişiklikler):** `AdvCourseSettingsTests` 7/7. Kapsam:
+- `401` ve `403`; yetkinin `adv.capacity.manage` adıyla ve ders bağlamıyla sorulması; reddedilen yazımın iz bırakmaması.
+- Varsayılanlar, sürüm artışı, eski sürümde `409`, `422` (sınır 0, negatif sürüm), eksik ya da bilinmeyen alanda `400`, bilinmeyen derste `404`.
+- Sınırın etkin öğrenci sayısının altına indirilmesi.
+- Aynı sürümle 6 eşzamanlı yazımda tek kazanan.
+- Süren kapı bitene kadar yazımın beklemesi ve sonraki kapının yeni sınırı okuması.
+- Kilit beklenirken silinen derste `404` ve hiçbir satır yazılmaması.
+- Silme işi bekleyen derste `404`.
+
+Ek koşular: birim 643/643; `ApiSmokeTests`, `AssignmentApiTests`, `AssignmentRevisionTests`, `CrsEndpointTests`, ADV ve PLAN entegrasyon testleri 190/190. Tam entegrasyon paketi bu adımda çalıştırılmadı.
+
+**Bekleyen işler ve ekip kararları:**
+- Ön şart yönetimi, ders tamamlama yönetimi ve öğrenci kayıt talebi API'si ekip kararlarına kadar bekletildi. Kararlar: tamamlama işaretleme yetkisi, döngüsel ön şart, aktarılan tamamlamaların silinmesi, yol adları ve K4 "öğrenci" tanımı.
+- **Yetim kayıt riski (not; değiştirilmedi):** Danışman onayı gereken derste `AdvEnrolmentRequestService.SubmitAsync` Pending satırını ADV kilidi olmadan ekler. U-8 uzantısı silinen dersin taleplerini temizledikten sonra eklenen bir Pending satırı yetim kalabilir. Önerilen çözüm, eklemeyi ADV kilidi altında yapmak ve U-8 uzantısını §6 sırasına (talep satırları `FOR UPDATE` → ADV kilidi) bağlamaktır. U-8 ile ortak protokol kesinleşene kadar tek taraflı değiştirilmedi. Bu adımdaki ayar yazımı, U-8 uzantısı aynı ADV kilidini aldığı sürece yetim satır bırakmaz.
+
+**YZ kaydı:** Model ve sürüm: Claude Code (Claude Opus 5.5). Kullanılan adımlar: sözleşme, WBS-2 API tasarımı ve U-8 etkisinin incelenmesi, hedef dilde kod üretme, API ve PostgreSQL eşzamanlılık testleri, belge güncelleme. İnsan kararları: kapsam kontenjan ve onay ayarıyla sınırlandı; ön şart yönetimi, tamamlama yönetimi, talep API'si ve U-8 bekletildi. İnsan incelemesi: henüz yapılmadı. Harcanan süre: ölçülmedi.
 
 ## 2. ADV 2: Danışman onay akışı (Fatma Zehra)
 

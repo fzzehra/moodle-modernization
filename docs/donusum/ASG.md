@@ -10,14 +10,14 @@ Yeni uygulama tabanı `9b99f11a91f2d48601e374cb73ac44d7f6a6e108`; Moodle tabanı
 
 Dayanaklar: [WBS-1 §4.4 ve §8](../WBS-1-analiz.md), [WBS-2 §3.4/§3.6](../WBS-2-tasarim.md), [WBS-3 §1.4/§2.4](../WBS-3-gelistirme.md), [izlenebilirlik](../izlenebilirlik.md), [YZ geçmişi](../asg-wbs3/YZ-KAYDI.md), [makine kanıtı](../asg-file-wbs3/DOGRULAMA.json) ve [son bölüm teslimi](../asg-file-wbs3/SON-BOLUM-ENTEGRASYONU.md). Ortak dönüşüm şablonu taban main'de bulunmadığından görev dağılımının **Eskide / Yolu / Yenide / Kanıt** biçimi kullanıldı.
 
-Geçmiş PR'lar: [#21](https://github.com/fzzehra/moodle-modernization/pull/21) ilk ASG; [#42](https://github.com/fzzehra/moodle-modernization/pull/42) dosyalı teslim; [#51](https://github.com/fzzehra/moodle-modernization/pull/51) silme/süreçler arası entegrasyon; [#52](https://github.com/fzzehra/moodle-modernization/pull/52) gerçek bölüm ve A/B kabulü; [#54](https://github.com/fzzehra/moodle-modernization/pull/54) İrem'in FILE takibi. Bunların birleşmiş olduğu kontrol edildi. [PR #59](https://github.com/fzzehra/moodle-modernization/pull/59) WBS-3 takip belgeleri **açık ve incelemededir**; bu branch'e cherry-pick/merge edilmedi. Buradaki teknik değerlendirme PR #59'un kabul edildiği anlamına gelmez.
+Geçmiş PR'lar: [#21](https://github.com/fzzehra/moodle-modernization/pull/21) ilk ASG; [#42](https://github.com/fzzehra/moodle-modernization/pull/42) dosyalı teslim; [#51](https://github.com/fzzehra/moodle-modernization/pull/51) silme/süreçler arası entegrasyon; [#52](https://github.com/fzzehra/moodle-modernization/pull/52) gerçek bölüm ve A/B kabulü; [#54](https://github.com/fzzehra/moodle-modernization/pull/54) İrem'in FILE takibi. Bunların birleşmiş olduğu kontrol edildi. [PR #59](https://github.com/fzzehra/moodle-modernization/pull/59) WBS-3 takip belgeleri 02.12 tarihinde açık durumdaydı;06.12 tarihinde **main’e birleşti**; bu belge02.12 tarihinde hazırlanırken branch'e taşınmamıştı. Güncel birleşme durumu aşağıdaki06.12 kaydındadır.
 
 ### Kanıtların okunması
 
 - **K1 — Eski sistem karakterizasyonu:** WBS-1 §4.4.10, T-ASG-01–05 için eski Moodle sonuçlarını kaydeder. [ASG/GRD sonuçları](../../ortam/testler/asg-grd/SONUCLAR.md) ve aynı dizindeki temizlenmiş kanıtlar yeniden üretim dayanağıdır.
 - **K2 — Yeni sistem geliştirme/kabul kanıtı:** `DOGRULAMA.json/finalSectionDelivery` 22.11.2026 tesliminde 505 birim + 503 entegrasyon = 1008 başarılı .NET, 54 JS, 9 Playwright, 0 başarısız/atlanan kaydeder. JSON'un gereksinim alanı altı ASG kimliğini ayrı belirtir. Bunlar geçmiş koşulardır; bu belge hazırlanırken test çalıştırılmadı. Bir test metodunun mevcut olması tek başına başarılı koşu kanıtı sayılmaz; aşağıdaki metotlar K2 kapsam eşlemesidir.
 - **K3 — Ayrı WBS-3 takip koşusu:** PR #59'da 63 birim + 33 ilgili entegrasyon + 6 süreçler arası = 102 başarılı test raporlanmıştır. Bu belge branch'inde yeniden koşulmadı ve PR #59 raporu buraya taşınmadı.
-- **WBS-5:** Aşağıdaki bütün özellikler için ortak protokolle eski–yeni karşılaştırma **bekliyor**. K1 ve K2'nin ayrı ayrı bulunması, tamamlanmış WBS-5 karşılaştırması değildir. HTTP kodlarının veya tablo sayılarının birebir eşitliği varsayılmaz.
+- **WBS-5:** ASG karşılaştırmaları İrem,GRD Sinem sorumluluğundadır; kabul durumları ortak rapordan okunur. Ceren FILE karşılaştırması #94 ile main’e teslim edildi; fark/sınırlılıklar korunur. K1 ve K2'nin ayrı ayrı bulunması, tamamlanmış WBS-5 karşılaştırması değildir. HTTP kodlarının veya tablo sayılarının birebir eşitliği varsayılmaz.
 
 ## 1. Ödev oluşturma ve ders/bölüm aidiyeti
 
@@ -150,7 +150,7 @@ Bütün çekirdek ASG kimlikleri WBS-1 §4.4.9'dan alınmıştır. Teknik alt ko
 | Transaction/veri bütünlüğü; §8 | [M2]/[M11] | [N4]/[N14] | [T8]; ASG_database_foreign_keys_unique_and_optimistic_token | K2 regresyon; fiziksel disk için dağıtık ACID iddiası yok; WBS-5 bekliyor |
 | Sürüm çatışması; §9 | [M3]:8691, `timemodified` | [N15]/[N14], zorunlu `Version` | [T9]; save/submit yarış testi | WBS-2 tasarım güvencesi; K2; WBS-5 bekliyor |
 | Ders silme/ortak içerik; §10 | [M12]/[M13], File API | [N16]/[N17]/[N18], tombstone ve soft-delete | [T10]/[T11] | K2 silme, K3 süreçler arası; ekip kilit kabulü ve WBS-5 bekliyor |
-| FILE bağlantılı teslim; §7 | [M9]/[M10], `files` | [N11]/[N12]/[N13] | [T6]/[T7]; FILE-FR-01/07/08/10/11 | K2 yeni yükleme/ClamAV; WBS-5 FILE karşılaştırması bekliyor |
+| FILE bağlantılı teslim; §7 | [M9]/[M10], `files` | [N11]/[N12]/[N13] | [T6]/[T7]; FILE-FR-01/07/08/10/11 | K2 yeni yükleme/ClamAV; WBS-5 FILE karşılaştırması #94 ile teslim edildi;T-FILE-12 davranış farkı korunur |
 
 
 
@@ -197,3 +197,12 @@ Bütün çekirdek ASG kimlikleri WBS-1 §4.4.9'dan alınmıştır. Teknik alt ko
 [T9]: https://github.com/fzzehra/moodle-modernization/blob/9b99f11a91f2d48601e374cb73ac44d7f6a6e108/tests/Moodle.IntegrationTests/AssignmentApiTests.cs#L202
 [T10]: https://github.com/fzzehra/moodle-modernization/blob/9b99f11a91f2d48601e374cb73ac44d7f6a6e108/tests/Moodle.IntegrationTests/AsgCourseDeletionTests.cs#L99
 [T11]: https://github.com/fzzehra/moodle-modernization/blob/9b99f11a91f2d48601e374cb73ac44d7f6a6e108/tests/Moodle.IntegrationTests/FileCrossProcessTests.cs#L20
+
+
+## 06.12.2026 son güncellik ve gerçek aktarım sonucu
+
+[Görev denetimi](../asli-ceren-gorev-denetimi.md):#59/#60/#94/#97/#109/#90/#120 main'e birleşti. Yukarıdaki sabit kaynak/satır ve geçmiş test sayıları kendi revizyonlarına aittir; yeni main için yeni koşu sayılmadı. ASG Web kaynakları #109'dan sonra değişmedi. OrtakFILE #74/#59 hash kilidi mevcut main'de kullanılır,bu tur altı gerçek süreç testi tekrar geçti; tarihsel literal FOR UPDATE tarifiyle fark belgeli kalır,yeni kolektif karar/insan incelemesi yapılmış sayılmaz ve bu bir bekleme kapısı değildir.
+
+Gerçek AUTH/CRS/sections kimlikleriyle19 fixture ve ortakCLI dry/import/tekrar doğrulandı;toplam78 entegrasyon+8 birim geçti. Ancak özgün tam Moodle kaynağı4new/10 HTML ve dolu eşlenmeyen ayarlar/sıra/alan kapsamıyla kabul edilmedi.499 tablo değişmezliği korundu,kendi9 hedef tabloda0 satır;#105 Draft. #105 kanıtları ile kaynak/metadata/SHA1→SHA256 ve temsil engelleri [görev raporunda](../asli-ceren-gorev-denetimi.md) bağlıdır. Onaysız veri kaybı veya tam davranış eşdeğerliği kararı verilmedi.
+
+Son geçerli performans uygulaması1209694;K10/50 VU kabulü açık. Bu güncelleme yeni yük veya bütün Moodle özelliklerinin aktarımı değildir. YZ/insan aktif eforu ölçülmedi, ek insan incelemesi beklenmiyor.

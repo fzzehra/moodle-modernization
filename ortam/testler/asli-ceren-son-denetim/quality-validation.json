@@ -1,0 +1,25 @@
+{
+  "tests": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "6 real cross-process FILE cases and3 realHTTP ErrorBody cases;not performance runs"
+  },
+  "e2e_fixture_build": "success0warning0error;no unnecessary browser rerun for type namespace move",
+  "source_hashes": {
+    "src/Moodle.Api/Errors/ApiErrorMiddleware.cs": "a819bac3f9aaac5ff6db7babfd21923dbb3c0b4452cf1c20be7f8eb81a516825",
+    "tests/Moodle.FileConcurrencyProbe/Program.cs": "3cad2e8a7873f81657e8b2d9ab42dccd080ba579b295dc3a77d54c9395cd2167",
+    "tests/Moodle.E2eFixtures/Program.cs": "c2ee553955e4df84c7a361d5392388090789b09a164311747e76dc898c509ea9"
+  },
+  "trx_sha256": "b711f30bdfe61b93337e96f0a66de9e0b557339fe70251514d8a46028aaad367",
+  "base_main": "75d37467841be42e8a022c49b06c6b6b297c03d6",
+  "sonar_fixed_rules": [
+    "S8949:Ceren ApiErrorMiddleware cancellation token",
+    "S3903:Ceren FileConcurrencyProbe types",
+    "S3903:Ceren E2eFixtures Credentials"
+  ],
+  "global_gate_or_exclusions_changed": false,
+  "active_ai_human_effort": "not measured",
+  "layout": "Minimal block namespaces in existing top-level helper files;type properties and process protocol unchanged",
+  "web_source_unchanged_since_109": true
+}

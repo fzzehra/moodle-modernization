@@ -1,3 +1,4 @@
+using Moodle.E2eFixtures;
 using System.Security.Cryptography;
 using System.Text.Json;
 using Microsoft.AspNetCore.Identity;
@@ -64,4 +65,8 @@ static void Check(IdentityResult result)
 {
     if (!result.Succeeded) throw new InvalidOperationException(string.Join(",", result.Errors.Select(x => x.Code)));
 }
+
+namespace Moodle.E2eFixtures
+{
 record Credentials(string username, string password, string teacherUsername, int teacherId, string learnerUsername, int learnerId);
+}

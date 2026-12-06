@@ -407,7 +407,7 @@ public sealed class AdvSkeletonTests
         using (var production = new ServiceCollection().AddInfrastructure().BuildServiceProvider())
         using (var scope = production.CreateScope())
         {
-            Assert.Throws<InvalidOperationException>(() => scope.ServiceProvider.GetRequiredService<ICourseEnrolmentCommand>());
+            Assert.IsType<Moodle.Infrastructure.Courses.CrsCourseEnrolmentCommand>(scope.ServiceProvider.GetRequiredService<ICourseEnrolmentCommand>());
             Assert.Throws<InvalidOperationException>(() => scope.ServiceProvider.GetRequiredService<IEnrolmentRequestService>());
             Assert.Throws<InvalidOperationException>(() => scope.ServiceProvider.GetRequiredService<IAdvisorDecisionService>());
         }

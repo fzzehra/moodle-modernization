@@ -43,6 +43,7 @@ public sealed class CrsApiFixture : IAsyncLifetime
                 services.RemoveAll<DbContextOptions<CrsDbContext>>();
                 services.RemoveAll<IDbContextOptionsConfiguration<CrsDbContext>>();
                 services.AddDbContext<CrsDbContext>(options => options.UseNpgsql(connectionString));
+                services.UseAdvDatabase(connectionString!); // K1: ADV kapısı aynı veritabanını şart koşar.
                 services.RemoveAll<ICurrentUser>();
                 services.RemoveAll<IAccessPolicy>();
                 // CRS testleri yalnızca kendi kaydettikleri uzantıları görür. FILE/ASG/GRD uzantılarının

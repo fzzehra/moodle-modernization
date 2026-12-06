@@ -42,6 +42,7 @@ public class AsgCrsMergeTests
         services.RemoveAll<DbContextOptions<CrsDbContext>>();
         services.RemoveAll<Microsoft.EntityFrameworkCore.Infrastructure.IDbContextOptionsConfiguration<CrsDbContext>>();
         services.AddDbContext<CrsDbContext>(o=>o.UseNpgsql(postgres.GetConnectionString()));
+        services.UseAdvDatabase(postgres.GetConnectionString());
         services.AddDbContext<MoodleDbContext>(o=>o.UseNpgsql(postgres.GetConnectionString()));
         services.AddScoped<ICurrentUser>(_=>new Evaluator());
         services.AddScoped<IAccessPolicy>(_=>new ModulePolicy());
@@ -51,6 +52,7 @@ public class AsgCrsMergeTests
         var sp=scope.ServiceProvider;
         var crs=sp.GetRequiredService<CrsDbContext>(); var asg=sp.GetRequiredService<MoodleDbContext>();
         await crs.Database.MigrateAsync(); await asg.Database.MigrateAsync();
+        await sp.GetRequiredService<Moodle.Infrastructure.Advising.AdvDbContext>().Database.MigrateAsync(); // K1: Student kaydı ADV kontenjan kapısından geçer.
         var service=sp.GetRequiredService<CrsService>();
         var category=await service.SaveCategoryAsync(new(){Name="Merge fixture"});
         var course=await service.SaveCourseAsync(new(){CategoryId=category.Id,FullName="Real course",ShortName="MERGE"});

@@ -364,7 +364,13 @@ public interface IAdvisorDecisionService
 
 **Kısmi başarısızlık:** CRS commit edilir ama ADV edilemezse talep `Pending` kalır. Sonraki onay `AlreadyActiveStudent` alır ve talebi `Approved` yapar; ret `409` alır. Tutarsız durum yalnızca onaya dönüşebilir.
 
-**Testler:** `AdvPostgresTests`. Kilit açık transaction ister; aynı ders commit edilene kadar sıralanır, başka ders bağımsızdır; aynı bağlantıda yeniden alınabilir.
+**Uygulama (CRS tarafı, `sinem/adv-crs-enrolment`):** `CrsCourseEnrolmentCommand` gerçek komuttur; yalnızca CRS ders kilidini alır. ADV ayağı `IStudentCapacityGate` / `AdvStudentCapacityGate` ile sağlanır: ADV kilidi alınır, sınır okunur, CRS yazımı kilit tutulurken çalışır. `CrsService.EnrolAsync` (elle Student kaydı) bu kapıdan geçer. `UpdateEnrolmentAsync` sonucu etkin Student olan her gerçek yazımda kapıdan geçer; önceki durum kilit altında yeniden okunur. Böylece eşzamanlı askıya alınmış bir kaydın kilitsiz yoldan yeniden etkinleşmesi engellenir. Değişiklik yapmayan güncelleme (CRS-NFR-05) ve sonucu etkin Student olmayan güncelleme sayımı artıramaz; bunlar kilitsiz kalır. Bu yollar yetkili kayıttır: kontenjanı aşabilir, aşım yalnızca tamsayı alanlarla loglanır (K3).
+
+**Aynı veritabanı:** `AdvDbContext`, K6 güvenlik düzeltmesindeki `AdvDatabaseConfiguration` ile yapılandırılır (kodda kimlik bilgisi yok; eksikse hata bağlantı açılışında). Kapı her çağrıda, hiçbir yazımdan önce ADV ve CRS bağlantı dizelerinin aynı sunucu, port ve veritabanını gösterdiğini doğrular. Göstermiyorsa değer içermeyen bir hatayla durur.
+
+**Ekip kararı bekleyen nokta (`StartsAt`):** Başlangıcı ileri tarihli bir Student kaydı oluşturulurken kilide katılır. Ancak K2 gereği (tarih aralığı dışındaki kayıtlar sayılmaz) sayılmaz. Tarihi geldiğinde bir yazım olmadan etkinleşir; bu yüzden o anda kontenjan aşılabilir ve aşım loglanmaz. Bu davranış K1/K2 ve bu sözleşmeyle uyumludur. Değiştirmek için ileri tarihli kayıtların sayılması ya da etkinleşme anında bir kontrol/log yapılması gerekir; ikisi de K2'yi değiştiren bir ekip kararıdır. Kayıt komutu (ADV yolu) ileri tarihli kayıt oluşturmaz.
+
+**Testler:** `CrsCourseEnrolmentCommandPostgresTests` ve `AdvPostgresTests`. Kilit açık transaction ister; aynı ders commit edilene kadar sıralanır, başka ders bağımsızdır; aynı bağlantıda yeniden alınabilir.
 
 ## 7. Aktarım eşlemesi (WBS-4)
 

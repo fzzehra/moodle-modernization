@@ -1,0 +1,43 @@
+{
+  "counts": {
+    "old": [
+      {
+        "users": 15,
+        "courses": 3,
+        "assignments": 4,
+        "content_submissions": 10,
+        "new_rows": 4,
+        "numeric_grades": 5
+      }
+    ],
+    "new": [
+      {
+        "users": 15,
+        "courses": 3,
+        "assignments": 4,
+        "content_submissions": 10,
+        "numeric_grades": 5
+      }
+    ]
+  },
+  "SENG101_expected_scores": [
+    {
+      "username": "ogrenci1",
+      "score": 85.0
+    },
+    {
+      "username": "ogrenci2",
+      "score": 72.0
+    },
+    {
+      "username": "ogrenci3",
+      "score": 90.0
+    },
+    {
+      "username": "ogrenci4",
+      "score": 55.0
+    }
+  ],
+  "grade_fixture": "five SampleDataset grades inserted ONLY in isolated new DB; new seed does not seed GRD",
+  "old_new_rows": "Moodle structural new rows not represented in new ASG"
+}

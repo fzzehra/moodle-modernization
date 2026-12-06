@@ -117,6 +117,31 @@ Test üretimi: gerçek bölüm aidiyeti/CSRF/yetki, ders commit/silme beklemesi,
 Playwright gerçek Identity kullanıcıları ve gerçek CRS API kayıtlarıyla A/B'yi tamamladı; 9/9 geçti, skip kaldırıldı. Kategori/ders ve kullanıcı temizliği doğrulandı. Tüm son sayılar DOGRULAMA.json/finalSectionDelivery alanında kaydedilir.
 Toplam YZ süresi: **Ölçülmedi / kullanıcı tarafından doldurulacak**. Test koşu süreleri geliştirme eforu sayılmadı. Geçmiş kayıtlar değiştirilmedi; COCOMO ve karşılaştırma yapılmadı.
 
+## 02–03.12.2026 — WBS-6 K8/K9/K10 performans ölçümleri
+
+Araç: Codex; bu oturumun kesin model sürümü bağımsız araç kaydıyla doğrulanmadığından yazılmadı. Kullanıcı yalnız WBS-6 performans görevini, üretim kodunu değiştirmeden ve commit/push/PR/merge yapmadan yetkilendirdi. Bağlam: WBS-1 §6/§8 ve orijinal k6/ham başlangıç kanıtları; WBS-2 yığın/mimari kararları; güncel main `9b99f11`; mevcut CRS/ASG/GRD/FILE seed, AUTH oturumları ve Blazor yaşam döngüsü. Yeni dal `ceren/wbs6-k8-k9-k10`; önceki açık PR #59/#60 değişiklikleri taşınmadı.
+
+YZ desteğiyle izole ortam kurulum/fixture denetimi, k6 ve ayrı Playwright betikleri, Docker kaynak örnekleme, özet/istatistik/ham kanıt denetimi ve Türkçe performans bölümü hazırlandı. Moodle kaynak DB/dataroot salt okunur kaynaktan kopyalandı; test hesapları ve beş eksik yeni GRD fixture notu yalnız kopyalarda düzenlendi. Mevcut proje verileri silinmedi; diğer üyelerin üretim kodu veya belgelerindeki satırlar değiştirilmedi. Ortak WBS-6 iskeleti bulunmadığından kendi bağımsız bölümüm oluşturuldu.
+
+Hazırlık sorunları: Moodle CLI kök yolu/dataroot izinleri yalnız kopyada düzeltildi; FILE seed gerçek ClamAV ile tamamlandı ve test runtime'ında yeniden seed kapatıldı. Görünür olmayan Moodle katalog/ders seçicileri, ödev HTML entity farkı, not hücresinin Actions menüsü ve yeni ders detayındaki iki SENG101 alanı test betiklerinde düzeltildi. Geçersiz koşular arşivlendi, etkilenen seriler yeniden alındı; ürün hatası veya başarı diye gösterilmedi. 02.12'de bir pilot başlatma girişimi otomatik onay incelemesi kullanım sınırı nedeniyle hiç çalışmadı. 03.12 kullanıcı devam talimatından sonra kalan yeni tarayıcı koşuları tamamlandı; gün farkı raporun sınırlılığına eklendi.
+
+Gerçek sonuç: 80 k6 HTML + 80 tarayıcı ölçümü = 160 koşu; pilot/ısınma/arşiv hariç. HTML eski 6.826/yeni 16.500 istekte sıfır hata; browser eski 1.507 denemede 996, yeni 3.972 denemede 11 zaman aşımı. Yeni katalog 50 VU 11/441 (%2,49) ile ek browser K9 eşiğini geçmedi. HTML K8/K9 8/8; K10 5/8 geçti, genel K10 kabulü verilmedi. Browser 50 VU ders/ödev/not içerik p95'i 1 saniyeyi aştı; katalog sansürlü. 160/160 koşunun ham hedef sayıları/hata oranları summary ile doğrulandı; Python sözdizimi ve U fonksiyonunun iki referans kontrolü geçti. Bu veri toplama sayıları 160 başarılı ürün testi değildir. Üretim kodu değişmediği için .NET regresyonu/WBS-5 bu görevde çalıştırılmadı.
+
+Mann–Whitney yalnız beş koşu p95'iyle n=5+5 kullanır; 12 sansürsüz eşleşmede exact p=0,0079365, 16 planlı karşılaştırma için Holm p=0,126984. Dört sansürlü browser 50 VU çifti dışarıda bırakıldı; istek sayıları bağımsız n diye kullanılmadı. Aynı host/yük üreticisi, sabit sıra, cache, küçük veri ve gün farkı nedensel çıkarımı sınırlar. Kanıt: [WBS-6 raporu](../WBS-6-performans-asli-ceren.md), [betikler ve yeniden üretim](../../ortam/testler/wbs6/README.md), [ham veri denetimi](../../ortam/testler/wbs6/evidence/verification.json).
+
+**Aktif YZ ve insan eforu: Ölçülmedi / doğrulanabilir kayıtla doldurulacak.** Koşu başlangıç/bitiş saatleri yalnız araç işlem süreleridir; aktif geliştirme eforu sayılmadı. Önceki 5 saat 19 dakika 16 saniye bu göreve veya aktif YZ eforuna aktarılmadı; süre tahmin edilmedi ve satırlar arasında çoğaltılmadı. İnsan incelemesi/ekip kabulü yapılmış sayılmadı. Önceki tarihsel YZ kayıtları korundu.
+
+Son teslim denetiminde k6 özetlerinin otomatik setup_data oturum çerezleri içerdiği görüldü. Paylaşılan 105 özetten yalnız bu ölçüm dışı alan çıkarıldı; her dosyanın performans metrikleri öncesi/sonrası SHA-256 ile aynı doğrulandı. Özgün kopyalar Git dışında tutuldu, handleSummary gelecekte bu alanı yazmayacak şekilde düzeltildi.
+
+## 05.12.2026 — WBS-6 teslim hazırlığı ve main uyumu
+
+Araç/model: Codex, gpt-6.1-sol. Bağlam: mevcut 160 koşu, WBS-1 §6/§8, ortak WBS-6 §2, 9b99f11..10d1b19 gerçek kod farkları ve ölçüm çalıştırıcıları. Kullanıcı yerel güvence commitini ve WBS-6 dalına main birleşmesini onayladı; push/PR yetkilendirmedi.
+
+YZ ile yapılan iş: 950 dosyanın SHA-256 envanteri, repo dışı arşivin içerik doğrulaması, yerel ara commit, main birleşmesi; izlenebilirlikteki tek çakışmada main PLAN kayıtlarının korunması ve yalnız WBS-6 ekinin taşınması; ortak performans tablosu, ayrıntılı güncellik/tekrar planı ve teslim denetimi. Mevcut ham veri korunur. Kaynak dosyalarda üretim değişikliği yok. Başlangıçta 640 nihai ölçüm dosyası, 187 ısınma/pilot, 102 hata/arşiv, 10 metaveri/özet ve 11 betik/rehber vardı.
+
+İnsan kararı: kapsam yalnız WBS-6; başarısız kriterler korunur, eski sonuçlar güncel sürüme atfedilmez. Bağımsız insan incelemesi bu teslim sonrasında kullanıcı tarafından yapılacak. Aktif YZ/insan eforu ölçülmedi; araç ve test süreleri efora dönüştürülmedi. Yeni yük koşusu yapılmadı; mevcut kayıt denetimleri teslim kontrolünde ayrı gösterilir. Güncel sürüm için fixture/imaj ve 50 VU üretici kalibrasyonu doğrulanmadan karşılaştırma kabulü verilmedi.
+
+Kanıt: ortak WBS-6 §2, ayrıntılı raporun güncellik bölümü, ortam/testler/wbs6/INVENTORY.md, inventory.json ve delivery-validation.json. PR #59/#60 değişiklikleri bu işe alınmadı; eski stash kayıtları korundu.
 ## 02.12.2026 — ASG dönüşüm kaydı (incelemeye hazır taslak)
 
 **Model ve sürüm:** Codex, gpt-6.1-sol (oturumda bildirilen model). Düşünme seviyesi ayrıca doğrulanmadı.

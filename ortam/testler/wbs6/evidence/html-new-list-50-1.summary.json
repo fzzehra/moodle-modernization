@@ -1,0 +1,191 @@
+{
+  "metrics": {
+    "page_failure_rate": {
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 750
+      },
+      "type": "rate"
+    },
+    "http_req_waiting": {
+      "contains": "time",
+      "values": {
+        "avg": 7.984030119999997,
+        "med": 3.758578,
+        "p(95)": 66.0919452
+      },
+      "type": "trend"
+    },
+    "http_req_failed": {
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 900
+      },
+      "type": "rate",
+      "contains": "default"
+    },
+    "http_req_connecting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.43644950000000005,
+        "med": 0,
+        "p(95)": 0.6541633999999739
+      }
+    },
+    "http_req_tls_handshaking": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0,
+        "med": 0,
+        "p(95)": 0
+      }
+    },
+    "http_req_receiving": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.06152304666666667,
+        "med": 0.024866,
+        "p(95)": 0.14428799999999997
+      }
+    },
+    "page_response_ms": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 4.825853817333334,
+        "med": 3.519196,
+        "p(95)": 11.749054949999993
+      }
+    },
+    "data_sent": {
+      "values": {
+        "count": 869110,
+        "rate": 45321.76292569336
+      },
+      "type": "counter",
+      "contains": "data"
+    },
+    "http_req_duration{expected_response:true}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 8.507580937777776,
+        "med": 4.2525925,
+        "p(95)": 66.21998140000001
+      }
+    },
+    "http_req_duration": {
+      "contains": "time",
+      "values": {
+        "avg": 8.507580937777776,
+        "med": 4.2525925,
+        "p(95)": 66.21998140000001
+      },
+      "type": "trend"
+    },
+    "vus": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 50,
+        "min": 0,
+        "max": 50
+      }
+    },
+    "page_requests": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 750,
+        "rate": 39.11049486747365
+      }
+    },
+    "iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 750,
+        "rate": 39.11049486747365
+      }
+    },
+    "data_received": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 3079545,
+        "rate": 160590.03855553883
+      }
+    },
+    "http_req_blocked": {
+      "values": {
+        "med": 0.0033375,
+        "p(95)": 1.4146783499999713,
+        "avg": 0.4532227855555552
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_req_sending": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.4620277711111111,
+        "med": 0.0229395,
+        "p(95)": 2.325702499999997
+      }
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 50,
+        "min": 50,
+        "max": 50
+      }
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 900,
+        "rate": 46.93259384096837
+      }
+    },
+    "iteration_duration": {
+      "values": {
+        "avg": 1006.8359304919993,
+        "med": 1005.3259885,
+        "p(95)": 1017.10234475
+      },
+      "type": "trend",
+      "contains": "time"
+    }
+  },
+  "root_group": {
+    "groups": [],
+    "checks": [],
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "options": {
+    "summaryTimeUnit": "",
+    "noColor": false,
+    "summaryTrendStats": [
+      "avg",
+      "med",
+      "p(95)"
+    ]
+  },
+  "state": {
+    "testRunDurationMs": 19176.438512,
+    "isStdOutTTY": false,
+    "isStdErrTTY": false
+  }
+}

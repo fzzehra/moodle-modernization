@@ -1,0 +1,38 @@
+{
+  "metric": "browser_data_ready_ms",
+  "system": "old",
+  "target": "grades",
+  "vus": 50,
+  "duration": 10,
+  "started_at": "2026-12-02T15:57:06.941Z",
+  "ended_at": "2026-12-02T15:57:23.111Z",
+  "requests": 50,
+  "mean_ms": 15114.468047859998,
+  "median_ms": 15071.2268915,
+  "p95_ms": 15161.767915949998,
+  "rps": 5,
+  "error_pct": 100,
+  "errors": [
+    {
+      "time": "2026-12-02T15:57:21.999Z",
+      "ms": 15070.335195,
+      "ok": false,
+      "account": "ogrenci1",
+      "error": "page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"http://wbs6-old/grade/report/user/index.php?id=2\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "time": "2026-12-02T15:57:22.012Z",
+      "ms": 15070.407973000001,
+      "ok": false,
+      "account": "ogrenci2",
+      "error": "page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"http://wbs6-old/grade/report/user/index.php?id=2\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "time": "2026-12-02T15:57:22.012Z",
+      "ms": 15070.429304000001,
+      "ok": false,
+      "account": "ogrenci3",
+      "error": "page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"http://wbs6-old/grade/report/user/index.php?id=2\", waiting until \"domcontentloaded\"\n"
+    }
+  ]
+}

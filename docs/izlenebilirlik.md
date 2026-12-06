@@ -146,3 +146,29 @@ Kurallar: [WBS-2 §5](WBS-2-tasarim.md). Eski kod referansları Moodle 5.3.1, re
 | PLAN-FR-04 | Y | Kaynak: WBS-1 §5.3 | `PlanRecommendationService.cs` (her `PlannedCourse.Reasons` en az bir gerekçe içerir) | T-PLAN-04 | — (yeni fonksiyon) | Geçti (yukarıdaki tüm `PlanRecommendationServiceTests` her satırda `Reasons`'ın boş olmadığını denetler) | YZ | (bu oturum: WBS-4) |
 | PLAN-FR-05 | Y | Kaynak: WBS-1 §5.1 | `src/Moodle.Api/Planning/PlanAuthorization.cs` (`RequireCanViewAsync`: atanmış danışman salt okunur erişebilir), `GET /students/{studentId}/plan`, `src/Moodle.Web/Pages/AdvisorPlan.razor` | T-PLAN-05 | — (yeni fonksiyon) | Geçti (geliştirme testi: `PlanAuthorizationTests.Assigned_advisor_can_view_their_students_plan`, `Site_manager_can_view_any_students_plan`; canlı doğrulama: `danisman1` oturumunda öğrenci #6 planı 200, kendi öğrencisi olmayan #8 403) | YZ | (bu oturum: WBS-4) |
 | PLAN-NFR-01 | Y | Kaynak: WBS-1 §4.1 AUTH-BR-08 | `PlanAuthorization.cs` (`RequireCanViewAsync`: sahibi/danışmanı/yönetici dışında `403 forbidden`; `/students/me/plan` kimliği her zaman oturumdan alır) | T-PLAN-06 | — (yeni fonksiyon) | Geçti (geliştirme testi: `PlanAuthorizationTests.Unrelated_user_is_rejected_with_403`, `Advisor_of_a_different_student_is_rejected`, `Anonymous_caller_is_rejected_with_401`; canlı doğrulama: `ogrenci2` → `ogrenci1`'in planına 403) | YZ | (bu oturum: WBS-4) |
+
+## WBS-6 K8/K9/K10 — Aslı Ceren (02–03.12.2026)
+
+Bu ek yalnız Aslı Ceren'in dört okuma senaryosundaki performans ölçümlerini izler; yukarıdaki ekip gereksinim/sonuç satırlarını değiştirmez. Uygulama tabanı `9b99f11`, dal `ceren/wbs6-k8-k9-k10`. Üretim kodu ve önceki açık PR değişiklikleri bu görevde değiştirilmedi/taşınmadı.
+
+| Ölçüt / kaynak | Senaryo ve araç | Eski–yeni gerçek sonuç | Kabul ve sınır | Kanıt |
+| --- | --- | --- | --- | --- |
+| K8 — WBS-1 §6/§8 | Katalog, SENG101, Ödev 1, kişisel not raporu; 5/50 bağımsız oturum, beş tekrar; k6 HTML + ayrı Chromium içerik-hazır | HTML p95 sekiz eşleşmede düştü; yeni 50 VU p95 9,58–61,68 ms. Tarayıcı 50 VU ders/ödev/not p95 8.666,38/4.418,29/9.976,10 ms; katalog sansürlü | Orijinal HTML K8 geçti (8/8); browser ek eşiğinde üç hedef >1.000 ms, katalogda kabul sonuçlandırılmadı. HTML kabuğu veri-hazır süresi değildir | [Rapor](WBS-6-performans-asli-ceren.md), [betikler](../ortam/testler/wbs6/README.md), [tablolar](../ortam/testler/wbs6/evidence/TABLES.md) |
+| K9 — WBS-1 §6/§8 | Aynı dört hedef; HTTP/URL/içerik ve kişisel not kontrolleri | HTML eski 6.826/yeni 16.500 istekte %0 hata. Browser eski 996/1.507, yeni 11/3.972 hata; yeni hataların tamamı katalog 50 VU 11/441 (%2,49) | HTML geçti; yeni browser katalog 50 VU geçmedi. Koşu returncode=0 ürün başarısı sayılmadı; geçersiz seçiciler arşivlenip yeniden ölçüldü | [Ham veri denetimi](../ortam/testler/wbs6/evidence/verification.json), [geçersiz koşular](../ortam/testler/wbs6/evidence/failures/README.md) |
+| K10 — WBS-1 §6/§8 | Uygulama ve DB ortalama/tepe CPU ve RAM; Docker stats, generator ayrı | HTML 5/8 tüm boyutlarda ≤ eski; katalog 5 VU, ödev 50 VU, not 5 VU RAM boyutlarında artış. Browser 1/8 geçti | Genel K10 kabulü yok; kaynak artışları gizlenmedi. Örneklenen tepe, aynı host, sabit sıra ve gün farkı sınırları raporlandı | [Sayısal karşılaştırma](../ortam/testler/wbs6/evidence/comparison.json), [ortam/kotalar](../ortam/testler/wbs6/evidence/runtime-manifest.json), [rol/sürüm denetimi](../ortam/testler/wbs6/evidence/roles-and-versions.json) |
+
+160 koşunun verisi doğrulandı; bu sayı 160 başarılı ürün testi anlamına gelmez. n=5+5 tekrar p95'iyle 12 sansürsüz eşleşmede U=0, p exact=0,0079365, planlanan 16 testte Holm p=0,126984; düzeltilmiş anlamlılık yok. Dört hatalı browser 50 VU eşleşmesinde U/hızlanma oranı hesaplanmadı. Bu kayıt WBS-5 işlevsel karşılaştırma veya WBS-4 aktarım kabulü değildir.
+
+**05.12.2026 teslim güncelliği:** Ortak [WBS-6 §2](WBS-6-kalite-olcumu.md#2-performans-k8-k9-k10-aslı-ceren) dolduruldu. Yukarıdaki sonuçlar `9b99f11` içindir; birleştirilen `10d1b19` için performans kabulü bekliyor. Yeni koşu yapılmadı; güncel sürümün ayrı doğrulama/tekrar planı ayrıntılı rapordadır. 160 mevcut koşunun ham sayıları yeniden doğrulandı.
+
+## WBS-6 güncel 50 VU doğrulaması — Aslı Ceren (06.12.2026)
+
+Ölçülen uygulama faea29755b3b3abe007ba6a7543e6838c9a6131a, merge edilmemiş PR109. Tarihsel160 ve ilk c33aadd80 korunur; yeni taze80 koşu ayrı kanıttır.5VU pilot, K11/K12 ve gerçek aktarım kapsam dışıdır.
+
+| Kriter | Ölçülen sonuç | Karar/kanıt |
+| --- | --- | --- |
+| K8 | 50VU HTML/browser sekiz eşleşmede 4/8 geçti; ayrıntılı başarısızlıklar raporda | [Güncel rapor](WBS-6-performans-guncel-asli-ceren.md), [ham doğrulama](../ortam/testler/wbs6-current-latest/evidence/raw-verification.json); genel kabul açık |
+| K9 | 50VU HTML/browser sekiz eşleşmede 8/8 geçti; ayrıntılı başarısızlıklar raporda | [Güncel rapor](WBS-6-performans-guncel-asli-ceren.md), [ham doğrulama](../ortam/testler/wbs6-current-latest/evidence/raw-verification.json); genel kabul açık |
+| K10 | 50VU HTML/browser sekiz eşleşmede 2/8 geçti; ayrıntılı başarısızlıklar raporda | [Güncel rapor](WBS-6-performans-guncel-asli-ceren.md), [ham doğrulama](../ortam/testler/wbs6-current-latest/evidence/raw-verification.json); genel kabul açık |
+
+Son tarayıcı doğrulamasında üretici %400 CPU kotasına dayandı (örnek tepe %409,55–418,00). K8 aşımı gözlemdir; bağımsız sunucu kapasite kabulü açık, dört browser hedefi ayrı/kalibre üreticiyle tekrar gerektirir.

@@ -1,0 +1,38 @@
+{
+  "metric": "browser_data_ready_ms",
+  "system": "old",
+  "target": "course",
+  "vus": 50,
+  "duration": 10,
+  "started_at": "2026-12-06T08:49:41.427Z",
+  "ended_at": "2026-12-06T08:49:57.488Z",
+  "requests": 50,
+  "mean_ms": 15049.908564940002,
+  "median_ms": 15050.2384585,
+  "p95_ms": 15052.03098985,
+  "rps": 5,
+  "error_pct": 100,
+  "errors": [
+    {
+      "time": "2026-12-06T08:49:56.434Z",
+      "ms": 15020.175932,
+      "ok": false,
+      "account": "ogrenci1",
+      "error": "page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"http://wbs6-old/course/view.php?id=2\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "time": "2026-12-06T08:49:56.477Z",
+      "ms": 15049.572718000001,
+      "ok": false,
+      "account": "ogrenci2",
+      "error": "page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"http://wbs6-old/course/view.php?id=2\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "time": "2026-12-06T08:49:56.477Z",
+      "ms": 15049.554771,
+      "ok": false,
+      "account": "ogrenci3",
+      "error": "page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"http://wbs6-old/course/view.php?id=2\", waiting until \"domcontentloaded\"\n"
+    }
+  ]
+}

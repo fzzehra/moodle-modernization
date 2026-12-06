@@ -1,0 +1,191 @@
+{
+  "root_group": {
+    "checks": [],
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": []
+  },
+  "options": {
+    "summaryTimeUnit": "",
+    "noColor": false,
+    "summaryTrendStats": [
+      "avg",
+      "med",
+      "p(95)"
+    ]
+  },
+  "state": {
+    "isStdOutTTY": false,
+    "isStdErrTTY": false,
+    "testRunDurationMs": 34019.41801
+  },
+  "metrics": {
+    "page_requests": {
+      "values": {
+        "rate": 9.318207616215478,
+        "count": 317
+      },
+      "type": "counter",
+      "contains": "default"
+    },
+    "http_req_sending": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 0.18477939999999995,
+        "avg": 0.08100590909090916,
+        "med": 0.024971
+      }
+    },
+    "http_req_waiting": {
+      "contains": "time",
+      "values": {
+        "avg": 880.7547145783369,
+        "med": 897.57433,
+        "p(95)": 1914.6503005999996
+      },
+      "type": "trend"
+    },
+    "http_req_failed": {
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 517
+      },
+      "type": "rate",
+      "contains": "default"
+    },
+    "http_req_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 985.8779985996127,
+        "med": 1019.824052,
+        "p(95)": 2196.7354887999995
+      }
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 50,
+        "min": 50,
+        "max": 50
+      }
+    },
+    "page_response_ms": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 1553.752541981072,
+        "med": 1503.001984,
+        "p(95)": 2332.044817599999
+      }
+    },
+    "iterations": {
+      "contains": "default",
+      "values": {
+        "count": 317,
+        "rate": 9.318207616215478
+      },
+      "type": "counter"
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 517,
+        "rate": 15.197202957676346
+      }
+    },
+    "http_req_duration{expected_response:true}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 985.8779985996127,
+        "med": 1019.824052,
+        "p(95)": 2196.7354887999995
+      }
+    },
+    "http_req_receiving": {
+      "contains": "time",
+      "values": {
+        "avg": 105.04227811218571,
+        "med": 78.405291,
+        "p(95)": 321.53454419999997
+      },
+      "type": "trend"
+    },
+    "http_req_tls_handshaking": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0,
+        "med": 0,
+        "p(95)": 0
+      }
+    },
+    "http_req_blocked": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.1037570116054159,
+        "med": 0.00691,
+        "p(95)": 0.5821637999999991
+      }
+    },
+    "iteration_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 2556.1425190410096,
+        "med": 2505.217092,
+        "p(95)": 3333.841819999999
+      }
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 118932,
+        "rate": 3496.0033697531203
+      }
+    },
+    "data_received": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 77246669,
+        "rate": 2270664.0359718488
+      }
+    },
+    "page_failure_rate": {
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 317
+      },
+      "type": "rate"
+    },
+    "http_req_connecting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.06638267698259188,
+        "med": 0,
+        "p(95)": 0.3996694
+      }
+    },
+    "vus": {
+      "values": {
+        "max": 50,
+        "value": 6,
+        "min": 0
+      },
+      "type": "gauge",
+      "contains": "default"
+    }
+  }
+}

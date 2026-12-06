@@ -1,0 +1,29 @@
+{
+  "new_package_files": 929,
+  "new_package_bytes": 156888304,
+  "largest_file": {
+    "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-50-3.points.json",
+    "bytes": 2236724,
+    "sha256": "8c6ee6c30ced1ab76a325b6dc354eaf55d867f0963bd443d87670990d9ac979e"
+  },
+  "preserved_original_evidence_files": 939,
+  "branch_history_blobs_scanned": 963,
+  "secret_pattern_findings": [],
+  "other_owner_sections": "byte-identical to origin/main outside section2",
+  "local_links_checked": 100,
+  "pre_existing_missing_paths": [
+    {
+      "file": "docs/WBS-6-kalite-olcumu.md",
+      "target": "../TestResults/wbs6-k4-real-auth-retry.trx",
+      "status": "pre_existing_other_owner"
+    },
+    {
+      "file": "docs/WBS-6-kalite-olcumu.md",
+      "target": "../TestResults/wbs6-k4-real-file.trx",
+      "status": "pre_existing_other_owner"
+    }
+  ],
+  "new_missing_paths": 0,
+  "python_ast": "passed",
+  "limitations": "Pattern scan is not proof against all unknown secret formats; synthetic fixture credentials in scripts are intentional."
+}

@@ -1,0 +1,38 @@
+{
+  "metric": "browser_data_ready_ms",
+  "system": "new",
+  "target": "course",
+  "vus": 50,
+  "duration": 15,
+  "started_at": "2026-12-02T16:08:56.039Z",
+  "ended_at": "2026-12-02T16:09:19.700Z",
+  "requests": 103,
+  "mean_ms": 10194.333942019419,
+  "median_ms": 8790.763178,
+  "p95_ms": 12973.2104603,
+  "rps": 6.866666666666666,
+  "error_pct": 100,
+  "errors": [
+    {
+      "time": "2026-12-02T16:09:08.121Z",
+      "ms": 12081.477587,
+      "ok": false,
+      "account": "ogrenci1",
+      "error": "locator.waitFor: Error: strict mode violation: locator('.crs-details').getByText('SENG101', { exact: true }) resolved to 2 elements:\n    1) <dd>SENG101</dd> aka getByText('SENG101'"
+    },
+    {
+      "time": "2026-12-02T16:09:08.203Z",
+      "ms": 12162.539848,
+      "ok": false,
+      "account": "ogrenci4",
+      "error": "locator.waitFor: Error: strict mode violation: locator('.crs-details').getByText('SENG101', { exact: true }) resolved to 2 elements:\n    1) <dd>SENG101</dd> aka getByText('SENG101'"
+    },
+    {
+      "time": "2026-12-02T16:09:08.510Z",
+      "ms": 12469.223053,
+      "ok": false,
+      "account": "ogrenci6",
+      "error": "locator.waitFor: Error: strict mode violation: locator('.crs-details').getByText('SENG101', { exact: true }) resolved to 2 elements:\n    1) <dd>SENG101</dd> aka getByText('SENG101'"
+    }
+  ]
+}

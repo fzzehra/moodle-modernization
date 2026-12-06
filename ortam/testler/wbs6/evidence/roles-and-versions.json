@@ -1,0 +1,317 @@
+{
+  "old_course_roles": [
+    {
+      "username": "asistan1",
+      "course": "SENG101",
+      "role": "teacher",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci1",
+      "course": "CENG301",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci1",
+      "course": "SENG101",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci1",
+      "course": "SENG201",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci10",
+      "course": "SENG101",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci2",
+      "course": "CENG301",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci2",
+      "course": "SENG101",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci2",
+      "course": "SENG201",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci3",
+      "course": "CENG301",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci3",
+      "course": "SENG101",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci3",
+      "course": "SENG201",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci4",
+      "course": "CENG301",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci4",
+      "course": "SENG101",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci4",
+      "course": "SENG201",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci5",
+      "course": "CENG301",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci5",
+      "course": "SENG101",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci5",
+      "course": "SENG201",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci6",
+      "course": "SENG101",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci7",
+      "course": "SENG101",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci8",
+      "course": "SENG101",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci9",
+      "course": "SENG101",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogretmen1",
+      "course": "SENG101",
+      "role": "editingteacher",
+      "suspended": 0
+    },
+    {
+      "username": "ogretmen1",
+      "course": "SENG201",
+      "role": "editingteacher",
+      "suspended": 0
+    },
+    {
+      "username": "ogretmen2",
+      "course": "CENG301",
+      "role": "editingteacher",
+      "suspended": 0
+    }
+  ],
+  "new_course_roles": [
+    {
+      "username": "asistan1",
+      "course": "SENG101",
+      "role": "Teacher",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci1",
+      "course": "CENG301",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci1",
+      "course": "SENG101",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci1",
+      "course": "SENG201",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci10",
+      "course": "SENG101",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci2",
+      "course": "CENG301",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci2",
+      "course": "SENG101",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci2",
+      "course": "SENG201",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci3",
+      "course": "CENG301",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci3",
+      "course": "SENG101",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci3",
+      "course": "SENG201",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci4",
+      "course": "CENG301",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci4",
+      "course": "SENG101",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci4",
+      "course": "SENG201",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci5",
+      "course": "CENG301",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci5",
+      "course": "SENG101",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci5",
+      "course": "SENG201",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci6",
+      "course": "SENG101",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci7",
+      "course": "SENG101",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci8",
+      "course": "SENG101",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci9",
+      "course": "SENG101",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogretmen1",
+      "course": "SENG101",
+      "role": "EditingTeacher",
+      "suspended": false
+    },
+    {
+      "username": "ogretmen1",
+      "course": "SENG201",
+      "role": "EditingTeacher",
+      "suspended": false
+    },
+    {
+      "username": "ogretmen2",
+      "course": "CENG301",
+      "role": "EditingTeacher",
+      "suspended": false
+    }
+  ],
+  "postgres": {
+    "wbs6-old-db": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "wbs6-new-db": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
+  },
+  "db_bytes": {
+    "wbs6-old-db": 92509875,
+    "wbs6-new-db": 10188467
+  },
+  "php": "PHP 8.3.36 (cli) (built: Oct 21 2026 15:59:49) (NTS)\nCopyright (c) The PHP Group\nZend Engine v4.3.36, Copyright (c) Zend Technologies\n    with Zend OPcache v8.3.36, Copyright (c), by Zend Technologies",
+  "dotnet": "Host:\n  Version:      10.0.15\n  Architecture: x64\n  Commit:       8e0f8ed231\n  RID:          linux-x64\n\n.NET SDKs installed:\n  No SDKs were found.\n\n.NET runtimes installed:\n  Microsoft.AspNetCore.App 10.0.15 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]\n  Microsoft.NETCore.App 10.0.15 [/usr/share/dotnet/shared/Microsoft.NETCore.App]\n\nOther architectures found:\n  None\n\nEnvironment variables:\n  DOTNET_RUNNING_IN_CONTAINER              [true]\n  DOTNET_VERSION                           [10.0.15]\n\nglobal.json file:\n  Not found\n\nLearn more:\n  https://aka.ms/dotnet/info\n\nDownload .NET:\n  https://aka.ms/dotnet/download",
+  "source_containers_unchanged": {
+    "moodle-docker-webserver-1": false,
+    "moodle-docker-db-1": false,
+    "asg-v2-modern-1": false,
+    "asg-v2-modern-db-1": false
+  },
+  "moodle_commit": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+  "new_commit": "9b99f11a91f2d48601e374cb73ac44d7f6a6e108",
+  "browser_runtime": {
+    "node": "v22.20.0",
+    "playwright": "1.56.1",
+    "chromium": "141.0.7390.37"
+  }
+}

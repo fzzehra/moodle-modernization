@@ -1,0 +1,10 @@
+{
+  "checked_utc": "2026-12-06T09:13:22.758122+00:00",
+  "node_syntax_checks": 4,
+  "k6_inspect_checks": 2,
+  "network": "none",
+  "load_sent": false,
+  "passed": true,
+  "initial_k6_inspect_attempt": "Docker env was not imported by inspect; rerun with explicit k6 -e options passed.",
+  "initial_delivery_attempt": "k6 points.json is JSON Lines; parser corrected. Self-generated report links accounted for."
+}

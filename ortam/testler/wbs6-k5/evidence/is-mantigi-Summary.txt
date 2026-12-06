@@ -1,0 +1,205 @@
+Summary
+  Generated on: 12/06/2026 - 17:46:56
+  Coverage date: 12/06/2026 - 17:43:41 - 12/06/2026 - 17:46:47
+  Parser: MultiReport (2x Cobertura)
+  Assemblies: 3
+  Classes: 179
+  Files: 117
+  Line coverage: 96.1%
+  Covered lines: 3700
+  Uncovered lines: 147
+  Coverable lines: 3847
+  Total lines: 7480
+  Branch coverage: 87.9% (1799 of 2045)
+  Covered branches: 1799
+  Total branches: 2045
+  Method coverage: 96.2% (793 of 824)
+  Full method coverage: 91.3% (753 of 824)
+  Covered methods: 793
+  Fully covered methods: 753
+  Total methods: 824
+
+Moodle.Application                                                        97%
+  Moodle.Application.Abstractions.AssignmentInfo                          50%
+  Moodle.Application.Abstractions.CompletedCourseInfo                    100%
+  Moodle.Application.Abstractions.ContextRef                             100%
+  Moodle.Application.Abstractions.CourseCapacityInfo                     100%
+  Moodle.Application.Abstractions.CourseInfo                              75%
+  Moodle.Application.Abstractions.ExistingEnrolmentInfo                  100%
+  Moodle.Application.Abstractions.PrerequisiteEvaluation                85.7%
+  Moodle.Application.Abstractions.PrerequisiteRuleInfo                   100%
+  Moodle.Application.Abstractions.StudentEnrolmentCommand                100%
+  Moodle.Application.Abstractions.StudentEnrolmentResult                 100%
+  Moodle.Application.Advising.AdvisorDecisionRequest                     100%
+  Moodle.Application.Advising.CourseAdvisingSettings                     100%
+  Moodle.Application.Advising.CourseAdvisingSettingsUpdate               100%
+  Moodle.Application.Advising.EnrolmentEligibility                        80%
+  Moodle.Application.Advising.EnrolmentRequestInfo                       100%
+  Moodle.Application.Advising.EnrolmentRequestResult                     100%
+  Moodle.Application.Assignments.AssignmentPermissions                   100%
+  Moodle.Application.Assignments.AssignmentService                      98.6%
+  Moodle.Application.Assignments.AssignmentView                          100%
+  Moodle.Application.Assignments.CreateAssignment                        100%
+  Moodle.Application.Assignments.IAssignmentStore                          0%
+  Moodle.Application.Assignments.MySubmission                            100%
+  Moodle.Application.Assignments.SaveResult                              100%
+  Moodle.Application.Assignments.SaveSubmission                          100%
+  Moodle.Application.Assignments.SubmissionPage                          100%
+  Moodle.Application.Assignments.SubmissionRow                           100%
+  Moodle.Application.Assignments.SubmitSubmission                        100%
+  Moodle.Application.Auth.CapabilityRules                                100%
+  Moodle.Application.Courses.CourseValidation                            100%
+  Moodle.Application.Courses.CrsChangeEvent                              100%
+  Moodle.Application.Courses.CrsConflictException                        100%
+  Moodle.Application.Courses.CrsEventExtensionPipeline                   100%
+  Moodle.Application.DataMigration.MigrationContext                      100%
+  Moodle.Application.DataMigration.MigrationReport                      87.8%
+  Moodle.Application.DataMigration.MigrationStepReport                   100%
+  Moodle.Application.DataMigration.MigrationStepResult                   100%
+  Moodle.Application.Errors.AppException                                 100%
+  Moodle.Application.Files.DraftInfo                                     100%
+  Moodle.Application.Files.FileArea                                      100%
+  Moodle.Application.Files.FileContent                                   100%
+  Moodle.Application.Files.FileMaintenanceResult                         100%
+  Moodle.Application.Files.FileMeta                                      100%
+  Moodle.Application.Files.FileRetentionRules                            100%
+  Moodle.Application.Files.FileSettings                                  100%
+  Moodle.Application.Files.FileTrashRules                                100%
+  Moodle.Application.Files.StoredBlob                                    100%
+  Moodle.Application.Files.TrashedFile                                   100%
+  Moodle.Application.Files.UploadLimits                                  100%
+  Moodle.Application.Files.UploadValidation                              100%
+  Moodle.Application.Grading.AssignmentGradeSaveResult                   100%
+  Moodle.Application.Grading.AssignmentGradeView                         100%
+  Moodle.Application.Grading.GradebookCell                               100%
+  Moodle.Application.Grading.GradebookItem                               100%
+  Moodle.Application.Grading.GradebookPaging                             100%
+  Moodle.Application.Grading.GradebookRow                                100%
+  Moodle.Application.Grading.GradebookView                               100%
+  Moodle.Application.Grading.GradeValidation                             100%
+  Moodle.Application.Grading.GradeVisibility                             100%
+  Moodle.Application.Grading.GrdConflictException                        100%
+  Moodle.Application.Grading.MyGradeRow                                  100%
+  Moodle.Application.Grading.MyGradesView                                100%
+  Moodle.Application.Planning.PlannedCourse                              100%
+  Moodle.Application.Planning.PlanRecommendationService                  100%
+  Moodle.Application.Planning.PlanResult                                 100%
+
+Moodle.Domain                                                           94.3%
+  Moodle.Domain.Advising.AdvisorAssignment                                80%
+  Moodle.Domain.Advising.CompletedCourse                                 100%
+  Moodle.Domain.Advising.CourseCapacity                                  100%
+  Moodle.Domain.Advising.EnrolmentRequest                                100%
+  Moodle.Domain.Advising.PrerequisiteRule                                100%
+  Moodle.Domain.Assignments.AsgDeletedCourse                             100%
+  Moodle.Domain.Assignments.Assignment                                   100%
+  Moodle.Domain.Assignments.Submission                                   100%
+  Moodle.Domain.Assignments.SubmissionRule                               100%
+  Moodle.Domain.Auth.SecurityEvent                                        80%
+  Moodle.Domain.Courses.Course                                           100%
+  Moodle.Domain.Courses.CourseCategory                                   100%
+  Moodle.Domain.Courses.CourseEnrolment                                  100%
+  Moodle.Domain.Courses.CourseSection                                    100%
+  Moodle.Domain.Files.FileBlob                                           100%
+  Moodle.Domain.Files.FileDraft                                          100%
+  Moodle.Domain.Files.FileEntry                                         76.1%
+  Moodle.Domain.Files.FileSetting                                        100%
+  Moodle.Domain.Grading.AssignmentGrade                                  100%
+  Moodle.Domain.Grading.GradeCategory                                     80%
+  Moodle.Domain.Grading.GradeItem                                        100%
+  Moodle.Domain.Grading.LearnerGrade                                    91.6%
+
+Moodle.Infrastructure                                                   96.1%
+  Moodle.Infrastructure.Advising.AdvAdvisorAssignmentQuery               100%
+  Moodle.Infrastructure.Advising.AdvCapacityQuery                        100%
+  Moodle.Infrastructure.Advising.AdvCourseAdvisingSettingsService        100%
+  Moodle.Infrastructure.Advising.AdvCourseCapacityLock                   100%
+  Moodle.Infrastructure.Advising.AdvDatabaseConfiguration                100%
+  Moodle.Infrastructure.Advising.AdvDbContext                            100%
+  Moodle.Infrastructure.Advising.AdvDbContextFactory                     100%
+  Moodle.Infrastructure.Advising.AdvEnrolmentRequestService             95.4%
+  Moodle.Infrastructure.Advising.AdvPrerequisiteQuery                    100%
+  Moodle.Infrastructure.Advising.AdvStudentCapacityGate                  100%
+  Moodle.Infrastructure.Assignments.AsgCourseDeletedExtension           95.3%
+  Moodle.Infrastructure.Assignments.AsgCourseWriteFence                  100%
+  Moodle.Infrastructure.Assignments.AssignmentFilePolicy                 100%
+  Moodle.Infrastructure.Assignments.AssignmentFileWriteScope             100%
+  Moodle.Infrastructure.Assignments.AssignmentSubmissionAccessPolicy     100%
+  Moodle.Infrastructure.Auth.AppUser                                     100%
+  Moodle.Infrastructure.Auth.AuthAccessPolicy                            100%
+  Moodle.Infrastructure.Auth.AuthCurrentUser                             100%
+  Moodle.Infrastructure.Auth.AuthDatabaseConfiguration                   100%
+  Moodle.Infrastructure.Auth.AuthDbContext                               100%
+  Moodle.Infrastructure.Auth.AuthDbContextFactory                          0%
+  Moodle.Infrastructure.Auth.AuthService                                 100%
+  Moodle.Infrastructure.Auth.Comparisons.ManualAccountStatusCheck        100%
+  Moodle.Infrastructure.Auth.LoginResult                                 100%
+  Moodle.Infrastructure.Auth.MoodleLegacyPasswordHasher<T>               100%
+  Moodle.Infrastructure.Courses.CourseSectionService                     100%
+  Moodle.Infrastructure.Courses.CrsBackgroundDeletionOptions             100%
+  Moodle.Infrastructure.Courses.CrsCourseDeletionJob                     100%
+  Moodle.Infrastructure.Courses.CrsCourseDeletionJobs                   91.4%
+  Moodle.Infrastructure.Courses.CrsCourseDeletionOutcome                 100%
+  Moodle.Infrastructure.Courses.CrsCourseDeletionProcessor              80.7%
+  Moodle.Infrastructure.Courses.CrsCourseDeletionRules                   100%
+  Moodle.Infrastructure.Courses.CrsCourseDeletionWorker                 75.5%
+  Moodle.Infrastructure.Courses.CrsCourseEnrolmentCommand                100%
+  Moodle.Infrastructure.Courses.CrsCourseOperationRegistry               100%
+  Moodle.Infrastructure.Courses.CrsCourseOperationRules                  100%
+  Moodle.Infrastructure.Courses.CrsDatabaseConfiguration                 100%
+  Moodle.Infrastructure.Courses.CrsDbContext                             100%
+  Moodle.Infrastructure.Courses.CrsDbContextFactory                      100%
+  Moodle.Infrastructure.Courses.CrsEventDispatcher                       100%
+  Moodle.Infrastructure.Courses.CrsEventDispatchWorker                  90.9%
+  Moodle.Infrastructure.Courses.CrsQueryCache                           92.3%
+  Moodle.Infrastructure.Courses.CrsService                              97.2%
+  Moodle.Infrastructure.DataMigration.Adv.CourseCompletionsStep         95.7%
+  Moodle.Infrastructure.DataMigration.Auth.AuthRolesStep                 100%
+  Moodle.Infrastructure.DataMigration.Auth.AuthUsersStep                96.5%
+  Moodle.Infrastructure.DataMigration.AuthCrsMigrationRegistration       100%
+  Moodle.Infrastructure.DataMigration.Crs.CrsCategoriesStep             95.5%
+  Moodle.Infrastructure.DataMigration.Crs.CrsCoursesStep                93.5%
+  Moodle.Infrastructure.DataMigration.Crs.CrsEnrolmentsStep             96.9%
+  Moodle.Infrastructure.DataMigration.Crs.CrsSectionsStep               95.7%
+  Moodle.Infrastructure.DataMigration.DryRunIdMap                         80%
+  Moodle.Infrastructure.DataMigration.InMemoryIdMap                      100%
+  Moodle.Infrastructure.DataMigration.MigrationHelpers                  91.6%
+  Moodle.Infrastructure.DataMigration.MigrationPlanException             100%
+  Moodle.Infrastructure.DataMigration.MigrationRunner                   97.6%
+  Moodle.Infrastructure.DataMigration.NpgsqlIdMap                        100%
+  Moodle.Infrastructure.DataMigration.NpgsqlTargetDataProbe               90%
+  Moodle.Infrastructure.DependencyInjection                              100%
+  Moodle.Infrastructure.Files.ClamAvOptions                              100%
+  Moodle.Infrastructure.Files.ClamAvVirusScanner                          75%
+  Moodle.Infrastructure.Files.Comparisons.ManualQuotaCalculator          100%
+  Moodle.Infrastructure.Files.ConsistencyReport                          100%
+  Moodle.Infrastructure.Files.CourseFilePolicy                           100%
+  Moodle.Infrastructure.Files.DraftUploadService                        90.9%
+  Moodle.Infrastructure.Files.FileCleanupOptions                         100%
+  Moodle.Infrastructure.Files.FileCleanupWorker                         90.9%
+  Moodle.Infrastructure.Files.FileConsistencyChecker                     100%
+  Moodle.Infrastructure.Files.FileCourseDeletedExtension                 100%
+  Moodle.Infrastructure.Files.FileHash                                   100%
+  Moodle.Infrastructure.Files.FileMaintenanceService                    95.2%
+  Moodle.Infrastructure.Files.FilesDatabaseConfiguration                 100%
+  Moodle.Infrastructure.Files.FilesDbContext                             100%
+  Moodle.Infrastructure.Files.FilesDbContextFactory                        0%
+  Moodle.Infrastructure.Files.FileService                               97.2%
+  Moodle.Infrastructure.Files.FileSettingsService                        100%
+  Moodle.Infrastructure.Files.FileStoreOptions                           100%
+  Moodle.Infrastructure.Files.FileTrashService                          96.2%
+  Moodle.Infrastructure.Files.IdentitySiteAdminQuery                     100%
+  Moodle.Infrastructure.Files.LocalDiskFileStore                        94.9%
+  Moodle.Infrastructure.Files.ScannerAwareSeed                          94.1%
+  Moodle.Infrastructure.Files.SeedScannerWait                            100%
+  Moodle.Infrastructure.Files.UserFilePolicy                             100%
+  Moodle.Infrastructure.Grading.GrdCourseDeletedExtension               95.6%
+  Moodle.Infrastructure.Grading.GrdDatabaseConfiguration                 100%
+  Moodle.Infrastructure.Grading.GrdDbContext                             100%
+  Moodle.Infrastructure.Grading.GrdDbContextFactory                        0%
+  Moodle.Infrastructure.Grading.GrdService                              98.9%
+  Moodle.Infrastructure.Persistence.AssignmentQuery                      100%
+  Moodle.Infrastructure.Persistence.AssignmentStore                     95.2%
+  Moodle.Infrastructure.Persistence.DesignTimeDbContextFactory             0%
+  Moodle.Infrastructure.Persistence.MoodleDbContext                      100%
+  Moodle.Infrastructure.Persistence.UnconfiguredConnectionInterceptor    100%

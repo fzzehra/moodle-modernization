@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-12-06T10:16:29.220345+00:00",
+  "recorded_utc": "2026-12-06T13:02:24.286206+00:00",
   "base_main": "12096949a23b07edc14f6a33c6c7f69a28ad816c",
   "working_tree_changes_included": true,
   "synthetic_fixture_import_not_full_legacy_acceptance": true,
@@ -7,9 +7,9 @@
   "tests": {
     "migration.trx": {
       "counts": {
-        "total": "52",
-        "executed": "52",
-        "passed": "52",
+        "total": "55",
+        "executed": "55",
+        "passed": "55",
         "failed": "0",
         "error": "0",
         "timeout": "0",
@@ -26,264 +26,279 @@
       },
       "cases": [
         {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F10\")",
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F06\")",
           "outcome": "Passed",
-          "duration": "00:00:01.0127066"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Unapproved_or_invalid_data_is_not_silently_converted(mutation: \"external-reference\", expectedCode: \"D11\")",
-          "outcome": "Passed",
-          "duration": "00:00:00.6020067"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F01\")",
-          "outcome": "Passed",
-          "duration": "00:00:00.7283716"
-        },
-        {
-          "name": "Moodle.IntegrationTests.NpgsqlIdMapTests.Eslemeyi_ekler_gunceller_ve_Any_dogru_doner",
-          "outcome": "Passed",
-          "duration": "00:00:00.0477446"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Mapped_references_are_used_and_unowned_target_collisions_are_rejected",
-          "outcome": "Passed",
-          "duration": "00:00:00.6213788"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F03\")",
-          "outcome": "Passed",
-          "duration": "00:00:00.7727299"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Malware_or_unavailable_scanner_never_accepts_content(unavailable: False)",
-          "outcome": "Passed",
-          "duration": "00:00:00.6548735"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F17\")",
-          "outcome": "Passed",
-          "duration": "00:00:00.7823682"
-        },
-        {
-          "name": "Moodle.IntegrationTests.FileCrossProcessTests.Shared_database_lock_preserves_content_across_processes_and_retry(cleanupFirst: True, outcome: \"success\")",
-          "outcome": "Passed",
-          "duration": "00:00:04.4270141"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F14\")",
-          "outcome": "Passed",
-          "duration": "00:00:00.9083246"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F02\")",
-          "outcome": "Passed",
-          "duration": "00:00:00.9746980"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Unapproved_or_invalid_data_is_not_silently_converted(mutation: \"rich-text\", expectedCode: \"D04\")",
-          "outcome": "Passed",
-          "duration": "00:00:00.6279746"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F09\")",
-          "outcome": "Passed",
-          "duration": "00:00:01.2285238"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F12\")",
-          "outcome": "Passed",
-          "duration": "00:00:00.6661193"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Unapproved_or_invalid_data_is_not_silently_converted(mutation: \"grade-timestamp\", expectedCode: \"D08\")",
-          "outcome": "Passed",
-          "duration": "00:00:00.5807539"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F18\")",
-          "outcome": "Passed",
-          "duration": "00:00:01.4937308"
-        },
-        {
-          "name": "Moodle.IntegrationTests.FileCrossProcessTests.Shared_database_lock_preserves_content_across_processes_and_retry(cleanupFirst: True, outcome: \"failure\")",
-          "outcome": "Passed",
-          "duration": "00:00:03.8522271"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Submitted_time_requires_a_unique_real_event_with_matching_identity_and_context(variant: \"ambiguous\", accepted: False)",
-          "outcome": "Passed",
-          "duration": "00:00:00.4897010"
+          "duration": "00:00:00.6884258"
         },
         {
           "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F13\")",
           "outcome": "Passed",
-          "duration": "00:00:00.9268529"
-        },
-        {
-          "name": "Moodle.IntegrationTests.VirusScannerTests.T_FILE_14_timeout_denies",
-          "outcome": "Passed",
-          "duration": "00:00:00.9999915"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F04\")",
-          "outcome": "Passed",
-          "duration": "00:00:00.9206961"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Positive_and_null_scores_import_exactly_without_approving_sentinel_or_flag_timestamp_loss",
-          "outcome": "Passed",
-          "duration": "00:00:00.5013972"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Migration_scans_real_clean_and_EICAR_content_before_store_and_product_commit",
-          "outcome": "Passed",
-          "duration": "00:00:00.9142893"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Submitted_time_requires_a_unique_real_event_with_matching_identity_and_context(variant: \"wrong-user\", accepted: False)",
-          "outcome": "Passed",
-          "duration": "00:00:00.6431923"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F11\")",
-          "outcome": "Passed",
-          "duration": "00:00:00.6602975"
-        },
-        {
-          "name": "Moodle.IntegrationTests.FileCrossProcessTests.Shared_database_lock_preserves_content_across_processes_and_retry(cleanupFirst: False, outcome: \"failure\")",
-          "outcome": "Passed",
-          "duration": "00:00:06.4120562"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Unapproved_or_invalid_data_is_not_silently_converted(mutation: \"unsupported-field\", expectedCode: \"D09\")",
-          "outcome": "Passed",
-          "duration": "00:00:00.5125428"
-        },
-        {
-          "name": "Moodle.IntegrationTests.VirusScannerTests.T_FILE_14_real_ClamAV_clean_and_EICAR",
-          "outcome": "Passed",
-          "duration": "00:00:00.0518391"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Unapproved_or_invalid_data_is_not_silently_converted(mutation: \"submitted-time\", expectedCode: \"D03/D05\")",
-          "outcome": "Passed",
-          "duration": "00:00:00.5933869"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Same_size_corrupt_bytes_fail_legacy_SHA1_before_any_target_write",
-          "outcome": "Passed",
-          "duration": "00:00:00.5794302"
-        },
-        {
-          "name": "Moodle.IntegrationTests.NpgsqlIdMapTests.Sonda_olmayan_tabloyu_atlar_dolu_tabloyu_bulur",
-          "outcome": "Passed",
-          "duration": "00:00:00.3760361"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Unapproved_or_invalid_data_is_not_silently_converted(mutation: \"wrong-owner\", expectedCode: \"D06\")",
-          "outcome": "Passed",
-          "duration": "00:00:00.5421536"
-        },
-        {
-          "name": "Moodle.IntegrationTests.FileCrossProcessTests.Shared_database_lock_preserves_content_across_processes_and_retry(cleanupFirst: False, outcome: \"success\")",
-          "outcome": "Passed",
-          "duration": "00:00:03.4763493"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F15\")",
-          "outcome": "Passed",
-          "duration": "00:00:02.4041286"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F19\")",
-          "outcome": "Passed",
-          "duration": "00:00:01.2134888"
-        },
-        {
-          "name": "Moodle.IntegrationTests.VirusScannerTests.T_FILE_14_unavailable_daemon_denies",
-          "outcome": "Passed",
-          "duration": "00:00:00.0318753"
-        },
-        {
-          "name": "Moodle.IntegrationTests.FileCrossProcessTests.Shared_database_lock_preserves_content_across_processes_and_retry(cleanupFirst: True, outcome: \"cancelled\")",
-          "outcome": "Passed",
-          "duration": "00:00:03.7605814"
-        },
-        {
-          "name": "Moodle.IntegrationTests.CourseCompletionsMigrationTests.Runner_imports_using_mapped_references_and_preserves_ids_across_retries",
-          "outcome": "Passed",
-          "duration": "00:00:01.2779634"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F08\")",
-          "outcome": "Passed",
-          "duration": "00:00:00.7307722"
+          "duration": "00:00:00.6362038"
         },
         {
           "name": "Moodle.IntegrationTests.AsgMigrationTests.Representable_gradebook_visibility_and_final_value_are_preserved_without_recalculation",
           "outcome": "Passed",
-          "duration": "00:00:00.6284927"
+          "duration": "00:00:00.5709921"
         },
         {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F06\")",
+          "name": "Moodle.IntegrationTests.VirusScannerTests.T_FILE_14_real_ClamAV_clean_and_EICAR",
           "outcome": "Passed",
-          "duration": "00:00:00.8647501"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.A_map_to_a_missing_target_user_and_an_inconsistent_owned_ID_are_rejected",
-          "outcome": "Passed",
-          "duration": "00:00:00.5400130"
-        },
-        {
-          "name": "Moodle.IntegrationTests.FileCrossProcessTests.Shared_database_lock_preserves_content_across_processes_and_retry(cleanupFirst: False, outcome: \"cancelled\")",
-          "outcome": "Passed",
-          "duration": "00:00:05.3720235"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F05\")",
-          "outcome": "Passed",
-          "duration": "00:00:00.7460109"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Unapproved_or_invalid_data_is_not_silently_converted(mutation: \"precision\", expectedCode: \"D07\")",
-          "outcome": "Passed",
-          "duration": "00:00:00.5200836"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Killed_process_recovers_without_duplicate_rows_or_untracked_content(checkpoint: \"after-commit-before-map\")",
-          "outcome": "Passed",
-          "duration": "00:00:01.3387153"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Killed_process_recovers_without_duplicate_rows_or_untracked_content(checkpoint: \"after-staging\")",
-          "outcome": "Passed",
-          "duration": "00:00:01.2934774"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F16\")",
-          "outcome": "Passed",
-          "duration": "00:00:00.7218606"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Unapproved_or_invalid_data_is_not_silently_converted(mutation: \"empty-new\", expectedCode: \"D03/D05\")",
-          "outcome": "Passed",
-          "duration": "00:00:00.5585152"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F07\")",
-          "outcome": "Passed",
-          "duration": "00:00:00.8620009"
-        },
-        {
-          "name": "Moodle.IntegrationTests.AsgMigrationTests.Malware_or_unavailable_scanner_never_accepts_content(unavailable: True)",
-          "outcome": "Passed",
-          "duration": "00:00:00.6105907"
+          "duration": "00:00:00.0739982"
         },
         {
           "name": "Moodle.IntegrationTests.AsgMigrationTests.Submitted_time_requires_a_unique_real_event_with_matching_identity_and_context(variant: \"single\", accepted: True)",
           "outcome": "Passed",
-          "duration": "00:00:00.5834890"
+          "duration": "00:00:00.4763966"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F07\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.6448851"
+        },
+        {
+          "name": "Moodle.IntegrationTests.VirusScannerTests.T_FILE_14_unavailable_daemon_denies",
+          "outcome": "Passed",
+          "duration": "00:00:00.0358763"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F11\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.6385248"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Unapproved_or_invalid_data_is_not_silently_converted(mutation: \"precision\", expectedCode: \"D07\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.5789445"
+        },
+        {
+          "name": "Moodle.IntegrationTests.CourseCompletionsMigrationTests.Runner_imports_using_mapped_references_and_preserves_ids_across_retries",
+          "outcome": "Passed",
+          "duration": "00:00:01.0109057"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.SQL_metacharacters_in_source_values_are_preserved_as_data",
+          "outcome": "Passed",
+          "duration": "00:00:00.6079606"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F10\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.8517831"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Unapproved_or_invalid_data_is_not_silently_converted(mutation: \"rich-text\", expectedCode: \"D04\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.5420744"
+        },
+        {
+          "name": "Moodle.IntegrationTests.FileCrossProcessTests.Shared_database_lock_preserves_content_across_processes_and_retry(cleanupFirst: True, outcome: \"success\")",
+          "outcome": "Passed",
+          "duration": "00:00:03.0926752"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Unapproved_or_invalid_data_is_not_silently_converted(mutation: \"empty-new\", expectedCode: \"D03/D05\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.5587175"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Malware_or_unavailable_scanner_never_accepts_content(unavailable: False)",
+          "outcome": "Passed",
+          "duration": "00:00:00.5683845"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Positive_and_null_scores_import_exactly_without_approving_sentinel_or_flag_timestamp_loss",
+          "outcome": "Passed",
+          "duration": "00:00:00.4692688"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F02\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.6827579"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Killed_process_recovers_without_duplicate_rows_or_untracked_content(checkpoint: \"after-staging\")",
+          "outcome": "Passed",
+          "duration": "00:00:01.3277580"
+        },
+        {
+          "name": "Moodle.IntegrationTests.FileCrossProcessTests.Shared_database_lock_preserves_content_across_processes_and_retry(cleanupFirst: False, outcome: \"cancelled\")",
+          "outcome": "Passed",
+          "duration": "00:00:04.8109616"
+        },
+        {
+          "name": "Moodle.IntegrationTests.NpgsqlIdMapTests.Eslemeyi_ekler_gunceller_ve_Any_dogru_doner",
+          "outcome": "Passed",
+          "duration": "00:00:00.0423026"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Malware_or_unavailable_scanner_never_accepts_content(unavailable: True)",
+          "outcome": "Passed",
+          "duration": "00:00:00.5520189"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F12\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.5241903"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.SQL_identifier_injection_is_rejected_before_read_or_write(prefix: \"m_; DROP TABLE m_assign;--\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.3741090"
+        },
+        {
+          "name": "Moodle.IntegrationTests.FileCrossProcessTests.Shared_database_lock_preserves_content_across_processes_and_retry(cleanupFirst: False, outcome: \"failure\")",
+          "outcome": "Passed",
+          "duration": "00:00:05.4452866"
+        },
+        {
+          "name": "Moodle.IntegrationTests.NpgsqlIdMapTests.Sonda_olmayan_tabloyu_atlar_dolu_tabloyu_bulur",
+          "outcome": "Passed",
+          "duration": "00:00:00.1466770"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F05\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.9391894"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F19\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.7708333"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Unapproved_or_invalid_data_is_not_silently_converted(mutation: \"submitted-time\", expectedCode: \"D03/D05\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.6103741"
+        },
+        {
+          "name": "Moodle.IntegrationTests.FileCrossProcessTests.Shared_database_lock_preserves_content_across_processes_and_retry(cleanupFirst: True, outcome: \"cancelled\")",
+          "outcome": "Passed",
+          "duration": "00:00:03.2314831"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Submitted_time_requires_a_unique_real_event_with_matching_identity_and_context(variant: \"ambiguous\", accepted: False)",
+          "outcome": "Passed",
+          "duration": "00:00:00.5851856"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Same_size_corrupt_bytes_fail_legacy_SHA1_before_any_target_write",
+          "outcome": "Passed",
+          "duration": "00:00:00.3814395"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F16\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.6319818"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Killed_process_recovers_without_duplicate_rows_or_untracked_content(checkpoint: \"after-commit-before-map\")",
+          "outcome": "Passed",
+          "duration": "00:00:01.0978490"
+        },
+        {
+          "name": "Moodle.IntegrationTests.FileCrossProcessTests.Shared_database_lock_preserves_content_across_processes_and_retry(cleanupFirst: True, outcome: \"failure\")",
+          "outcome": "Passed",
+          "duration": "00:00:03.5051408"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Unapproved_or_invalid_data_is_not_silently_converted(mutation: \"grade-timestamp\", expectedCode: \"D08\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.6009788"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Mapped_references_are_used_and_unowned_target_collisions_are_rejected",
+          "outcome": "Passed",
+          "duration": "00:00:00.6864835"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Migration_scans_real_clean_and_EICAR_content_before_store_and_product_commit",
+          "outcome": "Passed",
+          "duration": "00:00:00.8841795"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F08\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.5439254"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F18\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.8402397"
+        },
+        {
+          "name": "Moodle.IntegrationTests.FileCrossProcessTests.Shared_database_lock_preserves_content_across_processes_and_retry(cleanupFirst: False, outcome: \"success\")",
+          "outcome": "Passed",
+          "duration": "00:00:03.5241802"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F17\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.6294350"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F15\")",
+          "outcome": "Passed",
+          "duration": "00:00:02.1010867"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Unapproved_or_invalid_data_is_not_silently_converted(mutation: \"external-reference\", expectedCode: \"D11\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.5663258"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F03\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.9870279"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F04\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.7740515"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F01\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.6750793"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Unapproved_or_invalid_data_is_not_silently_converted(mutation: \"unsupported-field\", expectedCode: \"D09\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.5999894"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.SQL_identifier_injection_is_rejected_before_read_or_write(prefix: \"m_\\\"\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.3997516"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.A_map_to_a_missing_target_user_and_an_inconsistent_owned_ID_are_rejected",
+          "outcome": "Passed",
+          "duration": "00:00:00.4483637"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Submitted_time_requires_a_unique_real_event_with_matching_identity_and_context(variant: \"wrong-user\", accepted: False)",
+          "outcome": "Passed",
+          "duration": "00:00:00.4278234"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F14\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.5473863"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Real_Postgres_and_store_exercise_all_19_prepared_cases(id: \"F09\")",
+          "outcome": "Passed",
+          "duration": "00:00:01.1374541"
+        },
+        {
+          "name": "Moodle.IntegrationTests.VirusScannerTests.T_FILE_14_timeout_denies",
+          "outcome": "Passed",
+          "duration": "00:00:01.0055518"
+        },
+        {
+          "name": "Moodle.IntegrationTests.AsgMigrationTests.Unapproved_or_invalid_data_is_not_silently_converted(mutation: \"wrong-owner\", expectedCode: \"D06\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.5569564"
         }
       ]
     },
@@ -308,53 +323,53 @@
       },
       "cases": [
         {
+          "name": "Moodle.UnitTests.Migration.MigrationRunnerTests.Rapor_markdown_ve_json_kayip_bilgiyi_icerir",
+          "outcome": "Passed",
+          "duration": "00:00:00.1241092"
+        },
+        {
           "name": "Moodle.UnitTests.Migration.MigrationRunnerTests.Ikinci_kosuda_Inserted_sifirdir",
           "outcome": "Passed",
-          "duration": "00:00:00.0020499"
-        },
-        {
-          "name": "Moodle.UnitTests.Migration.MigrationRunnerTests.Basarisiz_adimin_bagimlilari_atlanir_digerleri_calisir",
-          "outcome": "Passed",
-          "duration": "00:00:00.0055383"
-        },
-        {
-          "name": "Moodle.UnitTests.Migration.MigrationRunnerTests.Plan_DependsOna_gore_siralar",
-          "outcome": "Passed",
-          "duration": "00:00:00.0123197"
+          "duration": "00:00:00.0024893"
         },
         {
           "name": "Moodle.UnitTests.Migration.MigrationRunnerTests.Dongu_bilinmeyen_bagimlilik_ve_yinelenen_ad_reddedilir",
           "outcome": "Passed",
-          "duration": "00:00:00.0008421"
+          "duration": "00:00:00.0014032"
         },
         {
           "name": "Moodle.UnitTests.Migration.MigrationRunnerTests.Adimin_firlattigi_istisna_hata_olarak_raporlanir",
           "outcome": "Passed",
-          "duration": "00:00:00.0028577"
+          "duration": "00:00:00.0048138"
         },
         {
           "name": "Moodle.UnitTests.Migration.MigrationRunnerTests.Hedefte_veri_var_esleme_bos_ise_baslamaz",
           "outcome": "Passed",
-          "duration": "00:00:00.0036797"
+          "duration": "00:00:00.0066963"
         },
         {
           "name": "Moodle.UnitTests.Migration.MigrationRunnerTests.DryRun_kalici_eslemeye_yazmaz_ama_sonraki_adimlar_gorur",
           "outcome": "Passed",
-          "duration": "00:00:00.0033532"
+          "duration": "00:00:00.0066254"
         },
         {
-          "name": "Moodle.UnitTests.Migration.MigrationRunnerTests.Rapor_markdown_ve_json_kayip_bilgiyi_icerir",
+          "name": "Moodle.UnitTests.Migration.MigrationRunnerTests.Plan_DependsOna_gore_siralar",
           "outcome": "Passed",
-          "duration": "00:00:00.0770038"
+          "duration": "00:00:00.0193481"
+        },
+        {
+          "name": "Moodle.UnitTests.Migration.MigrationRunnerTests.Basarisiz_adimin_bagimlilari_atlanir_digerleri_calisir",
+          "outcome": "Passed",
+          "duration": "00:00:00.0083524"
         }
       ]
     }
   },
   "source_hashes": {
-    "src/Moodle.Infrastructure/Migration/Asg/AsgMigrationProjection.cs": "fe972e5ab1ac7db07956f60ced31f13c5d3f323a090bab77ba86c54a5ffa8a6a",
-    "src/Moodle.Infrastructure/Migration/Asg/AsgMigrationSource.cs": "6d3d6d48ecc169a5908b71c3339f32b5d36f9fe400a3ce3dc81e8092b54593e6",
+    "src/Moodle.Infrastructure/Migration/Asg/AsgMigrationProjection.cs": "87939026447e282c07f74bf5663143d5ebd577b4ed4d29267343f543e5625283",
+    "src/Moodle.Infrastructure/Migration/Asg/AsgMigrationSource.cs": "4508dea55d3a14f3ea55755ea3240a3834d54e63daacd1ddae2a2076ff5c94d2",
     "src/Moodle.Infrastructure/Migration/Asg/AsgGrdFileMigrationStep.cs": "d48e5ca3b8dc287937d595d0318652a37171c24fe755986ab9ab0a4b2d091f7b",
-    "tests/Moodle.IntegrationTests/AsgMigrationTests.cs": "7533b7b5e017f32bacb2e906dbedd95ba079cee10cb9d35a7acec8405579028a",
+    "tests/Moodle.IntegrationTests/AsgMigrationTests.cs": "3c857f262a36cbec895b113cde03804112a0d6fc1b7e90d1361c206b71c9ee06",
     "tests/Moodle.MigrationProbe/Program.cs": "17ab3342d1f8ca982e8a147d27d86295af72b574dc7c9d6a22e3b413a85bf0f2"
   }
 }

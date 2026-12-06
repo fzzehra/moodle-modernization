@@ -2,8 +2,8 @@
   "outcome": "null_and_five_decimal_score_preserved",
   "result": {
     "DryRun": false,
-    "StartedAt": "2026-12-06T10:14:23.5088707+00:00",
-    "FinishedAt": "2026-12-06T10:14:23.58102+00:00",
+    "StartedAt": "2026-12-06T13:00:10.1334678+00:00",
+    "FinishedAt": "2026-12-06T13:00:10.2036868+00:00",
     "Steps": [
       {
         "Name": "auth.users",

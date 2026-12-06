@@ -452,7 +452,7 @@ Teknik engeller: AUTH/CRS gerçek import kayıtları ve bölüm eşlemesi; kayna
 | Kapsam | Gerçek sonuç | Sınır |
 | --- | --- | --- |
 | Ortak asg.grd_file step | 40 eşleme/13 karar/19 özgün fixture korunarak runner/map/store'a bağlandı | AUTH/CRS fixture eşlemeleri gerçek upstream import değildir |
-| Test | 52 entegrasyon +8 runner birim geçti,0 hata/0 skip | Kontrol scanner'ı ve ayrı gerçek ClamAV/EICAR kanıtı açıkça ayrıldı |
+| Test | 55 entegrasyon +8 runner birim geçti,0 hata/0 skip | Kontrol scanner'ı ve ayrı gerçek ClamAV/EICAR kanıtı açıkça ayrıldı |
 | 19 fixture | 10 destekli import/tekrar/devam;9 gerekçeli engel | F07/F08 kayıplı dönüşümleri yeşile çevrilmedi |
 | Bütünlük | Metadata/sayı/FK, kaynak SHA-1+size / hedef SHA-256, dedup, tekrar koşuda0 yeni satır | Temsil edilemeyen gerçek kaynak kayıtları kabul edilmedi |
 | Kesinti | Kontrollü rollback ve iki gerçek child-process kill/resume geçti | Yerel staging/journal kanıtı genel cutover/geri dönüş değildir |

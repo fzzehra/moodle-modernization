@@ -39,8 +39,12 @@ public sealed class AsgMigrationTests(AsgMigrationDatabase database) : IClassFix
 {
     private static readonly string FixtureRoot=Path.Combine(AppContext.BaseDirectory,"MigrationFixtures");
     private static readonly JsonArray Cases=JsonNode.Parse(File.ReadAllText(Path.Combine(FixtureRoot,"fixtures.json")))!["cases"]!.AsArray();
+    private static readonly JsonSerializerOptions EvidenceOptions=new(){WriteIndented=true};
     private static readonly string[] Tables=["Assignments","SubmissionRules","Submissions","grd_assignment_grades","grd_categories","grd_items","grd_grades","file_blob","file_entry"];
-    public static IEnumerable<object[]> Cases19()=>Cases.Select(c=>new object[]{c!["id"]!.GetValue<string>()});
+    public static TheoryData<string> Cases19()
+    {
+        var result=new TheoryData<string>();foreach(var item in Cases)result.Add(item!["id"]!.GetValue<string>());return result;
+    }
     private static JsonObject Case(string id)=>Cases.Single(c=>c!["id"]!.GetValue<string>()==id)!.DeepClone().AsObject();
 
     [Theory]
@@ -271,6 +275,26 @@ public sealed class AsgMigrationTests(AsgMigrationDatabase database) : IClassFix
         await EvidenceAsync("real-clamav",new{clean_import_passed=true,eicar_denied_before_store=true,denied,product_rows_after_eicar=0});
     }
 
+    [Theory]
+    [InlineData("m_; DROP TABLE m_assign;--")]
+    [InlineData("m_\"")]
+    public async Task SQL_identifier_injection_is_rejected_before_read_or_write(string prefix)
+    {
+        await using var lab=await LabAsync(Case("F02"));var before=await lab.SourceSnapshotAsync();
+        var step=new AsgGrdFileMigrationStep(lab.Target,lab.Store,new(Path.Combine(FixtureRoot,"filedir"),true,prefix),new ControlledScanner());
+        var result=await step.RunAsync(lab.Context(false),default);Assert.True(result.Failed);Assert.Contains(result.Errors,e=>e.Contains("prefix"));
+        Assert.Equal(before,await lab.SourceSnapshotAsync());Assert.Equal(0,await lab.CountAsync("Assignments"));
+    }
+
+    [Fact]
+    public async Task SQL_metacharacters_in_source_values_are_preserved_as_data()
+    {
+        var input=Case("F02");input["source"]!["assign"]![0]!["name"]="Robert'); DROP TABLE Assignments;--";
+        input["expected"]!["records"]!["Assignments"]![0]!["Title"]=input["source"]!["assign"]![0]!["name"]!.DeepClone();
+        await using var lab=await LabAsync(input);var result=await lab.RunnerAsync();Assert.True(result.Success,result.ToJson());
+        await lab.AssertRowsAsync(input["expected"]!["records"]!.AsObject());
+    }
+
     private async Task<Lab> LabAsync(JsonObject input,int offset=0)
     {
         var targetConnection=await database.DatabaseAsync();var sourceConnection=await database.DatabaseAsync();
@@ -314,7 +338,7 @@ public sealed class AsgMigrationTests(AsgMigrationDatabase database) : IClassFix
     private static async Task EvidenceAsync(string name,object value)
     {
         var directory=Environment.GetEnvironmentVariable("ASG_MIGRATION_EVIDENCE_DIR");if(directory is null)return;
-        Directory.CreateDirectory(directory);await File.WriteAllTextAsync(Path.Combine(directory,name+".json"),JsonSerializer.Serialize(value,new JsonSerializerOptions{WriteIndented=true}));
+        Directory.CreateDirectory(directory);await File.WriteAllTextAsync(Path.Combine(directory,name+".json"),JsonSerializer.Serialize(value,EvidenceOptions));
     }
     private sealed class Failure(string checkpoint):IAsgMigrationCheckpoint
     {public Task ReachedAsync(string point,CancellationToken ct)=>point==checkpoint?Task.FromException(new IOException("Controlled staging interruption")):Task.CompletedTask;}

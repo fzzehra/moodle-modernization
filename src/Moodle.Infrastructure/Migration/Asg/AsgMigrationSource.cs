@@ -1,7 +1,9 @@
 using System.Data;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
+using System.Diagnostics.CodeAnalysis;
 using Moodle.Application.DataMigration;
+using Npgsql;
 
 namespace Moodle.Infrastructure.DataMigration.Asg;
 
@@ -44,12 +46,12 @@ internal sealed record AsgMigrationSource(Dictionary<string, List<JsonObject>> T
                 var parameter=command.CreateParameter();parameter.ParameterName="table";parameter.Value=prefix+"logstore_standard_log";command.Parameters.Add(parameter);
                 if(!(bool)(await command.ExecuteScalarAsync(ct))!) {tables[name]=[];continue;}
                 command.Parameters.Clear();
-                command.CommandText=$"SELECT jsonb_build_object('id',id,'objectid',objectid,'userid',userid,'contextid',contextid,'courseid',courseid,'timecreated',timecreated)::text FROM {prefix}logstore_standard_log WHERE eventname=@event AND objecttable='assign_submission' ORDER BY id";
+                command.CommandText=SelectSql(prefix,"assign_submission_events");
                 parameter=command.CreateParameter();parameter.ParameterName="event";parameter.Value=@"\mod_assign\event\assessable_submitted";command.Parameters.Add(parameter);
             }
             else
             // Identifiers are restricted; no source value enters SQL text.
-            command.CommandText = $"SELECT to_jsonb(t)::text FROM {prefix}{name} t ORDER BY id";
+            command.CommandText = SelectSql(prefix,name);
             await using var rows = await command.ExecuteReaderAsync(ct);
             var data = new List<JsonObject>();
             while (await rows.ReadAsync(ct)) data.Add(JsonNode.Parse(rows.GetString(0))!.AsObject());
@@ -57,5 +59,16 @@ internal sealed record AsgMigrationSource(Dictionary<string, List<JsonObject>> T
         }
         await snapshot.CommitAsync(ct);
         return new(tables);
+    }
+
+    [SuppressMessage("Security", "S2077", Justification = "Only SQL identifiers vary: prefix is strict ASCII-regex validated, table suffix is a fixed allowlist, and the identifier is provider-quoted. All data values (including event name) are parameters; table identifiers cannot be SQL parameters.")]
+    private static string SelectSql(string prefix,string name)
+    {
+        if(!Names.Contains(name,StringComparer.Ordinal))throw new AsgMigrationBlocked("D09: unknown source table");
+        using var builder=new NpgsqlCommandBuilder();
+        var table=builder.QuoteIdentifier(prefix+(name=="assign_submission_events"?"logstore_standard_log":name));
+        return name=="assign_submission_events"
+            ? $"SELECT jsonb_build_object('id',id,'objectid',objectid,'userid',userid,'contextid',contextid,'courseid',courseid,'timecreated',timecreated)::text FROM {table} WHERE eventname=@event AND objecttable='assign_submission' ORDER BY id"
+            : $"SELECT to_jsonb(t)::text FROM {table} t ORDER BY id";
     }
 }

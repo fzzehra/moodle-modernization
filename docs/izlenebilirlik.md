@@ -180,6 +180,6 @@ Son tarayıcı doğrulamasında üretici %400 CPU kotasına dayandı (örnek tep
 | ASG-FR-01/02, BR-01/02 | Ödev/teslim/kural, ID/bölüm, UTC ve benzersiz kaynak olayı | Grup, deneme, new/boş ve rich text kararları açık |
 | GRD-FR-01–04 / BR-01 | Null/0/5 basamak, görünürlük/ham/final, sentinel ve flag timestamp engeli | D07/D08/D09 kapanmadı; ürün davranışı değişmedi |
 | FILE-BR-01/02/03/06 | SHA-1/size→SHA-256, metadata/dedup, gerçek store/ClamAV/EICAR | Dış referans/nested/kapsam dışı alanlar açık |
-| WBS-4 / WBS-7 |52 entegrasyon +8 runner birim; tekrar0 insert; iki gerçek process-kill/resume | Tam CLI/upstream import ve genel kabul açık; #105 Draft |
+| WBS-4 / WBS-7 |55 entegrasyon +8 runner birim; tekrar0 insert; iki gerçek process-kill/resume | Tam CLI/upstream import ve genel kabul açık; #105 Draft |
 
 [Gerçek sonuçlar](../ortam/testler/asg-grd/aktarim-gercek/evidence/test-results.json) · [Protokol ve açık engeller](../ortam/testler/asg-grd/aktarim-gercek/README.md). Aktif YZ/insan eforu ölçülmedi.

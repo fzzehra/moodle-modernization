@@ -2,7 +2,7 @@
 
 Seray'ın ortak `IMigrationStep`, `MigrationContext`, `MigrationRunner`, `NpgsqlIdMap` ve rapor sözleşmeleri kullanıldı; alternatif yürütücü kurulmadı. [40 eşlemenin köprüsü](mapping-bridge.json) ve [özgün 19 tasarım fixture'ı](../aktarim-hazirlik/fixtures.json) ayrı tutulur. Özgün beklenen değerler ve 13 karar onaylanmış gibi değiştirilmedi.
 
-**Sonuç:** 52 entegrasyon ve 8 ortak yürütücü birim testi geçti, 0 başarısız / 0 atlanan. [Test listesi ve kaynak hashleri](evidence/test-results.json), [hazırlık denetimi](evidence/preparation-current-validation.json). PostgreSQL 17, gerçek EF şemaları, ayrı kaynak/hedef veritabanları ve mevcut `LocalDiskFileStore` kullanıldı. Test ön koşulundaki AUTH/CRS varlıkları/eşlemeleri fixture verisidir; AUTH/CRS'nin gerçek Moodle importu yapılmış sayılmaz. Deterministik testler kontrollü scanner kullanır; ayrıca [gerçek ClamAV temiz dosya ve EICAR](evidence/real-clamav.json) uçtan uca doğrulandı. EICAR payload ve bağlantı sırları pakette bulunmaz.
+**Sonuç:** 55 entegrasyon ve 8 ortak yürütücü birim testi geçti, 0 başarısız / 0 atlanan. [Test listesi ve kaynak hashleri](evidence/test-results.json), [hazırlık denetimi](evidence/preparation-current-validation.json). PostgreSQL 17, gerçek EF şemaları, ayrı kaynak/hedef veritabanları ve mevcut `LocalDiskFileStore` kullanıldı. Test ön koşulundaki AUTH/CRS varlıkları/eşlemeleri fixture verisidir; AUTH/CRS'nin gerçek Moodle importu yapılmış sayılmaz. Deterministik testler kontrollü scanner kullanır; ayrıca [gerçek ClamAV temiz dosya ve EICAR](evidence/real-clamav.json) uçtan uca doğrulandı. EICAR payload ve bağlantı sırları pakette bulunmaz.
 
 ## 19 fixture'ın gerçek durumu
 
@@ -63,3 +63,9 @@ Gerçek scanner testi için `CLAMAV_TEST_HOST` bir clamd göstermeli; tanımlı 
 **Düzeltmeler:** Npgsql bağlantı bilgisinin testte yeniden kullanımı; nullable kaynak ID tipi; field/ID/score guards; rollback/map recovery ve scanner'ın açık uygulanması.
 **Efor:** insan ve aktif YZ süresi ölçülmedi; test/işlem süreleri aktif efor sayılmadı.
 **İnsan incelemesi:** yapılmış sayılmadı; kullanıcı yeniden onay beklenmemesini yetkilendirdi. Teknik/veri kaybı engelleri bu yetkiyle kapatılmadı.
+
+## Statik analiz bağlamı
+
+İlk SonarCloud kapısı SHA-1 S4790 nedeniyle D güvenlik derecesi verdi. Moodle kaynak filedir adresi SHA-1 olduğu için bu kontrolü SHA-256 diye değiştirmek kaynak adres doğrulamasını kaldırır. Yalnız LegacyMoodleAddressAsync yardımcısında gerekçeli SuppressMessage(S4790) vardır: bu checksum kimlik doğrulama/imza/hedef adresi değildir; kaynak değişmez offline kopyadır, hedef ve aktarılan bytes SHA-256 ile doğrulanır ve taranır. Kriptografik kaynak özgünlüğünün SHA-1 ile kanıtlandığı iddia edilmez.
+
+S2077 yalnız SelectSql identifier yardımcısında gerekçelendirilir: prefix sınırlı ASCII regex'inden geçer, tablo adları sabit listeden ve NpgsqlCommandBuilder.QuoteIdentifier ile oluşturulur; veri değerleri parametredir. İki identifier enjeksiyon girdisi engellendi; SQL metakarakterli başlık değer olarak birebir korundu. Global quality gate/eşik/exclusion değiştirilmedi; bulguların bağlamı gizlenmedi. Time nullable DateTimeOffset olarak türlendirildi, TheoryData ve paylaşılan JsonSerializerOptions kullanıldı. Bu değişikliklerden sonra55 entegrasyon +8 runner birim tekrar geçti.

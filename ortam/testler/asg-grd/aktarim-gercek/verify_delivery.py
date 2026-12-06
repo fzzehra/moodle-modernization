@@ -10,7 +10,7 @@ ROOT=HERE.parents[3]
 def load(name):return json.loads((HERE/name).read_text())
 def git(*args):return subprocess.check_output(['git',*args],cwd=ROOT)
 tests=load('evidence/test-results.json')
-for report,expected in [('migration.trx',52),('migration-unit.trx',8)]:
+for report,expected in [('migration.trx',55),('migration-unit.trx',8)]:
     counts=tests['tests'][report]['counts']
     assert int(counts['total'])==int(counts['passed'])==expected
     assert int(counts['failed'])==int(counts['notExecuted'])==0
@@ -62,6 +62,6 @@ for path in owned:
             assert (path.parent/dest).exists() or (path.parent/dest).resolve()==expected,(relative,target)
 assert not findings,findings
 (HERE/'manifest.json').write_text(json.dumps({'files':files,'scope':'Runtime package excluding this manifest and delivery-validation.json; source code hashes are in test-results.json'},indent=2)+'\n')
-result={'integration_passed':52,'runner_unit_passed':8,'skipped':0,'original_fixture_files_unchanged':preserved,'mapping_rows':40,'fixture_cases':19,'source_hashes_match':True,'two_process_kill_recoveries':True,'other_owner_sections':'byte-identical outside WBS4 section5 and WBS7 section4','markdown_paths_checked':links,'secret_pattern_findings':findings,'full_legacy_acceptance':'open; real upstream import and data representation decisions required','limitations':'Pattern scan is not a guarantee against all unknown secret formats; test times are not active AI effort.'}
+result={'integration_passed':55,'runner_unit_passed':8,'skipped':0,'original_fixture_files_unchanged':preserved,'mapping_rows':40,'fixture_cases':19,'source_hashes_match':True,'two_process_kill_recoveries':True,'other_owner_sections':'byte-identical outside WBS4 section5 and WBS7 section4','markdown_paths_checked':links,'secret_pattern_findings':findings,'full_legacy_acceptance':'open; real upstream import and data representation decisions required','limitations':'Pattern scan is not a guarantee against all unknown secret formats; test times are not active AI effort.'}
 (HERE/'delivery-validation.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps(result,ensure_ascii=False,indent=2))

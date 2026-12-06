@@ -324,7 +324,7 @@ Bu sınıflandırma kanıta dayalı bir yöntem önerisidir; başka eski sisteml
 
 ### 4.6 ASG/GRD/FILE gerçek adaptör kanıtı — 06.12.2026
 
-[Ortak altyapı adaptörü](../ortam/testler/asg-grd/aktarim-gercek/README.md):52 entegrasyon ve8 runner birim geçti.19 özgün fixture'ın10'u destekli import/tekrar/devam,9'u yazılmadan engel yolunda doğrulandı. Gerçek store/ClamAV/EICAR, SHA-1/SHA-256, metadata/sayı mutabakatı ve iki gerçek süreç öldürme/devam kanıtı vardır. İlk fixture beklentileri değiştirilmedi.
+[Ortak altyapı adaptörü](../ortam/testler/asg-grd/aktarim-gercek/README.md):55 entegrasyon ve8 runner birim geçti.19 özgün fixture'ın10'u destekli import/tekrar/devam,9'u yazılmadan engel yolunda doğrulandı. Gerçek store/ClamAV/EICAR, SHA-1/SHA-256, metadata/sayı mutabakatı ve iki gerçek süreç öldürme/devam kanıtı vardır. İlk fixture beklentileri değiştirilmedi.
 
 Tam AUTH/CRS import ve bölüm sözleşmesi, kaynakta temsil edilemeyen alanlar ve D01–D13 kararları açık. V01 kısmi, V02–V08 bütün veri kümesi/gerçek geçiş için kapatılmadı; yerel rollback genel cutover kabulü değildir. Kullanıcı tekrar insan incelemesi beklenmemesini yetkilendirdi; teknik/veri kaybı engelleri bununla çözülmüş gösterilmedi. Aktif YZ/insan eforu ölçülmedi.
 

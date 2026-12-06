@@ -1,4 +1,5 @@
 using System.Security.Cryptography;
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Moodle.Application.DataMigration;
@@ -18,7 +19,7 @@ internal sealed class AsgMigrationProjection(MigrationContext ctx, AsgMigrationO
     private static long N(JsonObject row, string name) => row[name]?.GetValue<long>() ?? 0;
     private static string S(JsonObject row, string name) => row[name]?.GetValue<string>() ?? "";
     private static bool B(JsonObject row, string name) => N(row, name) == 1;
-    private static object? Time(long seconds, bool nullable = true) => nullable && seconds == 0 ? null : DateTimeOffset.FromUnixTimeSeconds(seconds);
+    private static DateTimeOffset? Time(long seconds, bool nullable = true) => nullable && seconds == 0 ? null : DateTimeOffset.FromUnixTimeSeconds(seconds);
     private static int Id(long value) => value is > 0 and < int.MaxValue ? (int)value : throw new AsgMigrationBlocked("D06: invalid identity");
     private static JsonObject Value(params (string Key, object? Value)[] fields) => new(fields.Select(f => KeyValuePair.Create(f.Key, JsonSerializer.SerializeToNode(f.Value))));
     private void Add(string table, string entity, long sourceId, JsonObject row, params string[] keys) =>
@@ -208,7 +209,7 @@ internal sealed class AsgMigrationProjection(MigrationContext ctx, AsgMigrationO
             var size=new FileInfo(path).Length;Require(size==N(row,"filesize") && size<=options.MaxFileBytes,"D12: source size mismatch/limit");
             await using var stream=File.OpenRead(path);
             // SHA1 verifies Moodle's legacy address only; SHA256 addresses and validates target content.
-            var actualSha1=Convert.ToHexStringLower(await SHA1.HashDataAsync(stream,ct));
+            var actualSha1=await LegacyMoodleAddressAsync(stream,ct);
             Require(actualSha1==sha1,"D12: source SHA1 mismatch");
             stream.Position=0;var sha256=Convert.ToHexStringLower(await SHA256.HashDataAsync(stream,ct));
             var owner=await Map("auth.users",N(row,"userid"),ct);
@@ -221,6 +222,10 @@ internal sealed class AsgMigrationProjection(MigrationContext ctx, AsgMigrationO
             Add("file_entry","file.entries",N(row,"id"),Value(("Id",N(row,"id")),("ContentHash",sha256),("ContextId",assignment),("Component","mod_assign"),("Area","submission"),("ItemId",submissionId),("Path","/"),("Name",name),("OwnerUserId",owner),("SizeBytes",size),("MimeType",S(row,"mimetype")),("Status","active"),("Source",row["source"]?.GetValue<string>()),("Author",row["author"]?.GetValue<string>()),("License",row["license"]?.GetValue<string>()),("SortOrder",N(row,"sortorder")),("ReferenceId",null),("CreatedAt",Time(N(row,"timecreated"),false)),("UpdatedAt",Time(N(row,"timemodified"),false)),("DeletedAt",null)));
         }
     }
+
+    [SuppressMessage("Security", "S4790", Justification = "Required legacy Moodle filedir address checksum only, not authenticity or a target key. Source is an offline snapshot; target content is SHA256-verified and virus scanned. Replacing this with SHA256 would skip the required source-address integrity check.")]
+    private static async Task<string> LegacyMoodleAddressAsync(Stream stream,CancellationToken ct) =>
+        Convert.ToHexStringLower(await SHA1.HashDataAsync(stream,ct));
 
     private static readonly Dictionary<string,string> AllowedFields=new()
     {

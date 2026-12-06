@@ -93,9 +93,11 @@ Herkes yalnızca kendi bölümünü düzenler. Her bölümde WBS-2 §4.3 şablon
 
 ### 1.4 Ödev ve teslim – ASG ve uçtan uca akış testi (Aslı Ceren)
 
-19.11.2026: V1 PR #21 geçmişi korunmuştur. Güncel main 3b9ccd6 üzerinde gerçek AUTH/CRS bağlantısı tamamlandı: ASG yetenekleri, ödev→ders bağlamı, aktif/yükümlü öğrenci ve ortak liste/ayrıntı kapsamı. Ders sayfası gerçek CourseId ile ASG listesine gider. CRS bölüm modeli bulunmadığından oluşturma ve güvenli ortak ASG seed reddedilir; Sinem bağımlılığıdır. Tam Playwright A kabulü bu nedenle engellidir. Ayrıntılar: [v2 teslimi](asg-file-wbs3/TESLIM-RAPORU.md), [test sonuçları](asg-file-wbs3/DOGRULAMA.json).
+**02.12.2026 güncel durum (main 9b99f11):** ASG geliştirmesi ve bölüm/entegrasyon bağımlılıkları kapanmıştır. PR #21 ilk sürümünü PR #42 (dosyalı teslim), #51 (ders silme ve süreçler arası koruma) ve #52 (`a7eb58e`, merge `129235f`) tamamlar. Gerçek `CourseSection`, `ICourseSectionQuery`, aynı derse aidiyet kontrolü, kalıcı bölüm migration'ı ve seed eşlemesi mevcuttur. `AssignmentService`, gerçek AUTH/CRS üzerinden aktif/yükümlü öğrenci ve ortak liste/ayrıntı kapsamını denetler. Bölüm nedeniyle engellenen Playwright A/B senaryoları #52'de tamamlanmıştır; tarihsel kabul 9/9'dur, bugünkü yeniden koşu değildir.
 
-Manuel kod yazma zorunluluğu kullanıcı tarafından kaldırılmıştır; geçmiş üretim kayıtları değişmez. Bu çalışmada ayrı manuel/YZ üretim veya karşılaştırma çalışması yürütülmedi.
+**YZ kaydı:** Üretim ve düzeltme geçmişi [YZ-KAYDI.md](asg-wbs3/YZ-KAYDI.md), [süre yöntemi](asg-wbs3/YZ-SURE-DEGERLENDIRMESI.md) ve [JSON kanıtında](asg-wbs3/YZ-SURE-KANITI.json) korunur. §1.4'e özgü aktif efor doğrulanamıyor; ortak ASG/FILE işlem toplamı bu satıra atanmaz. Ayrı manuel üretim yapılmadı; COCOMO ortak hesaplamaya bırakılmıştır.
+
+**Doğrulama:** [Son bölüm teslimi](asg-file-wbs3/SON-BOLUM-ENTEGRASYONU.md) tarihsel kanıttır. Bu takipteki gerçek test sonuçları ve teknik kabul farkı [WBS-3 takip raporundadır](asg-file-wbs3/WBS3-FINAL-FOLLOWUP.md).
 
 ### 1.5 Değerlendirme – GRD (Fatma Zehra)
 
@@ -527,6 +529,8 @@ Bekleme gereken testlerde sabit `Task.Delay` yerine 30 saniye zaman aşımlı yo
 
 ### 2.4 Dosya yükleme, antivirüs, ödeve dosya teslimi ve uçtan uca test (Aslı Ceren)
 
+**02.12.2026 durum özeti:** Bölüm modeli, AUTH/CRS entegrasyonu, ortak FILE yöneticisi ve SiteAdmin kabul bağımlılıkları PR #40/#42/#51/#52 ile kapanmıştır. Aşağıdaki eski main/eksik bölüm/PR bekleme ifadeleri yalnız tarihsel kayıttır. Yükleme `DraftUploadService`, kalıcı kayıt `FileService`, fiziksel depo `IFileStore` üzerinden yürür; ASG teslimi ve dosya bağlama ortak transaction kullanır. Üretim kodu bu takipte değiştirilmedi. Yükleme-temizlik koruması aynı içerik anahtarında advisory kilitlerle sağlanır; temizlikteki ek `FOR UPDATE` ile ilişkisi, görev tarifinden farkı ve ekip kabulü [takip raporunda](asg-file-wbs3/WBS3-FINAL-FOLLOWUP.md) açıklanmıştır.
+
 **22.11.2026 belge kapanışı:** PR #52 main **129235f** içinde; kaynak/test farkı olmadan son 1008/1008 .NET, 54/54 JS, 9/9 Playwright kanıtları korundu. Testler bu belge turunda tekrar çalıştırılmadı. **Aktif YZ süresi: Kullanıcı doğrulaması bekleniyor.** 26 turun kayıtlı işlem süresi **5:19:16**, aktif efor değildir; beklemelerden kesin ayrılamaz. Ek doğrulanmış kullanıcı kaydı yoktur. [Kanıt/yöntem](asg-wbs3/YZ-SURE-DEGERLENDIRMESI.md). Aşağıdaki geliştirme tarihleri tarihsel kayıttır.
 
 **22.11.2026 son teslim:** ASG-FR-01 gerçek kalıcı ders bölümüyle tamamlandı. PR #50 main 4d53353 alındı; dosya silme/commit ve ortak içerik yarışları gerçek kilitlerle doğrulandı. Açık course.managefiles ve dış yapılandırmalı güvenli yerel SiteAdmin seed/testi eklendi. Release; .NET **1008/1008**, JS **54/54**, Playwright **9/9**, 0 skip. [Mimari/migration/kanıt](asg-file-wbs3/SON-BOLUM-ENTEGRASYONU.md). YZ süresi: Ölçülmedi / kullanıcı tarafından doldurulacak. Önceki bölüm engeli kayıtları tarihseldir.
@@ -618,14 +622,14 @@ Tasarım: WBS-2 §4.4, kriter K17 (eşik yok, raporlanır). Bütün kod YZ ile y
 | Altyapı | Ortak bileşenler (§1.1) | 729 | 505 | ~1 | 261,8 | 0,0038 | 2※ | 2,74 | | `yz-kaydi-seray.md` §1–2 (oturum kaydı, alt sınır); PR #19, #25, #26 |
 | AUTH | Kimlik ve yetki (§1.2) | 646 | 318 | ~1 | 230,6 | 0,0043 | 6† | 9,29 | 1 | PR (şube: `irem/auth-wbs3`); `ManualAccountStatusCheck.cs`¶ |
 | CRS | Ders ve kayıt (§1.3) | 1.467 | 1.366 | 2,215 | 545,5 | 0,0041 | | | | §1.3, PR #20, #58 |
-| ASG | Ödev ve teslim (§1.4) | 703 | 1.176 | Bekliyor | 252,0 | Bekliyor | | | | |
+| ASG | Ödev ve teslim (§1.4) | 703 | 1.176 | Doğrulanamadı (※) | 252,0 | Hesaplanamaz | Kayıtta mevcut; kapsam bazında tekil sayım yok | Hesaplanamaz | Bağımsız insan turu doğrulanamadı | §1.4/§2.4; YZ-KAYDI; PR #21/#42/#51/#52 |
 | GRD | Değerlendirme (§1.5) | 1.262 | 2.200 | ~1,1 | 465,8 | 0,0024 | 8◊ | 6,34 | | §1.5, PR #23, #67 |
 | **2. sürüm** | | | | | | | | | | |
 | FILE | Altyapı (§2.1) | 469 | 424 | ~1 | 164,7 | 0,0061 | 2‡ | 4,26 | | §2.1 |
 | FILE | Kaydetme, indirme, silme ve kota (§2.2) | 277 | 253 | ~0,5 | 94,8 | 0,0053 | 2§ | 7,22 | 1 | PR (şube: `irem/file-wbs3-2surum`); `ManualQuotaCalculator.cs`¶ |
-| FILE | Yükleme ve antivirüs (§2.4) | 286 | 1.000 | Bekliyor | 98,0 | Bekliyor | | | | |
+| FILE | Yükleme ve antivirüs (§2.4) | 286 | 1.000 | Doğrulanamadı (※) | 98,0 | Hesaplanamaz | Kayıtta mevcut; kapsam bazında tekil sayım yok | Hesaplanamaz | Bağımsız insan turu doğrulanamadı | §1.4/§2.4; YZ-KAYDI; PR #21/#42/#51/#52 |
 | FILE | Temizlik görevi ve ders dosyaları (§2.5) | 1.086 | 1.697 | ~1,0 | 397,8 | 0,0025 | 4△ | 3,68 | 1 | §2.5 |
-| ASG | Ödeve dosya teslimi (§2.4) | 409 | 549 | Bekliyor | 142,7 | Bekliyor | | | | |
+| ASG | Ödeve dosya teslimi (§2.4) | 409 | 549 | Doğrulanamadı (※) | 142,7 | Hesaplanamaz | Kayıtta mevcut; kapsam bazında tekil sayım yok | Hesaplanamaz | Bağımsız insan turu doğrulanamadı | §1.4/§2.4; YZ-KAYDI; PR #21/#42/#51/#52 |
 | AUTH ve CRS | Kalan gereksinimler (§2.3) | 787 | 3.156 | 3,085 | 283,7 | 0,0109 | | | | §2.3, PR #31, #43, #44, #45, #46, #47, #48, #49, #56, #58 |
 | **Toplam** | Tüm satırlar | 8.121 | 12.644 | Bekliyor | 3.289,6 | Bekliyor | | | | |
 | **Efor kaydı olan 8 satır** | Altyapı, AUTH §1.2, CRS, GRD, FILE §2.1, §2.2, §2.5, AUTH ve CRS §2.3 | 6.723 | 9.919 | ~10,9 | 2.697,7 | 0,0040 | | | | |
@@ -633,6 +637,8 @@ Tasarım: WBS-2 §4.4, kriter K17 (eşik yok, raporlanır). Bütün kod YZ ile y
 Sinem'in bu iki satırdaki net YZ eforu, PR #58 efor kaydına göre sırasıyla 132,9 dk ve 185,1 dk, toplam 318 dk (5,3 saat). Kullanıcı etkileşim aralıkları bu değerlere dahil değildir.
 
 **03.12.2026 dokümantasyon efor kaydı (Sinem, Codex):** §3 efor aktarımı, PR ve kod/test kanıtlarının incelenmesi, CRS-FR-05 düzeltmesi ve belge farkı kontrolü. Oturumda geçen süre yaklaşık 3 dk (araç beklemeleri dahil). Net YZ işlem süresi ayrıca ölçülmedi.
+
+※ Aslı Ceren'in üç kapsamı için 26 tamamlanmış kök turun ortak işlem toplamı **5:19:16 (19.156.067 ms)**, 02.12.2026'da eski yerel oturumdaki aynı turn_id kayıtlarıyla yeniden doğrulandı. Araç/test/onay beklemelerini içerebilir; aktif efor değildir. Üç kapsama güvenilir süre dağılımı bulunmadığından hiçbir satıra saat atanmadı; toplam üç kez sayılmadı. Test sürelerinden veya araç dışı farktan aktif süre türetilmedi. SLOC/test satırı/COCOMO değerleri Fatma Zehra'nın 47a4105 tabanlı ortak hesabından aynen korunur; doğrulanamayan hata/inceleme sayıları sıfır kabul edilmedi. [Yöntem ve JSON](asg-wbs3/YZ-SURE-DEGERLENDIRMESI.md), [bu takip](asg-file-wbs3/WBS3-FINAL-FOLLOWUP.md).
 
 † İnceleme turu sayısı, bu oturumdaki kendi kendine derleme/test döngülerinden (insan incelemesi değil) sayılmıştır: ilk derleme hatası (eksik `using`), ardından tam test koşusunda ortaya çıkan 3 CRS/GRD testi + 1 birim testi düzeltmesi, ardından AUTH'un kendi testlerinde 3 ayrı hata (kimlik çakışması, kilitlenme eşiği, `/permissions`'ın CRS'ye bağımlılığı). Bağımsız bir insan kod incelemesi henüz yapılmadı.
 § İlk derlemede iki hata (yanlış tam nitelikli tür adı, `Task`/`ValueTask` uyuşmazlığı); ikinci denemede derlendi ve tüm testler ilk çalıştırmada geçti.

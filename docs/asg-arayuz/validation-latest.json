@@ -1,0 +1,40 @@
+{
+  "base_main": "011f1f60e28df7fd1b4abbd984d68996565d4c24",
+  "unit": {
+    "total": 124,
+    "executed": 124,
+    "passed": 124,
+    "failed": 0
+  },
+  "integration": {
+    "total": 65,
+    "executed": 65,
+    "passed": 65,
+    "failed": 0
+  },
+  "new_cases": [
+    "Empty/error/populated course screens retain safe titles and role-specific actions",
+    "Mixed file/text submission remains visible to owner/teacher and becomes readonly after confirmation"
+  ],
+  "new_integration_scanner": "existing controlled V2Fixture TestScanner; real ClamAV was separately exercised by25 browser tests",
+  "source_API_and_rules_changed_by_this_PR": false,
+  "initial_sonar_coverage": 73.2,
+  "quality_gate_required": 80,
+  "active_ai_effort": "not measured",
+  "browser_latest": {
+    "initial_passed": 22,
+    "initial_failed": 3,
+    "reason": "ClamAV1GiB signature reload OOM killed clamd; cgroup oom_kill1",
+    "corrected_scanner_memory_bytes": 2147483648,
+    "tcp_ping": "PONG",
+    "tcp_instream": "stream: OK",
+    "retry_passed": 3,
+    "retry_failed": 0,
+    "unique_cases_verified": 25,
+    "real_eicar_test_passed": true,
+    "original_failure_json_retained_privately": true
+  },
+  "scanner_memory_events_after_fix": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+  "scanner_version": "ClamAV 1.5.5/28203/Sun Dec  6 06:28:47 2026",
+  "sonar_gate_after_state_tests": "passed on faea297"
+}

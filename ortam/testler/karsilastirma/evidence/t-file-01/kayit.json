@@ -1,0 +1,201 @@
+{
+  "ortam": {
+    "application_commit": "558a2ff0b6f8bcd0d652b36177fa0bc4fd9edb35",
+    "moodle_commit": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+    "comparison_source_head": "558a2ff0b6f8bcd0d652b36177fa0bc4fd9edb35",
+    "application_source_dirty": false,
+    "date_utc": "2026-12-05T19:04:37+00:00",
+    "isolation": "ceren-file-* only; cold copied source DB; separate dataroot and new persistent file root",
+    "source_data_modified": false,
+    "moodle_debug": 0,
+    "moodle_debugdisplay": 0,
+    "clamav": "ClamAV 1.5.5/28199/Wed Dec  2 06:27:10 2026",
+    "containers": [
+      {
+        "name": "ceren-file-old",
+        "image": "sha256:1db7b6ed013fcb5268095b5e28c410ba9117d38d9b6a324c100c48fcbe69745e",
+        "cpu_nanocpus": 4000000000,
+        "memory_bytes": 2147483648
+      },
+      {
+        "name": "ceren-file-new",
+        "image": "sha256:864c90b170b1ff24c6ccd3cc729341b4db344407c4c0c12263f5b89211531d48",
+        "cpu_nanocpus": 4000000000,
+        "memory_bytes": 2147483648
+      },
+      {
+        "name": "ceren-file-old-db",
+        "image": "sha256:0d938e975177bef9f1f61f3f9dbcf2e0aa0a139568f66d3415ed8892eb97f6ac",
+        "cpu_nanocpus": 2000000000,
+        "memory_bytes": 1073741824
+      },
+      {
+        "name": "ceren-file-new-db",
+        "image": "sha256:0d938e975177bef9f1f61f3f9dbcf2e0aa0a139568f66d3415ed8892eb97f6ac",
+        "cpu_nanocpus": 2000000000,
+        "memory_bytes": 1073741824
+      },
+      {
+        "name": "ceren-file-clam",
+        "image": "sha256:12177441d1b40cef3c47b44c4090d59d4babc4c67bedd5af0fa315e603aa6dd8",
+        "cpu_nanocpus": 0,
+        "memory_bytes": 0
+      }
+    ],
+    "performance_protocol": "50 independent cookie sessions per system for one synthetic account; 1MiB same SHA256; warmup10s + 3x30s; 1s think time; generator2CPU1GiB; systems idle concurrently; same host",
+    "limitations": [
+      "small synthetic fixture",
+      "same-host generator; sampled resource peaks only",
+      "fixed old-then-new order and warm cache",
+      "T-FILE-16 partial-body abort only, 5s post-close observation; not a crash/ambiguous commit test",
+      "CLI fixture/commit/delete/cron steps on Moodle are labelled; they do not claim complete browser form acceptance"
+    ],
+    "supplementary_tests": {
+      "file-integration": {
+        "counters": {
+          "total": "61",
+          "executed": "61",
+          "passed": "61",
+          "failed": "0",
+          "error": "0",
+          "timeout": "0",
+          "aborted": "0",
+          "inconclusive": "0",
+          "passedButRunAborted": "0",
+          "notRunnable": "0",
+          "notExecuted": "0",
+          "disconnected": "0",
+          "warning": "0",
+          "completed": "0",
+          "inProgress": "0",
+          "pending": "0"
+        },
+        "sha256": "e7c08e17e08eed6be3d2b223aab267a9786f4cd08feb7981d11bf9a881cb4f26",
+        "local_ignored_path": "coverage/wbs5-file-private/file-integration.trx"
+      },
+      "file-unit": {
+        "counters": {
+          "total": "78",
+          "executed": "78",
+          "passed": "78",
+          "failed": "0",
+          "error": "0",
+          "timeout": "0",
+          "aborted": "0",
+          "inconclusive": "0",
+          "passedButRunAborted": "0",
+          "notRunnable": "0",
+          "notExecuted": "0",
+          "disconnected": "0",
+          "warning": "0",
+          "completed": "0",
+          "inProgress": "0",
+          "pending": "0"
+        },
+        "sha256": "3ed9145c219feaa4d74e5df1805c3764918f046f9d72e396eb2e6f4bff477aa3",
+        "local_ignored_path": "coverage/wbs5-file-private/file-unit.trx"
+      }
+    }
+  },
+  "senaryolar": [
+    {
+      "kimlik": "T-FILE-01",
+      "gereksinim": "FILE-FR-01;FILE-BR-12",
+      "sınıf": "K",
+      "başlangıç": "Kendi ve diğer kullanıcı oturumları; aynı temiz dosya",
+      "beklenen": "Yükleme ve kendi okuması başarılı; diğer kullanıcı içerik alamaz",
+      "moodle": [
+        {
+          "senaryo": "T-FILE-01",
+          "sistem": "moodle",
+          "tür": "okuma",
+          "kullanıcı": "ogrenci1",
+          "işlem": "isolated FILE scenario",
+          "http": 200,
+          "yönlendirme": null,
+          "son_http": null,
+          "son_url": null,
+          "mesaj": "own_content:True; other_denied:True",
+          "hata_kodu": null,
+          "önce": null,
+          "sonra": {
+            "clean_upload": {
+              "http": 200,
+              "ok": true
+            },
+            "own": {
+              "http": 200,
+              "bytes": 1048576,
+              "sha256": "83c95b6a488b10ce5ef7efbe2012fe875b5464188af39ba1b52216625040ca8e",
+              "redirect": false,
+              "matches": true
+            },
+            "other": {
+              "http": 404,
+              "bytes": 130871,
+              "sha256": "02604a99d9cf04edd2e9daa03d84c9354ca9ccf3977455479be966aa7f8b9a24",
+              "redirect": false,
+              "matches": false
+            },
+            "checks": {
+              "own_content": true,
+              "other_denied": true
+            }
+          },
+          "değişmedi": null,
+          "korunan_içerik_döndü": null,
+          "yığın_izi": null,
+          "zaman_utc": "2026-12-05T19:00:41+00:00"
+        }
+      ],
+      "yeni": [
+        {
+          "senaryo": "T-FILE-01",
+          "sistem": "yeni",
+          "tür": "okuma",
+          "kullanıcı": "ogrenci1",
+          "işlem": "isolated FILE scenario",
+          "http": 201,
+          "yönlendirme": null,
+          "son_http": null,
+          "son_url": null,
+          "mesaj": "own_content:True; other_denied:True",
+          "hata_kodu": null,
+          "önce": null,
+          "sonra": {
+            "clean_upload": {
+              "http": 201,
+              "ok": true
+            },
+            "own": {
+              "http": 200,
+              "bytes": 1048576,
+              "sha256": "83c95b6a488b10ce5ef7efbe2012fe875b5464188af39ba1b52216625040ca8e",
+              "redirect": false,
+              "matches": true
+            },
+            "other": {
+              "http": 404,
+              "bytes": 66,
+              "sha256": "4cd201e94b5d09d6315926299271c30c6d19608345e2def3e31cc3edb60469b4",
+              "redirect": false,
+              "matches": false
+            },
+            "checks": {
+              "own_content": true,
+              "other_denied": true
+            }
+          },
+          "değişmedi": null,
+          "korunan_içerik_döndü": null,
+          "yığın_izi": null,
+          "zaman_utc": "2026-12-05T19:00:42+00:00"
+        }
+      ],
+      "notlar": [],
+      "durum": "Aynı",
+      "açıklama": "Observed acceptance checks; HTTP contracts may differ",
+      "beklenen_durum": "Aynı"
+    }
+  ]
+}

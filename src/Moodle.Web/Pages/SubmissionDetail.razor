@@ -1,13 +1,15 @@
 @page "/assignments/{Id:int}/submissions/{SubmissionId:int}"
 @using Moodle.Web.Assignments
 @inject AsgClient Api
-<h1>Teslim içeriği</h1>
-@if (error is not null) { <p role="alert">@error</p> }
-else if (data is null) { <p>Yükleniyor…</p> }
-else { <p>@Labels.Status(data.Status)</p><pre style="white-space: pre-wrap">@data.Text</pre> }
+<section class="asg-page" aria-labelledby="asg-page-title">
+<h1 id="asg-page-title">Teslim içeriği</h1>
+@if (error is not null) { <p class="crs-notice crs-error" role="alert">@error</p> }
+else if (data is null) { <p role="status">Yükleniyor…</p> }
+else { <p>@Labels.Status(data.Status)</p><pre class="asg-content">@data.Text</pre> }
 @if (files is not null) {
     <ul>@foreach(var file in files.Files) { <li><a href="@($"/api/v1/files/{file.FileId}/content?download=true")">@file.Name</a> (@file.SizeBytes bayt)</li> }</ul>
 }
+</section>
 @code {
     [Parameter] public int Id { get; set; }
     [Parameter] public int SubmissionId { get; set; }

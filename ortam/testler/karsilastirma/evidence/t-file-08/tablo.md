@@ -1,0 +1,3 @@
+| Senaryo ve başlangıç | Beklenen sonuç | Moodle gerçekleşen ve kanıt | Yeni sistem gerçekleşen ve kanıt | Fark / durum |
+| --- | --- | --- | --- | --- |
+| **T-FILE-08** (FILE-FR-12;FILE-BUG-02, D). 5 günlük fakat son etkinliği yeni taslak | Eski yaş tabanlı hata görünür; yeni sistem etkin taslağı korur | **Yeni koşu (2026-12-05):** ogrenci1: HTTP 200, fixtures:True; active_old_draft_preserved:True; young_preserved:True; stale_removed:False [kayıt](kayit.json) | **Yeni koşu (2026-12-05):** ogrenci1: HTTP 201, fixtures:True; active_old_draft_preserved:True; young_preserved:True; stale_removed:True [kayıt](kayit.json) | **Düzeldi.** Observed bug comparison; inspect individual checks |

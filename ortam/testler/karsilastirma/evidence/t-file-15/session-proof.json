@@ -1,0 +1,12 @@
+{
+  "old": {
+    "sessions": 50,
+    "distinct_cookie_sets": 50,
+    "cookie_values_exported": false
+  },
+  "new": {
+    "sessions": 50,
+    "distinct_cookie_sets": 50,
+    "cookie_values_exported": false
+  }
+}

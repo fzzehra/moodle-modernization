@@ -31,7 +31,7 @@ public sealed class AuthCrsMigrationTests : IAsyncLifetime
         CREATE TEMP TABLE m_course_sections (id bigint, course bigint, section int, name text);
         CREATE TEMP TABLE m_enrol (id bigint, courseid bigint);
         CREATE TEMP TABLE m_user_enrolments (id bigint, enrolid bigint, userid bigint, status smallint,
-            timestart bigint, timeend bigint, timecreated bigint);
+            timestart bigint, timeend bigint, timecreated bigint, modifierid bigint, timemodified bigint);
 
         INSERT INTO m_user VALUES
           (1,'guest','','Guest','user','root@localhost',0,0,'manual',1),
@@ -48,8 +48,8 @@ public sealed class AuthCrsMigrationTests : IAsyncLifetime
           (10,2,'Algoritma','ALG101','A-1',1,1700000000,0),(11,1,'Fizik','FIZ101','',0,0,0);
         INSERT INTO m_course_sections VALUES (100,1,0,''),(101,10,0,''),(102,10,1,'Giriş'),(103,11,1,'');
         INSERT INTO m_enrol VALUES (1,10),(2,10),(3,11);
-        INSERT INTO m_user_enrolments VALUES (1,1,3,0,0,0,1600000000),(2,1,4,0,0,0,1600000001),
-          (3,2,4,0,0,0,1600000002),(4,3,4,1,1700000000,1800000000,1600000003);
+        INSERT INTO m_user_enrolments VALUES (1,1,3,0,0,0,1600000000,2,1600000000),(2,1,4,0,0,0,1600000001,0,1600000001),
+          (3,2,4,0,0,0,1600000002,2,1600000002),(4,3,4,1,1700000000,1800000000,1600000003,3,1650000000);
         """;
 
     [Fact]
@@ -98,6 +98,14 @@ public sealed class AuthCrsMigrationTests : IAsyncLifetime
         Assert.Equal("Teacher", enrolments.Single(e => e.Id == 2).Role); // student + teacher → en yüksek
         Assert.Equal("Student", enrolments.Single(e => e.Id == 4).Role);
         Assert.True(enrolments.Single(e => e.Id == 4).Suspended);
+        // EnrolledBy ← modifierid (0 → null), EnrolledAt ← timecreated
+        Assert.Equal(2, enrolments.Single(e => e.Id == 1).EnrolledBy);
+        Assert.Null(enrolments.Single(e => e.Id == 2).EnrolledBy);
+        Assert.Equal(3, enrolments.Single(e => e.Id == 4).EnrolledBy);
+        Assert.Equal(DateTimeOffset.FromUnixTimeSeconds(1600000000), enrolments.Single(e => e.Id == 1).EnrolledAt);
+        var enrolLost = Step(first, "crs.enrolments").LostInfo;
+        Assert.Contains(enrolLost, l => l.StartsWith("1 kayıtta modifierid 0"));
+        Assert.Contains(enrolLost, l => l.StartsWith("1 kayıt oluşturulduktan sonra değiştirilmiş"));
         Assert.Equal("Genel", (await crs.Sections.SingleAsync(s => s.Id == 101)).Name);
         Assert.Equal("Bölüm 1", (await crs.Sections.SingleAsync(s => s.Id == 103)).Name);
 
@@ -129,6 +137,40 @@ public sealed class AuthCrsMigrationTests : IAsyncLifetime
         var third = await runner.RunAsync(new(source, map, false, services), default);
         Assert.Equal(1, Step(third, "crs.courses").Updated);
         Assert.Equal(1, Step(third, "auth.users").Updated);
+    }
+
+    [Fact]
+    public async Task EnrolledBy_bos_olan_eski_aktarim_kaydi_yeniden_kosuda_doldurulur_dolu_deger_ezilmez()
+    {
+        var cs = _pg.GetConnectionString();
+        await using (var a = new AuthDbContext(new DbContextOptionsBuilder<AuthDbContext>().UseNpgsql(cs).Options))
+            await a.Database.MigrateAsync();
+        await using (var c = new CrsDbContext(new DbContextOptionsBuilder<CrsDbContext>().UseNpgsql(cs).Options))
+            await c.Database.MigrateAsync();
+        await using var source = new NpgsqlConnection(cs);
+        await source.OpenAsync();
+        await using (var cmd = new NpgsqlCommand(SourceSql, source)) await cmd.ExecuteNonQueryAsync();
+        await using var ds = NpgsqlDataSource.Create(cs);
+        var map = new NpgsqlIdMap(ds);
+        await map.EnsureCreatedAsync(default);
+        await using var services = new ServiceCollection()
+            .AddDbContext<AuthDbContext>(o => o.UseNpgsql(cs))
+            .AddDbContext<CrsDbContext>(o => o.UseNpgsql(cs))
+            .AddAuthCrsMigration().BuildServiceProvider();
+        var runner = new MigrationRunner(services.GetServices<IMigrationStep>());
+        Assert.True((await runner.RunAsync(new(source, map, false, services), default)).Success);
+
+        // Eski kodla aktarılmış gibi: #1 boş, #4 elle değiştirilmiş.
+        await using (var upd = new NpgsqlCommand(
+            "UPDATE crs_enrolments SET \"EnrolledBy\" = NULL WHERE \"Id\" = 1; UPDATE crs_enrolments SET \"EnrolledBy\" = 2 WHERE \"Id\" = 4;", ds.CreateConnection().Also(c => c.Open())))
+            await upd.ExecuteNonQueryAsync();
+
+        var again = await runner.RunAsync(new(source, map, false, services), default);
+        Assert.True(again.Success, again.ToMarkdown());
+        Assert.Equal(1, Step(again, "crs.enrolments").Updated);
+        await using var crs = new CrsDbContext(new DbContextOptionsBuilder<CrsDbContext>().UseNpgsql(cs).Options);
+        Assert.Equal(2, (await crs.Enrolments.AsNoTracking().SingleAsync(e => e.Id == 1)).EnrolledBy);
+        Assert.Equal(2, (await crs.Enrolments.AsNoTracking().SingleAsync(e => e.Id == 4)).EnrolledBy);
     }
 
     [Fact]

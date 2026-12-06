@@ -12,6 +12,8 @@ namespace Moodle.Infrastructure.DataMigration.Crs;
 /// <summary>
 /// m_user_enrolments (+ m_enrol) → crs_enrolments. Ders rolü, ders bağlamındaki (contextlevel 50) role_assignments'tan gelir
 /// (editingteacher > teacher > student). Aynı (ders, kullanıcı) çifti birden çok kayıt yönteminden gelirse tek kayıt tutulur.
+/// EnrolledBy ← modifierid (0 veya aktarılmamış kullanıcı → null), EnrolledAt ← timecreated (ekip kararı ADV-BR-01).
+/// Moodle modifierid'yi her güncellemede ezdiği için, sonradan değiştirilmiş kayıtlarda bu değer son değiştireni gösterir.
 /// </summary>
 public sealed class CrsEnrolmentsStep : IMigrationStep
 {
@@ -58,13 +60,14 @@ public sealed class CrsEnrolmentsStep : IMigrationStep
         var pairs = existingById.Values.ToDictionary(e => (e.CourseId, e.UserId), e => e.Id);
         var seenPairs = new Dictionary<(long, long), long>();
         int count = 0, inserted = 0, updated = 0, skipped = 0, noRole = 0, dupPairs = 0, unmapped = 0;
+        int noModifier = 0, unmappedModifier = 0, modifiedLater = 0;
         var errors = new List<string>();
         var lost = new List<string>();
         var mapIds = new List<long>();
 
         await using var cmd = ctx.Source.CreateCommand();
         cmd.CommandText = """
-            SELECT ue.id, e.courseid, ue.userid, ue.status, ue.timestart, ue.timeend, ue.timecreated
+            SELECT ue.id, e.courseid, ue.userid, ue.status, ue.timestart, ue.timeend, ue.timecreated, ue.modifierid, ue.timemodified
             FROM m_user_enrolments ue JOIN m_enrol e ON e.id = ue.enrolid
             ORDER BY ue.id
             """;
@@ -87,6 +90,12 @@ public sealed class CrsEnrolmentsStep : IMigrationStep
             var suspended = r.L(3) == 1;
             var starts = MigrationHelpers.Time(r.L(4)); var ends = MigrationHelpers.Time(r.L(5));
             var created = MigrationHelpers.Time(r.L(6));
+            var modifierSrc = r.L(7);
+            int? enrolledBy = null;
+            if (modifierSrc <= 0) noModifier++;
+            else if (await ctx.IdMap.FindAsync(AuthUsersStep.StepName, modifierSrc, ct) is { } modifier) enrolledBy = (int)modifier;
+            else unmappedModifier++;
+            if (enrolledBy is not null && r.L(8) > r.L(6)) modifiedLater++;
 
             var mapped = await ctx.IdMap.FindAsync(Name, sid, ct);
             if (mapped is not null && mapped != sid) { errors.Add($"enrolment #{sid}: eşleme çakışması."); continue; }
@@ -98,13 +107,19 @@ public sealed class CrsEnrolmentsStep : IMigrationStep
                 inserted++;
                 if (!ctx.DryRun)
                     db.Enrolments.Add(new CourseEnrolment { Id = (int)sid, CourseId = (int)course, UserId = (int)user, Role = role,
-                        Suspended = suspended, StartsAt = starts, EndsAt = ends, EnrolledAt = created, EnrolledBy = null });
+                        Suspended = suspended, StartsAt = starts, EndsAt = ends, EnrolledAt = created, EnrolledBy = enrolledBy });
             }
             else if (cur.CourseId != course || cur.UserId != user || cur.Role != role || cur.Suspended != suspended ||
-                     cur.StartsAt != starts || cur.EndsAt != ends)
+                     cur.StartsAt != starts || cur.EndsAt != ends ||
+                     cur.EnrolledBy is null && enrolledBy is not null || cur.EnrolledAt is null && created is not null)
             {
                 updated++;
-                if (!ctx.DryRun) { cur.Role = role; cur.Suspended = suspended; cur.StartsAt = starts; cur.EndsAt = ends; }
+                if (!ctx.DryRun)
+                {
+                    cur.Role = role; cur.Suspended = suspended; cur.StartsAt = starts; cur.EndsAt = ends;
+                    // Kaydı yapan ve kayıt zamanı yalnızca boşsa doldurulur (ilk aktarım bu alanlardan önce yapılmış olabilir); dolu değer ezilmez.
+                    cur.EnrolledBy ??= enrolledBy; cur.EnrolledAt ??= created;
+                }
             }
             else skipped++;
             mapIds.Add(sid);
@@ -114,7 +129,10 @@ public sealed class CrsEnrolmentsStep : IMigrationStep
         if (unmapped > 0) lost.Add($"{unmapped} kayıt, dersi veya kullanıcısı aktarılmadığı için atlandı.");
         if (noRole > 0) lost.Add($"{noRole} kayıtta ders rolü ataması yoktu; Student varsayıldı.");
         if (unsupported.Count > 0) lost.Add("Ders bağlamında hedefte karşılığı olmayan roller aktarılmadı: " + string.Join(", ", unsupported));
-        lost.Add("EnrolledBy (kaydı yapan) Moodle'da tutulmadığı için null; EnrolledAt = Moodle timecreated. Kayıt yöntemi (enrol), grup üyelikleri ve kayıt süresi hedefte tutulmaz.");
+        if (noModifier > 0) lost.Add($"{noModifier} kayıtta modifierid 0; EnrolledBy null bırakıldı.");
+        if (unmappedModifier > 0) lost.Add($"{unmappedModifier} kayıtta modifierid aktarılmamış bir kullanıcıyı (ör. guest) gösteriyor; EnrolledBy null bırakıldı.");
+        if (modifiedLater > 0) lost.Add($"{modifiedLater} kayıt oluşturulduktan sonra değiştirilmiş (timemodified > timecreated); Moodle modifierid'yi her güncellemede ezdiği için EnrolledBy ilk kaydı yapanı değil son değiştireni gösterebilir.");
+        lost.Add("EnrolledAt = Moodle timecreated. Kayıt yöntemi (enrol), grup üyelikleri ve kayıt süresi hedefte tutulmaz.");
         if (errors.Count > 0) return new(count, 0, 0, skipped, lost, errors);
 
         if (tx is not null)

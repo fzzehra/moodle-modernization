@@ -1,7 +1,7 @@
 # FILE dönüşüm kaydı
 
 **Tarih:** 06.12.2026 · **Sorumlu:** Zeynep Seray Uğur (altyapı); bölümlerin kod sahipleri her bölümde yazılıdır  
-**İnceleme tabanı:** Moodle 5.3.1, `cfe123f26fc7071981fe949cb16cd5a08a8234f1` · Yeni sistem main, `565aa5a4952c829b2a5771e1a1e1eb5d8cc7ea54` (#122).
+**İnceleme tabanı:** Moodle 5.3.1, `cfe123f26fc7071981fe949cb16cd5a08a8234f1` · Yeni sistem main, `fd142c7` (#127; dosya geri alma #126 ile eklendi).
 
 Kayıt [WBS-1 §4.6](../WBS-1-analiz.md) (FILE analizi ve T-FILE-01–16), [WBS-2 §3.6](../WBS-2-tasarim.md) (veri ve API tasarımı), [WBS-3 §2.1–2.5](../WBS-3-gelistirme.md) (geliştirme ve YZ kayıtları), [WBS-5 §6](../WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren) (iki sistem karşılaştırması) ve [izlenebilirlik](../izlenebilirlik.md#dosya-yönetimi--file-seray) belgelerine dayanır. Moodle tablo adları kurulum öneki olmadan yazılmıştır. Moodle satır numaraları bu kayıt hazırlanırken sabit revizyondan yeniden okunmuştur.
 
@@ -9,7 +9,7 @@ FILE'da iş paylaşılmıştır: altyapı ve depolama Seray, kaydetme/indirme/si
 
 ## Dönüşümün kapsamı
 
-İşlevsel dönüşüm; dosya yükleme (taslak alanı), kalıcı alana kaydetme, yetkili indirme, silme, kullanıcı kotası, ders dosyaları ve arka plan temizliğini kapsar. Korunan kurallar: aynı içerik tek kez saklanır, paylaşılan içerik son kayıt silinmeden diskten silinmez, aynı alanda aynı yol ve ad tekildir, aynı adlı yükleme benzersiz adla kabul edilir, boyut sınırı ve antivirüs taraması yüklemeden önce uygulanır, başkasının taslağı açılamaz. Bilinçli değişiklikler: Moodle'da doğrulanan üç hata (FILE-BUG-01, 02, 03) düzeltildi, silme yumuşak silmeye (çöp) çevrildi, yetkisiz erişimde dosyanın varlığı sızdırılmadan `404` döner. Dışarıda bırakılanlar: başka depo eklentileri (yalnız bilgisayardan yükleme), dosya takma adları (reference/alias), önizleme ve dosya geri alma (WBS-4 §6'da planlı).
+İşlevsel dönüşüm; dosya yükleme (taslak alanı), kalıcı alana kaydetme, yetkili indirme, silme, kullanıcı kotası, ders dosyaları ve arka plan temizliğini kapsar. Korunan kurallar: aynı içerik tek kez saklanır, paylaşılan içerik son kayıt silinmeden diskten silinmez, aynı alanda aynı yol ve ad tekildir, aynı adlı yükleme benzersiz adla kabul edilir, boyut sınırı ve antivirüs taraması yüklemeden önce uygulanır, başkasının taslağı açılamaz. Bilinçli değişiklikler: Moodle'da doğrulanan üç hata (FILE-BUG-01, 02, 03) düzeltildi, silme yumuşak silmeye (çöp) çevrildi, yetkisiz erişimde dosyanın varlığı sızdırılmadan `404` döner. Dışarıda bırakılanlar: başka depo eklentileri (yalnız bilgisayardan yükleme), dosya takma adları (reference/alias), önizleme. Moodle'da olmayan dosya geri alma (çöp kutusu) yeni işlev olarak eklendi (WBS-4 §6).
 
 Teknolojik dönüşümde Moodle File API (`file_storage`, `stored_file`, `file_system_filedir`), `pluginfile.php`/`draftfile.php` ile dosya sunma, `repository_upload` ve cron görevleri; C# ve .NET 10'da modüler monolite taşındı. Domain varlıkları (`FileBlob`, `FileEntry`, `FileDraft`, `FileSetting`) veri modelini, Application arayüzleri (`IFileStore`, `IFileService`, `IFilePolicy`, `IVirusScanner`) ve `UploadValidation` iş kurallarını, Infrastructure içerik adresli disk deposunu, EF Core PostgreSQL erişimini, ClamAV istemcisini ve `BackgroundService` temizlik görevini taşır. Minimal API uçları HTTP sözleşmesini, Blazor dosya yöneticisi bileşeni ders ve yönetici sayfalarını sunar. Yetki, bileşene göre kaydedilen dosya politikalarıyla (`UserFilePolicy`, `CourseFilePolicy`, ASG ödev politikası) verilir. Moodle'daki SHA-1 içerik özeti yerine SHA-256 kullanılır.
 
@@ -84,15 +84,15 @@ FILE-FR-02, 03, 04; FILE-BR-11, 12; FILE-NFR-01. `FileEndpointTests` (Kaynak tes
 
 ### Yolu
 
-İrem silmeyi yumuşak silme olarak yazdı (PR #29): kayıt `DeletedAt` ile çöpe düşer, son kayıt silinince içerik `OrphanedAt` ile işaretlenir. Fatma Zehra temizlik görevini ve BUG-02/03/04 düzeltmelerini yazdı (PR #40). İrem silme yolunu içerik özeti kilidine bağladı (PR #74). Seray `course.deleted` olayında dersin dosyalarını çöpe taşıyan uzantıyı yazdı (PR #50); kalıcı silme temizlik görevinde kalır.
+İrem silmeyi yumuşak silme olarak yazdı (PR #29): kayıt `DeletedAt` ile çöpe düşer, son kayıt silinince içerik `OrphanedAt` ile işaretlenir. Fatma Zehra temizlik görevini ve BUG-02/03/04 düzeltmelerini yazdı (PR #40). İrem silme yolunu içerik özeti kilidine bağladı (PR #74). Seray `course.deleted` olayında dersin dosyalarını çöpe taşıyan uzantıyı yazdı (PR #50); kalıcı silme temizlik görevinde kalır. Seray çöp kutusu ve geri alma uçlarını yazdı (PR #126, WBS-4 §6): Moodle'da kullanıcının çöpteki dosyayı geri alacağı yol yoktu, WBS-2 §3.6.4'teki `restore` ve `410 restore_expired` tasarımına göre eklendi.
 
 ### Yenide
 
-`DELETE /api/v1/files/{id}` → `FileService.SoftDeleteAsync`. `FileMaintenanceService.RunAsync` sırası taslak → çöp → içerik; tek çalıştırma `pg_try_advisory_lock` ile sağlanır. Taslak süresi son etkinlikten (`LastActivityAt`, varsayılan 96 saat), çöp süresi çöpe atılma anından (`DeletedAt`, varsayılan 24 saat) sayılır. Sahipsiz içerik silinmeden önce `file_blob` satırı `FOR UPDATE` ile kilitlenip kullanım yeniden denetlenir, disk silmesi commit sonrasıdır. `FileCleanupWorker` görevi aralıklı çalıştırır, `POST /api/v1/admin/file-maintenance/run` elle tetikler. `FileCourseDeletedExtension` silinen dersin `course` bileşeni dosyalarını çöpe taşır; tekrar iletimde yalnız `DeletedAt = null` kayıtları işler. [Bakım][n-maint] · [Kurallar][n-retention] · [Ders silme][n-coursedeleted]
+`DELETE /api/v1/files/{id}` → `FileService.SoftDeleteAsync`. `FileMaintenanceService.RunAsync` sırası taslak → çöp → içerik; tek çalıştırma `pg_try_advisory_lock` ile sağlanır. Taslak süresi son etkinlikten (`LastActivityAt`, varsayılan 96 saat), çöp süresi çöpe atılma anından (`DeletedAt`, varsayılan 24 saat) sayılır. Sahipsiz içerik silinmeden önce `file_blob` satırı `FOR UPDATE` ile kilitlenip kullanım yeniden denetlenir, disk silmesi commit sonrasıdır. `FileCleanupWorker` görevi aralıklı çalıştırır, `POST /api/v1/admin/file-maintenance/run` elle tetikler. `FileCourseDeletedExtension` silinen dersin `course` bileşeni dosyalarını çöpe taşır; tekrar iletimde yalnız `DeletedAt = null` kayıtları işler. `GET /api/v1/file-areas/{contextId}/{component}/{area}/{itemId}/trash` bekleme süresi dolmamış çöpü listeler (aynı ad etkinse önerilen yeni ad döner); `POST /api/v1/files/{id}/restore` kaydı geri alır. Aynı adda etkin dosya varsa `409 file_name_conflict` (istekte yeni ad verilebilir), süre dolmuşsa `410 restore_expired`, kota aşılıyorsa `quota_exceeded`, yetkisiz kullanıcıya `404` döner. Geri alma kayıt satırını `FOR UPDATE` ile, içeriği yükleme ve silmeyle aynı içerik özeti kilidiyle kilitler ve `file_blob.OrphanedAt`'i temizler. [Bakım][n-maint] · [Geri alma][n-trash] · [Kurallar][n-retention] · [Ders silme][n-coursedeleted]
 
 ### Kanıt
 
-FILE-FR-05, 12; FILE-BR-04, 05, 13, 14; FILE-BUG-02, 03, 04; CRS-FR-05. `FileMaintenanceTests`, `FileRetentionRulesTests`, `FileDeleteBlobLockTests`, `FileCourseDeletedTests`, `FileCourseCleanupTransactionTests` (Kaynak testi). **WBS-5:** T-FILE-06, 07 Aynı; T-FILE-08 **Düzeldi** (Moodle 5 günlük ama yeni kullanılmış taslağı sildi, yeni sistem korudu). T-FILE-07'nin "Aynı" kararı paylaşılan içerik içindir; çöp saklama süresi farkı ayrıca açıktır.
+FILE-FR-05, 12; FILE-BR-04, 05, 13, 14; FILE-BUG-02, 03, 04; CRS-FR-05. `FileMaintenanceTests`, `FileRetentionRulesTests`, `FileDeleteBlobLockTests`, `FileCourseDeletedTests`, `FileCourseCleanupTransactionTests`, `FileTrashRulesTests` (13), `FileTrashEndpointTests` (7) (Kaynak testi; geri alma testlerinin 06.12.2026 koşusu WBS-4 §6.4'te, Tarihsel). Geri alma için WBS-5 karşılaştırması yok (Moodle'da karşılığı yok). **WBS-5:** T-FILE-06, 07 Aynı; T-FILE-08 **Düzeldi** (Moodle 5 günlük ama yeni kullanılmış taslağı sildi, yeni sistem korudu). T-FILE-07'nin "Aynı" kararı paylaşılan içerik içindir; çöp saklama süresi farkı ayrıca açıktır.
 
 ## 5. Kullanıcı kotası
 
@@ -134,7 +134,7 @@ FILE-FR-13. **WBS-5:** T-FILE-05 Aynı (öğretmen yönetebildi, öğrenci yöne
 
 | Moodle davranışı | Yeni sistem karşılığı / sınır |
 | --- | --- |
-| Silinen dosya kaydı geri gelmez; içerik `trashdir`'den elle kurtarılabilir | Kayıt çöpte `TrashRetentionHours` boyunca durur. **Geri alma ucu (`POST /files/{id}/restore`) ve çöp listeleme yok**; WBS-4 §6'da planlı, aynı ad çakışmasında `409` tasarımda karar bekliyor |
+| Silinen dosya kaydı geri gelmez; içerik `trashdir`'den elle kurtarılabilir | Kayıt çöpte `TrashRetentionHours` boyunca durur; kullanıcı çöpü listeleyip geri alabilir (PR #126). Aynı ad çakışmasında `409`, süre dolunca `410`. Yeni işlev (Y), WBS-5'te karşılaştırılamaz |
 | Taslak kaydetmeden sonra kalır, 4 gün sonra cron siler | Kaydetme taslağı tüketir (T-FILE-02 Fark); bilinçli sadeleştirme |
 | Geçersiz karakterli ad temizlenip kaydedilir | Reddedilir (T-FILE-12 Fark) |
 | Çok sayıda depo eklentisi (sunucu dosyaları, URL, bulut) | Yalnız bilgisayardan yükleme |
@@ -147,7 +147,7 @@ FILE-FR-13. **WBS-5:** T-FILE-05 Aynı (öğretmen yönetebildi, öğrenci yöne
 
 ## YZ kullanımı ve doğrulanabilir insan katkısı
 
-Tüm FILE kodu YZ ile üretildi (hoca kararı, 18.11.2026: elle yazım yok). Seray'ın işleri Claude Code (Sonnet 5.5 ve Opus 5.5) ile: veri modeli ve arayüzler (PR #27), depo (PR #35), eşzamanlı yazım düzeltmesi (PR #39), `course.deleted` uzantısı (PR #50), eski Moodle'da T-FILE-01–16 koşuları (PR #36, #37). Ayrıntı ve süreler: [yz-kaydi-seray.md](../yz-kaydi-seray.md) §1, §4, §5, §7; [WBS-3 §2.1](../WBS-3-gelistirme.md). İrem (PR #29, #54, #74), Aslı Ceren (PR #42, #51, #52) ve Fatma Zehra (PR #40) kayıtları WBS-3 §2.2, §2.4, §2.5'tedir. WBS-5 FILE karşılaştırması Codex ile yapıldı (WBS-5 §6).
+Tüm FILE kodu YZ ile üretildi (hoca kararı, 18.11.2026: elle yazım yok). Seray'ın işleri Claude Code (Sonnet 5.5 ve Opus 5.5) ile: veri modeli ve arayüzler (PR #27), depo (PR #35), eşzamanlı yazım düzeltmesi (PR #39), `course.deleted` uzantısı (PR #50), çöp kutusu ve geri alma (PR #126), eski Moodle'da T-FILE-01–16 koşuları (PR #36, #37). Ayrıntı ve süreler: [yz-kaydi-seray.md](../yz-kaydi-seray.md) §1, §4, §5, §7, §8; [WBS-3 §2.1](../WBS-3-gelistirme.md). İrem (PR #29, #54, #74), Aslı Ceren (PR #42, #51, #52) ve Fatma Zehra (PR #40) kayıtları WBS-3 §2.2, §2.4, §2.5'tedir. WBS-5 FILE karşılaştırması Codex ile yapıldı (WBS-5 §6).
 
 Doğrulanabilir insan katkıları: commit ve PR'lar ekip üyelerince açıldı ve birleştirildi; T-FILE-02 beklenen sonucunun yanlış olduğu ve sonucun "beklenenden farklı" yazılması kararı (yz-kaydi-seray §4); SHA-256 ve aktarımda yeniden özetleme ekip kararı. Kod satırı düzeyinde insan düzeltmesi kaydı yok. Süreler yalnız YZ kayıtlarındaki kadardır; bu belge için ölçülmedi.
 
@@ -164,11 +164,11 @@ Doğrulanabilir insan katkıları: commit ve PR'lar ekip üyelerince açıldı v
 | FILE-FR-06, BR-01, 03, NFR-02; §1 | [[m-contentdir]], [[m-removable]], `files` | [[n-store]], `file_blob` | `LocalDiskFileStoreTests`, `FilesPostgresTests`; T-FILE-07, 16 | WBS-5 Aynı |
 | FILE-FR-01, 07, 08, 10, 11; BR-06–09, 12; §2 | [[m-upload]], [[m-draftfile]] | [[n-upload]], [[n-draft-api]] | `FileUploadV2Tests`, `VirusScannerTests`; T-FILE-01, 09, 11–14 | WBS-5 Aynı; T-FILE-12 Fark |
 | FILE-FR-02, 03, 04; BR-11, 12; NFR-01; §3 | [[m-savedraft]], [[m-pluginfile]] | [[n-service]], [[n-file-api]] | `FileEndpointTests`; T-FILE-02–04, 15 | WBS-5 Aynı; T-FILE-02 Fark |
-| FILE-FR-05, 12; BR-04, 05, 13, 14; BUG-02–04; §4 | [[m-delete]], [[m-draftcron]], [[m-trashcron]] | [[n-maint]], [[n-retention]], [[n-coursedeleted]] | `FileMaintenanceTests`, `FileCourseDeletedTests`; T-FILE-06–08 | WBS-5 Aynı; T-FILE-08 Düzeldi; geri alma yok |
+| FILE-FR-05, 12; BR-04, 05, 13, 14; BUG-02–04; §4 | [[m-delete]], [[m-draftcron]], [[m-trashcron]] | [[n-maint]], [[n-retention]], [[n-coursedeleted]], [[n-trash]] | `FileMaintenanceTests`, `FileCourseDeletedTests`; T-FILE-06–08 | WBS-5 Aynı; T-FILE-08 Düzeldi; geri alma yeni işlev (`FileTrashEndpointTests`, WBS-5 yok) |
 | FILE-FR-09, BR-10, BUG-01; §5 | [[m-quota]] | [[n-service]] (`GetQuotaAsync`) | T-FILE-10 | WBS-5 Düzeldi |
 | FILE-FR-13; §6 | `files/index.php` (WBS-1 §4.6) | [[n-coursepolicy]], `CourseFiles.razor` | T-FILE-05 | WBS-5 Aynı |
 
-**YZ çalışma kaydı (06.12.2026):** Claude Code (Claude Opus 5.5) ile izlenebilirlik, WBS-1/3/5 FILE bölümleri ve kod okunarak derlendi; Moodle satırları sabit revizyondan yeniden okundu. Build ve test çalıştırılmadı. Süre ölçülmedi.
+**YZ çalışma kaydı (06.12.2026):** Claude Code (Claude Opus 5.5) ile izlenebilirlik, WBS-1/3/5 FILE bölümleri ve kod okunarak derlendi; Moodle satırları sabit revizyondan yeniden okundu. Build ve test çalıştırılmadı. Süre ölçülmedi. Aynı gün geri alma (#126) main'e girince ilgili satırlar güncellendi.
 
 [m-files]: https://github.com/moodle/moodle/blob/cfe123f26fc7071981fe949cb16cd5a08a8234f1/public/lib/db/install.xml#L2656
 [m-contentdir]: https://github.com/moodle/moodle/blob/cfe123f26fc7071981fe949cb16cd5a08a8234f1/public/lib/filestorage/file_system_filedir.php#L185-L190
@@ -194,5 +194,6 @@ Doğrulanabilir insan katkıları: commit ve PR'lar ekip üyelerince açıldı v
 [n-maint]: ../../src/Moodle.Infrastructure/Files/FileMaintenanceService.cs
 [n-retention]: ../../src/Moodle.Application/Files/FileRetentionRules.cs
 [n-coursedeleted]: ../../src/Moodle.Infrastructure/Files/FileCourseDeletedExtension.cs
+[n-trash]: ../../src/Moodle.Infrastructure/Files/FileTrashService.cs
 [n-coursepolicy]: ../../src/Moodle.Infrastructure/Files/CourseFilePolicy.cs
 [t-store]: ../../tests/Moodle.UnitTests/LocalDiskFileStoreTests.cs

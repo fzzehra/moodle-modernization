@@ -182,7 +182,7 @@ Bu tablo ön tahmindir; COCOMO hesabı raporda herkes için aynı kurallarla top
 **Yapılan iş:** `FileCourseDeletedExtension` (`src/Moodle.Infrastructure/Files/`): `course.deleted` olayında dersin dosyalarını (`component = course`, bağlam = ders kimliği) çöpe taşır, başka kayıtça kullanılmayan içeriği boşa düşürür. Kalıcı silme temizlik görevinde kalır (FILE-BUG-04 yeniden denetimi korunur). Tekrar iletime dayanıklıdır: yalnızca `DeletedAt = null` kayıtlar işlenir. Ödev teslim dosyaları (`mod_assign`) ASG'nin kapsamındadır, dokunulmadı. Gerçek PostgreSQL ile 4 entegrasyon testi (`FileCourseDeletedTests`).
 **Yapılan düzeltmeler:** Düzeltme gerekmedi, testler ilk çalıştırmada geçti. İnsan düzeltmesi: yok.
 **Harcanan süre:** İnsan: ~0,3 saat (tahmin) · YZ ile çalışma: ~0,3 saat (tahmin; oturum kaydı alt sınırı ~0,1 saat)
-**Kanıt:** PR (`seray/file-course-deleted`)
+**Kanıt:** PR #50 (main'de, birleştirme `4d53353`)
 
 ### 2.2 Dosya kaydetme, indirme, silme ve kota (İrem)
 

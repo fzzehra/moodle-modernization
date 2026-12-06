@@ -278,29 +278,121 @@ Migration/tablo yok (PLAN'ın kendi kalıcı durumu yok). PR'lar bu dalda: `irem
 
 Aktarım aracının iskeleti ve `IMigrationStep` arayüzü; kullanıcılar, roller, kategoriler, dersler, kayıtlar (id'ler korunur, en yetkili rol, `EnrolledBy`/`EnrolledAt`); tekrar çalıştırılabilirlik, sayı karşılaştırma raporu ve kaybolan bilgi raporu. Regresyon paketi: Playwright ve JS testlerinin CI'a eklenmesi.
 
+**Durum (06.12.2026, main `565aa5a`).** Aktarım aracı (PR #121) ve AUTH/CRS adımları (PR #122) main'de. Sayı ve kaybolan bilgi raporunu araç her koşuda üretir; ancak **gerçek Moodle verisiyle koşu henüz yapılmadı**, bu yüzden aşağıda gerçek veri sayısı yoktur. `EnrolledBy` ekip kararına rağmen `null` yazılıyor (§4.6). Regresyon paketi (Playwright ve JS testlerinin CI'a eklenmesi) başlanmadı.
+
 ### 4.1 Kapsam ve gereksinimler
 
-_Doldurulacak._
+Aktarımın WBS-1'de ayrı gereksinim kimliği yoktur. Dayanak: [WBS-2](WBS-2-tasarim.md) "Moodle veri aktarımı" (tek yönlü, Moodle'a yazmaz, kimlik eşlemesi korunur), §0 ekip kararları (Parolalar, Kimlikler, Roller ve kayıt yöntemleri, ADV-BR-01) ve [ADV ortak sözleşmeleri §7](ADV-Ortak-Sozlesmeler-v3.md#7-aktarım-eşlemesi-wbs-4).
+
+| İş | Durum | Kanıt |
+| --- | --- | --- |
+| Aktarım aracı: `IMigrationStep`, bağımlılık sırası, `migration_id_map`, deneme modu (`--dry-run`), `--only`, boş hedef koruması, Markdown/JSON rapor | Yapıldı | PR #121, PR #122 (`--only`) |
+| `auth.users`: Moodle id korunur, misafir alınmaz, `$6$` parola özeti taşınır | Yapıldı | PR #122 |
+| `auth.roles`: `siteadmins` → SiteAdmin, sistem bağlamı `manager` → Manager | Yapıldı | PR #122 |
+| `crs.categories`, `crs.courses`, `crs.sections` (id korunur, site dersi alınmaz) | Yapıldı | PR #122 |
+| `crs.enrolments`: id korunur, aynı derste en yetkili rol, yöntemler tek kayda düşer | Yapıldı | PR #122 |
+| `EnrolledAt` ← `timecreated` | Yapıldı | PR #122 |
+| `EnrolledBy` ← `modifierid` (ekip kararı, ADV-BR-01) | **Yapılmadı**: kod `null` yazıyor | §4.6 |
+| Tekrar çalıştırılabilirlik (ikinci koşuda ekleme/güncelleme yok, parola ezilmez) | Yapıldı, test verisiyle | §4.4 |
+| Sayı karşılaştırma raporu | Kısmen: adım başına Moodle/eklenen/güncellenen/atlanan sayısı var; hedefte bağımsız sayım sorgusu yok; gerçek veriyle **ölçülmedi** | §4.4 |
+| Kaybolan bilgi raporu | Kısmen: rapor bölümü ve maddeler kodda; gerçek veriyle **üretilmedi** | §4.6 |
+| Regresyon paketi (Playwright, JS → CI) | Başlanmadı: `.github/workflows/ci.yml` yalnız .NET koşuyor | — |
 
 ### 4.2 Tasarım
 
-_Doldurulacak._
+- **Araç:** Ayrı konsol projesi `src/Moodle.Migration`. Moodle veritabanını yalnız okur, hedef PostgreSQL'e yazar. `dotnet run --project src/Moodle.Migration -- --source <moodle> --target <yeni> [--dry-run] [--only a,b] [--report-dir <klasör>]`.
+- **Adım sözleşmesi:** Her adım "Moodle id'sine göre varsa güncelle, yoksa ekle" yapar ve `migration_id_map(entity, moodle_id, new_id)` tablosuna eşleme yazar. AUTH ve CRS'de Moodle id'si korunduğu için `new_id = moodle_id`. Açık id ile eklemeden sonra kimlik sayacı `setval` ile ileri alınır. Adım hatasında o adım hiçbir satır yazmaz (tek transaction) ve ona bağlı adımlar atlanır.
+- **Sıra:** `auth.users` → `auth.roles`; `crs.categories` → `crs.courses` → `crs.sections`; `auth.users` + `crs.courses` → `crs.enrolments` → `adv.completed_courses` (Sinem, §1.10).
+- **Boş hedef koruması:** Hedefte kullanıcı veya ders varken eşleme tablosu boşsa (örnek veri yüklenmiş olabilir) araç başlamaz (§0 "Kimlikler").
+- **Rapor:** Her koşu `report.md` ve `report.json` yazar: adım başına durum, Moodle satır sayısı, eklenen, güncellenen, atlanan, hata; ardından "Kaybolan bilgi" ve "Hatalar" listeleri.
+
+**Eşleme özeti**
+
+| Moodle | Yeni sistem | Kural |
+| --- | --- | --- |
+| `user` | `AspNetUsers` | id korunur; `guest` alınmaz; `$6$` özeti olduğu gibi taşınır (ilk girişte Identity biçimine geçer, §3); başka biçimde parola boş, `RequirePasswordChange = true`; `auth = nologin` veya `suspended` → askıda; `deleted` → `Deleted = true`; yeniden koşuda parola özeti ezilmez |
+| `config.siteadmins`, `role_assignments` (sistem bağlamı) | `AspNetUserRoles` | SiteAdmin, Manager; diğer sistem rolleri alınmaz |
+| `course_categories` | `crs_categories` | id ve üst kategori korunur; ad 255 karaktere kısaltılır |
+| `course` | `crs_courses` | site dersi (kategori 0) alınmaz; kısa ad/idnumber çakışması veya uzunluk aşımı hata verir, veri kesilmez |
+| `course_sections` | `crs_sections` | adı boşsa 0 → "Genel", diğerleri → "Bölüm N"; `crs.sections` eşlemesini ASG adımı kullanır |
+| `user_enrolments` + `enrol` + `role_assignments` (ders bağlamı) | `crs_enrolments` | rol: editingteacher > teacher > student; rol ataması yoksa Student; aynı ders-kullanıcı çiftinin ikinci yöntemi atlanır; `status = 1` → askıda; `timestart`/`timeend` → `StartsAt`/`EndsAt`; `timecreated` → `EnrolledAt`; `EnrolledBy = null` |
 
 ### 4.3 Uygulama
 
-_Doldurulacak._
+| Katman | Dosyalar |
+| --- | --- |
+| Sözleşme | `src/Moodle.Application/Migration/` (`IMigrationStep`, `IIdMap`, `MigrationContext`, `MigrationReport`) |
+| Yürütücü | `src/Moodle.Infrastructure/Migration/MigrationRunner.cs`, `IdMaps.cs` (`NpgsqlIdMap`, `DryRunIdMap`), `MigrationHelpers.cs` |
+| AUTH adımları | `src/Moodle.Infrastructure/Migration/Auth/AuthUsersStep.cs`, `AuthRolesStep.cs` |
+| CRS adımları | `src/Moodle.Infrastructure/Migration/Crs/CrsCategoriesStep.cs`, `CrsCoursesStep.cs`, `CrsSectionsStep.cs`, `CrsEnrolmentsStep.cs`; kayıt: `AuthCrsMigrationRegistration.cs` |
+| CLI | `src/Moodle.Migration/Program.cs` (AUTH, CRS, ADV `DbContext`'leri ve `adv.completed_courses` kaydı) |
+
+Migration (şema) değişikliği yok; `migration_id_map` tablosunu araç ilk koşuda kendisi oluşturur. PR'lar: #121 (iskelet), #122 (AUTH/CRS adımları, CLI kaydı, `--only`).
 
 ### 4.4 Testler ve aktarım raporları
 
-_Doldurulacak._
+**Test verisiyle koşu.** `AuthCrsMigrationTests` gerçek PostgreSQL 17'de (Testcontainers) küçük bir Moodle tablo kümesi kurar (5 kullanıcı, 2 kategori, 3 ders, 4 bölüm, 4 kayıt) ve aracın sayılarını doğrular:
+
+| Adım | Moodle | Eklenen | Atlanan / not |
+| --- | --- | --- | --- |
+| `auth.users` | 5 | 4 | 1 (guest) |
+| `crs.categories` | 2 | 2 | 0 |
+| `crs.courses` | 2 | 2 | site dersi sayıma girmez, kaybolan bilgiye yazılır |
+| `crs.sections` | 4 | 3 | 1 (site dersinin bölümü) |
+| `crs.enrolments` | 4 | 3 | 1 (aynı ders-kullanıcı çiftinin ikinci yöntemi) |
+
+Aynı testte: deneme modu hiçbir şey yazmaz ama sonraki adımlar eşlemeyi görür; ikinci koşuda tüm adımlarda eklenen ve güncellenen 0'dır; kullanıcının sonradan değiştirdiği parola özeti ezilmez; kaynakta değişen ders adı ve soyadı üçüncü koşuda "güncellendi" sayılır; student + teacher rolü olan kullanıcı Teacher alır; `$2y$` özetli kullanıcıda parola boş ve parola değişikliği zorunludur. İkinci test: kaynakta yinelenen kısa ad hedefe hiçbir şey yazmadan hata verir. `AuthCrsPlanTests` (birim) adım sırasını denetler.
+
+**Yeni koşu (06.12.2026, main `565aa5a`, bulut ortamı, PostgreSQL 17 Testcontainers):** birim `FullyQualifiedName~Migration` filtresi 10/10 başarılı (`MigrationRunnerTests`, `AuthCrsPlanTests` dahil); entegrasyon `AuthCrsMigrationTests` + `CourseCompletionsMigrationTests` 3/3 başarılı, 0 atlanan. Tam paket bu bölüm için koşulmadı.
+
+**Gerçek Moodle verisiyle sayı karşılaştırma: ölçülmedi.** Araç eski Moodle'a (`moodle-docker`) karşı henüz çalıştırılmadı. Yapılınca bu bölüme `report.md` tablosu ve hedefte bağımsız sayım (ör. `SELECT count(*) FROM crs_enrolments` ↔ Moodle'da tekil ders-kullanıcı çifti sayısı) birlikte yazılmalı. Beklenen farklar: guest kullanıcı (−1), site dersi (−1) ve bölümleri, birden çok kayıt yöntemli ders-kullanıcı çiftleri.
 
 ### 4.5 YZ kaydı
 
-_Doldurulacak._
+**Model ve sürüm:** Claude Code (Claude Sonnet 5.5 / Opus 5.5).
+**Kullanılan adım(lar):** Kod üretimi (iskelet, 6 aktarım adımı, CLI), test senaryosu üretme ve koşusu, bu bölümün yazımı.
+**Verilen bağlam:** §0 ekip kararları, ADV ortak sözleşmeleri §7, Sinem'in `CourseCompletionsStep` adımı, Aslı Ceren'in aktarım kodunun `crs.sections` beklentisi, AUTH/CRS `DbContext` ve modelleri, Moodle 5.3.1 şeması.
+**Yapılan düzeltmeler:** İlk testte kayıt sayısı beklentisi yanlıştı (aynı ders-kullanıcı çifti tek kayıt olduğu için 3, 4 değil); test düzeltildi. Bu bölüm yazılırken `EnrolledBy` eşlemesinin koda girmediği fark edildi (§4.6). İnsan düzeltmesi: yok.
+**İnsan incelemesi:** PR #121 ve #122 main'e birleşti; döngüsel kurala göre inceleme İrem'de.
+**Harcanan süre:** Ayrıntılı kayıt [yz-kaydi-seray.md §6](yz-kaydi-seray.md); bu bölüm için ölçülmedi.
+**Kanıt:** PR #121, PR #122, `tests/Moodle.IntegrationTests/AuthCrsMigrationTests.cs`.
 
 ### 4.6 Sınırlılıklar ve kaybolan bilgi
 
-_Doldurulacak._
+**Kaybolan veya değişen bilgi.** Araç bu maddeleri her koşuda raporun "Kaybolan bilgi" bölümüne yazar. Gerçek veride kaç satırı etkilediği **ölçülmedi**.
+
+| Konu | Moodle | Yeni sistem | Tür |
+| --- | --- | --- | --- |
+| Misafir hesabı | `user` id 1 (`guest`) | Aktarılmaz | Bilinçli sadeleştirme (misafir rolü kapsam dışı) |
+| `$6$` dışı parola özetleri | bcrypt, md5 vb. | Parola boş, ilk girişte değişiklik zorunlu (sıfırlama gerekir) | Kayıp |
+| Kimlik doğrulama yöntemi | `auth` (manual dışı, ör. ldap) | Yalnız yerel parola; `nologin` → askıda | Kayıp |
+| Profil alanları | telefon, adres, dil, saat dilimi, resim vb. | Tutulmaz | Kayıp |
+| Özel roller ve yetenekler | `role_capabilities`, sistem bağlamında manager dışı roller | Alınmaz; yetkiler `CapabilityRules`'tan | Bilinçli sadeleştirme |
+| Ders bağlamında desteklenmeyen roller | ör. guest, özel roller | Alınmaz | Kayıp |
+| Kategori ayrıntıları | açıklama, idnumber, tema, `sortorder`, görünürlük | Tutulmaz; ad 255 karaktere kısaltılır | Kayıp |
+| Site dersi | `course` id 1 (kategori 0) ve bölümleri | Aktarılmaz | Bilinçli sadeleştirme |
+| Ders ayrıntıları | özet, biçim, ayarlar, grup modu, dil, tema, tamamlama izleme | Tutulmaz | Kayıp |
+| Bölüm ayrıntıları | özet, görünürlük, kullanılabilirlik koşulları, `sequence` | Tutulmaz; boş ada "Genel"/"Bölüm N" verilir | Kayıp / değişen |
+| Kayıt yöntemleri | `enrol` örnekleri (manual, self vb.), yöntem ayarları | Tek kayıt; aynı çiftin ikinci yöntemi atlanır | Bilinçli sadeleştirme (§0, CRS-FR-06 sapması onaylı) |
+| Birden çok ders rolü | aynı derste student + teacher vb. | En yetkili tek rol | Bilinçli sadeleştirme (§0) |
+| Rol ataması olmayan kayıt | `role_assignments` satırı yok | Student varsayılır | Değişen |
+| Gruplar | `groups_members` | Aktarılmaz | Kayıp |
+| Kaydı yapan | `user_enrolments.modifierid` | **`EnrolledBy = null`** (aşağıya bakın) | Kayıp (karardan sapma) |
+
+**`modifierid → EnrolledBy` farkı.** Ekip kararı (§0, ADV-BR-01) ve [ADV ortak sözleşmeleri §7](ADV-Ortak-Sozlesmeler-v3.md#7-aktarım-eşlemesi-wbs-4) `EnrolledBy`'ın `modifierid`'den (`0 → null`) doldurulmasını ister. İki ayrı sorun var:
+
+1. **Uygulama karardan sapıyor.** `CrsEnrolmentsStep` `modifierid` sütununu okumuyor ve her kayda `EnrolledBy = null` yazıyor; kaybolan bilgi maddesi de "Moodle'da tutulmadığı için" diyor, bu yanlış. Düzeltilmesi gerekiyor: `modifierid` okunmalı, `auth.users` eşlemesinden geçirilmeli, `0` veya eşlemesi olmayan kullanıcı `null` olmalı ve sayısı raporlanmalı.
+2. **Eşleme düzeltilse bile anlam farkı kalır** (Sinem, §1.6). Moodle `modifierid`'yi kayıt oluşturulurken yazar ama `update_user_enrol()` her güncellemede üzerine yazar ([`enrollib.php:2145-2147`, `2261-2262`](https://github.com/moodle/moodle/blob/cfe123f26fc7071981fe949cb16cd5a08a8234f1/public/lib/enrollib.php#L2145)). Yeni sistemde `EnrolledBy` yalnız ilk kaydı yapanı tutar. Bu yüzden sonradan güncellenmiş Moodle kayıtlarında aktarılan değer ilk kaydı yapanı değil son değiştireni gösterir. Moodle satırında ilk kaydı yapanı ayrıca tutan alan yok; `timemodified > timecreated` olan kayıtlar raporda ayrıca sayılarak işaretlenebilir. `timecreated → EnrolledAt` eşlemesinde bu sorun yok.
+
+**Diğer sınırlılıklar**
+
+- Gerçek Moodle verisiyle uçtan uca koşu ve sayı karşılaştırması yapılmadı (§4.4).
+- Rapordaki sayılar adımın kendi sayımıdır; hedefte bağımsız doğrulama sorgusu yok.
+- [WBS-2](WBS-2-tasarim.md) ders kısa adlarında görünmeyen karakterlerin aktarımdan önce tespitini ister; `crs.courses` yalnız baştaki/sondaki boşluğu siler, görünmeyen karakter denetimi yok.
+- `enrol.customint3` → `CourseCapacity` kontenjan eşlemesi bu adımlarda yok (ekip kararı değil, Sinem'in önerisi; ADV sözleşmeleri U-9).
+- Yalnız `$6$` biçimi tanınıyor; İrem'in notuna göre (§3.6) gerçek aktarımda tüm özetlerin biçimi kontrol edilmeli. Araç `$6$` dışı sayısını kaybolan bilgiye yazar.
+- `crs.enrolments` yeniden koşuda `EnrolledAt`'i karşılaştırmıyor ve güncellemiyor; Moodle'da `timecreated` değişmediği için pratik etkisi beklenmez (tahmin).
+- Regresyon paketi (Playwright, JS testleri CI'da) başlanmadı.
 
 ## 5. Veri aktarımı 2 (Aslı Ceren)
 

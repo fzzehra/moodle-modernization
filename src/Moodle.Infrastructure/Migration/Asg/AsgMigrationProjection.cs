@@ -101,8 +101,11 @@ internal sealed class AsgMigrationProjection(MigrationContext ctx, AsgMigrationO
         {
             var allowed = AllowedFields[table].Split(' ').ToHashSet(StringComparer.Ordinal);
             foreach (var row in rows)
-                foreach(var field in row.Where(field=>!allowed.Contains(field.Key) && field.Value is not null && !(table=="assign" && InactiveAssignmentSetting(row,field.Key))))
-                    throw new AsgMigrationBlocked($"D09: unrepresented source field {table}.{field.Key}; no value discarded");
+            {
+                var unsupported=row.FirstOrDefault(field=>!allowed.Contains(field.Key) && field.Value is not null && !(table=="assign" && InactiveAssignmentSetting(row,field.Key)));
+                if(unsupported.Key is { } fieldName)
+                    throw new AsgMigrationBlocked($"D09: unrepresented source field {table}.{fieldName}; no value discarded");
+            }
         }
     }
 
@@ -154,7 +157,7 @@ internal sealed class AsgMigrationProjection(MigrationContext ctx, AsgMigrationO
 
     }
 
-    private static object? SubmissionTime(JsonObject row,AsgMigrationSource source)
+    private static DateTimeOffset? SubmissionTime(JsonObject row,AsgMigrationSource source)
     {
         if(S(row,"status")=="draft")return null;
         Require(S(row,"status")=="submitted","D03/D05: unsupported submission state");

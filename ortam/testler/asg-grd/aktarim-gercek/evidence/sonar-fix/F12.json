@@ -1,0 +1,27 @@
+{
+  "outcome": "blocked_without_product_writes",
+  "failed": {
+    "SourceCount": 3,
+    "Inserted": 0,
+    "Updated": 0,
+    "Skipped": 0,
+    "LostInfo": [],
+    "Errors": [
+      "D12: source size mismatch/limit"
+    ],
+    "Failed": true
+  },
+  "counts": {
+    "Assignments": 0,
+    "SubmissionRules": 0,
+    "Submissions": 0,
+    "grd_assignment_grades": 0,
+    "grd_categories": 0,
+    "grd_items": 0,
+    "grd_grades": 0,
+    "file_blob": 0,
+    "file_entry": 0
+  },
+  "source_sha256": "af9bf779bbb67a851d295df75e3e5073710fc375c65c11e6f3618d3fdf8c8248",
+  "original_design": "blocked_pending_decision_or_error"
+}

@@ -180,3 +180,7 @@ Hedefli tekrar tamamlandı: yalnız browser için6 CPU üreticiyle taze eski/yen
 ## 06.12.2026 — Güncel engel düzeltmesi (Aslı Ceren)
 
 [Son gerçek durum](../asli-ceren-kalan-engeller.md). Önceki10format1metin gerçek HTML içeriği değildi;D04 literal metin ve mevcut sırayla aynı7not kalemi için kayıpsız uyumluluk çözüldü. #105 ec204a8:92entegrasyon+8birim geçti,gerçek tam kaynak dry/ilk/tekrar aktifbildirim nedeniyle exit1,499kaynak tablo aynı,9hedef tablo0satır. D03/D09/D13 zorunlu temsil/kapsam kararları açık; #105 Draft.50VU üreticisi yetersiz,K10 başarısızlıkları korunur. Codex GPT-6 tabanlı,kesin alt sürüm görünür değil;aktifYZ/insan eforu ölçülmedi. Bu belge yeni aktarım/performans kabulü değildir.
+
+## 06.12.2026 — Sonar takip düzeltmesi
+
+Kendi aktarım döngüsü/tarih tipi/test sabiti bulguları düzeltildi; eşik/suppress yok. İlk yanlış sınıftaki sabit CS0103 verdi,log korundu ve düzeltildi. Son92entegrasyon+8birim geçti,0fail/skip;[ayrı kanıt](../../ortam/testler/asg-grd/aktarim-gercek/evidence/sonar-fix-test-results.json). Tam Moodle eski ec204a8 raporu yeniden yapılmış sayılmadı. PR134main belge kaydı iki ek de korunarak uzlaştırıldı. D03/D09/D13 ve50VU/K10 kabulü açık. AktifYZ/insan eforu ölçülmedi.

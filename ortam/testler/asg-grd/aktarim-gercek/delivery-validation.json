@@ -15,7 +15,7 @@
   "source_hashes_match": true,
   "two_process_kill_recoveries": true,
   "other_owner_sections": "byte-identical outside WBS4 section5 and WBS7 section4",
-  "markdown_paths_checked": 276,
+  "markdown_paths_checked": 278,
   "secret_pattern_findings": [],
   "full_legacy_acceptance": "open; real upstream succeeded, remaining D03/D09/D13 representation/behavior/area decisions; literal D04 and matching grade order resolved for actual source",
   "limitations": "Pattern scan is not a guarantee against all unknown secret formats; test times are not active AI effort."

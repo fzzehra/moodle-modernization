@@ -9,16 +9,17 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[3]
 def load(name):return json.loads((HERE/name).read_text())
 def git(*args):return subprocess.check_output(['git',*args],cwd=ROOT)
+latest=(HERE/'evidence/sonar-fix-test-results.json').exists()
 retry=(HERE/'evidence/compatible-retry-test-results.json').exists()
 current=(HERE/'evidence/current-test-results.json').exists()
-tests=load('evidence/compatible-retry-test-results.json' if retry else 'evidence/current-test-results.json' if current else 'evidence/test-results.json')
+tests=load('evidence/sonar-fix-test-results.json' if latest else 'evidence/compatible-retry-test-results.json' if retry else 'evidence/current-test-results.json' if current else 'evidence/test-results.json')
 for report,expected in [('migration.trx',92 if retry else 78 if current else 55),('migration-unit.trx',8)]:
     counts=tests['tests'][report]['counts']
     assert int(counts['total'])==int(counts['passed'])==expected
     assert int(counts['failed'])==int(counts['notExecuted'])==0
 for path,digest in tests['source_hashes'].items():
     assert hashlib.sha256((ROOT/path).read_bytes()).hexdigest()==digest,path
-case_prefix='evidence/compatible-retry/' if retry else 'evidence/upstream-20261206/' if current else 'evidence/'
+case_prefix='evidence/sonar-fix/' if latest else 'evidence/compatible-retry/' if retry else 'evidence/upstream-20261206/' if current else 'evidence/'
 assert len(load('mapping-bridge.json')['rows'])==40
 for number in range(1,20):
     case=load(f'{case_prefix}F{number:02}.json')

@@ -37,6 +37,7 @@ public sealed class AsgMigrationDatabase : IAsyncLifetime
 
 public sealed class AsgMigrationTests(AsgMigrationDatabase database) : IClassFixture<AsgMigrationDatabase>
 {
+    private static readonly int[] ExpectedGradeOrder = [802,803];
     private static readonly string FixtureRoot=Path.Combine(AppContext.BaseDirectory,"MigrationFixtures");
     private static readonly JsonArray Cases=JsonNode.Parse(File.ReadAllText(Path.Combine(FixtureRoot,"fixtures.json")))!["cases"]!.AsArray();
     private static readonly JsonSerializerOptions EvidenceOptions=new(){WriteIndented=true};
@@ -196,7 +197,7 @@ public sealed class AsgMigrationTests(AsgMigrationDatabase database) : IClassFix
         await using var lab=await LabAsync(input);var result=await lab.RunnerAsync();Assert.Equal(accepted,result.Success);
         if(accepted)
         {
-            await using var q=lab.Target.CreateCommand("SELECT array_agg(\"Id\" ORDER BY \"Id\") FROM grd_items");Assert.Equal(new[]{802,803},(int[])(await q.ExecuteScalarAsync())!);
+            await using var q=lab.Target.CreateCommand("SELECT array_agg(\"Id\" ORDER BY \"Id\") FROM grd_items");Assert.Equal(ExpectedGradeOrder,(int[])(await q.ExecuteScalarAsync())!);
             await using var j=lab.Target.CreateCommand("SELECT source_snapshot->'grade_items'->0->>'sortorder' FROM migration_asg_batches");Assert.Equal("1",(string)(await j.ExecuteScalarAsync())!);
         }
         else Assert.Equal(0,await lab.CountAsync("grd_items"));

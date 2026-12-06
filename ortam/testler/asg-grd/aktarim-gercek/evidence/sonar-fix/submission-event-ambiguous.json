@@ -1,0 +1,16 @@
+{
+  "variant": "ambiguous",
+  "result": {
+    "SourceCount": 2,
+    "Inserted": 0,
+    "Updated": 0,
+    "Skipped": 0,
+    "LostInfo": [],
+    "Errors": [
+      "D03/D05: missing or ambiguous submission event"
+    ],
+    "Failed": true
+  },
+  "accepted": false,
+  "source_event_used_instead_of_timemodified": false
+}

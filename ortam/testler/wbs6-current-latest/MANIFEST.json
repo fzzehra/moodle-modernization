@@ -1,0 +1,4656 @@
+{
+  "files": [
+    {
+      "path": "ortam/testler/wbs6-current/PROTOKOL.md",
+      "bytes": 1812,
+      "sha256": "01c3dc0515ae2468a0ff585881af3eec752e7044352e4bc43364528001f5d87b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/browser.cjs",
+      "bytes": 5819,
+      "sha256": "d7014680621ddd54c950e1e3aaafdde59e47e3593f0496ddfd5f4a670243ca24"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/TABLES.md",
+      "bytes": 9067,
+      "sha256": "a2246f15d8dfca999697291de385df0bf8c512e551d4a3e702699f4eea6fc74b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-assignment-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "959d565d66b0c18be4c59ccce6fa1cc584381e204fab843b2fa7b83b473b34cc"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-assignment-5-pilot.points.jsonl",
+      "bytes": 1542,
+      "sha256": "924c118ebad8650e13dd4479da88af5f474337853b5c6ac242a4090f7a4a1d12"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-assignment-5-pilot.stats.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-assignment-5-pilot.summary.json",
+      "bytes": 364,
+      "sha256": "b8798dc61b18b8a5339be4edd084cfc81d8b12bcf52e7ff9843feb452418feb1"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-assignment-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "cb95a312badba598e63062d0cb187351d291b71335641e368bab78ee311fff2a"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-assignment-50-1.points.jsonl",
+      "bytes": 35888,
+      "sha256": "38f17a0cd1e4c156e1841cf7e02167f05d7218346d2a0cee41e7dd3b8388b631"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-assignment-50-1.stats.jsonl",
+      "bytes": 3857,
+      "sha256": "9d8bfc5ae5cd9833cfe9e7fcd5db1f5387105b682e22486dee35841e19e05765"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-assignment-50-1.summary.json",
+      "bytes": 356,
+      "sha256": "c3cf50207557a1f0aa378f2d940fcaa3e212f322490c6caf0949162884132769"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-assignment-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "d2671b5fe548f8eb308b08cf53d00ba07336c77c9fb460629d55117469e451a4"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-assignment-50-2.points.jsonl",
+      "bytes": 31849,
+      "sha256": "ab45832b8a3f17652cffc2524439b95d7e515520872e8d9e37cc6fbc348ea995"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-assignment-50-2.stats.jsonl",
+      "bytes": 3852,
+      "sha256": "3aea96e332eda87c53472fc89f126277a25060b1d361e7b67cd29f6b9e5eb151"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-assignment-50-2.summary.json",
+      "bytes": 378,
+      "sha256": "e1ca08a160b417e52c676ddbf1779f96a9e1facbd7dfbc874287c4e8804cdf29"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-assignment-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "c4f45c989d6a120b8db54e00011535d425d9afb95e78c9404e1f7d386e059128"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-assignment-50-3.points.jsonl",
+      "bytes": 31274,
+      "sha256": "09e637370d1f1198f4296e4d167f8413683ab15efd0d29391f3d974e2b12b1c9"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-assignment-50-3.stats.jsonl",
+      "bytes": 3855,
+      "sha256": "4188f43811b2807b3d79e52eeede068a863bea9801be5506e7b563aae1688cf5"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-assignment-50-3.summary.json",
+      "bytes": 377,
+      "sha256": "b9415f8836d684aaf334a114478d1b5cc90119fab682d5b6f0d5adfd6c6915df"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-assignment-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "61dc39b980d78286c5728013ee3ff88650335c2955596780643208e97d67db26"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-assignment-50-4.points.jsonl",
+      "bytes": 31336,
+      "sha256": "2d780c9fc3fef6a1471ecbccd36a71fbd4df90476c6fc2e15012a8947a636ff7"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-assignment-50-4.stats.jsonl",
+      "bytes": 4625,
+      "sha256": "103e3137d9abd27ef67f53a96fc9e6f5f57701a301cce03fde3ac5eb6fb756ce"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-assignment-50-4.summary.json",
+      "bytes": 377,
+      "sha256": "8df26bc76f13c1d2cc1149cb776dabd10666aeb9bda931ffe7b8035c007cbbc2"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-assignment-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "7989c8d1158e1106f73005a86edc789bca2e05c2a5671e1eb3fcdf87d9fdc5a8"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-assignment-50-5.points.jsonl",
+      "bytes": 36220,
+      "sha256": "931f30367cf748f72ef9ac2f3385606237eedb7937517e04d1f2fb51ab67fb6e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-assignment-50-5.stats.jsonl",
+      "bytes": 3849,
+      "sha256": "6e53455b399c62bea2e2ce33ba0ed9f9b84e3031730ec5dd07197d24c2738fbb"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-assignment-50-5.summary.json",
+      "bytes": 369,
+      "sha256": "ffcd66c69bc8144b98dd80a46d54aa99dce0ab2b7991d70b4ba0244ba77b6a30"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-assignment-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "9071588f7a1b7ba1657c0fc1289808caf81a4cd067bd6277e53514617ca134a1"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-assignment-50-warmup.points.jsonl",
+      "bytes": 25818,
+      "sha256": "1b78ff8935ed5957a17b4c64aec3ef8bebc5e74cd4c89b311df7cf3d1dff3f04"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-assignment-50-warmup.stats.jsonl",
+      "bytes": 3080,
+      "sha256": "984198f6f9d84ac73509075d38ba0c6c9643f060080444a46c14d87f8f56494e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-assignment-50-warmup.summary.json",
+      "bytes": 365,
+      "sha256": "81267c249549cfe22001402a752e72adaf1a015718b163bb364a8d69215fe71a"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-course-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "7b9de0765fac5af087dea2802418aa94d8e4f9bb53c3de990e477bf93da8a178"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-course-5-pilot.points.jsonl",
+      "bytes": 1549,
+      "sha256": "88913cc8373baa0ac36a4ab4b14769e7308cf7f9270e44e9444acac71cbe56d4"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-course-5-pilot.stats.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-course-5-pilot.summary.json",
+      "bytes": 359,
+      "sha256": "385943834c070e04f577b6329035338cdbf6cfffa1fb62a0f925073e0894009e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-course-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "1752830ae3dd2e5f32b8592e742a558fd9b35122cc7d16986338d2ae5ba6a13d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-course-50-1.points.jsonl",
+      "bytes": 28387,
+      "sha256": "de4044606e0aafea1a2c33582fddb2aa793207840a2cdade04e4f078556b925f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-course-50-1.stats.jsonl",
+      "bytes": 4637,
+      "sha256": "17ebd089eb6086459474e1a4bf5914757cf4dde7d88786584d89592810c763ed"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-course-50-1.summary.json",
+      "bytes": 378,
+      "sha256": "998b1d9397f0d611cab717f81087e31e9763114f91b67806a765f3d93ba36f85"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-course-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "e33a317df9532d989cab8f8ae163c3e7bf2ec92b95d53e1a9c45dc508bdd8f63"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-course-50-2.points.jsonl",
+      "bytes": 22919,
+      "sha256": "94e016687b4980f4de74a9814f4193e268966e90d30809ce99e1e11550831de5"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-course-50-2.stats.jsonl",
+      "bytes": 4633,
+      "sha256": "33c0889a53df32553ab83eb3049851cce1100725f087bc43a9198fb11ff1fe6c"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-course-50-2.summary.json",
+      "bytes": 357,
+      "sha256": "0af81a0b3009a56657365f347ceb96badef3712400683208213e6ae83e421ba4"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-course-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "7308d4ccfaa070fcdf4e31b1eab19f2ea875cf45824e8aaa28a5889933f476c8"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-course-50-3.points.jsonl",
+      "bytes": 27120,
+      "sha256": "d2da6de0cd5c7b86554c37a13e1164231c0de83c68fcce92f870d6ba6338efe0"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-course-50-3.stats.jsonl",
+      "bytes": 3866,
+      "sha256": "eeaf48dfcd605b073de5cf2d89ce36fd0905c144f36300a5d80c19e767abe9f5"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-course-50-3.summary.json",
+      "bytes": 372,
+      "sha256": "9488809a03fb0476a31e118189cd63a51786a3f7bf7e83f7e25b14bc04b4d148"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-course-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "754dd14282dc5f93e4ec6f648c8d576e7f93ea2eaa39c04d670147200f5c78d8"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-course-50-4.points.jsonl",
+      "bytes": 29448,
+      "sha256": "810be14136b942c8de91b7a2df962ab2b9a9c513889dd37e30030cec3197ec7d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-course-50-4.stats.jsonl",
+      "bytes": 3870,
+      "sha256": "37e9c11f66a9893517334e2a55bf5df5c1bd5e5930fe2e5f7c0db4267c9b5b43"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-course-50-4.summary.json",
+      "bytes": 379,
+      "sha256": "b126029b38f3784d6d3b6858afe6030345c5ffdc091867620a927492e13f11df"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-course-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "1309fe8491acc5a03f073b2957971ab9335e4c0ec825ecfc62bafea23aa61324"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-course-50-5.points.jsonl",
+      "bytes": 29316,
+      "sha256": "1aa6aca11a2a5db95009cd2d304c922ee31e20695bba663eea801dbf61e5b50b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-course-50-5.stats.jsonl",
+      "bytes": 4631,
+      "sha256": "3e560ae413413b1431009c041bf91d8fd8a120993fe15ce760c1afaa162d28ab"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-course-50-5.summary.json",
+      "bytes": 371,
+      "sha256": "c76f13918000f539529ba61701c7d82ce5571aa5ed8fbcc1876afff513361494"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-course-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "70ac4ec8e99edfc4d45935659385b8884a77158e6c2b674e056f48acf8b53249"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-course-50-warmup.points.jsonl",
+      "bytes": 16767,
+      "sha256": "6448690ac0e5050ece8e6834877c8dc1dfea8268a4343494aafe548113995af6"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-course-50-warmup.stats.jsonl",
+      "bytes": 3085,
+      "sha256": "68d6762455f85553505884027c45fb9cb99933cf58ab0e39d1d37633681067a7"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-course-50-warmup.summary.json",
+      "bytes": 353,
+      "sha256": "4d09fa366f774324404fedd3df5160520a4b92665b7f7a4b3422f14502b20b74"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-grades-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "78995e137e3974fc5dbfcfd910510f7e157614577887d4c14b53c75f99f5fabe"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-grades-5-pilot.points.jsonl",
+      "bytes": 1547,
+      "sha256": "d5b685d48bcbc35059709580a80759ab3cae8a4d3a3d0b13ed5ac70f1a436df3"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-grades-5-pilot.stats.jsonl",
+      "bytes": 771,
+      "sha256": "a50541f39421f51b488c392a3dc5f1e86a8776675440765019d59152022d98b2"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-grades-5-pilot.summary.json",
+      "bytes": 358,
+      "sha256": "f294dc5e01cf9d2fc23fa5e961def245b6f63bb3e6b052f135b9f2659ac503a7"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-grades-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "07aec20d7ea1bbfa326287ea46bf18e55a4a17031395d10c8e611e028e92b2a4"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-grades-50-1.points.jsonl",
+      "bytes": 21188,
+      "sha256": "0102f9c1c2f11cafee91fd069258d51091dd0555ea16134e23d5dc4f9bfc958b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-grades-50-1.stats.jsonl",
+      "bytes": 4615,
+      "sha256": "8a25ccf4168c34bd4f4ac18918c72e98df4d2d25966e4b1d5019b963974b027c"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-grades-50-1.summary.json",
+      "bytes": 372,
+      "sha256": "e29d7de36a4214ba6f6405f62dcabe5d6d62c3a62a9fd36eccf9275a79811b08"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-grades-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "fb9e7135abf2a2404c65e6c12bffbc264a7a19db4222b3b40c8a5bf631a13624"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-grades-50-2.points.jsonl",
+      "bytes": 25564,
+      "sha256": "67e7ee43ab6b11d5b4dd84904b5a37ef2c8593de626f3d5f1b38f23a9766a263"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-grades-50-2.stats.jsonl",
+      "bytes": 4620,
+      "sha256": "a29ddcaabb078de68df1b20f26ff44e6b5593e73c93767f098a45f956ed49f83"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-grades-50-2.summary.json",
+      "bytes": 379,
+      "sha256": "ce4f7887106a5939e5cd42f8094b04ce7a944a8d4e9dea6d1c0f0e5106147cab"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-grades-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "a62117bc5e5d8258c082806a51ade951b8dbbf24ee83c359168c7772482ef58f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-grades-50-3.points.jsonl",
+      "bytes": 25845,
+      "sha256": "ec7d33c349e326d2f1d1eef4c8aa4d195475496c6608e52eb0fee61b63897760"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-grades-50-3.stats.jsonl",
+      "bytes": 4621,
+      "sha256": "2d6538aac5f751ce84148e45648c9bf59351d1fef9447beb8d4438f8a0d0a4db"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-grades-50-3.summary.json",
+      "bytes": 366,
+      "sha256": "2b9f140f66a4ad5eb3a06adf99d636bb0eb0fa006fe4e30cf2fc7d50ab4e267f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-grades-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "773275d314db7e78d2dfed5a1fbcee4a67350754382178bc7812320be2af36cb"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-grades-50-4.points.jsonl",
+      "bytes": 27777,
+      "sha256": "aefd9abf3172eecf208815ab01f0bf4b492060791f31b3054c7b9a02606cc482"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-grades-50-4.stats.jsonl",
+      "bytes": 4618,
+      "sha256": "51d6cea3f00857e5e19034a5f393b319897ea8ce48e3b12351dca5c7c87599bb"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-grades-50-4.summary.json",
+      "bytes": 379,
+      "sha256": "ed8678086ffdb9d27647b351e67d1fda26e38e8fa5a0d5b10a5bc32440e45795"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-grades-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "b8c1c241ef1ca290a16262718563be38172f84a9a9e3ccf5cdd4cc529bfc67c2"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-grades-50-5.points.jsonl",
+      "bytes": 22196,
+      "sha256": "3e3e0b82af763739d608daa3c4333f1b52c7c80feb7803b69002d96e724b84e4"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-grades-50-5.stats.jsonl",
+      "bytes": 3846,
+      "sha256": "26924a882a0a3da02f9dde475cbf8c378681e8ff3f3010be7bc60a1046d4aec7"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-grades-50-5.summary.json",
+      "bytes": 380,
+      "sha256": "77b6eefec74c72e4edb66ff04af51e4d2a35533c19e718462e4a6aa4e0c0bf22"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-grades-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "544f3494fea9742a44b623fbb362e0953fc20f4ef17a12624e3125dbc236af55"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-grades-50-warmup.points.jsonl",
+      "bytes": 15568,
+      "sha256": "b0a6b324810defb0eb414e03a831d1a08cd2ec4d76d4befc8b2551f53eb1c01d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-grades-50-warmup.stats.jsonl",
+      "bytes": 3084,
+      "sha256": "f26820a61b5f8a23099bf452be101e978220a3c464620c4bba30c82b55d7dfa0"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-grades-50-warmup.summary.json",
+      "bytes": 351,
+      "sha256": "774678d4ce1e6de1b022c7eafc7738da07cd7667699b0dfe7ec6b66fc1d39379"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-list-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "6a9bbaf78ab2138c61b40c946cb4506dfea453cf8f583aaa7919c2ce804fb588"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-list-5-pilot.points.jsonl",
+      "bytes": 1239,
+      "sha256": "f7475738973b8cb8ecd09acc2e7a2bdcf058ebd2407dd97ac2c08bf13a17fba0"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-list-5-pilot.stats.jsonl",
+      "bytes": 767,
+      "sha256": "65ba40fe02a871abcbf91320f64d43628140628ca1ed301d111592357a68af8b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-list-5-pilot.summary.json",
+      "bytes": 350,
+      "sha256": "276c273948c2aa67cbd45d02e2e54e26fd55552bbad523f62dc637c551bedf20"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-list-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "911a91e4b49a739d05fc2d6a744a372fed27b23fd9447b5544892bc572906e1a"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-list-50-1.points.jsonl",
+      "bytes": 24915,
+      "sha256": "ae1909f63f36609a5bed61af23320a322694ccd21943fa7163d99a8f5b3f3fe5"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-list-50-1.stats.jsonl",
+      "bytes": 3866,
+      "sha256": "60420f01e81b15c065379ea13556f5c15cdddb33092c2a8de1fe41b657013159"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-list-50-1.summary.json",
+      "bytes": 375,
+      "sha256": "3a2398f6e6799a7cc097033fdca6d4a11ff0e82192c05aa1c7018bc392c0bb8e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-list-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "5d169435d6acf903de53d77e236794ff9f4e7c3347ece3f601ee0e9f8c6b6b08"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-list-50-2.points.jsonl",
+      "bytes": 24925,
+      "sha256": "768de36c143b9e5a1ac04a6ca833564a0a39348b49af37d485cd10ba310b2165"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-list-50-2.stats.jsonl",
+      "bytes": 3867,
+      "sha256": "e79067da62e171bccd6159d0c2720f5fcba506fc2e82efd7acc02597f756eede"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-list-50-2.summary.json",
+      "bytes": 377,
+      "sha256": "0fd41f3b7f24741b1def9a4ef5bb79481bf0afd1cb43e774672de4f47dcce341"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-list-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "97b9546f8331bd00cfdbc57053c6ecb38579deecef649b5db38ab12be7a6e72e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-list-50-3.points.jsonl",
+      "bytes": 24869,
+      "sha256": "17f05b343438c171208e584b5e9ae835058c5b5453e86f0671f17a28c0015dcc"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-list-50-3.stats.jsonl",
+      "bytes": 3860,
+      "sha256": "9cc7f10f3275ce9566c02beb3859799647a0a8e4bd529a38d1cadf5dd2fc5749"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-list-50-3.summary.json",
+      "bytes": 357,
+      "sha256": "1b2046033ac210e8f1dd9025abdc3d7d9600ac03261b5a23045c4a5cba36339c"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-list-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "cc7135bb602510cbeba86d84bee0a1d989f3b6254bee1d809a569bf998b5a0ea"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-list-50-4.points.jsonl",
+      "bytes": 25227,
+      "sha256": "b54408fe58713d39f801b963be7101a860ca7ccd5394e273169e84adfdd541d3"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-list-50-4.stats.jsonl",
+      "bytes": 3864,
+      "sha256": "f487264b0a12ba79ad2a40708143a47a4ae36b0e3c0d10bbba4f3ee03f29b44f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-list-50-4.summary.json",
+      "bytes": 370,
+      "sha256": "9b826c8f9329b5602ed7d89894542ad3f79b2779814850181d341cf40a457ef5"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-list-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "df08d81b7d830f4db0a85a143367ea0497501fd6cb8ed14eff8b5e0193654e6f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-list-50-5.points.jsonl",
+      "bytes": 23205,
+      "sha256": "c02f00341870f603ffe92a80cf99dc220f00da83d90fcbf1b4ba6d680d2060c9"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-list-50-5.stats.jsonl",
+      "bytes": 3863,
+      "sha256": "e83da3e57a073e71d905cc87bea3b54e3ef298285f549a3698de5463ca76bd32"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-list-50-5.summary.json",
+      "bytes": 371,
+      "sha256": "6adb33c3c487069d4a5a291b7af634d408f27b14497dc8db969cbc750365d067"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-list-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "441b75e518f50cc15bdb183a4c2804183b1ec207381c60e5fd6dc5d7e8e7a235"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-list-50-warmup.points.jsonl",
+      "bytes": 12220,
+      "sha256": "791b1f5c8fb2afca72704991e237da83fe9b325fc36ad29ce1566036740966cd"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-list-50-warmup.stats.jsonl",
+      "bytes": 3078,
+      "sha256": "bf85ec2e1739043f3045b4b352e8694a8db0446e397d8903e654b5bec72d219d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-new-list-50-warmup.summary.json",
+      "bytes": 360,
+      "sha256": "fa44344ce96bcd80fbc11d665e68e3ce1f494c6c31fdbf107a3699f50e403422"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-assignment-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "8692abef1d53ef3bedd10143f7026c5f5ef22318287d4d9071d37681068473b1"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-assignment-5-pilot.points.jsonl",
+      "bytes": 510,
+      "sha256": "da9995a72750a301c164b875866d82590c8db1c31b11e1539af0d102a44a71c9"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-assignment-5-pilot.stats.jsonl",
+      "bytes": 781,
+      "sha256": "c721a427a459bceea3d1e7c2fc999055c738153d504aa32d267d2961dd634b7f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-assignment-5-pilot.summary.json",
+      "bytes": 364,
+      "sha256": "5d35a7d2082f57ad16e68e1d596f199b0ee89ebdee6c3b892a840695a72def74"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-assignment-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "e7665b4d1958437663f0187b7816c80dcdfbcbbfbb66d328041d62790390c9f0"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-assignment-50-1.points.jsonl",
+      "bytes": 12413,
+      "sha256": "c719012fc2188f5707c78794d8bf8ad20d15f7ff0bb05244aa55e07208f8c87e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-assignment-50-1.stats.jsonl",
+      "bytes": 5419,
+      "sha256": "71308b2652f5905bcb4327cbc8baccfb02cb9ab7adc8995a630baf5542801885"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-assignment-50-1.summary.json",
+      "bytes": 1277,
+      "sha256": "53f8912f49e6472678df604d8a0c932d17d8751406c12f4e141fed19590a7e39"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-assignment-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "3ba1e309df74a9b62c27da5a38d17ae62ae81688a19d09a23f017e90828cb10c"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-assignment-50-2.points.jsonl",
+      "bytes": 12436,
+      "sha256": "e62f41837678db50088f2c7bb303d84b00fdb3398bf6f98538a2cb8104f36304"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-assignment-50-2.stats.jsonl",
+      "bytes": 5418,
+      "sha256": "6f85acf99efde6cc40f9aa2d4d6c49bc08ae6439f6ae48eaf720ce3f8a497a98"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-assignment-50-2.summary.json",
+      "bytes": 1275,
+      "sha256": "205609a9ef81532450109c5e1e8d8e5859583c014ac4e6f5d9616888f6b44390"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-assignment-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "bab6e8fa537c9ac6e2d8facfd9278cbbdfdd328e5a3aabf734c5c219a9417737"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-assignment-50-3.points.jsonl",
+      "bytes": 12462,
+      "sha256": "ee0323073f5dbd93b770b5acffcc4e48da24bff5eecb3ec9cf84fdbc53ac88a2"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-assignment-50-3.stats.jsonl",
+      "bytes": 5412,
+      "sha256": "d10906caa79d5b795acf3643e10896b726a6696a62e6ae6bd22e32bcf2244559"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-assignment-50-3.summary.json",
+      "bytes": 1269,
+      "sha256": "68625f264c01f67b8ec642bf4deab141ac23e94ff7cde6c56e080c1916e1477d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-assignment-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "14d57e7f95b30ce45eec5e6e5010fa23b9022602e44eb3359f0d62c05428f4c3"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-assignment-50-4.points.jsonl",
+      "bytes": 12476,
+      "sha256": "eefd6584a7fb22c50e3ba454059533e07dfc36ebc767c6f612bbb2f3d93fc42d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-assignment-50-4.stats.jsonl",
+      "bytes": 5397,
+      "sha256": "ba2d59f7cd48617f1d69ad6de58a62ea1243ebafd927ae67f98ce7c52703b59c"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-assignment-50-4.summary.json",
+      "bytes": 1283,
+      "sha256": "07c1c929c8db2cdc3b0a6cd8efe20d04e6b7d35b38e01e956c96e1c38a146551"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-assignment-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "50d4b0ce273936be35fc8271e4b1311f56a71d93b56548c3d17084640318dbc0"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-assignment-50-5.points.jsonl",
+      "bytes": 12505,
+      "sha256": "96628e752a682a7e2802ab5fbd3bcc7d3849f945ca7053f7bd02442c63e6f3ec"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-assignment-50-5.stats.jsonl",
+      "bytes": 5406,
+      "sha256": "c0aac1064fcc034ae8f7f3b4622b56bfc46639e395aa2c28aecfe52ef894ebb9"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-assignment-50-5.summary.json",
+      "bytes": 1264,
+      "sha256": "f144966237a763e9486fd52bec771ccaa7ac3cbf0b4b6ea9ef948ab39c28e89f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-assignment-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "2df8bc632c47f7009842a139ab5ec9478f74f84e0c5e20b3429493696a1f1aa6"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-assignment-50-warmup.points.jsonl",
+      "bytes": 12415,
+      "sha256": "b7865f31690a26f866de08e5b0ec7d6e2a28972158c1ef91c0c3c84955df4a59"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-assignment-50-warmup.stats.jsonl",
+      "bytes": 5418,
+      "sha256": "9afa85119aa6ede800595fe7c470a893d5f1808f358d2ad48100d7752f7c3e34"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-assignment-50-warmup.summary.json",
+      "bytes": 1258,
+      "sha256": "553a59f8076e579430962540939a2de6d0bfb6a6027f15ce1803ede562acc25d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-course-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "54154f14237045cf1c71bbc3f71d3ae18430ba209551d636d47d5578bb8f22f4"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-course-5-pilot.points.jsonl",
+      "bytes": 506,
+      "sha256": "41c05e4a6f2a7bead779c089493bca2adbb733ca35192610a93790d1e0449575"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-course-5-pilot.stats.jsonl",
+      "bytes": 782,
+      "sha256": "d7564fdae1ce0ab630efd8ad296e4fb0aa7b9825e8da918251201b98da630632"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-course-5-pilot.summary.json",
+      "bytes": 363,
+      "sha256": "a97efe705bde8c38dc7d3fb0b31470ca71d5bc2c520c081d050293fc3a0c63e3"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-course-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "c66735af786223a770aa8ee4065410406018adf28209ba3bbcb07ffcbae5d82e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-course-50-1.points.jsonl",
+      "bytes": 12239,
+      "sha256": "ee55b5a627a3505e21a88538f1dcdfd2a23e7cd56c4a3ddfeacef095bf0a9d7e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-course-50-1.stats.jsonl",
+      "bytes": 5448,
+      "sha256": "9788c2cd1930780f2f226bccb11f95ddc35c96aa037cb4f14299a37a1d6069f0"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-course-50-1.summary.json",
+      "bytes": 1255,
+      "sha256": "884929085a9f7101b3f927613ac5f42e6980c3853a2c9d3e6e24e1d60148386c"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-course-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "a0d5b863c1d0cb01df33490b7ada7a0c92ade6be0f2c0bfe5aff51bdd943aaa3"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-course-50-2.points.jsonl",
+      "bytes": 12278,
+      "sha256": "a5f765ffa96db30e79aba2bac48508ffeaa843d3a578e6b1f023b682a8f2bb91"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-course-50-2.stats.jsonl",
+      "bytes": 5424,
+      "sha256": "24c5b5db37b138a2dc7858468d3bcc3c05f3cd65db79420e95bf8f9d4dcded76"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-course-50-2.summary.json",
+      "bytes": 1266,
+      "sha256": "0dfade6c2e34d485005bff609313d5ca5ca1db7ee48f7aed62af4bc94dc00687"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-course-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "3517d280643998ece30417e15291b5a1894e28fbc8de0c58c6e69328bc221dbe"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-course-50-3.points.jsonl",
+      "bytes": 12245,
+      "sha256": "0883d1d5196b14dee27c68903fd5feaa1dec9f7846332d4995c41b11794f7470"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-course-50-3.stats.jsonl",
+      "bytes": 6193,
+      "sha256": "8a09e064b7fe600dfcc2c5c95f97158208f4f7bb65bfd3e96f032dc121c9b37b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-course-50-3.summary.json",
+      "bytes": 1263,
+      "sha256": "967fa53492e4a13da1f508fcc337d0f52887839e9da754d81be48dc2a8c45056"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-course-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "8526dca85586af8e6d491c0e37a466f59d1eab379f48cfa41fcbbf8296ede21f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-course-50-4.points.jsonl",
+      "bytes": 12278,
+      "sha256": "f0a8d8af4e31a93f6bc362ed6070e2db77cdbc40ca11ba1aad1ac9f9b5421c88"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-course-50-4.stats.jsonl",
+      "bytes": 5422,
+      "sha256": "214b4779a708dee9ce39a65953e893b29d55001d59f1b2edb0b0f8a99af26667"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-course-50-4.summary.json",
+      "bytes": 1261,
+      "sha256": "bc5666eaa8f01523adc0fd533f73c93a7a00459c1d496652b1014e3db4adef16"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-course-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "9398f78463fa0f46156061423f94403daa92e495d6fafcc4c3411daff8651289"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-course-50-5.points.jsonl",
+      "bytes": 12265,
+      "sha256": "9519d1050dcf77acb06a37ac980b41c745997556e435248d8b4f166d3b1df58e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-course-50-5.stats.jsonl",
+      "bytes": 5421,
+      "sha256": "5d7fa29d3e0977de2483ca7500183542c36bfa4fe8e9c41f1d7e826176c34c43"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-course-50-5.summary.json",
+      "bytes": 1261,
+      "sha256": "394c2fbc34531f8bb636aea4a4fac02fb88810e9d6ef6b25783edb67be95a469"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-course-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "6bdcc10d70a1e6be35daadfab5827d8463f81559245e679a80d4c4b1b353ddab"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-course-50-warmup.points.jsonl",
+      "bytes": 12260,
+      "sha256": "c88aeed94958918470a04c8aad18d270b678778c2bd14a5cc595ffd261169740"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-course-50-warmup.stats.jsonl",
+      "bytes": 5417,
+      "sha256": "186b55314244f56d29b6b31fef81deae9b5f0228ccbb218927c83ccafe9b9747"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-course-50-warmup.summary.json",
+      "bytes": 1254,
+      "sha256": "dc5c97edf5273a8d6fa9e77f901058c30df60b18204e776bce0a9dfe477b2dee"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-grades-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "aaa02f6ebf0be74b4688299aeae95e5afa6d202982795ef62e8b75c36dfe92a6"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-grades-5-pilot.points.jsonl",
+      "bytes": 489,
+      "sha256": "29b6b7fa593428c3eb2db6ade4d48ead50a64c3a2d323c7e86f804f2e32a1d10"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-grades-5-pilot.stats.jsonl",
+      "bytes": 1554,
+      "sha256": "b3565d322a49eea8725cfcf78b0d5cffd6241c39915c04a8ed143b16752c6696"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-grades-5-pilot.summary.json",
+      "bytes": 362,
+      "sha256": "b0cb56497124ef55116a6bbe64ebcefffac230950b8260bd58fec10954bb10fe"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-grades-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "c23078e075fee449c8647f7207b78a06251317dfa5b2937709f2a3d2bcddeeb0"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-grades-50-1.points.jsonl",
+      "bytes": 12832,
+      "sha256": "aef03e3a81433ac45959eb7db118e8ca81cf097acf4bd1fb8d3a161392fdb7a8"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-grades-50-1.stats.jsonl",
+      "bytes": 5432,
+      "sha256": "b756524a6c1d3b1b93b3f22e2437d8f9e881cb4990ba14fee3ca6046ef40ec9e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-grades-50-1.summary.json",
+      "bytes": 1279,
+      "sha256": "7ff0fe41c536017f486f342916d89d944544cd0b83f26d7c33df30fab69657e5"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-grades-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "0f3a55f25add5e178a30018dd7db3f4e06d2c37b4b51e851a80c580adf61df82"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-grades-50-2.points.jsonl",
+      "bytes": 12853,
+      "sha256": "720f322e6a0d37e12a0e2cc8310a87064f8177c174460b32fc36ccbad309adf3"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-grades-50-2.stats.jsonl",
+      "bytes": 6202,
+      "sha256": "1e210780a4e1f123b49b7b36c6fa81d5a945c445cc8ea9a6b99b8fa3242349c9"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-grades-50-2.summary.json",
+      "bytes": 1303,
+      "sha256": "f4919bbc389c146f0ccafc7321cb6019bfb00d84db7148051cf03a20787af59c"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-grades-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "9ac6c2b49191f70738d29bd4922e96cb3fdc300ee8fc548a16207fa9b1935bf4"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-grades-50-3.points.jsonl",
+      "bytes": 12848,
+      "sha256": "13ac5bb7e3481513f521be5dc24651c36e40d9ef02148e159a97bd61c30460df"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-grades-50-3.stats.jsonl",
+      "bytes": 5426,
+      "sha256": "d17800692615b40a528622504b7e93ec7115418059e2f57d04e5e2a0ca162a28"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-grades-50-3.summary.json",
+      "bytes": 1291,
+      "sha256": "948d9579324e5a26f7a142cef9afffd424e0286ba654fa90fc4b439bf1170db1"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-grades-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "e7a781dbb42bad224eddfe20327a58a638c2d1eda9c548ce162eff2a9f07e4fe"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-grades-50-4.points.jsonl",
+      "bytes": 12865,
+      "sha256": "daa04f2544e5f9cde4109564d22dcd0e94597eaa706160d2433d300e8755efcc"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-grades-50-4.stats.jsonl",
+      "bytes": 5424,
+      "sha256": "45a5a95b05f61ccd10f86443d948048246e3e578b0094939894b8432e693876e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-grades-50-4.summary.json",
+      "bytes": 1303,
+      "sha256": "2575270d6e1f422a96639c804725b64c33d635f34f117d0c13e2f130d5411bcb"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-grades-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "14201f99195e8c3d506c38d1962fa78f4689e724d5051e4bebb409714167b659"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-grades-50-5.points.jsonl",
+      "bytes": 12852,
+      "sha256": "7e3227d6d4022e9672e3e8d3c0846ab09fa0e967f17095f6eafe9a8a13bf8bea"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-grades-50-5.stats.jsonl",
+      "bytes": 5426,
+      "sha256": "174242ac30b751f25b3bc15843b7d1e18bd11cd2244eda652a077f229c597cb4"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-grades-50-5.summary.json",
+      "bytes": 1308,
+      "sha256": "25fc00e29311882c590126526f1dcd9d56659c0d153b81e2f4b2eae3c27e9eda"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-grades-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "b3803972f20210405090af975286aa3f3f4fc9cb5b627d3bc4c4dcc6aecffb62"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-grades-50-warmup.points.jsonl",
+      "bytes": 12814,
+      "sha256": "949aea12ae3fa1d98449dbec9cbff227a9a875d83e2f28cdd7d2a00dd91405f3"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-grades-50-warmup.stats.jsonl",
+      "bytes": 5406,
+      "sha256": "41cb935e8d3aab9519926359d7e20f1a6b5c0423cdeec6c6cb8428a4a909b834"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-grades-50-warmup.summary.json",
+      "bytes": 1262,
+      "sha256": "2a148a75a0bdec71194896b3903a3161f56f0f229407db4501667a62f13248ef"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-list-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "019e1c0f9b76c2e0677698795a4dd1c32582bd3945844ea2c044df3df207b112"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-list-5-pilot.points.jsonl",
+      "bytes": 593,
+      "sha256": "72cbc7b089e6daff5d96decc204202aa0838f5e66963b9a2fe7906eb7dcf0f73"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-list-5-pilot.stats.jsonl",
+      "bytes": 1556,
+      "sha256": "c1ab0288dc64ca95ebe8000d0f408aba256b687a4db124556a36fbb71a463880"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-list-5-pilot.summary.json",
+      "bytes": 350,
+      "sha256": "f71928b18fe23c97679b578ffc503924e41df1c77a9c160a108e84361d86d40b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-list-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "ba289a841a8650e7318a201cadd72453ea7ebe27cdf6ef7f0870325696f5bcf6"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-list-50-1.points.jsonl",
+      "bytes": 12083,
+      "sha256": "0a62516138894d0f64e9e90392c8d82d14ccf0313d0aa67cd66b0f1e9ab71ac2"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-list-50-1.stats.jsonl",
+      "bytes": 6197,
+      "sha256": "269d6c53344bd01560a7a1ee0fb390a540d51c07676bdbbadf41fd5c91019548"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-list-50-1.summary.json",
+      "bytes": 1253,
+      "sha256": "b9db8d7df9267e062a9be0a5b4f7992fe87b9f96b665e0cc0167ebc216346488"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-list-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "19b53def5ea4b6ae4148e08fe923cd64ca5db1431a59c80a84eceb84afbd0203"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-list-50-2.points.jsonl",
+      "bytes": 11926,
+      "sha256": "4e645b3bab9d4b50a10cbc7d02abadc618eceab9ab38aec68e82328da291d880"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-list-50-2.stats.jsonl",
+      "bytes": 6189,
+      "sha256": "61db734fecb3e8641c442bcc126707fa1b266bfebe0cca8e5a62360bf191dc99"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-list-50-2.summary.json",
+      "bytes": 1241,
+      "sha256": "b0a62c344dcea62a54080e5d44cdcda5e5c8cf172ed1839ad8c915ad70750998"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-list-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "604e2858f8527a594e3b9512a34f250dfb28443054b45748201e407fbb76fab3"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-list-50-3.points.jsonl",
+      "bytes": 12056,
+      "sha256": "2077c3a8c89aa0c8462738f0a1c06be8b5c98b396175e18ad043f14b78116ef2"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-list-50-3.stats.jsonl",
+      "bytes": 5424,
+      "sha256": "eab3cc62dd464a697a92f4475f97a22b019d1a605c3384b35b078e9219cf15a0"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-list-50-3.summary.json",
+      "bytes": 1247,
+      "sha256": "367996a46173e8a58914b66d88a340f357c3223d419ecea0c76b8e2b198e68be"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-list-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "b8d6e5e11882d40a57bef5cf78a67faa792c3cb34ca330c057ae0ea5a4320f8b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-list-50-4.points.jsonl",
+      "bytes": 12050,
+      "sha256": "9e8581689a9b891bea485162e6084def0b7154607f1a094a649cbdce9270a51c"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-list-50-4.stats.jsonl",
+      "bytes": 5412,
+      "sha256": "9d369bc7600296032d79e9df1e67191edd18523c73dbac16b3f339ebee8c0c4c"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-list-50-4.summary.json",
+      "bytes": 1252,
+      "sha256": "d0e136871a862c3334f1bc8974baed32f30bc84eb4578a1518f08f40ddff50d7"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-list-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "92a00f0b4d85783205e197dd1df344f6d93f45cef89436fc06d833d1c60b1952"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-list-50-5.points.jsonl",
+      "bytes": 12059,
+      "sha256": "17ca1166bf6c182153a6f9d9a1f9ea0bfaeb785c09550ddacf0dd8697a6a8b8a"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-list-50-5.stats.jsonl",
+      "bytes": 5420,
+      "sha256": "91d9652e232f972891684ba7254221b76ec28c2d16aeb3b02cdbab118c899afb"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-list-50-5.summary.json",
+      "bytes": 1241,
+      "sha256": "316aab465c90e3e7fe5c778ea5a8690f26122c6936863dee012d28715494d1fc"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-list-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "28d8d864512842c2c40face05f69d37722dcf0773e6f8f7413779cb56aabca3c"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-list-50-warmup.points.jsonl",
+      "bytes": 11774,
+      "sha256": "95bd863a0eb8fc7511b1bbe7b3340215ba653e6e10aec0c881b23353cbb1fdcf"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-list-50-warmup.stats.jsonl",
+      "bytes": 5414,
+      "sha256": "63512a32cbad44be59c041df0eaa08cc393a895d68f170bde851387a96e90b77"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/browser-old-list-50-warmup.summary.json",
+      "bytes": 1234,
+      "sha256": "70b88584bb6a45fb7ae859fe6e67cd7634654834bb0cfd9d51483929b4c3c8e3"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/comparison.json",
+      "bytes": 108738,
+      "sha256": "62bd4b436fd35f60a833abee1e3f00a6580da4484a33426f2e7ac93b19390598"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/environment-current.json",
+      "bytes": 1537,
+      "sha256": "72aae5e2acd274bcf2e504a870afcf08f854bb9581192dd6282c510695001016"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/fixture-current.json",
+      "bytes": 1647,
+      "sha256": "0bcfb493e8d6f926bc24c78a5dad3ae75003573a75488db8b073f5cdb24429fa"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "8ec9e4e0ecb22e5d45d3d61f07abf70c9763d6da857823ef0cacbf38c7daaba3"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-5-pilot.points.json",
+      "bytes": 67096,
+      "sha256": "b7305c5ac22d91cd8c17be9ad979f86d5aa1ce3d747e0f649fad120d813687c5"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-5-pilot.stats.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-5-pilot.summary.json",
+      "bytes": 3896,
+      "sha256": "d5678b70f53d8c8a0d0ec2cdcab7d278ab3757989420c50a1b0a06bf74643900"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "bba62b4ce117b10d455a6e153b39d97e28f4157fb0c0dbd20b02acfe673029d6"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-50-1.points.json",
+      "bytes": 2236593,
+      "sha256": "6227fc6edfa771fce55d4cb7c7d5d72b13ae4d64ad432d87634e822bf4337e39"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-50-1.stats.jsonl",
+      "bytes": 4600,
+      "sha256": "b5e2b7cd1aacdeea24f1ff6edbd6eb8bc7a57131f86797f882413f43fc540bc2"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-50-1.summary.json",
+      "bytes": 3912,
+      "sha256": "177fb10b6c75272c261545cedf5ae5e73306408360440a63ebad64238d872794"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "5fbb4161d33845f787c5b317f6ccd5299826e71e96e9db6fa055a64b36602332"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-50-2.points.json",
+      "bytes": 2236462,
+      "sha256": "306609f8fce174a5cc1715bfd3aa5dc3318e06697c9ef21c152dc29faa7cebc0"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-50-2.stats.jsonl",
+      "bytes": 4612,
+      "sha256": "89532bab610fbe99ee21f5a97ee4854d52e1648c02bad3066af54a1891172342"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-50-2.summary.json",
+      "bytes": 3934,
+      "sha256": "a7dcae1f94557b04ca2ff6d02b1fc954cd79b125d7358b3650408dd780478d60"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "a1d03c7bcbcb793e2b7c17902cc110e61aa49856422c37bc548a018277dae59f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-50-3.points.json",
+      "bytes": 2236724,
+      "sha256": "8c6ee6c30ced1ab76a325b6dc354eaf55d867f0963bd443d87670990d9ac979e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-50-3.stats.jsonl",
+      "bytes": 4601,
+      "sha256": "b3344a5b2c1162522574ae92461003c28c41f32fda85fcb292d3a24ed5533e02"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-50-3.summary.json",
+      "bytes": 3939,
+      "sha256": "d712279b4bb7e80ba5f4b1555c4804f959c13affa731dbf8d748510699a7576f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "1c79372b4c9cba763f68b5075568e2300442a243e6f145d3c39e49e3b16c98ba"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-50-4.points.json",
+      "bytes": 2236669,
+      "sha256": "871f2d6ae496bcec2cd8a93e2c3d6830c3e3e80d36c0b55e37e721d133f0e4bf"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-50-4.stats.jsonl",
+      "bytes": 4602,
+      "sha256": "07d01198ec6c294f9947862364f9e5af10c0bf1a170ead465799a33d01cc32ce"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-50-4.summary.json",
+      "bytes": 3923,
+      "sha256": "454015f738dba3b0420117051d1661b805cfe7b96dc7457f748e82f7322020f5"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "2b012b52ee5739541ac466c1024fc0c5406ec633066c2ea059ded6b4aa790fa6"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-50-5.points.json",
+      "bytes": 2236495,
+      "sha256": "8c2d7d43bd04727321e23760bebf526a5ca0826c5e9ced8d28660c315292e38f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-50-5.stats.jsonl",
+      "bytes": 4605,
+      "sha256": "fd311ba96939324189857af7237cdaa30a829c3c8a3d4527a941b833d17d436f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-50-5.summary.json",
+      "bytes": 3937,
+      "sha256": "a9a3eb0da6c5edc2f274146470044ecc8efed4d7a5f8c7ee917ee603593064f8"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "229a53c2f5c7c3c30c1b3597415cc21bfe1682e5e736d1fd7b3f83ff8fc5fbb1"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-50-warmup.points.json",
+      "bytes": 1571238,
+      "sha256": "dfbd11e7d28f9d972a371d06a2908b52f7989fa9bb70dc5a0cd3e1cd14697b89"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-50-warmup.stats.jsonl",
+      "bytes": 3062,
+      "sha256": "88cede5313f8a85afad388fed6cd78140cf8e97dac7705f199c65d47d3e06975"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-50-warmup.summary.json",
+      "bytes": 3916,
+      "sha256": "1c5ba1783e693cf867a9482d8c3de6e1dcb35ac37eac2642324c8d2f2c02a1b2"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-course-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "d7b4bd593ab3375d2cca9b5b31c79e99b5b6b33cba8747209c2609794126652f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-course-5-pilot.points.json",
+      "bytes": 67066,
+      "sha256": "1a299cd39dfbd51ff0c1ef87eedbdebee9037449241fea949ab3c3671cda787b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-course-5-pilot.stats.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-course-5-pilot.summary.json",
+      "bytes": 3902,
+      "sha256": "d67102f865f0b60d6c6651e5053d7c34ce17798c04d08c5fc8d0c76d8504087a"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-course-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "b82e259f78465c315338eda69f7be28d9cc89b87be241a5f71c47dbdba04a012"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-course-50-1.points.json",
+      "bytes": 2234283,
+      "sha256": "7d943c8c791ff962220aec098d05250dc3a13f7f126871f88750602bce987c82"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-course-50-1.stats.jsonl",
+      "bytes": 4572,
+      "sha256": "a70751f0b347c6eef6a64c1278365ffd041781af3191ce4a032b4104a7e0bf1e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-course-50-1.summary.json",
+      "bytes": 3907,
+      "sha256": "35bf0aa826a5249a8a4a0bbd9137e84e08416488f5de9a1e7c137d2c642d11d1"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-course-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "1a1f296225a037d2ee35144dfa8804f10d84456e777316a05762e1eeaeb94d6f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-course-50-2.points.json",
+      "bytes": 2235141,
+      "sha256": "eeea08d67c50b28ca06626bfbe2a0218b0e22a08a2ddd00f5765e581b2328faa"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-course-50-2.stats.jsonl",
+      "bytes": 3816,
+      "sha256": "897fee5e988f3602c4ff3f1261c7ef6e071182a19f253dd702833a49c1143d03"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-course-50-2.summary.json",
+      "bytes": 3939,
+      "sha256": "fe3ea896162d6dff395616ad7a4be24bdae6c65ad825183a09f62111b0027b71"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-course-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "1849dd6d60bde99045d3699350620b22b79115ed883048946157c3fad19de54f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-course-50-3.points.json",
+      "bytes": 2234779,
+      "sha256": "7f93cc3309905b42688761591095ef0db1dd5753570e16c3cd8a107798a0eac5"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-course-50-3.stats.jsonl",
+      "bytes": 4578,
+      "sha256": "0586b7299b12ee55a16d411d447d0eab04f8e70db6f7904cabe565b97bcffe13"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-course-50-3.summary.json",
+      "bytes": 3919,
+      "sha256": "920ef32911fd1df2836f611e579dd76c18821319b13a9a370fd06fb2181fdc79"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-course-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "8df6701eb9e2b783b413094f176e772c656b182640abcf784892383bc14d529b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-course-50-4.points.json",
+      "bytes": 2234212,
+      "sha256": "756cb140c2555ddf196ae77bffe0d240e67a9c248e7b952881d03a70296a0af5"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-course-50-4.stats.jsonl",
+      "bytes": 3813,
+      "sha256": "e6af2251d98d052364593cf750efb1174b9b6241bcd29494542cd2083990820a"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-course-50-4.summary.json",
+      "bytes": 3919,
+      "sha256": "dde5d77da808efea274fb9991cf5a6c8ee0d18fc40fee5cb2b8d9a41bfa48b43"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-course-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "b3c45655ee81a522b16aaf29a749a2b05cd05ad3ca9a6d9674a6827c12bd5741"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-course-50-5.points.json",
+      "bytes": 2234250,
+      "sha256": "fe882bf16c85a6b0ed751c5231998036244ca62bb8eee7d7db07882aba1b7ec6"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-course-50-5.stats.jsonl",
+      "bytes": 3816,
+      "sha256": "d472a6c17cdb261e104bb9c13e464272890147704c6dfdd9a7d866e7fa3576ef"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-course-50-5.summary.json",
+      "bytes": 3933,
+      "sha256": "c5dc8983daaa3f5e768894ad9f2c6f92891c9d2d424a3dc3e31d069579d455a5"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-course-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "fa02076562a554a825cdc0171e7116396dd38fa6de3b7780d87c007c6ee52b70"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-course-50-warmup.points.json",
+      "bytes": 1569634,
+      "sha256": "88fa17b286243d3586214fed449f4e6d6133d7277ec368ac2a9dbb9ccd2686b9"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-course-50-warmup.stats.jsonl",
+      "bytes": 3049,
+      "sha256": "c7f5b72544e8addf44d49bb3a9d0898772162eb917d5e9f21cfb892405812d4e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-course-50-warmup.summary.json",
+      "bytes": 3905,
+      "sha256": "3bbe91ceb2486821242fecdac2e62b0f805970dd4ceae7f1c4e857d6a604de12"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-grades-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "98702c8b15c5cfb4f63853ba2a68584343f3bd356ce5ced2553e71396f69dfeb"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-grades-5-pilot.points.json",
+      "bytes": 67011,
+      "sha256": "e067d21e9654528c91160b8e26d42726c05bf0f7405c7f3569df578224fb466a"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-grades-5-pilot.stats.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-grades-5-pilot.summary.json",
+      "bytes": 3873,
+      "sha256": "d60cdeb65171bc73e6c9b518c37aa800c6c1a39246ea0a4a82a401bb6d3a5985"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-grades-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "56d926db935f8b0af5dac0d065416383a9ff44593199432ffc548084c9f28d87"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-grades-50-1.points.json",
+      "bytes": 2234182,
+      "sha256": "7cee4713d27b7c6f295c05211993919378cac53ba72534fae5199ddd12fb1e46"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-grades-50-1.stats.jsonl",
+      "bytes": 5334,
+      "sha256": "b5d7fc9d8327c3eed75fe75c6b1b65091723844d2b54eec7e0cf89a564f6b56f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-grades-50-1.summary.json",
+      "bytes": 3937,
+      "sha256": "263095ff05adc6205fd92c9d615429c1da346fcd531c619924e85b092235149d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-grades-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "b870a1c7d7f0bb24c880f7fe108ec100b57442162ce3214972167160d11ebbec"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-grades-50-2.points.json",
+      "bytes": 2233976,
+      "sha256": "ced582824af450ca2a97c7cd55dc0a9627d8f77fc9aa2788f42c455a443c2c6b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-grades-50-2.stats.jsonl",
+      "bytes": 3822,
+      "sha256": "bb09dfec8b769b0f91b9ac030a30d1c688b92106f2a89cf7c36a2afa5845bf50"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-grades-50-2.summary.json",
+      "bytes": 3907,
+      "sha256": "e9acc72dea0ce970a469a0c84deae836f30ae2263ada3b470c2fa582966e1332"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-grades-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "29187c841418df18bec5aebf17bf85a99ff9209b9603e676b6c4bc068cd00e5b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-grades-50-3.points.json",
+      "bytes": 2233936,
+      "sha256": "06417c68479e9ba870168f8cb2aeab0915bb330608609d1704506eee98e3d737"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-grades-50-3.stats.jsonl",
+      "bytes": 3812,
+      "sha256": "f67871bf04b4295b65fc54fd1152f354f61231326cef093f39bc3550caf2bafa"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-grades-50-3.summary.json",
+      "bytes": 3917,
+      "sha256": "2c85cd31ce7a72061deb2caf5bf6041aed92d3c8091999e0db6b10031ebbb668"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-grades-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "40c2fd03f72498bf1969436cbf885e59d4c39ad3697a157d275c91767de7a969"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-grades-50-4.points.json",
+      "bytes": 2233928,
+      "sha256": "487bd0bcb7ed764b046bdc6c0bf1910ecec9c4f6696fcb534576d6746b16ba6e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-grades-50-4.stats.jsonl",
+      "bytes": 3821,
+      "sha256": "54c775781d02d1dca0eb6a662c1f6fb450d98aa6f75ba6df04959384ed93e23e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-grades-50-4.summary.json",
+      "bytes": 3922,
+      "sha256": "607312e7a8cb71a543a8c6b9b228a61de40285ea1dc23b57b0ddef33bf41ee49"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-grades-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "ac6b3c6ddd83f4e20a654c09da390e497c0d44cfaf5c15bf17b156538502e505"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-grades-50-5.points.json",
+      "bytes": 2234282,
+      "sha256": "88b05b4f0b923bc25cadf83e0b25ffad6135fe0c6425f18014a9269e5993a145"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-grades-50-5.stats.jsonl",
+      "bytes": 4580,
+      "sha256": "56f8a2e5e6a9cb52617ade983d459cb29d148015d1c67321ecaa5ec71077fb55"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-grades-50-5.summary.json",
+      "bytes": 3889,
+      "sha256": "624d72b38a59728b85e5c86daa60eea3703c05026e2c4cd597da7d373a006540"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-grades-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "033cfd9d39999def7f26c983e5a6228643d1746b64ec6b81664f49e80858c352"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-grades-50-warmup.points.json",
+      "bytes": 1569478,
+      "sha256": "8951988cc64ed55df2a75dd668c005ce9eb1e262c1e4488b8e77345a896ab698"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-grades-50-warmup.stats.jsonl",
+      "bytes": 3064,
+      "sha256": "b84e01eefff7a966f3e6c111ecd1738b5ffd2ae8d22d48c9c45d7fb707a48f96"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-grades-50-warmup.summary.json",
+      "bytes": 3901,
+      "sha256": "a2908c263969df4b98a329f391e3f301083b35102dc29d7ae354cdd3265f4f97"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-list-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "c0f150b2f953edcdfdc8bd20736de4be6c430798df4161c33f798c884ca03ce6"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-list-5-pilot.points.json",
+      "bytes": 67264,
+      "sha256": "32567a277acf537707db5bfccb9023c3439df9ab3ac2484496d98dd22970bba2"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-list-5-pilot.stats.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-list-5-pilot.summary.json",
+      "bytes": 3895,
+      "sha256": "af9cea02ce03009432482b3f0558ee8051dab0091188fad23d1b0a08bcbd9eb8"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-list-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "80e8911a81f43525ca8282e40e6d0dc051c9be1c43b16992973ea12dd9152d71"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-list-50-1.points.json",
+      "bytes": 2233821,
+      "sha256": "64c524e28997c244b2a56c863f18edbf7b951541283e3f47d30afef5020eb79f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-list-50-1.stats.jsonl",
+      "bytes": 3794,
+      "sha256": "69827f52008e743f67a25bac8ce5928333712370e088d48409f5ce9bb944e2f1"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-list-50-1.summary.json",
+      "bytes": 3958,
+      "sha256": "bf61bd91e705ba19fa61f261373f6866d75effaad4af7982341b08778f23de06"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-list-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "3410e2e58f65071e39f03423d4975c30110d3840d8c143253e07c42d08c98cc1"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-list-50-2.points.json",
+      "bytes": 2234212,
+      "sha256": "909623c2d7b5c070acb099f84f6688100c01154dee3cf4d642a4764bffcc0a31"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-list-50-2.stats.jsonl",
+      "bytes": 3817,
+      "sha256": "1ddebee0a11863fd48372549600dfd07e802b1cdd59e913cf636b516ad8e6629"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-list-50-2.summary.json",
+      "bytes": 3911,
+      "sha256": "2588503e42437f70cb56d4dbc06fcdc57278cd7a5b30cb3d8eb8ced870031eeb"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-list-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "67a1ccb62dd8eec6ded330f60ca6c219905719feea3cec3bf2ffefc018caa6dd"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-list-50-3.points.json",
+      "bytes": 2234367,
+      "sha256": "ac7d5cf7e95abeb2f8fc90064edfd58f7df53a18cf7d824bf3986d83571e7e94"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-list-50-3.stats.jsonl",
+      "bytes": 3812,
+      "sha256": "4549ca3e5c68cf8440115b43933a890711bb7ed89aabcf5c69908a9eec392f93"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-list-50-3.summary.json",
+      "bytes": 3927,
+      "sha256": "787713ebca9291d4727dc8077e83ca2b9b403b5cc5613934136f564f6f4de64f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-list-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "9d5fde5cd2c464cd103a6244ac879a2bc5a3b8f5926da2a31555bcd427cdb81d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-list-50-4.points.json",
+      "bytes": 2234195,
+      "sha256": "189306e8567fb49afceb49fedf6e3a2f9300aea93d547b70a5e3657d67ed54f0"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-list-50-4.stats.jsonl",
+      "bytes": 3816,
+      "sha256": "6f0378da557c0d2cbae3508eea31895b0c1a4888f2917426d8e4fcd0092b492b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-list-50-4.summary.json",
+      "bytes": 3929,
+      "sha256": "04f3127e45898fbcc6c13a710577dbdaf15b92d318a780cf2c6e34bf86bccfe0"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-list-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "1dfa5e6f0bd58830549a2d600eaf58adb09c30cc94d29a930969b24e568289ce"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-list-50-5.points.json",
+      "bytes": 2234098,
+      "sha256": "a20497987308ba7ba60b8e4b75b35222620b63384ce44eb321e44eece52864c2"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-list-50-5.stats.jsonl",
+      "bytes": 3815,
+      "sha256": "3674132400946faded784d1dadebdf1dd840a7fbdf5963e1fd2fae47a79ebcd9"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-list-50-5.summary.json",
+      "bytes": 3947,
+      "sha256": "a67eac7a5399f17fc868588d6591de97c308aa9c2925daaa294908fe16f0bf98"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-list-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "e47b7970040935fc1c230049152eeb270645aa5024f77c84ed387a2e70f0e285"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-list-50-warmup.points.json",
+      "bytes": 1570424,
+      "sha256": "5e3a2052c3359faf4fd28912b6be6e6daee48f28049c55c7e963a3bdbf47f7b0"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-list-50-warmup.stats.jsonl",
+      "bytes": 3034,
+      "sha256": "0b0ea1c74cc90b5caade3519b1bc300dc291bebec25860e4b85bbde134cbf7d7"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-new-list-50-warmup.summary.json",
+      "bytes": 3924,
+      "sha256": "b8bd78b346628a746bfa663c40fcd9ab40c78d2316e0ea23bed7f7cbd3c16fb3"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-assignment-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "e7e2f3f1f20a3d7a34dc97268240bbbff99889610f23244c8d426ac2349d1b20"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-assignment-5-pilot.points.json",
+      "bytes": 75462,
+      "sha256": "88d99d76a23bd63e80c7e78c0b328d1d94571ad3227c1b15d66a16de10b119b7"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-assignment-5-pilot.stats.jsonl",
+      "bytes": 772,
+      "sha256": "90dc8aecb7e8c3df426abb9c2a55588809153dcfea39bad65a287032ab9005b9"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-assignment-5-pilot.summary.json",
+      "bytes": 3878,
+      "sha256": "674f35b55c8c56c3a299415153ce1339e4dc126b9ca70da4ab78647a6e0121a2"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-assignment-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "09efc0f6e4e06beafd78f9cf08059f945abb5e2b7429454e68c78dba73eb2def"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-assignment-50-1.points.json",
+      "bytes": 944258,
+      "sha256": "96b81bb25ac7ff99558223dff8408187d7cf741b8c6f6650a7173b7ca402dce8"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-assignment-50-1.stats.jsonl",
+      "bytes": 8508,
+      "sha256": "2afd47c87c4fa82e095f55e65e68395ed2323bda66b8da22f74082d913764e29"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-assignment-50-1.summary.json",
+      "bytes": 3901,
+      "sha256": "067f9965fc22d82e639455541b47923da5172685055b80c32f674d642e929246"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-assignment-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "58b88b3f63859e68c7e3d548b21644ad4c856544e5b76678287ef053a190cbe2"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-assignment-50-2.points.json",
+      "bytes": 922916,
+      "sha256": "ef087b3e1fcecaac15e0754e94b16d44f591fdb63d7d6002be3fd4974c86a7a8"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-assignment-50-2.stats.jsonl",
+      "bytes": 8492,
+      "sha256": "ca3f8ad82cc089f96f3238beb89e5a6ff48b51ae65a299be72454271c8d52b76"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-assignment-50-2.summary.json",
+      "bytes": 3952,
+      "sha256": "0a238b7a83e15577c5d659f1997c179fd49e184264bc40db58e61d4b336e7494"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-assignment-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "a0c172d9fb440d40980711ab242f9faac39a3e2f95bd7a9c2dad42ec04b924a1"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-assignment-50-3.points.json",
+      "bytes": 971825,
+      "sha256": "66f439209881e071cf1d05d2f81b36e002ae3562d3ff107cc73bd3318be2c009"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-assignment-50-3.stats.jsonl",
+      "bytes": 10017,
+      "sha256": "93538f591c960e95b5a3cb71c6bac0d11c8145ee51d77d4ed67d567cf230a531"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-assignment-50-3.summary.json",
+      "bytes": 3939,
+      "sha256": "f51a63d3849a156372e186ea3f1b04c24ddb0b45f676ec8014e1bdf9308b18d1"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-assignment-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "4f205b600b9c847b30569c52b982d0976a72e02d4a1d395be56f9b70e5f3f7be"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-assignment-50-4.points.json",
+      "bytes": 949852,
+      "sha256": "8428530b25d06d4252b803bb86294845646ff3ff11d2e2aa929739f4b5dbe791"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-assignment-50-4.stats.jsonl",
+      "bytes": 8477,
+      "sha256": "35b9f04f86e7e5662fcbd963b4118b1a4b8b5b72931ff26afca71b4ee5b4b54f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-assignment-50-4.summary.json",
+      "bytes": 3949,
+      "sha256": "ceddccc53b7ba1ccf3578b5ce4dc0943701e69f9cb18cec0733316096f8b1193"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-assignment-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "c4b2795f7957619d44d68a4a3b600eeccb787968021c6433ea331b362d8ffb19"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-assignment-50-5.points.json",
+      "bytes": 963198,
+      "sha256": "d81ad3225ed72568bec172a48e0f11aee49570aafec546ae43cde3e45671acaa"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-assignment-50-5.stats.jsonl",
+      "bytes": 9260,
+      "sha256": "60aa072c575d84a23c04c28a0c71dd4ffc650d4a86328b9a0d77352643ef75c6"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-assignment-50-5.summary.json",
+      "bytes": 3903,
+      "sha256": "e342650564f393e429f6ed8154fbfec431178456d51b30d8fc3b434c5b8bbf58"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-assignment-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "705e302aaca8f963027e409d561c8f92c9c9917a115e115a945048566d67175c"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-assignment-50-warmup.points.json",
+      "bytes": 756808,
+      "sha256": "4d3e8378714086c0bcc93866591fc2e43cd6a30f159036a79d3b3c18a5e52b96"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-assignment-50-warmup.stats.jsonl",
+      "bytes": 7722,
+      "sha256": "9fcf774fc9c0d5d4ee94314c8b6f66d8c2a9196a2e6a1d3fe0f4bf49b4bf7142"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-assignment-50-warmup.summary.json",
+      "bytes": 3940,
+      "sha256": "62cc148e9a795873e38378ec439fc114686c63eb3e3a7ddb9450a5518a935111"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-course-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "93582abd045d0fd15786323e982feb27d07b47aa280aa6154c0ccb7a3c93a96f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-course-5-pilot.points.json",
+      "bytes": 75476,
+      "sha256": "91536a9b1789d057318a8d2075908d75f95f411f7b5fec6f8873d604fb0f57ac"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-course-5-pilot.stats.jsonl",
+      "bytes": 773,
+      "sha256": "1f23d6b9700192e9bdf9afa9a1ae6c95dac79a1d31a687fa0703df9668f5545f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-course-5-pilot.summary.json",
+      "bytes": 3882,
+      "sha256": "27729cf51c96397688506f4b8186390d370a2d588843f9abd1391d90a7922290"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-course-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "352f4b243ad7baaa89f892816a83d25ba40a133051c26c3b5e8dbb2324f04f3f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-course-50-1.points.json",
+      "bytes": 875513,
+      "sha256": "80bfbf94715f87bb9f6dfa36117f78b615fb79e60130d0e816136bbbcc019868"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-course-50-1.stats.jsonl",
+      "bytes": 9295,
+      "sha256": "e6939c8d7f850c3cc107e1b2ccb36d2924bdea3877739338120de03f3cf2c411"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-course-50-1.summary.json",
+      "bytes": 3904,
+      "sha256": "9cbab1c38d30b7ae7fb15dc68877460919f19673f6d655c6c1769dcd786322c7"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-course-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "6cee408c63294ff3540b19658cee32292961b796b33637487ac2c93be11fed05"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-course-50-2.points.json",
+      "bytes": 883389,
+      "sha256": "2b95a13443a90d7d3470b73d2094f38599080c941e9dee7048a56274e5dd9291"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-course-50-2.stats.jsonl",
+      "bytes": 9289,
+      "sha256": "155042b6c2caa8bbc73cdbf8dba7b5edd1b41c9b14e4923a33e31e6d543b09a2"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-course-50-2.summary.json",
+      "bytes": 3902,
+      "sha256": "b50d5c956ab58112804e37f5fbc62492e4ee2246c3436af90bc9c8a0644d4f34"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-course-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "b8e3ce134e566860db1476c7d68840d74cdf477da8f5437f944e7015c7cb67e5"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-course-50-3.points.json",
+      "bytes": 843336,
+      "sha256": "73f5eda1e96812fda17aaf6f30638255e0d019c8e3f746dada8db705fe40bcf4"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-course-50-3.stats.jsonl",
+      "bytes": 8503,
+      "sha256": "96e1bbf2c6f6f3abc51372d70b8af6ed5fe604f939d4b221cad0e5a27e5c4639"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-course-50-3.summary.json",
+      "bytes": 3919,
+      "sha256": "f346c82cd2afd2028ababc2a9c9f7c8628e0b4bc0def2f3585878ce6fb4af2e7"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-course-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "c32db387ce186e9b73b01e6d8fc47010ec1dc367715366904c4ea95ce4bd711e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-course-50-4.points.json",
+      "bytes": 854041,
+      "sha256": "e8eecea023f710e83de5d29ee17ba5aa44f8a213fa1445fff1b628082e3c1db6"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-course-50-4.stats.jsonl",
+      "bytes": 8470,
+      "sha256": "a8cca2f43b2fe7334025fb2ad82427cd6a030b960402b919b517eb8f04e648aa"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-course-50-4.summary.json",
+      "bytes": 3914,
+      "sha256": "f1ca414d91ee97a9bfa03daf92352e09fca9cde1b7b7ae142a386f3983b6f17c"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-course-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "cb98aad1b0f9708ce79fa80850af8cdda2034c924557503e36d3430584997356"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-course-50-5.points.json",
+      "bytes": 854155,
+      "sha256": "97e8fe9502c3b0515f17f96cb3e095160bae5f70ccce91a642e4a396084777b2"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-course-50-5.stats.jsonl",
+      "bytes": 9276,
+      "sha256": "be66954ebc3692bfd8647dcdf3cea54fd57d38cf9c7cbb78be2604aeba3dfab1"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-course-50-5.summary.json",
+      "bytes": 3980,
+      "sha256": "6b5f09bb8dd12707e460dc1a4db7146886542f85ad67cff334ec51082ab845f8"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-course-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "f177cd3b8139fa7c87d9028bd8c4d1060e1b326187107ed04f2707c589d4800a"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-course-50-warmup.points.json",
+      "bytes": 716911,
+      "sha256": "84e8910224358c49fe03fc9f533b453d7b570de5a14f4a1bd916c13fdcb51443"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-course-50-warmup.stats.jsonl",
+      "bytes": 7740,
+      "sha256": "5c5e70adc8b07dd0842cd71840df3ff3061aaabfeb59eaf2eefb1fddc3744814"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-course-50-warmup.summary.json",
+      "bytes": 3910,
+      "sha256": "c69150b6a65949d357c3b666a8d54ed5b33c9799c5a03f72e680634ca6c034c8"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-grades-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "ce86b9e1b0c05acf63798970650db1450461001d79eb84d2b5e4fd0dd1ddf1b1"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-grades-5-pilot.points.json",
+      "bytes": 75461,
+      "sha256": "29ed5cdc6da3a9a5c038c111dbea48cfc55c56fa3f5f5d73ad31b5ea620187e3"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-grades-5-pilot.stats.jsonl",
+      "bytes": 775,
+      "sha256": "5068dcabab3f27803b1cad41acc1b96112e40f55a5877ab70bd495e89dc3a8e5"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-grades-5-pilot.summary.json",
+      "bytes": 3857,
+      "sha256": "afdbcc57bde5c2dfcd9281815ad3aa1baf2b628fef122fba339911a5037ebcd1"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-grades-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "a86c63d1b2feb68dfb728ef628a33debd5feb9ae8e0402a8ceeac8ac975f56af"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-grades-50-1.points.json",
+      "bytes": 987086,
+      "sha256": "dbc25a88d9598be9fad4c1454ed4f35905d9417d9648657c87091027ab311ea7"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-grades-50-1.stats.jsonl",
+      "bytes": 8487,
+      "sha256": "647670d1e251af8d51f901e60683eefc6e10db155c444a5ad74f40e12c803a70"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-grades-50-1.summary.json",
+      "bytes": 3931,
+      "sha256": "8f31e75a587c66528b77ffc8e259e749c77f56d6c05eba613033de3a4ccedc7f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-grades-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "7ed400b70d426e1026f6ea1f4c279f273995970622d1b007bde28591e132bc3a"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-grades-50-2.points.json",
+      "bytes": 987287,
+      "sha256": "3fbd8a413849b21c01ae3c5617335ee6c9da1a257ca477849161232f92b8d7ed"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-grades-50-2.stats.jsonl",
+      "bytes": 8491,
+      "sha256": "b28e7376bff795cd368c9a8841de029e279fe45fe0242b99b0791640f5d652b2"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-grades-50-2.summary.json",
+      "bytes": 3951,
+      "sha256": "f3552ed65e89d9ac0856e8770ed57eb5191bd6e8c44e4aef7fb1a311746d5822"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-grades-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "c3fa19916995815962f934e40cfc5548a634a1afdc6c53d25ac1564a00168b84"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-grades-50-3.points.json",
+      "bytes": 957655,
+      "sha256": "b9a6098f336405ef6ac1edeb688fb6d8896542d465d6153f4ef918db4f874a31"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-grades-50-3.stats.jsonl",
+      "bytes": 8502,
+      "sha256": "e875ee21db86a17b74b4b4fdd139978967c60bd6a86199cdb08723a23605fb7d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-grades-50-3.summary.json",
+      "bytes": 3916,
+      "sha256": "2419da1f0dcefbd587163249c6d3768bc84c4ec9216014ca914ea5f8a114fecb"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-grades-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "449376c14f06226cc70b337e5a9ec08157cdc8e608178239ec34c907d2fdf0f6"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-grades-50-4.points.json",
+      "bytes": 947458,
+      "sha256": "ecf2ede0bff56510d451c2145869a0980100d57042b90e57e67713ebef840c11"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-grades-50-4.stats.jsonl",
+      "bytes": 9272,
+      "sha256": "d8a5ca8b426aa62d0e99ea965b29d8a76626a98f13ce8aa8b1cd3c62cb9bc214"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-grades-50-4.summary.json",
+      "bytes": 3921,
+      "sha256": "1fc936ec3e280936b7becd9e067ab5189f4d41ef6f11793485dfba264286b48d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-grades-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "cd3df2a42baf880ca2c013880c2ab9078d0d97c0f7196822981a525466fe73b6"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-grades-50-5.points.json",
+      "bytes": 1013911,
+      "sha256": "31c9273beb41c5e1ac0cfbf398037223d7633a2c1111c95dac12aba8305819f6"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-grades-50-5.stats.jsonl",
+      "bytes": 8488,
+      "sha256": "d809556dc1ce17374c6d062b7c99b946ebfbdc0a455121c0ba978813c985df1d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-grades-50-5.summary.json",
+      "bytes": 3956,
+      "sha256": "b48123d9ece4dbec484f369e468828f5709a94c061b9a2bfe53461055fdb996d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-grades-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "edc3f96fe04d542c1a23d34256210b77979498153931e9fab66c1eb07befebd1"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-grades-50-warmup.points.json",
+      "bytes": 746031,
+      "sha256": "a73342ccf604eb47fb3e7da6cafdd7cc57180fb8cee71c39a8b2a56a54b6ffd6"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-grades-50-warmup.stats.jsonl",
+      "bytes": 6937,
+      "sha256": "cea88b03de1b2a254f27798a56a908e7933d10ab8065031af9d2f63b0e39349f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-grades-50-warmup.summary.json",
+      "bytes": 3952,
+      "sha256": "9c41a1121e805697217e701c3640acb27fd60a131a1e8c48459171c7f36c30a7"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-list-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "484c85f6c76b433dbabf22120d564722e5cf4672d3be6639e3cce0b68e2a656b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-list-5-pilot.points.json",
+      "bytes": 75719,
+      "sha256": "12f29683e657e34928ca3f02db1374ceeaa9b73da7e1579ab1dfadb87cb65c28"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-list-5-pilot.stats.jsonl",
+      "bytes": 772,
+      "sha256": "ffaaa2c023bfa7b91d0cbe90ac4408e17e107f12520206693e220e2c0fd916cd"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-list-5-pilot.summary.json",
+      "bytes": 3873,
+      "sha256": "a5f8763bf6956e2d6fc61c443a74d229970000482629a6daca6afb83a2716f6e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-list-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "1cb82411a7b46776fe3b5ffee10f75d124c55b4514f6e1aab9a3f3b7445bc91d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-list-50-1.points.json",
+      "bytes": 1056546,
+      "sha256": "3139e3a670fb8934bc882b7de01e73203747b2273d47bf0645d40eacf9ad95fd"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-list-50-1.stats.jsonl",
+      "bytes": 9273,
+      "sha256": "60294a52b0608f23a6ba3d5a922b01d61fa6a98c840d96baf5c45ce8976e3dfe"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-list-50-1.summary.json",
+      "bytes": 3933,
+      "sha256": "6caebdedbc5af19c74e799ca62a0ff810000cbe7ff9ada6aa2b73535e94fb7de"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-list-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "0fab4b3151ff24bbba4dfbdd308ea4dc1c7543ff3469431e71f030e97112efcb"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-list-50-2.points.json",
+      "bytes": 1021703,
+      "sha256": "0dc428025a705f8f0b81dcf1eb596536ed4b3e70723f12a988bb875e1f34ad1b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-list-50-2.stats.jsonl",
+      "bytes": 8506,
+      "sha256": "750e014e2e4e8b483cfa3e5fc4df9388cda228e04018df67f973ce47471c872d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-list-50-2.summary.json",
+      "bytes": 3860,
+      "sha256": "3a8deb42c3595639b2ebcae53610448c85f889a42e2ac6edb7ca669290be68f7"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-list-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "d87755fccef4f7521e11d069f2e72f25b949c5fcc2abf42bcbc1fc3abc3f4461"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-list-50-3.points.json",
+      "bytes": 1085612,
+      "sha256": "b21a7de6428f9b6abc6ce6808aa9576bc22933db35d9aacbf6e86fc077f2c0f9"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-list-50-3.stats.jsonl",
+      "bytes": 8506,
+      "sha256": "d01192d81d01bd798780e2da19fcb71879062a94d95abcbe4e717047e31b66bb"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-list-50-3.summary.json",
+      "bytes": 3923,
+      "sha256": "0a4f9fbe4d2306ecf56d3aeca1900510cb9b617b0d1f155da8b936015c66435a"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-list-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "99094f97050dad3d59cc6e94f6d1801893e4d6243199b6bc1711590f9399a179"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-list-50-4.points.json",
+      "bytes": 1016419,
+      "sha256": "5774a07b4675a08219c3cf5a4e9502faeee1c40bb3756be9073796713f647ff2"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-list-50-4.stats.jsonl",
+      "bytes": 8519,
+      "sha256": "9506c4f84823070e681706be738b7961cc07053afd64c86e9c18747890806717"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-list-50-4.summary.json",
+      "bytes": 3929,
+      "sha256": "a71958a449bef7a5a488fdf8a86fce6fe772776e535c40a90a935e92916169ae"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-list-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "a25d4ec4cc254a3e6f5c5521c3c613cb3f4183a56d07bed5107b08bd38da56e7"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-list-50-5.points.json",
+      "bytes": 1088140,
+      "sha256": "7e4f37e8f855772f95a39bb5bb320c9f88eb0c802313607c4f014aef353887aa"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-list-50-5.stats.jsonl",
+      "bytes": 8509,
+      "sha256": "50b2df2151c5171a445ced63ff66649b59d944bb8b0e4296936b044eb338e4c4"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-list-50-5.summary.json",
+      "bytes": 3904,
+      "sha256": "4a0d454330e549cb349a8474dbdc98a0f6b072be65d199bcfb0fe98422385327"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-list-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "fcd2b9ad146805b0ea228a5d70c87466f82f221441b54aaa59334a26db200d77"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-list-50-warmup.points.json",
+      "bytes": 732834,
+      "sha256": "0787da3676a77c4217725f3ed88ea50b9b0d47a279a274dad028630f4e5f3533"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-list-50-warmup.stats.jsonl",
+      "bytes": 8460,
+      "sha256": "a658a527f2cc14fab1a4e4a7f5203d44eff6f95b71e029a64c9c6b9e8aa290ba"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/html-old-list-50-warmup.summary.json",
+      "bytes": 3921,
+      "sha256": "8f3ff12934352293d54b41f79931cf8ab8b026c882ffc7ba7ad1dfc4f7f2bc7a"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/raw-verification-full.json",
+      "bytes": 231197,
+      "sha256": "0917a9f43062e4d7e09fe1ce1500f84c15cf894b6f2941a932227dd9fb857798"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/raw-verification.json",
+      "bytes": 63569,
+      "sha256": "76349dc6af0123938b2d9ae8a7e0e4447cc2a3cb2e72514a45c99806b38621f0"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/evidence/targets.json",
+      "bytes": 1188,
+      "sha256": "47ed06f6050c22423fe1e1e26811a988d025168d348012110ae79ac19ddffb42"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/html.js",
+      "bytes": 3279,
+      "sha256": "c8d5a45908d752154e68f3f4d00c3e3f1e5f373e6b20fa0ec5bea53561fef585"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/preflight.py",
+      "bytes": 4405,
+      "sha256": "3caeeb330a3a0dbd3871b00a52a782c044fdb376e99aae7de41e778933b9cbae"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/run.py",
+      "bytes": 5813,
+      "sha256": "a193c0f758b11d39dd2b87cecc7afc11fe9ad08e6c2abe4cd420b7af21c313f2"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/summarize.py",
+      "bytes": 10704,
+      "sha256": "f32c701e1b74cd77929a87d8ce559712aaf6cef065b0598dad435390d8ffec80"
+    },
+    {
+      "path": "ortam/testler/wbs6-current/verify_raw.py",
+      "bytes": 7658,
+      "sha256": "3623c7a98e3479d2d27f789c796baaf3d5e9ef5a19a39b041b757084ad901ce9"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/PROTOKOL.md",
+      "bytes": 1934,
+      "sha256": "656440d86e7a416d18476f015d93fb9341e96db36719b12dfa0aea63962fe924"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/README.md",
+      "bytes": 5010,
+      "sha256": "5762830ccd719d24d9b918c553f27efd3e915d322074fe7698148bfc0fd5b458"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/browser.cjs",
+      "bytes": 5903,
+      "sha256": "6b3881a2d61fce01e06f5836b977267a0e4f1bd9a9eee22f14ea8e359f1488ae"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/capacity.py",
+      "bytes": 2200,
+      "sha256": "7aaf7717bdba67cf4db1bc6c36b7d8d2fd640d3b69befa1002686274d53d322f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/TABLES.md",
+      "bytes": 9100,
+      "sha256": "a1c68bea227cbeab15ecbd068bd1f22260bbd0cccc12b0555b6ad563c2814e8a"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-assignment-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "7f3b903c8c8c6aaa10702c645f9321b608fceec1e20f409f706b8debf3664429"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-assignment-5-pilot.points.jsonl",
+      "bytes": 1532,
+      "sha256": "1252a6823fc96886b7b0a5f92c160cc70a1983cc93c78fe0ea3fef0a753819b7"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-assignment-5-pilot.stats.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-assignment-5-pilot.summary.json",
+      "bytes": 347,
+      "sha256": "6728c9c234052669f109c3f0ce23328168e327c856ec27c9684c553dabbe0196"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-assignment-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "d6a1f70a845a0fc930c2940811b2b1c29c096564ab59c14861207c6075b60dc1"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-assignment-50-1.points.jsonl",
+      "bytes": 36018,
+      "sha256": "4dc74218707d295143a5d14e8b32ed57f535254d9522e2bf4660bd3ea3ddb502"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-assignment-50-1.stats.jsonl",
+      "bytes": 3888,
+      "sha256": "f2e14f4390f2af2add768e9aaa0b97fd07efa05de38cdb877ba8cc3708c84837"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-assignment-50-1.summary.json",
+      "bytes": 384,
+      "sha256": "cd77455d2c064fff56ed6a6f3e7b7f7f2ac84cb649571ce555acab23b688f48f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-assignment-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "921c9a6a6a0c0266e2131092be6899f428f9fce48a96ef26980aac7db4631c69"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-assignment-50-2.points.jsonl",
+      "bytes": 37204,
+      "sha256": "979ba3a7294bf7b2d7f074ef6a13ab0f9f0cb2886c9127fa18d830f3656e9311"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-assignment-50-2.stats.jsonl",
+      "bytes": 3885,
+      "sha256": "15b2dcf6f1c4ef0ca7f862e29b749a8318083ca580a70b0c2113687c2f8a78c3"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-assignment-50-2.summary.json",
+      "bytes": 364,
+      "sha256": "16cf156ae44ac0dada1c2833adeb7ae7a69111cc6597d063ce143ad70e3c60cb"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-assignment-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "79f47c2cbdfde4ed859bb2fe4f1a70e0b6ec574e6b1894140cd88dce04642133"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-assignment-50-3.points.jsonl",
+      "bytes": 35940,
+      "sha256": "2052b6e06409e15dcab703a203fe349698c5df53c0d7461399f1cba8983a0b56"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-assignment-50-3.stats.jsonl",
+      "bytes": 4658,
+      "sha256": "ee8717f30cfe4342fdc4db63149daed72bc0d8203d535fc871e5ef94ee8893e9"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-assignment-50-3.summary.json",
+      "bytes": 378,
+      "sha256": "542a324acf80ecd3f5c1768eaac728cc104f4a1700ddff7fadc4c6b0ca4a5ca5"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-assignment-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "a41a6420199de77a48565edb0aef74838abd8cc4668a77f2e8038e48b35620bc"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-assignment-50-4.points.jsonl",
+      "bytes": 35899,
+      "sha256": "9bbc83f4a2d681c1a6b24643b47d1c577da759d4fe6f2ac169acd99d8d6eeb20"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-assignment-50-4.stats.jsonl",
+      "bytes": 3886,
+      "sha256": "af9ffd89bf263b1dc63c3d955e6933f23a6724d738c13fd13f1e189aa1809560"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-assignment-50-4.summary.json",
+      "bytes": 379,
+      "sha256": "b55435ccee3ddd145ab48d0370cdc3f0f89f27a0d80f371c4e8caedd48ccc3c2"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-assignment-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "90430c3c22c7143fa77fda615668191cd9cf66db7ae7e222667cb64e2bb4ae63"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-assignment-50-5.points.jsonl",
+      "bytes": 36179,
+      "sha256": "153b4296861a6cb5687f144509b1fd402fa70f7eee5cc30401c444016ce5a84a"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-assignment-50-5.stats.jsonl",
+      "bytes": 3883,
+      "sha256": "e2fd0e07a2a1600ddfa4b278250aa550bd2caf126a39f1f7e1a52c7943142046"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-assignment-50-5.summary.json",
+      "bytes": 378,
+      "sha256": "e97a33acd515ffd5f9b0283849b0a7426b054774997b1399e47a11c79e153c91"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-assignment-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "a93ff7235b9343a0f7c8c6c236a59d90c121e98c2e39243ce4509de6806ca61d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-assignment-50-warmup.points.jsonl",
+      "bytes": 25822,
+      "sha256": "fe7a803f2cb021e03f4118e4a79d7b5bf9166f38b8a692f04384eb9b0ff72622"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-assignment-50-warmup.stats.jsonl",
+      "bytes": 3106,
+      "sha256": "704de79bbf544adf1c7ec5e0b3eab9d871368644b5e924a4f04d6420a4b09338"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-assignment-50-warmup.summary.json",
+      "bytes": 362,
+      "sha256": "a92f280e712d7072af9d16a62724941c02c9341a7e79c596e95c9bba164c0372"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-course-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "6d81d3e2a123b00f4972cf8d22c7d8f8d54a03fcc2c1ff284891dcb6b31a3b5a"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-course-5-pilot.points.jsonl",
+      "bytes": 1557,
+      "sha256": "49f99c2cec554637df9f9b353bc502cffe377dc9159e8359618cc7618afe6b5f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-course-5-pilot.stats.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-course-5-pilot.summary.json",
+      "bytes": 358,
+      "sha256": "c40b3a91c459c71eac3c43c00b8d6dc8c91c56388705e5196f27d24ce5eda88c"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-course-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "c9416f38b00ef1b3743b4832d67307a70fdb1a89d4b2c16100c0387fcffe7728"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-course-50-1.points.jsonl",
+      "bytes": 28415,
+      "sha256": "3058de26e8645663e7d21ec4c4a76b5c83246d18c2b9b1619731ee3129665453"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-course-50-1.stats.jsonl",
+      "bytes": 4669,
+      "sha256": "946534e72ced060d182af52d314a6e0031a5b7b8d9deca34188f948f7ad31eff"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-course-50-1.summary.json",
+      "bytes": 379,
+      "sha256": "1fab9bccc6f37e4dfc12825bd9f90852a9bff1f38bda893f97040681c7ce77fe"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-course-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "4fa122b749c02896e1deb167a02a6e6b7105392b3ce3369de790cface35c5869"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-course-50-2.points.jsonl",
+      "bytes": 28286,
+      "sha256": "a778336d671e1d4b967c567356d050bd2d9adee766ba6b2629cff98340104e2f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-course-50-2.stats.jsonl",
+      "bytes": 4666,
+      "sha256": "ea0d59a473a6b12ff017372cb49b19a32f58f50e5b92856c56169b655bee29ea"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-course-50-2.summary.json",
+      "bytes": 352,
+      "sha256": "a85f8cc031e61db783fbcda27572d448d7b87ee79189b41d37d40f6947d6a33b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-course-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "848f3ace4dca11902cd925fbafb1c1340be054a241f6f57098157d4545f062c3"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-course-50-3.points.jsonl",
+      "bytes": 29097,
+      "sha256": "d969cd6e71349c89fbb8689cee9bc88e2694eb54ef46703b5065691d76e743b7"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-course-50-3.stats.jsonl",
+      "bytes": 4667,
+      "sha256": "68c71cae83897a3c96a1ba5a69443761d3f1112c95cc1990606618349815f676"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-course-50-3.summary.json",
+      "bytes": 373,
+      "sha256": "9fa614a0a686334e1d7a2ae1248cccb0f75dad41d6e1e6e71aa98fcef57a94b9"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-course-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "521c0098265c08206e2b888bd8950d421499500a96411c64013ade0608342d02"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-course-50-4.points.jsonl",
+      "bytes": 30194,
+      "sha256": "a3c5f98890a4c6577a9873a5c2f02d7161770fa4a1a1516022a230403f67a89b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-course-50-4.stats.jsonl",
+      "bytes": 5417,
+      "sha256": "c3fc350ba84314c4332c18d6a0d520f5a69454497784f9df9d7f777b77417e1a"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-course-50-4.summary.json",
+      "bytes": 380,
+      "sha256": "4ecbcb5558ca42ad962e69c41b5cd94005495fa8f4515276845354a329e1c12f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-course-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "13cdbb88ec44b0aaf06d882259d82784f571bed94b58bfc9b3ae0dc9b4aec18e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-course-50-5.points.jsonl",
+      "bytes": 30037,
+      "sha256": "6a7fbddb091a0e9e5c15b86eccf092555b9d73214d23341d24cf95f67188234c"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-course-50-5.stats.jsonl",
+      "bytes": 4667,
+      "sha256": "0ac8511a559efe9a7f0fa946ba68f2776107a680bf709f65bb05bdcd6576857f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-course-50-5.summary.json",
+      "bytes": 378,
+      "sha256": "25a14ab30326b02e6fde23f7e0baec64e16f0fbb8f937449b334898bfc3c6832"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-course-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "1a019c17144963eee8451d49d0a8d92d6ac23c93814c8f8505b83d62034d9ee0"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-course-50-warmup.points.jsonl",
+      "bytes": 17542,
+      "sha256": "325b977bc41b996580c3eee9d973ab6950353d7320eae0222bf11ae493f34bbc"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-course-50-warmup.stats.jsonl",
+      "bytes": 3114,
+      "sha256": "5684efe556d924d7dd299b646b2498ad8830c45325a1f3e641f15804a10d59e5"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-course-50-warmup.summary.json",
+      "bytes": 366,
+      "sha256": "94649f4f64c1c434d4cfdb87ac8a80e4fc25722717276ffada125ae8a3dca283"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-grades-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "c78c91e8178a71ed3c82b2f612888ce0d7dae838e72451d0ee8bc5d8e9b04be3"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-grades-5-pilot.points.jsonl",
+      "bytes": 1531,
+      "sha256": "9dd0e734bc08919fd42aef0ce897af93d1094211bfb356c50021e0a6dabf7fda"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-grades-5-pilot.stats.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-grades-5-pilot.summary.json",
+      "bytes": 359,
+      "sha256": "f70e2ba66069d5c3f4a0ba761e8cd04413fea44bc972ba9fe948445bddc2a180"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-grades-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "0b053e3c67c06da7c5dca5392c7310752ed4a36920faad4324969e0256216cc0"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-grades-50-1.points.jsonl",
+      "bytes": 23339,
+      "sha256": "e2cbf7a7605931047620c958519e0a14214c9bcb543a6ca331a3e3f44f8f7c3b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-grades-50-1.stats.jsonl",
+      "bytes": 3882,
+      "sha256": "659a8ee9da582f44aa4a6ccaa1ce0cd907e61238735e92a06fe04bf0166f59af"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-grades-50-1.summary.json",
+      "bytes": 372,
+      "sha256": "9832f2f59dfd1ced63a5270fa0401bd9de0aed23d04540d5d4a4fd6e4715a4b4"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-grades-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "df8942cb4cca9862f979ec4cbb216b90f93db40d2f5eb09f0c60fb82d369c48c"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-grades-50-2.points.jsonl",
+      "bytes": 23121,
+      "sha256": "937b16ccce9170f2ba4b3752c6860146b8835470ec117677c7095affa9b6d242"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-grades-50-2.stats.jsonl",
+      "bytes": 3876,
+      "sha256": "1eeeebe64b969c3fb3fc0ae062b323e60b0fa07df267430067a0efa391e2298c"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-grades-50-2.summary.json",
+      "bytes": 366,
+      "sha256": "f0cb55ad9dc5c10288d0336b99b393478fe8ebc737346ca940380cbfea52c8f6"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-grades-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "fa412f49327834003b04d88e1ec6eb5034fdd79db74a2793fd86a8da9822de79"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-grades-50-3.points.jsonl",
+      "bytes": 23453,
+      "sha256": "4b9643290196113818dfa563774bc82a4966380aeadc415579ed502e1d10b706"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-grades-50-3.stats.jsonl",
+      "bytes": 3882,
+      "sha256": "0d83b42cdc5b80ff865d2fa33773410bdf0c90468a863dc8a9d43ea4c055ef3f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-grades-50-3.summary.json",
+      "bytes": 378,
+      "sha256": "c04eb35fe4cd59a92f19b12e1dc373cd718346708aeb000f89c8cfb78cebf0ef"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-grades-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "2b4a4534383f687fb8097cf1fc029851c5071f9ff064e3e7caf0b4874ba7dbaf"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-grades-50-4.points.jsonl",
+      "bytes": 22225,
+      "sha256": "bef07bf49268848f0f21ecf97b4e92d2a23b0561f60fdec1d4b1dc498d1bc462"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-grades-50-4.stats.jsonl",
+      "bytes": 3875,
+      "sha256": "158040052b62c981c83069ddb2463308a016f5d25b71cc56e1e5e3e177b7ede5"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-grades-50-4.summary.json",
+      "bytes": 374,
+      "sha256": "069b94c13991f3ca467ddb285d6aadeeb0fd1dd6cd295059615ef95aa0db2622"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-grades-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "267c226e8db725600d25120da017b2ef8a80f1a0079ab44dd40249d89bb0d8b6"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-grades-50-5.points.jsonl",
+      "bytes": 23265,
+      "sha256": "6d3141b2dcbed405287587da068c715857e3aa55c5e20229dd542e4a0cc5f26a"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-grades-50-5.stats.jsonl",
+      "bytes": 3883,
+      "sha256": "eacae78022ed64aba6c9582a663f27e58e18eb47be7b17e41e41f5d062c91468"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-grades-50-5.summary.json",
+      "bytes": 360,
+      "sha256": "157cc68b4d4b1a3cb1691af8ecd03b818cd1925829d35996df0724c6e004859e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-grades-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "b8ea42c37554674e169dbb7f64062b5456c2df06bb4c03f5c3abd0128ab3ab32"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-grades-50-warmup.points.jsonl",
+      "bytes": 15301,
+      "sha256": "8ec02a16043c328b89207fb8792a5dc352255b46acb06aac0fb6e5a7b8deae7b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-grades-50-warmup.stats.jsonl",
+      "bytes": 3101,
+      "sha256": "2624fb454da7c77d2dc68fc128d721b368ac06c280925e874f6a715905146fdf"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-grades-50-warmup.summary.json",
+      "bytes": 366,
+      "sha256": "07b794fd1a2b521bdf9da3299c5303f81fe25d6b1ef3525251682392c0325c41"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-list-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "fb33362a858958437cc7172b12e5a7ab2fc0f777692504668a4dba12ac281fc9"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-list-5-pilot.points.jsonl",
+      "bytes": 1542,
+      "sha256": "db70a68c1e69847190aa8d6a086ea36b663f798fe1753ad7bde7372fb456e4a3"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-list-5-pilot.stats.jsonl",
+      "bytes": 1529,
+      "sha256": "edff4052e5efdf2363ba17897ced79bd0c93785dc2efa4f5424e4d097f749c8d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-list-5-pilot.summary.json",
+      "bytes": 357,
+      "sha256": "790a21aef10464202ec862e024df7c6704afd77c44a929c693fc8de9e8d2149f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-list-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "e0951cc152ae4463c2c6324307ef65da7757adf439bf6cdeab776e7fe3090023"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-list-50-1.points.jsonl",
+      "bytes": 23354,
+      "sha256": "af3eaf3540e3f8d9796a395ae8188937626e6d7ff9f0ad7b80524706a8d8b566"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-list-50-1.stats.jsonl",
+      "bytes": 3899,
+      "sha256": "a2ae45db24e6953bf191b6e8671906ed978d86a07e7aef5a141e1f1701892aa8"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-list-50-1.summary.json",
+      "bytes": 376,
+      "sha256": "e65ac517b6d282fe1bc9408e0a9339236c4a75720fd5c03f2a4b2b0e85e0fcc5"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-list-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "296a3dda0313eb5c56617638c05b9a91a61677b5236e472fb7b554174be87973"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-list-50-2.points.jsonl",
+      "bytes": 22444,
+      "sha256": "783c0dbf19794e487921c915d64efb97df939b9357de02419629a424a4765125"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-list-50-2.stats.jsonl",
+      "bytes": 3897,
+      "sha256": "3cb2efb22b6e3fea51cc6ff3d0e52b06dd1cc8ed9579b5f8a033f9677abeb41a"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-list-50-2.summary.json",
+      "bytes": 377,
+      "sha256": "b53c09ff73e1e9c9f83eded174239d32f205c0501feecd9c3351aba6c3c41e8f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-list-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "a15f31edcfdb6aad5f9f4242aa91ba804213ebf6d23156793702f5253a56ca2b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-list-50-3.points.jsonl",
+      "bytes": 22482,
+      "sha256": "053366ac0e09b5c8431df9fbec749a3cb031b092484acd14fb3d4892e22fac4f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-list-50-3.stats.jsonl",
+      "bytes": 3889,
+      "sha256": "127e35e34f20dcf9ca332a7ed8b0f0a76eca4ce459a1713fb33d774e117c073b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-list-50-3.summary.json",
+      "bytes": 366,
+      "sha256": "ad7b42a0be2084902355f85786d541cfefc5bf8e0e1a1a57fd69b23578fd7aaf"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-list-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "6d293db5d67a05a16e22b19ef20523a4e0ed2e479d1e710301a8c82214ec7b6d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-list-50-4.points.jsonl",
+      "bytes": 28387,
+      "sha256": "02255f41acdc2a3b04a43dc0950dc389ef85af3651b1a1c7121b7b3fb64dcf35"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-list-50-4.stats.jsonl",
+      "bytes": 4674,
+      "sha256": "1b4018be219be3f8214b20919ba97cdd400853ba7c766fba9925556f3237a6d0"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-list-50-4.summary.json",
+      "bytes": 371,
+      "sha256": "8f7ab26db871e8d9e9ca66de43d3b7f604325b05d322f8e9625ef430a51a9877"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-list-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "c5614968ee1d6a6c4cefe017d7debd66655fe1e5ee2a2d4b89e48ff4a4c3b7e3"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-list-50-5.points.jsonl",
+      "bytes": 24439,
+      "sha256": "9310230c185ba74eab28a70effe97f04ccfd7602f05a656778cf9acb12a7cce9"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-list-50-5.stats.jsonl",
+      "bytes": 3892,
+      "sha256": "e8fc16d42e7da9dcae0f94bf3d90fb40237f55c02ceacf77d9af24f17d413bc3"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-list-50-5.summary.json",
+      "bytes": 364,
+      "sha256": "e9c2c9e1c22996ec3552923869e88a63480d9f43837ce322ac0b71fd92f4a08b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-list-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "a9bdaae2e9560f808939f7b872457b151253171d7266529cea7af5f8fdda30c1"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-list-50-warmup.points.jsonl",
+      "bytes": 13440,
+      "sha256": "e1a4a09c928f545d2f22f27549268efb488be252edac90bcecf1703f7dad4306"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-list-50-warmup.stats.jsonl",
+      "bytes": 3098,
+      "sha256": "9526936d547b4f1774adeeaef90490373d7ea7322066f707519dfa4513c56093"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-new-list-50-warmup.summary.json",
+      "bytes": 359,
+      "sha256": "fce6f0600e34c5a55375f09f54e9bb43fa7f6c6b86cf9e0786aee895284fb024"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-assignment-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "f185441119b2e688491f99325e4baa7ab9c23edc5c7247d76badb45ab3c48d74"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-assignment-5-pilot.points.jsonl",
+      "bytes": 499,
+      "sha256": "aa1c30f69dab8ca31ff9632c5eb8b2906ece7eb596d4fa0f23091fc57e9461dc"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-assignment-5-pilot.stats.jsonl",
+      "bytes": 1541,
+      "sha256": "93d9379393c2111758b87aa59601ab326cfc33e72d03304c11798c7a81190936"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-assignment-5-pilot.summary.json",
+      "bytes": 374,
+      "sha256": "31ca83134e6c0593dcd95aaed30c900bc6a7d58a39834c3e14c22f4e90042f57"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-assignment-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "7febbc9f7e2ce02dc7053634f5a4bc1ac05b0024e38e9f85db7b29924fd335ec"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-assignment-50-1.points.jsonl",
+      "bytes": 12453,
+      "sha256": "87101268ea48341ab0855aaca0e4eb988c55415411b33f0d01957adce757c020"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-assignment-50-1.stats.jsonl",
+      "bytes": 5435,
+      "sha256": "4324f3e5320a504906c4ac59609f58193268b12b752e435c6648641df228fc05"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-assignment-50-1.summary.json",
+      "bytes": 1283,
+      "sha256": "3d9d9cb29b1e3a888640ac16f22e2c51d50b3bb4917e93936bf8f6e1d559f9f0"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-assignment-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "b1b406324c77b505b264bc30129a36e342e35eb459b14a1b6d9b205c8200f074"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-assignment-50-2.points.jsonl",
+      "bytes": 12397,
+      "sha256": "9469d972eaed4a3b3cce92d6f10fcd475bb9e0fbce801e52eae70c2cc00428d3"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-assignment-50-2.stats.jsonl",
+      "bytes": 5434,
+      "sha256": "d6db1bca70e643d6eeb1da10d6901e7e162daeb6ab58b91215822843dbf09075"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-assignment-50-2.summary.json",
+      "bytes": 1281,
+      "sha256": "556281863f63829151167de93344468b5d5238dbdbe4bfbf65ff9371719bb761"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-assignment-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "7efd88c3f2cf34780553af087c5ac288199de5bd66de4db411df4cdb0dd7a2b6"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-assignment-50-3.points.jsonl",
+      "bytes": 12483,
+      "sha256": "17acc0d060c2414a4a8050a48333688b5467c1bfc796826eb8b04182d067d02e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-assignment-50-3.stats.jsonl",
+      "bytes": 5438,
+      "sha256": "ec5d3c1fd3787d52f04a63cdae85b2465dfc48dd4308257ded71685dca3cc000"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-assignment-50-3.summary.json",
+      "bytes": 1278,
+      "sha256": "0aa6aa9298b750dffdc6c70cf42abc811f43344b902aed45cae57029eca2f5bb"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-assignment-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "d5e1190685583b1ca5fae742d3e41478a622ef54472380c3929175b5f914cbbb"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-assignment-50-4.points.jsonl",
+      "bytes": 12429,
+      "sha256": "c91a9d8fe13c4983ff8460c93c419fd82b862eb91bdf2aec9fa975ee9b60c460"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-assignment-50-4.stats.jsonl",
+      "bytes": 5432,
+      "sha256": "150552eb2a37a0dd07a0605db0be982a2dd8b6fe996cda8be33db4d08e9641b6"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-assignment-50-4.summary.json",
+      "bytes": 1271,
+      "sha256": "d8e25576c1ccfb133daefe22c110c441b6d1d26820c64238298d7efed7552721"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-assignment-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "7bbfc4cf5182e6767567cd182f7cdbfadbd440d1941f0df7a91b86510e281ce9"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-assignment-50-5.points.jsonl",
+      "bytes": 12399,
+      "sha256": "669c831756fd9ed77a591e70e92fd2f1d8aa0ba88df1764ef2e41f9041f5b00d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-assignment-50-5.stats.jsonl",
+      "bytes": 6209,
+      "sha256": "f8f6b2093cdd2322617f71b71a2b8a94a44b08ac1455e7efb9ecb48e1f29087e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-assignment-50-5.summary.json",
+      "bytes": 1265,
+      "sha256": "28687e6e4f7a8e812fb526a015f331f2b85bffd0131927de54df4c39940e8cac"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-assignment-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "dd42c3b96e3c35ac10d30fb8ad70d51ad383fb61d63ce3817775f3e9e364652d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-assignment-50-warmup.points.jsonl",
+      "bytes": 12417,
+      "sha256": "049d0deb8951431276df28738fe8da9c54550f233cd08294ef7c971b5ef9435d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-assignment-50-warmup.stats.jsonl",
+      "bytes": 5435,
+      "sha256": "03c88db5fa4dc01a106e309b7b72e9e4b19119d466838da970a0ff1c2daff6f8"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-assignment-50-warmup.summary.json",
+      "bytes": 1257,
+      "sha256": "ba4c3033a812f0641357a09caaed65d7e5795db9c191af781657f8aa03c81e67"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-course-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "88e57300b643c675bffdbb68d5e8507a41f07e552f1f83227a7e6ee6b34ff082"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-course-5-pilot.points.jsonl",
+      "bytes": 506,
+      "sha256": "695a8a22b84b10332d44247322501830cc9bfa20a19908e4621a7b6c44aa2d7f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-course-5-pilot.stats.jsonl",
+      "bytes": 1536,
+      "sha256": "10c0908f8d13ae47388d129066065d6c5e66b38ee6f80db584121160ab4a336f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-course-5-pilot.summary.json",
+      "bytes": 357,
+      "sha256": "95af991f46fb6455619f96dc735a5121635c6bb56af3374645d620ed577ea13e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-course-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "b95a816c8ec32adaccd0ff06236e4edc0b266a7eb6490f9c6f11b35fd3272658"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-course-50-1.points.jsonl",
+      "bytes": 12259,
+      "sha256": "1fd73ddf505072c372884782c982000857653d04511ca19335d12d6264125edb"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-course-50-1.stats.jsonl",
+      "bytes": 5426,
+      "sha256": "b6c39cdeac79adc341e5b281db064a93ea6f76e8a9592c1d37e94f583d2db92d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-course-50-1.summary.json",
+      "bytes": 1264,
+      "sha256": "3fb41d4c8e2c7428cd0d86625f2c9b0b82aab0fdff3aebc9a742682184061c39"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-course-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "daa859a6177b2dd6ddc387ad178723f294db7cf22cc1a5e4a7cf0842863365c5"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-course-50-2.points.jsonl",
+      "bytes": 12237,
+      "sha256": "11351178d6f9b2bf9b8347ebc6f8ffb1ec35de3e19c881dcee60cae108db53ea"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-course-50-2.stats.jsonl",
+      "bytes": 6199,
+      "sha256": "72167670bed689bcd339b22a91e8ce1da45674258fc644347b4b9322ce45d449"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-course-50-2.summary.json",
+      "bytes": 1255,
+      "sha256": "4f7de0dd48f1660706aab40a0c9301f03754e7b01996f4ee9e60887bcbb830fa"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-course-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "ab7b51ca7ed8409067cdfcf00bf4cce86cae08f3a756bc6e9df885e06293c24e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-course-50-3.points.jsonl",
+      "bytes": 12239,
+      "sha256": "432ca07e73d3d8139c7840cfd9ad7742c5379e290a41f165998e203cd75fc682"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-course-50-3.stats.jsonl",
+      "bytes": 6193,
+      "sha256": "8f980377556eb8f8c24f28dccc251591a29f0e2f78dadd74ed9d45afd31102ec"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-course-50-3.summary.json",
+      "bytes": 1260,
+      "sha256": "7d8885f6cf6a8f63b5f31f30a8691c20a2addcdf44eaac447088e39d4fa32ac4"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-course-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "a0c0f478f111d564a8f878126647abb9aee072ede555cb39e58b7b5a0d8f8fce"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-course-50-4.points.jsonl",
+      "bytes": 12271,
+      "sha256": "4e5842e76a3f9e830ed6a892a91a1096eb022ba12a0e2c7d826e209f159b7e13"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-course-50-4.stats.jsonl",
+      "bytes": 5419,
+      "sha256": "1caae3210d6835822f7f074951bb67edd572cd4344d2e1451fd0420d83f7a749"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-course-50-4.summary.json",
+      "bytes": 1260,
+      "sha256": "ce07903a95095ef4a75331a36be8f28d22d99258fd1c2c11ce5eb735742959e7"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-course-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "79aa986d72c0dc0e37a259ca28cd1dda3d0e2e19a66b89e1cc0fab751d1e5380"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-course-50-5.points.jsonl",
+      "bytes": 12260,
+      "sha256": "e8ca4c702a039043a5455b9a4e96bc0063f1c7f71ac22a711752d8dceae5e52e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-course-50-5.stats.jsonl",
+      "bytes": 5438,
+      "sha256": "9e419ed7301cc03c304d6f99dd74c9821190e2f6a87e3a101b4658e22884bb6b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-course-50-5.summary.json",
+      "bytes": 1251,
+      "sha256": "b7914d2b223426a2950fa833c99d107e19b28b7c08d46078dd9b58e85a083a0b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-course-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "bce900f5b2a5b9ba323e073e54d2898808827f748043741cd4d28fa664a4d340"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-course-50-warmup.points.jsonl",
+      "bytes": 12222,
+      "sha256": "fe32b07f5cbc227bbe8300fe2c6a20647501ab8c7294fe6bbe808d0343f05c53"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-course-50-warmup.stats.jsonl",
+      "bytes": 5409,
+      "sha256": "6b0e27a799167466af383f7b28e0fe0a4de91bf68ae4db82c1f3a6cacf742d9f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-course-50-warmup.summary.json",
+      "bytes": 1239,
+      "sha256": "27979e4da2080f380252c3b71b89b6c8fccaa6b72f410e27cf9d2332a1168c92"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-grades-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "dd55b988c513dc9dededb387069a2d6847716df04fc903ba39b923aec5ca5b65"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-grades-5-pilot.points.jsonl",
+      "bytes": 506,
+      "sha256": "4916a2eaee107a55be0952972ed17ed0f996bdbc9a1d5b08a78e3712b2e9c3ca"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-grades-5-pilot.stats.jsonl",
+      "bytes": 1539,
+      "sha256": "66191b7d8b570a451fbcfb07f0476e6ce8109a7a167403bda540f0d058b8054b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-grades-5-pilot.summary.json",
+      "bytes": 376,
+      "sha256": "c9cb346b99f76153eeddeb9c124c2884ef6c44bc2675e69150b85e84f59f89bf"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-grades-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "6ca66bcb996b39bd52427fc9e52df3af357e5f645e049633c2bbc403d3793dcd"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-grades-50-1.points.jsonl",
+      "bytes": 12907,
+      "sha256": "7a2b91fe43d60f2bda3e449169bf891b90596b712dcfd8ec35e877bb2423392a"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-grades-50-1.stats.jsonl",
+      "bytes": 5425,
+      "sha256": "b71b760d9d605255d9de46a133e2dfdfd6fd2cdf645572a92cb6dc57c08327e1"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-grades-50-1.summary.json",
+      "bytes": 1296,
+      "sha256": "47bbe72634aac031c875558edb59d8371f81d95d0cacece9fbb8e7f9ac089d60"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-grades-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "76dfaebc893e17480f1b91974c432bac4713ae269948b8c1a0114ba157f26622"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-grades-50-2.points.jsonl",
+      "bytes": 12821,
+      "sha256": "05190665edcad031acccb778b0d2dd05eccac0551ce80ec3d8843405560299b8"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-grades-50-2.stats.jsonl",
+      "bytes": 5419,
+      "sha256": "a0b6bb5f20757d4b87604bbd367aa32dac296781d089185bea59a617de85cf20"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-grades-50-2.summary.json",
+      "bytes": 1301,
+      "sha256": "a1ea881be5a7106f00e896bd83fc1c7daea2f49cd310bc0cd5b6e7c16d3cf75e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-grades-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "74cd90dc5b6079f83d2d0d0a00c8d24cff8f61ecb8e07ae71282c051f7e3722a"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-grades-50-3.points.jsonl",
+      "bytes": 12834,
+      "sha256": "170daf199f24e4afd23c62bfb8333f15d727c466a4491af68a4dbe2476c1df9e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-grades-50-3.stats.jsonl",
+      "bytes": 5406,
+      "sha256": "0e0fa44d9a213b709e944ebae9366c8f29e6230120cd96155053c9d57fbbb37e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-grades-50-3.summary.json",
+      "bytes": 1287,
+      "sha256": "a2c68bbdcf91e736667a8fa6515f2d044193a0adda167fc3ce9e03508f2d0118"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-grades-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "717c4dad97fafd080bb6af763483d666788e63495b1541d31677c0d80c32dcfc"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-grades-50-4.points.jsonl",
+      "bytes": 12869,
+      "sha256": "1594316ebf0bc748ba35cedafb6cc881b6d2bf56ab54d9e8f5fafd6d13bae30a"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-grades-50-4.stats.jsonl",
+      "bytes": 5424,
+      "sha256": "d6b31ab471076f1a48db81d679a32e7f01c911e6ac1a3fecee766dd53694f414"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-grades-50-4.summary.json",
+      "bytes": 1303,
+      "sha256": "e5a7654613b1c1ea32d4383ae1e02cbcf096b3b6a1279dbae2caaf5700592376"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-grades-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "cd33638dfc3dae5e954f225f11507bc0ecd28ff2bae6464226a441ee93647c39"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-grades-50-5.points.jsonl",
+      "bytes": 12870,
+      "sha256": "8d2956eb03944449c4271e801f8047565371cb4ff357d42a2e443052fd00f549"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-grades-50-5.stats.jsonl",
+      "bytes": 5418,
+      "sha256": "8102fbbfce93e048b9f8441bc6715b86bcef6beb81d4a94d0c6225a0aa86ce0e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-grades-50-5.summary.json",
+      "bytes": 1307,
+      "sha256": "56401294d305da2336941a740cfd3717f4505df5ebb9dbe1c9677ce49d02b375"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-grades-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "7a7e0fe5148f853095c7fc7d75574b381c44e750eac4185443bd139db14b7346"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-grades-50-warmup.points.jsonl",
+      "bytes": 12841,
+      "sha256": "d29d7f850d963e0f82122cc8b3cfac682267c2fd8e5c51854770c284e989b046"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-grades-50-warmup.stats.jsonl",
+      "bytes": 5430,
+      "sha256": "6a29cb8dd33fee98c68e744f3b72e89872f71959488fe6b4ea1e35033851b45a"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-grades-50-warmup.summary.json",
+      "bytes": 1279,
+      "sha256": "76d1595df4af541edab6709ef2786485814cdb1f66476295e4abac2bca709ea2"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-list-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "ba0ca0a8e018dbd028d9aeb137997a2ce9fe2e8dc6f9bb349e9941d2f2a6e7ab"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-list-5-pilot.points.jsonl",
+      "bytes": 485,
+      "sha256": "efe60cdb7fbda76c318c79e8d5a3816a1b97ffd6ff16ba71e538b3cf83dccd1e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-list-5-pilot.stats.jsonl",
+      "bytes": 2314,
+      "sha256": "33164565795a08968072938a8523961d63eac2194a78d65f0792fae00dbba6e7"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-list-5-pilot.summary.json",
+      "bytes": 359,
+      "sha256": "4b1d9616e2f3f7d06fcd5d562b10e2f94cdeef88126af955da99dc33b1d6565d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-list-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "d77e99f9ebade50760237bfd0c1dcf9bb58575bfa9b668cb55fc18c48babd4ff"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-list-50-1.points.jsonl",
+      "bytes": 11897,
+      "sha256": "8dee9ee30666ace63b9210efa48975843de9bb3eb91e8dc42804aaa56a76b153"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-list-50-1.stats.jsonl",
+      "bytes": 5439,
+      "sha256": "85aa1b3712784d634cf4d372b25ce98d7cdf757d7bef1650ac9642cfd71b9c4e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-list-50-1.summary.json",
+      "bytes": 1251,
+      "sha256": "21a7faee3c4ff671dec95936eefacb7ed3054253ab84724dd367a1f087e76f64"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-list-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "7f5100ce3beaf34c3576c15fbf93d339965e9a43abb7af722faf5040f7d435fc"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-list-50-2.points.jsonl",
+      "bytes": 12066,
+      "sha256": "0c3c70860336d2bd84bc288d1901c5509fa1b6cfe10dd0885396d997f6fe3d64"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-list-50-2.stats.jsonl",
+      "bytes": 5418,
+      "sha256": "de69d579fd1d11f1597cdbd8ac40aacbde8ee30dd03757cad35d15e6f89ca82b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-list-50-2.summary.json",
+      "bytes": 1253,
+      "sha256": "7f74f547143e4df1976faddbe9d27d52189fd11db58d9b7ebe40416db58a8487"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-list-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "9dc646b6e803716ce5ac5bb50a10497376e90dea4afeb1032f94bf3df02d10fb"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-list-50-3.points.jsonl",
+      "bytes": 12039,
+      "sha256": "c9d9d43f50371e9a33357667c6dedef22b56f87e0fbbdd49bd9188b071640464"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-list-50-3.stats.jsonl",
+      "bytes": 5401,
+      "sha256": "57d7877a5ca39a08cc86b7399a36de4729e0df02b454f94ca9f9cb21fb369111"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-list-50-3.summary.json",
+      "bytes": 1247,
+      "sha256": "6a15d435017b1f9a822846037cfed9243b4c9c6e4746bede5d988cb3febe0fb2"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-list-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "de4e499aba28c2c54cdc1ffea8428ebaff1c0d42a098102ec4f8d238e1e48cc9"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-list-50-4.points.jsonl",
+      "bytes": 12028,
+      "sha256": "2c1659b993891e430ad833aba5612f86b45e32e9d71ada1decea25aba342dbfa"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-list-50-4.stats.jsonl",
+      "bytes": 5426,
+      "sha256": "5d355a2e5fc8c150907c266853d4cf6d3415201e3844eeada1cd89cdfcaf2802"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-list-50-4.summary.json",
+      "bytes": 1235,
+      "sha256": "4d6dac791547d9e96fa5b6b2b6cae2656ed90425c07d1fd60cce919bd209a23a"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-list-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "987237631929846fd36c2079b577c37ebe7496c9f480d0f242e25f36c0e50439"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-list-50-5.points.jsonl",
+      "bytes": 12047,
+      "sha256": "19ec3612362c24776203b1ea043f499d3c87da68fc01726b758bad6aadf97076"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-list-50-5.stats.jsonl",
+      "bytes": 5423,
+      "sha256": "063d9901cfeb6460d341f7e49bcd18dae7a6cfbf72e03c21c7b04d481f6be85f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-list-50-5.summary.json",
+      "bytes": 1249,
+      "sha256": "136c9640a2a14851fadc1a4464fcd10b8f000a5d43592068416e0ee8e42aa4ed"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-list-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "1c843a8eb304e83142b581f9778c76cbd4221f76c4f57a0b734717e98e47773b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-list-50-warmup.points.jsonl",
+      "bytes": 11936,
+      "sha256": "b17576931ea3074665aa7273f0b9f5f00e0140e9c3e91568b70d1800dfffb830"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-list-50-warmup.stats.jsonl",
+      "bytes": 4644,
+      "sha256": "a20f04bea7a30a8ebef5a70f0ce3431e154967d19c5589949043347f5b8c5735"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/browser-old-list-50-warmup.summary.json",
+      "bytes": 1224,
+      "sha256": "41e2f50ae2697d69452cecd9d82db4bbf79147cf13c311e1c19e657c4068b122"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/capacity.json",
+      "bytes": 15301,
+      "sha256": "cb0e8f39a405042116fc10de32bfea32c83ea559298d0f90285d5b9cc5c7ece1"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/comparison.json",
+      "bytes": 108582,
+      "sha256": "3ad79e075ad4ed70ed1ccf607669387085bf7e6902050a0b49b592618e9aff39"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/environment-latest.json",
+      "bytes": 2283,
+      "sha256": "ecb8517b6c723b9fd9dacb685a4392edad86d0a695acf9f62082b03fac8d3ba4"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/fixture-current.json",
+      "bytes": 1647,
+      "sha256": "0bcfb493e8d6f926bc24c78a5dad3ae75003573a75488db8b073f5cdb24429fa"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-assignment-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "a992b6be86a68297ad7a7b63cda54764abf175a7dfd3a49b9b3e2d5f6a0c2612"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-assignment-5-pilot.points.json",
+      "bytes": 67108,
+      "sha256": "f854a651e574ba0a7953be422dbb4ae7e57f32abc8af60b8f58415039e2ef009"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-assignment-5-pilot.stats.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-assignment-5-pilot.summary.json",
+      "bytes": 3877,
+      "sha256": "e3aee8479dffa20e6af74ee6943e31cd93c4613b6e5b5edbe4994f1f284ad2c5"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-assignment-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "1ed43870bb084787337e6af09a55d2d5368f78085be6ab1c922b4d776099b841"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-assignment-50-1.points.json",
+      "bytes": 2236443,
+      "sha256": "e561b9facc9b4d2a3ce1e08ce8e177f4cb1237e2686e0c1445391f7760c4d76b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-assignment-50-1.stats.jsonl",
+      "bytes": 4629,
+      "sha256": "31ad91e14743c3e200b803d7f1fba02b5446a95f4d924a9c241b95ebfa1c098b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-assignment-50-1.summary.json",
+      "bytes": 3922,
+      "sha256": "80e6186b98ee5ab6fea272468bc9749809446d880ed84051f59519769b902e29"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-assignment-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "5c1e583b29678ac29448f9021fd2a75d4db79a3bb302aecf75f565ea4349a2b8"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-assignment-50-2.points.json",
+      "bytes": 2236525,
+      "sha256": "10c62b9e6e09503db5f9988e0aa1fbd249ce205c86018bdeeb20895284ed0125"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-assignment-50-2.stats.jsonl",
+      "bytes": 4626,
+      "sha256": "cacb8665416925e130074642ed793ee8e6de134a5d07cb2e36f76a8e8d9b3103"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-assignment-50-2.summary.json",
+      "bytes": 3940,
+      "sha256": "c4faeaaf491b86bbd10664a836926150aa97e007070a804c0b375a4cc0b78a2a"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-assignment-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "86de49da5a1a14d4f0a1dfee4b2faa363763ee4c58cddcefe4b5267f9ed0eac6"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-assignment-50-3.points.json",
+      "bytes": 2236500,
+      "sha256": "933c0859efa016c5c636533b013d8ebb139f8447413236bd59c0a27115fe538b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-assignment-50-3.stats.jsonl",
+      "bytes": 4632,
+      "sha256": "f4e2ee995ac0b543fabe9cac28f03ae0d70eec219850d2776e5e88a3bb26aaff"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-assignment-50-3.summary.json",
+      "bytes": 3894,
+      "sha256": "dd89f2910da527204680f644819d64e046d744e3dedc08d7042bd968e7a12be5"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-assignment-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "ed7805a3172ce4416c32e97267b3d589cb3f9e84c91716aac667c0c2e8a72f15"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-assignment-50-4.points.json",
+      "bytes": 2236506,
+      "sha256": "0275b09c105af7d4a7409630409dff7000fe6e75340cc1579cee4a9b3b979faf"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-assignment-50-4.stats.jsonl",
+      "bytes": 3855,
+      "sha256": "493f51d90ca33f6390d7be5d5dc953b0f0c1c05335d962e17bd83d2b88ff3df1"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-assignment-50-4.summary.json",
+      "bytes": 3944,
+      "sha256": "4925e04783c2bbd2f4383c407fb68adf668ab741956789049d28acbdf2f10791"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-assignment-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "77fbc771e3a1312d92ecf38330442b60c79afd43277f6e95da207ab2f7b22d53"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-assignment-50-5.points.json",
+      "bytes": 2236428,
+      "sha256": "955a12f8dfb66be11ceef9bff4b3d11b259d4657b3589ae3c5c90cf218397d18"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-assignment-50-5.stats.jsonl",
+      "bytes": 3857,
+      "sha256": "12a73db332f0ac3c56fd4fce69d6d7a85efa1ecb0e045a54be2af0a6705bddc3"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-assignment-50-5.summary.json",
+      "bytes": 3923,
+      "sha256": "eb8411ed4cd70f85da5c2bae3a9e97eda0c3c96e3daa3d5d94e79b8c9ef341e2"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-assignment-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "b6557cd40fb4b1e3186541004ff4c678d0b867de2fa7157b78560415d69825c3"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-assignment-50-warmup.points.json",
+      "bytes": 1571187,
+      "sha256": "f44cf60b97b7ad66a1ae41ded31b07346385187f67f83cbb58d952ea5525333f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-assignment-50-warmup.stats.jsonl",
+      "bytes": 3080,
+      "sha256": "a5897c9c820afd1f92c8c20e6b24df84181aad4c002f75cd45bba9fd4de93dbe"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-assignment-50-warmup.summary.json",
+      "bytes": 3936,
+      "sha256": "1577415e466e598dce7784b816eb231a3956d8067e7965e2641fd6f6c8b95628"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-course-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "06d1ae7157103eecdb0928f46ca068322606dc1b5685abf20d4ca427cd242820"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-course-5-pilot.points.json",
+      "bytes": 67073,
+      "sha256": "9c6772a145aefd7e23a4c9c7af2a3529373466ef3c9cea21bc50363c97725881"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-course-5-pilot.stats.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-course-5-pilot.summary.json",
+      "bytes": 3868,
+      "sha256": "1f7fca8c52e6b43ac00f42e3096c0844d679ece9c484f044664b7a76a7d28e80"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-course-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "37313f4566a2e4cb4ee33d07ff7c125594793eb8fdeaa891902d8b76691d6e86"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-course-50-1.points.json",
+      "bytes": 2234396,
+      "sha256": "d5212d64a11b9c790815cc462e7620ba9f997f7190043796e2bb71c7c050836c"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-course-50-1.stats.jsonl",
+      "bytes": 3837,
+      "sha256": "339f69c9d112e85687fc81e267ab4db61e54e119752ff533bc28391c8345f4a8"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-course-50-1.summary.json",
+      "bytes": 3924,
+      "sha256": "5b1b5c88e41f98bba691c4f62bf64ce4ed0476b57310eef6c9f7c6ae6266355e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-course-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "90fb32f63d48b2b087fc3db949dd6271c030f9a815abe40bd29a058a7dd9e694"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-course-50-2.points.json",
+      "bytes": 2233975,
+      "sha256": "1d7d1dd7f2f2189fcafb5007d5932250ddfad511afd2cce12c06bd8208d22948"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-course-50-2.stats.jsonl",
+      "bytes": 3829,
+      "sha256": "418a9ebd23eb8735f2ee55cc33d5c48fe5b58be9923f2d681010be52e800fc93"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-course-50-2.summary.json",
+      "bytes": 3925,
+      "sha256": "9b8227d7b0f9ceb006932c6e108cd289c36b7f49655d7b7efad515a1daa5634d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-course-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "4add53aedf83557164e2a1d4f81cf680b0ce696c55558c89f075bd0d41a95c44"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-course-50-3.points.json",
+      "bytes": 2234021,
+      "sha256": "639d9e1607c1c1163e190f0780eee5c753f5b9fec6ca2bd8da46a1baae8bfb6f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-course-50-3.stats.jsonl",
+      "bytes": 3838,
+      "sha256": "f25d916831c11d3afee836da204c01a3285b72f5c7e260b93bead1b34c8e74e4"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-course-50-3.summary.json",
+      "bytes": 3911,
+      "sha256": "b1369e39971d1126c572d51a692d5fabce16f32527fa0d8268f5fab8b4147e52"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-course-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "3813c7880f791be8f7b12c5c92dc1970e1c3e1d2e62161b9183ab547b3294168"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-course-50-4.points.json",
+      "bytes": 2234037,
+      "sha256": "ef0a4acde2481d360618a026902b656d76ad736aece6f68e60c02cec868ddc3f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-course-50-4.stats.jsonl",
+      "bytes": 3831,
+      "sha256": "ef47d2f5381456d89c62c899d6efeaa221e64cdbf1e82587cac6714ddc6d69f6"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-course-50-4.summary.json",
+      "bytes": 3916,
+      "sha256": "5334e4c530cf6ba5dabcabf6830156522e7356f9ea3836b978f84e80bf0c18fe"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-course-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "621b58270a5e920dfeabf07a8bb1d4e8cda51e13b9ad4dd1df91a44712248865"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-course-50-5.points.json",
+      "bytes": 2234116,
+      "sha256": "e427f5982ffd23e80e79e97296ed1f36e9578f0da4975e0eaf9027f409bdaa0e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-course-50-5.stats.jsonl",
+      "bytes": 3836,
+      "sha256": "3f7a07844592c4a4ca0abc6747ca81eb45ec5c6781040e825c0adf44a208a140"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-course-50-5.summary.json",
+      "bytes": 3932,
+      "sha256": "d4adf3d57aad9694409c53c373437eefa74d664f8891dfcae7208724df9595db"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-course-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "c6574fb1f4feab53bd498f5bd7b4020443476ddd7ae5ae4fd7dfbef929c6e770"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-course-50-warmup.points.json",
+      "bytes": 1569527,
+      "sha256": "4d8bbbe09c376a069b29232ddc249dbb331e5ff643f052fe3c1727e29fd049c5"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-course-50-warmup.stats.jsonl",
+      "bytes": 3064,
+      "sha256": "a21ed34b2f5ad0909b8cf7260fd9c622af179291b54c2b863453af5b53dd8a71"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-course-50-warmup.summary.json",
+      "bytes": 3917,
+      "sha256": "7ac05b0902e47b20bcebb0a8ef59d0c387f91e15d268aa761af5914462f058dd"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-grades-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "4f66fbd8ba39d0a424e280e2494c2a91896975e57238721c78fa9740bdec28b8"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-grades-5-pilot.points.json",
+      "bytes": 67045,
+      "sha256": "808954a12675612e1fa9958bceb30fcfece001fad7353d422fcc742276edf5a4"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-grades-5-pilot.stats.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-grades-5-pilot.summary.json",
+      "bytes": 3915,
+      "sha256": "dc1c266981bf3be63422c0787cbb66d233599c8716790df52ffc86694b1d7f52"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-grades-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "cc5d33c513556d64da9380422244697c724686120032e1fa7742e807831bb977"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-grades-50-1.points.json",
+      "bytes": 2234406,
+      "sha256": "979c8aff98bbaa167c0efaea9bcb7af860dea84d135465afee61a75c7d32b726"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-grades-50-1.stats.jsonl",
+      "bytes": 3839,
+      "sha256": "1302f60b3f49fda49c6496069bfd3e228c166f1eb91c06341ba48b71cf9559bb"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-grades-50-1.summary.json",
+      "bytes": 3899,
+      "sha256": "f7fa38c5c9d45c4a9f7b9a337bab55812361f30ae832e96d1a8bf1d2e884c3b6"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-grades-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "646458cb8cb3ffc37848a4e182dd9294a6bf3ab2711ee4b3718f7f8cab6330e0"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-grades-50-2.points.json",
+      "bytes": 2234037,
+      "sha256": "7acf19d38fd7a4b219a98e1becba7cb1a78c8c52cc8282982d2f6510b8d7d8dc"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-grades-50-2.stats.jsonl",
+      "bytes": 3837,
+      "sha256": "743c7dc0e3a284d82d5e8f4ca2bcbdd4f6841af637420e455c541e7363c009e1"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-grades-50-2.summary.json",
+      "bytes": 3954,
+      "sha256": "e4caf428f875ab9ce66ef298805ab985620506d10c11a6890372db7771313023"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-grades-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "84df1977218b7aae7f422211b604a0f5966a49ffb0cfc87d0d8235fdc801cf0b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-grades-50-3.points.json",
+      "bytes": 2234252,
+      "sha256": "f94418b8d1636b2a2d720d6f9648dc47542a7e33edd4d5264eab378f8c367565"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-grades-50-3.stats.jsonl",
+      "bytes": 3818,
+      "sha256": "f051bbe302ffeb5bfc2862cd320bb0409c57cbbb36f699695790b9919f555187"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-grades-50-3.summary.json",
+      "bytes": 3926,
+      "sha256": "5a4356e364221212c610d7bb92c9e56efd8f569394134c0528221a728c415181"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-grades-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "347d615534249ab886d1a489383b3519260b20d816fbb8e38ce455eb2df33119"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-grades-50-4.points.json",
+      "bytes": 2234170,
+      "sha256": "b06908ee8928a7a7cfabf691edd2152a34d7f66c75f2cdcaacf5bb297ce85761"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-grades-50-4.stats.jsonl",
+      "bytes": 3843,
+      "sha256": "daae1d8dfa50a8b568309ece2fd3b6ff28660298a986a2ded8722eef92df3ed1"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-grades-50-4.summary.json",
+      "bytes": 3913,
+      "sha256": "025da3c1ce876176fd42390e3ddff7400f507672d5b2f13bc44438a9ff92ce75"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-grades-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "211d43063b37625b2b167db8864c2a2009157639db903c5416c2cb11d48f3dee"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-grades-50-5.points.json",
+      "bytes": 2234003,
+      "sha256": "4adedbd2518a99c45d7e00cc7f47c2a63b4c98ae4df676c765be110c9c459d3c"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-grades-50-5.stats.jsonl",
+      "bytes": 3834,
+      "sha256": "d821fe97f2506a0de77992128d857f8f0267ea183dc96449b0f9889bfe7ec1c8"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-grades-50-5.summary.json",
+      "bytes": 3976,
+      "sha256": "8cd7d5fdfd19225ce10bda13136dfaeb68b523f78cf5fa3c6f016c7d5930020b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-grades-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "ff49f4b7e3ae71b2b504b3eec54989a1c356b8d0f5a36a659fdd850cd657265b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-grades-50-warmup.points.json",
+      "bytes": 1569449,
+      "sha256": "5e871fd51fcdb9b5b0d6b96a713b5f18b3512e7ca434c132934ddecbbcbc6b64"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-grades-50-warmup.stats.jsonl",
+      "bytes": 3072,
+      "sha256": "74c5df223492702a38ad66fffe929724e8a30800c982c64265108388e162c489"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-grades-50-warmup.summary.json",
+      "bytes": 3909,
+      "sha256": "749e739ba6c6a99c08cd6df8ae1686193758b2c41367482878e74c24b0a95768"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-list-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "2958fcaf848821ea177e3daf241e5410904e8f0f5be9f3ecfd812de5078ac8b7"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-list-5-pilot.points.json",
+      "bytes": 67282,
+      "sha256": "593bc92d02f38701f45c2a85c896b148d7559ace485f84b21f9e6ddb3cb3c230"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-list-5-pilot.stats.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-list-5-pilot.summary.json",
+      "bytes": 3872,
+      "sha256": "d5145821bcfb5cd13f02888b90487caf424f14e0bf5722b317937080a9462d1c"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-list-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "6e63df3b8fd77e56c9014f3bc740f6925bd3316b77925e3bb74593f615c4728f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-list-50-1.points.json",
+      "bytes": 2234073,
+      "sha256": "997b63b9f632fb0e4f63508ee1eb8f4e6d354a646ef82a27c812f1a2fbb91cd4"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-list-50-1.stats.jsonl",
+      "bytes": 3828,
+      "sha256": "1150e51ea1797d9197a683de7d27488ad38e157871028b8b953ca3957edd8956"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-list-50-1.summary.json",
+      "bytes": 3926,
+      "sha256": "47af8f4e0382a4a8717fe7b716f7d4a0705bcc58fe4b23baf19f956426645474"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-list-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "ce9518759a7a16c189481f38c6ef5be9731414d036f1c58ee083389ff139028d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-list-50-2.points.json",
+      "bytes": 2234120,
+      "sha256": "147bec082e8a63f77db50eaddbf6ca0905cdcbb5e29b81fee841ac26ad8e1021"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-list-50-2.stats.jsonl",
+      "bytes": 3829,
+      "sha256": "7bee60445010f993b1e3748f705d8013b033a25f26cb489c81498a20376e379b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-list-50-2.summary.json",
+      "bytes": 3901,
+      "sha256": "afa42b23250cda3a852c562ead37271686fbfd23a870393b32a03b0b7237eef2"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-list-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "acd308891f97cd3a7a150e1747691162d9e3135be111fc7eea2e02da68c4114c"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-list-50-3.points.json",
+      "bytes": 2234022,
+      "sha256": "34cfd2eed90730b0b0af1c5fe4bd13bc0de64304fab7d6789c76a53b04b71bf3"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-list-50-3.stats.jsonl",
+      "bytes": 4598,
+      "sha256": "82471924c2f0c78b370aeefccc25eab32c42c0a121a451eb3779b81ce4487e43"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-list-50-3.summary.json",
+      "bytes": 3900,
+      "sha256": "fe37482cf2bd94cac2a1944f28fc9e3ee2604e9e472deae3b5ea2fd3ffce46f2"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-list-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "fed6da50bf7622a42fb3f20134af1e094aaef6506466b67eb995ed8d05124e86"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-list-50-4.points.json",
+      "bytes": 2234054,
+      "sha256": "f0e748c9948fa30ab3bbead6f9cc9e02e3694cb2bc547992d8a7669d9bbaf280"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-list-50-4.stats.jsonl",
+      "bytes": 3826,
+      "sha256": "f51f46077945e9a785197b03947fca97313bf18160d86542b07c7ec6bcdb71ea"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-list-50-4.summary.json",
+      "bytes": 3909,
+      "sha256": "f75be83121d872acfee8b3ae89b609dbbcab6597d15604c4220a5aa26d396796"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-list-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "55605364aed4500ec71140133c537abdd1d9b973c5a8f466ff5d7e6592755f0b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-list-50-5.points.json",
+      "bytes": 2233973,
+      "sha256": "f7ea1b6488166bbfac3761dc4c075c44adbf5f784727c2a5846bdee085b6518b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-list-50-5.stats.jsonl",
+      "bytes": 3832,
+      "sha256": "210925db7b89bc69731269c423b1e88f1016fd7c273215341bb9516024b1ae2f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-list-50-5.summary.json",
+      "bytes": 3941,
+      "sha256": "5a0b3ce4b2d635e8c162a606cdd35cce101b7eb80bc276c921e7e3d6973a1798"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-list-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "6b0568c44d3a60d3744056016b23c801a0f1499518554155ab855b3b0e10c946"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-list-50-warmup.points.json",
+      "bytes": 1570127,
+      "sha256": "81b2d904e7daf7cb732b237feac45c8928a1a0eb8c7aefe4428d824f36e13911"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-list-50-warmup.stats.jsonl",
+      "bytes": 3056,
+      "sha256": "97e71c94a337d723d4fa59f844ee36907ecfa35a6553bbe572ef3549c1c192db"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-new-list-50-warmup.summary.json",
+      "bytes": 3913,
+      "sha256": "684862edf26b1a5643afa6a9ea126aa5af3b887c806212965cc30a0a202efd43"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-assignment-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "1e6e22ace629870a948cb79f1983455e98c16f7b481e3231d7d93a9d653e3675"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-assignment-5-pilot.points.json",
+      "bytes": 75447,
+      "sha256": "03fb81f683fb682e8df44e7d6bf7fa461b23503c196dba5db006374079023b00"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-assignment-5-pilot.stats.jsonl",
+      "bytes": 1527,
+      "sha256": "2628217d71b9a391824cddaa24cff53d0c08cb6785ba4420dd8da44c323093f7"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-assignment-5-pilot.summary.json",
+      "bytes": 3878,
+      "sha256": "55f4700279fb78100cc78b3b7ff2f518853787951730f918e46d58c95f65bb7e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-assignment-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "a354a6dc436ddce412e9024acf289ca521c42d7202cc49be3ce526cabc033f5b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-assignment-50-1.points.json",
+      "bytes": 1076749,
+      "sha256": "85f3bb517d8913016b7a99c1d54ead5b015e56bfae8616f87273b04d01f1ebf4"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-assignment-50-1.stats.jsonl",
+      "bytes": 7721,
+      "sha256": "70e67a05762d82aa068f7ec18ec94bd2339bf162a04a5da629e1c5ba199e89f5"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-assignment-50-1.summary.json",
+      "bytes": 3929,
+      "sha256": "ebe6860f508e3b97f8f68a81576df9d46a2176053e56f09144d237ecb8b1dd47"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-assignment-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "6f82d51f696e787401b1511c9aa603f60e77a7f5ff2f96f14eafe2a9bb8cd239"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-assignment-50-2.points.json",
+      "bytes": 1100862,
+      "sha256": "26d8cd79cabeea08bd69b021a4741172d452710c2beb1e0d4aee39f58da4f645"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-assignment-50-2.stats.jsonl",
+      "bytes": 7722,
+      "sha256": "5b325803a42cb27fe2da9541e1cbf9a351b6c68e4c5e6ea7c7438ad0b1f51160"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-assignment-50-2.summary.json",
+      "bytes": 3882,
+      "sha256": "0f5b4e148b2278c97432a8bcd1ea5ad6bbea58a8151b7d6c8dd2d88e8273afea"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-assignment-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "87300b415802ad71b43531ff756189bc8a1f1a7b7e76465661616dd972a9c7a9"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-assignment-50-3.points.json",
+      "bytes": 1132469,
+      "sha256": "22eddffdac93f3e6ad7f15d701da4f1a91465b00a0abf1f83aaa9a54f460ac10"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-assignment-50-3.stats.jsonl",
+      "bytes": 7721,
+      "sha256": "8fbb817da544c767909c0c228a290d71ee649baa67130332d5e1df3349cefca2"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-assignment-50-3.summary.json",
+      "bytes": 3921,
+      "sha256": "6d2a932c8926a4627a88af2b2350f4eca09c34a29dff20bd15561e1b1a75789b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-assignment-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "40f039b1c9c0ae356fcc1a0af9ddaf4c61220a807bd4388f6a34417b3d4ad577"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-assignment-50-4.points.json",
+      "bytes": 1124682,
+      "sha256": "53f03af015a4d56270c4a87d7deb9cf505706bc367ed813f9d976916b0e558ae"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-assignment-50-4.stats.jsonl",
+      "bytes": 8485,
+      "sha256": "800d047024b9c6ada7de7e2146a4bfcf4594201f2820c33bd4ce5ae0fa448ff5"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-assignment-50-4.summary.json",
+      "bytes": 3990,
+      "sha256": "1b3d6526d5087122b960c04ef14ff17658afd465cf2f2cab7332475905288a65"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-assignment-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "27bf7332100dd165af01187ddf1ac626ab57258f944a0c9257139ad046485a91"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-assignment-50-5.points.json",
+      "bytes": 1132675,
+      "sha256": "5ae82339f8600b8659dbe1125f89f1731a7c2bd1577a51e7c5dbef8330299855"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-assignment-50-5.stats.jsonl",
+      "bytes": 7724,
+      "sha256": "418c3d742fb611b74a13c07cd043dedfffbeecf526fcc05e9ab06790f66d6a71"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-assignment-50-5.summary.json",
+      "bytes": 3923,
+      "sha256": "f87c67ec540436b742d5ef3e5e799540291e0f63aaa920de74b5be0cbba8e2ed"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-assignment-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "7690b1c494b2f49aa7904bea69ada07a1f1cb22ab082d8c7de60304fbf36e9f0"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-assignment-50-warmup.points.json",
+      "bytes": 907777,
+      "sha256": "887f90b5e69a5f126b03a88761c3a6c7c8851108aee437486b9c1f3c85e26e09"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-assignment-50-warmup.stats.jsonl",
+      "bytes": 6935,
+      "sha256": "74523e2aa05baf73952ba9dab51f7a254d5c33f8c9dd40ecb251ad8df933b32d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-assignment-50-warmup.summary.json",
+      "bytes": 3920,
+      "sha256": "52548b2d93fd4d95be0f84b30fc8e13c0246deb7b0a963ad25d752895e94758f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-course-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "7322faed24f7fd41f13fe0a51332633ee2d22ca783f4a52900abae28d6afbb83"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-course-5-pilot.points.json",
+      "bytes": 75484,
+      "sha256": "105c6f0ef4a7b18413fc2448006c554b07705a53b479614ff2cde6ff9c4d0807"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-course-5-pilot.stats.jsonl",
+      "bytes": 1527,
+      "sha256": "f4f845a09a5ea3a769a06150796c205aaf217a92ad8cc1ec1a8c589b803e9b9e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-course-5-pilot.summary.json",
+      "bytes": 3888,
+      "sha256": "e719e5cdd8050f740d7d882abcd87f3e06ceaa993306905a0b6fb1b3237c28c3"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-course-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "25ac318fa89c43785990d05e770518983012706d5e370330328c16e8eac2fbb4"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-course-50-1.points.json",
+      "bytes": 1183547,
+      "sha256": "f76032b51ec7751b3d4aa877e24f82139bfebe72455893f8d10e6880044c239c"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-course-50-1.stats.jsonl",
+      "bytes": 8512,
+      "sha256": "58b4a565553f2ec604276abf55667b0df636df67ecadefa20b86c23597459b6b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-course-50-1.summary.json",
+      "bytes": 3915,
+      "sha256": "b114229fa38730b154bf7d510fdd5b3d33d7d1d88bd9ae97baa5b74d18caaae4"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-course-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "0ffb155e3b83afffed01fc9f6ee44465c815a3a22769e7e6f7c32bf804d80c4d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-course-50-2.points.json",
+      "bytes": 1170189,
+      "sha256": "04b9bca9071686208dd736a65044687b473248510000d46c46caae2045bc7e11"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-course-50-2.stats.jsonl",
+      "bytes": 7729,
+      "sha256": "fb8230625f8d95a9d8837748620a777a9643aa0403036d236c7533b430f5cedb"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-course-50-2.summary.json",
+      "bytes": 3921,
+      "sha256": "19c6e7085d979a3d751c3b316005ed3ac58036613507f5a60d3d2b13c1bce0d2"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-course-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "8f0678d98c26b71b47a9f8faca979e5143ba17c325b1e5fd3af6cd2a048aa214"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-course-50-3.points.json",
+      "bytes": 1146310,
+      "sha256": "8f29187ab3ed4ea42b67d9c8d2bc2707d6d62f0f9a56e4d010961f984f807a44"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-course-50-3.stats.jsonl",
+      "bytes": 8497,
+      "sha256": "cfba51f0ea248463419d5dfd6a68f07a658b64689010f8b323a5243c13f3e280"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-course-50-3.summary.json",
+      "bytes": 3929,
+      "sha256": "75d7f08648fe0a6498f70b8fb174cf3595686839dbbdfde863fcd0fd12f29579"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-course-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "56c67641e87adf1e32a33de62af94bb6eb18bbbee0fd4b5b1b467e4a08868908"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-course-50-4.points.json",
+      "bytes": 1154206,
+      "sha256": "fb8eddde0e249f1d1f32b66eb36e39a91bb7b72f9851b519c26ee9394371c88a"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-course-50-4.stats.jsonl",
+      "bytes": 7712,
+      "sha256": "40597aed3119c3e718e77b770a5dd86fe4c7ea95ba7cf4b74ac5bdbf6fef4c2d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-course-50-4.summary.json",
+      "bytes": 3880,
+      "sha256": "abce4d65b313f4c15c204f78d905ea2d845c11c5339c5b76abe39d295967a1c4"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-course-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "f79c9649b816de49e01cd016b792a56314551a2a70383462f6151dcb56a4a3e9"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-course-50-5.points.json",
+      "bytes": 1162267,
+      "sha256": "0dd91ed6826be44571e8be0194ea984b690563fa41a15dbd7540f660438fe83e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-course-50-5.stats.jsonl",
+      "bytes": 7700,
+      "sha256": "84211bb8548c0d43a41d907a2f27b72b9b5370636bb994aea1845e76a107f1cb"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-course-50-5.summary.json",
+      "bytes": 3938,
+      "sha256": "927ff79dc203d3bbdee497e7e74fca063a6587d45be357823665f5ec9560d878"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-course-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "63bdb7cec339c5705b925db7a581d5c9ba38dbf484dd4f2fcd00a187537801fa"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-course-50-warmup.points.json",
+      "bytes": 881140,
+      "sha256": "404aafcc49bb12f4c617b68f6039f0e114b4806bff6ec0a717725e0824b200b6"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-course-50-warmup.stats.jsonl",
+      "bytes": 6194,
+      "sha256": "eba570b857767afc1831d10440c977fe51ca6d3edde9d238b637829411143e3e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-course-50-warmup.summary.json",
+      "bytes": 3928,
+      "sha256": "f503556af3c2b4faffc405bdca8019157de4e5ed2cfc3b54f61d0fc286d487d0"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-grades-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "e8ecafdce89ca7568d580a890d95e4986baf1eb2dc9244ee0f74dd3889589ee2"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-grades-5-pilot.points.json",
+      "bytes": 75454,
+      "sha256": "2ebfaacac5039be5bfe4c376cf50630d48184924bcec0a1e32fd8e5bb27c4f72"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-grades-5-pilot.stats.jsonl",
+      "bytes": 775,
+      "sha256": "55b51b21c76bc085695dafae126a8113cb2ebced6872a3aac54f0a89b0951735"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-grades-5-pilot.summary.json",
+      "bytes": 3867,
+      "sha256": "e8513b5b203d9cd12efcadec864cc2308c922cd6635c5ab19c2b5570dab0a69f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-grades-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "f4958f68014910ccbc1e2556aa3bffa7a1a67494114ae88530682cc2baa4febc"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-grades-50-1.points.json",
+      "bytes": 1209963,
+      "sha256": "8ecdbe27fce4bfbe15f4576457a775ca1a450973922a8bc70f23e40ddc68d601"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-grades-50-1.stats.jsonl",
+      "bytes": 7727,
+      "sha256": "28579a7b9f7b6d8dc6adb320973ae114598f862c07441a45fe62ebfb43dc787f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-grades-50-1.summary.json",
+      "bytes": 3927,
+      "sha256": "bbeba9b36e3d829fdd8023d0b06b20cb156eb5bab11bab60351373db88f42f24"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-grades-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "288e770bba54d4eccdf9d0c3aba23fddd261ab3d4d07acaab92985aae37c7d3b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-grades-50-2.points.json",
+      "bytes": 1210058,
+      "sha256": "01aac0add17c8531873167db3c6d41849d567fa7076254c8471bd8a531a7f28e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-grades-50-2.stats.jsonl",
+      "bytes": 7715,
+      "sha256": "77e37e2e868e89db21b0bc29c7f3f30b41ec1c10b71fa98e8045eabc08650d89"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-grades-50-2.summary.json",
+      "bytes": 3922,
+      "sha256": "f1874a4aa69e1c5f657d113a39ebb0376870259e93dd910bb4587be9a7f355ed"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-grades-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "46867d215a3291345711865f53cc6abf91ad6fb7f3a75526953a832ecadd0e04"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-grades-50-3.points.json",
+      "bytes": 1209627,
+      "sha256": "f412200f28696d1737da71a0db4734da2825ae2e84092d0f7389576038f31187"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-grades-50-3.stats.jsonl",
+      "bytes": 7729,
+      "sha256": "556c6cc2126357a7581acc4ca26ae98254b658dfe8b9461d566035a22668c102"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-grades-50-3.summary.json",
+      "bytes": 3944,
+      "sha256": "648db414c0fedeae1872d2125d5a7591923b348d28bb5c75be5ea08707cd5185"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-grades-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "f821a8ba0de19f14cda1e8782ef5cbb8715bdfa8a8950fdc9c437a20cd825ec0"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-grades-50-4.points.json",
+      "bytes": 1210162,
+      "sha256": "aa65e36b3b82b71c2334f0fcb9d0fa1a3d4ed1fcee7af0be9a33df8585c61217"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-grades-50-4.stats.jsonl",
+      "bytes": 7720,
+      "sha256": "f684bafaa3b9bdbe7a3313b06888bf9e97705246d7f350f91200d43c0134bbce"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-grades-50-4.summary.json",
+      "bytes": 3885,
+      "sha256": "f672af7a8191ab2190e55b950d95f4b794a28cb94564b07b5c780c72af6aae8b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-grades-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "24a1164635ad0fbdc5489d54c821912a90412632c9b6e2adb35525784550298d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-grades-50-5.points.json",
+      "bytes": 1178232,
+      "sha256": "734228b991135ce1b08a3523140f1f764e02b6e755d999675c4ab3313905b413"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-grades-50-5.stats.jsonl",
+      "bytes": 7716,
+      "sha256": "332f620805db51c5995025d09c16c7c0e593011094f699b1cb563a2b8d336607"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-grades-50-5.summary.json",
+      "bytes": 3934,
+      "sha256": "fe95607f766885dd03317d1fbea2fd3f3ce09c567489f7718f364653c19db1c8"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-grades-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "30743401390ba48b1148ac5f98b076da25e839d5e0cb3fdc897cba043edf2fe1"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-grades-50-warmup.points.json",
+      "bytes": 931573,
+      "sha256": "fa2e04bd540c299be585a4fef1a23d683a8e7ab22329b60ca4366f64640d109a"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-grades-50-warmup.stats.jsonl",
+      "bytes": 6929,
+      "sha256": "a873ace1c78a2450a4594b6dc6e12ddea7dea56a65b859043f7f3d87980251ea"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-grades-50-warmup.summary.json",
+      "bytes": 3931,
+      "sha256": "da48db2bebabac8229c564914ce3b62597265cf1c137c1fd48a6dc67aa53398b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-list-5-pilot.execution.json",
+      "bytes": 114,
+      "sha256": "fe73ed1ef34f924dc1608e534cd805746eba87ae6874e1c3130d1ed331bfa9bd"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-list-5-pilot.points.json",
+      "bytes": 75497,
+      "sha256": "bb9097da26b9827d82071a0cb96fc902be2be10288b8c60d88c97723c58b61d5"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-list-5-pilot.stats.jsonl",
+      "bytes": 1527,
+      "sha256": "b7f6ab4fa629c0246a9a0883a74db4c007ed252b14f81678713ab11ae8ef23bc"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-list-5-pilot.summary.json",
+      "bytes": 3874,
+      "sha256": "04f4b3e348c31e5922cf15187a89a18c48cf29a6a5ab01c245e24f310a05ef72"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-list-50-1.execution.json",
+      "bytes": 114,
+      "sha256": "6ff2af7ba81dc3e4b2eec5d5e5a5071056dfe8ed263ac8160d80000583017909"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-list-50-1.points.json",
+      "bytes": 1383056,
+      "sha256": "8e7dafcc53bdf56289010e1704e0b68048d9d5f2939b8a668692616c18f60c1e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-list-50-1.stats.jsonl",
+      "bytes": 8512,
+      "sha256": "6409ca4a7bf1f28e4bd0570270ff0c744142b6220b1ee69c09e137a4a4bb9c17"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-list-50-1.summary.json",
+      "bytes": 3925,
+      "sha256": "5d6cd971c8f532736db1396c0d805a999d7b6d31a465a3da5a651093c1d37551"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-list-50-2.execution.json",
+      "bytes": 114,
+      "sha256": "637a97fec16f7dd1a33eced05aa81db09efaa558951006e6c5c8b60e59d2cd5e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-list-50-2.points.json",
+      "bytes": 1393686,
+      "sha256": "df2ecc04565f228dbeb80b82041b89803f518730d8086088084e619fd93909f4"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-list-50-2.stats.jsonl",
+      "bytes": 8518,
+      "sha256": "d0a74ec8a16e8ed5023920b0defc6c5688d20c7307b8e5318597ac4aca119a1a"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-list-50-2.summary.json",
+      "bytes": 3853,
+      "sha256": "6f99b01e246e34ba5e32e91399eff16210c423cf706cd702a560db2bcc563ccd"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-list-50-3.execution.json",
+      "bytes": 114,
+      "sha256": "0974fa5daf76cb9e4556dcb0dceeb91f12aa43fc2ebf36cdfd42ad19e30d7c2c"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-list-50-3.points.json",
+      "bytes": 1154457,
+      "sha256": "46a245db09b96a9b630d90035816a815ed5057d9aaa9e1ef4107af3606419d0b"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-list-50-3.stats.jsonl",
+      "bytes": 8518,
+      "sha256": "4baa3f5f7c0c3f006ffb8f4a11c48633ce7b2d055f93024e3cc9b81e37415d9a"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-list-50-3.summary.json",
+      "bytes": 3891,
+      "sha256": "3e8d90b94f7dfd2b06dc26befe3f074a009ee17ded8780f26997e425921197cf"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-list-50-4.execution.json",
+      "bytes": 114,
+      "sha256": "0549b49a1190446fed02f38b14b550c656747d87347b5238d1dcc49a79bab66a"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-list-50-4.points.json",
+      "bytes": 1135600,
+      "sha256": "bb5b75c6d6061519bca57e95c76ed6a2f747a6768f9adeee00088bf69fcf2148"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-list-50-4.stats.jsonl",
+      "bytes": 8528,
+      "sha256": "1a5e40855f80fc638bac7bc5e7de3b161b92a9f3a9f8b2507b5ec461f3e0d194"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-list-50-4.summary.json",
+      "bytes": 3969,
+      "sha256": "9faaea41fffce7d81a002245944e0350f8ec21532c8875d2a6937281931a9d21"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-list-50-5.execution.json",
+      "bytes": 114,
+      "sha256": "135acda6c3bbb86893fd73e7163925bab8b4e5d40c77558b6e173727332eff69"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-list-50-5.points.json",
+      "bytes": 1233930,
+      "sha256": "3aff4481552675d3e41f094b5db267c6d12dfc65d8c95dd4e2d4c48fcf1e163d"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-list-50-5.stats.jsonl",
+      "bytes": 7734,
+      "sha256": "c75df559d7e706f1fe1186588cd9a88955890dafbb540469bfedad124fa213a0"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-list-50-5.summary.json",
+      "bytes": 3855,
+      "sha256": "fd1a54771e0a058d1f913734170d1b553e1154bf32633c82f29adf939c2ee44f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-list-50-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "2bb832b5498655750b0af2d4bcf8f0374a7e0fdf9a05ca96ef69baeb03cdc09f"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-list-50-warmup.points.json",
+      "bytes": 838643,
+      "sha256": "da338be8d6b6ebafbb5e4d3d4e5506535b49e8591daa4da3387c86cc6905eab1"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-list-50-warmup.stats.jsonl",
+      "bytes": 6940,
+      "sha256": "11b0fcb9127aa92a762d8695dcc3850f84f04ee125c39f6c0872daca3a55541a"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/html-old-list-50-warmup.summary.json",
+      "bytes": 3897,
+      "sha256": "81d1cf668a00a94d359331ae00500267cc623536901a7833153912425982e634"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/postflight.json",
+      "bytes": 6249,
+      "sha256": "910e4d96635a330a228e79ef05c2331eeebe089e3515d877b476ca16965dcdf6"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/raw-verification.json",
+      "bytes": 231185,
+      "sha256": "c7e26abc06352b1d8b2ad491c8743dab15b96327267d3a4bd765bb2950428ba8"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/script-checks.json",
+      "bytes": 411,
+      "sha256": "82f617c8e398270dfde35a0bd88668dd1903a1b4bcd96ade682936140b290ab0"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/evidence/targets.json",
+      "bytes": 1188,
+      "sha256": "47ed06f6050c22423fe1e1e26811a988d025168d348012110ae79ac19ddffb42"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/html.js",
+      "bytes": 3279,
+      "sha256": "c8d5a45908d752154e68f3f4d00c3e3f1e5f373e6b20fa0ec5bea53561fef585"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/postflight.py",
+      "bytes": 2534,
+      "sha256": "d182e9244e7013764ab969236ff795a16c270ced933dec2fcf2637dd6d18d742"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/preflight.py",
+      "bytes": 4411,
+      "sha256": "4dc196e615d96af419f6754ffa7da27da603b19960e15f32e689cb842090296e"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/run.py",
+      "bytes": 5841,
+      "sha256": "459a457a39863183fb85540b3792cb4201d42a1ad619294fc55ac47a8cf7a759"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/summarize.py",
+      "bytes": 10711,
+      "sha256": "83949e740c4052c8aa304cd60feb5502069abc392013aef68ea6b58bf07ceb96"
+    },
+    {
+      "path": "ortam/testler/wbs6-current-latest/validate_delivery.py",
+      "bytes": 5517,
+      "sha256": "e16f26212ec81460a2e629e73426582a1b67a5121414c2420d61f9b203297587"
+    }
+  ],
+  "count": 929,
+  "bytes": 156888304,
+  "largest": {
+    "path": "ortam/testler/wbs6-current/evidence/html-new-assignment-50-3.points.json",
+    "bytes": 2236724,
+    "sha256": "8c6ee6c30ced1ab76a325b6dc354eaf55d867f0963bd443d87670990d9ac979e"
+  }
+}

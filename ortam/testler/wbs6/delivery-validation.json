@@ -1,0 +1,52 @@
+{
+  "raw_audit": {
+    "audited_measured_runs": 160,
+    "rollup": {
+      "html-old": {
+        "runs": 40,
+        "attempts": 6826,
+        "errors": 0
+      },
+      "html-new": {
+        "runs": 40,
+        "attempts": 16500,
+        "errors": 0
+      },
+      "browser-old": {
+        "runs": 40,
+        "attempts": 1507,
+        "errors": 996
+      },
+      "browser-new": {
+        "runs": 40,
+        "attempts": 3972,
+        "errors": 11
+      }
+    },
+    "mw_extreme_and_tied_checks": "passed",
+    "python_syntax": "passed",
+    "excluded": "warmups, pilots, failures/ including invalid-grade-selector and invalid-course-selector"
+  },
+  "summary_and_tables": "exact_recomputed_match",
+  "unchanged_original_evidence_files": 939,
+  "other_owner_sections": "preserved",
+  "local_paths_checked": 54,
+  "pre_existing_missing_paths": [
+    {
+      "file": "docs/WBS-6-kalite-olcumu.md",
+      "target": "../TestResults/wbs6-k4-real-auth-retry.trx",
+      "status": "pre_existing_in_other_owner_section"
+    },
+    {
+      "file": "docs/WBS-6-kalite-olcumu.md",
+      "target": "../TestResults/wbs6-k4-real-file.trx",
+      "status": "pre_existing_in_other_owner_section"
+    }
+  ],
+  "new_broken_local_paths": 0,
+  "python_ast": "passed",
+  "javascript_node_check": "passed_in_existing_Playwright_image",
+  "k6_inspect": "passed_no_load",
+  "new_load_runs": 0,
+  "current_main_performance_acceptance": "pending"
+}

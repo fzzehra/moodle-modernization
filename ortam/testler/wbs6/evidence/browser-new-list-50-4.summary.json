@@ -1,0 +1,38 @@
+{
+  "metric": "browser_data_ready_ms",
+  "system": "new",
+  "target": "list",
+  "vus": 50,
+  "duration": 15,
+  "started_at": "2026-12-02T16:04:28.278Z",
+  "ended_at": "2026-12-02T16:04:46.247Z",
+  "requests": 70,
+  "mean_ms": 10915.81920932857,
+  "median_ms": 12821.6139765,
+  "p95_ms": 15147.38031905,
+  "rps": 4.666666666666667,
+  "error_pct": 15.714285714285714,
+  "errors": [
+    {
+      "time": "2026-12-02T16:04:43.334Z",
+      "ms": 15051.667536,
+      "ok": false,
+      "account": "ogrenci10",
+      "error": "locator.waitFor: Timeout 7755.674638ms exceeded.\nCall log:\n  - waiting for locator('.crs-table-wrap').getByText('SENG101', { exact: true }) to be visible\n"
+    },
+    {
+      "time": "2026-12-02T16:04:43.334Z",
+      "ms": 15053.638413,
+      "ok": false,
+      "account": "ogrenci2",
+      "error": "locator.waitFor: Timeout 8133.458728ms exceeded.\nCall log:\n  - waiting for locator('.crs-table-wrap').getByText('SENG101', { exact: true }) to be visible\n"
+    },
+    {
+      "time": "2026-12-02T16:04:43.335Z",
+      "ms": 15053.494111,
+      "ok": false,
+      "account": "ogrenci7",
+      "error": "locator.waitFor: Timeout 8133.129868ms exceeded.\nCall log:\n  - waiting for locator('.crs-table-wrap').getByText('SENG101', { exact: true }) to be visible\n"
+    }
+  ]
+}

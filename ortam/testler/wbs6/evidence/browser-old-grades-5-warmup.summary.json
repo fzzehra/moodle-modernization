@@ -1,0 +1,16 @@
+{
+  "metric": "browser_data_ready_ms",
+  "system": "old",
+  "target": "grades",
+  "vus": 5,
+  "duration": 10,
+  "started_at": "2026-12-02T15:54:40.538Z",
+  "ended_at": "2026-12-02T15:54:52.370Z",
+  "requests": 19,
+  "mean_ms": 1985.315604473684,
+  "median_ms": 1294.6273039999996,
+  "p95_ms": 5521.653803599997,
+  "rps": 1.9,
+  "error_pct": 0,
+  "errors": []
+}

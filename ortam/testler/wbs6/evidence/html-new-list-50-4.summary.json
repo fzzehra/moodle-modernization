@@ -1,0 +1,191 @@
+{
+  "options": {
+    "summaryTrendStats": [
+      "avg",
+      "med",
+      "p(95)"
+    ],
+    "summaryTimeUnit": "",
+    "noColor": false
+  },
+  "state": {
+    "isStdOutTTY": false,
+    "isStdErrTTY": false,
+    "testRunDurationMs": 19178.909685
+  },
+  "metrics": {
+    "page_response_ms": {
+      "contains": "time",
+      "values": {
+        "p(95)": 9.96784855,
+        "avg": 4.283611307999998,
+        "med": 3.3608374999999997
+      },
+      "type": "trend"
+    },
+    "http_req_receiving": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 0.0281295,
+        "p(95)": 0.1483778999999998,
+        "avg": 0.07835529666666659
+      }
+    },
+    "data_received": {
+      "contains": "data",
+      "values": {
+        "count": 3078680,
+        "rate": 160524.2451508004
+      },
+      "type": "counter"
+    },
+    "iteration_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 1005.7689541453326,
+        "med": 1004.351666,
+        "p(95)": 1013.14869945
+      }
+    },
+    "http_reqs": {
+      "contains": "default",
+      "values": {
+        "rate": 46.926546648472836,
+        "count": 900
+      },
+      "type": "counter"
+    },
+    "vus": {
+      "contains": "default",
+      "values": {
+        "value": 50,
+        "min": 0,
+        "max": 50
+      },
+      "type": "gauge"
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 869110,
+        "rate": 45315.92328628247
+      }
+    },
+    "http_req_failed": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 900
+      }
+    },
+    "vus_max": {
+      "values": {
+        "max": 50,
+        "value": 50,
+        "min": 50
+      },
+      "type": "gauge",
+      "contains": "default"
+    },
+    "page_failure_rate": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 750
+      }
+    },
+    "http_req_duration{expected_response:true}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 8.076445866666678,
+        "med": 4.012835,
+        "p(95)": 66.16631125
+      }
+    },
+    "iterations": {
+      "values": {
+        "count": 750,
+        "rate": 39.10545554039403
+      },
+      "type": "counter",
+      "contains": "default"
+    },
+    "http_req_waiting": {
+      "values": {
+        "avg": 7.598420955555552,
+        "med": 3.2395490000000002,
+        "p(95)": 66.01680285
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_req_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 66.16631125,
+        "avg": 8.076445866666678,
+        "med": 4.012835
+      }
+    },
+    "http_req_blocked": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.45573112999999976,
+        "med": 0.003176,
+        "p(95)": 1.0172243999999562
+      }
+    },
+    "http_req_connecting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.4396453411111111,
+        "med": 0,
+        "p(95)": 0.7864971999999473
+      }
+    },
+    "http_req_tls_handshaking": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0,
+        "med": 0,
+        "p(95)": 0
+      }
+    },
+    "http_req_sending": {
+      "contains": "time",
+      "values": {
+        "avg": 0.3996696144444441,
+        "med": 0.022858000000000003,
+        "p(95)": 2.10405025
+      },
+      "type": "trend"
+    },
+    "page_requests": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 750,
+        "rate": 39.10545554039403
+      }
+    }
+  },
+  "root_group": {
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": [],
+    "checks": [],
+    "name": "",
+    "path": ""
+  }
+}

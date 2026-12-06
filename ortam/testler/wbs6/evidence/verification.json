@@ -1,0 +1,28 @@
+{
+  "audited_measured_runs": 160,
+  "rollup": {
+    "html-old": {
+      "runs": 40,
+      "attempts": 6826,
+      "errors": 0
+    },
+    "html-new": {
+      "runs": 40,
+      "attempts": 16500,
+      "errors": 0
+    },
+    "browser-old": {
+      "runs": 40,
+      "attempts": 1507,
+      "errors": 996
+    },
+    "browser-new": {
+      "runs": 40,
+      "attempts": 3972,
+      "errors": 11
+    }
+  },
+  "mw_extreme_and_tied_checks": "passed",
+  "python_syntax": "passed",
+  "excluded": "warmups, pilots, failures/ including invalid-grade-selector and invalid-course-selector"
+}

@@ -1,0 +1,24 @@
+{
+  "metric": "browser_data_ready_ms",
+  "system": "old",
+  "target": "list",
+  "vus": 1,
+  "duration": 3,
+  "started_at": "2026-12-02T14:44:16.645Z",
+  "ended_at": "2026-12-02T14:44:33.362Z",
+  "requests": 1,
+  "mean_ms": 15715.949696000001,
+  "median_ms": 15715.949696000001,
+  "p95_ms": 15715.949696000001,
+  "rps": 0.3333333333333333,
+  "error_pct": 100,
+  "errors": [
+    {
+      "time": "2026-12-02T14:44:32.351Z",
+      "ms": 15715.949696000001,
+      "ok": false,
+      "account": "ogrenci1",
+      "error": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#region-main').getByText('Programlamaya Giriş').first() to be visible\n"
+    }
+  ]
+}

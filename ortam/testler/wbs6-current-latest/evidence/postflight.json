@@ -1,0 +1,302 @@
+{
+  "old_course_roles": [
+    {
+      "username": "asistan1",
+      "course": "SENG101",
+      "role": "teacher",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci1",
+      "course": "CENG301",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci1",
+      "course": "SENG101",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci1",
+      "course": "SENG201",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci10",
+      "course": "SENG101",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci2",
+      "course": "CENG301",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci2",
+      "course": "SENG101",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci2",
+      "course": "SENG201",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci3",
+      "course": "CENG301",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci3",
+      "course": "SENG101",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci3",
+      "course": "SENG201",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci4",
+      "course": "CENG301",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci4",
+      "course": "SENG101",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci4",
+      "course": "SENG201",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci5",
+      "course": "CENG301",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci5",
+      "course": "SENG101",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci5",
+      "course": "SENG201",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci6",
+      "course": "SENG101",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci7",
+      "course": "SENG101",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci8",
+      "course": "SENG101",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogrenci9",
+      "course": "SENG101",
+      "role": "student",
+      "suspended": 0
+    },
+    {
+      "username": "ogretmen1",
+      "course": "SENG101",
+      "role": "editingteacher",
+      "suspended": 0
+    },
+    {
+      "username": "ogretmen1",
+      "course": "SENG201",
+      "role": "editingteacher",
+      "suspended": 0
+    },
+    {
+      "username": "ogretmen2",
+      "course": "CENG301",
+      "role": "editingteacher",
+      "suspended": 0
+    }
+  ],
+  "new_course_roles": [
+    {
+      "username": "asistan1",
+      "course": "SENG101",
+      "role": "Teacher",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci1",
+      "course": "CENG301",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci1",
+      "course": "SENG101",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci1",
+      "course": "SENG201",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci10",
+      "course": "SENG101",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci2",
+      "course": "CENG301",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci2",
+      "course": "SENG101",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci2",
+      "course": "SENG201",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci3",
+      "course": "CENG301",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci3",
+      "course": "SENG101",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci3",
+      "course": "SENG201",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci4",
+      "course": "CENG301",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci4",
+      "course": "SENG101",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci4",
+      "course": "SENG201",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci5",
+      "course": "CENG301",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci5",
+      "course": "SENG101",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci5",
+      "course": "SENG201",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci6",
+      "course": "SENG101",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci7",
+      "course": "SENG101",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci8",
+      "course": "SENG101",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogrenci9",
+      "course": "SENG101",
+      "role": "Student",
+      "suspended": false
+    },
+    {
+      "username": "ogretmen1",
+      "course": "SENG101",
+      "role": "EditingTeacher",
+      "suspended": false
+    },
+    {
+      "username": "ogretmen1",
+      "course": "SENG201",
+      "role": "EditingTeacher",
+      "suspended": false
+    },
+    {
+      "username": "ogretmen2",
+      "course": "CENG301",
+      "role": "EditingTeacher",
+      "suspended": false
+    }
+  ],
+  "ten_active_students_both": true,
+  "postgres": {
+    "wbs6-old-db": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "wbs6-new-db": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
+  },
+  "actual_import": false,
+  "queries_read_only": true,
+  "scope": "Post-load validation of isolated copies, not a load test or an importer."
+}

@@ -118,6 +118,21 @@ Bağımsız WBS-5 karşılaştırması yapılmadı. Aktarılmış veriyle doğru
 
 **Kalan bağımlılıklar:** CRS `ICourseEnrolmentCommand` gerçeklemesi (CRS ders kilidi, K2 sayımı, K3 logu) ve CRS elle kayıt ucunun Student kayıtlarında §6 protokolüne bağlanması; ADV 1 gerçek servisleri (`IPrerequisiteQuery`, `ICapacityQuery`, `IEnrolmentRequestService`); ADV 2 gerçek `IAdvisorDecisionService` (Fatma Zehra); PLAN'ın üç kaydının gerçek ADV servislerine yönlendirilmesi; `course.deleted` için ADV uzantısı (U-8).
 
+### 1.8 Gerçek CRS kayıt komutu ve K1 protokolü (06.12.2026)
+
+**Kapsam:** `ICourseEnrolmentCommand`'ın gerçek CRS gerçeklemesi ve CRS yazımlarının §6 kilit protokolüne bağlanması. ADV 1 talep servisleri ve U-8 bu adımda yok.
+
+| Katman | Dosyalar |
+| --- | --- |
+| Application | `Abstractions/IStudentCapacityGate.cs` (K1'in ADV ayağı) |
+| Infrastructure | `Courses/CrsCourseEnrolmentCommand.cs` (CRS ders kilidi altında mevcut kayıt → K2 sayımı → ekleme, `EnrolledBy`/`EnrolledAt`; K3 aşım logu), `Advising/AdvStudentCapacityGate.cs` (ADV kilidi, sınır, aynı veritabanı doğrulaması), `Courses/CrsService.cs` (elle Student kaydı ve etkin Student'a dönüşen güncellemeler kapıdan geçer), `DependencyInjection.cs` (production'da gerçek komut; K6 kaydı korunur) |
+
+**Kapatılan açık konular:** tam paket son durumda çalıştırıldı (aşağıda); yeniden etkinleştirme yarışı kapatıldı (sonucu etkin Student olan her gerçek yazım kilit altında yeniden okunur); K6 ile DI örtüşmesi giderildi (`AdvDatabaseConfiguration` korunur, aynı veritabanı kapıda doğrulanır). `StartsAt` ile kendiliğinden etkinleşme sözleşmeyle uyumludur; davranış değişikliği K2 kararını değiştirir ve ekip kararı bekler ([sözleşme §6](ADV-Ortak-Sozlesmeler-v3.md#6-kontenjan-kilit-protokolü-k1-kesin)).
+
+**Testler (06.12.2026, `d886777` tabanı ve commit edilmemiş değişiklikler):** `CrsCourseEnrolmentCommandPostgresTests` 13/13. Kapsam: idempotent tekrar, çakışan kayıtlar, K2 sayımı, hata kodları, tetikleyiciyle zorlanan hatada rollback ve kilidin bırakılması, 12 eşzamanlı kayıtta kontenjan, son koltuk, elle ↔ ADV yarışı, K3 logu, ADV kilidini bekleyen yeniden etkinleştirme, eski okumayla yeniden etkinleştirme, farklı veritabanının reddi, kilit sırası ve self-deadlock olmaması. `AdvStudentCapacityGateTests` (birim) 7/7. Son durumda tam paketler: birim 643/643; entegrasyon 559 başarılı, 0 başarısız, 1 atlanan (ClamAV, `CLAMAV_TEST_HOST` yok).
+
+**YZ kaydı:** Model ve sürüm: Claude Code (Claude Opus 5.5). Kullanılan adımlar: güncel main ile farkın incelenmesi, onaylı fast-forward ve DI çakışmasının K6 korunarak çözümü, hedef dilde kod üretme, PostgreSQL eşzamanlılık testleri, belge güncelleme. İnsan kararları: fast-forward ve `stash apply` sırası kullanıcı onayıyla yapıldı; `StartsAt` konusu ekip kararına bırakıldı. İnsan incelemesi: henüz yapılmadı. Harcanan süre: ölçülmedi.
+
 ## 2. ADV 2: Danışman onay akışı (Fatma Zehra)
 
 ADV-FR-04, 05, ADV-NFR-01: danışman rolü, onay/red, karar kaydı (karar veren, zaman, gerekçe), yetkisiz kişinin karar verememesi; onayda kontenjanın `FOR UPDATE` ile yeniden kontrolü; onaylanan talebin `ICourseEnrolmentCommand` ile CRS'ye kaydı; danışmanın bekleyen talepler ve onay/red sayfası. ADV 1 iskeletine bağlıdır.

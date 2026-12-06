@@ -19,7 +19,14 @@ public sealed class CrsPostgresFixture : IAsyncLifetime
         await _container.StartAsync();
         await using var db = CreateContext();
         await db.Database.MigrateAsync();
+        // K1: CRS Student yazımları ADV kontenjan kilidine ve sınırına katılır; ADV aynı veritabanındadır.
+        await using var adv = CreateAdvContext();
+        await adv.Database.MigrateAsync();
     }
+
+    public Moodle.Infrastructure.Advising.AdvDbContext CreateAdvContext() => new(
+        new DbContextOptionsBuilder<Moodle.Infrastructure.Advising.AdvDbContext>()
+            .UseNpgsql(_container.GetConnectionString()).Options);
 
     public Task DisposeAsync() => _container.DisposeAsync().AsTask();
 }

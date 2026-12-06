@@ -134,9 +134,13 @@ public static class DependencyInjection
         // ADV kalıcılığı (K6). Gerçek servisler sonraki aşamada bu bağlamı ve AdvCourseCapacityLock'u (K1) kullanır.
         services.AddDbContext<Moodle.Infrastructure.Advising.AdvDbContext>(
             Moodle.Infrastructure.Advising.AdvDatabaseConfiguration.Configure);
+        // K1: ADV kontenjan kapısı. Aynı veritabanı şartını kapı her çağrıda bağlantı dizeleri üzerinden doğrular.
+        services.AddScoped<IStudentCapacityGate, Moodle.Infrastructure.Advising.AdvStudentCapacityGate>();
         services.AddSingleton<FakeAdvisingState>();
-        services.AddScoped<ICourseEnrolmentCommand>(sp => DevelopmentOnly(sp, useDevelopmentFakes,
-            () => ActivatorUtilities.CreateInstance<FakeCourseEnrolmentCommand>(sp)));
+        // Gerçek CRS komutu; geliştirme sahteleri açıkken sahte ADV servisleriyle aynı bellek içi durumu paylaşan sahte.
+        services.AddScoped<ICourseEnrolmentCommand>(sp => useDevelopmentFakes(sp)
+            ? ActivatorUtilities.CreateInstance<FakeCourseEnrolmentCommand>(sp)
+            : ActivatorUtilities.CreateInstance<CrsCourseEnrolmentCommand>(sp));
         services.AddScoped<IEnrolmentRequestService>(sp => DevelopmentOnly(sp, useDevelopmentFakes,
             () => ActivatorUtilities.CreateInstance<FakeEnrolmentRequestService>(sp)));
         services.AddScoped<IAdvisorDecisionService>(sp => DevelopmentOnly(sp, useDevelopmentFakes,

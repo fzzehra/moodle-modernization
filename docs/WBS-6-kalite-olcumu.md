@@ -44,7 +44,7 @@ Ayrıntılı yöntem, matris ve ham sonuçlar: [WBS-6 güvenlik ölçümü hazı
 
 ## 2. Performans: K8, K9, K10 (Aslı Ceren)
 
-**Ölçülen uygulama:** `9b99f11a91f2d48601e374cb73ac44d7f6a6e108`; Moodle `cfe123f26fc7071981fe949cb16cd5a08a8234f1`. Koşular 02–03.12.2026 tarihlidir. Bu bölümün güncel `main` (`10d1b1994bf9e39a8ff3ce59ac5036d062e3afee`) ile birleştirilmesi yeni sürümde ölçüm yapıldığı anlamına gelmez.
+**Tarihsel 160 koşunun uygulaması:** `9b99f11a91f2d48601e374cb73ac44d7f6a6e108`; Moodle `cfe123f26fc7071981fe949cb16cd5a08a8234f1`. Koşular 02–03.12.2026 tarihlidir. Bu bölümün güncel `main` (`10d1b1994bf9e39a8ff3ce59ac5036d062e3afee`) ile birleştirilmesi yeni sürümde ölçüm yapıldığı anlamına gelmez.
 
 [Ayrıntılı rapor](WBS-6-performans-asli-ceren.md), [tüm CPU/RAM ve gecikme tabloları](../ortam/testler/wbs6/evidence/TABLES.md), [ham veri denetimi](../ortam/testler/wbs6/evidence/verification.json), [yeniden üretim](../ortam/testler/wbs6/README.md), [envanter](../ortam/testler/wbs6/INVENTORY.md).
 
@@ -80,9 +80,28 @@ CPU yüzde (100 = bir mantıksal CPU), RAM MiB. Aşağıdaki örnekler dahil bü
 | HTML Katalog/50 | app | 394,95 / 4,11 | 408,00 / 5,36 | 462,00 / 148,56 | 506,00 / 161,10 |
 | HTML Katalog/50 | db | 69,27 / 0,09 | 99,46 / 0,85 | 59,39 / 26,53 | 81,25 / 27,04 |
 
-### 2.3 Güncel sürüm ve açık doğrulama
+### 2.3 Son revizyon doğrulaması — 06.12.2026
 
-160 koşu 05.12.2026 tarihinde ham points/summary/execution kayıtlarıyla yeniden denetlendi; sayılar eşleşti. Bu veri denetimi yeni yük koşusu değildir. Güncel sürüm etkisi ve gerekli tekrarlar [ayrıntılı raporun güncellik bölümünde](WBS-6-performans-asli-ceren.md#güncel-main-ile-uyum-ve-tekrar-ölçüm-kararı--05122026) açıklanır. Güncel main için K8/K9/K10 kararı bekliyor. Ölçüm teslimi, tüm ürün performans kriterlerinin sağlandığı anlamına gelmez.
+[Son ayrıntılı rapor](WBS-6-performans-guncel-asli-ceren.md): ölçülen uygulama `faea29755b3b3abe007ba6a7543e6838c9a6131a`, merge edilmemiş ASG arayüz PR #109; taban main `011f1f60e28df7fd1b4abbd984d68996565d4c24`. Sonraki main f790d60 yalnız kullanılmayan migration adımıdır. Önceki160 koşu ve yukarıdaki tablolar9b99f11 tarihsel verisidir. İlk c33aadd80 koşu da ayrı korunur; son revizyon için taze eski/yeni80 resmi50VU koşusu alındı.
+
+Ölçülen sekiz 50 VU katman/hedef eşleşmesinde K8 4/8, K9 8/8, K10 2/8 geçti. Başarısız/sansürlü satırlar aşağıdadır; genel performans kabulü açık kalır.
+
+| Katman/hedef (50 VU) | Eski/yeni p95 ms | Eski/yeni hata % | K8 | K9 | K10 |
+| --- | ---: | ---: | --- | --- | --- |
+| html / Katalog | 2065.06 / 8.06 | 0.00 / 0.00 | Geçti | Geçti | Geçti |
+| html / SENG101 | 2493.44 / 8.22 | 0.00 / 0.00 | Geçti | Geçti | Geçti |
+| html / Ödev 1 | 2705.82 / 70.71 | 0.00 / 0.00 | Geçti | Geçti | Geçmedi |
+| html / Kişisel not | 2401.44 / 9.46 | 0.00 / 0.00 | Geçti | Geçti | Geçmedi |
+| browser / Katalog | Sansürlü / 4001.57 | 98.80 / 0.00 | Geçmedi | Geçti | Geçmedi |
+| browser / SENG101 | Sansürlü / 3512.37 | 100.00 / 0.00 | Geçmedi | Geçti | Geçmedi |
+| browser / Ödev 1 | Sansürlü / 2212.46 | 100.00 / 0.00 | Geçmedi | Geçti | Geçmedi |
+| browser / Kişisel not | Sansürlü / 4271.44 | 100.00 / 0.00 | Geçmedi | Geçti | Geçmedi |
+
+App4CPU/2GiB,DB2CPU/1GiB,üretici4CPU/3GiB. Tarihsel üretici2CPU olduğundan eski160 ile doğrudan hız oranı kurulmaz. 15 kullanıcı/3ders/4ödev/10içerikli teslim/5not ve dosya hashleri doğrulandı; dosya alanları tam eşit değildir. Gerçek ClamAV doğrulaması yükten önce, tarayıcı durdurularak ölçüm yapıldı.5VU yalnız işlevsel pilot, yeni formal5VU performans kabulü yoktur. K11/K12 ölçülmedi.
+
+[CPU/RAM eski–yeni tam tablo](WBS-6-performans-guncel-asli-ceren.md#son-revizyonun-gerçek-sonuçları), [ham denetim](../ortam/testler/wbs6-current-latest/evidence/raw-verification.json), [kapasite sınırlılıkları](../ortam/testler/wbs6-current-latest/evidence/capacity.json), [protokol ve yeniden üretim](../ortam/testler/wbs6-current-latest/README.md). Aynı host, sabit sıra ve sansürlü browser kontrolü sınırlılıktır. Genel kabul açık; başarısız satırlar ve özgün tarihsel başarısızlıklar korunur. Aktif YZ/insan eforu ölçülmedi; insan incelemesi bekliyor.
+
+**Kapasite engeli:** yeni browser gruplarında üretici örnek CPU tepeleri %409,55–418,00, kota %400; yeterli üretici kapasitesi doğrulanamadı. Tarayıcı K8 aşımı gözlendi fakat bağımsız sunucu kapasite kabulü sonuçlandırılamaz. Dört tarayıcı hedefi ayrı/kalibre edilmiş üreticiyle eski–yeni yeniden ölçülmelidir. Aynı8CPU hostta kota artırımı yeterli çözüm sayılmadı.
 
 ## 3. Kullanım kolaylığı ve erişilebilirlik: K11, K12 (İrem)
 

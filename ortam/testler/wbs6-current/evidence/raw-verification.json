@@ -1,0 +1,2894 @@
+{
+  "scope": "Raw arithmetic/integrity validation; not an additional load or acceptance test.",
+  "formal_runs": 80,
+  "passed": 601,
+  "failed": 0,
+  "runs": [
+    {
+      "name": "html-old-list-50-1",
+      "requests": 274,
+      "errors": 0,
+      "p95_ms": 4417.686001699999
+    },
+    {
+      "name": "html-old-list-50-2",
+      "requests": 261,
+      "errors": 0,
+      "p95_ms": 5749.87747
+    },
+    {
+      "name": "html-old-list-50-3",
+      "requests": 285,
+      "errors": 0,
+      "p95_ms": 2963.356149
+    },
+    {
+      "name": "html-old-list-50-4",
+      "requests": 259,
+      "errors": 0,
+      "p95_ms": 5447.233842699997
+    },
+    {
+      "name": "html-old-list-50-5",
+      "requests": 286,
+      "errors": 0,
+      "p95_ms": 3369.94982925
+    },
+    {
+      "name": "html-old-course-50-1",
+      "requests": 206,
+      "errors": 0,
+      "p95_ms": 4986.7916455
+    },
+    {
+      "name": "html-old-course-50-2",
+      "requests": 209,
+      "errors": 0,
+      "p95_ms": 6532.496135999997
+    },
+    {
+      "name": "html-old-course-50-3",
+      "requests": 194,
+      "errors": 0,
+      "p95_ms": 6842.969674049995
+    },
+    {
+      "name": "html-old-course-50-4",
+      "requests": 198,
+      "errors": 0,
+      "p95_ms": 6891.432777399993
+    },
+    {
+      "name": "html-old-course-50-5",
+      "requests": 198,
+      "errors": 1,
+      "p95_ms": 6693.7340311499975
+    },
+    {
+      "name": "html-old-assignment-50-1",
+      "requests": 232,
+      "errors": 0,
+      "p95_ms": 3654.5925238499995
+    },
+    {
+      "name": "html-old-assignment-50-2",
+      "requests": 224,
+      "errors": 0,
+      "p95_ms": 6027.292158049999
+    },
+    {
+      "name": "html-old-assignment-50-3",
+      "requests": 242,
+      "errors": 0,
+      "p95_ms": 5999.997551599998
+    },
+    {
+      "name": "html-old-assignment-50-4",
+      "requests": 234,
+      "errors": 0,
+      "p95_ms": 4295.457605049999
+    },
+    {
+      "name": "html-old-assignment-50-5",
+      "requests": 239,
+      "errors": 0,
+      "p95_ms": 3850.4705343
+    },
+    {
+      "name": "html-old-grades-50-1",
+      "requests": 248,
+      "errors": 0,
+      "p95_ms": 5371.432703299991
+    },
+    {
+      "name": "html-old-grades-50-2",
+      "requests": 248,
+      "errors": 0,
+      "p95_ms": 3831.5851121499977
+    },
+    {
+      "name": "html-old-grades-50-3",
+      "requests": 237,
+      "errors": 0,
+      "p95_ms": 4066.0712967999953
+    },
+    {
+      "name": "html-old-grades-50-4",
+      "requests": 233,
+      "errors": 0,
+      "p95_ms": 4665.65649679994
+    },
+    {
+      "name": "html-old-grades-50-5",
+      "requests": 258,
+      "errors": 0,
+      "p95_ms": 5352.5932514999995
+    },
+    {
+      "name": "html-new-list-50-1",
+      "requests": 750,
+      "errors": 0,
+      "p95_ms": 6.856764299999999
+    },
+    {
+      "name": "html-new-list-50-2",
+      "requests": 750,
+      "errors": 0,
+      "p95_ms": 10.994284699999998
+    },
+    {
+      "name": "html-new-list-50-3",
+      "requests": 750,
+      "errors": 0,
+      "p95_ms": 14.789256799999999
+    },
+    {
+      "name": "html-new-list-50-4",
+      "requests": 750,
+      "errors": 0,
+      "p95_ms": 10.129505949999999
+    },
+    {
+      "name": "html-new-list-50-5",
+      "requests": 750,
+      "errors": 0,
+      "p95_ms": 8.738438749999997
+    },
+    {
+      "name": "html-new-course-50-1",
+      "requests": 750,
+      "errors": 0,
+      "p95_ms": 12.235228599999989
+    },
+    {
+      "name": "html-new-course-50-2",
+      "requests": 750,
+      "errors": 0,
+      "p95_ms": 15.918576199999999
+    },
+    {
+      "name": "html-new-course-50-3",
+      "requests": 750,
+      "errors": 0,
+      "p95_ms": 14.793186949999999
+    },
+    {
+      "name": "html-new-course-50-4",
+      "requests": 750,
+      "errors": 0,
+      "p95_ms": 10.615916599999998
+    },
+    {
+      "name": "html-new-course-50-5",
+      "requests": 750,
+      "errors": 0,
+      "p95_ms": 10.205988
+    },
+    {
+      "name": "html-new-assignment-50-1",
+      "requests": 750,
+      "errors": 0,
+      "p95_ms": 86.92758275
+    },
+    {
+      "name": "html-new-assignment-50-2",
+      "requests": 750,
+      "errors": 0,
+      "p95_ms": 75.1303274
+    },
+    {
+      "name": "html-new-assignment-50-3",
+      "requests": 750,
+      "errors": 0,
+      "p95_ms": 93.499482
+    },
+    {
+      "name": "html-new-assignment-50-4",
+      "requests": 750,
+      "errors": 0,
+      "p95_ms": 106.26433385
+    },
+    {
+      "name": "html-new-assignment-50-5",
+      "requests": 750,
+      "errors": 0,
+      "p95_ms": 95.9099089
+    },
+    {
+      "name": "html-new-grades-50-1",
+      "requests": 750,
+      "errors": 0,
+      "p95_ms": 6.14321805
+    },
+    {
+      "name": "html-new-grades-50-2",
+      "requests": 750,
+      "errors": 0,
+      "p95_ms": 9.46003215
+    },
+    {
+      "name": "html-new-grades-50-3",
+      "requests": 750,
+      "errors": 0,
+      "p95_ms": 7.150868499999998
+    },
+    {
+      "name": "html-new-grades-50-4",
+      "requests": 750,
+      "errors": 0,
+      "p95_ms": 6.526953399999997
+    },
+    {
+      "name": "html-new-grades-50-5",
+      "requests": 750,
+      "errors": 0,
+      "p95_ms": 10.331014949999997
+    },
+    {
+      "name": "browser-old-list-50-1",
+      "requests": 50,
+      "errors": 50,
+      "p95_ms": 15025.84570045
+    },
+    {
+      "name": "browser-old-list-50-2",
+      "requests": 50,
+      "errors": 49,
+      "p95_ms": 15029.0513597
+    },
+    {
+      "name": "browser-old-list-50-3",
+      "requests": 50,
+      "errors": 50,
+      "p95_ms": 15024.24131235
+    },
+    {
+      "name": "browser-old-list-50-4",
+      "requests": 50,
+      "errors": 50,
+      "p95_ms": 15046.6506897
+    },
+    {
+      "name": "browser-old-list-50-5",
+      "requests": 50,
+      "errors": 50,
+      "p95_ms": 15040.05566725
+    },
+    {
+      "name": "browser-old-course-50-1",
+      "requests": 50,
+      "errors": 50,
+      "p95_ms": 15190.288193749999
+    },
+    {
+      "name": "browser-old-course-50-2",
+      "requests": 50,
+      "errors": 50,
+      "p95_ms": 15069.2679579
+    },
+    {
+      "name": "browser-old-course-50-3",
+      "requests": 50,
+      "errors": 50,
+      "p95_ms": 15073.86469235
+    },
+    {
+      "name": "browser-old-course-50-4",
+      "requests": 50,
+      "errors": 50,
+      "p95_ms": 15037.68376685
+    },
+    {
+      "name": "browser-old-course-50-5",
+      "requests": 50,
+      "errors": 50,
+      "p95_ms": 15117.73392865
+    },
+    {
+      "name": "browser-old-assignment-50-1",
+      "requests": 50,
+      "errors": 50,
+      "p95_ms": 15060.24440835
+    },
+    {
+      "name": "browser-old-assignment-50-2",
+      "requests": 50,
+      "errors": 50,
+      "p95_ms": 15056.216770599998
+    },
+    {
+      "name": "browser-old-assignment-50-3",
+      "requests": 50,
+      "errors": 50,
+      "p95_ms": 15127.656778199998
+    },
+    {
+      "name": "browser-old-assignment-50-4",
+      "requests": 50,
+      "errors": 50,
+      "p95_ms": 15050.99901565
+    },
+    {
+      "name": "browser-old-assignment-50-5",
+      "requests": 50,
+      "errors": 50,
+      "p95_ms": 15048.5515487
+    },
+    {
+      "name": "browser-old-grades-50-1",
+      "requests": 50,
+      "errors": 50,
+      "p95_ms": 15072.0117501
+    },
+    {
+      "name": "browser-old-grades-50-2",
+      "requests": 50,
+      "errors": 50,
+      "p95_ms": 15058.05299375
+    },
+    {
+      "name": "browser-old-grades-50-3",
+      "requests": 50,
+      "errors": 50,
+      "p95_ms": 15037.380988050001
+    },
+    {
+      "name": "browser-old-grades-50-4",
+      "requests": 50,
+      "errors": 50,
+      "p95_ms": 15065.206876999999
+    },
+    {
+      "name": "browser-old-grades-50-5",
+      "requests": 50,
+      "errors": 50,
+      "p95_ms": 15082.665859300001
+    },
+    {
+      "name": "browser-new-list-50-1",
+      "requests": 244,
+      "errors": 0,
+      "p95_ms": 4329.840980700001
+    },
+    {
+      "name": "browser-new-list-50-2",
+      "requests": 244,
+      "errors": 0,
+      "p95_ms": 4014.3388813500005
+    },
+    {
+      "name": "browser-new-list-50-3",
+      "requests": 243,
+      "errors": 0,
+      "p95_ms": 3739.5131777
+    },
+    {
+      "name": "browser-new-list-50-4",
+      "requests": 247,
+      "errors": 0,
+      "p95_ms": 4197.008182899999
+    },
+    {
+      "name": "browser-new-list-50-5",
+      "requests": 227,
+      "errors": 0,
+      "p95_ms": 4149.6164576
+    },
+    {
+      "name": "browser-new-course-50-1",
+      "requests": 277,
+      "errors": 0,
+      "p95_ms": 3352.8119668000004
+    },
+    {
+      "name": "browser-new-course-50-2",
+      "requests": 225,
+      "errors": 0,
+      "p95_ms": 4345.0387634
+    },
+    {
+      "name": "browser-new-course-50-3",
+      "requests": 265,
+      "errors": 0,
+      "p95_ms": 3692.0707631999994
+    },
+    {
+      "name": "browser-new-course-50-4",
+      "requests": 287,
+      "errors": 0,
+      "p95_ms": 3396.152900899999
+    },
+    {
+      "name": "browser-new-course-50-5",
+      "requests": 286,
+      "errors": 0,
+      "p95_ms": 3514.04886
+    },
+    {
+      "name": "browser-new-assignment-50-1",
+      "requests": 351,
+      "errors": 0,
+      "p95_ms": 2255.378133
+    },
+    {
+      "name": "browser-new-assignment-50-2",
+      "requests": 310,
+      "errors": 0,
+      "p95_ms": 2173.08603625
+    },
+    {
+      "name": "browser-new-assignment-50-3",
+      "requests": 305,
+      "errors": 0,
+      "p95_ms": 2513.2510297999997
+    },
+    {
+      "name": "browser-new-assignment-50-4",
+      "requests": 305,
+      "errors": 0,
+      "p95_ms": 3195.0844442
+    },
+    {
+      "name": "browser-new-assignment-50-5",
+      "requests": 353,
+      "errors": 0,
+      "p95_ms": 2282.472928
+    },
+    {
+      "name": "browser-new-grades-50-1",
+      "requests": 208,
+      "errors": 0,
+      "p95_ms": 3735.6275162499996
+    },
+    {
+      "name": "browser-new-grades-50-2",
+      "requests": 250,
+      "errors": 0,
+      "p95_ms": 4268.7672701500005
+    },
+    {
+      "name": "browser-new-grades-50-3",
+      "requests": 253,
+      "errors": 0,
+      "p95_ms": 3981.3454646
+    },
+    {
+      "name": "browser-new-grades-50-4",
+      "requests": 271,
+      "errors": 0,
+      "p95_ms": 3917.2085075000005
+    },
+    {
+      "name": "browser-new-grades-50-5",
+      "requests": 217,
+      "errors": 0,
+      "p95_ms": 4003.6281771999998
+    }
+  ],
+  "checks": [
+    {
+      "check": "html-old-list-50-1: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-1: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-1: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-1: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-1: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-1: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-1: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-2: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-2: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-2: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-2: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-2: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-2: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-2: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-3: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-3: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-3: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-3: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-3: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-3: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-3: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-4: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-4: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-4: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-4: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-4: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-4: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-4: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-5: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-5: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-5: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-5: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-5: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-5: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-old-list-50-5: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-1: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-1: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-1: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-1: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-1: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-1: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-1: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-2: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-2: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-2: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-2: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-2: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-2: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-2: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-3: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-3: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-3: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-3: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-3: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-3: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-3: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-4: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-4: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-4: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-4: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-4: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-4: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-4: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-5: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-5: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-5: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-5: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-5: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-5: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-old-course-50-5: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-1: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-1: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-1: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-1: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-1: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-1: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-1: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-2: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-2: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-2: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-2: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-2: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-2: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-2: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-3: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-3: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-3: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-3: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-3: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-3: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-3: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-4: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-4: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-4: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-4: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-4: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-4: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-4: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-5: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-5: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-5: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-5: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-5: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-5: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-old-assignment-50-5: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-1: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-1: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-1: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-1: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-1: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-1: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-1: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-2: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-2: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-2: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-2: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-2: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-2: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-2: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-3: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-3: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-3: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-3: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-3: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-3: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-3: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-4: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-4: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-4: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-4: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-4: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-4: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-4: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-5: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-5: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-5: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-5: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-5: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-5: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-old-grades-50-5: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-1: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-1: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-1: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-1: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-1: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-1: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-1: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-2: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-2: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-2: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-2: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-2: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-2: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-2: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-3: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-3: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-3: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-3: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-3: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-3: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-3: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-4: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-4: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-4: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-4: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-4: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-4: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-4: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-5: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-5: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-5: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-5: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-5: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-5: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-new-list-50-5: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-1: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-1: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-1: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-1: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-1: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-1: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-1: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-2: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-2: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-2: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-2: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-2: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-2: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-2: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-3: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-3: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-3: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-3: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-3: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-3: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-3: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-4: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-4: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-4: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-4: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-4: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-4: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-4: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-5: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-5: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-5: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-5: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-5: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-5: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-new-course-50-5: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-1: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-1: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-1: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-1: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-1: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-1: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-1: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-2: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-2: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-2: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-2: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-2: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-2: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-2: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-3: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-3: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-3: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-3: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-3: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-3: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-3: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-4: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-4: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-4: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-4: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-4: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-4: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-4: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-5: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-5: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-5: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-5: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-5: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-5: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-new-assignment-50-5: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-1: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-1: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-1: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-1: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-1: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-1: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-1: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-2: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-2: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-2: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-2: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-2: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-2: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-2: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-3: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-3: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-3: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-3: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-3: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-3: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-3: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-4: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-4: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-4: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-4: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-4: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-4: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-4: raw p95",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-5: files exist",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-5: process exit0",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-5: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-5: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-5: raw mean",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-5: raw median",
+      "passed": true
+    },
+    {
+      "check": "html-new-grades-50-5: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-1: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-1: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-1: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-1: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-1: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-1: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-1: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-1: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-2: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-2: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-2: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-2: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-2: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-2: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-2: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-2: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-3: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-3: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-3: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-3: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-3: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-3: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-3: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-3: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-4: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-4: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-4: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-4: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-4: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-4: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-4: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-4: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-5: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-5: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-5: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-5: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-5: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-5: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-5: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-old-list-50-5: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-1: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-1: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-1: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-1: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-1: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-1: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-1: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-1: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-2: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-2: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-2: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-2: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-2: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-2: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-2: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-2: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-3: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-3: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-3: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-3: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-3: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-3: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-3: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-3: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-4: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-4: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-4: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-4: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-4: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-4: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-4: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-4: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-5: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-5: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-5: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-5: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-5: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-5: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-5: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-old-course-50-5: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-1: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-1: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-1: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-1: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-1: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-1: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-1: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-1: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-2: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-2: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-2: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-2: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-2: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-2: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-2: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-2: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-3: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-3: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-3: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-3: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-3: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-3: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-3: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-3: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-4: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-4: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-4: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-4: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-4: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-4: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-4: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-4: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-5: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-5: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-5: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-5: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-5: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-5: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-5: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-old-assignment-50-5: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-1: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-1: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-1: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-1: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-1: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-1: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-1: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-1: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-2: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-2: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-2: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-2: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-2: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-2: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-2: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-2: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-3: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-3: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-3: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-3: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-3: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-3: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-3: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-3: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-4: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-4: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-4: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-4: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-4: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-4: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-4: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-4: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-5: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-5: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-5: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-5: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-5: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-5: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-5: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-old-grades-50-5: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-1: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-1: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-1: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-1: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-1: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-1: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-1: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-1: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-2: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-2: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-2: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-2: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-2: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-2: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-2: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-2: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-3: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-3: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-3: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-3: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-3: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-3: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-3: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-3: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-4: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-4: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-4: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-4: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-4: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-4: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-4: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-4: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-5: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-5: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-5: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-5: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-5: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-5: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-5: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-new-list-50-5: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-1: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-1: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-1: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-1: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-1: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-1: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-1: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-1: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-2: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-2: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-2: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-2: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-2: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-2: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-2: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-2: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-3: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-3: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-3: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-3: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-3: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-3: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-3: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-3: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-4: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-4: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-4: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-4: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-4: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-4: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-4: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-4: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-5: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-5: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-5: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-5: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-5: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-5: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-5: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-new-course-50-5: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-1: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-1: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-1: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-1: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-1: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-1: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-1: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-1: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-2: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-2: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-2: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-2: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-2: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-2: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-2: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-2: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-3: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-3: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-3: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-3: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-3: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-3: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-3: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-3: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-4: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-4: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-4: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-4: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-4: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-4: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-4: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-4: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-5: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-5: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-5: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-5: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-5: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-5: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-5: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-new-assignment-50-5: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-1: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-1: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-1: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-1: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-1: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-1: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-1: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-1: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-2: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-2: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-2: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-2: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-2: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-2: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-2: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-2: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-3: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-3: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-3: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-3: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-3: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-3: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-3: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-3: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-4: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-4: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-4: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-4: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-4: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-4: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-4: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-4: raw p95",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-5: files exist",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-5: process exit0",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-5: declared50VU/15s",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-5: raw cardinality",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-5: raw error rate",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-5: raw mean",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-5: raw median",
+      "passed": true
+    },
+    {
+      "check": "browser-new-grades-50-5: raw p95",
+      "passed": true
+    },
+    {
+      "check": "80 distinct formal runs",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,413 @@
+{
+  "groups": [
+    {
+      "group": "html-old-list-50",
+      "generator_cpu_mean_pct": 7.205416666666667,
+      "generator_cpu_sampled_peak_pct": 10.55,
+      "generator_ram_sampled_peak_mib": 77.46,
+      "cpu_quota_pct": 400,
+      "ram_quota_mib": 3072,
+      "near_cpu_quota_90pct": false,
+      "near_ram_quota_90pct": false
+    },
+    {
+      "group": "html-new-list-50",
+      "generator_cpu_mean_pct": 3.8523809523809525,
+      "generator_cpu_sampled_peak_pct": 5.59,
+      "generator_ram_sampled_peak_mib": 36.77,
+      "cpu_quota_pct": 400,
+      "ram_quota_mib": 3072,
+      "near_cpu_quota_90pct": false,
+      "near_ram_quota_90pct": false
+    },
+    {
+      "group": "html-old-course-50",
+      "generator_cpu_mean_pct": 6.8108,
+      "generator_cpu_sampled_peak_pct": 10.62,
+      "generator_ram_sampled_peak_mib": 88.61,
+      "cpu_quota_pct": 400,
+      "ram_quota_mib": 3072,
+      "near_cpu_quota_90pct": false,
+      "near_ram_quota_90pct": false
+    },
+    {
+      "group": "html-new-course-50",
+      "generator_cpu_mean_pct": 3.3850000000000002,
+      "generator_cpu_sampled_peak_pct": 5.18,
+      "generator_ram_sampled_peak_mib": 36.27,
+      "cpu_quota_pct": 400,
+      "ram_quota_mib": 3072,
+      "near_cpu_quota_90pct": false,
+      "near_ram_quota_90pct": false
+    },
+    {
+      "group": "html-old-assignment-50",
+      "generator_cpu_mean_pct": 5.630952380952381,
+      "generator_cpu_sampled_peak_pct": 9.18,
+      "generator_ram_sampled_peak_mib": 81.13,
+      "cpu_quota_pct": 400,
+      "ram_quota_mib": 3072,
+      "near_cpu_quota_90pct": false,
+      "near_ram_quota_90pct": false
+    },
+    {
+      "group": "html-new-assignment-50",
+      "generator_cpu_mean_pct": 5.135652173913043,
+      "generator_cpu_sampled_peak_pct": 8.42,
+      "generator_ram_sampled_peak_mib": 35.35,
+      "cpu_quota_pct": 400,
+      "ram_quota_mib": 3072,
+      "near_cpu_quota_90pct": false,
+      "near_ram_quota_90pct": false
+    },
+    {
+      "group": "html-old-grades-50",
+      "generator_cpu_mean_pct": 8.01,
+      "generator_cpu_sampled_peak_pct": 11.58,
+      "generator_ram_sampled_peak_mib": 89.05,
+      "cpu_quota_pct": 400,
+      "ram_quota_mib": 3072,
+      "near_cpu_quota_90pct": false,
+      "near_ram_quota_90pct": false
+    },
+    {
+      "group": "html-new-grades-50",
+      "generator_cpu_mean_pct": 3.479,
+      "generator_cpu_sampled_peak_pct": 5.79,
+      "generator_ram_sampled_peak_mib": 36.08,
+      "cpu_quota_pct": 400,
+      "ram_quota_mib": 3072,
+      "near_cpu_quota_90pct": false,
+      "near_ram_quota_90pct": false
+    },
+    {
+      "group": "browser-old-list-50",
+      "generator_cpu_mean_pct": 117.3028,
+      "generator_cpu_sampled_peak_pct": 237.81,
+      "generator_ram_sampled_peak_mib": 1745.92,
+      "cpu_quota_pct": 400,
+      "ram_quota_mib": 3072,
+      "near_cpu_quota_90pct": false,
+      "near_ram_quota_90pct": false
+    },
+    {
+      "group": "browser-new-list-50",
+      "generator_cpu_mean_pct": 335.1404,
+      "generator_cpu_sampled_peak_pct": 409.55,
+      "generator_ram_sampled_peak_mib": 1702.912,
+      "cpu_quota_pct": 400,
+      "ram_quota_mib": 3072,
+      "near_cpu_quota_90pct": true,
+      "near_ram_quota_90pct": false
+    },
+    {
+      "group": "browser-old-course-50",
+      "generator_cpu_mean_pct": 132.17520000000002,
+      "generator_cpu_sampled_peak_pct": 365.46,
+      "generator_ram_sampled_peak_mib": 1388.544,
+      "cpu_quota_pct": 400,
+      "ram_quota_mib": 3072,
+      "near_cpu_quota_90pct": true,
+      "near_ram_quota_90pct": false
+    },
+    {
+      "group": "browser-new-course-50",
+      "generator_cpu_mean_pct": 315.7683333333333,
+      "generator_cpu_sampled_peak_pct": 416.94,
+      "generator_ram_sampled_peak_mib": 1617.92,
+      "cpu_quota_pct": 400,
+      "ram_quota_mib": 3072,
+      "near_cpu_quota_90pct": true,
+      "near_ram_quota_90pct": false
+    },
+    {
+      "group": "browser-old-assignment-50",
+      "generator_cpu_mean_pct": 152.77380952380952,
+      "generator_cpu_sampled_peak_pct": 376.42,
+      "generator_ram_sampled_peak_mib": 1379.328,
+      "cpu_quota_pct": 400,
+      "ram_quota_mib": 3072,
+      "near_cpu_quota_90pct": true,
+      "near_ram_quota_90pct": false
+    },
+    {
+      "group": "browser-new-assignment-50",
+      "generator_cpu_mean_pct": 247.4104,
+      "generator_cpu_sampled_peak_pct": 414.14,
+      "generator_ram_sampled_peak_mib": 1498.112,
+      "cpu_quota_pct": 400,
+      "ram_quota_mib": 3072,
+      "near_cpu_quota_90pct": true,
+      "near_ram_quota_90pct": false
+    },
+    {
+      "group": "browser-old-grades-50",
+      "generator_cpu_mean_pct": 129.17625,
+      "generator_cpu_sampled_peak_pct": 297.31,
+      "generator_ram_sampled_peak_mib": 1319.936,
+      "cpu_quota_pct": 400,
+      "ram_quota_mib": 3072,
+      "near_cpu_quota_90pct": false,
+      "near_ram_quota_90pct": false
+    },
+    {
+      "group": "browser-new-grades-50",
+      "generator_cpu_mean_pct": 333.2804,
+      "generator_cpu_sampled_peak_pct": 418.0,
+      "generator_ram_sampled_peak_mib": 1585.152,
+      "cpu_quota_pct": 400,
+      "ram_quota_mib": 3072,
+      "near_cpu_quota_90pct": true,
+      "near_ram_quota_90pct": false
+    }
+  ],
+  "all_16_groups_complete": true,
+  "limits": [
+    "Sampled CPU/RAM below quota does not rule out transient throttling, host contention or browser scheduling limits.",
+    "Shared8CPU host, sequential non-randomized order; no dedicated generator calibration or cgroup throttling trace.",
+    "Timeouts remain failures/censored latency; do not infer backend-only causality.",
+    "Reported requests/15s is nominal load-window throughput; browser drains in-flight attempts after15s."
+  ],
+  "browser_observed_windows": [
+    {
+      "run": "browser-new-assignment-50-1.summary.json",
+      "elapsed_seconds_including_drain": 16.002,
+      "completed_attempts_per_elapsed_second": 21.997250343707037,
+      "nominal_attempts_per15s_second": 23.466666666666665
+    },
+    {
+      "run": "browser-new-assignment-50-2.summary.json",
+      "elapsed_seconds_including_drain": 15.468,
+      "completed_attempts_per_elapsed_second": 23.467804499612104,
+      "nominal_attempts_per15s_second": 24.2
+    },
+    {
+      "run": "browser-new-assignment-50-3.summary.json",
+      "elapsed_seconds_including_drain": 16.812,
+      "completed_attempts_per_elapsed_second": 20.818463002617175,
+      "nominal_attempts_per15s_second": 23.333333333333332
+    },
+    {
+      "run": "browser-new-assignment-50-4.summary.json",
+      "elapsed_seconds_including_drain": 15.597,
+      "completed_attempts_per_elapsed_second": 22.440212861447716,
+      "nominal_attempts_per15s_second": 23.333333333333332
+    },
+    {
+      "run": "browser-new-assignment-50-5.summary.json",
+      "elapsed_seconds_including_drain": 15.62,
+      "completed_attempts_per_elapsed_second": 22.535211267605636,
+      "nominal_attempts_per15s_second": 23.466666666666665
+    },
+    {
+      "run": "browser-new-course-50-1.summary.json",
+      "elapsed_seconds_including_drain": 17.689,
+      "completed_attempts_per_elapsed_second": 15.659449375317994,
+      "nominal_attempts_per15s_second": 18.466666666666665
+    },
+    {
+      "run": "browser-new-course-50-2.summary.json",
+      "elapsed_seconds_including_drain": 17.851,
+      "completed_attempts_per_elapsed_second": 15.46131869363061,
+      "nominal_attempts_per15s_second": 18.4
+    },
+    {
+      "run": "browser-new-course-50-3.summary.json",
+      "elapsed_seconds_including_drain": 17.872,
+      "completed_attempts_per_elapsed_second": 15.834825425246196,
+      "nominal_attempts_per15s_second": 18.866666666666667
+    },
+    {
+      "run": "browser-new-course-50-4.summary.json",
+      "elapsed_seconds_including_drain": 17.937,
+      "completed_attempts_per_elapsed_second": 16.446451469030496,
+      "nominal_attempts_per15s_second": 19.666666666666668
+    },
+    {
+      "run": "browser-new-course-50-5.summary.json",
+      "elapsed_seconds_including_drain": 17.423,
+      "completed_attempts_per_elapsed_second": 16.81685128852666,
+      "nominal_attempts_per15s_second": 19.533333333333335
+    },
+    {
+      "run": "browser-new-grades-50-1.summary.json",
+      "elapsed_seconds_including_drain": 16.207,
+      "completed_attempts_per_elapsed_second": 14.12969704448695,
+      "nominal_attempts_per15s_second": 15.266666666666667
+    },
+    {
+      "run": "browser-new-grades-50-2.summary.json",
+      "elapsed_seconds_including_drain": 17.219,
+      "completed_attempts_per_elapsed_second": 13.183111678959289,
+      "nominal_attempts_per15s_second": 15.133333333333333
+    },
+    {
+      "run": "browser-new-grades-50-3.summary.json",
+      "elapsed_seconds_including_drain": 16.089,
+      "completed_attempts_per_elapsed_second": 14.295481384797068,
+      "nominal_attempts_per15s_second": 15.333333333333334
+    },
+    {
+      "run": "browser-new-grades-50-4.summary.json",
+      "elapsed_seconds_including_drain": 16.865,
+      "completed_attempts_per_elapsed_second": 12.866884079454493,
+      "nominal_attempts_per15s_second": 14.466666666666667
+    },
+    {
+      "run": "browser-new-grades-50-5.summary.json",
+      "elapsed_seconds_including_drain": 16.735,
+      "completed_attempts_per_elapsed_second": 13.624141021810576,
+      "nominal_attempts_per15s_second": 15.2
+    },
+    {
+      "run": "browser-new-list-50-1.summary.json",
+      "elapsed_seconds_including_drain": 16.496,
+      "completed_attempts_per_elapsed_second": 13.882153249272552,
+      "nominal_attempts_per15s_second": 15.266666666666667
+    },
+    {
+      "run": "browser-new-list-50-2.summary.json",
+      "elapsed_seconds_including_drain": 16.059,
+      "completed_attempts_per_elapsed_second": 13.699483155862755,
+      "nominal_attempts_per15s_second": 14.666666666666666
+    },
+    {
+      "run": "browser-new-list-50-3.summary.json",
+      "elapsed_seconds_including_drain": 16.425,
+      "completed_attempts_per_elapsed_second": 13.39421613394216,
+      "nominal_attempts_per15s_second": 14.666666666666666
+    },
+    {
+      "run": "browser-new-list-50-4.summary.json",
+      "elapsed_seconds_including_drain": 18.772,
+      "completed_attempts_per_elapsed_second": 14.756019603665035,
+      "nominal_attempts_per15s_second": 18.466666666666665
+    },
+    {
+      "run": "browser-new-list-50-5.summary.json",
+      "elapsed_seconds_including_drain": 16.01,
+      "completed_attempts_per_elapsed_second": 14.928169893816364,
+      "nominal_attempts_per15s_second": 15.933333333333334
+    },
+    {
+      "run": "browser-old-assignment-50-1.summary.json",
+      "elapsed_seconds_including_drain": 16.106,
+      "completed_attempts_per_elapsed_second": 3.1044331305103685,
+      "nominal_attempts_per15s_second": 3.3333333333333335
+    },
+    {
+      "run": "browser-old-assignment-50-2.summary.json",
+      "elapsed_seconds_including_drain": 16.076,
+      "completed_attempts_per_elapsed_second": 3.1102264244837023,
+      "nominal_attempts_per15s_second": 3.3333333333333335
+    },
+    {
+      "run": "browser-old-assignment-50-3.summary.json",
+      "elapsed_seconds_including_drain": 16.049,
+      "completed_attempts_per_elapsed_second": 3.1154589070970156,
+      "nominal_attempts_per15s_second": 3.3333333333333335
+    },
+    {
+      "run": "browser-old-assignment-50-4.summary.json",
+      "elapsed_seconds_including_drain": 16.13,
+      "completed_attempts_per_elapsed_second": 3.0998140111593306,
+      "nominal_attempts_per15s_second": 3.3333333333333335
+    },
+    {
+      "run": "browser-old-assignment-50-5.summary.json",
+      "elapsed_seconds_including_drain": 16.073,
+      "completed_attempts_per_elapsed_second": 3.1108069433210974,
+      "nominal_attempts_per15s_second": 3.3333333333333335
+    },
+    {
+      "run": "browser-old-course-50-1.summary.json",
+      "elapsed_seconds_including_drain": 16.074,
+      "completed_attempts_per_elapsed_second": 3.1106134129650362,
+      "nominal_attempts_per15s_second": 3.3333333333333335
+    },
+    {
+      "run": "browser-old-course-50-2.summary.json",
+      "elapsed_seconds_including_drain": 16.071,
+      "completed_attempts_per_elapsed_second": 3.1111940762864783,
+      "nominal_attempts_per15s_second": 3.3333333333333335
+    },
+    {
+      "run": "browser-old-course-50-3.summary.json",
+      "elapsed_seconds_including_drain": 16.031,
+      "completed_attempts_per_elapsed_second": 3.118957020772254,
+      "nominal_attempts_per15s_second": 3.3333333333333335
+    },
+    {
+      "run": "browser-old-course-50-4.summary.json",
+      "elapsed_seconds_including_drain": 16.065,
+      "completed_attempts_per_elapsed_second": 3.112356053532524,
+      "nominal_attempts_per15s_second": 3.3333333333333335
+    },
+    {
+      "run": "browser-old-course-50-5.summary.json",
+      "elapsed_seconds_including_drain": 16.06,
+      "completed_attempts_per_elapsed_second": 3.1133250311332508,
+      "nominal_attempts_per15s_second": 3.3333333333333335
+    },
+    {
+      "run": "browser-old-grades-50-1.summary.json",
+      "elapsed_seconds_including_drain": 16.07,
+      "completed_attempts_per_elapsed_second": 3.1113876789047916,
+      "nominal_attempts_per15s_second": 3.3333333333333335
+    },
+    {
+      "run": "browser-old-grades-50-2.summary.json",
+      "elapsed_seconds_including_drain": 16.039,
+      "completed_attempts_per_elapsed_second": 3.117401334247771,
+      "nominal_attempts_per15s_second": 3.3333333333333335
+    },
+    {
+      "run": "browser-old-grades-50-3.summary.json",
+      "elapsed_seconds_including_drain": 16.073,
+      "completed_attempts_per_elapsed_second": 3.1108069433210974,
+      "nominal_attempts_per15s_second": 3.3333333333333335
+    },
+    {
+      "run": "browser-old-grades-50-4.summary.json",
+      "elapsed_seconds_including_drain": 16.037,
+      "completed_attempts_per_elapsed_second": 3.11779011036977,
+      "nominal_attempts_per15s_second": 3.3333333333333335
+    },
+    {
+      "run": "browser-old-grades-50-5.summary.json",
+      "elapsed_seconds_including_drain": 16.099,
+      "completed_attempts_per_elapsed_second": 3.105782967886204,
+      "nominal_attempts_per15s_second": 3.3333333333333335
+    },
+    {
+      "run": "browser-old-list-50-1.summary.json",
+      "elapsed_seconds_including_drain": 17.71,
+      "completed_attempts_per_elapsed_second": 2.879728966685488,
+      "nominal_attempts_per15s_second": 3.4
+    },
+    {
+      "run": "browser-old-list-50-2.summary.json",
+      "elapsed_seconds_including_drain": 16.042,
+      "completed_attempts_per_elapsed_second": 3.1168183518264554,
+      "nominal_attempts_per15s_second": 3.3333333333333335
+    },
+    {
+      "run": "browser-old-list-50-3.summary.json",
+      "elapsed_seconds_including_drain": 16.032,
+      "completed_attempts_per_elapsed_second": 3.1187624750499,
+      "nominal_attempts_per15s_second": 3.3333333333333335
+    },
+    {
+      "run": "browser-old-list-50-4.summary.json",
+      "elapsed_seconds_including_drain": 16.048,
+      "completed_attempts_per_elapsed_second": 3.115653040877368,
+      "nominal_attempts_per15s_second": 3.3333333333333335
+    },
+    {
+      "run": "browser-old-list-50-5.summary.json",
+      "elapsed_seconds_including_drain": 16.049,
+      "completed_attempts_per_elapsed_second": 3.1154589070970156,
+      "nominal_attempts_per15s_second": 3.3333333333333335
+    }
+  ]
+}

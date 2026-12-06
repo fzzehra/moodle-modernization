@@ -158,3 +158,15 @@ Bu ek yalnız Aslı Ceren'in dört okuma senaryosundaki performans ölçümlerin
 160 koşunun verisi doğrulandı; bu sayı 160 başarılı ürün testi anlamına gelmez. n=5+5 tekrar p95'iyle 12 sansürsüz eşleşmede U=0, p exact=0,0079365, planlanan 16 testte Holm p=0,126984; düzeltilmiş anlamlılık yok. Dört hatalı browser 50 VU eşleşmesinde U/hızlanma oranı hesaplanmadı. Bu kayıt WBS-5 işlevsel karşılaştırma veya WBS-4 aktarım kabulü değildir.
 
 **05.12.2026 teslim güncelliği:** Ortak [WBS-6 §2](WBS-6-kalite-olcumu.md#2-performans-k8-k9-k10-aslı-ceren) dolduruldu. Yukarıdaki sonuçlar `9b99f11` içindir; birleştirilen `10d1b19` için performans kabulü bekliyor. Yeni koşu yapılmadı; güncel sürümün ayrı doğrulama/tekrar planı ayrıntılı rapordadır. 160 mevcut koşunun ham sayıları yeniden doğrulandı.
+
+## WBS-6 güncel 50 VU doğrulaması — Aslı Ceren (06.12.2026)
+
+Ölçülen uygulama faea29755b3b3abe007ba6a7543e6838c9a6131a, merge edilmemiş PR109. Tarihsel160 ve ilk c33aadd80 korunur; yeni taze80 koşu ayrı kanıttır.5VU pilot, K11/K12 ve gerçek aktarım kapsam dışıdır.
+
+| Kriter | Ölçülen sonuç | Karar/kanıt |
+| --- | --- | --- |
+| K8 | 50VU HTML/browser sekiz eşleşmede 4/8 geçti; ayrıntılı başarısızlıklar raporda | [Güncel rapor](WBS-6-performans-guncel-asli-ceren.md), [ham doğrulama](../ortam/testler/wbs6-current-latest/evidence/raw-verification.json); genel kabul açık |
+| K9 | 50VU HTML/browser sekiz eşleşmede 8/8 geçti; ayrıntılı başarısızlıklar raporda | [Güncel rapor](WBS-6-performans-guncel-asli-ceren.md), [ham doğrulama](../ortam/testler/wbs6-current-latest/evidence/raw-verification.json); genel kabul açık |
+| K10 | 50VU HTML/browser sekiz eşleşmede 2/8 geçti; ayrıntılı başarısızlıklar raporda | [Güncel rapor](WBS-6-performans-guncel-asli-ceren.md), [ham doğrulama](../ortam/testler/wbs6-current-latest/evidence/raw-verification.json); genel kabul açık |
+
+Son tarayıcı doğrulamasında üretici %400 CPU kotasına dayandı (örnek tepe %409,55–418,00). K8 aşımı gözlemdir; bağımsız sunucu kapasite kabulü açık, dört browser hedefi ayrı/kalibre üreticiyle tekrar gerektirir.

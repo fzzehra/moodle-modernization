@@ -1,0 +1,9 @@
+# Son revizyon için taze eşleştirilmiş80 koşu
+
+İlk80 resmi koşu c33aadd uygulama revizyonunda tamamlandı ve korunur. Son main'in GRD başlığı ve ortak CRS/ADV DI değişikliği nedeniyle faea297 uygulama imajı için tekrar gerekir. Başlangıçtaki eski kontrolleri yeniden kullanma planı, gerçek UTC kayıtlarda son pilotla yaklaşık11saat ara olduğu görülünce sonuçlara bakmadan iptal edildi; eski plan yerel özel arşivde korunur. Kaynak kotaları aynı olsa da tarihler arasındaki host yükü varsayılmaz.
+
+Bu dizinde taze eski+son-revizyon yeni çift ölçülür:4senaryo,2katman,2sistem,beşer15sn=80resmi koşu;16warmup ve ayrı16adet5VU/3sn pilot. Önceden bu dizinde geçen8 yeni-sistem pilotu korunur; eski pilotlar tamamlanır. Hiçbir eski raw veri üzerine yazılmaz. Tarihsel160 koşu ve ilk c33aadd80 koşu ayrı tarihsel/sabit-revizyon kanıtıdır; esas güncel tablo bu yeni80çifttir.
+
+Application commit faea29755b3b3abe007ba6a7543e6838c9a6131a, PR109 merge edilmemiştir. Sonraki mainf790d60 yalnız kullanılmayan course_completions migration adımı/belgeleri ekledi;4 okuma senaryosunun kodu değişmedi. Migration CLI ve gerçek import çalıştırılmaz. Kullanıcılar15,dersler3,ödevler4,içerikli teslimler10,notlar5; dosya alan farkları açık envanterdedir.
+
+Generator4CPU/3GiB/1GiBshm; app4CPU/2GiB,DB2CPU/1GiB; seed/cleanup kapalı.10sn ısınma,5sn ara,1sn think;5VU sadece işlevsel pilot. ClamAV gerçek PONG+INSTREAM+EICAR doğrulamasından sonra ölçüm runtime'ında durdurulur. HTML/browser ayrı. Browser yeniGRD course-label içindeki SENG101 ve kişisel notu birlikte bekler; HTML kabuğu veri-hazır süresi değildir. Sabit eski-sonra-yeni sıra ve tekhost sınırlılığı raporlanır. Hata/zaman aşımı içeren browser süreleri sansürlüdür; göreli hızlanma çıkarılmaz. K8/K9/K10 başarısızlıkları gizlenmez;5VU formal performans kabulü yoktur.

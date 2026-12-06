@@ -1,0 +1,58 @@
+{
+  "application_commit": "faea29755b3b3abe007ba6a7543e6838c9a6131a",
+  "application_pr": 109,
+  "application_pr_merged": false,
+  "base_main": "011f1f60e28df7fd1b4abbd984d68996565d4c24",
+  "mode": "Release image, Development environment; production PLAN gate retained",
+  "containers": {
+    "wbs6-old": {
+      "image_id": "sha256:1db7b6ed013fcb5268095b5e28c410ba9117d38d9b6a324c100c48fcbe69745e",
+      "cpus": 4.0,
+      "memory_bytes": 2147483648
+    },
+    "wbs6-old-db": {
+      "image_id": "sha256:0d938e975177bef9f1f61f3f9dbcf2e0aa0a139568f66d3415ed8892eb97f6ac",
+      "cpus": 2.0,
+      "memory_bytes": 1073741824
+    },
+    "wbs6-new": {
+      "image_id": "sha256:50359c1d783bcd10dc76ca46e01a1622feaf138469ba50393e4a64384b8a1ad4",
+      "cpus": 4.0,
+      "memory_bytes": 2147483648
+    },
+    "wbs6-new-db": {
+      "image_id": "sha256:0d938e975177bef9f1f61f3f9dbcf2e0aa0a139568f66d3415ed8892eb97f6ac",
+      "cpus": 2.0,
+      "memory_bytes": 1073741824
+    }
+  },
+  "generator": {
+    "cpus": 4,
+    "memory_bytes": 3221225472,
+    "shm_bytes": 1073741824,
+    "reason": "Fresh old/new pair uses4CPU instead of historical2CPU; historical160 is reference only.",
+    "image": "mcr.microsoft.com/playwright:v1.56.1-noble",
+    "image_id": "sha256:f1e7e01021efd65dd1a2c56064be399f3e4de00fd021ac561325f2bfbb2b837a"
+  },
+  "host_cpus": 8,
+  "host_memory_bytes": 8222576640,
+  "seed_enabled": false,
+  "cleanup_enabled": false,
+  "local_ui_tests_stopped": true,
+  "old_control_strategy": "Fresh80 matched old/new suite; initial controls not reused due11.35hour gap",
+  "preceding_control_first_utc": "2026-12-05T20:52:49.347839+00:00",
+  "latest_pilot_utc": "2026-12-06T08:13:44.843941+00:00",
+  "application_freeze_commit": "faea29755b3b3abe007ba6a7543e6838c9a6131a",
+  "subsequent_main": "f790d60, migration-step only; no measured read-path changes",
+  "k6": "k6 v2.4.0 (commit/dd9395906d, go1.26.11, linux/amd64)",
+  "formal_freeze_utc": "2026-12-06T08:20:19.043166+00:00",
+  "scanner_readiness": {
+    "tcp_ping": "PONG",
+    "instream": "stream: OK",
+    "eicar_test_passed": true,
+    "test_memory_bytes": 2147483648,
+    "stopped_during_measurement": true,
+    "oom1GiB_resolved_outside_load": true,
+    "version": "ClamAV 1.5.5/28203/Sun Dec  6 06:28:47 2026"
+  }
+}

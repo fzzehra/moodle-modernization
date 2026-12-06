@@ -1,14 +1,16 @@
 @page "/courses/{CourseId:int}/assignments"
 @using Moodle.Web.Assignments
 @inject AsgClient Api
-<h1>Ders ödevleri</h1>
-<p><a href="@($"/courses/{CourseId}")">Derse dön</a> · <a href="@($"/courses/{CourseId}/assignments/new")">Ödev oluştur</a></p>
-@if(error is not null) { <p role="alert">@error</p> }
-else if(items is null) { <p>Yükleniyor…</p> }
+<section class="asg-page" aria-labelledby="asg-page-title">
+<h1 id="asg-page-title">Ders ödevleri</h1>
+<nav class="crs-breadcrumb" aria-label="Ödev gezinmesi"><a href="@($"/courses/{CourseId}")">Derse dön</a> · <a href="@($"/courses/{CourseId}/assignments/new")">Ödev oluştur</a></nav>
+@if(error is not null) { <p class="crs-notice crs-error" role="alert">@error</p> }
+else if(items is null) { <p role="status">Yükleniyor…</p> }
 else {
-    <ul>@foreach(var item in items) { <li><a href="@($"/assignments/{item.Id}")">@item.Title</a> <span>Bölüm: @item.SectionId</span></li> }</ul>
-    @if(items.Length==0) { <p>Bu derste ödev yok.</p> }
+    <ul class="asg-assignment-list">@foreach(var item in items) { <li><a href="@($"/assignments/{item.Id}")">@item.Title</a> <span class="crs-secondary">Bölüm kimliği: @item.SectionId</span></li> }</ul>
+    @if(items.Length==0) { <p class="crs-notice" role="status">Bu derste ödev yok.</p> }
 }
+</section>
 @code {
     [Parameter] public int CourseId {get;set;}
     private AssignmentData[]? items;private string? error;

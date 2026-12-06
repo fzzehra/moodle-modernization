@@ -1,27 +1,32 @@
 @page "/assignments/{Id:int}/submissions"
 @using Moodle.Web.Assignments
 @inject AsgClient Api
-<h1>Teslim listesi</h1>
-<p><a href="@($"/assignments/{Id}")">Ödeve dön</a></p>
-<form method="get">
+<section class="asg-page" aria-labelledby="asg-page-title">
+<h1 id="asg-page-title">Teslim listesi</h1>
+<nav class="crs-breadcrumb" aria-label="Teslim gezinmesi"><a href="@($"/assignments/{Id}")">Ödeve dön</a></nav>
+<form class="crs-toolbar" method="get">
     <label>Durum <select name="status"><option value="" selected="@(string.IsNullOrEmpty(Status))">Tümü</option><option value="draft" selected="@(Status == "draft")">Taslak</option><option value="submitted" selected="@(Status == "submitted")">Gönderildi</option><option value="notSubmitted" selected="@(Status == "notSubmitted")">Teslim edilmedi</option></select></label>
-    <button type="submit">Filtrele</button>
+    <button class="crs-primary" type="submit">Filtrele</button>
 </form>
-@if (error is not null) { <p role="alert">@error</p> }
-else if (data is null) { <p>Yükleniyor…</p> }
+@if (error is not null) { <p class="crs-notice crs-error" role="alert">@error</p> }
+else if (data is null) { <p role="status">Yükleniyor…</p> }
 else if (data.Items.Length == 0) { <p>Bu görünümde öğrenci bulunamadı.</p> }
 else
 {
+    <div class="crs-table-wrap asg-table-region" role="region" aria-label="Teslim tablosu" tabindex="0">
     <table>
-        <thead><tr><th>Öğrenci kimliği</th><th>Durum</th><th>Gönderme (UTC)</th><th>Gecikme</th><th>Dosya sayısı</th><th>Teslim</th></tr></thead>
+        <caption>Öğrenci teslimleri</caption>
+        <thead><tr><th scope="col">Öğrenci kimliği</th><th scope="col">Durum</th><th scope="col">Gönderme (UTC)</th><th scope="col">Gecikme</th><th scope="col">Dosya sayısı</th><th scope="col">Teslim</th></tr></thead>
         <tbody>@foreach (var row in data.Items)
         {
             <tr><td>@row.LearnerId</td><td>@Labels.Status(row.Status)</td><td>@row.SubmittedAt?.ToString("u")</td><td>@(row.IsLate ? "Geç" : "—")</td>
-            <td>@row.FileCount</td><td>@if (row.SubmissionId is int sid) { <a href="@($"/assignments/{Id}/submissions/{sid}")">Aç</a> }</td></tr>
+            <td>@row.FileCount</td><td>@if (row.SubmissionId is int sid) { <a href="@($"/assignments/{Id}/submissions/{sid}")" aria-label="@($"{row.LearnerId} öğrencisinin teslimini aç")">Aç</a> }</td></tr>
         }</tbody>
     </table>
+    </div>
     @if (data.NextCursor is int next) { <a href="@($"/assignments/{Id}/submissions?cursor={next}&status={Uri.EscapeDataString(Status ?? "")}")">Sonraki sayfa</a> }
 }
+</section>
 @code {
     [Parameter] public int Id { get; set; }
     [SupplyParameterFromQuery] public string? Status { get; set; }

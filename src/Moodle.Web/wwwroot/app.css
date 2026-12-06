@@ -56,3 +56,36 @@ a { color:var(--accent); }
   .crs-details dd { margin-bottom:.5rem; }
   .crs-toolbar select { width:100%; }
 }
+
+/* ASG screens: existing shell, colors and CRS controls; no workflow changes. */
+.asg-page { min-width:0; }
+.asg-page h1 { margin-top:0; }
+.asg-page h2 { font-size:1.2rem; }
+.asg-page a,.asg-page li { overflow-wrap:anywhere; }
+.asg-page .crs-breadcrumb { margin-bottom:1.25rem; }
+.asg-page .crs-actions { flex-wrap:wrap; }
+.asg-assignment-list { list-style:none; padding:0; display:grid; gap:.75rem; }
+.asg-assignment-list li { padding:1rem 1.25rem; background:var(--card); border:1px solid var(--line); border-radius:.5rem; }
+.asg-assignment-list li>a { font-weight:600; }
+.asg-form p { margin:0 0 1rem; }
+.asg-form label { line-height:1.6; }
+.asg-form input:not([type=checkbox]):not([type=hidden]),.asg-form textarea { display:block; width:100%; max-width:100%; padding:.6rem .7rem; border:1px solid var(--line); border-radius:.375rem; background:var(--bg); color:var(--fg); font:inherit; }
+.asg-form input[type=checkbox] { width:1.15rem; height:1.15rem; margin-inline-end:.35rem; vertical-align:middle; }
+.asg-form textarea { min-height:10rem; resize:vertical; }
+.asg-form button { min-height:2.75rem; white-space:normal; }
+.asg-form .validation-message,.asg-form .validation-errors { overflow-wrap:anywhere; }
+.asg-content { white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; }
+.asg-upload { padding-block:1rem; border-block:1px solid var(--line); margin-bottom:1rem; min-width:0; }
+.asg-upload h2 { margin-top:0; }
+.asg-table-region { margin-block:1rem; }
+.asg-page .crs-details { overflow-wrap:anywhere; }
+@media (max-width:640px) {
+  .asg-page .crs-actions>* { max-width:100%; }
+  .asg-form { padding:1rem; }
+  .asg-page .crs-toolbar { align-items:stretch; flex-direction:column; }
+  .asg-page .crs-toolbar label,.asg-page .crs-toolbar button { width:100%; }
+}
+
+/* Keep the shared navigation within the viewport on ASG routes only. */
+.app-shell:has(.asg-page) .app-nav { flex-wrap:wrap; min-width:0; }
+.app-shell:has(.asg-page) .app-user { overflow-wrap:anywhere; }

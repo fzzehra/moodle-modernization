@@ -36,14 +36,18 @@ Her bölüm aşağıdaki alt başlıkları kullanır:
 
 ADV veri modeli, beş ortak arayüz ve sahte gerçeklemeleri; ADV-FR-01, 02, 03, 06; ADV-BR-01–04; "tamamlanan dersler" tablosu ve `course_completions` aktarım adımı; CRS `EnrolledBy`/`EnrolledAt` ve `ICourseEnrolmentCommand`; ön şart tanımlama ve öğrenci kayıt talebi sayfaları.
 
-**Durum (06.12.2026).** CRS `EnrolledBy`/`EnrolledAt` geliştirmesi yapıldı. K1–K7 kararlarıyla uyumlu ADV iskeleti de hazır ([ADV ortak sözleşmeleri](ADV-Ortak-Sozlesmeler-v3.md) §3, §6, §8); ayrıntı §1.7'de. İskelet şunları içerir: beş varlık, enum'lar, DTO'lar, beş arayüz, yalnızca geliştirme/test sahteleri, `AdvDbContext`, `InitialAdv` migration'ı ve K1 kilit yardımcısı. Gerçek servisler (`ICourseEnrolmentCommand` CRS gerçeklemesi dahil), API ve sayfalar bu iskelet çalışmasına dahil değildi. Ders tamamlama aktarım adımının güncel durumu §1.8'de.
+**Durum (06.12.2026).** CRS `EnrolledBy`/`EnrolledAt` geliştirmesi yapıldı. K1–K7 kararlarıyla uyumlu ADV iskeleti de hazır ([ADV ortak sözleşmeleri](ADV-Ortak-Sozlesmeler-v3.md) §3, §6, §8); ayrıntı §1.7'de. İskelet şunları içerir: beş varlık, enum'lar, DTO'lar, beş arayüz, yalnızca geliştirme/test sahteleri, `AdvDbContext`, `InitialAdv` migration'ı ve K1 kilit yardımcısı. Gerçek CRS `ICourseEnrolmentCommand` ve K1 protokolü yapıldı (§1.8). ADV 1 gerçek servisleri (`IPrerequisiteQuery`, `ICapacityQuery`, `IEnrolmentRequestService`, `IAdvisorAssignmentQuery`) de yapıldı (§1.9). `course_completions` aktarım adımı geliştirildi ve PostgreSQL entegrasyon testi hazır; CLI entegrasyonu ve gerçek Moodle verisiyle uçtan uca doğrulama bekliyor (§1.10). Henüz yapılmayanlar: ADV API'si ve sayfaları, ön şart ve kontenjan yönetimi (ADV-FR-01, `adv.prerequisite.manage`, `adv.capacity.manage`) ve tamamlanan dersin öğretmen/yönetici tarafından işaretlenmesi.
 
 ### 1.1 Kapsam ve gereksinimler
 
 | Kimlik | Sınıf | Öncelik | Bu bölümdeki durum |
 | --- | --- | --- | --- |
-| ADV-BR-01 | K | M | **Kısmen.** CRS tarafı yapıldı: kayıt satırında kaydı yapan ve kayıt zamanı tutuluyor. ADV kayıt talebindeki karar bilgisi (karar veren, zaman, gerekçe) yok. ADV-BR-01 karşılanmış sayılmaz. |
-| ADV-FR-01, 02, 03, 06; ADV-BR-02–04 | Y/K | — | Başlanmadı (ekip kararı bekliyor). |
+| ADV-BR-01 | K | M | **Kısmen.** CRS tarafı yapıldı: kayıt satırında kaydı yapan ve kayıt zamanı tutuluyor. Otomatik onayda talep, karar zamanıyla `AutoApproved` olarak kaydedilir (§1.9). Danışman kararının bilgisi (karar veren, gerekçe) ADV 2'dedir. ADV-BR-01 karşılanmış sayılmaz. |
+| ADV-FR-01 | Y | — | Başlanmadı: ön şart tanımlama servisi, API'si ve sayfası yok. |
+| ADV-FR-02, 03, 06 | Y/K | — | **Kısmen.** Servisler ve PostgreSQL testleri hazır (§1.8, §1.9). API ve sayfa yok. |
+| ADV-BR-02 | K | — | **Kısmen.** CRS kaydı benzersiz. Aynı derste ikinci bekleyen talep `409 adv_request_pending` ile reddediliyor, eşzamanlı gönderimde de (§1.9). |
+| ADV-BR-03 | K | — | **Kısmen.** Kontenjan kontrolü K1 kilidi altında (§1.8, §1.9). Kontenjan yönetimi (`adv.capacity.manage`) ve API yok. |
+| ADV-BR-04 | K | — | **Kısmen.** Talebi yalnız sahibi, atanmış danışmanı ve site yöneticisi görüyor (§1.9). `adv.request.create` kuralı ekip kararı bekliyor. `adv.prerequisite.manage` ve `adv.capacity.manage` uçları yok. Danışman kararı yetkisi ADV 2'dedir. |
 
 Ekip kararı (§0, ADV-BR-01): CRS kayıt tablosuna `EnrolledBy` ve `EnrolledAt` eklenir. Aktarımda bu alanlar `user_enrolments.modifierid` ve `timecreated` ile doldurulur, eski kayıtlarda boş olabilir. Mevcut elle kayıt ucunun da bu alanları doldurması Sinem'in önerisidir (U-10) ve ekip cevabı bekliyor.
 
@@ -133,7 +137,26 @@ Bağımsız WBS-5 karşılaştırması yapılmadı. Aktarılmış veriyle doğru
 
 **YZ kaydı:** Model ve sürüm: Claude Code (Claude Opus 5.5). Kullanılan adımlar: güncel main ile farkın incelenmesi, onaylı fast-forward ve DI çakışmasının K6 korunarak çözümü, hedef dilde kod üretme, PostgreSQL eşzamanlılık testleri, belge güncelleme. İnsan kararları: fast-forward ve `stash apply` sırası kullanıcı onayıyla yapıldı; `StartsAt` konusu ekip kararına bırakıldı. İnsan incelemesi: henüz yapılmadı. Harcanan süre: ölçülmedi.
 
-### 1.8 Ders tamamlama verisinin aktarımı (Sinem)
+### 1.9 ADV 1 gerçek servisleri (06.12.2026)
+
+**Kapsam:** `IPrerequisiteQuery`, `ICapacityQuery`, `IEnrolmentRequestService` ve `IAdvisorAssignmentQuery` için gerçek servisler. Arayüzler değişmedi. API, sayfalar, ön şart/kontenjan yönetimi ve U-8 bu adımda yok; `course_completions` aktarımı ayrı çalışmadır (§1.10).
+
+| Servis | Dosya | Davranış |
+| --- | --- | --- |
+| `IPrerequisiteQuery` | `src/Moodle.Infrastructure/Advising/AdvPrerequisiteQuery.cs` | Doğrudan kurallar `CompletedCourse` kayıtlarına karşı değerlendirilir; bilinmeyen ders `CourseNotFound`; toplu sürüm her benzersiz ders için sonuç döner (PLAN, K7) |
+| `ICapacityQuery` | `AdvCapacityQuery.cs` | Sınır ADV'den (satır yoksa sınırsız), K2 sayımı CRS'den; bilinmeyen ders sonuçta yok; kilitsiz anlık görüntü |
+| `IAdvisorAssignmentQuery` | `AdvAdvisorAssignmentQuery.cs` | Öğrencinin etkin ADV ataması (K4; PLAN ve ADV 2) |
+| `IEnrolmentRequestService` | `AdvEnrolmentRequestService.cs` | §5.5 kontrol sırası; danışman onayı ders bazlı (K5) → Pending; aksi halde Pending commit edilir, K1 kapısı altında komut ve talep güncellemesi (§6); yarım kalan otomatik onay tamamlanır; talep kilit beklenirken eşzamanlı bir gönderimle tamamlanmışsa kilit altında yeniden okunur ve hatasız döner; başarısız komutta engelleyici satır kalmaz; talep sahibi, atanmış danışman ve site yöneticisi okuyabilir |
+
+DI: üretimde gerçek servisler, geliştirme sahteleri açıkken sahteler. PLAN'ın üç kaydı artık üretimde gerçek ADV servislerine çözülür; `PlanAdvFakesConfigurationTests` buna göre güncellendi. `IAdvisorDecisionService` (ADV 2) hâlâ yalnızca sahtedir.
+
+**Testler (06.12.2026, `011f1f6` tabanı ve commit edilmemiş değişiklikler):** `AdvServicesPostgresTests` 11/11. Kapsam: ön şart değerlendirmesi (tekli/toplu, bilinmeyen ders, geçersiz kullanıcı), K2 sayımı, danışman ataması, 401/404 (gizli ders dahil), 422 mesajında ders adı, yumuşak uyarılı otomatik onay ve `EnrolledBy`, K5 Pending ve eşzamanlı çift gönderim, çakışan kayıt ve dolu ders, 8 eşzamanlı otomatik onayda tam 2 kayıt ve artık Pending satırı kalmaması, yarım kalan onay, kilit beklenirken eşzamanlı tamamlanan otomatik onay (düzeltmeden önce başarısızdı), başarısız komut, K4 görünürlük. Tam paketler (son düzeltmeden önce): birim 643/643; entegrasyon 569 başarılı, 0 başarısız, 1 atlanan (ClamAV, `CLAMAV_TEST_HOST` yok).
+
+**Ekip kararı gerektiren konular:** (1) K4 `adv.request.create`: sözleşme §5.5'teki kontrol sırasında 403 yok; servis oturumu olan her kullanıcının kendi adına talep vermesine izin verir. "Öğrenci" sistemde nasıl tanımlanacak (ör. etkin danışman ataması şartı)? (2) Zehra'nın ihtiyaç duyabileceği "danışmanın öğrencilerini listele" gibi `IAdvisorAssignmentQuery` genişletmeleri ve bu arayüzün 6. ortak arayüz olup olmayacağı (WBS-4 §3) ekip kararıdır; arayüz değiştirilmedi.
+
+**YZ kaydı:** Model ve sürüm: Claude Code (Claude Opus 5.5). Kullanılan adımlar: sözleşme ve görev dağılımının incelenmesi, hedef dilde kod üretme, PostgreSQL eşzamanlılık testleri, belge güncelleme. İnsan kararları: kapsam ADV 1 servisleriyle sınırlandı (U-8, aktarım, `StartsAt` hariç). İnsan incelemesi: henüz yapılmadı. Harcanan süre: ölçülmedi.
+
+### 1.10 Ders tamamlama verisinin aktarımı (Sinem)
 
 `CourseCompletionsStep`, WBS-4 aktarım sözleşmesine göre `m_course_completions` kayıtlarını `adv_completed_courses` tablosuna taşır. [ADV ortak sözleşmeleri §7](ADV-Ortak-Sozlesmeler-v3.md#7-aktarım-eşlemesi-wbs-4)
 

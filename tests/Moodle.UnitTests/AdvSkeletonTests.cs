@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Moodle.Application.Abstractions;
 using Moodle.Application.Advising;
@@ -404,11 +405,14 @@ public sealed class AdvSkeletonTests
     [Fact]
     public void Adv_fakes_resolve_only_with_development_fakes()
     {
-        using (var production = new ServiceCollection().AddInfrastructure().BuildServiceProvider())
+        // Program.cs MoodleDbContext'i ayrıca kaydeder; gerçek AUTH kimliği (talep servisinin bağımlılığı) ona dayanır. Bağlantı açılmaz.
+        using (var production = new ServiceCollection().AddInfrastructure()
+                   .AddDbContext<Moodle.Infrastructure.Persistence.MoodleDbContext>(o => o.UseNpgsql("Host=unused;Database=unused"))
+                   .BuildServiceProvider())
         using (var scope = production.CreateScope())
         {
             Assert.IsType<Moodle.Infrastructure.Courses.CrsCourseEnrolmentCommand>(scope.ServiceProvider.GetRequiredService<ICourseEnrolmentCommand>());
-            Assert.Throws<InvalidOperationException>(() => scope.ServiceProvider.GetRequiredService<IEnrolmentRequestService>());
+            Assert.IsType<Moodle.Infrastructure.Advising.AdvEnrolmentRequestService>(scope.ServiceProvider.GetRequiredService<IEnrolmentRequestService>());
             Assert.Throws<InvalidOperationException>(() => scope.ServiceProvider.GetRequiredService<IAdvisorDecisionService>());
         }
 

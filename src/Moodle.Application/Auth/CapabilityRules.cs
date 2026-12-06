@@ -13,18 +13,21 @@ public static class CapabilityRules
     /// <summary>PLAN-FR-05: başka bir öğrencinin planını görüntüleme (danışman ataması dışında, ör. yönetici).</summary>
     public const string PlanViewAll = "plan.viewall";
 
-    // ADV K4 (WBS-4–7 ekip kararı, 05.12.2026): isimler Sinem'in ADV 1 önerisiyle birebir. "Danışman" bir
-    // ders-bağlamı rolü değil, öğrenci-danışman ataması (ADV'nin kendi verisi, henüz yok); bu yüzden
-    // adv.request.create/decide tek başına Evaluate(capability, systemRoles, courseRole) ile
-    // değerlendirilemez — PlanAuthorization'ın bugün ADV verisi gelene kadar yaptığı gibi, çağıran taraf
-    // bu iki yeteneği sistem rolü kontrolünden SONRA ayrıca ADV'nin öğrenci-danışman atama verisiyle
-    // (ör. gerçek AdvisorAssignment / bugünkü IAdvisorAssignmentQuery) birleştirmelidir. Yalnızca
-    // adv.prerequisite.manage/adv.capacity.manage aşağıda tam değerlendirilir (ders bağlamından bağımsız,
-    // yönetici/öğretmen yetkisi yeterli).
+    // ADV K4 (WBS-4–7 ekip kararı; 05.12.2026 ilk tur, 06.12.2026 ikinci tur netleşti): isimler Sinem'in
+    // ADV 1 önerisiyle birebir. "Danışman" bir ders-bağlamı rolü değil, öğrenci-danışman ataması (ADV'nin
+    // kendi verisi); bu yüzden adv.request.decide'ın "atanmış danışman" kısmı tek başına
+    // Evaluate(capability, systemRoles, courseRole) ile değerlendirilemez — Zehra'nın ADV 2 servisi bu
+    // yeteneği sistem rolü kontrolünden SONRA ayrıca ADV'nin öğrenci-danışman atama verisiyle birleştirir
+    // (PlanAuthorization'ın bugün yaptığı gibi). adv.request.create ise courseRole'ün zaten taşıdığı
+    // "bu derste kayıtlı mı" bilgisiyle tam değerlendirilebilir: talep, hedef derste HENÜZ hiçbir rolü
+    // olmayan (bu yüzden courseRole=null) ve kendi başına zaten doğrudan kayıt yetkisi olmayan (yönetici
+    // değil) herkese açıktır.
     public const string AdvRequestCreate = "adv.request.create";
     public const string AdvRequestDecide = "adv.request.decide";
     public const string AdvPrerequisiteManage = "adv.prerequisite.manage";
     public const string AdvCapacityManage = "adv.capacity.manage";
+    /// <summary>Ders tamamlama kaydı (course_completions) yönetimi; danışman onayından ayrı yetenek.</summary>
+    public const string AdvCompletionManage = "adv.completion.manage";
 
     public const string SiteAdmin = "SiteAdmin";
     public const string Manager = "Manager";
@@ -46,7 +49,7 @@ public static class CapabilityRules
         "grade.edit", "grade.view", "grade.viewall",
         "mod/assign:view", "mod/assign:submit", "mod/assign:grade", "mod/assign:addinstance", "moodle/course:manageactivities",
         PlanViewAll,
-        AdvRequestCreate, AdvRequestDecide, AdvPrerequisiteManage, AdvCapacityManage,
+        AdvRequestCreate, AdvRequestDecide, AdvPrerequisiteManage, AdvCapacityManage, AdvCompletionManage,
     ];
 
     /// <param name="capability">Yetenek adı (ör. <c>course.update</c>, <c>course.role.assign:Teacher</c>).</param>
@@ -113,11 +116,19 @@ public static class CapabilityRules
             // yöneticisine açıktır; danışman erişimi PlanAuthorization'da ayrıca (ADV verisiyle) denetlenir.
             PlanViewAll => isSiteManager,
 
-            // ADV K4: ön şart/kontenjan tanımlama ders bağlamından bağımsız, öğretmen veya yönetici işi
-            // (Moodle'da da bu tür ayarlar düzenleme yetkisiyle sınırlı değil). adv.request.create/decide
-            // burada KASITLI olarak yok — yukarıdaki yorum ve bilinmeyen-yetenek varsayılanı geçerli: çağıran
-            // taraf ADV'nin öğrenci-danışman atama verisiyle ayrıca karar vermeli.
-            AdvPrerequisiteManage or AdvCapacityManage => isSiteManager || isAnyTeacher,
+            // ADV K4: ön şart/kontenjan/tamamlama tanımlama ders bağlamından bağımsız, öğretmen veya
+            // yönetici işi (Moodle'da da bu tür ayarlar düzenleme yetkisiyle sınırlı değil). Ders
+            // tamamlama kaydı ayrı yetenek (adv.completion.manage), danışman onayıyla karıştırılmaz.
+            AdvPrerequisiteManage or AdvCapacityManage or AdvCompletionManage => isSiteManager || isAnyTeacher,
+
+            // ADV K4 (06.12.2026 kararı): hedef derste zaten bir rolü olan (öğrenci, öğretmen...) veya
+            // zaten doğrudan kayıt yetkisi olan (enrolment.create) biri yeni bir kayıt TALEBİ oluşturamaz;
+            // ilki anlamsız (zaten kayıtlı), ikincisi gereksiz (zaten doğrudan kaydedebilir).
+            AdvRequestCreate => !isSiteManager && courseRole is null,
+
+            // ADV K4: danışman ataması burada değerlendirilemez (yukarı bkz.); yalnızca yönetici-fallback
+            // kısmı burada karşılanır. Zehra'nın ADV 2 servisi atanmış danışmanı ayrıca OR'lar.
+            AdvRequestDecide => isSiteManager,
 
             // Bilinmeyen yetenek: güvenli taraf, yalnızca yönetici (AUTH-NFR-02: yetkisiz erişim reddedilir).
             _ => isSiteManager,

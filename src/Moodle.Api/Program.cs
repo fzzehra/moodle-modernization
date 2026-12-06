@@ -61,6 +61,7 @@ app.MapCrsEndpoints();
 app.MapGrdEndpoints();
 app.MapAuthEndpoints();
 app.MapFileEndpoints();
+app.MapFileTrashEndpoints();
 app.MapDraftEndpoints();
 app.MapPlanEndpoints();
 app.MapGet("/api/v1/antiforgery", (HttpContext context, Microsoft.AspNetCore.Antiforgery.IAntiforgery csrf) => Results.Ok(new { token = csrf.GetAndStoreTokens(context).RequestToken }));

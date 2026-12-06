@@ -1,0 +1,389 @@
+using System.Diagnostics;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Moodle.Application.DataMigration;
+using Moodle.Application.Files;
+using Moodle.Domain.Courses;
+using Moodle.Infrastructure.Auth;
+using Moodle.Infrastructure.Courses;
+using Moodle.Infrastructure.DataMigration;
+using Moodle.Infrastructure.DataMigration.Asg;
+using Moodle.Infrastructure.Files;
+using Moodle.Infrastructure.Grading;
+using Moodle.Infrastructure.Persistence;
+using Npgsql;
+using NpgsqlTypes;
+using Testcontainers.PostgreSql;
+
+namespace Moodle.IntegrationTests;
+
+public sealed class AsgMigrationDatabase : IAsyncLifetime
+{
+    internal readonly PostgreSqlContainer Pg=new PostgreSqlBuilder("postgres:17").Build();
+    public Task InitializeAsync()=>Pg.StartAsync();
+    public Task DisposeAsync()=>Pg.DisposeAsync().AsTask();
+    internal async Task<string> DatabaseAsync()
+    {
+        var name="migration_"+Guid.NewGuid().ToString("N");
+        await using var admin=new NpgsqlConnection(Pg.GetConnectionString());await admin.OpenAsync();
+        await using var create=new NpgsqlCommand($"CREATE DATABASE {name}",admin);await create.ExecuteNonQueryAsync();
+        return new NpgsqlConnectionStringBuilder(Pg.GetConnectionString()){Database=name}.ConnectionString;
+    }
+}
+
+public sealed class AsgMigrationTests(AsgMigrationDatabase database) : IClassFixture<AsgMigrationDatabase>
+{
+    private static readonly string FixtureRoot=Path.Combine(AppContext.BaseDirectory,"MigrationFixtures");
+    private static readonly JsonArray Cases=JsonNode.Parse(File.ReadAllText(Path.Combine(FixtureRoot,"fixtures.json")))!["cases"]!.AsArray();
+    private static readonly JsonSerializerOptions EvidenceOptions=new(){WriteIndented=true};
+    private static readonly string[] Tables=["Assignments","SubmissionRules","Submissions","grd_assignment_grades","grd_categories","grd_items","grd_grades","file_blob","file_entry"];
+    public static TheoryData<string> Cases19()
+    {
+        var result=new TheoryData<string>();foreach(var item in Cases)result.Add(item!["id"]!.GetValue<string>());return result;
+    }
+    private static JsonObject Case(string id)=>Cases.Single(c=>c!["id"]!.GetValue<string>()==id)!.DeepClone().AsObject();
+
+    [Theory]
+    [MemberData(nameof(Cases19))]
+    public async Task Real_Postgres_and_store_exercise_all_19_prepared_cases(string id)
+    {
+        await using var lab=await LabAsync(Case(id));
+        var before=await lab.SourceSnapshotAsync();
+        var step=lab.Step();
+        var dry=await step.RunAsync(lab.Context(true),default);
+        Assert.Equal(0,await lab.CountAsync("Assignments"));
+        Assert.Equal(0,await lab.JournalCountAsync());
+        var blocked=id is "F07" or "F08" or "F11" or "F12" or "F13" or "F14" or "F15" or "F16" or "F17";
+        if(blocked)
+        {
+            Assert.True(dry.Failed,$"{id}: unsupported decision must block");
+            var failed=await step.RunAsync(lab.Context(false),default);Assert.True(failed.Failed);
+            foreach(var table in Tables)Assert.Equal(0,await lab.CountAsync(table));
+            Assert.Empty(await lab.HashesAsync());
+            Assert.Equal(before,await lab.SourceSnapshotAsync());
+            await EvidenceAsync(id,new{outcome="blocked_without_product_writes",failed,counts=await lab.CountsAsync(),source_sha256=Hash(before),original_design=lab.Case["expected"]!["classification"]});
+            return;
+        }
+        Assert.False(dry.Failed,string.Join(';',dry.Errors));
+        if(id=="F19")
+        {
+            await using var failingServices=new ServiceCollection().AddSingleton<IAsgMigrationCheckpoint>(new Failure("after-staging")).BuildServiceProvider();
+            var interrupted=await step.RunAsync(lab.Context(false,failingServices),default);
+            Assert.True(interrupted.Failed);Assert.Equal(0,await lab.CountAsync("Assignments"));Assert.Empty(await lab.HashesAsync());
+            Assert.Equal(1,await lab.JournalCountAsync());
+        }
+        var first=await lab.RunnerAsync();Assert.True(first.Success,first.ToJson());
+        var expected=id=="F19"?Case("F18")["expected"]!["records"]!.AsObject():lab.Case["expected"]!["records"]!.AsObject();
+        await lab.AssertRowsAsync(expected);
+        var second=await lab.RunnerAsync();Assert.True(second.Success,second.ToJson());
+        var repeated=second.Steps.Single(s=>s.Name==step.Name).Result;
+        Assert.Equal(0,repeated.Inserted);Assert.Equal(0,repeated.Updated);
+        await lab.AssertRowsAsync(expected);
+        Assert.Equal(before,await lab.SourceSnapshotAsync());
+        await using var files=lab.Files();Assert.True((await new FileConsistencyChecker(files,lab.Store).CheckAsync()).IsConsistent);
+        foreach(var hash in await lab.HashesAsync())
+        {
+            await using var stream=await lab.Store.OpenReadAsync(hash);Assert.NotNull(stream);
+            Assert.Equal(hash,Convert.ToHexStringLower(await SHA256.HashDataAsync(stream)));
+        }
+        await EvidenceAsync(id,new{outcome=id=="F19"?"handled_interruption_rollback_and_resume_verified":"import_repeat_and_reconciliation_verified",dry,first,second,counts=await lab.CountsAsync(),physical_hashes=await lab.HashesAsync(),source_sha256=Hash(before),source_unchanged=true});
+    }
+
+    [Theory]
+    [InlineData("after-staging")]
+    [InlineData("after-commit-before-map")]
+    public async Task Killed_process_recovers_without_duplicate_rows_or_untracked_content(string checkpoint)
+    {
+        await using var lab=await LabAsync(Case("F18"));
+        var configuration=new DirectoryInfo(AppContext.BaseDirectory).Parent!.Name;
+        var probe=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../Moodle.MigrationProbe/bin",configuration,"net10.0/Moodle.MigrationProbe.dll"));
+        Assert.True(File.Exists(probe));
+        var start=new ProcessStartInfo(Environment.GetEnvironmentVariable("DOTNET_HOST_PATH")??"dotnet")
+        {RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true,UseShellExecute=false,CreateNoWindow=true};
+        start.ArgumentList.Add(probe);using var child=Process.Start(start)!;
+        try
+        {
+            await child.StandardInput.WriteLineAsync(JsonSerializer.Serialize(new{Target=lab.TargetConnection,Source=lab.SourceConnection,Store=lab.Root,Filedir=Path.Combine(FixtureRoot,"filedir"),Checkpoint=checkpoint}));
+            Assert.Equal(checkpoint,await child.StandardOutput.ReadLineAsync().WaitAsync(TimeSpan.FromSeconds(45)));
+            child.Kill(entireProcessTree:true);await child.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(20));
+            Assert.NotEqual(0,child.ExitCode);
+            var productBefore=await lab.CountAsync("Assignments");
+            Assert.Equal(checkpoint=="after-staging"?0:1,productBefore);
+            Assert.Equal(1,await lab.JournalCountAsync());
+            var physical=await lab.HashesAsync();Assert.Single(physical);
+            await using(var journal=lab.Target.CreateCommand("SELECT content_manifest::text FROM migration_asg_batches"))
+            {
+                var tracked=(string)(await journal.ExecuteScalarAsync())!;
+                Assert.Contains(physical[0],tracked);
+            }
+            var resumed=await lab.RunnerAsync();Assert.True(resumed.Success,resumed.ToJson());
+            await lab.AssertRowsAsync(Case("F18")["expected"]!["records"]!.AsObject());
+            var again=await lab.RunnerAsync();Assert.Equal(0,again.Steps.Single(s=>s.Name=="asg.grd_file").Result.Inserted);
+            await EvidenceAsync("kill-"+checkpoint,new{checkpoint,child_exit=child.ExitCode,product_rows_before_resume=productBefore,journal_identified_all_content=true,resumed,counts=await lab.CountsAsync(),hashes=await lab.HashesAsync()});
+        }
+        finally { if(!child.HasExited){child.Kill(true);await child.WaitForExitAsync();} }
+    }
+
+    [Fact]
+    public async Task Mapped_references_are_used_and_unowned_target_collisions_are_rejected()
+    {
+        await using var lab=await LabAsync(Case("F02"),offset:1000);
+        var result=await lab.RunnerAsync();Assert.True(result.Success,result.ToJson());
+        await using(var verify=lab.Target.CreateCommand("SELECT \"CourseId\",\"SectionId\" FROM \"Assignments\""))
+        await using(var rows=await verify.ExecuteReaderAsync()) {Assert.True(await rows.ReadAsync());Assert.Equal(1041,rows.GetInt32(0));Assert.Equal(1501,rows.GetInt32(1));}
+        await using(var change=lab.Target.CreateCommand("UPDATE \"Assignments\" SET \"Title\"='existing target value'"))await change.ExecuteNonQueryAsync();
+        var collision=await lab.Step().RunAsync(lab.Context(false),default);Assert.True(collision.Failed);
+        await using var title=lab.Target.CreateCommand("SELECT \"Title\" FROM \"Assignments\"");Assert.Equal("existing target value",await title.ExecuteScalarAsync());
+    }
+
+    [Fact]
+    public async Task Positive_and_null_scores_import_exactly_without_approving_sentinel_or_flag_timestamp_loss()
+    {
+        var input=Case("F07");input["source"]!["assign_grades"]![0]!["grade"]=null;
+        input["source"]!["assign_grades"]![1]!["grade"]=12.12345m;
+        await using var lab=await LabAsync(input);
+        var result=await lab.RunnerAsync();Assert.True(result.Success,result.ToJson());
+        await using var q=lab.Target.CreateCommand("SELECT \"Score\" FROM grd_assignment_grades ORDER BY \"Id\"");
+        await using var rows=await q.ExecuteReaderAsync();Assert.True(await rows.ReadAsync());Assert.True(rows.IsDBNull(0));Assert.True(await rows.ReadAsync());Assert.Equal(12.12345m,rows.GetDecimal(0));
+        await EvidenceAsync("numeric-supported",new{outcome="null_and_five_decimal_score_preserved",result});
+    }
+
+    [Theory]
+    [InlineData("rich-text","D04")]
+    [InlineData("external-reference","D11")]
+    [InlineData("submitted-time","D03/D05")]
+    [InlineData("empty-new","D03/D05")]
+    [InlineData("unsupported-field","D09")]
+    [InlineData("precision","D07")]
+    [InlineData("grade-timestamp","D08")]
+    [InlineData("wrong-owner","D06")]
+    public async Task Unapproved_or_invalid_data_is_not_silently_converted(string mutation,string expectedCode)
+    {
+        var input=Case(mutation is "external-reference" or "wrong-owner"?"F03":mutation=="precision"?"F07":mutation=="grade-timestamp"?"F08":"F02");
+        var source=input["source"]!;
+        switch(mutation)
+        {
+            case "rich-text":source["assignsubmission_onlinetext"]![0]!["onlineformat"]=1;break;
+            case "external-reference":source["files"]![0]!["referencefileid"]=77;break;
+            case "submitted-time":source["assign_submission"]![0]!["status"]="submitted";break;
+            case "empty-new":source["assign_submission"]![0]!["status"]="new";source["assignsubmission_onlinetext"]![0]!["onlinetext"]="";break;
+            case "precision":source["assign_grades"]![0]!["grade"]=null;source["assign_grades"]![1]!["grade"]=0.123456m;break;
+            case "wrong-owner":source["files"]![0]!["userid"]=711;break;
+            case "grade-timestamp":source["grade_items"]![0]!["sortorder"]=0;break;
+        }
+        await using var lab=await LabAsync(input);
+        if(mutation=="unsupported-field")
+        {await using var c=new NpgsqlCommand("ALTER TABLE m_assign ADD COLUMN unsupported_setting bigint DEFAULT 1",lab.Source);await c.ExecuteNonQueryAsync();}
+        var before=await lab.SourceSnapshotAsync();var result=await lab.Step().RunAsync(lab.Context(false),default);
+        Assert.True(result.Failed);Assert.Contains(result.Errors,e=>e.Contains(expectedCode,StringComparison.Ordinal));
+        Assert.Equal(0,await lab.CountAsync("Assignments"));Assert.Empty(await lab.HashesAsync());Assert.Equal(before,await lab.SourceSnapshotAsync());
+        await EvidenceAsync("guard-"+mutation,new{mutation,result,product_rows=0,source_unchanged=true});
+    }
+
+    [Fact]
+    public async Task Same_size_corrupt_bytes_fail_legacy_SHA1_before_any_target_write()
+    {
+        await using var lab=await LabAsync(Case("F03"));
+        var hash=lab.Case["source"]!["files"]![0]!["contenthash"]!.GetValue<string>();
+        var source=Path.Combine(FixtureRoot,"filedir",hash[..2],hash[2..4],hash);
+        var root=lab.Root+"-corrupt-source";var path=Path.Combine(root,hash[..2],hash[2..4],hash);Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        var data=await File.ReadAllBytesAsync(source);data[0]^=1;await File.WriteAllBytesAsync(path,data);
+        var step=new AsgGrdFileMigrationStep(lab.Target,lab.Store,new(root,true),new ControlledScanner());
+        var result=await step.RunAsync(lab.Context(false),default);Assert.True(result.Failed);Assert.Contains(result.Errors,e=>e.Contains("SHA1"));
+        Assert.Equal(0,await lab.CountAsync("Assignments"));Assert.Empty(await lab.HashesAsync());
+        await EvidenceAsync("same-size-sha1-corruption",new{result,source_size=data.Length,product_rows=0});
+    }
+
+    [Fact]
+    public async Task A_map_to_a_missing_target_user_and_an_inconsistent_owned_ID_are_rejected()
+    {
+        await using var lab=await LabAsync(Case("F02"));
+        await lab.Map.SetAsync("auth.users",710,999,default);
+        var missing=await lab.Step().RunAsync(lab.Context(false),default);Assert.True(missing.Failed);
+        await lab.Map.SetAsync("auth.users",710,710,default);await lab.Map.SetAsync("asg.assignments",101,999,default);
+        var collision=await lab.Step().RunAsync(lab.Context(false),default);Assert.True(collision.Failed);
+        Assert.Equal(0,await lab.CountAsync("Assignments"));
+    }
+
+    [Fact]
+    public async Task Representable_gradebook_visibility_and_final_value_are_preserved_without_recalculation()
+    {
+        var input=Case("F08");input["source"]!["grade_items"]![0]!["locked"]=0;input["source"]!["grade_items"]![0]!["sortorder"]=0;
+        input["source"]!["grade_grades"]![0]!["locked"]=0;input["source"]!["grade_grades"]![0]!["overridden"]=0;
+        await using var lab=await LabAsync(input);var result=await lab.RunnerAsync();Assert.True(result.Success,result.ToJson());
+        var expected=input["expected"]!["records"]!.DeepClone().AsObject();expected["grd_items"]![0]!["Locked"]=false;expected["grd_grades"]![0]!["Locked"]=false;expected["grd_grades"]![0]!["Overridden"]=false;
+        await lab.AssertRowsAsync(expected);
+        var repeated=await lab.RunnerAsync();Assert.Equal(0,repeated.Steps.Single(s=>s.Name=="asg.grd_file").Result.Inserted);
+        await EvidenceAsync("gradebook-supported",new{result,repeated,counts=await lab.CountsAsync(),flags_and_final_not_recalculated=true});
+    }
+
+    [Theory]
+    [InlineData("single",true)]
+    [InlineData("ambiguous",false)]
+    [InlineData("wrong-user",false)]
+    public async Task Submitted_time_requires_a_unique_real_event_with_matching_identity_and_context(string variant,bool accepted)
+    {
+        var input=Case("F02");input["source"]!["assign_submission"]![0]!["status"]="submitted";
+        await using var lab=await LabAsync(input);
+        await using(var events=new NpgsqlCommand("""
+            CREATE TABLE m_logstore_standard_log(id bigint,objectid bigint,userid bigint,contextid bigint,courseid bigint,timecreated bigint,eventname text,objecttable text);
+            INSERT INTO m_logstore_standard_log VALUES (1,201,710,901,41,1700000005,'\mod_assign\event\assessable_submitted','assign_submission');
+            """,lab.Source))await events.ExecuteNonQueryAsync();
+        if(variant=="ambiguous") {await using var extra=new NpgsqlCommand("INSERT INTO m_logstore_standard_log SELECT 2,objectid,userid,contextid,courseid,timecreated+1,eventname,objecttable FROM m_logstore_standard_log",lab.Source);await extra.ExecuteNonQueryAsync();}
+        if(variant=="wrong-user") {await using var wrong=new NpgsqlCommand("UPDATE m_logstore_standard_log SET userid=711",lab.Source);await wrong.ExecuteNonQueryAsync();}
+        var result=await lab.Step().RunAsync(lab.Context(false),default);Assert.Equal(!accepted,result.Failed);
+        if(accepted)
+        {
+            var expected=input["expected"]!["records"]!.DeepClone().AsObject();expected["Submissions"]![0]!["Status"]="submitted";expected["Submissions"]![0]!["SubmittedAt"]="2023-11-14T22:13:25Z";
+            await lab.AssertRowsAsync(expected);
+        }
+        else Assert.Equal(0,await lab.CountAsync("Assignments"));
+        await EvidenceAsync("submission-event-"+variant,new{variant,result,accepted,source_event_used_instead_of_timemodified=accepted});
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Malware_or_unavailable_scanner_never_accepts_content(bool unavailable)
+    {
+        await using var lab=await LabAsync(Case("F03"));
+        var result=await lab.Step(new ControlledScanner(VirusScanResult.Infected,unavailable)).RunAsync(lab.Context(false),default);
+        Assert.True(result.Failed);Assert.Equal(0,await lab.CountAsync("Assignments"));Assert.Empty(await lab.HashesAsync());
+    }
+
+    [RealClamAvFact]
+    public async Task Migration_scans_real_clean_and_EICAR_content_before_store_and_product_commit()
+    {
+        var scanner=new ClamAvVirusScanner(new(){Host=Environment.GetEnvironmentVariable("CLAMAV_TEST_HOST")!});
+        await using(var clean=await LabAsync(Case("F03")))
+        {
+            var result=await clean.Step(scanner).RunAsync(clean.Context(false),default);Assert.False(result.Failed,string.Join(';',result.Errors));
+            await clean.AssertRowsAsync(Case("F03")["expected"]!["records"]!.AsObject());
+        }
+        var input=Case("F03");var eicar=Encoding.ASCII.GetBytes("X5O!P%@AP[4\\PZX54(P^)7CC)7}$"+"EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*");
+        var hash=Convert.ToHexStringLower(SHA1.HashData(eicar)); // Moodle address only.
+        input["source"]!["files"]![0]!["contenthash"]=hash;input["source"]!["files"]![0]!["filesize"]=eicar.Length;
+        await using var infected=await LabAsync(input);
+        var root=infected.Root+"-quarantine-source";var path=Path.Combine(root,hash[..2],hash[2..4],hash);Directory.CreateDirectory(Path.GetDirectoryName(path)!);await File.WriteAllBytesAsync(path,eicar);
+        var step=new AsgGrdFileMigrationStep(infected.Target,infected.Store,new(root,true),scanner);
+        var denied=await step.RunAsync(infected.Context(false),default);Assert.True(denied.Failed);Assert.Contains(denied.Errors,e=>e.Contains("malware"));
+        Assert.Equal(0,await infected.CountAsync("Assignments"));Assert.Empty(await infected.HashesAsync());
+        await EvidenceAsync("real-clamav",new{clean_import_passed=true,eicar_denied_before_store=true,denied,product_rows_after_eicar=0});
+    }
+
+    [Theory]
+    [InlineData("m_; DROP TABLE m_assign;--")]
+    [InlineData("m_\"")]
+    public async Task SQL_identifier_injection_is_rejected_before_read_or_write(string prefix)
+    {
+        await using var lab=await LabAsync(Case("F02"));var before=await lab.SourceSnapshotAsync();
+        var step=new AsgGrdFileMigrationStep(lab.Target,lab.Store,new(Path.Combine(FixtureRoot,"filedir"),true,prefix),new ControlledScanner());
+        var result=await step.RunAsync(lab.Context(false),default);Assert.True(result.Failed);Assert.Contains(result.Errors,e=>e.Contains("prefix"));
+        Assert.Equal(before,await lab.SourceSnapshotAsync());Assert.Equal(0,await lab.CountAsync("Assignments"));
+    }
+
+    [Fact]
+    public async Task SQL_metacharacters_in_source_values_are_preserved_as_data()
+    {
+        var input=Case("F02");input["source"]!["assign"]![0]!["name"]="Robert'); DROP TABLE Assignments;--";
+        input["expected"]!["records"]!["Assignments"]![0]!["Title"]=input["source"]!["assign"]![0]!["name"]!.DeepClone();
+        await using var lab=await LabAsync(input);var result=await lab.RunnerAsync();Assert.True(result.Success,result.ToJson());
+        await lab.AssertRowsAsync(input["expected"]!["records"]!.AsObject());
+    }
+
+    private async Task<Lab> LabAsync(JsonObject input,int offset=0)
+    {
+        var targetConnection=await database.DatabaseAsync();var sourceConnection=await database.DatabaseAsync();
+        var lab=new Lab(input,NpgsqlDataSource.Create(targetConnection),new(sourceConnection),Path.Combine(Path.GetTempPath(),"ceren-asg-migration-"+Guid.NewGuid().ToString("N")),targetConnection,sourceConnection);
+        await lab.Source.OpenAsync();
+        await using(var auth=new AuthDbContext(new DbContextOptionsBuilder<AuthDbContext>().UseNpgsql(targetConnection).Options))
+        {
+            await auth.Database.MigrateAsync();
+            foreach(var id in new[]{710,711,720})auth.Users.Add(new AppUser{Id=id+offset,UserName="synthetic"+id,NormalizedUserName="SYNTHETIC"+id,SecurityStamp=Guid.NewGuid().ToString()});
+            await auth.SaveChangesAsync();
+        }
+        await using(var crs=new CrsDbContext(new DbContextOptionsBuilder<CrsDbContext>().UseNpgsql(targetConnection).Options))
+        {
+            await crs.Database.MigrateAsync();crs.Categories.Add(new(){Id=1,Name="Synthetic"});
+            crs.Courses.Add(new(){Id=41+offset,CategoryId=1,FullName="Synthetic",ShortName="SYN101"});
+            crs.Sections.Add(new(){Id=501+offset,CourseId=41+offset,Name="Synthetic"});
+            await crs.SaveChangesAsync();
+        }
+        await using(var asg=new MoodleDbContext(new DbContextOptionsBuilder<MoodleDbContext>().UseNpgsql(targetConnection).Options))await asg.Database.MigrateAsync();
+        await using(var grd=new GrdDbContext(new DbContextOptionsBuilder<GrdDbContext>().UseNpgsql(targetConnection).Options))await grd.Database.MigrateAsync();
+        await using(var files=lab.Files())await files.Database.MigrateAsync();
+        await lab.Map.EnsureCreatedAsync(default);
+        foreach(var id in new[]{710,711,720})await lab.Map.SetAsync("auth.users",id,id+offset,default);
+        await lab.Map.SetAsync("crs.courses",41,41+offset,default);await lab.Map.SetAsync("crs.sections",501,501+offset,default);
+        foreach(var (name,rows) in input["source"]!.AsObject())
+        {
+            var all=Cases.SelectMany(c=>c!["source"]![name]!.AsArray()).Where(r=>r is not null).SelectMany(r=>r!.AsObject()).ToList();
+            var fields=all.Select(p=>p.Key).Distinct().ToList();if(!fields.Contains("id"))fields.Add("id");
+            var types=fields.ToDictionary(f=>f,f=>new[]{"grade","rawgrade","finalgrade","grademin","grademax","penalty","aggregationcoef","aggregationcoef2"}.Contains(f)?"numeric":new[]{"referencefileid","parent","iteminstance","categoryid"}.Contains(f)||all.Any(p=>p.Key==f && p.Value is JsonValue v && v.TryGetValue<JsonElement>(out var e) && e.ValueKind==JsonValueKind.Number)?"bigint":"text");
+            await using(var create=new NpgsqlCommand($"CREATE TABLE m_{name} ("+string.Join(',',fields.Select(f=>$"\"{f}\" {types[f]}"))+")",lab.Source))await create.ExecuteNonQueryAsync();
+            foreach(var row in rows!.AsArray())
+            {
+                await using var insert=new NpgsqlCommand($"INSERT INTO m_{name} SELECT * FROM jsonb_populate_record(NULL::m_{name},$1)",lab.Source);
+                insert.Parameters.AddWithValue(NpgsqlDbType.Jsonb,row!.ToJsonString());await insert.ExecuteNonQueryAsync();
+            }
+        }
+        return lab;
+    }
+
+    private static string Hash(string value)=>Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(value)));
+    private static async Task EvidenceAsync(string name,object value)
+    {
+        var directory=Environment.GetEnvironmentVariable("ASG_MIGRATION_EVIDENCE_DIR");if(directory is null)return;
+        Directory.CreateDirectory(directory);await File.WriteAllTextAsync(Path.Combine(directory,name+".json"),JsonSerializer.Serialize(value,EvidenceOptions));
+    }
+    private sealed class Failure(string checkpoint):IAsgMigrationCheckpoint
+    {public Task ReachedAsync(string point,CancellationToken ct)=>point==checkpoint?Task.FromException(new IOException("Controlled staging interruption")):Task.CompletedTask;}
+    private sealed class ControlledScanner(VirusScanResult result=VirusScanResult.Clean,bool unavailable=false):IVirusScanner
+    {public Task<VirusScanResult> ScanAsync(Stream content,CancellationToken ct)=>unavailable?Task.FromException<VirusScanResult>(new IOException("Controlled scanner unavailable")):Task.FromResult(result);}
+    private sealed class Prerequisite(string name):IMigrationStep
+    {
+        public string Name=>name;public IReadOnlyList<string> DependsOn=>[];
+        public Task<MigrationStepResult> RunAsync(MigrationContext ctx,CancellationToken ct)=>Task.FromResult(MigrationStepResult.Empty);
+    }
+    private sealed class Lab(JsonObject input,NpgsqlDataSource target,NpgsqlConnection source,string root,string targetConnection,string sourceConnection):IAsyncDisposable
+    {
+        public JsonObject Case=>input;public NpgsqlDataSource Target=>target;public NpgsqlConnection Source=>source;public string Root=>root;
+        public string TargetConnection=>targetConnection;public string SourceConnection=>sourceConnection;
+        public readonly NpgsqlIdMap Map=new(target);
+        public readonly LocalDiskFileStore Store=new(new FileStoreOptions(root));
+        private readonly ServiceProvider services=new ServiceCollection().BuildServiceProvider();
+        public AsgGrdFileMigrationStep Step(IVirusScanner? scanner=null)=>new(target,Store,new(Path.Combine(FixtureRoot,"filedir"),true),scanner??new ControlledScanner());
+        public MigrationContext Context(bool dry,ServiceProvider? alternate=null)=>new(source,dry?new DryRunIdMap(Map):Map,dry,alternate??services);
+        public Task<MigrationReport> RunnerAsync()=>new MigrationRunner([new Prerequisite("auth.users"),new Prerequisite("crs.courses"),Step()]).RunAsync(Context(false),default);
+        public FilesDbContext Files()=>new(new DbContextOptionsBuilder<FilesDbContext>().UseNpgsql(targetConnection).Options);
+        public async Task<int> CountAsync(string table){await using var c=target.CreateCommand($"SELECT count(*)::int FROM \"{table}\"");return (int)(await c.ExecuteScalarAsync())!;}
+        public async Task<int> JournalCountAsync(){await using var c=target.CreateCommand("SELECT to_regclass('migration_asg_batches') IS NOT NULL");return (bool)(await c.ExecuteScalarAsync())!?await CountAsync("migration_asg_batches"):0;}
+        public async Task<Dictionary<string,int>> CountsAsync(){var result=new Dictionary<string,int>();foreach(var t in Tables)result[t]=await CountAsync(t);return result;}
+        public async Task<List<string>> HashesAsync(){var hashes=new List<string>();await foreach(var h in Store.ListHashesAsync())hashes.Add(h);return hashes;}
+        public async Task<string> SourceSnapshotAsync()
+        {
+            var snapshot=new Dictionary<string,string>();foreach(var name in input["source"]!.AsObject().Select(p=>p.Key))
+            {await using var c=new NpgsqlCommand($"SELECT coalesce(jsonb_agg(to_jsonb(t) ORDER BY id),'[]'::jsonb)::text FROM m_{name} t",source);snapshot[name]=(string)(await c.ExecuteScalarAsync())!;}
+            return JsonSerializer.Serialize(snapshot);
+        }
+        public async Task AssertRowsAsync(JsonObject expected)
+        {
+            foreach(var table in Tables)
+            {
+                await using var c=target.CreateCommand($"SELECT coalesce(jsonb_agg(to_jsonb(t)),'[]'::jsonb)::text FROM \"{table}\" t");
+                var actual=JsonNode.Parse((string)(await c.ExecuteScalarAsync())!)!.AsArray();var wanted=expected[table]!.AsArray();
+                Assert.Equal(wanted.Count,actual.Count);
+                foreach(var row in wanted)
+                {
+                    await using var compare=target.CreateCommand($"SELECT EXISTS(SELECT 1 FROM \"{table}\" t CROSS JOIN jsonb_populate_record(NULL::\"{table}\",$1) p WHERE to_jsonb(t)=to_jsonb(p))");
+                    compare.Parameters.AddWithValue(NpgsqlDbType.Jsonb,row!.ToJsonString());Assert.True((bool)(await compare.ExecuteScalarAsync())!,table+": metadata/content differs");
+                }
+            }
+        }
+        public async ValueTask DisposeAsync(){await services.DisposeAsync();await source.DisposeAsync();await target.DisposeAsync();}
+    }
+}

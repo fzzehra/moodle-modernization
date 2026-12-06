@@ -1,0 +1,27 @@
+{
+  "outcome": "blocked_without_product_writes",
+  "failed": {
+    "SourceCount": 5,
+    "Inserted": 0,
+    "Updated": 0,
+    "Skipped": 0,
+    "LostInfo": [],
+    "Errors": [
+      "D09: grade sort order needs a target/policy"
+    ],
+    "Failed": true
+  },
+  "counts": {
+    "Assignments": 0,
+    "SubmissionRules": 0,
+    "Submissions": 0,
+    "grd_assignment_grades": 0,
+    "grd_categories": 0,
+    "grd_items": 0,
+    "grd_grades": 0,
+    "file_blob": 0,
+    "file_entry": 0
+  },
+  "source_sha256": "37eefacb6a0c6e936e3e29aa25973ce10f746661e027d878ffcc4aeaf3e487b5",
+  "original_design": "proposed_importable"
+}

@@ -1,0 +1,2091 @@
+{
+  "target_commit": "4dcc3d916410a74d6385b381f00dcc50adea6c4a",
+  "source_commit": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+  "source_tables": {
+    "course_modules": {
+      "file": "lib/db/install.xml",
+      "fields": {
+        "id": {
+          "NAME": "id",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "SEQUENCE": "true"
+        },
+        "course": {
+          "NAME": "course",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "module": {
+          "NAME": "module",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "instance": {
+          "NAME": "instance",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "section": {
+          "NAME": "section",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "idnumber": {
+          "NAME": "idnumber",
+          "TYPE": "char",
+          "LENGTH": "100",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "customizable idnumber"
+        },
+        "added": {
+          "NAME": "added",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "score": {
+          "NAME": "score",
+          "TYPE": "int",
+          "LENGTH": "4",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "indent": {
+          "NAME": "indent",
+          "TYPE": "int",
+          "LENGTH": "5",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "visible": {
+          "NAME": "visible",
+          "TYPE": "int",
+          "LENGTH": "1",
+          "NOTNULL": "true",
+          "DEFAULT": "1",
+          "SEQUENCE": "false"
+        },
+        "visibleoncoursepage": {
+          "NAME": "visibleoncoursepage",
+          "TYPE": "int",
+          "LENGTH": "1",
+          "NOTNULL": "true",
+          "DEFAULT": "1",
+          "SEQUENCE": "false",
+          "COMMENT": "If stealth visibility is allowed for the course, this controls whether activity is visible on course page"
+        },
+        "visibleold": {
+          "NAME": "visibleold",
+          "TYPE": "int",
+          "LENGTH": "1",
+          "NOTNULL": "true",
+          "DEFAULT": "1",
+          "SEQUENCE": "false"
+        },
+        "groupmode": {
+          "NAME": "groupmode",
+          "TYPE": "int",
+          "LENGTH": "4",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "groupingid": {
+          "NAME": "groupingid",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "completion": {
+          "NAME": "completion",
+          "TYPE": "int",
+          "LENGTH": "1",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "Whether the completion-tracking facilities are enabled for this activity. 0 = not enabled (database default) 1 = manual tracking, user can tick this activity off (UI default for most activity types) 2 = automatic tracking, system should mark completion according to rules specified in course_moduleS_completion"
+        },
+        "completiongradeitemnumber": {
+          "NAME": "completiongradeitemnumber",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "Grade-item number used to track automatic completion, if applicable."
+        },
+        "completionview": {
+          "NAME": "completionview",
+          "TYPE": "int",
+          "LENGTH": "1",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "Controls whether a page view is part of the automatic completion requirements for this activity. 0 = view not required 1 = view required"
+        },
+        "completionexpected": {
+          "NAME": "completionexpected",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "Date at which students are expected to complete this activity. This field is used when displaying student progress."
+        },
+        "completionpassgrade": {
+          "NAME": "completionpassgrade",
+          "TYPE": "int",
+          "LENGTH": "1",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "Enable completion check on passing grade."
+        },
+        "showdescription": {
+          "NAME": "showdescription",
+          "TYPE": "int",
+          "LENGTH": "1",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "Some module types support a 'description' which shows within the module pages. This option controls whether it also displays on the course main page. 0 = does not display (default), 1 = displays"
+        },
+        "availability": {
+          "NAME": "availability",
+          "TYPE": "text",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "Availability restrictions for viewing this activity, in JSON format. Null if no restrictions."
+        },
+        "deletioninprogress": {
+          "NAME": "deletioninprogress",
+          "TYPE": "int",
+          "LENGTH": "1",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "downloadcontent": {
+          "NAME": "downloadcontent",
+          "TYPE": "int",
+          "LENGTH": "1",
+          "NOTNULL": "false",
+          "DEFAULT": "1",
+          "SEQUENCE": "false",
+          "COMMENT": "Whether the ability to download course module content is enabled for this activity"
+        },
+        "lang": {
+          "NAME": "lang",
+          "TYPE": "char",
+          "LENGTH": "30",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "Forced language for this activity. Null or '' means 'Do not force'. Otherwise a Moodle lang pack name like 'fr' or 'en_us'."
+        },
+        "enableaitools": {
+          "NAME": "enableaitools",
+          "TYPE": "int",
+          "LENGTH": "1",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "Whether to allow the use of AI tools in this course module. 1 = enabled, 0 = disabled."
+        },
+        "enabledaiactions": {
+          "NAME": "enabledaiactions",
+          "TYPE": "text",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "List of enabled AI actions on this course module"
+        }
+      }
+    },
+    "course_sections": {
+      "file": "lib/db/install.xml",
+      "fields": {
+        "id": {
+          "NAME": "id",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "SEQUENCE": "true"
+        },
+        "course": {
+          "NAME": "course",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "section": {
+          "NAME": "section",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "name": {
+          "NAME": "name",
+          "TYPE": "char",
+          "LENGTH": "1333",
+          "NOTNULL": "false",
+          "SEQUENCE": "false"
+        },
+        "summary": {
+          "NAME": "summary",
+          "TYPE": "text",
+          "NOTNULL": "false",
+          "SEQUENCE": "false"
+        },
+        "summaryformat": {
+          "NAME": "summaryformat",
+          "TYPE": "int",
+          "LENGTH": "2",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "sequence": {
+          "NAME": "sequence",
+          "TYPE": "text",
+          "NOTNULL": "false",
+          "SEQUENCE": "false"
+        },
+        "visible": {
+          "NAME": "visible",
+          "TYPE": "int",
+          "LENGTH": "1",
+          "NOTNULL": "true",
+          "DEFAULT": "1",
+          "SEQUENCE": "false"
+        },
+        "availability": {
+          "NAME": "availability",
+          "TYPE": "text",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "Availability restrictions for viewing this section, in JSON format. Null if no restrictions."
+        },
+        "component": {
+          "NAME": "component",
+          "TYPE": "char",
+          "LENGTH": "100",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "The delegate component of this section if any"
+        },
+        "itemid": {
+          "NAME": "itemid",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "The optional item id delegate component can use to identify its instance"
+        },
+        "timemodified": {
+          "NAME": "timemodified",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "Time at which the course section was last changed."
+        }
+      }
+    },
+    "modules": {
+      "file": "lib/db/install.xml",
+      "fields": {
+        "id": {
+          "NAME": "id",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "SEQUENCE": "true"
+        },
+        "name": {
+          "NAME": "name",
+          "TYPE": "char",
+          "LENGTH": "20",
+          "NOTNULL": "true",
+          "SEQUENCE": "false"
+        },
+        "cron": {
+          "NAME": "cron",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "lastcron": {
+          "NAME": "lastcron",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "search": {
+          "NAME": "search",
+          "TYPE": "char",
+          "LENGTH": "255",
+          "NOTNULL": "true",
+          "SEQUENCE": "false"
+        },
+        "visible": {
+          "NAME": "visible",
+          "TYPE": "int",
+          "LENGTH": "1",
+          "NOTNULL": "true",
+          "DEFAULT": "1",
+          "SEQUENCE": "false"
+        }
+      }
+    },
+    "context": {
+      "file": "lib/db/install.xml",
+      "fields": {
+        "id": {
+          "NAME": "id",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "SEQUENCE": "true"
+        },
+        "contextlevel": {
+          "NAME": "contextlevel",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "instanceid": {
+          "NAME": "instanceid",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "path": {
+          "NAME": "path",
+          "TYPE": "char",
+          "LENGTH": "255",
+          "NOTNULL": "false",
+          "SEQUENCE": "false"
+        },
+        "depth": {
+          "NAME": "depth",
+          "TYPE": "int",
+          "LENGTH": "2",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "locked": {
+          "NAME": "locked",
+          "TYPE": "int",
+          "LENGTH": "2",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "Whether this context and its children are locked"
+        }
+      }
+    },
+    "grade_categories": {
+      "file": "lib/db/install.xml",
+      "fields": {
+        "id": {
+          "NAME": "id",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "SEQUENCE": "true"
+        },
+        "courseid": {
+          "NAME": "courseid",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "SEQUENCE": "false",
+          "COMMENT": "The course this grade category is part of"
+        },
+        "parent": {
+          "NAME": "parent",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "Categories can be hierarchical"
+        },
+        "depth": {
+          "NAME": "depth",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "How many parents does this category have?"
+        },
+        "path": {
+          "NAME": "path",
+          "TYPE": "char",
+          "LENGTH": "255",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "shows the path as /1/2/3 (like course_categories)"
+        },
+        "fullname": {
+          "NAME": "fullname",
+          "TYPE": "char",
+          "LENGTH": "255",
+          "NOTNULL": "true",
+          "SEQUENCE": "false",
+          "COMMENT": "The name of this grade category"
+        },
+        "aggregation": {
+          "NAME": "aggregation",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "A constant pointing to one of the predefined aggregation strategies (none, mean,median,sum, etc)"
+        },
+        "keephigh": {
+          "NAME": "keephigh",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "Keep only the X highest items"
+        },
+        "droplow": {
+          "NAME": "droplow",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "Drop the X lowest items"
+        },
+        "aggregateonlygraded": {
+          "NAME": "aggregateonlygraded",
+          "TYPE": "int",
+          "LENGTH": "1",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "aggregate only graded activities"
+        },
+        "aggregateoutcomes": {
+          "NAME": "aggregateoutcomes",
+          "TYPE": "int",
+          "LENGTH": "1",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "Aggregate outcomes"
+        },
+        "timecreated": {
+          "NAME": "timecreated",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "SEQUENCE": "false"
+        },
+        "timemodified": {
+          "NAME": "timemodified",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "SEQUENCE": "false"
+        },
+        "hidden": {
+          "NAME": "hidden",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        }
+      }
+    },
+    "grade_items": {
+      "file": "lib/db/install.xml",
+      "fields": {
+        "id": {
+          "NAME": "id",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "SEQUENCE": "true"
+        },
+        "courseid": {
+          "NAME": "courseid",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "The course this item is part of"
+        },
+        "categoryid": {
+          "NAME": "categoryid",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "(optional) the category group this item belongs to"
+        },
+        "itemname": {
+          "NAME": "itemname",
+          "TYPE": "char",
+          "LENGTH": "1333",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "The name of this item (pushed in by the module)"
+        },
+        "itemtype": {
+          "NAME": "itemtype",
+          "TYPE": "char",
+          "LENGTH": "30",
+          "NOTNULL": "true",
+          "SEQUENCE": "false",
+          "COMMENT": "'mod', 'blocks', 'import', 'calculated' etc"
+        },
+        "itemmodule": {
+          "NAME": "itemmodule",
+          "TYPE": "char",
+          "LENGTH": "30",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "'forum', 'quiz', 'csv', etc"
+        },
+        "iteminstance": {
+          "NAME": "iteminstance",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "id of the item module"
+        },
+        "itemnumber": {
+          "NAME": "itemnumber",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "Can be used to distinguish multiple grades for an activity"
+        },
+        "iteminfo": {
+          "NAME": "iteminfo",
+          "TYPE": "text",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "Info and notes about this item XXX"
+        },
+        "idnumber": {
+          "NAME": "idnumber",
+          "TYPE": "char",
+          "LENGTH": "255",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "Arbitrary idnumber provided by the module responsible"
+        },
+        "calculation": {
+          "NAME": "calculation",
+          "TYPE": "text",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "Formula describing how to derive this grade from other items, referring to them using giXXX where XXX is grade item id ... eg something like: =sin(square([#gi20#])) + [#gi30#]"
+        },
+        "gradetype": {
+          "NAME": "gradetype",
+          "TYPE": "int",
+          "LENGTH": "4",
+          "NOTNULL": "true",
+          "DEFAULT": "1",
+          "SEQUENCE": "false",
+          "COMMENT": "0 = none, 1 = value, 2 = scale, 3 = text"
+        },
+        "grademax": {
+          "NAME": "grademax",
+          "TYPE": "number",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "100",
+          "SEQUENCE": "false",
+          "DECIMALS": "5",
+          "COMMENT": "What is the maximum allowable grade?"
+        },
+        "grademin": {
+          "NAME": "grademin",
+          "TYPE": "number",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "DECIMALS": "5",
+          "COMMENT": "What is the minimum allowable grade?"
+        },
+        "scaleid": {
+          "NAME": "scaleid",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "If this grade is based on a scale, which one is it?"
+        },
+        "outcomeid": {
+          "NAME": "outcomeid",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "If this grade is related to an outcome, which one is it?"
+        },
+        "gradepass": {
+          "NAME": "gradepass",
+          "TYPE": "number",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "DECIMALS": "5",
+          "COMMENT": "What grade is needed to pass? grademin &lt; gradepass &lt;= grademax"
+        },
+        "multfactor": {
+          "NAME": "multfactor",
+          "TYPE": "number",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "1.0",
+          "SEQUENCE": "false",
+          "DECIMALS": "5",
+          "COMMENT": "Multiply all grades by this"
+        },
+        "plusfactor": {
+          "NAME": "plusfactor",
+          "TYPE": "number",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "DECIMALS": "5",
+          "COMMENT": "Add this to all grades"
+        },
+        "aggregationcoef": {
+          "NAME": "aggregationcoef",
+          "TYPE": "number",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "DECIMALS": "5",
+          "COMMENT": "Aggregation coefficient used for category weights or other aggregation types"
+        },
+        "aggregationcoef2": {
+          "NAME": "aggregationcoef2",
+          "TYPE": "number",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "DECIMALS": "5",
+          "COMMENT": "Aggregation coefficient used for weights in aggregation types with both extra credit and weight"
+        },
+        "sortorder": {
+          "NAME": "sortorder",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "Sorting order of the columns"
+        },
+        "display": {
+          "NAME": "display",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "Display as real grades, percentages (in reference to the minimum and maximum grades) or letters (A, B, C etc..), or course default (0)"
+        },
+        "decimals": {
+          "NAME": "decimals",
+          "TYPE": "int",
+          "LENGTH": "1",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "Also known as precision, the number of digits after the decimal point symbol."
+        },
+        "hidden": {
+          "NAME": "hidden",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "1 is hidden, &gt; 1 is a date to hide until (prevents viewing)"
+        },
+        "locked": {
+          "NAME": "locked",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "1 is locked, &gt; 1 is a date to lock until (prevents update)"
+        },
+        "locktime": {
+          "NAME": "locktime",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "lock all final grades after this date"
+        },
+        "needsupdate": {
+          "NAME": "needsupdate",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "If this flag is set, then the whole column will be recalculated"
+        },
+        "weightoverride": {
+          "NAME": "weightoverride",
+          "TYPE": "int",
+          "LENGTH": "1",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "timecreated": {
+          "NAME": "timecreated",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "The first time this grade_item was created"
+        },
+        "timemodified": {
+          "NAME": "timemodified",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "The last time this grade_item was modified"
+        }
+      }
+    },
+    "grade_grades": {
+      "file": "lib/db/install.xml",
+      "fields": {
+        "id": {
+          "NAME": "id",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "SEQUENCE": "true"
+        },
+        "itemid": {
+          "NAME": "itemid",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "SEQUENCE": "false",
+          "COMMENT": "The item this grade belongs to"
+        },
+        "userid": {
+          "NAME": "userid",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "SEQUENCE": "false",
+          "COMMENT": "The user who this grade is for"
+        },
+        "rawgrade": {
+          "NAME": "rawgrade",
+          "TYPE": "number",
+          "LENGTH": "10",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "DECIMALS": "5",
+          "COMMENT": "If the grade is a float value (or has been converted to one)"
+        },
+        "rawgrademax": {
+          "NAME": "rawgrademax",
+          "TYPE": "number",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "100",
+          "SEQUENCE": "false",
+          "DECIMALS": "5",
+          "COMMENT": "The maximum allowable grade when this was created"
+        },
+        "rawgrademin": {
+          "NAME": "rawgrademin",
+          "TYPE": "number",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "DECIMALS": "5",
+          "COMMENT": "The minimum allowable grade when this was created"
+        },
+        "rawscaleid": {
+          "NAME": "rawscaleid",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "If this grade is based on a scale, which one was it?"
+        },
+        "usermodified": {
+          "NAME": "usermodified",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "the userid of the person who last modified this grade"
+        },
+        "finalgrade": {
+          "NAME": "finalgrade",
+          "TYPE": "number",
+          "LENGTH": "10",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "DECIMALS": "5",
+          "COMMENT": "The final grade (cached) after all calculations are made"
+        },
+        "hidden": {
+          "NAME": "hidden",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "show 0, hide 1 or hide until date"
+        },
+        "locked": {
+          "NAME": "locked",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "not locked 0, locked from date"
+        },
+        "locktime": {
+          "NAME": "locktime",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "automatic locking of final grade, 0 means none, date otherwise"
+        },
+        "exported": {
+          "NAME": "exported",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "date of last grade export, 0 if none"
+        },
+        "overridden": {
+          "NAME": "overridden",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "indicates grade overridden from gradebook, 0 means none, date means overridden"
+        },
+        "excluded": {
+          "NAME": "excluded",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "grade excluded from aggregation functions, date means when excluded"
+        },
+        "feedback": {
+          "NAME": "feedback",
+          "TYPE": "text",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "grading feedback"
+        },
+        "feedbackformat": {
+          "NAME": "feedbackformat",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "format of feedback text"
+        },
+        "information": {
+          "NAME": "information",
+          "TYPE": "text",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "optiona information"
+        },
+        "informationformat": {
+          "NAME": "informationformat",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "format of information text"
+        },
+        "timecreated": {
+          "NAME": "timecreated",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "the time this grade was first created"
+        },
+        "timemodified": {
+          "NAME": "timemodified",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "the time this grade was last modified"
+        },
+        "aggregationstatus": {
+          "NAME": "aggregationstatus",
+          "TYPE": "char",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "unknown",
+          "SEQUENCE": "false",
+          "COMMENT": "One of several values describing how this grade_grade was used when calculating the aggregation. Possible values are \"unknown\", \"dropped\", \"novalue\", \"used\""
+        },
+        "aggregationweight": {
+          "NAME": "aggregationweight",
+          "TYPE": "number",
+          "LENGTH": "10",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "DECIMALS": "5",
+          "COMMENT": "If the aggregationstatus == 'included', then this is the percent this item contributed to the aggregation."
+        },
+        "deductedmark": {
+          "NAME": "deductedmark",
+          "TYPE": "number",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "DECIMALS": "5",
+          "COMMENT": "The mark deducted from final grade"
+        }
+      }
+    },
+    "files": {
+      "file": "lib/db/install.xml",
+      "fields": {
+        "id": {
+          "NAME": "id",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "SEQUENCE": "true"
+        },
+        "contenthash": {
+          "NAME": "contenthash",
+          "TYPE": "char",
+          "LENGTH": "40",
+          "NOTNULL": "true",
+          "SEQUENCE": "false",
+          "COMMENT": "sha1 hash of file content"
+        },
+        "pathnamehash": {
+          "NAME": "pathnamehash",
+          "TYPE": "char",
+          "LENGTH": "40",
+          "NOTNULL": "true",
+          "SEQUENCE": "false",
+          "COMMENT": "complete file path sha1 hash - unique for each file"
+        },
+        "contextid": {
+          "NAME": "contextid",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "SEQUENCE": "false",
+          "COMMENT": "The context id defined in context table - identifies the instance of plugin owning the file"
+        },
+        "component": {
+          "NAME": "component",
+          "TYPE": "char",
+          "LENGTH": "100",
+          "NOTNULL": "true",
+          "SEQUENCE": "false",
+          "COMMENT": "Full name of the component owning the area"
+        },
+        "filearea": {
+          "NAME": "filearea",
+          "TYPE": "char",
+          "LENGTH": "50",
+          "NOTNULL": "true",
+          "SEQUENCE": "false",
+          "COMMENT": "Like \"coursefiles\". \"submission\", \"intro\" and \"content\" (images and swf linked from summaries), etc."
+        },
+        "itemid": {
+          "NAME": "itemid",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "SEQUENCE": "false",
+          "COMMENT": "Optional - some plugin specific item id (eg. forum post, blog entry or assignment submission, user id for user files)"
+        },
+        "filepath": {
+          "NAME": "filepath",
+          "TYPE": "char",
+          "LENGTH": "255",
+          "NOTNULL": "true",
+          "SEQUENCE": "false",
+          "COMMENT": "Optional - relative path to file from module content root, useful in Scorm and Resource mod - most of the mods do not need this"
+        },
+        "filename": {
+          "NAME": "filename",
+          "TYPE": "char",
+          "LENGTH": "255",
+          "NOTNULL": "true",
+          "SEQUENCE": "false",
+          "COMMENT": "The full Unicode name of this file (case sensitive) - some chars are not allowed though"
+        },
+        "userid": {
+          "NAME": "userid",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "Optional - general userid field - meaning depending on plugin"
+        },
+        "filesize": {
+          "NAME": "filesize",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "SEQUENCE": "false"
+        },
+        "mimetype": {
+          "NAME": "mimetype",
+          "TYPE": "char",
+          "LENGTH": "100",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "type of file - jpeg image, open document spreadsheet"
+        },
+        "status": {
+          "NAME": "status",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "number greater than 0 means something is wrong with this file (virus, missing, etc.)"
+        },
+        "source": {
+          "NAME": "source",
+          "TYPE": "text",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "contains the reference if the file is imported from external sites"
+        },
+        "author": {
+          "NAME": "author",
+          "TYPE": "char",
+          "LENGTH": "255",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "The original author of the file"
+        },
+        "license": {
+          "NAME": "license",
+          "TYPE": "char",
+          "LENGTH": "255",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "license of the file to guide reuse"
+        },
+        "timecreated": {
+          "NAME": "timecreated",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "SEQUENCE": "false"
+        },
+        "timemodified": {
+          "NAME": "timemodified",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "SEQUENCE": "false"
+        },
+        "sortorder": {
+          "NAME": "sortorder",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "order of files"
+        },
+        "referencefileid": {
+          "NAME": "referencefileid",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "Use to indicate file is a proxy for repository file"
+        }
+      }
+    },
+    "assign": {
+      "file": "mod/assign/db/install.xml",
+      "fields": {
+        "id": {
+          "NAME": "id",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "SEQUENCE": "true"
+        },
+        "course": {
+          "NAME": "course",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "name": {
+          "NAME": "name",
+          "TYPE": "char",
+          "LENGTH": "1333",
+          "NOTNULL": "true",
+          "SEQUENCE": "false",
+          "COMMENT": "The name of the instance of the assignment. Displayed at the top of each page."
+        },
+        "intro": {
+          "NAME": "intro",
+          "TYPE": "text",
+          "NOTNULL": "true",
+          "SEQUENCE": "false",
+          "COMMENT": "The description of the assignment. This field is used by feature MOD_INTRO."
+        },
+        "introformat": {
+          "NAME": "introformat",
+          "TYPE": "int",
+          "LENGTH": "4",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "The format of the description field of the assignment. This field is used by feature MOD_INTRO."
+        },
+        "alwaysshowdescription": {
+          "NAME": "alwaysshowdescription",
+          "TYPE": "int",
+          "LENGTH": "2",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "If false the assignment intro will only be displayed after the allowsubmissionsfrom date. If true it will always be displayed."
+        },
+        "nosubmissions": {
+          "NAME": "nosubmissions",
+          "TYPE": "int",
+          "LENGTH": "2",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "This field is a cache for is_any_submission_plugin_enabled() which allows Moodle pages to distinguish offline assignment types without loading the assignment class."
+        },
+        "submissiondrafts": {
+          "NAME": "submissiondrafts",
+          "TYPE": "int",
+          "LENGTH": "2",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "If true, assignment submissions will be considered drafts until the student clicks on the submit assignmnet button."
+        },
+        "sendnotifications": {
+          "NAME": "sendnotifications",
+          "TYPE": "int",
+          "LENGTH": "2",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "Allows the disabling of email notifications in the assign module."
+        },
+        "sendlatenotifications": {
+          "NAME": "sendlatenotifications",
+          "TYPE": "int",
+          "LENGTH": "2",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "Allows separate enabling of notifications for late assignment submissions."
+        },
+        "duedate": {
+          "NAME": "duedate",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "The due date for the assignment. Displayed to students."
+        },
+        "allowsubmissionsfromdate": {
+          "NAME": "allowsubmissionsfromdate",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "If set, submissions will only be accepted after this date."
+        },
+        "grade": {
+          "NAME": "grade",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "The maximum grade for this assignment. Can be negative to indicate the use of a scale."
+        },
+        "timemodified": {
+          "NAME": "timemodified",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "The time the settings for this assign module instance were last modified."
+        },
+        "requiresubmissionstatement": {
+          "NAME": "requiresubmissionstatement",
+          "TYPE": "int",
+          "LENGTH": "2",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "Forces the student to accept a submission statement when submitting an assignment"
+        },
+        "completionsubmit": {
+          "NAME": "completionsubmit",
+          "TYPE": "int",
+          "LENGTH": "2",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "If this field is set to 1, then the activity will be automatically marked as 'complete' once the user submits their assignment."
+        },
+        "cutoffdate": {
+          "NAME": "cutoffdate",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "The final date after which submissions will no longer be accepted for this assignment without an extensions."
+        },
+        "gradingduedate": {
+          "NAME": "gradingduedate",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "The expected date for marking the submissions."
+        },
+        "teamsubmission": {
+          "NAME": "teamsubmission",
+          "TYPE": "int",
+          "LENGTH": "2",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "Do students submit in teams?"
+        },
+        "requireallteammemberssubmit": {
+          "NAME": "requireallteammemberssubmit",
+          "TYPE": "int",
+          "LENGTH": "2",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "If enabled, a submission will not be accepted until all team members have submitted it."
+        },
+        "teamsubmissiongroupingid": {
+          "NAME": "teamsubmissiongroupingid",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "A grouping id to get groups for team submissions"
+        },
+        "blindmarking": {
+          "NAME": "blindmarking",
+          "TYPE": "int",
+          "LENGTH": "2",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "Hide student/grader identities until the reveal identities action is performed"
+        },
+        "hidegrader": {
+          "NAME": "hidegrader",
+          "TYPE": "int",
+          "LENGTH": "2",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "Hide the grader's identity from students. The opposite of blind marking."
+        },
+        "revealidentities": {
+          "NAME": "revealidentities",
+          "TYPE": "int",
+          "LENGTH": "2",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "Show identities for a blind marking assignment"
+        },
+        "attemptreopenmethod": {
+          "NAME": "attemptreopenmethod",
+          "TYPE": "char",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "untilpass",
+          "SEQUENCE": "false",
+          "COMMENT": "How to determine when students are allowed to open a new submission. Valid options are manual and untilpass."
+        },
+        "maxattempts": {
+          "NAME": "maxattempts",
+          "TYPE": "int",
+          "LENGTH": "6",
+          "NOTNULL": "true",
+          "DEFAULT": "1",
+          "SEQUENCE": "false",
+          "COMMENT": "What is the maximum number of student attempts allowed for this assignment? -1 means unlimited."
+        },
+        "markingworkflow": {
+          "NAME": "markingworkflow",
+          "TYPE": "int",
+          "LENGTH": "2",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "If enabled, marking workflow features will be used in this assignment."
+        },
+        "markingallocation": {
+          "NAME": "markingallocation",
+          "TYPE": "int",
+          "LENGTH": "2",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "If enabled, marking allocation features will be used in this assignment"
+        },
+        "markercount": {
+          "NAME": "markercount",
+          "TYPE": "int",
+          "LENGTH": "2",
+          "NOTNULL": "true",
+          "DEFAULT": "1",
+          "SEQUENCE": "false",
+          "COMMENT": "Number of markers for this assignment, for example, 2 for double marking"
+        },
+        "optionalmarkercount": {
+          "NAME": "optionalmarkercount",
+          "TYPE": "int",
+          "LENGTH": "2",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "Number of optional markers for this assignment"
+        },
+        "multimarkmethod": {
+          "NAME": "multimarkmethod",
+          "TYPE": "char",
+          "LENGTH": "10",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "How to calculate grade when markercount greater than 1"
+        },
+        "multimarkrounding": {
+          "NAME": "multimarkrounding",
+          "TYPE": "int",
+          "LENGTH": "2",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "How to round the grade calculation if using an average of marks"
+        },
+        "markinganonymous": {
+          "NAME": "markinganonymous",
+          "TYPE": "int",
+          "LENGTH": "2",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "If enabled, marking anonymous features will be used in this assignment"
+        },
+        "sendstudentnotifications": {
+          "NAME": "sendstudentnotifications",
+          "TYPE": "int",
+          "LENGTH": "2",
+          "NOTNULL": "true",
+          "DEFAULT": "1",
+          "SEQUENCE": "false",
+          "COMMENT": "Default for send student notifications checkbox when grading."
+        },
+        "preventsubmissionnotingroup": {
+          "NAME": "preventsubmissionnotingroup",
+          "TYPE": "int",
+          "LENGTH": "2",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "If enabled a user will be unable to make a submission unless they are a member of a group."
+        },
+        "activity": {
+          "NAME": "activity",
+          "TYPE": "text",
+          "NOTNULL": "false",
+          "SEQUENCE": "false"
+        },
+        "activityformat": {
+          "NAME": "activityformat",
+          "TYPE": "int",
+          "LENGTH": "4",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "timelimit": {
+          "NAME": "timelimit",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "submissionattachments": {
+          "NAME": "submissionattachments",
+          "TYPE": "int",
+          "LENGTH": "2",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "gradepenalty": {
+          "NAME": "gradepenalty",
+          "TYPE": "int",
+          "LENGTH": "2",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "If enabled, penalties will be applied."
+        }
+      }
+    },
+    "assign_submission": {
+      "file": "mod/assign/db/install.xml",
+      "fields": {
+        "id": {
+          "NAME": "id",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "SEQUENCE": "true"
+        },
+        "assignment": {
+          "NAME": "assignment",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "userid": {
+          "NAME": "userid",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "timecreated": {
+          "NAME": "timecreated",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "The time of the first student submission to this assignment."
+        },
+        "timemodified": {
+          "NAME": "timemodified",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "The last time this assignment submission was modified by a student."
+        },
+        "timestarted": {
+          "NAME": "timestarted",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "The time when the student stared the submission."
+        },
+        "status": {
+          "NAME": "status",
+          "TYPE": "char",
+          "LENGTH": "10",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "The status of this assignment submission. The current statuses are DRAFT and SUBMITTED."
+        },
+        "groupid": {
+          "NAME": "groupid",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "The group id for team submissions"
+        },
+        "attemptnumber": {
+          "NAME": "attemptnumber",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "Used to track attempts for an assignment"
+        },
+        "latest": {
+          "NAME": "latest",
+          "TYPE": "int",
+          "LENGTH": "2",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "Greatly simplifies queries wanting to know information about only the latest attempt."
+        }
+      }
+    },
+    "assign_grades": {
+      "file": "mod/assign/db/install.xml",
+      "fields": {
+        "id": {
+          "NAME": "id",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "SEQUENCE": "true"
+        },
+        "assignment": {
+          "NAME": "assignment",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "userid": {
+          "NAME": "userid",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "timecreated": {
+          "NAME": "timecreated",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "The time the assignment submission was first modified by a grader."
+        },
+        "timemodified": {
+          "NAME": "timemodified",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "The most recent modification time for the assignment submission by a grader."
+        },
+        "grader": {
+          "NAME": "grader",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "grade": {
+          "NAME": "grade",
+          "TYPE": "number",
+          "LENGTH": "10",
+          "NOTNULL": "false",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "DECIMALS": "5",
+          "COMMENT": "The numerical grade for this assignment submission. Can be determined by scales/advancedgradingforms etc but will always be converted back to a floating point number."
+        },
+        "penalty": {
+          "NAME": "penalty",
+          "TYPE": "number",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "DECIMALS": "5",
+          "COMMENT": "The percentage should be deducted from final grade"
+        },
+        "attemptnumber": {
+          "NAME": "attemptnumber",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "The attempt number that this grade relates to"
+        }
+      }
+    },
+    "assign_plugin_config": {
+      "file": "mod/assign/db/install.xml",
+      "fields": {
+        "id": {
+          "NAME": "id",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "SEQUENCE": "true"
+        },
+        "assignment": {
+          "NAME": "assignment",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "plugin": {
+          "NAME": "plugin",
+          "TYPE": "char",
+          "LENGTH": "28",
+          "NOTNULL": "true",
+          "SEQUENCE": "false"
+        },
+        "subtype": {
+          "NAME": "subtype",
+          "TYPE": "char",
+          "LENGTH": "28",
+          "NOTNULL": "true",
+          "SEQUENCE": "false"
+        },
+        "name": {
+          "NAME": "name",
+          "TYPE": "char",
+          "LENGTH": "28",
+          "NOTNULL": "true",
+          "SEQUENCE": "false"
+        },
+        "value": {
+          "NAME": "value",
+          "TYPE": "text",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "The value of the config setting. Stored as text but can be interpreted by the plugin however it likes."
+        }
+      }
+    },
+    "assign_user_flags": {
+      "file": "mod/assign/db/install.xml",
+      "fields": {
+        "id": {
+          "NAME": "id",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "SEQUENCE": "true"
+        },
+        "userid": {
+          "NAME": "userid",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "The id of the user these flags apply to."
+        },
+        "assignment": {
+          "NAME": "assignment",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "The assignment these flags apply to."
+        },
+        "locked": {
+          "NAME": "locked",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "Student cannot make any changes to their submission if this flag is set."
+        },
+        "mailed": {
+          "NAME": "mailed",
+          "TYPE": "int",
+          "LENGTH": "4",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "Has the student been sent a notification about this grade update?"
+        },
+        "extensionduedate": {
+          "NAME": "extensionduedate",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "An extension date assigned to an individual student."
+        },
+        "workflowstate": {
+          "NAME": "workflowstate",
+          "TYPE": "char",
+          "LENGTH": "20",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "The current workflow state of the grade"
+        }
+      }
+    },
+    "assignsubmission_onlinetext": {
+      "file": "mod/assign/submission/onlinetext/db/install.xml",
+      "fields": {
+        "id": {
+          "NAME": "id",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "SEQUENCE": "true"
+        },
+        "assignment": {
+          "NAME": "assignment",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "submission": {
+          "NAME": "submission",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "onlinetext": {
+          "NAME": "onlinetext",
+          "TYPE": "text",
+          "NOTNULL": "false",
+          "SEQUENCE": "false",
+          "COMMENT": "The text for this online text submission."
+        },
+        "onlineformat": {
+          "NAME": "onlineformat",
+          "TYPE": "int",
+          "LENGTH": "4",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "The format for this online text submission."
+        }
+      }
+    },
+    "assignsubmission_file": {
+      "file": "mod/assign/submission/file/db/install.xml",
+      "fields": {
+        "id": {
+          "NAME": "id",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "SEQUENCE": "true"
+        },
+        "assignment": {
+          "NAME": "assignment",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "submission": {
+          "NAME": "submission",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false"
+        },
+        "numfiles": {
+          "NAME": "numfiles",
+          "TYPE": "int",
+          "LENGTH": "10",
+          "NOTNULL": "true",
+          "DEFAULT": "0",
+          "SEQUENCE": "false",
+          "COMMENT": "The number of files the student submitted."
+        }
+      }
+    }
+  },
+  "target_classes": {
+    "Assignment": {
+      "file": "src/Moodle.Domain/Assignments/Assignment.cs",
+      "properties": [
+        "Id",
+        "CourseId",
+        "SectionId",
+        "Title",
+        "Instructions",
+        "OpensAt",
+        "DueAt",
+        "CutoffAt",
+        "RequiresConfirmation",
+        "EnabledSubmissionTypes",
+        "Version"
+      ]
+    },
+    "Submission": {
+      "file": "src/Moodle.Domain/Assignments/Submission.cs",
+      "properties": [
+        "Id",
+        "AssignmentId",
+        "LearnerId",
+        "FileCount",
+        "Attempt",
+        "Status",
+        "Text",
+        "SubmittedAt",
+        "UpdatedAt",
+        "Version"
+      ]
+    },
+    "SubmissionRule": {
+      "file": "src/Moodle.Domain/Assignments/SubmissionRule.cs",
+      "properties": [
+        "AssignmentId",
+        "LearnerId",
+        "ExtendedUntil",
+        "Locked"
+      ]
+    },
+    "AssignmentGrade": {
+      "file": "src/Moodle.Domain/Grading/GradingEntities.cs",
+      "properties": [
+        "Id",
+        "AssignmentId",
+        "LearnerId",
+        "Attempt",
+        "GraderId",
+        "Score",
+        "Feedback",
+        "GradedAt",
+        "Version"
+      ]
+    },
+    "GradeCategory": {
+      "file": "src/Moodle.Domain/Grading/GradingEntities.cs",
+      "properties": [
+        "Id",
+        "CourseId",
+        "ParentId",
+        "Name",
+        "Aggregation"
+      ]
+    },
+    "GradeItem": {
+      "file": "src/Moodle.Domain/Grading/GradingEntities.cs",
+      "properties": [
+        "Id",
+        "CourseId",
+        "CategoryId",
+        "AssignmentId",
+        "Type",
+        "Name",
+        "MinScore",
+        "MaxScore",
+        "Hidden",
+        "HiddenUntil",
+        "Locked",
+        "LockAt"
+      ]
+    },
+    "LearnerGrade": {
+      "file": "src/Moodle.Domain/Grading/GradingEntities.cs",
+      "properties": [
+        "Id",
+        "ItemId",
+        "LearnerId",
+        "RawScore",
+        "FinalScore",
+        "Hidden",
+        "HiddenUntil",
+        "Locked",
+        "LockAt",
+        "Overridden",
+        "UpdatedAt",
+        "Version"
+      ]
+    },
+    "FileBlob": {
+      "file": "src/Moodle.Domain/Files/FileEntities.cs",
+      "properties": [
+        "ContentHash",
+        "SizeBytes",
+        "StorageKey",
+        "CreatedAt",
+        "OrphanedAt"
+      ]
+    },
+    "FileEntry": {
+      "file": "src/Moodle.Domain/Files/FileEntities.cs",
+      "properties": [
+        "Id",
+        "ContentHash",
+        "ContextId",
+        "Component",
+        "Area",
+        "ItemId",
+        "Path",
+        "Name",
+        "OwnerUserId",
+        "SizeBytes",
+        "MimeType",
+        "Status",
+        "Source",
+        "Author",
+        "License",
+        "SortOrder",
+        "ReferenceId",
+        "CreatedAt",
+        "UpdatedAt",
+        "DeletedAt"
+      ]
+    },
+    "FileDraft": {
+      "file": "src/Moodle.Domain/Files/FileEntities.cs",
+      "properties": [
+        "DraftId",
+        "OwnerUserId",
+        "CreatedAt",
+        "LastActivityAt"
+      ]
+    },
+    "FileSetting": {
+      "file": "src/Moodle.Domain/Files/FileEntities.cs",
+      "properties": [
+        "Id",
+        "MaxFileBytes",
+        "UserQuotaBytes",
+        "DraftTtlHours",
+        "TrashRetentionHours"
+      ]
+    }
+  },
+  "source_files": {
+    "lib/db/install.xml": "2f9b8e46b7e6fe8be080b93d965ad1c09c9e6c55073df261a13d8b895e24227e",
+    "mod/assign/db/install.xml": "c8fde5266fd1247c7c8c6e7e54ffac37b1e23aa9ebb2e1703f28c3d6b4d79de0",
+    "mod/assign/submission/onlinetext/db/install.xml": "de3ef006e1570e44f94316c1ef67608320580b746404bd201a66d2e212106d27",
+    "mod/assign/submission/file/db/install.xml": "5635d9992ab35e01aba819d6235472a4676228d45742880cd0aefba03f8e1f64",
+    "mod/assign/locallib.php": "2d3338f1366f7ca8dece14cdbb607b4a96892e342a44fe57ab4cf8747b117319",
+    "mod/assign/submission/file/locallib.php": "0ede39cf2999048441534e791c6fe024d449194667f67973501dbb1e26f36aa8",
+    "lib/grade/constants.php": "8ed676c80807ec7fdee0172191db3eed0fd3e95f79ee09af202745783cfb7fee",
+    "lib/grade/grade_grade.php": "13d6ff0e7cc23b0f96a7bf4f0d7b1a019aa0ba257b60a212c2bf2cb51f7bd580",
+    "lib/grade/grade_item.php": "1cdad91999eba96c7fce96aa20008e3eec335ccee7ca1f306ac479af340c4d5b",
+    "lib/filestorage/file_system_filedir.php": "4696ccb95ba1115eb4e3e11407fa336565184c35fb8f83ce676d07ffc5c6e851"
+  },
+  "target_files": {
+    "src/Moodle.Domain/Assignments/Assignment.cs": "c2a4e19a5036f9ca056d52fccdc11b12b7367eb989ae83ce6168a4535bca059c",
+    "src/Moodle.Domain/Assignments/Submission.cs": "d24080185f18b220b64b5aa7678f584e75a31b4ee047cfbd192b6d0371a0561f",
+    "src/Moodle.Domain/Assignments/SubmissionRule.cs": "d3ac946e4166caf57d1f870f102b6529d00e2fcb0ce4ff5c3acc36dd4be05205",
+    "src/Moodle.Domain/Grading/GradingEntities.cs": "487cdf0acaebef1591bbc22dbbbeee11b907aa90388971e1d548f60fa5d1ee88",
+    "src/Moodle.Domain/Files/FileEntities.cs": "07bd8b4046b06a672f6c793fa6c9b0b296245faf368d432278577a3c1ca4b8ec",
+    "src/Moodle.Infrastructure/Persistence/MoodleDbContext.cs": "3d27e3afc284d93df149482fb7c465013d0acd6639bf2b4842a1d01e7b32364f",
+    "src/Moodle.Infrastructure/Grading/GrdDbContext.cs": "75f3751c7b71ba218c8c78ad658236c22960f1032eeab4f32b73c70cd56c5ccf",
+    "src/Moodle.Infrastructure/Files/FilesDbContext.cs": "72913ebb6dac88f2458f3d19f2c130b8cf2928caef2d04971dc81d5627b17cb5",
+    "src/Moodle.Application/Seeding/SeedRunner.cs": "cea4ae1984f9c123321ee8a9e684ae3054ba21a32b7b09375cbce80536b1c81d",
+    "src/Moodle.Infrastructure/Persistence/Migrations/20261117103930_AsgInitial.cs": "e50eca1219e466841d6f466c3e3a39e497fb78be3897b0bb424b68d8c6442599",
+    "src/Moodle.Infrastructure/Persistence/Migrations/20261119151545_AsgFileSubmission.cs": "b5f5295d23c8bf15dd65b70b3e41f63f143f62542734f80f42dc0e0c2850756b",
+    "src/Moodle.Infrastructure/Persistence/Migrations/20261121173057_AsgDeletedCourses.cs": "719a9b0e405c54f23146f83279dd9fb927de43dca20dd6c87120839a1040ef89",
+    "src/Moodle.Infrastructure/Grading/Migrations/20261118175111_InitialGrd.cs": "751addc9f4cc36d1bc31c3a082907149eb2f18145ea938304137459ae8a81026",
+    "src/Moodle.Infrastructure/Files/Migrations/20261118201202_InitialFiles.cs": "5da68ded342807ff0edb552883a3de91ae68f49c5b10fcc8682d9f8f17a8e736",
+    "src/Moodle.Infrastructure/Files/Migrations/20261119120420_FileEntryUniqueActiveOnly.cs": "44c43fca0e6d2398b44dd4200ced142bbc100e5ec3631669f9fc744d8b9097fb",
+    "src/Moodle.Infrastructure/Files/Migrations/20261120194844_FileEntryDeletedAtIndex.cs": "aefcbc67faa2ee86e6a4288b35207d324fb321c003b6067b816ceb9293e3f3ed",
+    "src/Moodle.Infrastructure/Assignments/AssignmentFilePolicy.cs": "a6b4a5d2ef8b177a4ad03662fda690c22a2ed7bb9c4d5aa88f281d3abeed9024",
+    "src/Moodle.Infrastructure/Files/LocalDiskFileStore.cs": "a0e71c9e46739edef3d10d91a9adbb27b7f85e900377a1e207dbee63ab81fd4c",
+    "src/Moodle.Application/Files/UploadValidation.cs": "84a1d0a0fb0b903bf334519c836e443a5b025561ec1c629e8d385aecb1c80c1d",
+    "src/Moodle.Application/Assignments/AssignmentService.cs": "1bd74df0b9f8131d7844b7f86c71b1b3214e32fe8a9ceb08556ef7e399b5201b"
+  },
+  "meaning": "Read-only schema snapshot; no import executed. Source table names are logical Moodle names without deployment prefix."
+}

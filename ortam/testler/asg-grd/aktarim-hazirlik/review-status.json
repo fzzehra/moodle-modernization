@@ -1,0 +1,169 @@
+{
+  "review_date": "2026-12-05",
+  "branch": "ceren/wbs4-asg-grd-file-aktarim",
+  "start_main": "d2428d0bf5f787659a733885157b7ee0d227736e",
+  "end_main": "4dcc3d916410a74d6385b381f00dcc50adea6c4a",
+  "published_changes": [
+    {
+      "pr": 68,
+      "scope": "SonarCloud workflows and scope tooling; no migration model changes"
+    },
+    {
+      "pr": 101,
+      "scope": "Fatma Zehra K16/K18 docs/evidence; fast-forward included, own files unchanged"
+    },
+    {
+      "branch": "sinem/grd-remaining-comparison",
+      "scope": "17 comparison test/evidence/document files; no src changes; not merged or executed"
+    },
+    {
+      "pr": 99,
+      "scope": "Final fetch: PR99 merged into main at 4dcc3d9. Included via main fast-forward. Eleven ASG comparison files only; src and WBS4 schemas unchanged; tests not executed in this task."
+    },
+    {
+      "pr": 100,
+      "scope": "WBS7 templates/checklists remain outside this task"
+    },
+    {
+      "branch": "origin/fatma/wbs6-genel",
+      "head": "2bcf763b05dd2c8f274f446ea496a428abf0086f",
+      "files": [
+        "docs/WBS-3-gelistirme.md",
+        "docs/WBS-6-kalite-olcumu.md",
+        "ortam/testler/wbs6-k16/__pycache__/sloc_cocomo.cpython-314.pyc"
+      ],
+      "scope": "WBS3 effort/SLOC summary, WBS6 general evaluation and one generated pyc; no migration schema changes; branch not merged, its cache not included in this delivery."
+    },
+    {
+      "branch": "origin/sinem/sonarcloud-pr-export-fix",
+      "head": "9854f53014d151f9517c68f4a0d208e8200deb78",
+      "files": [
+        ".github/workflows/sonarcloud.yml",
+        "quality/README.md"
+      ],
+      "scope": "End-fetch review; WBS6 report or CI workflow changes, no ASG/GRD/FILE source schema or importer changes; not merged."
+    }
+  ],
+  "infrastructure": {
+    "published_seray_refs_checked": 15,
+    "source_and_target_connections": "No published Moodle data import path found; seed and EF schema migrations are different.",
+    "runner_idmap_transaction_checkpoint_reports": "No implemented import contract found in inspected published refs; unpublished work unknown.",
+    "action": "Independent fixtures and mapping only; no alternative framework.",
+    "published_seray_refs": [
+      "origin/newseray 96e5eaf1997eac981639e23f35718b875772ccc0",
+      "origin/seray/crs-tohumlama 8b9ad44ddc0c73d90aaba803515e4c43a6f3b609",
+      "origin/seray/file-altyapi 21531c52068c66627b15b8181c462f2099beddb8",
+      "origin/seray/file-depolama 6cce1e335dc7f64847aae81b8832735ab183cdfe",
+      "origin/seray/filestore-eszamanlilik e2b50d0f83a6ccd43fe4b54dec9360035d95ec50",
+      "origin/seray/iskelet-altyapi 84dba79dfc8611e31fc668a3b6543d8ef1f2fa86",
+      "origin/seray/izlenebilirlik-file b5adb9b7890febccbe70118b3bc2add4b47be070",
+      "origin/seray/seed-clamav-bekleme bed758feb98949c9bb1dac165f701702d8cdd82c",
+      "origin/seray/tfile-eski-sonuclar 47110b3ffe82a3e065ed4c3d822af6a6e18c406e",
+      "origin/seray/wbs-dosya-yonetimi 40c581d5a3203e830d73f86f31ef432b30c7f996",
+      "origin/seray/wbs2-dil-mimari 5c57626c03108558ca4a31f738103d93ebef7cd9",
+      "origin/seray/wbs2-surum-plani aa627ae8109b8627bbde7ad99d1df570dddf69de",
+      "origin/seray/wbs3-altyapi-efor 1e052dd2c2aaa728acaede9271aa2c75572683cb",
+      "origin/seray/wbs7-surec-ilk-adimlar c795056d925c9a09b5926987a1cd058d3aa73216",
+      "origin/seray/yz-kaydi-tohumlama 54ac378e20bc0b3c3f713b3c7eb80dbd85b39060"
+    ]
+  },
+  "pull_requests": [
+    {
+      "number": 59,
+      "state": "open",
+      "merged": false,
+      "mergeable": null,
+      "mergeable_state": "unknown",
+      "head": "768ed440d82606627788fb07cbaa16c5451ead36",
+      "base": "558a2ff0b6f8bcd0d652b36177fa0bc4fd9edb35",
+      "title": "docs(asg-file): finalize WBS-3 follow-up and verify shared content locking",
+      "url": "https://github.com/fzzehra/moodle-modernization/pull/59"
+    },
+    {
+      "number": 60,
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "clean",
+      "head": "199b871f5da0701fe7d96ff77dc7c544927f3047",
+      "base": "9b99f11a91f2d48601e374cb73ac44d7f6a6e108",
+      "title": "docs(asg): document Moodle to .NET transformation and traceability",
+      "url": "https://github.com/fzzehra/moodle-modernization/pull/60"
+    },
+    {
+      "number": 90,
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "clean",
+      "head": "fb5cec940723fca2b5cb056ca518ed567c5f3a06",
+      "base": "8f2502322bfa473f168e70599eefdefa12e7bc20",
+      "title": "docs(wbs6): finalize K8 K9 K10 report and evidence validation",
+      "url": "https://github.com/fzzehra/moodle-modernization/pull/90"
+    },
+    {
+      "number": 94,
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "clean",
+      "head": "face188bf6f823de4b1aea24231352ead4a5f79d",
+      "base": "d6e64d83f6d1addd574f03d98270d8904d80baab",
+      "title": "test(wbs5): add FILE legacy-modern comparisons and evidence",
+      "url": "https://github.com/fzzehra/moodle-modernization/pull/94"
+    },
+    {
+      "number": 97,
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "clean",
+      "head": "93cc8a2e431652d4f882f8c2a478d5bb8d6d9447",
+      "base": "122643fd4220bfe6c04d8c6b944709df61e75f1c",
+      "title": "docs(wbs7): add decision checklists and transferability assessment",
+      "url": "https://github.com/fzzehra/moodle-modernization/pull/97"
+    },
+    {
+      "number": 99,
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "clean",
+      "head": "c2c282f7d8e1adb1d15cc1ba5e21f2e48968c218",
+      "base": "122643fd4220bfe6c04d8c6b944709df61e75f1c",
+      "title": "Irem/wbs5 asg izole kopya",
+      "url": "https://github.com/fzzehra/moodle-modernization/pull/99"
+    },
+    {
+      "number": 100,
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "unstable",
+      "head": "ef9fbfc61daa7d293d8145081c8f02e4548a879c",
+      "base": "d2428d0bf5f787659a733885157b7ee0d227736e",
+      "title": "Irem/wbs7 sablonlar yz kontrol",
+      "url": "https://github.com/fzzehra/moodle-modernization/pull/100"
+    }
+  ],
+  "performed": {
+    "actual_import": false,
+    "production_database_changes": false,
+    "commit": false,
+    "push": false,
+    "new_pull_request": false,
+    "other_wbs_sections_modified": false,
+    "ai_active_effort": "not measured"
+  },
+  "checks": {
+    "markdown_mapping_rows": 40,
+    "mapping_tables": 7,
+    "mandatory_fixtures": 19,
+    "sensitive_scan_findings": 0,
+    "python_syntax": "passed",
+    "git_diff_check": "passed",
+    "other_owner_sections": "byte-identical outside WBS4 section 5",
+    "fixture_schema_manifest_checks_passed": 774,
+    "fixture_schema_manifest_checks_failed": 0
+  }
+}

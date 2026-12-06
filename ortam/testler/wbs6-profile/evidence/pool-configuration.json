@@ -1,0 +1,16 @@
+{
+  "source": "Only pool settings extracted in memory from isolated diagnostic clone environment. No credentials/connection strings exported. Runtime appsettings/provider overrides outside Env not asserted absent.",
+  "entries": [
+    {
+      "configuration_key": "ConnectionStrings__Default",
+      "explicit_pool_settings": {
+        "pooling": "not explicitly set",
+        "minimumpoolsize": "not explicitly set",
+        "maximumpoolsize": "not explicitly set",
+        "connectionidlelifetime": "not explicitly set",
+        "connectionpruninginterval": "not explicitly set"
+      }
+    }
+  ],
+  "default_reference": "https://www.npgsql.org/doc/connection-string-parameters.html"
+}

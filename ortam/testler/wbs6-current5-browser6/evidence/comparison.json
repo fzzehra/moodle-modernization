@@ -1,0 +1,1920 @@
+{
+  "results": {
+    "browser-old-list-5": {
+      "complete": true,
+      "runs": [
+        {
+          "mean_ms": 2698.719248,
+          "median_ms": 2646.2772485,
+          "p95_ms": 4389.67040835,
+          "requests": 22,
+          "rps": 1.4666666666666666,
+          "error_pct": 0,
+          "successful_requests": 22,
+          "successful_rps": 1.4666666666666666,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-old": {
+              "cpu_mean": 393.66,
+              "cpu_peak": 397.14,
+              "ram_mean": 315.74,
+              "ram_peak": 350.5,
+              "samples": 5
+            },
+            "wbs6-old-db": {
+              "cpu_mean": 4.312,
+              "cpu_peak": 8.23,
+              "ram_mean": 27.958000000000002,
+              "ram_peak": 29.7,
+              "samples": 5
+            },
+            "wbs6-generator": {
+              "cpu_mean": 67.534,
+              "cpu_peak": 142.96,
+              "ram_mean": 488.34,
+              "ram_peak": 622.0,
+              "samples": 5
+            }
+          }
+        },
+        {
+          "mean_ms": 2760.6056199565214,
+          "median_ms": 2617.676345,
+          "p95_ms": 4295.532223699999,
+          "requests": 23,
+          "rps": 1.5333333333333334,
+          "error_pct": 0,
+          "successful_requests": 23,
+          "successful_rps": 1.5333333333333334,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-old": {
+              "cpu_mean": 391.336,
+              "cpu_peak": 394.75,
+              "ram_mean": 280.82,
+              "ram_peak": 294.2,
+              "samples": 5
+            },
+            "wbs6-old-db": {
+              "cpu_mean": 2.348,
+              "cpu_peak": 8.44,
+              "ram_mean": 27.79,
+              "ram_peak": 34.33,
+              "samples": 5
+            },
+            "wbs6-generator": {
+              "cpu_mean": 52.936,
+              "cpu_peak": 103.52,
+              "ram_mean": 462.68,
+              "ram_peak": 624.1,
+              "samples": 5
+            }
+          }
+        },
+        {
+          "mean_ms": 2808.3485485,
+          "median_ms": 2440.088029500001,
+          "p95_ms": 4412.11402725,
+          "requests": 22,
+          "rps": 1.4666666666666666,
+          "error_pct": 0,
+          "successful_requests": 22,
+          "successful_rps": 1.4666666666666666,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-old": {
+              "cpu_mean": 392.626,
+              "cpu_peak": 394.05,
+              "ram_mean": 287.08,
+              "ram_peak": 299.3,
+              "samples": 5
+            },
+            "wbs6-old-db": {
+              "cpu_mean": 4.454,
+              "cpu_peak": 9.1,
+              "ram_mean": 29.308,
+              "ram_peak": 33.05,
+              "samples": 5
+            },
+            "wbs6-generator": {
+              "cpu_mean": 86.57,
+              "cpu_peak": 192.48,
+              "ram_mean": 471.96000000000004,
+              "ram_peak": 598.2,
+              "samples": 5
+            }
+          }
+        },
+        {
+          "mean_ms": 2893.0461587272725,
+          "median_ms": 2865.603316500001,
+          "p95_ms": 4040.5071316,
+          "requests": 22,
+          "rps": 1.4666666666666666,
+          "error_pct": 0,
+          "successful_requests": 22,
+          "successful_rps": 1.4666666666666666,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-old": {
+              "cpu_mean": 393.074,
+              "cpu_peak": 400.7,
+              "ram_mean": 282.0,
+              "ram_peak": 296.8,
+              "samples": 5
+            },
+            "wbs6-old-db": {
+              "cpu_mean": 8.368,
+              "cpu_peak": 15.69,
+              "ram_mean": 30.878,
+              "ram_peak": 37.54,
+              "samples": 5
+            },
+            "wbs6-generator": {
+              "cpu_mean": 80.442,
+              "cpu_peak": 156.94,
+              "ram_mean": 479.91999999999996,
+              "ram_peak": 628.3,
+              "samples": 5
+            }
+          }
+        },
+        {
+          "mean_ms": 2994.008441714286,
+          "median_ms": 3006.1136320000005,
+          "p95_ms": 4426.016847000001,
+          "requests": 21,
+          "rps": 1.4,
+          "error_pct": 0,
+          "successful_requests": 21,
+          "successful_rps": 1.4,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-old": {
+              "cpu_mean": 396.55400000000003,
+              "cpu_peak": 406.41,
+              "ram_mean": 279.28,
+              "ram_peak": 295.9,
+              "samples": 5
+            },
+            "wbs6-old-db": {
+              "cpu_mean": 1.268,
+              "cpu_peak": 3.27,
+              "ram_mean": 26.624,
+              "ram_peak": 26.7,
+              "samples": 5
+            },
+            "wbs6-generator": {
+              "cpu_mean": 74.648,
+              "cpu_peak": 139.78,
+              "ram_mean": 470.4,
+              "ram_peak": 593.6,
+              "samples": 5
+            }
+          }
+        }
+      ],
+      "mean_ms": 2830.945603379616,
+      "median_ms": 2646.2772485,
+      "p95_ms": 4389.67040835,
+      "requests": 110,
+      "rps": 1.4666666666666666,
+      "error_pct": 0.0,
+      "successful_requests": 110,
+      "successful_rps": 1.4666666666666666,
+      "latency_censored": false,
+      "resources": {
+        "app": {
+          "cpu_mean": 393.45,
+          "cpu_peak": 406.41,
+          "ram_mean": 288.984,
+          "ram_peak": 350.5
+        },
+        "db": {
+          "cpu_mean": 4.15,
+          "cpu_peak": 15.69,
+          "ram_mean": 28.511599999999998,
+          "ram_peak": 37.54
+        }
+      }
+    },
+    "browser-new-list-5": {
+      "complete": true,
+      "runs": [
+        {
+          "mean_ms": 171.111210876923,
+          "median_ms": 162.48814800000036,
+          "p95_ms": 251.29163920000002,
+          "requests": 65,
+          "rps": 4.333333333333333,
+          "error_pct": 0,
+          "successful_requests": 65,
+          "successful_rps": 4.333333333333333,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-new": {
+              "cpu_mean": 28.765,
+              "cpu_peak": 47.77,
+              "ram_mean": 191.3,
+              "ram_peak": 207.3,
+              "samples": 4
+            },
+            "wbs6-new-db": {
+              "cpu_mean": 2.55,
+              "cpu_peak": 2.77,
+              "ram_mean": 44.22,
+              "ram_peak": 44.29,
+              "samples": 4
+            },
+            "wbs6-generator": {
+              "cpu_mean": 68.235,
+              "cpu_peak": 81.09,
+              "ram_mean": 280.5,
+              "ram_peak": 329.6,
+              "samples": 4
+            }
+          }
+        },
+        {
+          "mean_ms": 173.5793038,
+          "median_ms": 163.509726,
+          "p95_ms": 268.3041179999997,
+          "requests": 65,
+          "rps": 4.333333333333333,
+          "error_pct": 0,
+          "successful_requests": 65,
+          "successful_rps": 4.333333333333333,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-new": {
+              "cpu_mean": 10.907499999999999,
+              "cpu_peak": 17.29,
+              "ram_mean": 207.275,
+              "ram_peak": 207.6,
+              "samples": 4
+            },
+            "wbs6-new-db": {
+              "cpu_mean": 2.8850000000000002,
+              "cpu_peak": 3.22,
+              "ram_mean": 44.9275,
+              "ram_peak": 45.48,
+              "samples": 4
+            },
+            "wbs6-generator": {
+              "cpu_mean": 64.86749999999999,
+              "cpu_peak": 81.91,
+              "ram_mean": 284.6,
+              "ram_peak": 327.0,
+              "samples": 4
+            }
+          }
+        },
+        {
+          "mean_ms": 165.11390440909088,
+          "median_ms": 155.51045799999974,
+          "p95_ms": 264.713091,
+          "requests": 66,
+          "rps": 4.4,
+          "error_pct": 0,
+          "successful_requests": 66,
+          "successful_rps": 4.4,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-new": {
+              "cpu_mean": 13.6825,
+              "cpu_peak": 16.08,
+              "ram_mean": 212.575,
+              "ram_peak": 213.1,
+              "samples": 4
+            },
+            "wbs6-new-db": {
+              "cpu_mean": 1.935,
+              "cpu_peak": 2.76,
+              "ram_mean": 45.1125,
+              "ram_peak": 45.24,
+              "samples": 4
+            },
+            "wbs6-generator": {
+              "cpu_mean": 64.16,
+              "cpu_peak": 81.87,
+              "ram_mean": 283.1,
+              "ram_peak": 331.1,
+              "samples": 4
+            }
+          }
+        },
+        {
+          "mean_ms": 161.80503168181818,
+          "median_ms": 153.6166589999998,
+          "p95_ms": 284.25249625000004,
+          "requests": 66,
+          "rps": 4.4,
+          "error_pct": 0,
+          "successful_requests": 66,
+          "successful_rps": 4.4,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-new": {
+              "cpu_mean": 11.0125,
+              "cpu_peak": 12.82,
+              "ram_mean": 214.77499999999998,
+              "ram_peak": 217.6,
+              "samples": 4
+            },
+            "wbs6-new-db": {
+              "cpu_mean": 2.45,
+              "cpu_peak": 2.6,
+              "ram_mean": 45.335,
+              "ram_peak": 45.53,
+              "samples": 4
+            },
+            "wbs6-generator": {
+              "cpu_mean": 71.22,
+              "cpu_peak": 82.61,
+              "ram_mean": 284.65,
+              "ram_peak": 336.1,
+              "samples": 4
+            }
+          }
+        },
+        {
+          "mean_ms": 157.79028279104472,
+          "median_ms": 144.8158480000002,
+          "p95_ms": 288.7895373000001,
+          "requests": 67,
+          "rps": 4.466666666666667,
+          "error_pct": 0,
+          "successful_requests": 67,
+          "successful_rps": 4.466666666666667,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-new": {
+              "cpu_mean": 12.8025,
+              "cpu_peak": 13.93,
+              "ram_mean": 218.3,
+              "ram_peak": 219.5,
+              "samples": 4
+            },
+            "wbs6-new-db": {
+              "cpu_mean": 2.2525,
+              "cpu_peak": 2.9,
+              "ram_mean": 45.402499999999996,
+              "ram_peak": 45.93,
+              "samples": 4
+            },
+            "wbs6-generator": {
+              "cpu_mean": 68.4825,
+              "cpu_peak": 82.83,
+              "ram_mean": 282.3,
+              "ram_peak": 330.7,
+              "samples": 4
+            }
+          }
+        }
+      ],
+      "mean_ms": 165.87994671177535,
+      "median_ms": 155.51045799999974,
+      "p95_ms": 268.3041179999997,
+      "requests": 329,
+      "rps": 4.386666666666667,
+      "error_pct": 0.0,
+      "successful_requests": 329,
+      "successful_rps": 4.386666666666667,
+      "latency_censored": false,
+      "resources": {
+        "app": {
+          "cpu_mean": 15.434000000000001,
+          "cpu_peak": 47.77,
+          "ram_mean": 208.84499999999997,
+          "ram_peak": 219.5
+        },
+        "db": {
+          "cpu_mean": 2.4145,
+          "cpu_peak": 3.22,
+          "ram_mean": 44.9995,
+          "ram_peak": 45.93
+        }
+      }
+    },
+    "browser-old-course-5": {
+      "complete": true,
+      "runs": [
+        {
+          "mean_ms": 2944.1473786190477,
+          "median_ms": 2800.0883059999996,
+          "p95_ms": 4406.381986,
+          "requests": 21,
+          "rps": 1.4,
+          "error_pct": 0,
+          "successful_requests": 21,
+          "successful_rps": 1.4,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-old": {
+              "cpu_mean": 402.234,
+              "cpu_peak": 407.33,
+              "ram_mean": 289.06,
+              "ram_peak": 299.4,
+              "samples": 5
+            },
+            "wbs6-old-db": {
+              "cpu_mean": 4.106,
+              "cpu_peak": 9.22,
+              "ram_mean": 30.318,
+              "ram_peak": 33.54,
+              "samples": 5
+            },
+            "wbs6-generator": {
+              "cpu_mean": 165.372,
+              "cpu_peak": 199.34,
+              "ram_mean": 527.92,
+              "ram_peak": 700.8,
+              "samples": 5
+            }
+          }
+        },
+        {
+          "mean_ms": 3109.3127387000004,
+          "median_ms": 2845.963561499999,
+          "p95_ms": 4712.17294165,
+          "requests": 20,
+          "rps": 1.3333333333333333,
+          "error_pct": 0,
+          "successful_requests": 20,
+          "successful_rps": 1.3333333333333333,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-old": {
+              "cpu_mean": 393.262,
+              "cpu_peak": 400.21,
+              "ram_mean": 295.42,
+              "ram_peak": 305.6,
+              "samples": 5
+            },
+            "wbs6-old-db": {
+              "cpu_mean": 3.4,
+              "cpu_peak": 8.75,
+              "ram_mean": 29.812,
+              "ram_peak": 33.97,
+              "samples": 5
+            },
+            "wbs6-generator": {
+              "cpu_mean": 164.404,
+              "cpu_peak": 233.84,
+              "ram_mean": 519.96,
+              "ram_peak": 686.7,
+              "samples": 5
+            }
+          }
+        },
+        {
+          "mean_ms": 2893.0202693809524,
+          "median_ms": 2621.704784999999,
+          "p95_ms": 4644.2990469999995,
+          "requests": 21,
+          "rps": 1.4,
+          "error_pct": 0,
+          "successful_requests": 21,
+          "successful_rps": 1.4,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-old": {
+              "cpu_mean": 385.964,
+              "cpu_peak": 394.68,
+              "ram_mean": 298.92,
+              "ram_peak": 314.5,
+              "samples": 5
+            },
+            "wbs6-old-db": {
+              "cpu_mean": 8.822000000000001,
+              "cpu_peak": 15.43,
+              "ram_mean": 31.468,
+              "ram_peak": 34.74,
+              "samples": 5
+            },
+            "wbs6-generator": {
+              "cpu_mean": 142.326,
+              "cpu_peak": 177.81,
+              "ram_mean": 521.04,
+              "ram_peak": 685.8,
+              "samples": 5
+            }
+          }
+        },
+        {
+          "mean_ms": 2916.0313775238096,
+          "median_ms": 2483.927638000001,
+          "p95_ms": 4570.391962,
+          "requests": 21,
+          "rps": 1.4,
+          "error_pct": 0,
+          "successful_requests": 21,
+          "successful_rps": 1.4,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-old": {
+              "cpu_mean": 390.022,
+              "cpu_peak": 398.22,
+              "ram_mean": 296.06,
+              "ram_peak": 305.5,
+              "samples": 5
+            },
+            "wbs6-old-db": {
+              "cpu_mean": 5.294,
+              "cpu_peak": 15.35,
+              "ram_mean": 29.398,
+              "ram_peak": 33.89,
+              "samples": 5
+            },
+            "wbs6-generator": {
+              "cpu_mean": 124.696,
+              "cpu_peak": 159.98,
+              "ram_mean": 532.18,
+              "ram_peak": 712.1,
+              "samples": 5
+            }
+          }
+        },
+        {
+          "mean_ms": 2919.3140080000003,
+          "median_ms": 2600.1902019999998,
+          "p95_ms": 4870.088402,
+          "requests": 21,
+          "rps": 1.4,
+          "error_pct": 0,
+          "successful_requests": 21,
+          "successful_rps": 1.4,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-old": {
+              "cpu_mean": 398.54,
+              "cpu_peak": 408.01,
+              "ram_mean": 294.59999999999997,
+              "ram_peak": 308.0,
+              "samples": 5
+            },
+            "wbs6-old-db": {
+              "cpu_mean": 3.376,
+              "cpu_peak": 10.01,
+              "ram_mean": 30.81,
+              "ram_peak": 37.2,
+              "samples": 5
+            },
+            "wbs6-generator": {
+              "cpu_mean": 146.602,
+              "cpu_peak": 212.5,
+              "ram_mean": 503.34000000000003,
+              "ram_peak": 637.7,
+              "samples": 5
+            }
+          }
+        }
+      ],
+      "mean_ms": 2956.365154444762,
+      "median_ms": 2621.704784999999,
+      "p95_ms": 4644.2990469999995,
+      "requests": 104,
+      "rps": 1.3866666666666665,
+      "error_pct": 0.0,
+      "successful_requests": 104,
+      "successful_rps": 1.3866666666666667,
+      "latency_censored": false,
+      "resources": {
+        "app": {
+          "cpu_mean": 394.00440000000003,
+          "cpu_peak": 408.01,
+          "ram_mean": 294.812,
+          "ram_peak": 314.5
+        },
+        "db": {
+          "cpu_mean": 4.9996,
+          "cpu_peak": 15.43,
+          "ram_mean": 30.3612,
+          "ram_peak": 37.2
+        }
+      }
+    },
+    "browser-new-course-5": {
+      "complete": true,
+      "runs": [
+        {
+          "mean_ms": 159.88214601492533,
+          "median_ms": 157.9580050000004,
+          "p95_ms": 246.70899509999998,
+          "requests": 67,
+          "rps": 4.466666666666667,
+          "error_pct": 0,
+          "successful_requests": 67,
+          "successful_rps": 4.466666666666667,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-new": {
+              "cpu_mean": 12.845,
+              "cpu_peak": 18.82,
+              "ram_mean": 224.975,
+              "ram_peak": 229.6,
+              "samples": 4
+            },
+            "wbs6-new-db": {
+              "cpu_mean": 1.345,
+              "cpu_peak": 2.48,
+              "ram_mean": 45.625,
+              "ram_peak": 45.8,
+              "samples": 4
+            },
+            "wbs6-generator": {
+              "cpu_mean": 71.66499999999999,
+              "cpu_peak": 89.65,
+              "ram_mean": 277.025,
+              "ram_peak": 319.0,
+              "samples": 4
+            }
+          }
+        },
+        {
+          "mean_ms": 166.54426710769218,
+          "median_ms": 161.91432899999927,
+          "p95_ms": 225.31444860000002,
+          "requests": 65,
+          "rps": 4.333333333333333,
+          "error_pct": 0,
+          "successful_requests": 65,
+          "successful_rps": 4.333333333333333,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-new": {
+              "cpu_mean": 10.96,
+              "cpu_peak": 13.31,
+              "ram_mean": 231.3,
+              "ram_peak": 231.7,
+              "samples": 4
+            },
+            "wbs6-new-db": {
+              "cpu_mean": 1.5875,
+              "cpu_peak": 2.36,
+              "ram_mean": 45.6375,
+              "ram_peak": 46.05,
+              "samples": 4
+            },
+            "wbs6-generator": {
+              "cpu_mean": 66.115,
+              "cpu_peak": 81.61,
+              "ram_mean": 275.325,
+              "ram_peak": 314.9,
+              "samples": 4
+            }
+          }
+        },
+        {
+          "mean_ms": 159.99981856060603,
+          "median_ms": 153.73822049999967,
+          "p95_ms": 308.8598065000001,
+          "requests": 66,
+          "rps": 4.4,
+          "error_pct": 0,
+          "successful_requests": 66,
+          "successful_rps": 4.4,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-new": {
+              "cpu_mean": 12.805,
+              "cpu_peak": 16.82,
+              "ram_mean": 232.425,
+              "ram_peak": 232.7,
+              "samples": 4
+            },
+            "wbs6-new-db": {
+              "cpu_mean": 1.7625,
+              "cpu_peak": 1.95,
+              "ram_mean": 45.8875,
+              "ram_peak": 46.03,
+              "samples": 4
+            },
+            "wbs6-generator": {
+              "cpu_mean": 65.03,
+              "cpu_peak": 78.04,
+              "ram_mean": 270.275,
+              "ram_peak": 315.7,
+              "samples": 4
+            }
+          }
+        },
+        {
+          "mean_ms": 121.78402605714285,
+          "median_ms": 122.92766800000027,
+          "p95_ms": 262.5045590999998,
+          "requests": 70,
+          "rps": 4.666666666666667,
+          "error_pct": 0,
+          "successful_requests": 70,
+          "successful_rps": 4.666666666666667,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-new": {
+              "cpu_mean": 12.26,
+              "cpu_peak": 14.1,
+              "ram_mean": 232.775,
+              "ram_peak": 233.4,
+              "samples": 4
+            },
+            "wbs6-new-db": {
+              "cpu_mean": 1.7575,
+              "cpu_peak": 2.16,
+              "ram_mean": 46.042500000000004,
+              "ram_peak": 46.18,
+              "samples": 4
+            },
+            "wbs6-generator": {
+              "cpu_mean": 70.3775,
+              "cpu_peak": 81.85,
+              "ram_mean": 279.8,
+              "ram_peak": 317.3,
+              "samples": 4
+            }
+          }
+        },
+        {
+          "mean_ms": 155.86877283333317,
+          "median_ms": 153.0113869999998,
+          "p95_ms": 215.69049499999997,
+          "requests": 66,
+          "rps": 4.4,
+          "error_pct": 0,
+          "successful_requests": 66,
+          "successful_rps": 4.4,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-new": {
+              "cpu_mean": 11.2975,
+              "cpu_peak": 12.96,
+              "ram_mean": 232.9,
+              "ram_peak": 233.4,
+              "samples": 4
+            },
+            "wbs6-new-db": {
+              "cpu_mean": 1.6400000000000001,
+              "cpu_peak": 1.9,
+              "ram_mean": 46.19,
+              "ram_peak": 46.26,
+              "samples": 4
+            },
+            "wbs6-generator": {
+              "cpu_mean": 64.895,
+              "cpu_peak": 82.05,
+              "ram_mean": 273.15,
+              "ram_peak": 317.1,
+              "samples": 4
+            }
+          }
+        }
+      ],
+      "mean_ms": 152.8158061147399,
+      "median_ms": 153.73822049999967,
+      "p95_ms": 246.70899509999998,
+      "requests": 334,
+      "rps": 4.453333333333333,
+      "error_pct": 0.0,
+      "successful_requests": 334,
+      "successful_rps": 4.453333333333333,
+      "latency_censored": false,
+      "resources": {
+        "app": {
+          "cpu_mean": 12.0335,
+          "cpu_peak": 18.82,
+          "ram_mean": 230.875,
+          "ram_peak": 233.4
+        },
+        "db": {
+          "cpu_mean": 1.6184999999999998,
+          "cpu_peak": 2.48,
+          "ram_mean": 45.8765,
+          "ram_peak": 46.26
+        }
+      }
+    },
+    "browser-old-assignment-5": {
+      "complete": true,
+      "runs": [
+        {
+          "mean_ms": 3076.650551904762,
+          "median_ms": 2900.1394999999993,
+          "p95_ms": 4482.510962,
+          "requests": 21,
+          "rps": 1.4,
+          "error_pct": 0,
+          "successful_requests": 21,
+          "successful_rps": 1.4,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-old": {
+              "cpu_mean": 388.834,
+              "cpu_peak": 394.08,
+              "ram_mean": 293.06,
+              "ram_peak": 311.3,
+              "samples": 5
+            },
+            "wbs6-old-db": {
+              "cpu_mean": 9.144,
+              "cpu_peak": 18.01,
+              "ram_mean": 35.876,
+              "ram_peak": 39.39,
+              "samples": 5
+            },
+            "wbs6-generator": {
+              "cpu_mean": 134.652,
+              "cpu_peak": 143.85,
+              "ram_mean": 525.2,
+              "ram_peak": 674.4,
+              "samples": 5
+            }
+          }
+        },
+        {
+          "mean_ms": 3324.8379529499994,
+          "median_ms": 3013.7369794999995,
+          "p95_ms": 4553.26168755,
+          "requests": 20,
+          "rps": 1.3333333333333333,
+          "error_pct": 0,
+          "successful_requests": 20,
+          "successful_rps": 1.3333333333333333,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-old": {
+              "cpu_mean": 392.452,
+              "cpu_peak": 396.45,
+              "ram_mean": 293.3,
+              "ram_peak": 305.4,
+              "samples": 5
+            },
+            "wbs6-old-db": {
+              "cpu_mean": 9.082,
+              "cpu_peak": 30.46,
+              "ram_mean": 33.872,
+              "ram_peak": 41.01,
+              "samples": 5
+            },
+            "wbs6-generator": {
+              "cpu_mean": 160.192,
+              "cpu_peak": 188.56,
+              "ram_mean": 521.42,
+              "ram_peak": 646.9,
+              "samples": 5
+            }
+          }
+        },
+        {
+          "mean_ms": 3074.20381715,
+          "median_ms": 2800.1465849999995,
+          "p95_ms": 4693.78210945,
+          "requests": 20,
+          "rps": 1.3333333333333333,
+          "error_pct": 0,
+          "successful_requests": 20,
+          "successful_rps": 1.3333333333333333,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-old": {
+              "cpu_mean": 404.814,
+              "cpu_peak": 422.64,
+              "ram_mean": 302.84000000000003,
+              "ram_peak": 308.8,
+              "samples": 5
+            },
+            "wbs6-old-db": {
+              "cpu_mean": 9.212,
+              "cpu_peak": 20.95,
+              "ram_mean": 33.238,
+              "ram_peak": 37.32,
+              "samples": 5
+            },
+            "wbs6-generator": {
+              "cpu_mean": 144.894,
+              "cpu_peak": 168.38,
+              "ram_mean": 523.56,
+              "ram_peak": 683.5,
+              "samples": 5
+            }
+          }
+        },
+        {
+          "mean_ms": 3150.7475599499994,
+          "median_ms": 2795.10001,
+          "p95_ms": 4686.879936300001,
+          "requests": 20,
+          "rps": 1.3333333333333333,
+          "error_pct": 0,
+          "successful_requests": 20,
+          "successful_rps": 1.3333333333333333,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-old": {
+              "cpu_mean": 397.83,
+              "cpu_peak": 406.32,
+              "ram_mean": 289.36,
+              "ram_peak": 302.5,
+              "samples": 5
+            },
+            "wbs6-old-db": {
+              "cpu_mean": 2.278,
+              "cpu_peak": 5.79,
+              "ram_mean": 31.644000000000002,
+              "ram_peak": 37.31,
+              "samples": 5
+            },
+            "wbs6-generator": {
+              "cpu_mean": 163.486,
+              "cpu_peak": 242.02,
+              "ram_mean": 537.0,
+              "ram_peak": 698.5,
+              "samples": 5
+            }
+          }
+        },
+        {
+          "mean_ms": 3037.4458505714283,
+          "median_ms": 2849.5407449999993,
+          "p95_ms": 4510.297068,
+          "requests": 21,
+          "rps": 1.4,
+          "error_pct": 0,
+          "successful_requests": 21,
+          "successful_rps": 1.4,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-old": {
+              "cpu_mean": 387.072,
+              "cpu_peak": 391.44,
+              "ram_mean": 297.8,
+              "ram_peak": 309.7,
+              "samples": 5
+            },
+            "wbs6-old-db": {
+              "cpu_mean": 11.368,
+              "cpu_peak": 25.39,
+              "ram_mean": 35.018,
+              "ram_peak": 38.58,
+              "samples": 5
+            },
+            "wbs6-generator": {
+              "cpu_mean": 168.688,
+              "cpu_peak": 198.97,
+              "ram_mean": 540.5,
+              "ram_peak": 682.1,
+              "samples": 5
+            }
+          }
+        }
+      ],
+      "mean_ms": 3132.777146505238,
+      "median_ms": 2849.5407449999993,
+      "p95_ms": 4553.26168755,
+      "requests": 102,
+      "rps": 1.3599999999999999,
+      "error_pct": 0.0,
+      "successful_requests": 102,
+      "successful_rps": 1.36,
+      "latency_censored": false,
+      "resources": {
+        "app": {
+          "cpu_mean": 394.2004,
+          "cpu_peak": 422.64,
+          "ram_mean": 295.272,
+          "ram_peak": 311.3
+        },
+        "db": {
+          "cpu_mean": 8.216800000000001,
+          "cpu_peak": 30.46,
+          "ram_mean": 33.9296,
+          "ram_peak": 41.01
+        }
+      }
+    },
+    "browser-new-assignment-5": {
+      "complete": true,
+      "runs": [
+        {
+          "mean_ms": 91.01981295714283,
+          "median_ms": 80.38456799999994,
+          "p95_ms": 156.3215561,
+          "requests": 70,
+          "rps": 4.666666666666667,
+          "error_pct": 0,
+          "successful_requests": 70,
+          "successful_rps": 4.666666666666667,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-new": {
+              "cpu_mean": 10.4375,
+              "cpu_peak": 15.52,
+              "ram_mean": 242.475,
+              "ram_peak": 245.9,
+              "samples": 4
+            },
+            "wbs6-new-db": {
+              "cpu_mean": 3.6725,
+              "cpu_peak": 6.77,
+              "ram_mean": 40.3925,
+              "ram_peak": 45.91,
+              "samples": 4
+            },
+            "wbs6-generator": {
+              "cpu_mean": 36.445,
+              "cpu_peak": 38.84,
+              "ram_mean": 234.925,
+              "ram_peak": 262.8,
+              "samples": 4
+            }
+          }
+        },
+        {
+          "mean_ms": 84.27720534285703,
+          "median_ms": 76.1521315,
+          "p95_ms": 159.27019259999994,
+          "requests": 70,
+          "rps": 4.666666666666667,
+          "error_pct": 0,
+          "successful_requests": 70,
+          "successful_rps": 4.666666666666667,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-new": {
+              "cpu_mean": 5.8925,
+              "cpu_peak": 6.44,
+              "ram_mean": 246.0,
+              "ram_peak": 246.2,
+              "samples": 4
+            },
+            "wbs6-new-db": {
+              "cpu_mean": 2.2525,
+              "cpu_peak": 2.36,
+              "ram_mean": 34.2675,
+              "ram_peak": 34.48,
+              "samples": 4
+            },
+            "wbs6-generator": {
+              "cpu_mean": 34.265,
+              "cpu_peak": 35.89,
+              "ram_mean": 233.42499999999998,
+              "ram_peak": 257.4,
+              "samples": 4
+            }
+          }
+        },
+        {
+          "mean_ms": 84.93875282857152,
+          "median_ms": 78.60162749999927,
+          "p95_ms": 148.64777364999995,
+          "requests": 70,
+          "rps": 4.666666666666667,
+          "error_pct": 0,
+          "successful_requests": 70,
+          "successful_rps": 4.666666666666667,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-new": {
+              "cpu_mean": 5.8,
+              "cpu_peak": 6.41,
+              "ram_mean": 246.525,
+              "ram_peak": 246.7,
+              "samples": 4
+            },
+            "wbs6-new-db": {
+              "cpu_mean": 2.4050000000000002,
+              "cpu_peak": 2.74,
+              "ram_mean": 34.6425,
+              "ram_peak": 34.88,
+              "samples": 4
+            },
+            "wbs6-generator": {
+              "cpu_mean": 35.795,
+              "cpu_peak": 39.44,
+              "ram_mean": 232.375,
+              "ram_peak": 266.2,
+              "samples": 4
+            }
+          }
+        },
+        {
+          "mean_ms": 83.20972525714289,
+          "median_ms": 75.3559560000001,
+          "p95_ms": 144.16823170000004,
+          "requests": 70,
+          "rps": 4.666666666666667,
+          "error_pct": 0,
+          "successful_requests": 70,
+          "successful_rps": 4.666666666666667,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-new": {
+              "cpu_mean": 5.7125,
+              "cpu_peak": 5.94,
+              "ram_mean": 245.425,
+              "ram_peak": 248.0,
+              "samples": 4
+            },
+            "wbs6-new-db": {
+              "cpu_mean": 2.64,
+              "cpu_peak": 3.07,
+              "ram_mean": 34.23,
+              "ram_peak": 34.54,
+              "samples": 4
+            },
+            "wbs6-generator": {
+              "cpu_mean": 36.85,
+              "cpu_peak": 43.3,
+              "ram_mean": 237.025,
+              "ram_peak": 267.6,
+              "samples": 4
+            }
+          }
+        },
+        {
+          "mean_ms": 87.36332647142852,
+          "median_ms": 76.05972749999978,
+          "p95_ms": 154.08034845,
+          "requests": 70,
+          "rps": 4.666666666666667,
+          "error_pct": 0,
+          "successful_requests": 70,
+          "successful_rps": 4.666666666666667,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-new": {
+              "cpu_mean": 6.24,
+              "cpu_peak": 6.8,
+              "ram_mean": 238.825,
+              "ram_peak": 240.9,
+              "samples": 4
+            },
+            "wbs6-new-db": {
+              "cpu_mean": 2.2350000000000003,
+              "cpu_peak": 2.47,
+              "ram_mean": 34.735,
+              "ram_peak": 34.81,
+              "samples": 4
+            },
+            "wbs6-generator": {
+              "cpu_mean": 34.2825,
+              "cpu_peak": 35.92,
+              "ram_mean": 234.65,
+              "ram_peak": 268.9,
+              "samples": 4
+            }
+          }
+        }
+      ],
+      "mean_ms": 86.16176457142856,
+      "median_ms": 76.1521315,
+      "p95_ms": 154.08034845,
+      "requests": 350,
+      "rps": 4.666666666666667,
+      "error_pct": 0.0,
+      "successful_requests": 350,
+      "successful_rps": 4.666666666666667,
+      "latency_censored": false,
+      "resources": {
+        "app": {
+          "cpu_mean": 6.8165000000000004,
+          "cpu_peak": 15.52,
+          "ram_mean": 243.85,
+          "ram_peak": 248.0
+        },
+        "db": {
+          "cpu_mean": 2.641,
+          "cpu_peak": 6.77,
+          "ram_mean": 35.653499999999994,
+          "ram_peak": 45.91
+        }
+      }
+    },
+    "browser-old-grades-5": {
+      "complete": true,
+      "runs": [
+        {
+          "mean_ms": 3041.1179170000005,
+          "median_ms": 2663.268999000001,
+          "p95_ms": 4914.99921495,
+          "requests": 20,
+          "rps": 1.3333333333333333,
+          "error_pct": 0,
+          "successful_requests": 20,
+          "successful_rps": 1.3333333333333333,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-old": {
+              "cpu_mean": 399.8,
+              "cpu_peak": 404.59,
+              "ram_mean": 288.9,
+              "ram_peak": 296.6,
+              "samples": 5
+            },
+            "wbs6-old-db": {
+              "cpu_mean": 4.218,
+              "cpu_peak": 10.86,
+              "ram_mean": 30.644,
+              "ram_peak": 33.57,
+              "samples": 5
+            },
+            "wbs6-generator": {
+              "cpu_mean": 146.818,
+              "cpu_peak": 218.65,
+              "ram_mean": 516.0,
+              "ram_peak": 679.5,
+              "samples": 5
+            }
+          }
+        },
+        {
+          "mean_ms": 3096.3782852,
+          "median_ms": 2750.0143120000007,
+          "p95_ms": 4711.2432902499995,
+          "requests": 20,
+          "rps": 1.3333333333333333,
+          "error_pct": 0,
+          "successful_requests": 20,
+          "successful_rps": 1.3333333333333333,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-old": {
+              "cpu_mean": 406.934,
+              "cpu_peak": 438.56,
+              "ram_mean": 297.5,
+              "ram_peak": 306.9,
+              "samples": 5
+            },
+            "wbs6-old-db": {
+              "cpu_mean": 1.292,
+              "cpu_peak": 3.69,
+              "ram_mean": 30.066,
+              "ram_peak": 30.98,
+              "samples": 5
+            },
+            "wbs6-generator": {
+              "cpu_mean": 126.152,
+              "cpu_peak": 157.71,
+              "ram_mean": 499.06,
+              "ram_peak": 675.9,
+              "samples": 5
+            }
+          }
+        },
+        {
+          "mean_ms": 3223.4760659000003,
+          "median_ms": 3080.0701945,
+          "p95_ms": 4778.22103515,
+          "requests": 20,
+          "rps": 1.3333333333333333,
+          "error_pct": 0,
+          "successful_requests": 20,
+          "successful_rps": 1.3333333333333333,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-old": {
+              "cpu_mean": 387.118,
+              "cpu_peak": 393.25,
+              "ram_mean": 289.34000000000003,
+              "ram_peak": 305.1,
+              "samples": 5
+            },
+            "wbs6-old-db": {
+              "cpu_mean": 4.276,
+              "cpu_peak": 13.14,
+              "ram_mean": 32.22,
+              "ram_peak": 36.13,
+              "samples": 5
+            },
+            "wbs6-generator": {
+              "cpu_mean": 149.92,
+              "cpu_peak": 174.17,
+              "ram_mean": 508.52,
+              "ram_peak": 666.9,
+              "samples": 5
+            }
+          }
+        },
+        {
+          "mean_ms": 3063.3533857499997,
+          "median_ms": 2693.911218,
+          "p95_ms": 4644.45110665,
+          "requests": 20,
+          "rps": 1.3333333333333333,
+          "error_pct": 0,
+          "successful_requests": 20,
+          "successful_rps": 1.3333333333333333,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-old": {
+              "cpu_mean": 392.952,
+              "cpu_peak": 399.21,
+              "ram_mean": 298.24,
+              "ram_peak": 308.3,
+              "samples": 5
+            },
+            "wbs6-old-db": {
+              "cpu_mean": 3.844,
+              "cpu_peak": 7.0,
+              "ram_mean": 32.346000000000004,
+              "ram_peak": 35.43,
+              "samples": 5
+            },
+            "wbs6-generator": {
+              "cpu_mean": 166.334,
+              "cpu_peak": 222.67,
+              "ram_mean": 510.15999999999997,
+              "ram_peak": 648.8,
+              "samples": 5
+            }
+          }
+        },
+        {
+          "mean_ms": 3126.4255904500005,
+          "median_ms": 2703.509389000001,
+          "p95_ms": 5013.08941665,
+          "requests": 20,
+          "rps": 1.3333333333333333,
+          "error_pct": 0,
+          "successful_requests": 20,
+          "successful_rps": 1.3333333333333333,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-old": {
+              "cpu_mean": 398.24399999999997,
+              "cpu_peak": 403.57,
+              "ram_mean": 301.14,
+              "ram_peak": 315.0,
+              "samples": 5
+            },
+            "wbs6-old-db": {
+              "cpu_mean": 3.458,
+              "cpu_peak": 11.23,
+              "ram_mean": 31.644000000000002,
+              "ram_peak": 33.53,
+              "samples": 5
+            },
+            "wbs6-generator": {
+              "cpu_mean": 148.222,
+              "cpu_peak": 202.4,
+              "ram_mean": 515.12,
+              "ram_peak": 680.8,
+              "samples": 5
+            }
+          }
+        }
+      ],
+      "mean_ms": 3110.1502488600004,
+      "median_ms": 2703.509389000001,
+      "p95_ms": 4778.22103515,
+      "requests": 100,
+      "rps": 1.3333333333333333,
+      "error_pct": 0.0,
+      "successful_requests": 100,
+      "successful_rps": 1.3333333333333333,
+      "latency_censored": false,
+      "resources": {
+        "app": {
+          "cpu_mean": 397.0096,
+          "cpu_peak": 438.56,
+          "ram_mean": 295.024,
+          "ram_peak": 315.0
+        },
+        "db": {
+          "cpu_mean": 3.4175999999999997,
+          "cpu_peak": 13.14,
+          "ram_mean": 31.384,
+          "ram_peak": 36.13
+        }
+      }
+    },
+    "browser-new-grades-5": {
+      "complete": true,
+      "runs": [
+        {
+          "mean_ms": 187.85839233333326,
+          "median_ms": 174.89474699999937,
+          "p95_ms": 292.78741850000023,
+          "requests": 66,
+          "rps": 4.4,
+          "error_pct": 0,
+          "successful_requests": 66,
+          "successful_rps": 4.4,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-new": {
+              "cpu_mean": 14.835,
+              "cpu_peak": 21.17,
+              "ram_mean": 251.45,
+              "ram_peak": 258.9,
+              "samples": 4
+            },
+            "wbs6-new-db": {
+              "cpu_mean": 2.125,
+              "cpu_peak": 2.32,
+              "ram_mean": 41.2875,
+              "ram_peak": 41.36,
+              "samples": 4
+            },
+            "wbs6-generator": {
+              "cpu_mean": 81.47,
+              "cpu_peak": 102.15,
+              "ram_mean": 276.5,
+              "ram_peak": 323.3,
+              "samples": 4
+            }
+          }
+        },
+        {
+          "mean_ms": 205.08699838461536,
+          "median_ms": 185.1804859999993,
+          "p95_ms": 288.25077479999993,
+          "requests": 65,
+          "rps": 4.333333333333333,
+          "error_pct": 0,
+          "successful_requests": 65,
+          "successful_rps": 4.333333333333333,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-new": {
+              "cpu_mean": 14.9925,
+              "cpu_peak": 16.88,
+              "ram_mean": 264.75,
+              "ram_peak": 270.9,
+              "samples": 4
+            },
+            "wbs6-new-db": {
+              "cpu_mean": 2.2425,
+              "cpu_peak": 2.8,
+              "ram_mean": 41.662499999999994,
+              "ram_peak": 41.73,
+              "samples": 4
+            },
+            "wbs6-generator": {
+              "cpu_mean": 80.3925,
+              "cpu_peak": 84.09,
+              "ram_mean": 274.65,
+              "ram_peak": 310.6,
+              "samples": 4
+            }
+          }
+        },
+        {
+          "mean_ms": 200.90982958461547,
+          "median_ms": 193.30991799999902,
+          "p95_ms": 303.3762523999999,
+          "requests": 65,
+          "rps": 4.333333333333333,
+          "error_pct": 0,
+          "successful_requests": 65,
+          "successful_rps": 4.333333333333333,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-new": {
+              "cpu_mean": 10.5075,
+              "cpu_peak": 16.72,
+              "ram_mean": 272.325,
+              "ram_peak": 273.1,
+              "samples": 4
+            },
+            "wbs6-new-db": {
+              "cpu_mean": 2.5975,
+              "cpu_peak": 2.96,
+              "ram_mean": 41.565,
+              "ram_peak": 41.78,
+              "samples": 4
+            },
+            "wbs6-generator": {
+              "cpu_mean": 64.605,
+              "cpu_peak": 83.2,
+              "ram_mean": 273.6,
+              "ram_peak": 311.2,
+              "samples": 4
+            }
+          }
+        },
+        {
+          "mean_ms": 194.34364107692306,
+          "median_ms": 186.7865470000006,
+          "p95_ms": 294.9792936,
+          "requests": 65,
+          "rps": 4.333333333333333,
+          "error_pct": 0,
+          "successful_requests": 65,
+          "successful_rps": 4.333333333333333,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-new": {
+              "cpu_mean": 12.2925,
+              "cpu_peak": 13.77,
+              "ram_mean": 271.625,
+              "ram_peak": 272.5,
+              "samples": 4
+            },
+            "wbs6-new-db": {
+              "cpu_mean": 2.1774999999999998,
+              "cpu_peak": 3.32,
+              "ram_mean": 41.4775,
+              "ram_peak": 41.57,
+              "samples": 4
+            },
+            "wbs6-generator": {
+              "cpu_mean": 64.14,
+              "cpu_peak": 83.23,
+              "ram_mean": 280.875,
+              "ram_peak": 324.7,
+              "samples": 4
+            }
+          }
+        },
+        {
+          "mean_ms": 189.21806519999998,
+          "median_ms": 182.13943699999982,
+          "p95_ms": 290.67164600000007,
+          "requests": 65,
+          "rps": 4.333333333333333,
+          "error_pct": 0,
+          "successful_requests": 65,
+          "successful_rps": 4.333333333333333,
+          "latency_censored": false,
+          "resources": {
+            "wbs6-new": {
+              "cpu_mean": 10.97,
+              "cpu_peak": 13.84,
+              "ram_mean": 272.7,
+              "ram_peak": 272.9,
+              "samples": 4
+            },
+            "wbs6-new-db": {
+              "cpu_mean": 2.395,
+              "cpu_peak": 2.5,
+              "ram_mean": 41.58,
+              "ram_peak": 41.77,
+              "samples": 4
+            },
+            "wbs6-generator": {
+              "cpu_mean": 75.56,
+              "cpu_peak": 87.41,
+              "ram_mean": 277.67499999999995,
+              "ram_peak": 318.4,
+              "samples": 4
+            }
+          }
+        }
+      ],
+      "mean_ms": 195.48338531589744,
+      "median_ms": 185.1804859999993,
+      "p95_ms": 292.78741850000023,
+      "requests": 326,
+      "rps": 4.346666666666667,
+      "error_pct": 0.0,
+      "successful_requests": 326,
+      "successful_rps": 4.346666666666667,
+      "latency_censored": false,
+      "resources": {
+        "app": {
+          "cpu_mean": 12.7195,
+          "cpu_peak": 21.17,
+          "ram_mean": 266.57,
+          "ram_peak": 273.1
+        },
+        "db": {
+          "cpu_mean": 2.3075,
+          "cpu_peak": 3.32,
+          "ram_mean": 41.5145,
+          "ram_peak": 41.78
+        }
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "mode": "browser",
+      "target": "list",
+      "vus": 5,
+      "p95_change_pct": -93.88782999539936,
+      "K8_latency": true,
+      "K9_errors": true,
+      "resources": {
+        "app": {
+          "cpu_mean": {
+            "old": 393.45,
+            "new": 15.434000000000001,
+            "change_pct": -96.07726521794383,
+            "pass": true
+          },
+          "cpu_peak": {
+            "old": 406.41,
+            "new": 47.77,
+            "change_pct": -88.2458600920253,
+            "pass": true
+          },
+          "ram_mean": {
+            "old": 288.984,
+            "new": 208.84499999999997,
+            "change_pct": -27.731293081969945,
+            "pass": true
+          },
+          "ram_peak": {
+            "old": 350.5,
+            "new": 219.5,
+            "change_pct": -37.37517831669044,
+            "pass": true
+          }
+        },
+        "db": {
+          "cpu_mean": {
+            "old": 4.15,
+            "new": 2.4145,
+            "change_pct": -41.81927710843374,
+            "pass": true
+          },
+          "cpu_peak": {
+            "old": 15.69,
+            "new": 3.22,
+            "change_pct": -79.47737412364563,
+            "pass": true
+          },
+          "ram_mean": {
+            "old": 28.511599999999998,
+            "new": 44.9995,
+            "change_pct": 57.828743388655845,
+            "pass": false
+          },
+          "ram_peak": {
+            "old": 37.54,
+            "new": 45.93,
+            "change_pct": 22.34949387320193,
+            "pass": false
+          }
+        }
+      },
+      "mw": {
+        "U_new": 0.0,
+        "p_exact_two_sided": 0.007936507936507936,
+        "n_new": 5,
+        "n_old": 5,
+        "rank_biserial_faster_positive": 1.0,
+        "p_holm": 0.031746031746031744
+      },
+      "K8_relative_p95": true,
+      "K8_50vu_absolute": null,
+      "changes_pct": {
+        "mean_ms": -94.14047565895488,
+        "median_ms": -94.1234253482643,
+        "p95_ms": -93.88782999539936,
+        "requests": 199.09090909090907,
+        "rps": 199.09090909090912,
+        "error_pct": null
+      },
+      "error_change_percentage_points": 0.0,
+      "K10_resources": false
+    },
+    {
+      "mode": "browser",
+      "target": "course",
+      "vus": 5,
+      "p95_change_pct": -94.68791753926004,
+      "K8_latency": true,
+      "K9_errors": true,
+      "resources": {
+        "app": {
+          "cpu_mean": {
+            "old": 394.00440000000003,
+            "new": 12.0335,
+            "change_pct": -96.94584629004143,
+            "pass": true
+          },
+          "cpu_peak": {
+            "old": 408.01,
+            "new": 18.82,
+            "change_pct": -95.38736795666772,
+            "pass": true
+          },
+          "ram_mean": {
+            "old": 294.812,
+            "new": 230.875,
+            "change_pct": -21.687380432275482,
+            "pass": true
+          },
+          "ram_peak": {
+            "old": 314.5,
+            "new": 233.4,
+            "change_pct": -25.786963434022258,
+            "pass": true
+          }
+        },
+        "db": {
+          "cpu_mean": {
+            "old": 4.9996,
+            "new": 1.6184999999999998,
+            "change_pct": -67.62741019281543,
+            "pass": true
+          },
+          "cpu_peak": {
+            "old": 15.43,
+            "new": 2.48,
+            "change_pct": -83.92741412832146,
+            "pass": true
+          },
+          "ram_mean": {
+            "old": 30.3612,
+            "new": 45.8765,
+            "change_pct": 51.10239384477558,
+            "pass": false
+          },
+          "ram_peak": {
+            "old": 37.2,
+            "new": 46.26,
+            "change_pct": 24.354838709677406,
+            "pass": false
+          }
+        }
+      },
+      "mw": {
+        "U_new": 0.0,
+        "p_exact_two_sided": 0.007936507936507936,
+        "n_new": 5,
+        "n_old": 5,
+        "rank_biserial_faster_positive": 1.0,
+        "p_holm": 0.031746031746031744
+      },
+      "K8_relative_p95": true,
+      "K8_50vu_absolute": null,
+      "changes_pct": {
+        "mean_ms": -94.83095632198925,
+        "median_ms": -94.13594461971432,
+        "p95_ms": -94.68791753926004,
+        "requests": 221.15384615384616,
+        "rps": 221.15384615384616,
+        "error_pct": null
+      },
+      "error_change_percentage_points": 0.0,
+      "K10_resources": false
+    },
+    {
+      "mode": "browser",
+      "target": "assignment",
+      "vus": 5,
+      "p95_change_pct": -96.61604451878304,
+      "K8_latency": true,
+      "K9_errors": true,
+      "resources": {
+        "app": {
+          "cpu_mean": {
+            "old": 394.2004,
+            "new": 6.8165000000000004,
+            "change_pct": -98.27080337818023,
+            "pass": true
+          },
+          "cpu_peak": {
+            "old": 422.64,
+            "new": 15.52,
+            "change_pct": -96.32784402801438,
+            "pass": true
+          },
+          "ram_mean": {
+            "old": 295.272,
+            "new": 243.85,
+            "change_pct": -17.415129101303208,
+            "pass": true
+          },
+          "ram_peak": {
+            "old": 311.3,
+            "new": 248.0,
+            "change_pct": -20.33408287825249,
+            "pass": true
+          }
+        },
+        "db": {
+          "cpu_mean": {
+            "old": 8.216800000000001,
+            "new": 2.641,
+            "change_pct": -67.85853373576089,
+            "pass": true
+          },
+          "cpu_peak": {
+            "old": 30.46,
+            "new": 6.77,
+            "change_pct": -77.77413000656598,
+            "pass": true
+          },
+          "ram_mean": {
+            "old": 33.9296,
+            "new": 35.653499999999994,
+            "change_pct": 5.080814392153155,
+            "pass": false
+          },
+          "ram_peak": {
+            "old": 41.01,
+            "new": 45.91,
+            "change_pct": 11.948305291392348,
+            "pass": false
+          }
+        }
+      },
+      "mw": {
+        "U_new": 0.0,
+        "p_exact_two_sided": 0.007936507936507936,
+        "n_new": 5,
+        "n_old": 5,
+        "rank_biserial_faster_positive": 1.0,
+        "p_holm": 0.031746031746031744
+      },
+      "K8_relative_p95": true,
+      "K8_50vu_absolute": null,
+      "changes_pct": {
+        "mean_ms": -97.24966824826508,
+        "median_ms": -97.3275647441216,
+        "p95_ms": -96.61604451878304,
+        "requests": 243.13725490196077,
+        "rps": 243.13725490196086,
+        "error_pct": null
+      },
+      "error_change_percentage_points": 0.0,
+      "K10_resources": false
+    },
+    {
+      "mode": "browser",
+      "target": "grades",
+      "vus": 5,
+      "p95_change_pct": -93.87245972201433,
+      "K8_latency": true,
+      "K9_errors": true,
+      "resources": {
+        "app": {
+          "cpu_mean": {
+            "old": 397.0096,
+            "new": 12.7195,
+            "change_pct": -96.79617319077423,
+            "pass": true
+          },
+          "cpu_peak": {
+            "old": 438.56,
+            "new": 21.17,
+            "change_pct": -95.17283838015322,
+            "pass": true
+          },
+          "ram_mean": {
+            "old": 295.024,
+            "new": 266.57,
+            "change_pct": -9.644639080210426,
+            "pass": true
+          },
+          "ram_peak": {
+            "old": 315.0,
+            "new": 273.1,
+            "change_pct": -13.301587301587292,
+            "pass": true
+          }
+        },
+        "db": {
+          "cpu_mean": {
+            "old": 3.4175999999999997,
+            "new": 2.3075,
+            "change_pct": -32.48185861423221,
+            "pass": true
+          },
+          "cpu_peak": {
+            "old": 13.14,
+            "new": 3.32,
+            "change_pct": -74.73363774733637,
+            "pass": true
+          },
+          "ram_mean": {
+            "old": 31.384,
+            "new": 41.5145,
+            "change_pct": 32.27918684680091,
+            "pass": false
+          },
+          "ram_peak": {
+            "old": 36.13,
+            "new": 41.78,
+            "change_pct": 15.637973982839748,
+            "pass": false
+          }
+        }
+      },
+      "mw": {
+        "U_new": 0.0,
+        "p_exact_two_sided": 0.007936507936507936,
+        "n_new": 5,
+        "n_old": 5,
+        "rank_biserial_faster_positive": 1.0,
+        "p_holm": 0.031746031746031744
+      },
+      "K8_relative_p95": true,
+      "K8_50vu_absolute": null,
+      "changes_pct": {
+        "mean_ms": -93.71466425496484,
+        "median_ms": -93.15036645504325,
+        "p95_ms": -93.87245972201433,
+        "requests": 225.99999999999997,
+        "rps": 226.00000000000003,
+        "error_pct": null
+      },
+      "error_change_percentage_points": 0.0,
+      "K10_resources": false
+    }
+  ],
+  "planned_comparisons": 4,
+  "available_comparisons": 4
+}

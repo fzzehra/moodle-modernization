@@ -1,0 +1,53 @@
+{
+  "scores": {
+    "ogrenci1": 85,
+    "ogrenci2": 72,
+    "ogrenci3": 90,
+    "ogrenci4": 55
+  },
+  "old": {
+    "base": "http://wbs6-old",
+    "course": 2,
+    "paths": {
+      "list": "/course/index.php",
+      "course": "/course/view.php?id=2",
+      "assignment": "/mod/assign/view.php?id=1",
+      "grades": "/grade/report/user/index.php?id=2"
+    },
+    "htmlMarkers": {
+      "list": "page-course-index",
+      "course": "page-course-view-",
+      "assignment": "page-mod-assign-view",
+      "grades": "page-grade-report-user-index"
+    }
+  },
+  "new": {
+    "base": "http://wbs6-new:8080",
+    "course": 1,
+    "assignment": 1,
+    "users": {
+      "ogrenci1": 6,
+      "ogrenci2": 7,
+      "ogrenci3": 8,
+      "ogrenci4": 9,
+      "ogrenci5": 10,
+      "ogrenci6": 11,
+      "ogrenci7": 12,
+      "ogrenci8": 13,
+      "ogrenci9": 14,
+      "ogrenci10": 15
+    },
+    "paths": {
+      "list": "/courses",
+      "course": "/courses/1",
+      "assignment": "/assignments/1",
+      "grades": "/courses/1/my-grades"
+    },
+    "htmlMarkers": {
+      "list": "Dersler",
+      "course": "Ders detayı",
+      "assignment": "SENG101 Ödev 1",
+      "grades": "Notlarım"
+    }
+  }
+}

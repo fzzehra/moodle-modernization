@@ -1,0 +1,49 @@
+{
+  "application_commit": "12096949a23b07edc14f6a33c6c7f69a28ad816c",
+  "application_pr": 109,
+  "application_pr_merged": true,
+  "base_main": "12096949a23b07edc14f6a33c6c7f69a28ad816c",
+  "mode": "Release image, Development environment; production PLAN gate retained",
+  "containers": {
+    "wbs6-old": {
+      "image_id": "sha256:1db7b6ed013fcb5268095b5e28c410ba9117d38d9b6a324c100c48fcbe69745e",
+      "cpus": 4.0,
+      "memory_bytes": 2147483648
+    },
+    "wbs6-old-db": {
+      "image_id": "sha256:0d938e975177bef9f1f61f3f9dbcf2e0aa0a139568f66d3415ed8892eb97f6ac",
+      "cpus": 2.0,
+      "memory_bytes": 1073741824
+    },
+    "wbs6-new": {
+      "image_id": "sha256:8af036b9fbfe7a54d339b75246f7986d4c519a07c6730a36afa4803c94a69153",
+      "cpus": 4.0,
+      "memory_bytes": 2147483648
+    },
+    "wbs6-new-db": {
+      "image_id": "sha256:0d938e975177bef9f1f61f3f9dbcf2e0aa0a139568f66d3415ed8892eb97f6ac",
+      "cpus": 2.0,
+      "memory_bytes": 1073741824
+    }
+  },
+  "generator": {
+    "cpus": 4,
+    "memory_bytes": 3221225472,
+    "shm_bytes": 1073741824,
+    "reason": "Fresh old/new pair uses4CPU instead of historical2CPU; historical160 is reference only."
+  },
+  "host_cpus": 8,
+  "host_memory_bytes": 8222576640,
+  "seed_enabled": false,
+  "cleanup_enabled": false,
+  "local_ui_tests_stopped": true,
+  "scope": "Formal5VU validation; historical160 and two80-run50VU suites unchanged",
+  "measurement_source": "main12096949a23b07edc14f6a33c6c7f69a28ad816c Release image",
+  "runtime_diagnostics_tool": "dotnet-counters10.0.750501, used only in separate profiling window",
+  "previous_app_container_preserved": "wbs6-new-faea297-preserved",
+  "scanner_validation": "52 integration tests, actual ClamAV clean/EICAR passed before measurement; scanner stopped during load",
+  "capacity_telemetry": "generator cpu.stat/memory.events and host /proc/stat/MemAvailable collected during runs; paired same collector overhead",
+  "generator_cpus": 4,
+  "formal_freeze_utc": "2026-12-06T13:03:21.221450+00:00",
+  "functional_pilots_passed": 16
+}

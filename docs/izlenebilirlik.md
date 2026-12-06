@@ -172,3 +172,12 @@ Bu ek yalnız Aslı Ceren'in dört okuma senaryosundaki performans ölçümlerin
 | K10 | 50VU HTML/browser sekiz eşleşmede 2/8 geçti; ayrıntılı başarısızlıklar raporda | [Güncel rapor](WBS-6-performans-guncel-asli-ceren.md), [ham doğrulama](../ortam/testler/wbs6-current-latest/evidence/raw-verification.json); genel kabul açık |
 
 Son tarayıcı doğrulamasında üretici %400 CPU kotasına dayandı (örnek tepe %409,55–418,00). K8 aşımı gözlemdir; bağımsız sunucu kapasite kabulü açık, dört browser hedefi ayrı/kalibre üreticiyle tekrar gerektirir.
+
+
+## WBS-6 main takip ve K10 profili — Aslı Ceren (06.12.2026)
+
+Uygulama12096949a23b07edc14f6a33c6c7f69a28ad816c; #109 main'e birleşmiş durumdadır. Önceki160/80/80 kanıtları ayrı korunur. Yeni4CPU80 resmi5VU koşunun ham aritmetiği1817/1817 geçti. HTML40/40 kapasite; browser12/40 kapasite. Hata0 olsa da28 browser koşuda throttle, dört browser K10 karşılaştırmasında kaynak artışı vardır. K8 göreli5VU eşiği50VU1sn eşiğiyle karıştırılmadı.
+
+K8/K9/K10 sonuçları ve kaynak boyutları [takip raporunda](WBS-6-performans-takip-asli-ceren.md). Ayrı6CPU50VU sekiz kalibrasyon pilotu yeni0/4 kapasite geçti; resmi50VU kabulü açık. Gerçek K10 GC/cgroup/PostgreSQL profili tamamlandı; seçili iş tabloları hashleri aynı, boşta bağlantılar50→1 ve DB cgroup belleği yaklaşık130→30,54MiB. Nedensellik/sızıntı yokluğu iddia edilmez; profiler resmi gecikme serisine katılmadı. Üretim/havuz ayarları değişmedi. K11/K12 kapsam dışıdır.
+
+Hedefli5 VU browser6 CPU tekrarı:40/40 kapasite,929/929 ham kontrol,0hedef hatası/0throttle;K8/K9 dört hedefte geçti,K10 dört hedefte DB ortalama/tepe RAM artışıyla geçmedi. [Yeni seri](../ortam/testler/wbs6-current5-browser6/README.md). HTML4 CPU serisiyle katman/kota karıştırılmaz;50 VU kabulü açık,Holm12 duyarlılığı0,095238.

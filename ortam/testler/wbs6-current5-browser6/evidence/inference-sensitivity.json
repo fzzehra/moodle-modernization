@@ -1,0 +1,103 @@
+{
+  "planned_comparisons": 12,
+  "available_tests": 12,
+  "comparisons": [
+    {
+      "series": "4CPU-80",
+      "mode": "html",
+      "target": "list",
+      "p_exact": 0.007936507936507936,
+      "p_holm_within_series": 0.06349206349206349,
+      "p_holm_12planned": 0.09523809523809523
+    },
+    {
+      "series": "4CPU-80",
+      "mode": "html",
+      "target": "course",
+      "p_exact": 0.007936507936507936,
+      "p_holm_within_series": 0.06349206349206349,
+      "p_holm_12planned": 0.09523809523809523
+    },
+    {
+      "series": "4CPU-80",
+      "mode": "html",
+      "target": "assignment",
+      "p_exact": 0.007936507936507936,
+      "p_holm_within_series": 0.06349206349206349,
+      "p_holm_12planned": 0.09523809523809523
+    },
+    {
+      "series": "4CPU-80",
+      "mode": "html",
+      "target": "grades",
+      "p_exact": 0.007936507936507936,
+      "p_holm_within_series": 0.06349206349206349,
+      "p_holm_12planned": 0.09523809523809523
+    },
+    {
+      "series": "4CPU-80",
+      "mode": "browser",
+      "target": "list",
+      "p_exact": 0.007936507936507936,
+      "p_holm_within_series": 0.06349206349206349,
+      "p_holm_12planned": 0.09523809523809523
+    },
+    {
+      "series": "4CPU-80",
+      "mode": "browser",
+      "target": "course",
+      "p_exact": 0.007936507936507936,
+      "p_holm_within_series": 0.06349206349206349,
+      "p_holm_12planned": 0.09523809523809523
+    },
+    {
+      "series": "4CPU-80",
+      "mode": "browser",
+      "target": "assignment",
+      "p_exact": 0.007936507936507936,
+      "p_holm_within_series": 0.06349206349206349,
+      "p_holm_12planned": 0.09523809523809523
+    },
+    {
+      "series": "4CPU-80",
+      "mode": "browser",
+      "target": "grades",
+      "p_exact": 0.007936507936507936,
+      "p_holm_within_series": 0.06349206349206349,
+      "p_holm_12planned": 0.09523809523809523
+    },
+    {
+      "series": "6CPU-browser40",
+      "mode": "browser",
+      "target": "list",
+      "p_exact": 0.007936507936507936,
+      "p_holm_within_series": 0.031746031746031744,
+      "p_holm_12planned": 0.09523809523809523
+    },
+    {
+      "series": "6CPU-browser40",
+      "mode": "browser",
+      "target": "course",
+      "p_exact": 0.007936507936507936,
+      "p_holm_within_series": 0.031746031746031744,
+      "p_holm_12planned": 0.09523809523809523
+    },
+    {
+      "series": "6CPU-browser40",
+      "mode": "browser",
+      "target": "assignment",
+      "p_exact": 0.007936507936507936,
+      "p_holm_within_series": 0.031746031746031744,
+      "p_holm_12planned": 0.09523809523809523
+    },
+    {
+      "series": "6CPU-browser40",
+      "mode": "browser",
+      "target": "grades",
+      "p_exact": 0.007936507936507936,
+      "p_holm_within_series": 0.031746031746031744,
+      "p_holm_12planned": 0.09523809523809523
+    }
+  ],
+  "scope": "Exploratory sensitivity across first8 and targeted4 repeat comparisons; preserves original Holm8/Holm4 outputs. Repetition triggered by capacity telemetry, not selecting p95 winners. Fixed order/singlehost/cache and limited n remain; no confirmatory causal claim or performance acceptance."
+}

@@ -1,0 +1,16 @@
+{
+  "metric": "browser_data_ready_ms",
+  "system": "new",
+  "target": "assignment",
+  "vus": 5,
+  "duration": 15,
+  "started_at": "2026-12-06T14:15:24.087Z",
+  "ended_at": "2026-12-06T14:15:39.267Z",
+  "requests": 70,
+  "mean_ms": 83.20972525714289,
+  "median_ms": 75.3559560000001,
+  "p95_ms": 144.16823170000004,
+  "rps": 4.666666666666667,
+  "error_pct": 0,
+  "errors": []
+}

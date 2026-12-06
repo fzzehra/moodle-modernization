@@ -1,0 +1,6 @@
+{
+  "runs": 8,
+  "checks": 24,
+  "failed": 0,
+  "scope": "Cardinality,error,p95 recomputed from calibration raw points; not official repeats."
+}

@@ -1,0 +1,674 @@
+{
+  "scope": "wbs6-profile",
+  "application_commit": "12096949a23b07edc14f6a33c6c7f69a28ad816c",
+  "excludes": [
+    "manifest.json",
+    "delivery-validation.json"
+  ],
+  "excluded_local_only": "coverage private logs/.env/DB/dataroot/socket/cache; not deleted",
+  "count": 110,
+  "bytes": 8369872,
+  "max_file_bytes": 4058108,
+  "files": [
+    {
+      "path": "PROTOKOL.md",
+      "bytes": 2800,
+      "sha256": "9a2786037c32df5c3ebcfd8b828e29b963d228ea0a1d0c6da599f3d18674b219",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2893,
+      "sha256": "80626a682330f31de19a88b29da525f93ac4703c96ca612bccf076828bf3a899",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "analyze.py",
+      "bytes": 3842,
+      "sha256": "b977a6bf325a230e230aea9efd55b612b7876a94f78b8b352e5fd9aeaafb3b20",
+      "role": "reproduction-script"
+    },
+    {
+      "path": "browser.cjs",
+      "bytes": 5903,
+      "sha256": "6b3881a2d61fce01e06f5836b977267a0e4f1bd9a9eee22f14ea8e359f1488ae",
+      "role": "reproduction-script"
+    },
+    {
+      "path": "calibrate50.py",
+      "bytes": 2643,
+      "sha256": "4135f074720454057c3a6431f7793df52f0b066f0bcec795cabcfd4d1d8a07ee",
+      "role": "reproduction-script"
+    },
+    {
+      "path": "calibration_driver.py",
+      "bytes": 5224,
+      "sha256": "74a1055c512ead66c7e856a1233449452d16803410dcc46999bfa1da7387d41d",
+      "role": "reproduction-script"
+    },
+    {
+      "path": "evidence/calibration6cpu/arithmetic-verification.json",
+      "bytes": 145,
+      "sha256": "5e9ada8224a9f48b1ca22872bbf2091f7b42f5bfcc10264eacfebdd3e9d82d9d",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-assignment-50-calibration-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "1b81ecf9bb4e6744460d43342c401388d2e31e96f91829369f5b1c8bae4f7540",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-assignment-50-calibration-warmup.generator.jsonl",
+      "bytes": 2172,
+      "sha256": "9a188ab54d405920d2bcc9b02986a627f286280169bd9c4c3017239f61131adc",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-assignment-50-calibration-warmup.points.jsonl",
+      "bytes": 26088,
+      "sha256": "c0e2f1af8f4084641ddc09a9826c5508a1e0cff62b90042b7b677aae64ffadb8",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-assignment-50-calibration-warmup.stats.jsonl",
+      "bytes": 3097,
+      "sha256": "a167257d95bbf8d35ba8ab006c5e00081b7833b020b33582ff489295ad85f778",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-assignment-50-calibration-warmup.summary.json",
+      "bytes": 369,
+      "sha256": "932fed4af3173bef7357d04ade4c671cd31fdfbc5a3f419c7fd1337680a1db18",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-assignment-50-calibration.execution.json",
+      "bytes": 114,
+      "sha256": "7385d128479832c721d9ee409780086660851c9ef4a08d653c2ed3344f5a6a2f",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-assignment-50-calibration.generator.jsonl",
+      "bytes": 2615,
+      "sha256": "977efdfd2975bbd7616db1a0db120bb2b3db43c48f42d2f8f28def80e6730c12",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-assignment-50-calibration.points.jsonl",
+      "bytes": 41963,
+      "sha256": "60aef6c5745eb1f06ba3874d790e515e6774ab6c903e582856aa955235b5cd0c",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-assignment-50-calibration.stats.jsonl",
+      "bytes": 3876,
+      "sha256": "6a3e0562611856e76e24384a4aa15d5f2a649a51ff1a9c8d9fe5f87e2cc5dfbf",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-assignment-50-calibration.summary.json",
+      "bytes": 364,
+      "sha256": "dd4104ca643ab5d32de8fd0295c85e7197112320499c9e29bc3506fde03163c0",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-course-50-calibration-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "f5e84058557943314e3e662b9faf97080105d11bc303c0d1c06eee5f3b71fef9",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-course-50-calibration-warmup.generator.jsonl",
+      "bytes": 2176,
+      "sha256": "2cc08d45815ea0d8becb7407270111c658470139f6a726a54c332789756cc0c6",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-course-50-calibration-warmup.points.jsonl",
+      "bytes": 18199,
+      "sha256": "9a4a7f1c2cfecf4e1ef687209ef06ada4b535fd4729b49f67b829039dfea0c0d",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-course-50-calibration-warmup.stats.jsonl",
+      "bytes": 3105,
+      "sha256": "6e67220993c2286844cb9a4e8fbbe2efb7f8e5ce5dc53a9c733a9c751fc8a950",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-course-50-calibration-warmup.summary.json",
+      "bytes": 361,
+      "sha256": "b08bd9f9e84b50279a71a05d6e6b261cd97bb0d71dc8d9c995e2149080809d41",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-course-50-calibration.execution.json",
+      "bytes": 114,
+      "sha256": "c5b399ee71197d550458a9497b966820e585b784de622f969a3bda6868bcaf97",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-course-50-calibration.generator.jsonl",
+      "bytes": 2615,
+      "sha256": "6ee63c6feb7edaa9f830c1b49aceb987df4b8e7925e5c748278659a55f69f487",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-course-50-calibration.points.jsonl",
+      "bytes": 32864,
+      "sha256": "f0780135846ea93737be030ea76fea99509377846beb2db4f51c73b41e2ec280",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-course-50-calibration.stats.jsonl",
+      "bytes": 4652,
+      "sha256": "f6d7e962c4a06b108d7e2b9859631d7e7563e673f6a1ad264d5acebee9d5e3c0",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-course-50-calibration.summary.json",
+      "bytes": 374,
+      "sha256": "9a2c51bea2955a0b28ece8b88fa5380cbe80d5740ef776d969142ddce582be9f",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-grades-50-calibration-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "01401dc721797cc1c777b7047f9ecb1a0df417404467966e6921ed727ccb8c5f",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-grades-50-calibration-warmup.generator.jsonl",
+      "bytes": 1737,
+      "sha256": "fcd68d96ffd04f4c04cc94c03d9bfa24c20567aa3b802e02566b895d94204744",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-grades-50-calibration-warmup.points.jsonl",
+      "bytes": 16458,
+      "sha256": "3d62583ac077fdd18450910d8649e6b2339408bb7080c4982106426d38518063",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-grades-50-calibration-warmup.stats.jsonl",
+      "bytes": 2328,
+      "sha256": "0393def0bd953be3cbc7704aa607adb7c77df5206f9571b28083ba621891677c",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-grades-50-calibration-warmup.summary.json",
+      "bytes": 365,
+      "sha256": "77adf7ad7ae24e58e790e70d9b383090ef72f490b61887b2880b6ea340047455",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-grades-50-calibration.execution.json",
+      "bytes": 114,
+      "sha256": "f5172379c3538a517ebf01dc04872440873e60ee8ace542a7228aad1ebcf700c",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-grades-50-calibration.generator.jsonl",
+      "bytes": 2618,
+      "sha256": "b83e552d05fb1ef644893a204da66988e8746593afbc4e161e50d0070d3eb9fb",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-grades-50-calibration.points.jsonl",
+      "bytes": 29401,
+      "sha256": "36b5921070ea632ad7cd8b6c4d94d6c3b234d9309d4b804ab7eb512faed2e60c",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-grades-50-calibration.stats.jsonl",
+      "bytes": 4664,
+      "sha256": "b6b7572b0a6066257a7feaf7f4c11409660907829dfe52a1b88d583e88f9bbc5",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-grades-50-calibration.summary.json",
+      "bytes": 380,
+      "sha256": "07fac851c7f9044d06e7ed99ef7734859b7daa5080eec77a25a228010bda27c0",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-list-50-calibration-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "15872431b6e8f7e81fe26d3289e57a360997da9ed7d55699fe1df8187adaf58d",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-list-50-calibration-warmup.generator.jsonl",
+      "bytes": 2170,
+      "sha256": "5084073c40443cdfdd0d176c5f4c14352fa79ee3fef31ff4af986b5b616908ac",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-list-50-calibration-warmup.points.jsonl",
+      "bytes": 17081,
+      "sha256": "ea92c3a232434f7ca2b3e29bfddc72f8870bff20c0bf5625dbd5427eee68a337",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-list-50-calibration-warmup.stats.jsonl",
+      "bytes": 3076,
+      "sha256": "82d75d3986d0fc94d89218a8459254d0f447de1aea60a4b4a7301875f0344c79",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-list-50-calibration-warmup.summary.json",
+      "bytes": 357,
+      "sha256": "a2b5093adcde1642ada5f54587e00f499ea07d816f25ae2eb36ccde9865a32d7",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-list-50-calibration.execution.json",
+      "bytes": 114,
+      "sha256": "f67900f1fd5f1b98aec70698a461a1927cb26ab19a362633b3b4f600a03b7d00",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-list-50-calibration.generator.jsonl",
+      "bytes": 2610,
+      "sha256": "2989715e685140d28960f9bb7a687c462d5af24403667b34c24d8d3b45df1c63",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-list-50-calibration.points.jsonl",
+      "bytes": 30129,
+      "sha256": "13f8e1e32ac08cd5e7e5d934abecd8d0e7032b795e7a1d6626bc76af2cef3f7d",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-list-50-calibration.stats.jsonl",
+      "bytes": 3873,
+      "sha256": "0d018597628c078903aedf95955cae6a770ab8d78e5f9bfb4f62f984dd28bf23",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-new-list-50-calibration.summary.json",
+      "bytes": 364,
+      "sha256": "ce3bd7109599d8aa062159a3536f5a5c22e6f71a6c1ce7ade043be4d13413f41",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-assignment-50-calibration-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "3cf6cbab0a54188d6986f94f596afc8d7f1e075f124563d7e043971c37776620",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-assignment-50-calibration-warmup.generator.jsonl",
+      "bytes": 3431,
+      "sha256": "785b3c7d9365f7aa5d53ceaa20fdfedaa4835a2944ce8d4a1fa7d487b2e967df",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-assignment-50-calibration-warmup.points.jsonl",
+      "bytes": 12439,
+      "sha256": "91bb9693d771a58b027b1c963034ac756c50293f82becf6dc0173136f942da14",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-assignment-50-calibration-warmup.stats.jsonl",
+      "bytes": 5478,
+      "sha256": "df73efd91347056f4d6938784567e55feb2fb2a5832be1ffa3dbc6dc743c7511",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-assignment-50-calibration-warmup.summary.json",
+      "bytes": 1254,
+      "sha256": "4c959ff622e9895dcaadb56b439f24b463d220e6b3da61a6bc413f16537e7f10",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-assignment-50-calibration.execution.json",
+      "bytes": 114,
+      "sha256": "3a25fd1533a2a55b275f2710536bf8928d94d5e9a03ad826bf582571f2ec34a1",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-assignment-50-calibration.generator.jsonl",
+      "bytes": 3429,
+      "sha256": "0c8877a86b3ceda1bb93d7c8cde05c7ec694e3404dcc9e212e05ceb85b573a9a",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-assignment-50-calibration.points.jsonl",
+      "bytes": 12471,
+      "sha256": "255e139366f1bcb8684c0d30234ac6d48a496e7b60afd64dfc210889537cc234",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-assignment-50-calibration.stats.jsonl",
+      "bytes": 5469,
+      "sha256": "681a26d4e5920ce177e58635f1d038c2daf4445b6ad54261161033795ff50cbf",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-assignment-50-calibration.summary.json",
+      "bytes": 1288,
+      "sha256": "55b4f78a58270aeb7846fa2ee4ab8ccd94786a6559ae3b681aee4da012535668",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-course-50-calibration-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "3e131098d6c8fccdf4c4cd7550e32a4c2354e7ab35a2e46c7499de2b43afb9f9",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-course-50-calibration-warmup.generator.jsonl",
+      "bytes": 3428,
+      "sha256": "14f74338cf05e70666fe9b7c1c65a3457f123e69027e12c402e9a73837512f48",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-course-50-calibration-warmup.points.jsonl",
+      "bytes": 12226,
+      "sha256": "9b3f922f6d440f8c795676398fcef0227ec3499f414771180cda5696164a0c6e",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-course-50-calibration-warmup.stats.jsonl",
+      "bytes": 5473,
+      "sha256": "84323572f8ed101af1161f00f58745ed183e2cf60d56bd01ecaf45728556edde",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-course-50-calibration-warmup.summary.json",
+      "bytes": 1260,
+      "sha256": "551c31c0b0afe15a1135800e0aeb043c5395731f3057fe02efc718f35a2caf53",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-course-50-calibration.execution.json",
+      "bytes": 114,
+      "sha256": "bde4f8bdfa53ef184361c9565f345863873468f7945c11b4540739e985a68505",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-course-50-calibration.generator.jsonl",
+      "bytes": 3431,
+      "sha256": "24c92b85e1b6a1dacbb6a834e031606a58bc74c0c1386623767769b09b232547",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-course-50-calibration.points.jsonl",
+      "bytes": 12216,
+      "sha256": "d136f34c051370ba2f5e23640066a83f77fbc8050cf1af23c61023adf1c316f5",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-course-50-calibration.stats.jsonl",
+      "bytes": 5483,
+      "sha256": "7478e3f9419b7d4df4e0fb243a1a70f17ea3e68e752346a2d9831a7691b242f4",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-course-50-calibration.summary.json",
+      "bytes": 1254,
+      "sha256": "f451b2e001e2af28005b1ff3f88a4dcf7657b315e6bd121f7c1fb84962a6d88e",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-grades-50-calibration-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "f848f6424ce242dbd61a9f96ec54c76de26bed2dd638c71093c6d40677e8d7ff",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-grades-50-calibration-warmup.generator.jsonl",
+      "bytes": 3429,
+      "sha256": "e79b1c5dfd6467b3b7c33cfc82dae8c41198c2e028c1e4b3b40c37c336f705b9",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-grades-50-calibration-warmup.points.jsonl",
+      "bytes": 12822,
+      "sha256": "b6888ee6a57764c7e4555c63899db050834f52a55ab5e2221564fb4e9f100e87",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-grades-50-calibration-warmup.stats.jsonl",
+      "bytes": 5475,
+      "sha256": "68f34500f3d45063df597d3c6ace0a4cd6aa5545227f8d7fdd7f758d8dcccc1a",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-grades-50-calibration-warmup.summary.json",
+      "bytes": 1275,
+      "sha256": "b16aa679cadcd6f325273d67a5888df82f07e9d798c3219be6fd9daa76d601ca",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-grades-50-calibration.execution.json",
+      "bytes": 114,
+      "sha256": "40bc411be19ec5cd2374216094ebd95659d330c488c882b81fc2bb4aa9135955",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-grades-50-calibration.generator.jsonl",
+      "bytes": 3001,
+      "sha256": "0c292bb220f643b9cc14b303545b94371de3c8ee9e98689be4c37457994fec70",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-grades-50-calibration.points.jsonl",
+      "bytes": 12842,
+      "sha256": "d94d7ded97bd7a5bbf440d1ca90cd2b485e1bb838d7d08f10f31c25acd0dc11b",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-grades-50-calibration.stats.jsonl",
+      "bytes": 4685,
+      "sha256": "b4f5fc3d69e2c6a9a70334229431a63c332369031056b03b375c928e890e732f",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-grades-50-calibration.summary.json",
+      "bytes": 1295,
+      "sha256": "fe7e146cdf76a1b48e0e4425bb98ddd05340a47e76cedde4e0e9d7a997eca7aa",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-list-50-calibration-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "2f210afe369242b8b3720cfdabec6a6848817b2149bbcd53a3f976d3a0c29770",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-list-50-calibration-warmup.generator.jsonl",
+      "bytes": 3432,
+      "sha256": "c49c64559c6f508ffed933d969386ad82e5b239f204f9ecefe931fcacdf6e0d6",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-list-50-calibration-warmup.points.jsonl",
+      "bytes": 12034,
+      "sha256": "b69d023c48cfc9493b2304b16fda587ead486a6405334729511677f8175559e3",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-list-50-calibration-warmup.stats.jsonl",
+      "bytes": 5465,
+      "sha256": "cb5f3ed0c9c0b183077852a97f318c18d7189a62ca29b572a6ea35fbff213ab6",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-list-50-calibration-warmup.summary.json",
+      "bytes": 1218,
+      "sha256": "f8fd122eff06da96f35e341b99f5957c91f79a77867b8bd6b05808cf4d81a888",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-list-50-calibration.execution.json",
+      "bytes": 114,
+      "sha256": "0d4f218f36204cd3eafb7b83ef85684e50c7bcb19c2c2e9aa7b46887cd01efd6",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-list-50-calibration.generator.jsonl",
+      "bytes": 3430,
+      "sha256": "efbec66a34dbfca5acc5edd0f56d618175908908fe02cce517cac19dc4ea0b24",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-list-50-calibration.points.jsonl",
+      "bytes": 12035,
+      "sha256": "0828392f364c77618cc77a58e7d4c9cd1f6670c64a4c498849740621dda392df",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-list-50-calibration.stats.jsonl",
+      "bytes": 5475,
+      "sha256": "95efc85f3740af1efa1c5a81ed7a46a910d6e4a4d5cacde882e5ca074d50883b",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/calibration6cpu/browser-old-list-50-calibration.summary.json",
+      "bytes": 1257,
+      "sha256": "e472e90216d195e3ce6216e015ca893ff0ee2f3771fc24f3e5334e6b5e1e42ba",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/calibration6cpu/calibration-manifest.json",
+      "bytes": 811,
+      "sha256": "178db4607c45a22ad65e5c5d2dfa83a038d20143a9a92491ee6b7c318d55e3e6",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/calibration6cpu/capacity.json",
+      "bytes": 5570,
+      "sha256": "9efdbafe7a035f73d9b28d07c3c1f2517c53ff115b03c73d99a3c8553b138967",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/calibration6cpu/targets.json",
+      "bytes": 1188,
+      "sha256": "47ed06f6050c22423fe1e1e26811a988d025168d348012110ae79ac19ddffb42",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/html-new-assignment-50-profile-default.execution.json",
+      "bytes": 114,
+      "sha256": "da47f9e82bd2c55d2b636bb22514f327f5707f1be74a4afce627ad8a719af1df",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/html-new-assignment-50-profile-default.generator.jsonl",
+      "bytes": 5119,
+      "sha256": "0c5130f84460fca72bc65bec887f4d3e7e94b2319a613ed210094beeb9d1a0d7",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/html-new-assignment-50-profile-default.points.json",
+      "bytes": 4058108,
+      "sha256": "c27463078007a3c24491a29f37b173dd63d7eee110d537a3be186e5cab068461",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/html-new-assignment-50-profile-default.stats.jsonl",
+      "bytes": 9264,
+      "sha256": "234a7a6df2ae59314cb0ec0d82c3be5c1f43a065b98c2f731b50efbe02c8abea",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/html-new-assignment-50-profile-default.summary.json",
+      "bytes": 3933,
+      "sha256": "e6f513bb937cd9b0d3195ab732dbaee2d2f6b3a8942d3f252a956bbeb0b8bfbc",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/html-old-assignment-50-profile-default.execution.json",
+      "bytes": 114,
+      "sha256": "e1a55dd83d770b88117aa1e570d01f1760ab753abb06bf3da987fcff79703942",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/html-old-assignment-50-profile-default.generator.jsonl",
+      "bytes": 7251,
+      "sha256": "c2769eee5c2e24de8ab779a6d1b05fa0f842234c2771c1924a3d83e0d26a17a8",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/html-old-assignment-50-profile-default.points.json",
+      "bytes": 1494468,
+      "sha256": "620de34c25c465ceaa428086d0456c3b19cd03b94acaec8bad4a3786f2608816",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/html-old-assignment-50-profile-default.stats.jsonl",
+      "bytes": 12339,
+      "sha256": "5866c9411109073c6aa93b999ccfe81546336dd34acbbcf5eb0241b985135573",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/html-old-assignment-50-profile-default.summary.json",
+      "bytes": 3926,
+      "sha256": "6c3a345d3ecad39eb09268ef60c0cf6ffca27161cd6b003b8b57f8a56e6da9e6",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/new-profile.jsonl",
+      "bytes": 609281,
+      "sha256": "b5aaef2d1deced62c835037d123453b5d881cc3671f5972296161b3998d1b681",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/old-profile.jsonl",
+      "bytes": 184385,
+      "sha256": "c211e98dee726842080a8873faa005991054d36ec3581854b4a039d61fb36ab2",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/pool-configuration.json",
+      "bytes": 688,
+      "sha256": "e910ef95d756c1d9a956a2b029cf34fcee4dcf6482de556df509de39df639074",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/profile-manifest.json",
+      "bytes": 4756,
+      "sha256": "21a887b30d6f7c478e8b791ff5aa5fc46df77619a10daf8a722a77f3f5653605",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/profile-summary.json",
+      "bytes": 44766,
+      "sha256": "2ae44fcdb7ad1134da7c06d7187a5ad88948cd0d4e25313caf99e2ba64b8143a",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/runtime-default.csv",
+      "bytes": 1436661,
+      "sha256": "3d6edbcb5e699de5cea5ae61c4022f9719c2ca7b480dbb341b633bafba47a956",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/targets.json",
+      "bytes": 1188,
+      "sha256": "47ed06f6050c22423fe1e1e26811a988d025168d348012110ae79ac19ddffb42",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "html.js",
+      "bytes": 3279,
+      "sha256": "c8d5a45908d752154e68f3f4d00c3e3f1e5f373e6b20fa0ec5bea53561fef585",
+      "role": "reproduction-script"
+    },
+    {
+      "path": "load_driver.py",
+      "bytes": 5192,
+      "sha256": "df9bd61ad22531b342d736748875e050315cd5ccf6a804596ff808edbe337b69",
+      "role": "reproduction-script"
+    },
+    {
+      "path": "profile.py",
+      "bytes": 10496,
+      "sha256": "2ef6e5085850974ccbd73425a5010429ef6767137b7033cefc1c485b83aa95f9",
+      "role": "reproduction-script"
+    }
+  ]
+}

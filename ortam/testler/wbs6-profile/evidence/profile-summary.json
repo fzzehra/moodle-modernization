@@ -1,0 +1,1521 @@
+{
+  "application_commit": "12096949a23b07edc14f6a33c6c7f69a28ad816c",
+  "profile_not_acceptance": true,
+  "sampler_errors": [],
+  "selected_business_tables_unchanged": true,
+  "profiles": [
+    {
+      "system": "old",
+      "phase": "baseline",
+      "samples": 7,
+      "start": "2026-12-06T13:49:24.369387+00:00",
+      "end": "2026-12-06T13:49:38.319514+00:00",
+      "app": {
+        "memory_current_bytes": {
+          "first_mib": 51.23046875,
+          "last_mib": 51.4921875,
+          "mean_mib": 51.32310267857143,
+          "peak_mib": 51.4921875
+        },
+        "anon": {
+          "first_mib": 21.66015625,
+          "last_mib": 21.9296875,
+          "mean_mib": 21.825334821428573,
+          "peak_mib": 21.98046875
+        },
+        "file": {
+          "first_mib": 24.19921875,
+          "last_mib": 24.19921875,
+          "mean_mib": 24.19921875,
+          "peak_mib": 24.19921875
+        },
+        "cpu_pct_between_edge_samples": 0.9967507822688639
+      },
+      "db": {
+        "memory_current_bytes": {
+          "first_mib": 27.51171875,
+          "last_mib": 27.296875,
+          "mean_mib": 27.741071428571427,
+          "peak_mib": 28.1640625
+        },
+        "anon": {
+          "first_mib": 7.6640625,
+          "last_mib": 7.6953125,
+          "mean_mib": 7.8515625,
+          "peak_mib": 7.9921875
+        },
+        "file": {
+          "first_mib": 16.3203125,
+          "last_mib": 16.6171875,
+          "mean_mib": 16.574776785714285,
+          "peak_mib": 16.6171875
+        },
+        "cpu_pct_between_edge_samples": 3.963856386397056
+      },
+      "postgres_clients": {
+        "active": {
+          "first": 0,
+          "last": 0,
+          "peak": 0
+        },
+        "idle": {
+          "first": 0,
+          "last": 0,
+          "peak": 0
+        },
+        "idle in transaction": {
+          "first": 0,
+          "last": 0,
+          "peak": 0
+        }
+      }
+    },
+    {
+      "system": "old",
+      "phase": "load_with_setup",
+      "samples": 21,
+      "start": "2026-12-06T13:49:40.671387+00:00",
+      "end": "2026-12-06T13:50:34.480922+00:00",
+      "app": {
+        "memory_current_bytes": {
+          "first_mib": 65.8125,
+          "last_mib": 596.24609375,
+          "mean_mib": 279.44903273809524,
+          "peak_mib": 596.24609375
+        },
+        "anon": {
+          "first_mib": 28.171875,
+          "last_mib": 520.0078125,
+          "mean_mib": 223.42615327380952,
+          "peak_mib": 520.0078125
+        },
+        "file": {
+          "first_mib": 32.44140625,
+          "last_mib": 40.59375,
+          "mean_mib": 36.805059523809526,
+          "peak_mib": 40.59375
+        },
+        "cpu_pct_between_edge_samples": 248.9519134480534
+      },
+      "db": {
+        "memory_current_bytes": {
+          "first_mib": 32.46875,
+          "last_mib": 39.53515625,
+          "mean_mib": 63.422433035714285,
+          "peak_mib": 138.94921875
+        },
+        "anon": {
+          "first_mib": 7.6953125,
+          "last_mib": 8.0234375,
+          "mean_mib": 32.960379464285715,
+          "peak_mib": 98.97265625
+        },
+        "file": {
+          "first_mib": 21.0625,
+          "last_mib": 27.89453125,
+          "mean_mib": 24.276971726190474,
+          "peak_mib": 27.89453125
+        },
+        "cpu_pct_between_edge_samples": 76.71424776296618
+      },
+      "postgres_clients": {
+        "active": {
+          "first": 0,
+          "last": 0,
+          "peak": 3
+        },
+        "idle": {
+          "first": 0,
+          "last": 0,
+          "peak": 32
+        },
+        "idle in transaction": {
+          "first": 0,
+          "last": 0,
+          "peak": 0
+        }
+      }
+    },
+    {
+      "system": "old",
+      "phase": "quiescent",
+      "samples": 26,
+      "start": "2026-12-06T13:50:36.802083+00:00",
+      "end": "2026-12-06T13:51:35.758684+00:00",
+      "app": {
+        "memory_current_bytes": {
+          "first_mib": 595.02734375,
+          "last_mib": 165.98828125,
+          "mean_mib": 366.68734975961536,
+          "peak_mib": 595.02734375
+        },
+        "anon": {
+          "first_mib": 520.0,
+          "last_mib": 116.83984375,
+          "mean_mib": 306.5139723557692,
+          "peak_mib": 520.0
+        },
+        "file": {
+          "first_mib": 40.59375,
+          "last_mib": 40.59375,
+          "mean_mib": 40.59375,
+          "peak_mib": 40.59375
+        },
+        "cpu_pct_between_edge_samples": 2.4188707893794623
+      },
+      "db": {
+        "memory_current_bytes": {
+          "first_mib": 38.890625,
+          "last_mib": 39.421875,
+          "mean_mib": 39.24203725961539,
+          "peak_mib": 39.83984375
+        },
+        "anon": {
+          "first_mib": 7.6953125,
+          "last_mib": 7.69140625,
+          "mean_mib": 7.829927884615385,
+          "peak_mib": 8.01953125
+        },
+        "file": {
+          "first_mib": 27.89453125,
+          "last_mib": 27.93359375,
+          "mean_mib": 27.905048076923077,
+          "peak_mib": 27.93359375
+        },
+        "cpu_pct_between_edge_samples": 4.071686561442034
+      },
+      "postgres_clients": {
+        "active": {
+          "first": 0,
+          "last": 0,
+          "peak": 0
+        },
+        "idle": {
+          "first": 0,
+          "last": 0,
+          "peak": 0
+        },
+        "idle in transaction": {
+          "first": 0,
+          "last": 0,
+          "peak": 0
+        }
+      }
+    },
+    {
+      "system": "new",
+      "phase": "baseline",
+      "samples": 7,
+      "start": "2026-12-06T13:51:45.226779+00:00",
+      "end": "2026-12-06T13:51:59.558438+00:00",
+      "app": {
+        "memory_current_bytes": {
+          "first_mib": 82.74609375,
+          "last_mib": 95.2421875,
+          "mean_mib": 91.84877232142857,
+          "peak_mib": 95.59375
+        },
+        "anon": {
+          "first_mib": 40.95703125,
+          "last_mib": 51.484375,
+          "mean_mib": 48.345982142857146,
+          "peak_mib": 51.51171875
+        },
+        "file": {
+          "first_mib": 37.99609375,
+          "last_mib": 40.05859375,
+          "mean_mib": 39.512276785714285,
+          "peak_mib": 40.05859375
+        },
+        "cpu_pct_between_edge_samples": 6.651630491626964
+      },
+      "db": {
+        "memory_current_bytes": {
+          "first_mib": 28.71875,
+          "last_mib": 28.60546875,
+          "mean_mib": 28.772879464285715,
+          "peak_mib": 29.0625
+        },
+        "anon": {
+          "first_mib": 10.34375,
+          "last_mib": 10.07421875,
+          "mean_mib": 10.147879464285714,
+          "peak_mib": 10.34375
+        },
+        "file": {
+          "first_mib": 14.73046875,
+          "last_mib": 15.13671875,
+          "mean_mib": 15.078683035714286,
+          "peak_mib": 15.13671875
+        },
+        "cpu_pct_between_edge_samples": 4.013087389254796
+      },
+      "postgres_clients": {
+        "active": {
+          "first": 0,
+          "last": 0,
+          "peak": 0
+        },
+        "idle": {
+          "first": 1,
+          "last": 1,
+          "peak": 1
+        },
+        "idle in transaction": {
+          "first": 0,
+          "last": 0,
+          "peak": 0
+        }
+      }
+    },
+    {
+      "system": "new",
+      "phase": "load_with_setup",
+      "samples": 17,
+      "start": "2026-12-06T13:52:01.920247+00:00",
+      "end": "2026-12-06T13:52:39.845275+00:00",
+      "app": {
+        "memory_current_bytes": {
+          "first_mib": 110.6171875,
+          "last_mib": 208.66796875,
+          "mean_mib": 182.54664522058823,
+          "peak_mib": 208.66796875
+        },
+        "anon": {
+          "first_mib": 60.09765625,
+          "last_mib": 135.7578125,
+          "mean_mib": 114.39935661764706,
+          "peak_mib": 135.7578125
+        },
+        "file": {
+          "first_mib": 46.17578125,
+          "last_mib": 67.44921875,
+          "mean_mib": 62.885110294117645,
+          "peak_mib": 67.44921875
+        },
+        "cpu_pct_between_edge_samples": 91.57088559038112
+      },
+      "db": {
+        "memory_current_bytes": {
+          "first_mib": 30.5390625,
+          "last_mib": 129.125,
+          "mean_mib": 111.42601102941177,
+          "peak_mib": 129.25
+        },
+        "anon": {
+          "first_mib": 10.25390625,
+          "last_mib": 96.4140625,
+          "mean_mib": 80.90739889705883,
+          "peak_mib": 96.4140625
+        },
+        "file": {
+          "first_mib": 16.46484375,
+          "last_mib": 16.55859375,
+          "mean_mib": 16.552619485294116,
+          "peak_mib": 16.55859375
+        },
+        "cpu_pct_between_edge_samples": 33.61990925886726
+      },
+      "postgres_clients": {
+        "active": {
+          "first": 0,
+          "last": 0,
+          "peak": 1
+        },
+        "idle": {
+          "first": 1,
+          "last": 50,
+          "peak": 50
+        },
+        "idle in transaction": {
+          "first": 0,
+          "last": 0,
+          "peak": 0
+        }
+      }
+    },
+    {
+      "system": "new",
+      "phase": "quiescent",
+      "samples": 25,
+      "start": "2026-12-06T13:52:42.159636+00:00",
+      "end": "2026-12-06T13:53:38.444738+00:00",
+      "app": {
+        "memory_current_bytes": {
+          "first_mib": 208.01953125,
+          "last_mib": 211.01953125,
+          "mean_mib": 209.2,
+          "peak_mib": 211.01953125
+        },
+        "anon": {
+          "first_mib": 135.4140625,
+          "last_mib": 138.28125,
+          "mean_mib": 136.42390625,
+          "peak_mib": 138.28125
+        },
+        "file": {
+          "first_mib": 67.44921875,
+          "last_mib": 67.67578125,
+          "mean_mib": 67.57859375,
+          "peak_mib": 67.67578125
+        },
+        "cpu_pct_between_edge_samples": 1.7425641335783668
+      },
+      "db": {
+        "memory_current_bytes": {
+          "first_mib": 129.6640625,
+          "last_mib": 129.97265625,
+          "mean_mib": 129.91140625,
+          "peak_mib": 130.7578125
+        },
+        "anon": {
+          "first_mib": 96.453125,
+          "last_mib": 96.53515625,
+          "mean_mib": 96.46046875,
+          "peak_mib": 96.77734375
+        },
+        "file": {
+          "first_mib": 17.37109375,
+          "last_mib": 17.37109375,
+          "mean_mib": 17.37109375,
+          "peak_mib": 17.37109375
+        },
+        "cpu_pct_between_edge_samples": 3.6343951193337087
+      },
+      "postgres_clients": {
+        "active": {
+          "first": 0,
+          "last": 0,
+          "peak": 0
+        },
+        "idle": {
+          "first": 50,
+          "last": 50,
+          "peak": 50
+        },
+        "idle in transaction": {
+          "first": 0,
+          "last": 0,
+          "peak": 0
+        }
+      }
+    },
+    {
+      "system": "new",
+      "phase": "new_only_extended_quiescence",
+      "samples": 129,
+      "start": "2026-12-06T13:53:40.822650+00:00",
+      "end": "2026-12-06T13:58:40.414711+00:00",
+      "app": {
+        "memory_current_bytes": {
+          "first_mib": 210.25,
+          "last_mib": 212.8046875,
+          "mean_mib": 212.0447856104651,
+          "peak_mib": 213.10546875
+        },
+        "anon": {
+          "first_mib": 138.02734375,
+          "last_mib": 140.09765625,
+          "mean_mib": 139.52271075581396,
+          "peak_mib": 140.12109375
+        },
+        "file": {
+          "first_mib": 67.67578125,
+          "last_mib": 67.89453125,
+          "mean_mib": 67.82867005813954,
+          "peak_mib": 67.89453125
+        },
+        "cpu_pct_between_edge_samples": 1.4823006274522075
+      },
+      "db": {
+        "memory_current_bytes": {
+          "first_mib": 130.03125,
+          "last_mib": 30.5390625,
+          "mean_mib": 91.17623546511628,
+          "peak_mib": 131.91796875
+        },
+        "anon": {
+          "first_mib": 96.55078125,
+          "last_mib": 9.3515625,
+          "mean_mib": 62.60368217054263,
+          "peak_mib": 98.1328125
+        },
+        "file": {
+          "first_mib": 17.37109375,
+          "last_mib": 17.375,
+          "mean_mib": 17.3726683624031,
+          "peak_mib": 17.375
+        },
+        "cpu_pct_between_edge_samples": 3.711142399063772
+      },
+      "postgres_clients": {
+        "active": {
+          "first": 0,
+          "last": 0,
+          "peak": 0
+        },
+        "idle": {
+          "first": 50,
+          "last": 1,
+          "peak": 50
+        },
+        "idle in transaction": {
+          "first": 0,
+          "last": 0,
+          "peak": 0
+        }
+      }
+    }
+  ],
+  "runtime": {
+    "baseline": {
+      "dotnet.process.memory.working_set (By)": {
+        "samples": 20,
+        "first": 138280960.0,
+        "last": 199569408.0,
+        "mean": 181471232.0,
+        "peak": 199569408.0,
+        "sum_of_sample_values": 3629424640.0
+      },
+      "dotnet.assembly.count ({assembly})": {
+        "samples": 20,
+        "first": 153.0,
+        "last": 164.0,
+        "mean": 160.7,
+        "peak": 164.0,
+        "sum_of_sample_values": 3214.0
+      },
+      "dotnet.gc.last_collection.heap.fragmentation.size (By)[gc.heap.generation=gen2]": {
+        "samples": 20,
+        "first": 0.0,
+        "last": 8872.0,
+        "mean": 443.6,
+        "peak": 8872.0,
+        "sum_of_sample_values": 8872.0
+      },
+      "dotnet.gc.last_collection.heap.fragmentation.size (By)[gc.heap.generation=loh]": {
+        "samples": 20,
+        "first": 96.0,
+        "last": 155832.0,
+        "mean": 7882.8,
+        "peak": 155832.0,
+        "sum_of_sample_values": 157656.0
+      },
+      "dotnet.gc.last_collection.heap.fragmentation.size (By)[gc.heap.generation=poh]": {
+        "samples": 20,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.0,
+        "peak": 0.0,
+        "sum_of_sample_values": 0.0
+      },
+      "dotnet.gc.last_collection.heap.fragmentation.size (By)[gc.heap.generation=gen1]": {
+        "samples": 20,
+        "first": 35256.0,
+        "last": 77784.0,
+        "mean": 68918.4,
+        "peak": 77784.0,
+        "sum_of_sample_values": 1378368.0
+      },
+      "dotnet.gc.last_collection.heap.fragmentation.size (By)[gc.heap.generation=gen0]": {
+        "samples": 20,
+        "first": 112928.0,
+        "last": 112928.0,
+        "mean": 112928.0,
+        "peak": 112928.0,
+        "sum_of_sample_values": 2258560.0
+      },
+      "dotnet.process.cpu.count ({cpu})": {
+        "samples": 20,
+        "first": 4.0,
+        "last": 4.0,
+        "mean": 4.0,
+        "peak": 4.0,
+        "sum_of_sample_values": 80.0
+      },
+      "dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen2]": {
+        "samples": 20,
+        "first": 1177040.0,
+        "last": 4909736.0,
+        "mean": 1363674.8,
+        "peak": 4909736.0,
+        "sum_of_sample_values": 27273496.0
+      },
+      "dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=loh]": {
+        "samples": 20,
+        "first": 516352.0,
+        "last": 516352.0,
+        "mean": 516352.0,
+        "peak": 516352.0,
+        "sum_of_sample_values": 10327040.0
+      },
+      "dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=poh]": {
+        "samples": 20,
+        "first": 57192.0,
+        "last": 62360.0,
+        "mean": 57450.4,
+        "peak": 62360.0,
+        "sum_of_sample_values": 1149008.0
+      },
+      "dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen1]": {
+        "samples": 20,
+        "first": 2031872.0,
+        "last": 4456888.0,
+        "mean": 3966565.2,
+        "peak": 4456888.0,
+        "sum_of_sample_values": 79331304.0
+      },
+      "dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen0]": {
+        "samples": 20,
+        "first": 121248.0,
+        "last": 121248.0,
+        "mean": 121248.0,
+        "peak": 121248.0,
+        "sum_of_sample_values": 2424960.0
+      },
+      "dotnet.gc.last_collection.memory.committed_size (By)": {
+        "samples": 20,
+        "first": 9031680.0,
+        "last": 34320384.0,
+        "mean": 16666214.4,
+        "peak": 34320384.0,
+        "sum_of_sample_values": 333324288.0
+      },
+      "dotnet.timer.count ({timer})": {
+        "samples": 20,
+        "first": 1.0,
+        "last": 3.0,
+        "mean": 2.9,
+        "peak": 3.0,
+        "sum_of_sample_values": 58.0
+      },
+      "dotnet.exceptions ({exception} / 1 sec)[error.type=InvalidOperationException]": {
+        "samples": 20,
+        "first": 5.0,
+        "last": 0.0,
+        "mean": 0.25,
+        "peak": 5.0,
+        "sum_of_sample_values": 5.0
+      },
+      "dotnet.exceptions ({exception} / 1 sec)[error.type=NpgsqlException]": {
+        "samples": 20,
+        "first": 4.0,
+        "last": 0.0,
+        "mean": 0.2,
+        "peak": 4.0,
+        "sum_of_sample_values": 4.0
+      },
+      "dotnet.exceptions ({exception} / 1 sec)[error.type=TypeInitializationException]": {
+        "samples": 20,
+        "first": 2.0,
+        "last": 0.0,
+        "mean": 0.1,
+        "peak": 2.0,
+        "sum_of_sample_values": 2.0
+      },
+      "dotnet.gc.collections ({collection} / 1 sec)[gc.heap.generation=gen2]": {
+        "samples": 19,
+        "first": 0.0,
+        "last": 1.0,
+        "mean": 0.05263157894736842,
+        "peak": 1.0,
+        "sum_of_sample_values": 1.0
+      },
+      "dotnet.gc.collections ({collection} / 1 sec)[gc.heap.generation=gen1]": {
+        "samples": 19,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.0,
+        "peak": 0.0,
+        "sum_of_sample_values": 0.0
+      },
+      "dotnet.gc.collections ({collection} / 1 sec)[gc.heap.generation=gen0]": {
+        "samples": 19,
+        "first": 1.0,
+        "last": 0.0,
+        "mean": 0.05263157894736842,
+        "peak": 1.0,
+        "sum_of_sample_values": 1.0
+      },
+      "dotnet.process.cpu.time (s / 1 sec)[cpu.mode=user]": {
+        "samples": 19,
+        "first": 0.8127409999999999,
+        "last": 0.24808899999999978,
+        "mean": 0.1510526842105263,
+        "peak": 0.8127409999999999,
+        "sum_of_sample_values": 2.870001
+      },
+      "dotnet.process.cpu.time (s / 1 sec)[cpu.mode=system]": {
+        "samples": 19,
+        "first": 0.09461599999999998,
+        "last": 0.011359999999999981,
+        "mean": 0.011818263157894736,
+        "peak": 0.09461599999999998,
+        "sum_of_sample_values": 0.224547
+      },
+      "dotnet.gc.heap.total_allocated (By / 1 sec)": {
+        "samples": 19,
+        "first": 24186248.0,
+        "last": 1648312.0,
+        "mean": 1669843.3684210526,
+        "peak": 24186248.0,
+        "sum_of_sample_values": 31727024.0
+      },
+      "dotnet.thread_pool.queue.length ({work_item} / 1 sec)": {
+        "samples": 19,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.0,
+        "peak": 0.0,
+        "sum_of_sample_values": 0.0
+      },
+      "dotnet.jit.compilation.time (s / 1 sec)": {
+        "samples": 19,
+        "first": 0.5290963000000001,
+        "last": 0.15506920000000024,
+        "mean": 0.12413837894736843,
+        "peak": 0.7729264999999998,
+        "sum_of_sample_values": 2.3586292
+      },
+      "dotnet.jit.compiled_methods ({method} / 1 sec)": {
+        "samples": 19,
+        "first": 3327.0,
+        "last": 1125.0,
+        "mean": 454.36842105263156,
+        "peak": 3327.0,
+        "sum_of_sample_values": 8633.0
+      },
+      "dotnet.thread_pool.work_item.count ({work_item} / 1 sec)": {
+        "samples": 19,
+        "first": 90.0,
+        "last": 12.0,
+        "mean": 7.894736842105263,
+        "peak": 90.0,
+        "sum_of_sample_values": 150.0
+      },
+      "dotnet.monitor.lock_contentions ({contention} / 1 sec)": {
+        "samples": 19,
+        "first": 1.0,
+        "last": 0.0,
+        "mean": 0.05263157894736842,
+        "peak": 1.0,
+        "sum_of_sample_values": 1.0
+      },
+      "dotnet.gc.pause.time (s / 1 sec)": {
+        "samples": 19,
+        "first": 0.006761,
+        "last": 0.031551,
+        "mean": 0.0020164210526315792,
+        "peak": 0.031551,
+        "sum_of_sample_values": 0.038312
+      },
+      "dotnet.thread_pool.thread.count ({thread} / 1 sec)": {
+        "samples": 19,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.0,
+        "peak": 0.0,
+        "sum_of_sample_values": 0.0
+      },
+      "dotnet.jit.compiled_il.size (By / 1 sec)": {
+        "samples": 19,
+        "first": 293739.0,
+        "last": 95582.0,
+        "mean": 40308.73684210526,
+        "peak": 293739.0,
+        "sum_of_sample_values": 765866.0
+      }
+    },
+    "load_with_setup": {
+      "dotnet.gc.collections ({collection} / 1 sec)[gc.heap.generation=gen2]": {
+        "samples": 40,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.025,
+        "peak": 1.0,
+        "sum_of_sample_values": 1.0
+      },
+      "dotnet.gc.collections ({collection} / 1 sec)[gc.heap.generation=gen1]": {
+        "samples": 40,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.025,
+        "peak": 1.0,
+        "sum_of_sample_values": 1.0
+      },
+      "dotnet.gc.collections ({collection} / 1 sec)[gc.heap.generation=gen0]": {
+        "samples": 40,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.675,
+        "peak": 2.0,
+        "sum_of_sample_values": 27.0
+      },
+      "dotnet.process.memory.working_set (By)": {
+        "samples": 40,
+        "first": 205119488.0,
+        "last": 311705600.0,
+        "mean": 284958003.2,
+        "peak": 311705600.0,
+        "sum_of_sample_values": 11398320128.0
+      },
+      "dotnet.process.cpu.time (s / 1 sec)[cpu.mode=user]": {
+        "samples": 40,
+        "first": 0.9537900000000006,
+        "last": 0.0015900000000002024,
+        "mean": 0.73208935,
+        "peak": 1.5621340000000004,
+        "sum_of_sample_values": 29.283573999999998
+      },
+      "dotnet.process.cpu.time (s / 1 sec)[cpu.mode=system]": {
+        "samples": 40,
+        "first": 0.095362,
+        "last": 0.0013199999999997658,
+        "mean": 0.15696707499999998,
+        "peak": 0.2850910000000001,
+        "sum_of_sample_values": 6.278682999999999
+      },
+      "dotnet.gc.heap.total_allocated (By / 1 sec)": {
+        "samples": 40,
+        "first": 8075832.0,
+        "last": 32768.0,
+        "mean": 25970479.4,
+        "peak": 38582560.0,
+        "sum_of_sample_values": 1038819176.0
+      },
+      "dotnet.assembly.count ({assembly})": {
+        "samples": 40,
+        "first": 164.0,
+        "last": 169.0,
+        "mean": 168.25,
+        "peak": 169.0,
+        "sum_of_sample_values": 6730.0
+      },
+      "dotnet.thread_pool.queue.length ({work_item} / 1 sec)": {
+        "samples": 40,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.0,
+        "peak": 3.0,
+        "sum_of_sample_values": 0.0
+      },
+      "dotnet.jit.compilation.time (s / 1 sec)": {
+        "samples": 40,
+        "first": 0.45114579999999993,
+        "last": 0.0,
+        "mean": 0.265315755,
+        "peak": 0.9828411999999993,
+        "sum_of_sample_values": 10.6126302
+      },
+      "dotnet.jit.compiled_methods ({method} / 1 sec)": {
+        "samples": 40,
+        "first": 2836.0,
+        "last": 0.0,
+        "mean": 562.45,
+        "peak": 2836.0,
+        "sum_of_sample_values": 22498.0
+      },
+      "dotnet.thread_pool.work_item.count ({work_item} / 1 sec)": {
+        "samples": 40,
+        "first": 199.0,
+        "last": 1.0,
+        "mean": 845.475,
+        "peak": 1415.0,
+        "sum_of_sample_values": 33819.0
+      },
+      "dotnet.monitor.lock_contentions ({contention} / 1 sec)": {
+        "samples": 40,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 65.55,
+        "peak": 249.0,
+        "sum_of_sample_values": 2622.0
+      },
+      "dotnet.gc.pause.time (s / 1 sec)": {
+        "samples": 40,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.00783675,
+        "peak": 0.03903699999999999,
+        "sum_of_sample_values": 0.31346999999999997
+      },
+      "dotnet.thread_pool.thread.count ({thread} / 1 sec)": {
+        "samples": 40,
+        "first": 1.0,
+        "last": 0.0,
+        "mean": 0.2,
+        "peak": 8.0,
+        "sum_of_sample_values": 8.0
+      },
+      "dotnet.gc.last_collection.heap.fragmentation.size (By)[gc.heap.generation=gen2]": {
+        "samples": 40,
+        "first": 8872.0,
+        "last": 18752.0,
+        "mean": 20854.8,
+        "peak": 90448.0,
+        "sum_of_sample_values": 834192.0
+      },
+      "dotnet.gc.last_collection.heap.fragmentation.size (By)[gc.heap.generation=loh]": {
+        "samples": 40,
+        "first": 155832.0,
+        "last": 57456.0,
+        "mean": 67293.6,
+        "peak": 155832.0,
+        "sum_of_sample_values": 2691744.0
+      },
+      "dotnet.gc.last_collection.heap.fragmentation.size (By)[gc.heap.generation=poh]": {
+        "samples": 40,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 412.0,
+        "peak": 4120.0,
+        "sum_of_sample_values": 16480.0
+      },
+      "dotnet.gc.last_collection.heap.fragmentation.size (By)[gc.heap.generation=gen1]": {
+        "samples": 40,
+        "first": 77784.0,
+        "last": 478752.0,
+        "mean": 295840.8,
+        "peak": 545976.0,
+        "sum_of_sample_values": 11833632.0
+      },
+      "dotnet.gc.last_collection.heap.fragmentation.size (By)[gc.heap.generation=gen0]": {
+        "samples": 40,
+        "first": 112928.0,
+        "last": 0.0,
+        "mean": 318561.8,
+        "peak": 2573960.0,
+        "sum_of_sample_values": 12742472.0
+      },
+      "dotnet.process.cpu.count ({cpu})": {
+        "samples": 40,
+        "first": 4.0,
+        "last": 4.0,
+        "mean": 4.0,
+        "peak": 4.0,
+        "sum_of_sample_values": 160.0
+      },
+      "dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen2]": {
+        "samples": 40,
+        "first": 4909736.0,
+        "last": 18203696.0,
+        "mean": 15544904.0,
+        "peak": 18203696.0,
+        "sum_of_sample_values": 621796160.0
+      },
+      "dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=loh]": {
+        "samples": 40,
+        "first": 516352.0,
+        "last": 516352.0,
+        "mean": 516352.0,
+        "peak": 516352.0,
+        "sum_of_sample_values": 20654080.0
+      },
+      "dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=poh]": {
+        "samples": 40,
+        "first": 62360.0,
+        "last": 271864.0,
+        "mean": 244115.6,
+        "peak": 271864.0,
+        "sum_of_sample_values": 9764624.0
+      },
+      "dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen1]": {
+        "samples": 40,
+        "first": 4456888.0,
+        "last": 36713704.0,
+        "mean": 21819438.6,
+        "peak": 36713704.0,
+        "sum_of_sample_values": 872777544.0
+      },
+      "dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen0]": {
+        "samples": 40,
+        "first": 121248.0,
+        "last": 0.0,
+        "mean": 353077.2,
+        "peak": 2574048.0,
+        "sum_of_sample_values": 14123088.0
+      },
+      "dotnet.jit.compiled_il.size (By / 1 sec)": {
+        "samples": 40,
+        "first": 233362.0,
+        "last": 0.0,
+        "mean": 47307.725,
+        "peak": 233362.0,
+        "sum_of_sample_values": 1892309.0
+      },
+      "dotnet.gc.last_collection.memory.committed_size (By)": {
+        "samples": 40,
+        "first": 34320384.0,
+        "last": 98443264.0,
+        "mean": 79164928.0,
+        "peak": 98443264.0,
+        "sum_of_sample_values": 3166597120.0
+      },
+      "dotnet.timer.count ({timer})": {
+        "samples": 40,
+        "first": 3.0,
+        "last": 5.0,
+        "mean": 8.325,
+        "peak": 93.0,
+        "sum_of_sample_values": 333.0
+      },
+      "dotnet.exceptions ({exception} / 1 sec)[error.type=InvalidOperationException]": {
+        "samples": 40,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.0,
+        "peak": 0.0,
+        "sum_of_sample_values": 0.0
+      },
+      "dotnet.exceptions ({exception} / 1 sec)[error.type=NpgsqlException]": {
+        "samples": 40,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 4.9,
+        "peak": 196.0,
+        "sum_of_sample_values": 196.0
+      },
+      "dotnet.exceptions ({exception} / 1 sec)[error.type=TypeInitializationException]": {
+        "samples": 40,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 1.225,
+        "peak": 49.0,
+        "sum_of_sample_values": 49.0
+      }
+    },
+    "quiescent": {
+      "dotnet.gc.collections ({collection} / 1 sec)[gc.heap.generation=gen2]": {
+        "samples": 60,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.0,
+        "peak": 0.0,
+        "sum_of_sample_values": 0.0
+      },
+      "dotnet.gc.collections ({collection} / 1 sec)[gc.heap.generation=gen1]": {
+        "samples": 60,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.0,
+        "peak": 0.0,
+        "sum_of_sample_values": 0.0
+      },
+      "dotnet.gc.collections ({collection} / 1 sec)[gc.heap.generation=gen0]": {
+        "samples": 60,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.016666666666666666,
+        "peak": 1.0,
+        "sum_of_sample_values": 1.0
+      },
+      "dotnet.process.memory.working_set (By)": {
+        "samples": 60,
+        "first": 311685120.0,
+        "last": 314617856.0,
+        "mean": 312858487.46666664,
+        "peak": 314617856.0,
+        "sum_of_sample_values": 18771509248.0
+      },
+      "dotnet.process.cpu.time (s / 1 sec)[cpu.mode=user]": {
+        "samples": 60,
+        "first": 0.0036020000000007713,
+        "last": 0.0016770000000008167,
+        "mean": 0.0052323833333333646,
+        "peak": 0.05124399999999696,
+        "sum_of_sample_values": 0.31394300000000186
+      },
+      "dotnet.process.cpu.time (s / 1 sec)[cpu.mode=system]": {
+        "samples": 60,
+        "first": 0.0007179999999999964,
+        "last": 0.0003370000000000317,
+        "mean": 0.001929433333333345,
+        "peak": 0.008263000000000353,
+        "sum_of_sample_values": 0.1157660000000007
+      },
+      "dotnet.gc.heap.total_allocated (By / 1 sec)": {
+        "samples": 60,
+        "first": 38736.0,
+        "last": 40872.0,
+        "mean": 69464.13333333333,
+        "peak": 376272.0,
+        "sum_of_sample_values": 4167848.0
+      },
+      "dotnet.assembly.count ({assembly})": {
+        "samples": 60,
+        "first": 169.0,
+        "last": 169.0,
+        "mean": 169.0,
+        "peak": 169.0,
+        "sum_of_sample_values": 10140.0
+      },
+      "dotnet.thread_pool.queue.length ({work_item} / 1 sec)": {
+        "samples": 60,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.0,
+        "peak": 0.0,
+        "sum_of_sample_values": 0.0
+      },
+      "dotnet.jit.compilation.time (s / 1 sec)": {
+        "samples": 60,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.0022324349999999884,
+        "peak": 0.042631799999998776,
+        "sum_of_sample_values": 0.1339460999999993
+      },
+      "dotnet.jit.compiled_methods ({method} / 1 sec)": {
+        "samples": 60,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 3.7333333333333334,
+        "peak": 79.0,
+        "sum_of_sample_values": 224.0
+      },
+      "dotnet.thread_pool.work_item.count ({work_item} / 1 sec)": {
+        "samples": 60,
+        "first": 2.0,
+        "last": 1.0,
+        "mean": 5.166666666666667,
+        "peak": 121.0,
+        "sum_of_sample_values": 310.0
+      },
+      "dotnet.monitor.lock_contentions ({contention} / 1 sec)": {
+        "samples": 60,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.03333333333333333,
+        "peak": 1.0,
+        "sum_of_sample_values": 2.0
+      },
+      "dotnet.gc.pause.time (s / 1 sec)": {
+        "samples": 60,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.00013770000000000077,
+        "peak": 0.008262000000000047,
+        "sum_of_sample_values": 0.008262000000000047
+      },
+      "dotnet.thread_pool.thread.count ({thread} / 1 sec)": {
+        "samples": 60,
+        "first": -1.0,
+        "last": 0.0,
+        "mean": -0.08333333333333333,
+        "peak": 3.0,
+        "sum_of_sample_values": -5.0
+      },
+      "dotnet.gc.last_collection.heap.fragmentation.size (By)[gc.heap.generation=gen2]": {
+        "samples": 60,
+        "first": 18752.0,
+        "last": 18752.0,
+        "mean": 18752.0,
+        "peak": 18752.0,
+        "sum_of_sample_values": 1125120.0
+      },
+      "dotnet.gc.last_collection.heap.fragmentation.size (By)[gc.heap.generation=loh]": {
+        "samples": 60,
+        "first": 57456.0,
+        "last": 57456.0,
+        "mean": 57456.0,
+        "peak": 57456.0,
+        "sum_of_sample_values": 3447360.0
+      },
+      "dotnet.gc.last_collection.heap.fragmentation.size (By)[gc.heap.generation=poh]": {
+        "samples": 60,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.0,
+        "peak": 0.0,
+        "sum_of_sample_values": 0.0
+      },
+      "dotnet.gc.last_collection.heap.fragmentation.size (By)[gc.heap.generation=gen1]": {
+        "samples": 60,
+        "first": 478752.0,
+        "last": 485496.0,
+        "mean": 479201.6,
+        "peak": 485496.0,
+        "sum_of_sample_values": 28752096.0
+      },
+      "dotnet.gc.last_collection.heap.fragmentation.size (By)[gc.heap.generation=gen0]": {
+        "samples": 60,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.0,
+        "peak": 0.0,
+        "sum_of_sample_values": 0.0
+      },
+      "dotnet.process.cpu.count ({cpu})": {
+        "samples": 60,
+        "first": 4.0,
+        "last": 4.0,
+        "mean": 4.0,
+        "peak": 4.0,
+        "sum_of_sample_values": 240.0
+      },
+      "dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen2]": {
+        "samples": 60,
+        "first": 18203696.0,
+        "last": 18203696.0,
+        "mean": 18203696.0,
+        "peak": 18203696.0,
+        "sum_of_sample_values": 1092221760.0
+      },
+      "dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=loh]": {
+        "samples": 60,
+        "first": 516352.0,
+        "last": 516352.0,
+        "mean": 516352.0,
+        "peak": 516352.0,
+        "sum_of_sample_values": 30981120.0
+      },
+      "dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=poh]": {
+        "samples": 60,
+        "first": 271864.0,
+        "last": 486104.0,
+        "mean": 286146.6666666667,
+        "peak": 486104.0,
+        "sum_of_sample_values": 17168800.0
+      },
+      "dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen1]": {
+        "samples": 60,
+        "first": 36713704.0,
+        "last": 37107808.0,
+        "mean": 36739977.6,
+        "peak": 37107808.0,
+        "sum_of_sample_values": 2204398656.0
+      },
+      "dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen0]": {
+        "samples": 60,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.0,
+        "peak": 0.0,
+        "sum_of_sample_values": 0.0
+      },
+      "dotnet.jit.compiled_il.size (By / 1 sec)": {
+        "samples": 60,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 326.81666666666666,
+        "peak": 7039.0,
+        "sum_of_sample_values": 19609.0
+      },
+      "dotnet.gc.last_collection.memory.committed_size (By)": {
+        "samples": 60,
+        "first": 98443264.0,
+        "last": 100147200.0,
+        "mean": 98556859.73333333,
+        "peak": 100147200.0,
+        "sum_of_sample_values": 5913411584.0
+      },
+      "dotnet.timer.count ({timer})": {
+        "samples": 60,
+        "first": 5.0,
+        "last": 5.0,
+        "mean": 5.0,
+        "peak": 5.0,
+        "sum_of_sample_values": 300.0
+      },
+      "dotnet.exceptions ({exception} / 1 sec)[error.type=InvalidOperationException]": {
+        "samples": 60,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.0,
+        "peak": 0.0,
+        "sum_of_sample_values": 0.0
+      },
+      "dotnet.exceptions ({exception} / 1 sec)[error.type=NpgsqlException]": {
+        "samples": 60,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.0,
+        "peak": 0.0,
+        "sum_of_sample_values": 0.0
+      },
+      "dotnet.exceptions ({exception} / 1 sec)[error.type=TypeInitializationException]": {
+        "samples": 60,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.0,
+        "peak": 0.0,
+        "sum_of_sample_values": 0.0
+      },
+      "dotnet.exceptions ({exception} / 1 sec)[error.type=IOException]": {
+        "samples": 19,
+        "first": 34.0,
+        "last": 0.0,
+        "mean": 2.6315789473684212,
+        "peak": 34.0,
+        "sum_of_sample_values": 50.0
+      }
+    },
+    "new_only_extended_quiescence": {
+      "dotnet.gc.collections ({collection} / 1 sec)[gc.heap.generation=gen2]": {
+        "samples": 299,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.0,
+        "peak": 0.0,
+        "sum_of_sample_values": 0.0
+      },
+      "dotnet.gc.collections ({collection} / 1 sec)[gc.heap.generation=gen1]": {
+        "samples": 299,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.0,
+        "peak": 0.0,
+        "sum_of_sample_values": 0.0
+      },
+      "dotnet.gc.collections ({collection} / 1 sec)[gc.heap.generation=gen0]": {
+        "samples": 299,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.0,
+        "peak": 0.0,
+        "sum_of_sample_values": 0.0
+      },
+      "dotnet.process.memory.working_set (By)": {
+        "samples": 299,
+        "first": 314613760.0,
+        "last": 316825600.0,
+        "mean": 316238282.916388,
+        "peak": 316825600.0,
+        "sum_of_sample_values": 94555246592.0
+      },
+      "dotnet.process.cpu.time (s / 1 sec)[cpu.mode=user]": {
+        "samples": 299,
+        "first": 0.0025370000000037862,
+        "last": 0.0014369999999956917,
+        "mean": 0.002694906354515047,
+        "peak": 0.04836200000000446,
+        "sum_of_sample_values": 0.8057769999999991
+      },
+      "dotnet.process.cpu.time (s / 1 sec)[cpu.mode=system]": {
+        "samples": 299,
+        "first": 0.0005099999999993443,
+        "last": 0.0017250000000004206,
+        "mean": 0.0021396020066889627,
+        "peak": 0.009909999999999641,
+        "sum_of_sample_values": 0.6397409999999999
+      },
+      "dotnet.gc.heap.total_allocated (By / 1 sec)": {
+        "samples": 299,
+        "first": 38360.0,
+        "last": 38376.0,
+        "mean": 65704.93645484949,
+        "peak": 229576.0,
+        "sum_of_sample_values": 19645776.0
+      },
+      "dotnet.assembly.count ({assembly})": {
+        "samples": 299,
+        "first": 169.0,
+        "last": 169.0,
+        "mean": 169.0,
+        "peak": 169.0,
+        "sum_of_sample_values": 50531.0
+      },
+      "dotnet.thread_pool.queue.length ({work_item} / 1 sec)": {
+        "samples": 299,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.0,
+        "peak": 0.0,
+        "sum_of_sample_values": 0.0
+      },
+      "dotnet.jit.compilation.time (s / 1 sec)": {
+        "samples": 299,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.0006274016722408055,
+        "peak": 0.04321979999999925,
+        "sum_of_sample_values": 0.18759310000000085
+      },
+      "dotnet.jit.compiled_methods ({method} / 1 sec)": {
+        "samples": 299,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.9565217391304348,
+        "peak": 92.0,
+        "sum_of_sample_values": 286.0
+      },
+      "dotnet.thread_pool.work_item.count ({work_item} / 1 sec)": {
+        "samples": 299,
+        "first": 2.0,
+        "last": 1.0,
+        "mean": 2.31438127090301,
+        "peak": 12.0,
+        "sum_of_sample_values": 692.0
+      },
+      "dotnet.monitor.lock_contentions ({contention} / 1 sec)": {
+        "samples": 299,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.0033444816053511705,
+        "peak": 1.0,
+        "sum_of_sample_values": 1.0
+      },
+      "dotnet.gc.pause.time (s / 1 sec)": {
+        "samples": 299,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.0,
+        "peak": 0.0,
+        "sum_of_sample_values": 0.0
+      },
+      "dotnet.thread_pool.thread.count ({thread} / 1 sec)": {
+        "samples": 299,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": -0.013377926421404682,
+        "peak": 1.0,
+        "sum_of_sample_values": -4.0
+      },
+      "dotnet.gc.last_collection.heap.fragmentation.size (By)[gc.heap.generation=gen2]": {
+        "samples": 299,
+        "first": 18752.0,
+        "last": 18752.0,
+        "mean": 18752.0,
+        "peak": 18752.0,
+        "sum_of_sample_values": 5606848.0
+      },
+      "dotnet.gc.last_collection.heap.fragmentation.size (By)[gc.heap.generation=loh]": {
+        "samples": 299,
+        "first": 57456.0,
+        "last": 57456.0,
+        "mean": 57456.0,
+        "peak": 57456.0,
+        "sum_of_sample_values": 17179344.0
+      },
+      "dotnet.gc.last_collection.heap.fragmentation.size (By)[gc.heap.generation=poh]": {
+        "samples": 299,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.0,
+        "peak": 0.0,
+        "sum_of_sample_values": 0.0
+      },
+      "dotnet.gc.last_collection.heap.fragmentation.size (By)[gc.heap.generation=gen1]": {
+        "samples": 299,
+        "first": 485496.0,
+        "last": 485496.0,
+        "mean": 485496.0,
+        "peak": 485496.0,
+        "sum_of_sample_values": 145163304.0
+      },
+      "dotnet.gc.last_collection.heap.fragmentation.size (By)[gc.heap.generation=gen0]": {
+        "samples": 299,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.0,
+        "peak": 0.0,
+        "sum_of_sample_values": 0.0
+      },
+      "dotnet.process.cpu.count ({cpu})": {
+        "samples": 299,
+        "first": 4.0,
+        "last": 4.0,
+        "mean": 4.0,
+        "peak": 4.0,
+        "sum_of_sample_values": 1196.0
+      },
+      "dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen2]": {
+        "samples": 299,
+        "first": 18203696.0,
+        "last": 18203696.0,
+        "mean": 18203696.0,
+        "peak": 18203696.0,
+        "sum_of_sample_values": 5442905104.0
+      },
+      "dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=loh]": {
+        "samples": 299,
+        "first": 516352.0,
+        "last": 516352.0,
+        "mean": 516352.0,
+        "peak": 516352.0,
+        "sum_of_sample_values": 154389248.0
+      },
+      "dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=poh]": {
+        "samples": 299,
+        "first": 486104.0,
+        "last": 486104.0,
+        "mean": 486104.0,
+        "peak": 486104.0,
+        "sum_of_sample_values": 145345096.0
+      },
+      "dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen1]": {
+        "samples": 299,
+        "first": 37107808.0,
+        "last": 37107808.0,
+        "mean": 37107808.0,
+        "peak": 37107808.0,
+        "sum_of_sample_values": 11095234592.0
+      },
+      "dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen0]": {
+        "samples": 299,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.0,
+        "peak": 0.0,
+        "sum_of_sample_values": 0.0
+      },
+      "dotnet.jit.compiled_il.size (By / 1 sec)": {
+        "samples": 299,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 64.91638795986623,
+        "peak": 7451.0,
+        "sum_of_sample_values": 19410.0
+      },
+      "dotnet.gc.last_collection.memory.committed_size (By)": {
+        "samples": 299,
+        "first": 100147200.0,
+        "last": 100147200.0,
+        "mean": 100147200.0,
+        "peak": 100147200.0,
+        "sum_of_sample_values": 29944012800.0
+      },
+      "dotnet.timer.count ({timer})": {
+        "samples": 299,
+        "first": 5.0,
+        "last": 4.0,
+        "mean": 4.033444816053512,
+        "peak": 5.0,
+        "sum_of_sample_values": 1206.0
+      },
+      "dotnet.exceptions ({exception} / 1 sec)[error.type=InvalidOperationException]": {
+        "samples": 299,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.0,
+        "peak": 0.0,
+        "sum_of_sample_values": 0.0
+      },
+      "dotnet.exceptions ({exception} / 1 sec)[error.type=NpgsqlException]": {
+        "samples": 299,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.013377926421404682,
+        "peak": 4.0,
+        "sum_of_sample_values": 4.0
+      },
+      "dotnet.exceptions ({exception} / 1 sec)[error.type=IOException]": {
+        "samples": 299,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.0,
+        "peak": 0.0,
+        "sum_of_sample_values": 0.0
+      },
+      "dotnet.exceptions ({exception} / 1 sec)[error.type=TypeInitializationException]": {
+        "samples": 299,
+        "first": 0.0,
+        "last": 0.0,
+        "mean": 0.0033444816053511705,
+        "peak": 1.0,
+        "sum_of_sample_values": 1.0
+      }
+    }
+  },
+  "limits": "First60s quiescence paired, remaining new-only. Raw cgroup current includes cache and is not Docker working-set or managed heap. Counter rates sum only observed one-second sample values, not process lifetime totals; start/edge gaps remain. Private UTC collector TZ; timestamp seconds truncated. Brief profile cannot prove absence/presence of memory leak or pure pool causality."
+}

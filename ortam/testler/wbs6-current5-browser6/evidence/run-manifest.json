@@ -1,0 +1,15 @@
+{
+  "application_commit": "12096949a23b07edc14f6a33c6c7f69a28ad816c",
+  "vus": 5,
+  "formal_runs": 40,
+  "layer": "browser",
+  "generator_cpus": 6,
+  "generator_memory_bytes": 3221225472,
+  "started_utc": "2026-12-06T13:59:12.510629+00:00",
+  "images": {
+    "wbs6-old": "sha256:1db7b6ed013fcb5268095b5e28c410ba9117d38d9b6a324c100c48fcbe69745e",
+    "wbs6-new": "sha256:8af036b9fbfe7a54d339b75246f7986d4c519a07c6730a36afa4803c94a69153"
+  },
+  "protocol": "4targets*2systems*5repeats15s;10swarmup,5sgap,1sthink. Fresh old/new6CPU, no4CPUcontrolreuse; capacity gates predeclared in PROTOKOL.md.",
+  "finished_utc": "2026-12-06T14:18:22.858893+00:00"
+}

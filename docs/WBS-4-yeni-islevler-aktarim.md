@@ -36,7 +36,7 @@ Her bölüm aşağıdaki alt başlıkları kullanır:
 
 ADV veri modeli, beş ortak arayüz ve sahte gerçeklemeleri; ADV-FR-01, 02, 03, 06; ADV-BR-01–04; "tamamlanan dersler" tablosu ve `course_completions` aktarım adımı; CRS `EnrolledBy`/`EnrolledAt` ve `ICourseEnrolmentCommand`; ön şart tanımlama ve öğrenci kayıt talebi sayfaları.
 
-**Durum (06.12.2026).** CRS `EnrolledBy`/`EnrolledAt` geliştirmesi yapıldı. K1–K7 kararlarıyla uyumlu ADV iskeleti de hazır ([ADV ortak sözleşmeleri](ADV-Ortak-Sozlesmeler-v3.md) §3, §6, §8); ayrıntı §1.7'de. İskelet şunları içerir: beş varlık, enum'lar, DTO'lar, beş arayüz, yalnızca geliştirme/test sahteleri, `AdvDbContext`, `InitialAdv` migration'ı ve K1 kilit yardımcısı. Gerçek CRS `ICourseEnrolmentCommand` ve K1 protokolü yapıldı (§1.8). ADV 1 gerçek servisleri (`IPrerequisiteQuery`, `ICapacityQuery`, `IEnrolmentRequestService`, `IAdvisorAssignmentQuery`) de yapıldı (§1.9). `course_completions` aktarım adımı geliştirildi ve PostgreSQL entegrasyon testi hazır; CLI entegrasyonu ve gerçek Moodle verisiyle uçtan uca doğrulama bekliyor (§1.10). Kontenjan ve danışman onayı ayarı yönetimi servisi ve API'si yapıldı (§1.11, `adv.capacity.manage`). Henüz yapılmayanlar: öğrenci kayıt talebi API'si, ön şart yönetimi (ADV-FR-01, `adv.prerequisite.manage`), tamamlanan dersin öğretmen/yönetici tarafından işaretlenmesi ve ADV sayfaları. Bu üç iş ekip kararlarını bekliyor (§1.11).
+**Durum (06.12.2026).** CRS `EnrolledBy`/`EnrolledAt` geliştirmesi yapıldı. K1–K7 kararlarıyla uyumlu ADV iskeleti de hazır ([ADV ortak sözleşmeleri](ADV-Ortak-Sozlesmeler-v3.md) §3, §6, §8); ayrıntı §1.7'de. İskelet şunları içerir: beş varlık, enum'lar, DTO'lar, beş arayüz, yalnızca geliştirme/test sahteleri, `AdvDbContext`, `InitialAdv` migration'ı ve K1 kilit yardımcısı. Gerçek CRS `ICourseEnrolmentCommand` ve K1 protokolü yapıldı (§1.8). ADV 1 gerçek servisleri (`IPrerequisiteQuery`, `ICapacityQuery`, `IEnrolmentRequestService`, `IAdvisorAssignmentQuery`) de yapıldı (§1.9). `course_completions` aktarım adımı ortak CLI'a bağlandı ve geçici PostgreSQL veritabanlarında örnek veriyle uçtan uca doğrulandı (§1.10). Gerçek Moodle verisiyle aktarım bekliyor. Kontenjan ve danışman onayı ayarı yönetimi servisi ve API'si yapıldı (§1.11, `adv.capacity.manage`). Henüz yapılmayanlar: öğrenci kayıt talebi API'si, ön şart yönetimi (ADV-FR-01, `adv.prerequisite.manage`), tamamlanan dersin öğretmen/yönetici tarafından işaretlenmesi ve ADV sayfaları. Bu üç iş ekip kararlarını bekliyor (§1.11).
 
 ### 1.1 Kapsam ve gereksinimler
 
@@ -169,7 +169,15 @@ DI: üretimde gerçek servisler, geliştirme sahteleri açıkken sahteler. PLAN'
 
 Değişmiş tamamlama tarihi güncellenir. Aynı kaynakla ikinci koşuda yeni satır eklenmez. Hedef kimliği veya öğrenci-ders çifti çakışırsa adım hata verir ve elle eklenmiş kayıt korunur. Deneme modu hedef satırları, kimlik dizisini ve kalıcı eşlemeleri değiştirmez.
 
-**Durum:** Adım ve [PostgreSQL entegrasyon testi](../tests/Moodle.IntegrationTests/CourseCompletionsMigrationTests.cs) hazır. Test, öncül adımların üreteceği eşlemeleri test verisiyle sağlar. CLI kaydı, `auth.users` ve `crs.courses` adımları ortak yürütücüye eklendiğinde ve hedef `AdvDbContext` aynı hedef bağlantısıyla kaydedildiğinde yapılacak. Gerçek Moodle verisiyle uçtan uca aktarım henüz yapılmadı.
+**CLI doğrulaması (06.12.2026, main `428a126`).** Ortak CLI'da `AdvDbContext` hedef bağlantısıyla kayıtlı. `--only adv.completed_courses` seçimi `auth.users` → `crs.categories` → `crs.courses` → `adv.completed_courses` sırasıyla çalıştı. Kaynak ve hedef ayrı geçici PostgreSQL 17 veritabanlarıydı ve kaynakta örnek veri kullanıldı. CLI derlemesi başarılı, uçtan uca test 1/1 geçti. [CLI kaydı](../src/Moodle.Migration/Program.cs) · [Adım entegrasyon testi](../tests/Moodle.IntegrationTests/CourseCompletionsMigrationTests.cs)
+
+| Koşu | ADV sonucu | Kanıt |
+| --- | --- | --- |
+| Deneme | 3 kaynak satırı, 1 öngörülen ekleme, 2 atlama. Hedef modül tablolarına ve kimlik eşleme satırlarına veri yazılmadı. | [Markdown](../ortam/testler/aktarim/evidence/adv-course-completions/dry/report.md) · [JSON](../ortam/testler/aktarim/evidence/adv-course-completions/dry/report.json) |
+| İlk aktarım | 1 tamamlama eklendi, 2 satır atlandı (tamamlanmamış kayıt ve eşlemesi olmayan kullanıcı). Kimlik, kullanıcı/ders eşlemeleri, UTC tarih ve `MoodleImport` kaynağı doğrulandı. | [Markdown](../ortam/testler/aktarim/evidence/adv-course-completions/first/report.md) · [JSON](../ortam/testler/aktarim/evidence/adv-course-completions/first/report.json) |
+| Tekrar | 0 ekleme, 0 güncelleme, 3 atlama. Hedefte tek tamamlama kaydı kaldı. | [Markdown](../ortam/testler/aktarim/evidence/adv-course-completions/second/report.md) · [JSON](../ortam/testler/aktarim/evidence/adv-course-completions/second/report.json) |
+
+Gerçek Moodle verisiyle aktarım ve üretime geçiş bu doğrulamanın dışında kaldı.
 
 ### 1.11 Kontenjan ve danışman onayı ayarı yönetimi (06.12.2026)
 

@@ -4,6 +4,7 @@
     <Project Path="src/Moodle.Application/Moodle.Application.csproj" />
     <Project Path="src/Moodle.Domain/Moodle.Domain.csproj" />
     <Project Path="src/Moodle.Infrastructure/Moodle.Infrastructure.csproj" />
+    <Project Path="src/Moodle.Migration/Moodle.Migration.csproj" />
     <Project Path="src/Moodle.Web/Moodle.Web.csproj" />
   </Folder>
   <Folder Name="/tests/">

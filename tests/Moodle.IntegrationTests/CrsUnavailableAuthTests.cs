@@ -2,13 +2,25 @@ using System.Net;
 using System.Text.Json;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using Moodle.Infrastructure.Courses;
 using static Moodle.IntegrationTests.CrsApiTestSupport;
 
 namespace Moodle.IntegrationTests;
 
 public sealed class CrsUnavailableAuthFactory : WebApplicationFactory<Program>
 {
-    protected override void ConfigureWebHost(IWebHostBuilder builder) => builder.UseEnvironment("Production");
+    protected override void ConfigureWebHost(IWebHostBuilder builder) =>
+        builder.UseEnvironment("Production").ConfigureTestServices(services =>
+        {
+            // Anonymous requests resolve CRS services but are rejected before any database access.
+            services.RemoveAll<IDbContextOptionsConfiguration<CrsDbContext>>();
+            services.AddDbContext<CrsDbContext>(options => options.UseNpgsql("Host=unused;Database=crs"));
+        });
 }
 
 public sealed class CrsUnavailableAuthTests(CrsUnavailableAuthFactory factory) : IClassFixture<CrsUnavailableAuthFactory>

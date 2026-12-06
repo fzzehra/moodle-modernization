@@ -1,0 +1,7 @@
+build_no_cache_sn: 99.8
+up_cikis_kodu: 1
+soguk_health_sn: zaman_asimi
+soguk_login_sayfasi_sn: zaman_asimi
+giris_denemesi_http: 000
+sicak_1_health_sn: zaman_asimi
+sicak_2_health_sn: zaman_asimi

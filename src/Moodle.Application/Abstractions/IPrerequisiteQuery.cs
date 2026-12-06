@@ -8,8 +8,6 @@ public sealed record PrerequisiteRuleInfo(
 public sealed record CompletedCourseInfo(
     int StudentUserId, int CourseId, DateTimeOffset CompletedAt, CompletionSource Source);
 
-public enum CompletionSource { Manual = 1, MoodleImport = 2 }
-
 public enum PrerequisiteEvaluationStatus { Evaluated = 1, CourseNotFound = 2 }
 
 /// <summary>Yalnızca doğrudan kurallar değerlendirilir; geçişli zinciri PLAN kendisi kurar.</summary>

@@ -1,0 +1,133 @@
+name: SonarCloud
+
+# Yeni sistem için K6 ve K13–K15 statik analizi.
+# Kapsam: quality/scope/modern.scope (cloc ve beklenen dosya listesiyle ortak).
+# Analiz işi, SONAR_ORGANIZATION ve SONAR_PROJECT_KEY_MODERN repository variable'ları tanımlanana kadar atlanır.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sonarcloud-${{ github.event.pull_request.number || github.ref }}
+  # main analizleri sırayla tamamlanır; yalnız eski PR koşuları iptal edilir.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  SONAR_HOST_URL: https://sonarcloud.io
+  SONAR_SCANNER_VERSION: 12.1.0
+  SCOPE_FILE: quality/scope/modern.scope
+
+jobs:
+  scope:
+    name: Kapsam ve cloc (yeni sistem)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: cloc kur
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq cloc
+      - name: Beklenen dosya listesi
+        run: python3 quality/scripts/scope.py list --scope "$SCOPE_FILE" --root . --out out/expected-files.txt
+      - name: cloc
+        run: python3 quality/scripts/scope.py cloc --list out/expected-files.txt --root . --out-dir out
+      - name: Rapor
+        run: >
+          python3 quality/scripts/scope.py report --expected out/expected-files.txt --cloc-dir out
+          --title "Yeni sistem kapsamı" --revision "$GITHUB_SHA" --out-dir out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sonar-scope-modern
+          path: out/
+          if-no-files-found: error
+
+  analyze:
+    name: SonarCloud analizi (yeni sistem)
+    needs: scope
+    if: >-
+      vars.SONAR_ORGANIZATION != '' && vars.SONAR_PROJECT_KEY_MODERN != '' &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION }}
+      SONAR_PROJECT_KEY: ${{ vars.SONAR_PROJECT_KEY_MODERN }}
+    steps:
+      - name: Token kontrolü
+        run: |
+          if [ -z "$SONAR_TOKEN" ]; then
+            echo "::error::SONAR_TOKEN repository secret'ı tanımlı değil."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/download-artifact@v4
+        id: scope_artifact
+        with:
+          name: sonar-scope-modern
+          path: out
+      - name: Tarayıcıyı kur
+        run: dotnet tool install --global dotnet-sonarscanner --version "$SONAR_SCANNER_VERSION"
+      - name: Kapsam özellikleri
+        id: props
+        run: python3 quality/scripts/scope.py sonar-props --scope "$SCOPE_FILE" --root . --github-output "$GITHUB_OUTPUT"
+      - name: Analizi başlat
+        env:
+          SONAR_INCLUSIONS: ${{ steps.props.outputs.inclusions }}
+          SONAR_EXCLUSIONS: ${{ steps.props.outputs.exclusions }}
+        run: >
+          dotnet sonarscanner begin
+          /k:"$SONAR_PROJECT_KEY" /o:"$SONAR_ORGANIZATION"
+          /d:sonar.host.url="$SONAR_HOST_URL"
+          /d:sonar.token="$SONAR_TOKEN"
+          /d:sonar.scm.revision="$GITHUB_SHA"
+          /d:sonar.inclusions="$SONAR_INCLUSIONS"
+          /d:sonar.exclusions="$SONAR_EXCLUSIONS"
+          /d:sonar.cs.opencover.reportsPaths="coverage/**/coverage.opencover.xml"
+      - name: Derle
+        run: dotnet build Moodle.slnx -c Release
+      - name: Birim ve entegrasyon testleri (Testcontainers) ve OpenCover
+        run: |
+          docker info --format '{{.OSType}}'
+          dotnet test Moodle.slnx --no-build -c Release \
+            --collect:"XPlat Code Coverage" --results-directory ./coverage \
+            -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
+          report_count=$(find coverage -name coverage.opencover.xml -type f -size +0c | wc -l)
+          if [ "$report_count" -lt 2 ]; then
+            echo "::error::Birim ve entegrasyon testlerinin OpenCover raporları eksik."
+            exit 1
+          fi
+      - name: Analizi bitir
+        run: dotnet sonarscanner end /d:sonar.token="$SONAR_TOKEN"
+      - name: SonarCloud ölçülerini indir
+        id: export
+        if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+        env:
+          EXPECTED_REVISION: ${{ github.sha }}
+        run: python3 quality/scripts/scope.py sonar-export --report-task .sonarqube/out/.sonar/report-task.txt --out-dir out
+      - name: Kapsam karşılaştırması ve rapor
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && steps.scope_artifact.outcome == 'success' }}
+        run: >
+          python3 quality/scripts/scope.py report --expected out/expected-files.txt --cloc-dir out --sonar-dir out
+          --title "SonarCloud: yeni sistem" --revision "$GITHUB_SHA" --out-dir out --strict
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+        with:
+          name: sonar-report-modern-${{ github.event_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: out/
+          if-no-files-found: warn

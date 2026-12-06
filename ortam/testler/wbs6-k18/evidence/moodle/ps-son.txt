@@ -1,0 +1,5 @@
+moodle-docker-webserver-1 Up 8 seconds
+moodle-docker-selenium-1 Up 8 seconds
+moodle-docker-db-1 Up 8 seconds
+moodle-docker-exttests-1 Up 8 seconds (healthy)
+moodle-docker-mailpit-1 Up 8 seconds

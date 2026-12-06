@@ -1,0 +1,391 @@
+{
+ "ortam": {
+  "zaman_utc": "2026-12-05T18:58:45+00:00",
+  "moodle": {
+   "url": "http://localhost:8188",
+   "revizyon": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+   "debug": {
+    "m_config": "debug=0 debugdisplay=0",
+    "config_php": "$CFG->debug = (E_ALL); // DEBUG_DEVELOPER | $CFG->debugdisplay = 1; | $CFG->debug = 0; | $CFG->debugdisplay = 0;",
+    "geçerli": "config.php"
+   }
+  },
+  "yeni": {
+   "url": "http://localhost:8189",
+   "depo_head": "8f2502322bfa473f168e70599eefdefa12e7bc20",
+   "çalışma_ağacı": "kirli",
+   "imaj": "sha256:e80f7bde21e859589579f37eddfa04237ba607780af45d72c65a58564eee5843",
+   "imaj_oluşturulma": "2026-12-05T18:30:49.024544745Z",
+   "imaj_kaynağı": "imaj bu koşuda HEAD'den derlendi (beyan)"
+  }
+ },
+ "senaryolar": [
+  {
+   "kimlik": "T-GRD-02",
+   "gereksinim": "GRD-FR-02",
+   "sınıf": "K",
+   "başlangıç": "Ortak örnek veri; `ogrenci1` SENG101 Ödev 1 için görünür 85. Ardından yalnızca not gizlenir, sonra kalem gizlenir. Moodle izole kopyada çalışır.",
+   "beklenen": "Görünür 85 raporda okunur; not veya kalem gizliyken 85 açıklanmaz (satır görünümü ders politikasına bağlı).",
+   "moodle": [
+    {
+     "senaryo": "T-GRD-02",
+     "sistem": "moodle",
+     "tür": "hazırlık",
+     "kullanıcı": "ogretmen1",
+     "işlem": "SENG101 Ödev 1, ogrenci1 not ve kalem durumu (SELECT)",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": {
+      "not": {
+       "ödev": "85",
+       "deneme": 0,
+       "nihai": "85",
+       "ham": "85",
+       "kilitli": false,
+       "elle": false,
+       "gizli": false
+      },
+      "kalem": {
+       "gizli": false,
+       "kilitli": false,
+       "diğer": [
+        "0.00000",
+        "100.00000",
+        "0.00000",
+        "1.00000",
+        "0.00000",
+        "0.00000",
+        "0.50000",
+        "0",
+        "0",
+        ""
+       ]
+      }
+     },
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:55:31+00:00"
+    },
+    {
+     "senaryo": "T-GRD-02",
+     "sistem": "moodle",
+     "tür": "değer",
+     "kullanıcı": "ogrenci1",
+     "işlem": "öğrenci raporu: görünür not",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": null,
+     "mesaj": "SENG101 Ödev 1 satırı var, puan 85",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "satır": true,
+      "puan": "85",
+      "görünür_beklenir": true,
+      "uydu": true
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:55:34+00:00"
+    },
+    {
+     "senaryo": "T-GRD-02",
+     "sistem": "moodle",
+     "tür": "değer",
+     "kullanıcı": "ogrenci1",
+     "işlem": "öğrenci raporu: not gizli",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": null,
+     "mesaj": "SENG101 Ödev 1 satırı yok, puan —",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "satır": false,
+      "puan": "—",
+      "görünür_beklenir": false,
+      "uydu": true
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:55:48+00:00"
+    },
+    {
+     "senaryo": "T-GRD-02",
+     "sistem": "moodle",
+     "tür": "değer",
+     "kullanıcı": "ogrenci1",
+     "işlem": "öğrenci raporu: kalem gizli",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": null,
+     "mesaj": "SENG101 Ödev 1 satırı yok, puan —",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "satır": false,
+      "puan": "—",
+      "görünür_beklenir": false,
+      "uydu": true
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:56:09+00:00"
+    },
+    {
+     "senaryo": "T-GRD-02",
+     "sistem": "moodle",
+     "tür": "geri alma",
+     "kullanıcı": "ogretmen1",
+     "işlem": "not ve kalem görünürlüğü özgün duruma döndü",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": {
+      "not": {
+       "ödev": "85",
+       "nihai": "85",
+       "ham": "85",
+       "kilitli": false,
+       "elle": false,
+       "gizli": false
+      },
+      "kalem": {
+       "gizli": false,
+       "kilitli": false,
+       "diğer": [
+        "0.00000",
+        "100.00000",
+        "0.00000",
+        "1.00000",
+        "0.00000",
+        "0.00000",
+        "0.50000",
+        "0",
+        "0",
+        ""
+       ]
+      }
+     },
+     "sonra": {
+      "not": {
+       "ödev": "85",
+       "nihai": "85",
+       "ham": "85",
+       "kilitli": false,
+       "elle": false,
+       "gizli": false
+      },
+      "kalem": {
+       "gizli": false,
+       "kilitli": false,
+       "diğer": [
+        "0.00000",
+        "100.00000",
+        "0.00000",
+        "1.00000",
+        "0.00000",
+        "0.00000",
+        "0.50000",
+        "0",
+        "0",
+        ""
+       ]
+      }
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:56:33+00:00"
+    }
+   ],
+   "yeni": [
+    {
+     "senaryo": "T-GRD-02",
+     "sistem": "yeni",
+     "tür": "hazırlık",
+     "kullanıcı": "ogretmen1",
+     "işlem": "SENG101 Ödev 1, ogrenci1 başlangıç (GET ve test veritabanı)",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": {
+      "puan": "—",
+      "defter": {
+       "nihai": "—",
+       "kilitli": false,
+       "elle": false,
+       "gizli": false,
+       "kalem_gizli": false,
+       "kalem_kilitli": false
+      }
+     },
+     "sonra": null,
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:56:44+00:00"
+    },
+    {
+     "senaryo": "T-GRD-02",
+     "sistem": "yeni",
+     "tür": "hazırlık",
+     "kullanıcı": "ogretmen1",
+     "işlem": "ogrenci1 için 85 API ile yazıldı",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "nihai": "85",
+      "kilitli": false,
+      "elle": false,
+      "gizli": false,
+      "kalem_gizli": false,
+      "kalem_kilitli": false
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:56:53+00:00"
+    },
+    {
+     "senaryo": "T-GRD-02",
+     "sistem": "yeni",
+     "tür": "değer",
+     "kullanıcı": "ogrenci1",
+     "işlem": "öğrenci raporu: görünür not",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": null,
+     "mesaj": "SENG101 Ödev 1 satırı var, puan 85",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "satır": true,
+      "puan": "85",
+      "görünür_beklenir": true,
+      "uydu": true
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:56:55+00:00"
+    },
+    {
+     "senaryo": "T-GRD-02",
+     "sistem": "yeni",
+     "tür": "değer",
+     "kullanıcı": "ogrenci1",
+     "işlem": "öğrenci raporu: not gizli",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": null,
+     "mesaj": "SENG101 Ödev 1 satırı var, puan —",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "satır": true,
+      "puan": "—",
+      "görünür_beklenir": false,
+      "uydu": true
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:56:58+00:00"
+    },
+    {
+     "senaryo": "T-GRD-02",
+     "sistem": "yeni",
+     "tür": "değer",
+     "kullanıcı": "ogrenci1",
+     "işlem": "öğrenci raporu: kalem gizli",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": null,
+     "mesaj": "SENG101 Ödev 1 satırı yok, puan —",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "satır": false,
+      "puan": "—",
+      "görünür_beklenir": false,
+      "uydu": true
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:57:01+00:00"
+    },
+    {
+     "senaryo": "T-GRD-02",
+     "sistem": "yeni",
+     "tür": "geri alma",
+     "kullanıcı": "ogretmen1",
+     "işlem": "puan ve gizleme bayrakları özgün duruma döndü",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": {
+      "puan": "—",
+      "defter": {
+       "nihai": "—",
+       "kilitli": false,
+       "elle": false,
+       "gizli": false,
+       "kalem_gizli": false,
+       "kalem_kilitli": false
+      }
+     },
+     "sonra": {
+      "puan": "—",
+      "defter": {
+       "nihai": "—",
+       "kilitli": false,
+       "elle": false,
+       "gizli": false,
+       "kalem_gizli": false,
+       "kalem_kilitli": false
+      }
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T18:57:08+00:00"
+    }
+   ],
+   "notlar": [],
+   "durum": "Aynı",
+   "açıklama": "İki sistemde de tüm kontroller beklenene uydu; ret biçimi ürün sözleşmesine göre farklı.",
+   "beklenen_durum": "Aynı"
+  }
+ ]
+}

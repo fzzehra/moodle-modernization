@@ -13,7 +13,7 @@ Kaynak: WBS-4–7 iş bölümü, "Ekipçe alınan kararlar". ADV arayüz imzalar
 | Parolalar | Moodle özetleri Identity biçimine uymaz. Eski özeti tanıyan özel `IPasswordHasher`; ilk girişte `SuccessRehashNeeded` ile yeni biçime geçilir. Özet biçimi önce eski veritabanından kontrol edilir. |
 | Kimlikler | Aktarım, örnek veri yüklemesi kapalı boş bir veritabanına yapılır; Moodle id'leri korunur. |
 | Roller ve kayıt yöntemleri | Aynı derste birden fazla rolde en yetkili rol seçilir. Self ve manuel kayıt tek yönteme düşer (CRS-FR-06 sapması onaylandı). Kaybolan bilgi "bilinçli sadeleştirme" olarak raporlanır. |
-| Kontenjan | ADV'de ders başına ayrı tablo. Sayım: etkin öğrenci kayıtlarının tamamı; bekleyen talepler sayılmaz. Onayda kontenjan satırı `FOR UPDATE` ile kilitlenip yeniden kontrol edilir; doluysa `409`. |
+| Kontenjan | ADV'de ders başına ayrı tablo. Sayım: yalnızca etkin Student kayıtları (K2); bekleyen talepler sayılmaz. Onayda kontenjan kilit altında yeniden kontrol edilir; doluysa `409`. Kilit yöntemi K1 ile ders başına ADV danışma kilidi oldu ([ADV ortak sözleşmeleri §6](ADV-Ortak-Sozlesmeler-v3.md#6-kontenjan-kilit-protokolü-k1-kesin)). |
 | Ön şart tamamlama | ADV'de "tamamlanan dersler" tablosu (öğrenci, ders, tarih, kaynak); öğretmen veya yönetici işaretler. Moodle `course_completions` aktarımla taşınır. |
 | ADV-BR-01 | Karar bilgileri ADV kayıt talebinde. CRS kayıt tablosuna `EnrolledBy`, `EnrolledAt`; aktarımda `user_enrolments.modifierid` ve `timecreated` ile doldurulur (eski kayıtlarda boş olabilir). |
 | ADV ortak arayüzleri | `IPrerequisiteQuery` (PLAN da kullanır), `ICapacityQuery`, `IEnrolmentRequestService`, `IAdvisorDecisionService`, `ICourseEnrolmentCommand`. |
@@ -36,7 +36,7 @@ Her bölüm aşağıdaki alt başlıkları kullanır:
 
 ADV veri modeli, beş ortak arayüz ve sahte gerçeklemeleri; ADV-FR-01, 02, 03, 06; ADV-BR-01–04; "tamamlanan dersler" tablosu ve `course_completions` aktarım adımı; CRS `EnrolledBy`/`EnrolledAt` ve `ICourseEnrolmentCommand`; ön şart tanımlama ve öğrenci kayıt talebi sayfaları.
 
-**Durum (05.12.2026).** Bu bölümde yalnızca CRS `EnrolledBy`/`EnrolledAt` geliştirmesi yapıldı. ADV veri modeli, `AdvDbContext`, gerçek servisler, `ICourseEnrolmentCommand`, sayfalar ve `course_completions` aktarımı başlatılmadı. Bunlar [ADV ortak sözleşmeleri](ADV-Ortak-Sozlesmeler-v3.md#8-cevap-bekleyen-teknik-öneriler-onaylanmadı) §8'deki ekip kararlarını (K-1…K-7) bekliyor.
+**Durum (06.12.2026).** CRS `EnrolledBy`/`EnrolledAt` geliştirmesi yapıldı. K1–K7 kararlarıyla uyumlu ADV iskeleti de hazır ([ADV ortak sözleşmeleri](ADV-Ortak-Sozlesmeler-v3.md) §3, §6, §8); ayrıntı §1.7'de. İskelet şunları içerir: beş varlık, enum'lar, DTO'lar, beş arayüz, yalnızca geliştirme/test sahteleri, `AdvDbContext`, `InitialAdv` migration'ı ve K1 kilit yardımcısı. Gerçek servisler (`ICourseEnrolmentCommand` CRS gerçeklemesi dahil), API ve sayfalar bu iskelet çalışmasına dahil değildi. Ders tamamlama aktarım adımının güncel durumu §1.8'de.
 
 ### 1.1 Kapsam ve gereksinimler
 
@@ -94,6 +94,59 @@ Bağımsız WBS-5 karşılaştırması yapılmadı. Aktarılmış veriyle doğru
 - **`modifierid` son düzenleyeni gösterebilir.** Moodle `user_enrolments.modifierid` alanını kayıt oluşturulurken yazar (`public/lib/enrollib.php:2145-2147`), ancak `update_user_enrol()` her güncellemede üzerine yazar (`public/lib/enrollib.php:2261-2262`). Yeni sistemde `EnrolledBy` yalnız ilk kaydı yapanı tutar. Ekip kararındaki `modifierid → EnrolledBy` eşlemesi değiştirilmedi. Bu yüzden sonradan güncellenmiş Moodle kayıtlarında aktarılan değer, ilk kaydı yapanı değil son değiştireni gösterir. Moodle satırında ilk kaydı yapanı ayrıca tutan bir alan yok. `timecreated → EnrolledAt` eşlemesinde bu sorun yok. Bu fark aktarımın kaybolan veya değişen bilgi raporunda belirtilmeli (Seray, §4.6). [ADV ortak sözleşmeleri §7](ADV-Ortak-Sozlesmeler-v3.md)
 - **U-10 açık.** Elle kayıt ucunun da alanları doldurması ekip kararı değil, uygulanmış bir öneridir.
 - Örnek veri kayıtları ve migration öncesi satırlar `null` döner. Arayüzde bu alanlar gösterilmiyor.
+
+### 1.7 ADV iskeleti ve veritabanı altyapısı (06.12.2026)
+
+**Kapsam:** Ekip arkadaşlarının (ADV 2, PLAN) üzerine kurabileceği kararlı iskelet. ADV gereksinimlerinin hiçbiri bu adımla karşılanmış sayılmaz; gerçek davranış sonraki aşamadadır.
+
+| Katman | Dosyalar |
+| --- | --- |
+| Domain | `src/Moodle.Domain/Advising/AdvisingEntities.cs` (5 varlık; `CourseCapacity.RequiresAdvisorApproval`, K5), `AdvisingEnums.cs`, `PrerequisiteKind.cs` |
+| Application | `Abstractions/ICourseEnrolmentCommand.cs` (`AllowOverCapacity`, K3), `Advising/AdvisingContracts.cs` (`adv_prerequisite_no_longer_met`, K7), `IEnrolmentRequestService.cs`, `IAdvisorDecisionService.cs` |
+| Veri erişimi | `src/Moodle.Infrastructure/Advising/AdvDbContext.cs`, migration `Migrations/20261205210659_InitialAdv.cs`, `AdvCourseCapacityLock.cs` (K1), `AdvDatabaseConfiguration.cs`, `AdvDbContextFactory.cs`; `DependencyInjection.cs` ve `Program.cs` (`Database:Initialize` ile migration) |
+| Sahteler | `src/Moodle.Infrastructure/Fakes/FakeAdvisingState.cs`, `FakeCourseEnrolmentCommand.cs`, `FakeEnrolmentRequestService.cs`, `FakeAdvisorDecisionService.cs`; yalnızca `useDevelopmentFakes` ile çözülür, aksi halde açık hata |
+
+**Testler (06.12.2026, `623ede2` tabanı ve commit edilmemiş değişiklikler):**
+
+| Test | Kapsam | Sonuç |
+| --- | --- | --- |
+| Birim (tamamı; `AdvSkeletonTests`, `ArchitectureTests`, `PlanAdvFakesConfigurationTests` dahil) | Sözleşme türleri, sahtelerin kontrol sırası, K2 sayımı, K3 aşım ve logu, K7 yeniden kontrolü, DI'de sahtelerin yalnızca geliştirmede çözülmesi, katman kuralları | 587/587 başarılı |
+| `AdvPostgresTests` (gerçek PostgreSQL 17) | Migration ve bekleyen model değişikliği olmaması, beş tablo, K5 varsayılanı, benzersiz/kısmi benzersiz indeksler, 10 CHECK ihlali, K1 kilidi (transaction zorunlu, aynı ders sıralanır, başka ders bağımsız, aynı bağlantıda yeniden alınabilir) | 16/16 başarılı |
+| `ApiSmokeTests`, `PostgresContainerTests` | API ayağa kalkışı | 5/5 başarılı |
+
+**YZ kaydı:** Model ve sürüm: Claude Code (Claude Opus 5.5). Kullanılan adımlar: güncel main ile farkın incelenmesi ve DI çakışmasının çözümü (İrem'in PLAN kaydı korundu), CRS ders kilidinin incelenmesi ve K1 kilit protokolünün gerekçelendirilmesi, hedef dilde kod üretme, migration üretimi (`dotnet ef`) ve gözden geçirme, test senaryosu üretme, sözleşme belgesinin güncellenmesi. Verilen bağlam: K1–K7 ekip kararları, ADV ortak sözleşmeleri v3, mevcut CRS/GRD kodu ve testleri. İnsan kararları: K1 için tek sahipli ADV danışma kilidi seçimi kullanıcıya raporlandı; dalın origin/main'e fast-forward edilmesini kullanıcı onayladı; commit, push ve PR kullanıcıda. İnsan incelemesi: henüz yapılmadı. Harcanan süre: ölçülmedi.
+
+**Kalan bağımlılıklar:** CRS `ICourseEnrolmentCommand` gerçeklemesi (CRS ders kilidi, K2 sayımı, K3 logu) ve CRS elle kayıt ucunun Student kayıtlarında §6 protokolüne bağlanması; ADV 1 gerçek servisleri (`IPrerequisiteQuery`, `ICapacityQuery`, `IEnrolmentRequestService`); ADV 2 gerçek `IAdvisorDecisionService` (Fatma Zehra); PLAN'ın üç kaydının gerçek ADV servislerine yönlendirilmesi; `course.deleted` için ADV uzantısı (U-8).
+
+### 1.8 Gerçek CRS kayıt komutu ve K1 protokolü (06.12.2026)
+
+**Kapsam:** `ICourseEnrolmentCommand`'ın gerçek CRS gerçeklemesi ve CRS yazımlarının §6 kilit protokolüne bağlanması. ADV 1 talep servisleri ve U-8 bu adımda yok.
+
+| Katman | Dosyalar |
+| --- | --- |
+| Application | `Abstractions/IStudentCapacityGate.cs` (K1'in ADV ayağı) |
+| Infrastructure | `Courses/CrsCourseEnrolmentCommand.cs` (CRS ders kilidi altında mevcut kayıt → K2 sayımı → ekleme, `EnrolledBy`/`EnrolledAt`; K3 aşım logu), `Advising/AdvStudentCapacityGate.cs` (ADV kilidi, sınır, aynı veritabanı doğrulaması), `Courses/CrsService.cs` (elle Student kaydı ve etkin Student'a dönüşen güncellemeler kapıdan geçer), `DependencyInjection.cs` (production'da gerçek komut; K6 kaydı korunur) |
+
+**Kapatılan açık konular:** tam paket son durumda çalıştırıldı (aşağıda); yeniden etkinleştirme yarışı kapatıldı (sonucu etkin Student olan her gerçek yazım kilit altında yeniden okunur); K6 ile DI örtüşmesi giderildi (`AdvDatabaseConfiguration` korunur, aynı veritabanı kapıda doğrulanır). `StartsAt` ile kendiliğinden etkinleşme sözleşmeyle uyumludur; davranış değişikliği K2 kararını değiştirir ve ekip kararı bekler ([sözleşme §6](ADV-Ortak-Sozlesmeler-v3.md#6-kontenjan-kilit-protokolü-k1-kesin)).
+
+**Testler (06.12.2026, `d886777` tabanı ve commit edilmemiş değişiklikler):** `CrsCourseEnrolmentCommandPostgresTests` 13/13. Kapsam: idempotent tekrar, çakışan kayıtlar, K2 sayımı, hata kodları, tetikleyiciyle zorlanan hatada rollback ve kilidin bırakılması, 12 eşzamanlı kayıtta kontenjan, son koltuk, elle ↔ ADV yarışı, K3 logu, ADV kilidini bekleyen yeniden etkinleştirme, eski okumayla yeniden etkinleştirme, farklı veritabanının reddi, kilit sırası ve self-deadlock olmaması. `AdvStudentCapacityGateTests` (birim) 7/7. Son durumda tam paketler: birim 643/643; entegrasyon 559 başarılı, 0 başarısız, 1 atlanan (ClamAV, `CLAMAV_TEST_HOST` yok).
+
+**YZ kaydı:** Model ve sürüm: Claude Code (Claude Opus 5.5). Kullanılan adımlar: güncel main ile farkın incelenmesi, onaylı fast-forward ve DI çakışmasının K6 korunarak çözümü, hedef dilde kod üretme, PostgreSQL eşzamanlılık testleri, belge güncelleme. İnsan kararları: fast-forward ve `stash apply` sırası kullanıcı onayıyla yapıldı; `StartsAt` konusu ekip kararına bırakıldı. İnsan incelemesi: henüz yapılmadı. Harcanan süre: ölçülmedi.
+
+### 1.8 Ders tamamlama verisinin aktarımı (Sinem)
+
+`CourseCompletionsStep`, WBS-4 aktarım sözleşmesine göre `m_course_completions` kayıtlarını `adv_completed_courses` tablosuna taşır. [ADV ortak sözleşmeleri §7](ADV-Ortak-Sozlesmeler-v3.md#7-aktarım-eşlemesi-wbs-4)
+
+| Kaynak | Hedef ve kural |
+| --- | --- |
+| `id` | `CompletedCourse.Id` korunur ve `migration_id_map` tablosuna `adv.completed_courses` eşlemesi yazılır. Açık kimliklerle eklemeden sonra hedef kimlik dizisi ileri alınır. |
+| `userid`, `course` | `auth.users` ve `crs.courses` eşlemelerinden `StudentUserId` ve `CourseId` bulunur. Eşleme yoksa satır atlanır ve nedeni kayıp bilgi raporuna yazılır. |
+| `timecompleted` | Pozitif Unix saniyesi UTC `CompletedAt` değerine çevrilir. Boş ve sıfır değerler tamamlanmamış sayılır. Kaynak `MoodleImport` olarak kaydedilir. |
+| `timeenrolled`, `timestarted`, `reaggregate` | Hedefte karşılıkları olmadığı için kayıp bilgi raporuna yazılır. |
+
+Değişmiş tamamlama tarihi güncellenir. Aynı kaynakla ikinci koşuda yeni satır eklenmez. Hedef kimliği veya öğrenci-ders çifti çakışırsa adım hata verir ve elle eklenmiş kayıt korunur. Deneme modu hedef satırları, kimlik dizisini ve kalıcı eşlemeleri değiştirmez.
+
+**Durum:** Adım ve [PostgreSQL entegrasyon testi](../tests/Moodle.IntegrationTests/CourseCompletionsMigrationTests.cs) hazır. Test, öncül adımların üreteceği eşlemeleri test verisiyle sağlar. CLI kaydı, `auth.users` ve `crs.courses` adımları ortak yürütücüye eklendiğinde ve hedef `AdvDbContext` aynı hedef bağlantısıyla kaydedildiğinde yapılacak. Gerçek Moodle verisiyle uçtan uca aktarım henüz yapılmadı.
 
 ## 2. ADV 2: Danışman onay akışı (Fatma Zehra)
 

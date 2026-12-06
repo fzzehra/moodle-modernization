@@ -1,0 +1,5 @@
+# docker image ls (diskte açılmış boyut). wbs6k18-modern ölçümden sonra aynı Dockerfile ve HEAD ile önbellekten yeniden derlendi; imaj kimliği ölçülenden farklı (d23101e6…), boyut yaklaşık değerdir. Ölçüm sonrası silindi.
+wbs6k18-modern:latest 365MB 5306741c3a80
+clamav/clamav:stable 406MB cc5dfc094ba3
+postgres:17 671MB 846a7ddaa67a
+wbs6k18-modern inspect_size=103961724

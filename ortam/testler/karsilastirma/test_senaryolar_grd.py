@@ -1,9 +1,12 @@
-"""T-GRD-03 ve T-GRD-05 senaryolarının saf yardımcıları ve kararları (ağ ve Docker gerekmez)."""
+"""GRD senaryolarının saf yardımcıları ve kararları (ağ ve Docker gerekmez)."""
 import datetime
+import os
 import unittest
+from decimal import Decimal
+from unittest import mock
 
 import karsilastirma as k
-from senaryolar import t_grd_03, t_grd_05
+from senaryolar import _grd, t_grd_03, t_grd_05
 
 AN = datetime.datetime(2026, 12, 5, tzinfo=datetime.timezone.utc)
 IZIN = 'Sorry, but you do not currently have permissions to do that (View grader report).'
@@ -98,6 +101,80 @@ class TGrd05Testleri(unittest.TestCase):
         eski = [ret('moodle', http=404, mesaj=IZIN, korunan_içerik_döndü=False)]
         yeni = [ret('yeni', http=403, hata_kodu='password_change_required', korunan_içerik_döndü=False)]
         self.assertEqual(t_grd_05.karar(eski, yeni)[0], k.BEKLIYOR)
+
+
+def deger(sistem, kabul_beklenir, kabul_edildi, once, sonra, beklenen=None):
+    return _grd.deger_gozlemi('T-GRD-04', sistem, 'ogretmen1', 'x', http=200, mesaj=None, kod=None,
+                              once=once, sonra=sonra, kabul_beklenir=kabul_beklenir, beklenen=beklenen,
+                              kabul_edildi=kabul_edildi)
+
+
+class GrdYazmaTestleri(unittest.TestCase):
+    def test_sayi_bos_tire_ve_eksi_biri_notlandirilmadi_sayar(self):
+        self.assertEqual(_grd.sayi('85.00000'), Decimal(85))
+        self.assertEqual(_grd.metin(_grd.sayi('100.00')), '100')
+        self.assertEqual(_grd.metin(_grd.sayi('0.00')), '0')
+        for bos in (None, '', '-', '-1.00000'):
+            self.assertIsNone(_grd.sayi(bos))
+
+    def test_ret_beklenen_deneme_yalnizca_onceki_deger_korunursa_uyar(self):
+        self.assertTrue(deger('moodle', False, False, Decimal(0), Decimal(0)).sonra['uydu'])
+        self.assertFalse(deger('moodle', False, False, Decimal(0), Decimal(-1)).sonra['uydu'])
+        self.assertFalse(deger('moodle', False, True, Decimal(100), Decimal(100)).sonra['uydu'])
+
+    def test_kabul_beklenen_deneme_beklenen_deger_yazilirsa_uyar(self):
+        self.assertTrue(deger('yeni', True, True, None, Decimal(100), Decimal(100)).sonra['uydu'])
+        self.assertFalse(deger('yeni', True, True, None, Decimal(99), Decimal(100)).sonra['uydu'])
+        self.assertFalse(deger('yeni', True, False, None, None, Decimal(100)).sonra['uydu'])
+
+    def test_uyum_karari(self):
+        iyi_e, iyi_y = deger('moodle', True, True, None, Decimal(0), Decimal(0)), deger('yeni', True, True, None, Decimal(0), Decimal(0))
+        kotu_e, kotu_y = deger('moodle', False, True, None, Decimal(101)), deger('yeni', False, True, None, Decimal(101))
+        self.assertEqual(_grd.uyum_karari([iyi_e], [iyi_y])[0], k.AYNI)
+        self.assertEqual(_grd.uyum_karari([kotu_e], [iyi_y])[0], k.DUZELDI)
+        self.assertEqual(_grd.uyum_karari([iyi_e], [kotu_y])[0], k.FARK)
+        self.assertEqual(_grd.uyum_karari([], [iyi_y])[0], k.BEKLIYOR)
+
+    def test_geri_alma_dogrulanamazsa_kos_kirmizi_biter(self):
+        self.assertTrue(_grd.geri_alma_dogrula('T-GRD-04', 'moodle', {'a': 1}, {'a': 1}, 'x').değişmedi)
+        with self.assertRaises(RuntimeError):
+            _grd.geri_alma_dogrula('T-GRD-04', 'moodle', {'a': 1}, {'a': 2}, 'x')
+
+    def test_izole_kopya_korumasi_paylasilan_kurulumu_reddeder(self):
+        with mock.patch.dict(os.environ, {'MOODLE_IZOLE_KOPYA': '1'}),                 mock.patch.object(k, 'MOODLE_URL', 'http://localhost:8000'):
+            with self.assertRaises(k.Bekliyor):
+                _grd.izole_kopya_dogrula()
+        with mock.patch.dict(os.environ, {'MOODLE_IZOLE_KOPYA': '1'}),                 mock.patch.object(k, 'MOODLE_URL', 'http://localhost:8188'),                 mock.patch.object(k, 'MOODLE_DB_CONTAINER', 'moodle-docker-db-1'):
+            with self.assertRaises(k.Bekliyor):
+                _grd.izole_kopya_dogrula()
+        with mock.patch.dict(os.environ, {}, clear=True), mock.patch.object(k, 'MOODLE_URL', 'http://localhost:8188'):
+            with self.assertRaises(k.Bekliyor):
+                _grd.izole_kopya_dogrula()
+
+    def test_izole_kopya_korumasi_yayinlanan_portu_ister(self):
+        ortam = {'MOODLE_IZOLE_KOPYA': '1'}
+        with mock.patch.dict(os.environ, ortam), mock.patch.object(k, 'MOODLE_URL', 'http://localhost:8188'),                 mock.patch.object(k, 'MOODLE_DB_CONTAINER', 'kopya-db'),                 mock.patch.object(k, 'MOODLE_WEB_CONTAINER', 'kopya-web'):
+            with mock.patch.object(k, '_komut', return_value='127.0.0.1:8188'):
+                _grd.izole_kopya_dogrula()
+            with mock.patch.object(k, '_komut', return_value='127.0.0.1:8000'):
+                with self.assertRaises(k.Bekliyor):
+                    _grd.izole_kopya_dogrula()
+
+    def test_moodle_rapor_satiri_kalem_hucresini_okur(self):
+        govde = ('<table><tr><th class="column-itemname"><a>SENG101 Ödev 1</a></th>'
+                 '<td class="column-grade"><div class="d-flex"><div>85.00</div><div>ikon</div></div></td></tr>'
+                 '<tr><th class="column-itemname"><a>SENG101 Ödev 10</a></th>'
+                 '<td class="column-grade"><div>-</div></td></tr></table>')
+        self.assertEqual(_grd.moodle_rapor_satiri(govde, 'SENG101 Ödev 1'), '85.00')
+        self.assertEqual(_grd.moodle_rapor_satiri(govde, 'SENG101 Ödev 10'), '-')
+        self.assertIsNone(_grd.moodle_rapor_satiri(govde, 'SENG101 Ödev 2'))
+
+    def test_deger_kaydi_hucrede_uyumla_gorunur(self):
+        g = deger('yeni', False, False, Decimal(0), Decimal(0))
+        g.hata_kodu = 'validation_error'
+        hucre = k._hucre([vars(g)])
+        self.assertIn('`validation_error`', hucre)
+        self.assertIn('uydu', hucre)
 
 
 class TabloTestleri(unittest.TestCase):

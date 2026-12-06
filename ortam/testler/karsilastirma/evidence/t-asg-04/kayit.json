@@ -1,0 +1,132 @@
+{
+ "ortam": {
+  "zaman_utc": "2026-12-05T20:17:31+00:00",
+  "moodle": {
+   "url": "http://localhost:8000",
+   "revizyon": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+   "debug": {
+    "m_config": "debug=0 debugdisplay=0",
+    "config_php": "$CFG->debug = (E_ALL); // DEBUG_DEVELOPER | $CFG->debugdisplay = 1;",
+    "geçerli": "config.php"
+   }
+  },
+  "yeni": {
+   "url": "http://localhost:8080",
+   "depo_head": "87d98bb0d9b39ce6279da82e9cff7526223fefeb",
+   "çalışma_ağacı": "kirli",
+   "imaj": "sha256:b3fe6b5840083299d07ceda405992c655881f83be2eaf457668f187431b0d40a",
+   "imaj_oluşturulma": "2026-12-05T18:45:52.800527837Z",
+   "imaj_kaynağı": "imaj kaynağı doğrulanmadı"
+  },
+  "izole_kopya": "moodle_asg_test"
+ },
+ "senaryolar": [
+  {
+   "kimlik": "T-ASG-04",
+   "gereksinim": "ASG-BR-02",
+   "sınıf": "K",
+   "başlangıç": "İzole Moodle kopyası; SENG101 Ödev 1 (`ogrenci10` henüz teslim etmemiş). Kesim tarihi geçmişe alınır, teslim denenir, sonra özgün değerine geri alınır.",
+   "beklenen": "Kesimden sonra teslim reddedilir, veri değişmez. Ödev yeniden açılınca aynı öğrenci normal şekilde teslim edebilir.",
+   "moodle": [
+    {
+     "senaryo": "T-ASG-04",
+     "sistem": "moodle",
+     "tür": "ret",
+     "kullanıcı": "ogrenci10",
+     "işlem": "GET/POST /mod/assign/view.php?id=1&action=editsubmission (kesim sonrası)",
+     "http": 500,
+     "yönlendirme": null,
+     "son_http": 500,
+     "son_url": null,
+     "mesaj": "kesim/son tarih: ('0', '1796501720', '1796501780')",
+     "hata_kodu": null,
+     "önce": {
+      "durum": null,
+      "metin": null
+     },
+     "sonra": {
+      "durum": null,
+      "metin": null
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": true,
+     "zaman_utc": "2026-12-05T20:17:24+00:00"
+    },
+    {
+     "senaryo": "T-ASG-04",
+     "sistem": "moodle",
+     "tür": "kabul",
+     "kullanıcı": "ogrenci10",
+     "işlem": "POST /mod/assign/view.php?id=1&action=editsubmission (yeniden açılınca)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "durum": "submitted",
+      "metin": "T-ASG-04 yeniden açılınca"
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T20:17:30+00:00"
+    }
+   ],
+   "yeni": [
+    {
+     "senaryo": "T-ASG-04",
+     "sistem": "yeni",
+     "tür": "ret",
+     "kullanıcı": "ogrenci10",
+     "işlem": "PUT /api/v1/assignments/1/my-submission (kesim sonrası)",
+     "http": 409,
+     "yönlendirme": null,
+     "son_http": 409,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": "submission_closed",
+     "önce": {
+      "durum": "notSubmitted"
+     },
+     "sonra": {
+      "durum": "notSubmitted"
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T20:17:31+00:00"
+    },
+    {
+     "senaryo": "T-ASG-04",
+     "sistem": "yeni",
+     "tür": "kabul",
+     "kullanıcı": "ogrenci10",
+     "işlem": "PUT /api/v1/assignments/1/my-submission (yeniden açılınca)",
+     "http": 201,
+     "yönlendirme": null,
+     "son_http": 201,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "durum": "submitted",
+      "metin": "T-ASG-04 yeniden açılınca"
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T20:17:31+00:00"
+    }
+   ],
+   "notlar": [],
+   "durum": "Aynı",
+   "açıklama": "İki sistem de kesim sonrası teslimi reddetti; veri değişmedi. İkisinde de yeniden açılınca teslim başarılı oldu.",
+   "beklenen_durum": "Aynı"
+  }
+ ]
+}

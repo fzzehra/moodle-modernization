@@ -1,0 +1,30 @@
+# K6 ve K13–K15 ortak üretim kodu kapsamı: yeni sistem (C#, Razor, JavaScript).
+# Desenler SonarQube biçimindedir (**, *, ?) ve repo köküne görelidir.
+# Bu dosya SonarCloud iş akışını, beklenen dosya listesini ve cloc ölçümünü birlikte belirler.
+# Değişiklik ekip onayı gerektirir ve iki sistemin kapsamı birlikte değerlendirilir.
+
+[extensions]
+.cs
+.razor
+.js
+
+[include]
+src/**
+
+[exclude]
+# Derleme çıktısı ve üretilmiş kod
+**/bin/**
+**/obj/**
+**/Migrations/**
+**/*.min.js
+**/wwwroot/lib/**
+# Eski sistemde karşılığı olmayan geliştirme yardımcıları ve örnek veri
+**/Fakes/**
+# ISeedContributor yalnız SEED_SAMPLE_DATA ile SampleDataset'i yükler. ConfiguredSiteAdminSeedContributor
+# da yalnız Development/Testing'de çalışır. Üretim başlangıcı (migrasyon, HasData) kapsamda kalır.
+src/Moodle.Application/Seeding/**
+src/Moodle.Infrastructure/**/*SeedContributor.cs
+src/Moodle.Infrastructure/Persistence/AsgSeed.cs
+
+[thirdparty]
+none

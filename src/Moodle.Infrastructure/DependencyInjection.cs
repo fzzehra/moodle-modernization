@@ -10,6 +10,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moodle.Application.Abstractions;
+using Moodle.Application.Advising;
 using Moodle.Application.Assignments;
 using Moodle.Application.Courses;
 using Moodle.Application.Files;
@@ -104,7 +105,7 @@ public static class DependencyInjection
         services.AddScoped<ISeedContributor, AuthSeedContributor>();
         services.AddScoped<ISeedContributor, ConfiguredSiteAdminSeedContributor>();   // AUTH örnek verisi: kullanıcılar ve sistem rolleri
 
-        services.AddDbContext<CrsDbContext>(options => options.UseNpgsql(CrsDatabaseConfiguration.ConnectionString));
+        services.AddDbContext<CrsDbContext>(CrsDatabaseConfiguration.Configure);
         services.AddScoped<CrsService>();
         services.AddScoped<ICourseDirectory>(sp => sp.GetRequiredService<CrsService>());
         services.AddScoped<IEnrolmentQuery>(sp => sp.GetRequiredService<CrsService>());
@@ -116,9 +117,34 @@ public static class DependencyInjection
         // FakeEnrolmentQuery ile karşılanması gibi. ADV'nin gerçek servisi bağlanınca bu üç kayıt ona
         // yönlendirilecektir; tüketiciler (PlanRecommendationService) zaten arayüze bağlıdır.
         services.AddScoped<ICourseCatalogQuery>(sp => sp.GetRequiredService<CrsService>());
-        services.AddScoped<IPrerequisiteQuery, FakePrerequisiteQuery>();
-        services.AddScoped<ICapacityQuery, FakeCapacityQuery>();
-        services.AddScoped<IAdvisorAssignmentQuery, FakeAdvisorAssignmentQuery>();
+        // Zehra/Sinem'in K4 görüşü (05.12.2026): ADV'nin gerçek sınıfı yokken bu üç kayıt koşulsuz Fake'ti;
+        // bu da üretimde (useDevelopmentFakes=false) PLAN'ın gerçek kullanıcılara sahte veri sunması
+        // demekti. Diğer Fake/gerçek çiftleriyle (ICurrentUser, IAccessPolicy, IFileService) aynı desene
+        // getirildi: üretimde ADV'nin gerçek servisi bağlanana kadar PLAN açıkça başarısız olur.
+        services.AddScoped<IPrerequisiteQuery>(sp => useDevelopmentFakes(sp) ? new FakePrerequisiteQuery()
+            : throw new InvalidOperationException("ADV'nin gerçek IPrerequisiteQuery'si henüz yok; üretimde PLAN kullanılamaz."));
+        services.AddScoped<ICapacityQuery>(sp => useDevelopmentFakes(sp) ? new FakeCapacityQuery()
+            : throw new InvalidOperationException("ADV'nin gerçek ICapacityQuery'si henüz yok; üretimde PLAN kullanılamaz."));
+        services.AddScoped<IAdvisorAssignmentQuery>(sp => useDevelopmentFakes(sp) ? new FakeAdvisorAssignmentQuery()
+            : throw new InvalidOperationException("ADV'nin gerçek IAdvisorAssignmentQuery'si henüz yok; üretimde PLAN kullanılamaz."));
+        // ADV iskeleti (Sinem, docs/ADV-Ortak-Sozlesmeler-v3.md §3): kayıt komutu ve ADV servislerinin bellek içi
+        // sahteleri yalnızca geliştirme sahteleri açıkken çözülür. Gerçek gerçeklemeler (CRS komutu, ADV 1, ADV 2)
+        // bu aşamada yoktur; sahteler kapalıyken bu arayüzleri istemek açık bir hata verir, sahte asla devreye girmez.
+        // useDevelopmentFakes yalnızca Development/Testing ortamında açıkça istenirse true olur (DevelopmentConfiguration).
+        // ADV kalıcılığı (K6). Gerçek servisler sonraki aşamada bu bağlamı ve AdvCourseCapacityLock'u (K1) kullanır.
+        services.AddDbContext<Moodle.Infrastructure.Advising.AdvDbContext>(
+            Moodle.Infrastructure.Advising.AdvDatabaseConfiguration.Configure);
+        // K1: ADV kontenjan kapısı. Aynı veritabanı şartını kapı her çağrıda bağlantı dizeleri üzerinden doğrular.
+        services.AddScoped<IStudentCapacityGate, Moodle.Infrastructure.Advising.AdvStudentCapacityGate>();
+        services.AddSingleton<FakeAdvisingState>();
+        // Gerçek CRS komutu; geliştirme sahteleri açıkken sahte ADV servisleriyle aynı bellek içi durumu paylaşan sahte.
+        services.AddScoped<ICourseEnrolmentCommand>(sp => useDevelopmentFakes(sp)
+            ? ActivatorUtilities.CreateInstance<FakeCourseEnrolmentCommand>(sp)
+            : ActivatorUtilities.CreateInstance<CrsCourseEnrolmentCommand>(sp));
+        services.AddScoped<IEnrolmentRequestService>(sp => DevelopmentOnly(sp, useDevelopmentFakes,
+            () => ActivatorUtilities.CreateInstance<FakeEnrolmentRequestService>(sp)));
+        services.AddScoped<IAdvisorDecisionService>(sp => DevelopmentOnly(sp, useDevelopmentFakes,
+            () => ActivatorUtilities.CreateInstance<FakeAdvisorDecisionService>(sp)));
         // CRS-FR-11 / CRS-NFR-06: Crs:BackgroundDeletion:Enabled (varsayılan false) / PollIntervalMilliseconds / MaxAttempts.
         services.AddSingleton(sp => CrsBackgroundDeletionOptions.FromConfiguration(sp.GetRequiredService<IConfiguration>()));
         services.AddScoped<CrsCourseDeletionJobs>();
@@ -186,4 +212,10 @@ public static class DependencyInjection
         services.AddScoped<ISeedContributor, FilesSeedContributor>(); // FILE örnek verisi (İrem)
         return services;
     }
+
+    private static T DevelopmentOnly<T>(IServiceProvider sp, Func<IServiceProvider, bool> useDevelopmentFakes, Func<T> fake) =>
+        useDevelopmentFakes(sp)
+            ? fake()
+            : throw new InvalidOperationException(
+                $"{typeof(T).Name} için gerçek gerçekleme henüz yok (WBS-4 ADV); yalnızca geliştirme sahteleriyle çözülebilir.");
 }

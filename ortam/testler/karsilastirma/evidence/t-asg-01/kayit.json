@@ -1,0 +1,187 @@
+{
+ "ortam": {
+  "zaman_utc": "2026-12-05T20:17:19+00:00",
+  "moodle": {
+   "url": "http://localhost:8000",
+   "revizyon": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+   "debug": {
+    "m_config": "debug=0 debugdisplay=0",
+    "config_php": "$CFG->debug = (E_ALL); // DEBUG_DEVELOPER | $CFG->debugdisplay = 1;",
+    "geçerli": "config.php"
+   }
+  },
+  "yeni": {
+   "url": "http://localhost:8080",
+   "depo_head": "87d98bb0d9b39ce6279da82e9cff7526223fefeb",
+   "çalışma_ağacı": "kirli",
+   "imaj": "sha256:b3fe6b5840083299d07ceda405992c655881f83be2eaf457668f187431b0d40a",
+   "imaj_oluşturulma": "2026-12-05T18:45:52.800527837Z",
+   "imaj_kaynağı": "imaj kaynağı doğrulanmadı"
+  },
+  "izole_kopya": "moodle_asg_test"
+ },
+ "senaryolar": [
+  {
+   "kimlik": "T-ASG-01",
+   "gereksinim": "ASG-FR-02",
+   "sınıf": "K",
+   "başlangıç": "İzole Moodle kopyası; SENG101 Ödev 1 (onay istemez) ve Ödev 2 (onay ister) ortak örnek veride mevcut. `ogrenci9` ikisine de henüz teslim yapmamıştı; aynı geçerli metni kaydeder.",
+   "beklenen": "Metin yeniden açıldığında kalır. Onaysız ödevde durum doğrudan gönderildi olur. Onaylı ödevde önce taslak olur, ayrıca gönderilince gönderildi olur.",
+   "moodle": [
+    {
+     "senaryo": "T-ASG-01",
+     "sistem": "moodle",
+     "tür": "kabul",
+     "kullanıcı": "ogrenci9",
+     "işlem": "POST /mod/assign/view.php?id=1 (onaysız kayıt)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": {
+      "durum": null,
+      "metin": null
+     },
+     "sonra": {
+      "durum": "submitted",
+      "metin": "T-ASG-01 doğrudan gönderim metni"
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T20:17:13+00:00"
+    },
+    {
+     "senaryo": "T-ASG-01",
+     "sistem": "moodle",
+     "tür": "kabul",
+     "kullanıcı": "ogrenci9",
+     "işlem": "POST /mod/assign/view.php?id=2 (onaylı taslak)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": {
+      "durum": null,
+      "metin": null
+     },
+     "sonra": {
+      "durum": "draft",
+      "metin": "T-ASG-01 onaylı gönderim metni"
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T20:17:15+00:00"
+    },
+    {
+     "senaryo": "T-ASG-01",
+     "sistem": "moodle",
+     "tür": "kabul",
+     "kullanıcı": "ogrenci9",
+     "işlem": "POST /mod/assign/view.php?id=2&action=submit (gönder)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": {
+      "durum": "draft",
+      "metin": "T-ASG-01 onaylı gönderim metni"
+     },
+     "sonra": {
+      "durum": "submitted",
+      "metin": "T-ASG-01 onaylı gönderim metni"
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T20:17:18+00:00"
+    }
+   ],
+   "yeni": [
+    {
+     "senaryo": "T-ASG-01",
+     "sistem": "yeni",
+     "tür": "kabul",
+     "kullanıcı": "ogrenci9",
+     "işlem": "PUT /api/v1/assignments/1/my-submission (onaysız kayıt)",
+     "http": 201,
+     "yönlendirme": null,
+     "son_http": 201,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": {
+      "durum": "notSubmitted"
+     },
+     "sonra": {
+      "durum": "submitted",
+      "metin": "T-ASG-01 doğrudan gönderim metni"
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T20:17:18+00:00"
+    },
+    {
+     "senaryo": "T-ASG-01",
+     "sistem": "yeni",
+     "tür": "kabul",
+     "kullanıcı": "ogrenci9",
+     "işlem": "PUT /api/v1/assignments/2/my-submission (onaylı taslak)",
+     "http": 201,
+     "yönlendirme": null,
+     "son_http": 201,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": {
+      "durum": "notSubmitted"
+     },
+     "sonra": {
+      "durum": "draft",
+      "metin": "T-ASG-01 onaylı gönderim metni"
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T20:17:18+00:00"
+    },
+    {
+     "senaryo": "T-ASG-01",
+     "sistem": "yeni",
+     "tür": "kabul",
+     "kullanıcı": "ogrenci9",
+     "işlem": "POST /api/v1/assignments/2/my-submission/submit (gönder)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": {
+      "durum": "draft"
+     },
+     "sonra": {
+      "durum": "submitted",
+      "metin": "T-ASG-01 onaylı gönderim metni"
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-05T20:17:18+00:00"
+    }
+   ],
+   "notlar": [],
+   "durum": "Aynı",
+   "açıklama": "İki sistemde de metin yeniden açıldığında kaldı; onaysız ödevde doğrudan gönderildi, onaylı ödevde önce taslak oldu, ayrıca gönderilince gönderildi oldu.",
+   "beklenen_durum": "Aynı"
+  }
+ ]
+}

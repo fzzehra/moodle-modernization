@@ -1,0 +1,20 @@
+IMAGE          CREATED              CREATED BY                                      SIZE      COMMENT
+d23101e6a431   About a minute ago   ENTRYPOINT ["dotnet" "Moodle.Api.dll"]          0B        buildkit.dockerfile.v0
+<missing>      About a minute ago   EXPOSE [8080/tcp]                               0B        buildkit.dockerfile.v0
+<missing>      About a minute ago   RUN /bin/sh -c mkdir -p /var/moodle-keys && …   12.3kB    buildkit.dockerfile.v0
+<missing>      About a minute ago   COPY /out . # buildkit                          10.7MB    buildkit.dockerfile.v0
+<missing>      About a minute ago   ENV ASPNETCORE_URLS=http://+:8080               0B        buildkit.dockerfile.v0
+<missing>      5 hours ago          WORKDIR /app                                    8.19kB    buildkit.dockerfile.v0
+<missing>      2 days ago           COPY /dotnet /usr/share/dotnet # buildkit       27.4MB    buildkit.dockerfile.v0
+<missing>      2 days ago           ENV ASPNET_VERSION=10.0.15                      0B        buildkit.dockerfile.v0
+<missing>      2 days ago           RUN /bin/sh -c ln -s /usr/share/dotnet/dotne…   12.3kB    buildkit.dockerfile.v0
+<missing>      2 days ago           COPY /dotnet /usr/share/dotnet # buildkit       83.2MB    buildkit.dockerfile.v0
+<missing>      2 days ago           ENV DOTNET_VERSION=10.0.15                      0B        buildkit.dockerfile.v0
+<missing>      2 days ago           RUN /bin/sh -c groupadd         --gid=$APP_U…   77.8kB    buildkit.dockerfile.v0
+<missing>      2 days ago           RUN /bin/sh -c apt-get update     && apt-get…   52.3MB    buildkit.dockerfile.v0
+<missing>      2 days ago           ENV APP_UID=1654 ASPNETCORE_HTTP_PORTS=8080 …   0B        buildkit.dockerfile.v0
+<missing>      3 days ago           /bin/sh -c #(nop)  CMD ["/bin/bash"]            0B        
+<missing>      3 days ago           /bin/sh -c #(nop) ADD file:ed3ca58e38f170d64…   87.7MB    
+<missing>      3 days ago           /bin/sh -c #(nop)  LABEL org.opencontainers.…   0B        
+<missing>      3 days ago           /bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH     0B        
+<missing>      3 days ago           /bin/sh -c #(nop)  ARG RELEASE                  0B        

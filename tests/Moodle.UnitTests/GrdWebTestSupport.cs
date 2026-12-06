@@ -3,6 +3,7 @@ using System.Net;
 using System.Net.Http.Json;
 using Bunit;
 using Microsoft.Extensions.DependencyInjection;
+using Moodle.Web.Crs;
 using Moodle.Web.Grd;
 
 namespace Moodle.UnitTests;
@@ -77,10 +78,21 @@ internal static class GrdWebTestSupport
     public static GrdWebHandler Handler(Func<GrdWebRequest, HttpResponseMessage>? respond = null) =>
         new((request, _) => Task.FromResult((respond ?? Default)(request)));
 
-    public static BunitContext Context(GrdWebHandler handler)
+    public const string CoursesPath = "/api/v1/courses";
+    public const string CoursePath = "/api/v1/courses/7";
+
+    public static readonly CrsCourse Course = new(7, 1, "Yazılım Mühendisliği", "YM101", null, true, null, null);
+
+    /// <summary>
+    /// CRS istekleri (ders adı ve ders listesi) ayrı bir sahte işleyiciye gider; böylece GRD isteklerini sayan
+    /// testler etkilenmez. Verilmezse CRS her isteğe 404 döner ve sayfalar ders kimliğine düşer.
+    /// </summary>
+    public static BunitContext Context(GrdWebHandler handler, GrdWebHandler? crs = null)
     {
         var context = new BunitContext();
         context.Services.AddSingleton(new GrdApiClient(new HttpClient(handler) { BaseAddress = new("http://localhost/") }));
+        context.Services.AddSingleton(new CrsApiClient(new HttpClient(crs ?? Handler(_ => Error(HttpStatusCode.NotFound, "not_found")))
+            { BaseAddress = new("http://localhost/") }));
         return context;
     }
 

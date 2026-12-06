@@ -74,7 +74,7 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Yapılan iş:** `auth.users`, `auth.roles`, `crs.categories`, `crs.courses`, `crs.sections`, `crs.enrolments` adımları; CLI'da AdvDbContext ve `adv.completed_courses` kaydı, `--only`; 2 Testcontainers entegrasyon testi ve 1 birim testi
 **Yapılan düzeltmeler:** İlk testte kayıt sayısı beklentim yanlıştı (aynı ders-kullanıcı çifti tek kayıt olduğundan 3, 4 değil); test düzeltildi. İnsan düzeltmesi: yok.
 **Harcanan süre:** İnsan: ~0,2 saat (tahmin) · YZ ile çalışma: ~0,3 saat (oturum süresi, tahmin)
-**Kanıt:** PR #122 (main'de, birleştirme `565aa5a`), `tests/Moodle.IntegrationTests/AuthCrsMigrationTests.cs`. Yeni koşu (06.12.2026, `565aa5a`): aktarım birim testleri 10/10, `AuthCrsMigrationTests` + `CourseCompletionsMigrationTests` 3/3. Sonradan fark edilen eksik: `EnrolledBy` `modifierid`'den doldurulmuyor ([WBS-4 §4.6](WBS-4-yeni-islevler-aktarim.md)).
+**Kanıt:** PR #122 (main'de, birleştirme `565aa5a`), `tests/Moodle.IntegrationTests/AuthCrsMigrationTests.cs`. Yeni koşu (06.12.2026, `565aa5a`): aktarım birim testleri 10/10, `AuthCrsMigrationTests` + `CourseCompletionsMigrationTests` 3/3. Sonradan fark edilen eksik: `EnrolledBy` `modifierid`'den doldurulmuyordu; `seray/wbs4-enrolledby` dalında düzeltildi (Claude Opus 5.5; kod, 1 yeni entegrasyon testi, aktarım entegrasyon testleri 4/4, birim 10/10; süre ölçülmedi; [WBS-4 §4.6](WBS-4-yeni-islevler-aktarim.md)).
 
 ## 7. `LocalDiskFileStore` eşzamanlı yazım düzeltmesi (PR #39)
 

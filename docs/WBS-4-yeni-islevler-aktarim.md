@@ -278,7 +278,7 @@ Migration/tablo yok (PLAN'ın kendi kalıcı durumu yok). PR'lar bu dalda: `irem
 
 Aktarım aracının iskeleti ve `IMigrationStep` arayüzü; kullanıcılar, roller, kategoriler, dersler, kayıtlar (id'ler korunur, en yetkili rol, `EnrolledBy`/`EnrolledAt`); tekrar çalıştırılabilirlik, sayı karşılaştırma raporu ve kaybolan bilgi raporu. Regresyon paketi: Playwright ve JS testlerinin CI'a eklenmesi.
 
-**Durum (06.12.2026, main `565aa5a`).** Aktarım aracı (PR #121) ve AUTH/CRS adımları (PR #122) main'de. Sayı ve kaybolan bilgi raporunu araç her koşuda üretir; ancak **gerçek Moodle verisiyle koşu henüz yapılmadı**, bu yüzden aşağıda gerçek veri sayısı yoktur. `EnrolledBy` ekip kararına rağmen `null` yazılıyor (§4.6). Regresyon paketi (Playwright ve JS testlerinin CI'a eklenmesi) başlanmadı.
+**Durum (06.12.2026, main `565aa5a`).** Aktarım aracı (PR #121) ve AUTH/CRS adımları (PR #122) main'de. Sayı ve kaybolan bilgi raporunu araç her koşuda üretir; ancak **gerçek Moodle verisiyle koşu henüz yapılmadı**, bu yüzden aşağıda gerçek veri sayısı yoktur. `EnrolledBy ← modifierid` eşlemesi ilk sürümde eksikti, `seray/wbs4-enrolledby` dalında eklendi (§4.6). Regresyon paketi (Playwright ve JS testlerinin CI'a eklenmesi) başlanmadı.
 
 ### 4.1 Kapsam ve gereksinimler
 
@@ -292,7 +292,7 @@ Aktarımın WBS-1'de ayrı gereksinim kimliği yoktur. Dayanak: [WBS-2](WBS-2-ta
 | `crs.categories`, `crs.courses`, `crs.sections` (id korunur, site dersi alınmaz) | Yapıldı | PR #122 |
 | `crs.enrolments`: id korunur, aynı derste en yetkili rol, yöntemler tek kayda düşer | Yapıldı | PR #122 |
 | `EnrolledAt` ← `timecreated` | Yapıldı | PR #122 |
-| `EnrolledBy` ← `modifierid` (ekip kararı, ADV-BR-01) | **Yapılmadı**: kod `null` yazıyor | §4.6 |
+| `EnrolledBy` ← `modifierid` (ekip kararı, ADV-BR-01) | Yapıldı (`seray/wbs4-enrolledby`, PR açılacak); #122'de eksikti | §4.6 |
 | Tekrar çalıştırılabilirlik (ikinci koşuda ekleme/güncelleme yok, parola ezilmez) | Yapıldı, test verisiyle | §4.4 |
 | Sayı karşılaştırma raporu | Kısmen: adım başına Moodle/eklenen/güncellenen/atlanan sayısı var; hedefte bağımsız sayım sorgusu yok; gerçek veriyle **ölçülmedi** | §4.4 |
 | Kaybolan bilgi raporu | Kısmen: rapor bölümü ve maddeler kodda; gerçek veriyle **üretilmedi** | §4.6 |
@@ -315,7 +315,7 @@ Aktarımın WBS-1'de ayrı gereksinim kimliği yoktur. Dayanak: [WBS-2](WBS-2-ta
 | `course_categories` | `crs_categories` | id ve üst kategori korunur; ad 255 karaktere kısaltılır |
 | `course` | `crs_courses` | site dersi (kategori 0) alınmaz; kısa ad/idnumber çakışması veya uzunluk aşımı hata verir, veri kesilmez |
 | `course_sections` | `crs_sections` | adı boşsa 0 → "Genel", diğerleri → "Bölüm N"; `crs.sections` eşlemesini ASG adımı kullanır |
-| `user_enrolments` + `enrol` + `role_assignments` (ders bağlamı) | `crs_enrolments` | rol: editingteacher > teacher > student; rol ataması yoksa Student; aynı ders-kullanıcı çiftinin ikinci yöntemi atlanır; `status = 1` → askıda; `timestart`/`timeend` → `StartsAt`/`EndsAt`; `timecreated` → `EnrolledAt`; `EnrolledBy = null` |
+| `user_enrolments` + `enrol` + `role_assignments` (ders bağlamı) | `crs_enrolments` | rol: editingteacher > teacher > student; rol ataması yoksa Student; aynı ders-kullanıcı çiftinin ikinci yöntemi atlanır; `status = 1` → askıda; `timestart`/`timeend` → `StartsAt`/`EndsAt`; `timecreated` → `EnrolledAt`; `modifierid` → `EnrolledBy` (`0` veya aktarılmamış kullanıcı → `null`); yeniden koşuda boş `EnrolledBy`/`EnrolledAt` doldurulur, dolu değer ezilmez |
 
 ### 4.3 Uygulama
 
@@ -377,12 +377,14 @@ Aynı testte: deneme modu hiçbir şey yazmaz ama sonraki adımlar eşlemeyi gö
 | Birden çok ders rolü | aynı derste student + teacher vb. | En yetkili tek rol | Bilinçli sadeleştirme (§0) |
 | Rol ataması olmayan kayıt | `role_assignments` satırı yok | Student varsayılır | Değişen |
 | Gruplar | `groups_members` | Aktarılmaz | Kayıp |
-| Kaydı yapan | `user_enrolments.modifierid` | **`EnrolledBy = null`** (aşağıya bakın) | Kayıp (karardan sapma) |
+| Kaydı yapan | `user_enrolments.modifierid` | `EnrolledBy`; `0` veya aktarılmamış kullanıcı → `null`; sonradan değiştirilmiş kayıtta son değiştiren (aşağıya bakın) | Değişen (ekip kararı) |
 
-**`modifierid → EnrolledBy` farkı.** Ekip kararı (§0, ADV-BR-01) ve [ADV ortak sözleşmeleri §7](ADV-Ortak-Sozlesmeler-v3.md#7-aktarım-eşlemesi-wbs-4) `EnrolledBy`'ın `modifierid`'den (`0 → null`) doldurulmasını ister. İki ayrı sorun var:
+**`modifierid → EnrolledBy` farkı.** Ekip kararı (§0, ADV-BR-01) ve [ADV ortak sözleşmeleri §7](ADV-Ortak-Sozlesmeler-v3.md#7-aktarım-eşlemesi-wbs-4) `EnrolledBy`'ın `modifierid`'den (`0 → null`) doldurulmasını ister.
 
-1. **Uygulama karardan sapıyor.** `CrsEnrolmentsStep` `modifierid` sütununu okumuyor ve her kayda `EnrolledBy = null` yazıyor; kaybolan bilgi maddesi de "Moodle'da tutulmadığı için" diyor, bu yanlış. Düzeltilmesi gerekiyor: `modifierid` okunmalı, `auth.users` eşlemesinden geçirilmeli, `0` veya eşlemesi olmayan kullanıcı `null` olmalı ve sayısı raporlanmalı.
-2. **Eşleme düzeltilse bile anlam farkı kalır** (Sinem, §1.6). Moodle `modifierid`'yi kayıt oluşturulurken yazar ama `update_user_enrol()` her güncellemede üzerine yazar ([`enrollib.php:2145-2147`, `2261-2262`](https://github.com/moodle/moodle/blob/cfe123f26fc7071981fe949cb16cd5a08a8234f1/public/lib/enrollib.php#L2145)). Yeni sistemde `EnrolledBy` yalnız ilk kaydı yapanı tutar. Bu yüzden sonradan güncellenmiş Moodle kayıtlarında aktarılan değer ilk kaydı yapanı değil son değiştireni gösterir. Moodle satırında ilk kaydı yapanı ayrıca tutan alan yok; `timemodified > timecreated` olan kayıtlar raporda ayrıca sayılarak işaretlenebilir. `timecreated → EnrolledAt` eşlemesinde bu sorun yok.
+1. **Uygulama (düzeltildi).** PR #122'deki ilk sürüm `modifierid`'yi okumuyor ve `EnrolledBy = null` yazıyordu. `seray/wbs4-enrolledby` dalında `CrsEnrolmentsStep` `modifierid`'yi `auth.users` eşlemesinden geçirir; `0` ise veya kullanıcı aktarılmamışsa (ör. guest) `null` bırakır ve sayılarını kaybolan bilgiye yazar. Eski sürümle aktarılmış satırlarda yeniden koşu boş `EnrolledBy`/`EnrolledAt`'i doldurur, dolu değeri ezmez.
+2. **Anlam farkı kalır** (Sinem, §1.6). Moodle `modifierid`'yi kayıt oluşturulurken yazar ama `update_user_enrol()` her güncellemede üzerine yazar ([`enrollib.php:2145-2147`, `2261-2262`](https://github.com/moodle/moodle/blob/cfe123f26fc7071981fe949cb16cd5a08a8234f1/public/lib/enrollib.php#L2145)). Yeni sistemde `EnrolledBy` yalnız ilk kaydı yapanı tutar. Bu yüzden sonradan güncellenmiş Moodle kayıtlarında aktarılan değer ilk kaydı yapanı değil son değiştireni gösterebilir. Moodle satırında ilk kaydı yapanı ayrıca tutan alan yok. Araç `timemodified > timecreated` olan kayıtları sayar ve bu uyarıyla rapora yazar. `timecreated → EnrolledAt` eşlemesinde bu sorun yok.
+
+**Testler (06.12.2026, bulut, PostgreSQL 17 Testcontainers):** `AuthCrsMigrationTests` ilk koşuda `modifierid` → `EnrolledBy` (`0 → null`), `timecreated` → `EnrolledAt` ve iki kaybolan bilgi maddesini doğrular; yeni test `EnrolledBy_bos_olan_eski_aktarim_kaydi_yeniden_kosuda_doldurulur_dolu_deger_ezilmez`. Aktarım entegrasyon testleri 4/4, aktarım birim testleri 10/10 başarılı.
 
 **Diğer sınırlılıklar**
 

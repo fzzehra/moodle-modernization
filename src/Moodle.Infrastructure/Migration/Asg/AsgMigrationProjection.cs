@@ -37,6 +37,7 @@ internal sealed class AsgMigrationProjection(MigrationContext ctx, AsgMigrationO
     public async Task BuildAsync(AsgMigrationSource source, CancellationToken ct)
     {
         ValidateFields(source);
+        ValidateGradeOrder(source);
         foreach(var row in source["assign"]) await BuildAssignmentAsync(row,source,ct);
         foreach(var row in source["assign_submission"]) await BuildSubmissionAsync(row,source,ct);
         Require(source["assignsubmission_onlinetext"].All(r=>submissions.ContainsKey(N(r,"submission"))) && source["assignsubmission_file"].All(r=>submissions.ContainsKey(N(r,"submission"))),"D06: orphan submission plugin");
@@ -49,13 +50,59 @@ internal sealed class AsgMigrationProjection(MigrationContext ctx, AsgMigrationO
         Require(Rows.All(r=>r.Entity=="" || r.SourceId>0),"D06: invalid source row identity");
     }
 
+    // No HTML decoding, trimming, sanitizing or rendering is introduced. Only literal HTML
+    // whose rendered text is unchanged is supported; original format and bytes remain in source_snapshot.
+    private static bool SupportedText(JsonObject row,string textField,string formatField)
+    {
+        var text=S(row,textField);var format=N(row,formatField);
+        if(text.Contains("@@PLUGINFILE@@",StringComparison.Ordinal))return false;
+        if(format==0 || format==2)return true;
+        return format==1 && text==text.Trim() && !text.Contains("  ",StringComparison.Ordinal)
+            && !text.Any(c=>c is '<' or '>' or '&' or '@' || char.IsControl(c) || char.IsWhiteSpace(c) && c!=' ')
+            && !text.Contains("://",StringComparison.Ordinal) && !text.Contains("www.",StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static void ValidateGradeOrder(AsgMigrationSource source)
+    {
+        foreach(var course in source["grade_items"].GroupBy(r=>N(r,"courseid")))
+        {
+            var items=course.ToList();
+            if(items.All(r=>N(r,"sortorder")==0))continue; // Existing fixture/default: no source order is declared.
+            Require(items.All(r=>N(r,"sortorder")>0) && items.Select(r=>N(r,"sortorder")).Distinct().Count()==items.Count
+                && items.OrderBy(r=>N(r,"id")).Select(r=>N(r,"id")).SequenceEqual(items.OrderBy(r=>N(r,"sortorder")).Select(r=>N(r,"id"))),
+                "D09: source grade order differs from existing target ID order; no renumbering or silent reordering");
+        }
+    }
+
+    private static bool InactiveAssignmentSetting(JsonObject row,string field)
+    {
+        // Exact no-op/equivalent source settings only. Every original value stays in source_snapshot.
+        // Enabling any absent target feature still blocks; an arbitrary unknown zero is not accepted.
+        return field switch
+        {
+            "activityformat" => N(row,field)==0 && string.IsNullOrEmpty(S(row,"activity")),
+            "alwaysshowdescription" => N(row,field)==1, // Existing UI always displays instructions.
+            "maxattempts" => N(row,field)==1, // Existing target supports exactly Attempt=0.
+            "attemptreopenmethod" => N(row,"maxattempts")==1 && S(row,field) is "none" or "manual" or "untilpass",
+            "revealidentities" => N(row,"blindmarking")==0 && N(row,field) is 0 or 1,
+            "timelimit" or "hidegrader" or "markercount" or "blindmarking" or "gradepenalty" or
+            "nosubmissions" or "gradingduedate" or "markingworkflow" or "completionsubmit" or
+            "markinganonymous" or "markingallocation" or "sendnotifications" or "optionalmarkercount" or
+            "sendlatenotifications" or "submissionattachments" or "sendstudentnotifications" or
+            "teamsubmissiongroupingid" or "requiresubmissionstatement" or "preventsubmissionnotingroup" or
+            "requireallteammemberssubmit" => N(row,field)==0,
+            _ => false
+        };
+    }
+
     private static void ValidateFields(AsgMigrationSource source)
     {
         foreach (var (table, rows) in source.Tables)
         {
             var allowed = AllowedFields[table].Split(' ').ToHashSet(StringComparer.Ordinal);
             foreach (var row in rows)
-                Require(row.All(field => allowed.Contains(field.Key) || field.Value is null), $"D09: unsupported source field in {table}");
+                foreach(var field in row.Where(field=>!allowed.Contains(field.Key) && field.Value is not null && !(table=="assign" && InactiveAssignmentSetting(row,field.Key))))
+                    throw new AsgMigrationBlocked($"D09: unrepresented source field {table}.{field.Key}; no value discarded");
         }
     }
 
@@ -73,7 +120,7 @@ internal sealed class AsgMigrationProjection(MigrationContext ctx, AsgMigrationO
         var gradeMaximum=Score(row,"grade");
         Require(gradeMaximum is not null,"D07: missing assignment grading mode");
         Require(gradeMaximum==100 || gradeMaximum==0 || source["grade_items"].Any(i=>S(i,"itemtype")=="mod" && N(i,"iteminstance")==id && Score(i,"grademax")==gradeMaximum),"D07: assignment maximum has no matching target grade item");
-        Require(N(row,"introformat")==0 && !S(row,"intro").Contains("@@PLUGINFILE@@",StringComparison.Ordinal), $"D04: assignment #{id} rich text");
+        Require(SupportedText(row,"intro","introformat"), $"D04: assignment #{id} rich text");
         Require(!string.IsNullOrWhiteSpace(S(row,"name")), "D09: empty assignment title");
         var plugins = source["assign_plugin_config"].Where(p => N(p,"assignment")==id).ToList();
         Require(plugins.All(p => S(p,"subtype")=="assignsubmission" && S(p,"name")=="enabled" && (S(p,"plugin") is "file" or "onlinetext") && (S(p,"value") is "0" or "1")), "D09: unsupported plugin/configuration");
@@ -95,7 +142,7 @@ internal sealed class AsgMigrationProjection(MigrationContext ctx, AsgMigrationO
         Require(N(row,"attemptnumber")==0 && N(row,"latest")==1 && learnerAssignments.Add((assignment,N(row,"userid"))), $"D01: submission #{id} attempts");
         var submittedAt=SubmissionTime(row,source);
         var texts=source["assignsubmission_onlinetext"].Where(t=>N(t,"submission")==id).ToList();
-        Require(texts.Count<=1 && texts.All(t=>N(t,"assignment")==assignment && N(t,"onlineformat")==0 && !S(t,"onlinetext").Contains("@@PLUGINFILE@@",StringComparison.Ordinal)), "D04: unsupported submission text");
+        Require(texts.Count<=1 && texts.All(t=>N(t,"assignment")==assignment && SupportedText(t,"onlinetext","onlineformat")), "D04: unsupported submission text");
         var text=texts.Count==0?"":S(texts[0],"onlinetext");
         var files=source["files"].Where(f=>N(f,"itemid")==id && S(f,"filename")!=".").ToList();
         var count=source["assignsubmission_file"].Where(f=>N(f,"submission")==id).ToList();
@@ -145,7 +192,8 @@ internal sealed class AsgMigrationProjection(MigrationContext ctx, AsgMigrationO
         var categoryIds=source["grade_categories"].Select(r=>N(r,"id")).ToHashSet();
         Require(N(row,"gradetype")==1 && string.IsNullOrEmpty(S(row,"calculation")) && N(row,"itemnumber")==0,"D07/D09: unsupported grade item");
         foreach(var field in new[]{"aggregationcoef","aggregationcoef2","weightoverride"}) Require(row[field] is null || row[field]!.GetValue<decimal>()==0,"D09: grade weights");
-        Require(N(row,"sortorder")==0,"D09: grade sort order needs a target/policy");
+        // ValidateGradeOrder proves the existing GrdService OrderBy(Id) preserves source order.
+        // Original sortorder values remain verbatim in the durable source_snapshot.
         Require(N(row,"hidden")>=0 && N(row,"locked")==0,"D08: lock timestamp has no lossless target field");
         var type=S(row,"itemtype");Require(type is "manual" or "mod" or "course" or "category","D09: grade item type");
         var assignment=type=="mod"?N(row,"iteminstance"):0;

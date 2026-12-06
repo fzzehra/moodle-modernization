@@ -659,6 +659,13 @@ Seray #122/#127 gerçek adımları ve CLI ile62kaynak ID eşlemesi doğrulandı:
 
 **06.12.2026 son görev denetimi:** [Güncel sahiplik/gerçek sonuç tablosu](asli-ceren-gorev-denetimi.md). Seray gerçek AUTH/CRS ve62 IDeşleme doğrulandı; altyapı engeli kalktı. #105'te78 entegrasyon+8 birim,gerçekCLI/19 fixture geçti; özgün Moodle499 tablo hashleri dry/ilk/tekrar aynı. Tam ASG aktarımı üçünde exit1 ve kendi9 tabloda0 satır;4new/10 HTML/dolu eşlenmeyen ayarlar/not sırası/alan kapsamı nedeniyle D03/D04/D09/ilgiliD13 kabulü açık. Kaynak değiştirilmedi veya kapsam onaysız daraltılmadı. K8/K9 son geçerli5 VU'da geçti;K10 DB RAM geçmedi,50 VU için yeterli üretici yok; aynı8 CPUhostta geçersiz yük tekrar edilmedi. Ölçüm revizyonu1209694 olarak korunur, yeni main'e atfedilmez. K11/K12 başkasının işi. Aktif YZ/insan eforu ölçülmedi, ek insan incelemesi beklenmiyor. Başka sahiplerin bölümleri korunur.
 
+
+### Son kayıpsız uyumluluk tekrarı — 06.12.2026
+
+[92 entegrasyon+8 birim ve gerçek tekrar](../ortam/testler/asg-grd/aktarim-gercek/COMPATIBLE-RETRY.md). Önceki10 HTML biçim etiketli teslimin tamamı düz literal metin; birebir metin+özgün biçim günlüğüyle D04 bu kaynakta çözüldü.7not kaleminin mevcut ID sırası kaynakla aynı; sıralama/şema değiştirilmedi. Pasif ayarlar yalnız açık eşdeğer değerler için arşivlenir; aktif/bilinmeyen değerler engellenir. Yeni14test dahil92+8 geçti,0fail/skip;19 özgün fixture/gerçek öncül/CLI/ClamAV/iki process-kill tekrarı korundu.
+
+Yeni boş hedefte gerçek Moodle dry/ilk/tekrar exit1: `assign.sendstudentnotifications=1` mevcut ürün davranışında temsil edilmiyor.499 kaynak tablosu hashleri önceki ve yeni önce/sonra aynı; kendi9hedef tablosu0satır.4boşnew için kayıpsız temsil, aktif bildirim/diğer eşlenmeyen davranış ve stamps/resource/draft alanlarının kapsam/yetki kararı gerekir (D03/D09/D13). Genel rich text desteği eklenmedi; kanıtlar/yerel eski hedef korunur. Tam kaynak sayı/hash/FK/kesinti kabulü verilemedi; fixture başarısı bunun yerine geçirilmedi. #105 Draft. Yeterli bağımsız50VU üreticisi yok; K10 başarısızlıkları ve eski geçerli ölçümler korunur. Aktif YZ/insan eforu ölçülmedi; diğer sahiplerin bölümleri değişmedi.
+
 ## 6. Dosya geri alma (Seray)
 
 `POST /files/{id}/restore` (Y/C), çöp kutusu listeleme ucu, aynı adda dosya varsa `409`, `OrphanedAt` temizliği, kota kontrolü ve testler. Veri aktarımı 1'den sonra yapılır.

@@ -9,15 +9,16 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[3]
 def load(name):return json.loads((HERE/name).read_text())
 def git(*args):return subprocess.check_output(['git',*args],cwd=ROOT)
+retry=(HERE/'evidence/compatible-retry-test-results.json').exists()
 current=(HERE/'evidence/current-test-results.json').exists()
-tests=load('evidence/current-test-results.json' if current else 'evidence/test-results.json')
-for report,expected in [('migration.trx',78 if current else 55),('migration-unit.trx',8)]:
+tests=load('evidence/compatible-retry-test-results.json' if retry else 'evidence/current-test-results.json' if current else 'evidence/test-results.json')
+for report,expected in [('migration.trx',92 if retry else 78 if current else 55),('migration-unit.trx',8)]:
     counts=tests['tests'][report]['counts']
     assert int(counts['total'])==int(counts['passed'])==expected
     assert int(counts['failed'])==int(counts['notExecuted'])==0
 for path,digest in tests['source_hashes'].items():
     assert hashlib.sha256((ROOT/path).read_bytes()).hexdigest()==digest,path
-case_prefix='evidence/upstream-20261206/' if current else 'evidence/'
+case_prefix='evidence/compatible-retry/' if retry else 'evidence/upstream-20261206/' if current else 'evidence/'
 assert len(load('mapping-bridge.json')['rows'])==40
 for number in range(1,20):
     case=load(f'{case_prefix}F{number:02}.json')
@@ -36,11 +37,11 @@ assert scanner['clean_import_passed'] and scanner['eicar_denied_before_store'] a
 
 if current:
     for number in range(1,20):
-        case=load(f'evidence/upstream-20261206/real-upstream-F{number:02}.json')
+        case=load(f'{case_prefix}real-upstream-F{number:02}.json')
         assert case['source_unchanged']
         prereq=[s for s in case['first']['Steps'] if s['Name']!='asg.grd_file']
         assert len(prereq)==6 and all(s['Status'] in (0,'Succeeded') for s in prereq)
-    cli=load('evidence/upstream-20261206/shared-cli.json')
+    cli=load(case_prefix+'shared-cli.json')
     assert cli['real_cli_process'] and cli['dry_exit']==cli['first_exit']==cli['second_exit']==0
     live=load('evidence/live-moodle-20261206.json')
     assert live['source_all_tables_unchanged'] and len(live['source_tables'])==499
@@ -49,6 +50,17 @@ if current:
     assert sum(r['entries'] for r in maps)==62 and all(r['ids_preserved'] for r in maps)
     files=load('evidence/decisions-live-20261206.json')['decisions']['D12']
     assert files['physical_files_checked']==6 and files['failed']==0
+
+if retry:
+    new=load('evidence/live-moodle-compatible-retry.json')
+    assert new['source_tables']==live['source_tables'] and new['source_all_tables_unchanged']
+    assert not new['full_acceptance'] and all(r['returncode']==1 and not any(r['module_target_counts'].values()) for r in new['runs'])
+    assert all(any('assign.sendstudentnotifications' in error for step in r['steps'] for error in step['own_errors']) for r in new['runs'])
+    decisions=load('evidence/compatible-retry-decisions.json')
+    assert decisions['D04']['format1_rows']==decisions['D04']['literal_safe_rows']==10
+    assert decisions['D09_order']['items']==7 and all(c['existing_id_order_matches_source'] for c in decisions['D09_order']['courses'])
+    for name,accepted in [('literal-html-supported',True),('grade-order-preserved',True),('grade-order-blocked',False),('inactive-settings-none',True),('inactive-settings-notifications',False),('inactive-settings-timelimit',False),('inactive-settings-anonymous',False),('inactive-settings-attempts',False)]:
+        assert load(case_prefix+name+'.json')['accepted']==accepted,name
 
 for name,start,end in [('WBS-4-yeni-islevler-aktarim.md','## 5. Veri aktarımı 2','## 6. Dosya geri alma'),('WBS-7-surec-modeli.md','## 4. Karar ve kontrol listeleri','## 5. Nihai proje raporu')]:
     path='docs/'+name;before=git('show','origin/main:'+path).decode();now=(ROOT/path).read_text()
@@ -80,6 +92,6 @@ for path in owned:
             assert (path.parent/dest).exists() or (path.parent/dest).resolve()==expected,(relative,target)
 assert not findings,findings
 (HERE/'manifest.json').write_text(json.dumps({'files':files,'scope':'Runtime package excluding this manifest and delivery-validation.json; source code hashes are in test-results.json'},indent=2)+'\n')
-result={'integration_passed':78 if current else 55,'runner_unit_passed':8,'skipped':0,'original_fixture_files_unchanged':preserved,'mapping_rows':40,'fixture_cases':19,'source_hashes_match':True,'two_process_kill_recoveries':True,'other_owner_sections':'byte-identical outside WBS4 section5 and WBS7 section4','markdown_paths_checked':links,'secret_pattern_findings':findings,'full_legacy_acceptance':'open; real upstream succeeded, remaining source representation/area decisions D03/D04/D09/D13' if current else 'open; real upstream import and data representation decisions required','limitations':'Pattern scan is not a guarantee against all unknown secret formats; test times are not active AI effort.'}
+result={'integration_passed':92 if retry else 78 if current else 55,'runner_unit_passed':8,'skipped':0,'original_fixture_files_unchanged':preserved,'mapping_rows':40,'fixture_cases':19,'source_hashes_match':True,'two_process_kill_recoveries':True,'other_owner_sections':'byte-identical outside WBS4 section5 and WBS7 section4','markdown_paths_checked':links,'secret_pattern_findings':findings,'full_legacy_acceptance':'open; real upstream succeeded, remaining D03/D09/D13 representation/behavior/area decisions; literal D04 and matching grade order resolved for actual source' if current else 'open; real upstream import and data representation decisions required','limitations':'Pattern scan is not a guarantee against all unknown secret formats; test times are not active AI effort.'}
 (HERE/'delivery-validation.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps(result,ensure_ascii=False,indent=2))

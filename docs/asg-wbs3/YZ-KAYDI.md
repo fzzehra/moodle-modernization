@@ -172,3 +172,7 @@ Hedefli tekrar tamamlandı: yalnız browser için6 CPU üreticiyle taze eski/yen
 ## 06.12.2026 — Aslı Ceren son görev/sahiplik denetimi
 
 [Güncel gerçek sonuç ve efor kaydı](../asli-ceren-gorev-denetimi.md). Seray gerçek AUTH/CRS62 IDeşlemesi doğrulandı;78 entegrasyon+8 birim,gerçekCLI/19 fixture tamamlandı. Gerçek tam Moodle499 tablo aynı kaldı fakat ASG exit1/9 tabloda0 satır;D03/D04/D09/ilgiliD13 nedeniyle #105 Draft. Bağımsız kendi Sonar S8949/S3903 düzeltmeleri9gerçekHTTP/FILE testiyle doğrulandı. Yeterli50 VU üreticisi bulunmadığından geçersiz yük tekrarı yok;sonK10başarısızlıkları korunur. Kullanıcı ek insan onayı beklenmemesini yetkilendirdi; veri kaybı/kapsam kararı bununla uydurulmadı. Codex GPT-6 tabanlı,kesin alt sürüm görünür değil;aktifYZ/insan eforu ölçülmedi. Diğer ekip görevleri üstlenilmedi.
+
+## 06.12.2026 — Kayıpsız aktarım uyumluluk tekrarı (Aslı Ceren)
+
+[Kaynak hashleri ve gerçek sonuçlar](../../ortam/testler/asg-grd/aktarim-gercek/COMPATIBLE-RETRY.md). ASG/GRD/FILE 92 entegrasyon+8 birim geçti; D04 literal10metin ve mevcut sırayla aynı7not kalemi çözüldü. Gerçek tam kaynak üç denemede aktif bildirim alanında güvenle engellendi;499kaynak tablo değişmedi,9hedef tablo0satır. D03/D09/D13 ekip kapsam/temsil kararları açık; #105 Draft. Yeni ürün/şema/API yok, eski kanıtlar korundu. 50VU için yeterli üretici yok; K10 başarısızlıkları korunur. Codex GPT-6 tabanlı,kesin alt sürüm görünür değil;aktifYZ/insan eforu ölçülmedi.

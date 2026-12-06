@@ -1,0 +1,16 @@
+{
+  "clean_import_passed": true,
+  "eicar_denied_before_store": true,
+  "denied": {
+    "SourceCount": 3,
+    "Inserted": 0,
+    "Updated": 0,
+    "Skipped": 0,
+    "LostInfo": [],
+    "Errors": [
+      "FILE: malware detected; content was not accepted"
+    ],
+    "Failed": true
+  },
+  "product_rows_after_eicar": 0
+}

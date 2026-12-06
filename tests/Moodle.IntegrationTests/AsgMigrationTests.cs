@@ -162,6 +162,73 @@ public sealed class AsgMigrationTests(AsgMigrationDatabase database) : IClassFix
     }
 
     [Theory]
+    [InlineData("Türkçe literal içerik",true)]
+    [InlineData("<strong>HTML</strong>",false)]
+    [InlineData("A &amp; B",false)]
+    [InlineData("two  spaces",false)]
+    [InlineData(" leading",false)]
+    [InlineData("line\nbreak",false)]
+    [InlineData("https://example.invalid",false)]
+    public async Task Literal_HTML_is_copied_verbatim_with_format_provenance_but_rich_content_still_blocks(string text,bool accepted)
+    {
+        var input=Case("F02");var original=input["source"]!["assignsubmission_onlinetext"]![0]!;
+        original["onlineformat"]=1;original["onlinetext"]=text;
+        await using var lab=await LabAsync(input);var result=await lab.RunnerAsync();Assert.Equal(accepted,result.Success);
+        if(accepted)
+        {
+            await using var query=lab.Target.CreateCommand("SELECT \"Text\" FROM \"Submissions\"");Assert.Equal(text,(string)(await query.ExecuteScalarAsync())!);
+            await using var journal=lab.Target.CreateCommand("SELECT source_snapshot->'assignsubmission_onlinetext'->0->>'onlineformat' FROM migration_asg_batches");Assert.Equal("1",(string)(await journal.ExecuteScalarAsync())!);
+            Assert.True((await lab.RunnerAsync()).Success);
+        }
+        else {Assert.Equal(0,await lab.CountAsync("Submissions"));Assert.Contains(result.Steps.Single(s=>s.Name=="asg.grd_file").Result.Errors,e=>e.Contains("D04",StringComparison.Ordinal));}
+        await EvidenceAsync("literal-html-"+(accepted?"supported":Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(text)))[..12]),new{accepted,result,text_unchanged=accepted,format_retained=accepted});
+    }
+
+    [Theory]
+    [InlineData(false,true)]
+    [InlineData(true,false)]
+    public async Task Source_grade_order_requires_existing_ID_order_and_keeps_original_sort_metadata(bool reverse,bool accepted)
+    {
+        var input=Case("F08");var source=input["source"]!;
+        foreach(var row in source["grade_items"]!.AsArray()){row!["locked"]=0;row["hidden"]=0;row["sortorder"]=reverse?2:1;}
+        foreach(var row in source["grade_grades"]!.AsArray()){row!["locked"]=0;row["overridden"]=0;}
+        var copy=source["grade_items"]![0]!.DeepClone();copy["id"]=803;copy["sortorder"]=reverse?1:2;copy["itemname"]="Second synthetic item";source["grade_items"]!.AsArray().Add(copy);
+        await using var lab=await LabAsync(input);var result=await lab.RunnerAsync();Assert.Equal(accepted,result.Success);
+        if(accepted)
+        {
+            await using var q=lab.Target.CreateCommand("SELECT array_agg(\"Id\" ORDER BY \"Id\") FROM grd_items");Assert.Equal(new[]{802,803},(int[])(await q.ExecuteScalarAsync())!);
+            await using var j=lab.Target.CreateCommand("SELECT source_snapshot->'grade_items'->0->>'sortorder' FROM migration_asg_batches");Assert.Equal("1",(string)(await j.ExecuteScalarAsync())!);
+        }
+        else Assert.Equal(0,await lab.CountAsync("grd_items"));
+        await EvidenceAsync("grade-order-"+(reverse?"blocked":"preserved"),new{accepted,result});
+    }
+
+    [Theory]
+    [InlineData("none",true)]
+    [InlineData("notifications",false)]
+    [InlineData("timelimit",false)]
+    [InlineData("anonymous",false)]
+    [InlineData("attempts",false)]
+    public async Task Only_proven_inactive_assignment_settings_are_supported_and_journaled(string mutation,bool accepted)
+    {
+        var input=Case("F02");var assignment=input["source"]!["assign"]![0]!;
+        foreach(var field in new[]{"timelimit","hidegrader","markercount","blindmarking","gradepenalty","nosubmissions","gradingduedate","markingworkflow","completionsubmit","markinganonymous","markingallocation","sendnotifications","optionalmarkercount","sendlatenotifications","submissionattachments","sendstudentnotifications","teamsubmissiongroupingid","requiresubmissionstatement","preventsubmissionnotingroup","requireallteammemberssubmit","activityformat","revealidentities"})assignment[field]=0;
+        assignment["alwaysshowdescription"]=1;assignment["maxattempts"]=1;assignment["attemptreopenmethod"]="untilpass";
+        if(mutation=="notifications")assignment["sendstudentnotifications"]=1;
+        if(mutation=="timelimit")assignment["timelimit"]=60;
+        if(mutation=="anonymous")assignment["blindmarking"]=1;
+        if(mutation=="attempts")assignment["maxattempts"]=2;
+        await using var lab=await LabAsync(input);var result=await lab.RunnerAsync();Assert.Equal(accepted,result.Success);
+        if(accepted)
+        {
+            await using var q=lab.Target.CreateCommand("SELECT source_snapshot->'assign'->0->>'attemptreopenmethod' FROM migration_asg_batches");Assert.Equal("untilpass",(string)(await q.ExecuteScalarAsync())!);
+            Assert.Equal(assignment["id"]!.GetValue<int>(),await lab.Map.FindAsync("asg.assignments",assignment["id"]!.GetValue<int>(),default));
+        }
+        else {Assert.Equal(0,await lab.CountAsync("Assignments"));Assert.Contains(result.Steps.Single(s=>s.Name=="asg.grd_file").Result.Errors,e=>e.StartsWith("D09:",StringComparison.Ordinal));}
+        await EvidenceAsync("inactive-settings-"+mutation,new{accepted,result,original_settings_preserved=accepted});
+    }
+
+    [Theory]
     [InlineData("after-staging")]
     [InlineData("after-commit-before-map")]
     public async Task Killed_process_recovers_without_duplicate_rows_or_untracked_content(string checkpoint)
@@ -235,7 +302,7 @@ public sealed class AsgMigrationTests(AsgMigrationDatabase database) : IClassFix
         var source=input["source"]!;
         switch(mutation)
         {
-            case "rich-text":source["assignsubmission_onlinetext"]![0]!["onlineformat"]=1;break;
+            case "rich-text":source["assignsubmission_onlinetext"]![0]!["onlineformat"]=1;source["assignsubmission_onlinetext"]![0]!["onlinetext"]="<strong>Rich text</strong>";break;
             case "external-reference":source["files"]![0]!["referencefileid"]=77;break;
             case "submitted-time":source["assign_submission"]![0]!["status"]="submitted";break;
             case "empty-new":source["assign_submission"]![0]!["status"]="new";source["assignsubmission_onlinetext"]![0]!["onlinetext"]="";break;
@@ -389,9 +456,9 @@ public sealed class AsgMigrationTests(AsgMigrationDatabase database) : IClassFix
         await lab.Map.SetAsync("crs.courses",41,41+offset,default);await lab.Map.SetAsync("crs.sections",501,501+offset,default);}
         foreach(var (name,rows) in input["source"]!.AsObject())
         {
-            var all=Cases.SelectMany(c=>c!["source"]![name]!.AsArray()).Where(r=>r is not null).SelectMany(r=>r!.AsObject()).ToList();
+            var all=Cases.SelectMany(c=>c!["source"]![name]!.AsArray()).Where(r=>r is not null).Concat(rows!.AsArray()).SelectMany(r=>r!.AsObject()).ToList();
             var fields=all.Select(p=>p.Key).Distinct().ToList();if(!fields.Contains("id"))fields.Add("id");
-            var types=fields.ToDictionary(f=>f,f=>new[]{"grade","rawgrade","finalgrade","grademin","grademax","penalty","aggregationcoef","aggregationcoef2"}.Contains(f)?"numeric":new[]{"referencefileid","parent","iteminstance","categoryid"}.Contains(f)||all.Any(p=>p.Key==f && p.Value is JsonValue v && v.TryGetValue<JsonElement>(out var e) && e.ValueKind==JsonValueKind.Number)?"bigint":"text");
+            var types=fields.ToDictionary(f=>f,f=>new[]{"grade","rawgrade","finalgrade","grademin","grademax","penalty","aggregationcoef","aggregationcoef2"}.Contains(f)?"numeric":new[]{"referencefileid","parent","iteminstance","categoryid"}.Contains(f)||all.Any(p=>p.Key==f && p.Value is JsonValue v && (v.TryGetValue<JsonElement>(out var e) && e.ValueKind==JsonValueKind.Number || v.TryGetValue<long>(out _) || v.TryGetValue<int>(out _) || v.TryGetValue<decimal>(out _)))?"bigint":"text");
             await using(var create=new NpgsqlCommand($"CREATE TABLE m_{name} ("+string.Join(',',fields.Select(f=>$"\"{f}\" {types[f]}"))+")",lab.Source))await create.ExecuteNonQueryAsync();
             foreach(var row in rows!.AsArray())
             {

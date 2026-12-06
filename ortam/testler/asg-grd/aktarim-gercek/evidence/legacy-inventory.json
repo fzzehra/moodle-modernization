@@ -1,0 +1,212 @@
+{
+  "captured_utc": "2026-12-06T09:57:10.739253+00:00",
+  "source": "isolated wbs6-old-db copy; original source untouched",
+  "moodle_commit": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+  "queries_read_only": true,
+  "tables": {
+    "assign": {
+      "rows": 4,
+      "unmapped_nonnull_fields": {
+        "maxattempts": 4,
+        "revealidentities": 4,
+        "attemptreopenmethod": 4,
+        "optionalmarkercount": 4,
+        "activityformat": 4,
+        "sendlatenotifications": 4,
+        "gradepenalty": 4,
+        "teamsubmissiongroupingid": 4,
+        "submissionattachments": 4,
+        "hidegrader": 4,
+        "markingallocation": 4,
+        "blindmarking": 4,
+        "gradingduedate": 4,
+        "sendnotifications": 4,
+        "sendstudentnotifications": 4,
+        "requiresubmissionstatement": 4,
+        "nosubmissions": 4,
+        "markingworkflow": 4,
+        "markinganonymous": 4,
+        "completionsubmit": 4,
+        "markercount": 4,
+        "timelimit": 4,
+        "preventsubmissionnotingroup": 4,
+        "requireallteammemberssubmit": 4,
+        "alwaysshowdescription": 4
+      }
+    },
+    "modules": {
+      "rows": 23,
+      "unmapped_nonnull_fields": {
+        "visible": 23,
+        "lastcron": 23,
+        "search": 23,
+        "cron": 23
+      }
+    },
+    "course_sections": {
+      "rows": 15,
+      "unmapped_nonnull_fields": {
+        "visible": 15,
+        "sequence": 15,
+        "name": 12,
+        "summaryformat": 15,
+        "timemodified": 15,
+        "summary": 15
+      }
+    },
+    "course_modules": {
+      "rows": 5,
+      "unmapped_nonnull_fields": {
+        "idnumber": 5,
+        "completionview": 5,
+        "added": 5,
+        "visible": 5,
+        "downloadcontent": 5,
+        "showdescription": 5,
+        "completionpassgrade": 5,
+        "score": 5,
+        "indent": 5,
+        "visibleold": 5,
+        "completion": 5,
+        "deletioninprogress": 5,
+        "groupmode": 5,
+        "visibleoncoursepage": 5,
+        "completionexpected": 5,
+        "groupingid": 5
+      }
+    },
+    "context": {
+      "rows": 81,
+      "unmapped_nonnull_fields": {
+        "path": 81,
+        "depth": 81,
+        "locked": 81
+      }
+    },
+    "assign_plugin_config": {
+      "rows": 36,
+      "unmapped_nonnull_fields": {}
+    },
+    "assign_submission": {
+      "rows": 14,
+      "unmapped_nonnull_fields": {}
+    },
+    "assignsubmission_onlinetext": {
+      "rows": 10,
+      "unmapped_nonnull_fields": {}
+    },
+    "assignsubmission_file": {
+      "rows": 0,
+      "unmapped_nonnull_fields": {}
+    },
+    "assign_user_flags": {
+      "rows": 5,
+      "unmapped_nonnull_fields": {}
+    },
+    "assign_grades": {
+      "rows": 5,
+      "unmapped_nonnull_fields": {}
+    },
+    "grade_categories": {
+      "rows": 3,
+      "unmapped_nonnull_fields": {
+        "aggregateoutcomes": 3,
+        "aggregateonlygraded": 3,
+        "path": 3,
+        "depth": 3,
+        "keephigh": 3,
+        "droplow": 3,
+        "timemodified": 3,
+        "hidden": 3,
+        "timecreated": 3
+      }
+    },
+    "grade_items": {
+      "rows": 7,
+      "unmapped_nonnull_fields": {
+        "idnumber": 4,
+        "multfactor": 7,
+        "needsupdate": 7,
+        "plusfactor": 7,
+        "gradepass": 7,
+        "timemodified": 7,
+        "display": 7,
+        "timecreated": 7
+      }
+    },
+    "grade_grades": {
+      "rows": 24,
+      "unmapped_nonnull_fields": {
+        "feedbackformat": 24,
+        "aggregationweight": 15,
+        "exported": 24,
+        "deductedmark": 24,
+        "excluded": 24,
+        "usermodified": 10,
+        "informationformat": 24,
+        "aggregationstatus": 24,
+        "rawgrademax": 24,
+        "timecreated": 5,
+        "rawgrademin": 24
+      }
+    },
+    "files": {
+      "rows": 9,
+      "unmapped_nonnull_fields": {
+        "pathnamehash": 9
+      }
+    }
+  },
+  "submission_states": [
+    {
+      "status": "draft",
+      "records": 1
+    },
+    {
+      "status": "new",
+      "records": 4
+    },
+    {
+      "status": "submitted",
+      "records": 9
+    }
+  ],
+  "submission_event_inventory": [
+    {
+      "eventname": "\\mod_assign\\event\\assessable_submitted",
+      "objecttable": "assign_submission",
+      "records": 9
+    },
+    {
+      "eventname": "\\mod_assign\\event\\course_module_viewed",
+      "objecttable": "assign",
+      "records": 8475
+    },
+    {
+      "eventname": "\\mod_assign\\event\\feedback_viewed",
+      "objecttable": "assign_grades",
+      "records": 3727
+    },
+    {
+      "eventname": "\\mod_assign\\event\\grading_table_viewed",
+      "objecttable": null,
+      "records": 1
+    },
+    {
+      "eventname": "\\mod_assign\\event\\submission_graded",
+      "objecttable": "assign_grades",
+      "records": 5
+    },
+    {
+      "eventname": "\\mod_assign\\event\\submission_status_viewed",
+      "objecttable": null,
+      "records": 8472
+    },
+    {
+      "eventname": "\\mod_assign\\event\\submission_viewed",
+      "objecttable": "assign_submission",
+      "records": 1
+    }
+  ],
+  "full_import_acceptance": "blocked: unpublished AUTH/CRS import prerequisites and unapproved D03/D04/D05/D07/D08/D09 representations; fixture import is not full legacy migration acceptance"
+}

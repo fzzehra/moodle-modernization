@@ -1,0 +1,67 @@
+{
+  "checkpoint": "after-commit-before-map",
+  "child_exit": 137,
+  "product_rows_before_resume": 1,
+  "journal_identified_all_content": true,
+  "resumed": {
+    "DryRun": false,
+    "StartedAt": "2026-12-06T10:14:11.6802837+00:00",
+    "FinishedAt": "2026-12-06T10:14:11.7826125+00:00",
+    "Steps": [
+      {
+        "Name": "auth.users",
+        "Status": 0,
+        "Result": {
+          "SourceCount": 0,
+          "Inserted": 0,
+          "Updated": 0,
+          "Skipped": 0,
+          "LostInfo": [],
+          "Errors": [],
+          "Failed": false
+        }
+      },
+      {
+        "Name": "crs.courses",
+        "Status": 0,
+        "Result": {
+          "SourceCount": 0,
+          "Inserted": 0,
+          "Updated": 0,
+          "Skipped": 0,
+          "LostInfo": [],
+          "Errors": [],
+          "Failed": false
+        }
+      },
+      {
+        "Name": "asg.grd_file",
+        "Status": 0,
+        "Result": {
+          "SourceCount": 3,
+          "Inserted": 0,
+          "Updated": 0,
+          "Skipped": 4,
+          "LostInfo": [],
+          "Errors": [],
+          "Failed": false
+        }
+      }
+    ],
+    "Success": true
+  },
+  "counts": {
+    "Assignments": 1,
+    "SubmissionRules": 0,
+    "Submissions": 1,
+    "grd_assignment_grades": 0,
+    "grd_categories": 0,
+    "grd_items": 0,
+    "grd_grades": 0,
+    "file_blob": 1,
+    "file_entry": 1
+  },
+  "hashes": [
+    "ebeb6a4bdd427f7a92007d070f998bc66ad1574c88af074b20c95a22f9ccae32"
+  ]
+}

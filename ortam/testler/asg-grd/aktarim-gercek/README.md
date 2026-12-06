@@ -1,0 +1,65 @@
+# ASG / GRD / FILE gerçek altyapı adaptörü — 06.12.2026
+
+Seray'ın ortak `IMigrationStep`, `MigrationContext`, `MigrationRunner`, `NpgsqlIdMap` ve rapor sözleşmeleri kullanıldı; alternatif yürütücü kurulmadı. [40 eşlemenin köprüsü](mapping-bridge.json) ve [özgün 19 tasarım fixture'ı](../aktarim-hazirlik/fixtures.json) ayrı tutulur. Özgün beklenen değerler ve 13 karar onaylanmış gibi değiştirilmedi.
+
+**Sonuç:** 52 entegrasyon ve 8 ortak yürütücü birim testi geçti, 0 başarısız / 0 atlanan. [Test listesi ve kaynak hashleri](evidence/test-results.json), [hazırlık denetimi](evidence/preparation-current-validation.json). PostgreSQL 17, gerçek EF şemaları, ayrı kaynak/hedef veritabanları ve mevcut `LocalDiskFileStore` kullanıldı. Test ön koşulundaki AUTH/CRS varlıkları/eşlemeleri fixture verisidir; AUTH/CRS'nin gerçek Moodle importu yapılmış sayılmaz. Deterministik testler kontrollü scanner kullanır; ayrıca [gerçek ClamAV temiz dosya ve EICAR](evidence/real-clamav.json) uçtan uca doğrulandı. EICAR payload ve bağlantı sırları pakette bulunmaz.
+
+## 19 fixture'ın gerçek durumu
+
+| Fixture | Sonuç |
+| --- | --- |
+| F01/F02/F03/F04/F05/F06/F09/F10/F18 | Gerçek import, birebir metadata/sayı/hash mutabakatı ve ikinci koşuda 0 yeni satır doğrulandı. |
+| F07 | `-1` sentinel onaysız null yapılmadı; birim yazılmadan engellendi. Ayrı null/0/5 basamaklı pozitif puan testi geçti. |
+| F08 | Sıra ve lock/override zaman damgalarının hedefte karşılığı yok; özgün fixture engellendi. Ayrı temsil edilebilir görünürlük ve ham/final puan testi, yeniden hesaplamadan geçti. |
+| F11/F12 | Eksik/bozuk içerik reddedildi. Ayrıca aynı boyutta bozuk byte SHA-1 negatif kontrolü geçti. |
+| F13/F14/F15/F16/F17 | Eksik ilişki, çoklu deneme, grup, kapsam dışı alan ve nested yol kararları gerekçeli engel olarak kaldı; ürün satırı/dosya kabulü yok. |
+| F19 | Fiziksel yazımdan sonraki kontrollü hatada ürün DB işlemi geri alındı; yeni fiziksel dosya kaldırıldı. Sonraki koşu başarıyla tamamlandı. Eski hazırlık beklentisi değiştirilmedi; bu sonuç yalnız adaptörün yerel kesinti sözleşmesini doğrular. |
+
+Özgün 19'un 10'u destekli import/yeniden başlama yolunda, 9'u güvenli engel yolunda doğrulandı. Bu, 19 kayıpsız üretim aktarımı veya tam CLI kabulü değildir. Her vakanın [ayrı gerçek çıktısı](evidence/F01.json) `evidence/Fxx.json` altındadır.
+
+## Kimlik, metadata ve fiziksel bütünlük
+
+Ödev/teslim/not/dosya sayısal kimlikleri korunur; kullanıcı/ders/bölüm kimlikleri ortak ID map'ten çözülür ve gerçek hedef varlıkları kontrol edilir. Bölümün ders aidiyeti, grade category/item ilişkileri ve dosyanın kaynak bağlamı/sahibi doğrulanır. Bölüm sıra numarası kimlik sayılmaz. Bileşik anahtarlı `SubmissionRules` için yeni sahte sayısal ID üretilmez; iki bileşenin gerçek eşlemeleri ve kaynak flag kaydı snapshot'ta korunur. Sayısal PK'lerin sequence'ları ileri alınır. Var olan farklı hedef içerik veya tutarsız ID map yazılmadan engellenir; sabit snapshot tekrarında güncelleme/clamp/yuvarlama yapılmaz.
+
+Kaynak dosya SHA-1 + boyut kontrolünden geçer; hedef adres SHA-256'dır. Aynı içerik tek blob, farklı metadata ayrı entry olur. Root path/ad, MIME, sahip, kaynak/author/license, sıralama ve zamanlar korunur. Kaynak bytes ve hedef bytes tekrar hashlenir; antivirüs hatası temiz sayılmaz. Nested yol, dış referans ve bilinmeyen alan sessizce dönüştürülmez.
+
+Gönderilmiş teslimin zamanı `timemodified` veya bugünden üretilmez. Yalnız benzersiz `mod_assign/event/assessable_submitted` olayı, aynı object ID, kullanıcı, ders ve course-module context ile eşleşirse `SubmittedAt` alınır. Eksik/çift/yanlış kullanıcı olayları engellenir. [Üç olay testi](evidence/submission-event-single.json) gerçek SQL'den okuma ve hedef zamanı doğrular; bu tüm D05 belirsizliklerini kapatmaz.
+
+## Atomiklik, journal ve gerçek süreç kesintileri
+
+Kaynak okuması repeatable-read / read-only transaction içindedir. Hedef açıkça offline olmalıdır. Bu modülün ASG/GRD/FILE satırları tek Npgsql transaction'ında yazılır; Seray'ın ortak runner veya transaction mimarisi değiştirilmedi. Mevcut FILE protokolündeki SHA-256 ilk 8 byte big-endian danışma kilidi, fiziksel yazımdan DB commit'ine kadar tutulur.
+
+`migration_asg_batches` kaynak snapshot'ı, hash/size manifesti ve `staging/committed` durumunu kalıcı tutar. Kaynak snapshot özel hedef DB'dedir; public kanıta kişi/oturum verisi aktarılmaz. Desteklenmeyen kaynak davranışı preflight'ta engellenir. Hedef çakışması/sonraki hata için journal kalabilir; ürün kaydı başarı sayılmaz. Bilinen commit öncesi hata yeni blobu temizler. Belirsiz commit sonrasında dosya silinmez; journal ve korunmuş ID'ler yeniden koşuda uzlaştırılır.
+
+İki ayrı gerçek child process, `after-staging` ve `after-commit-before-map` noktalarında öldürüldü. İlkinde ürün satırı 0; ikincisinde committed satır vardı. İkisinde de içerik journal tarafından tanındı; tekrar koşu map/metadata'yı tamamladı ve duplicate üretmedi. [Stage kill](evidence/kill-after-staging.json), [commit sonrası kill](evidence/kill-after-commit-before-map.json). İstisna enjeksiyonu bu iki süreç öldürme testinin yerine sunulmadı.
+
+## Tam aktarımı engelleyen konular
+
+[Gerçek eski kopyanın salt okunur envanteri](evidence/legacy-inventory.json): 4 ödev, 14 teslim (9 submitted / 1 draft / 4 new); 9 gerçek teslim olayı. Hedefe karşılığı olmayan dolu alanlar tablolar bazında listelenir. Bunlar fixtures'ın tamamının gerçek Moodle kurulumu olduğu anlamına gelmez; kaynak fixture tabloları yalnız ilgili Moodle kolonlarını temsil eder.
+
+Main'de AUTH/CRS import adımları henüz CLI'ye kayıtlı değil. `auth.users`, `crs.courses` ve `crs.sections` eşlemelerinin gerçek üretimi/nihai bölüm sözleşmesi tamamlanmalı. Kayıt uzantısı `AddAsgGrdFileMigration` hazırdır; eksik öncüller varmış gibi CLI'ye sahte üretim adımı eklenmedi. Ortak CLI'nin boş adım listesiyle çıkması import kanıtı değildir. Dolayısıyla **#105 Draft / tam WBS-4 kabulü açık**; sebep insan incelemesi beklemek değildir.
+
+D01–D13'te temsil edilemeyen gerçek kayıtlar için model genişlemesi veya açık arşiv/kapsam kararı gerekir. Özellikle 4 `new` satırı, rich text/gömülü referans, kaynak ayarları, tarihçe/grup ve not flag zamanları kendiliğinden atılmaz. Bu çalışma bu kararları onaylamaz. Genel aktarım/cutover/geri dönüş ve tüm veri kümesinin mutabakatı tamamlandı diye WBS-7 kutuları kapatılmaz.
+
+## Yeniden üretim
+
+Docker ve .NET 10 SDK gerekir; CI'nin mevcut PostgreSQL/Testcontainers altyapısı kullanılır:
+
+```sh
+dotnet test tests/Moodle.IntegrationTests -c Release --filter 'FullyQualifiedName~AsgMigrationTests|FullyQualifiedName~CourseCompletionsMigrationTests|FullyQualifiedName~NpgsqlIdMapTests|FullyQualifiedName~FileCrossProcessTests|FullyQualifiedName~VirusScannerTests'
+dotnet test tests/Moodle.UnitTests -c Release --filter FullyQualifiedName~MigrationRunnerTests
+python3 -B ortam/testler/asg-grd/aktarim-hazirlik/verify.py --document-base-ref origin/main
+```
+
+Gerçek scanner testi için `CLAMAV_TEST_HOST` bir clamd göstermeli; tanımlı değilse gerçek scanner vakaları atlanır, başarı iddia edilmez. Son yerel koşuda değişken sağlandı; 0 skip. Docker Desktop'ta test hostu `TESTCONTAINERS_HOST_OVERRIDE=host.docker.internal` idi. Yeni kanıtlar için `ASG_MIGRATION_EVIDENCE_DIR` **ayrı** bir dizine verilmelidir. Tam TRX, ilk derleme/bağlantı hataları ve özel loglar ignored coverage alanında saklanır.
+
+Üretim adaptörü kaydı, gerçek öncüller yayımlandıktan sonra hedef NpgsqlDataSource, mevcut IFileStore ve gerçek IVirusScanner ile `services.AddAsgGrdFileMigration(new AsgMigrationOptions(sourceFiledir, OfflineTarget: true))` biçimindedir. Aktif uygulama/cleanup durdurulmalı; kaynak filedir değişmez kopya, hedef ayrı/seed kapalı olmalıdır. Yerel veriyle importun tamamlandığı bu paket tarafından varsayılmaz. SHA-256 envanteri [manifest.json](manifest.json) içindedir.
+
+## YZ kaydı
+
+**Model/sürüm:** Codex, GPT-6 tabanlı; kesin alt sürüm görünür değil.
+**Adımlar ve bağlam:** kullanıcının tamamlama/merge talimatı; Seray'ın main sözleşmeleri; 40 eşleme, 13 karar, 19 fixture; gerçek şemalar ve FILE kilit/store/scanner kodu.
+**Yapılan iş:** ortak step adaptörü, fail-closed eşleme, source-event zamanı, journal, PostgreSQL/store/scanner ve süreç kesintisi testleri, gerçek envanter ve kayıtlar.
+**Düzeltmeler:** Npgsql bağlantı bilgisinin testte yeniden kullanımı; nullable kaynak ID tipi; field/ID/score guards; rollback/map recovery ve scanner'ın açık uygulanması.
+**Efor:** insan ve aktif YZ süresi ölçülmedi; test/işlem süreleri aktif efor sayılmadı.
+**İnsan incelemesi:** yapılmış sayılmadı; kullanıcı yeniden onay beklenmemesini yetkilendirdi. Teknik/veri kaybı engelleri bu yetkiyle kapatılmadı.

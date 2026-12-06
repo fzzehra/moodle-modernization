@@ -322,6 +322,12 @@ Bu sınıflandırma kanıta dayalı bir yöntem önerisidir; başka eski sisteml
 
 **06.12 YZ güncellik kaydı:** Codex ile yeni main ve yalnız Ceren §4 süreç bağlantıları incelendi; eski kanıt sayıları korundu, iki güncellik paragrafı güncellendi. Diğer ekip bölümlerinin aynılığı, yerel bağlantılar ve diff kontrol edildi. Yeni test/gerçek import veya V kabulü yapılmadı. İnsan incelemesi bekliyor; insan/YZ aktif eforu ölçülmedi.
 
+### 4.6 ASG/GRD/FILE gerçek adaptör kanıtı — 06.12.2026
+
+[Ortak altyapı adaptörü](../ortam/testler/asg-grd/aktarim-gercek/README.md):52 entegrasyon ve8 runner birim geçti.19 özgün fixture'ın10'u destekli import/tekrar/devam,9'u yazılmadan engel yolunda doğrulandı. Gerçek store/ClamAV/EICAR, SHA-1/SHA-256, metadata/sayı mutabakatı ve iki gerçek süreç öldürme/devam kanıtı vardır. İlk fixture beklentileri değiştirilmedi.
+
+Tam AUTH/CRS import ve bölüm sözleşmesi, kaynakta temsil edilemeyen alanlar ve D01–D13 kararları açık. V01 kısmi, V02–V08 bütün veri kümesi/gerçek geçiş için kapatılmadı; yerel rollback genel cutover kabulü değildir. Kullanıcı tekrar insan incelemesi beklenmemesini yetkilendirdi; teknik/veri kaybı engelleri bununla çözülmüş gösterilmedi. Aktif YZ/insan eforu ölçülmedi.
+
 ## 5. Nihai proje raporu (Fatma Zehra)
 
 Nihai rapor ayrı bir dosyada hazırlanır; diğer parçalar bitince tamamlanır. Bu bölüm o zaman bağlantıyla güncellenir.

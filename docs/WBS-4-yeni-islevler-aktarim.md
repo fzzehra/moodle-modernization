@@ -281,7 +281,7 @@ _Doldurulacak._
 
 ## 5. Veri aktarımı 2 (Aslı Ceren)
 
-Ödevler, öğrenciye özel teslim kuralları, bireysel teslimler, ödev puanları, not defteri ve bu teslimlerin yerel dosyaları için **bağımsız aktarım hazırlığı**. Ürün aktarım kodu yazılmadı; kaynak/hedef veritabanına bağlanılmadı ve gerçek import çalıştırılmadı. WBS-4 aktarım kabulü açık; WBS-7 V kontrol maddeleri tamamlanmış sayılmaz.
+06.12.2026: önceki bağımsız hazırlık Seray'ın yayımlanan ortak altyapısına bağlandı. ASG/GRD/FILE adaptörü ve gerçek PostgreSQL/store/scanner testleri hazır. **Tam Moodle/CLI aktarımı ve WBS-4 kabulü açık**; destekli fixture altkümesi bütün veri kümesinin kabulü sayılmaz. [Gerçek yöntem ve kanıt](../ortam/testler/asg-grd/aktarim-gercek/README.md).
 
 ### 5.1 Kapsam ve gereksinimler
 
@@ -289,7 +289,7 @@ ASG-FR-01/02, ASG-BR-01/02; GRD-FR-01–04 ve GRD-BR-01; FILE-BR-01/02/03/06 ile
 
 **Taban ve kanıt:** başlangıç `origin/main=d2428d0bf5f787659a733885157b7ee0d227736e`; son bilinen taban `122643f` sonrasındaki #68 SonarCloud değişiklikleri incelendi. Hazırlık sırasında #101 K16/K18 belgeleri geldi ve dal `61c3bb0` main sürümüne fast-forward edildi; aktarım şeması değişmedi. Son fetch sırasında #99 ASG izole karşılaştırmaları `main=4dcc3d916410a74d6385b381f00dcc50adea6c4a` sürümüne alındı; dal bu tabana ilerletildi, ürün şema hash'leri değişmedi ve kontroller tekrarlandı. Yerel Moodle kaynağı `cfe123f26fc7071981fe949cb16cd5a08a8234f1`. Alan envanteri ve incelenen dosyaların SHA-256 değerleri [şema kanıtında](../ortam/testler/asg-grd/aktarim-hazirlik/schema-evidence.json) bulunur. Bunlar canlı veritabanı keşfi veya import kanıtı değildir.
 
-**Ortak altyapı durumu:** yayımlanmış Seray dalları ve `origin/main` üzerinde IMigrationStep/alternatif veri okuyan runner, Moodle kaynak bağlantısı, kullanıcı/rol/kategori/ders/kayıt import adımları, kalıcı ID eşlemesi ve aktarım checkpoint/hata raporu bulunamadı. Gerçek `SeedRunner` yalnız sıralı `ISeedContributor` çağırıp sentetik `SeedDataset` yükler; EF migration dosyaları şema değişikliğidir, Moodle veri aktarımı değildir. `CompletionSource.MoodleImport` bir enum etiketidir. Bu sınırlar ve ekip farkları [hazırlık notunda](../ortam/testler/asg-grd/aktarim-hazirlik/README.md) kayıtlıdır. Özel/yayımlanmamış ekip çalışmaları hakkında hazır/yok iddiası kurulmaz.
+**Ortak altyapı durumu — 06.12.2026:** Seray'ın #115 IMigrationStep/MigrationContext/Runner/NpgsqlIdMap ve rapor sözleşmeleri kullanıldı; ortak yürütücü değiştirilmedi. AUTH/CRS gerçek import adımları henüz CLI'ye kayıtlı değil; crs.sections map üretimi/nihai bölüm sözleşmesi gerekiyor. AddAsgGrdFileMigration uzantısı hazır; öncüller varmış gibi sahte üretim adımı eklenmedi. Önceki “altyapı yok” tespiti ilk hazırlığın tarihsel durumudur.
 
 ### 5.2 Tasarım: kaynak–hedef eşlemeleri
 
@@ -297,7 +297,7 @@ Aşağıdaki tabloların makine tarafından kontrol edilen karşılığı [mappi
 
 Kaynak kanıt anahtarları, yukarıda sabitlenen Moodle commit'inin `public/` köküne göredir: **S1** `lib/db/install.xml`; **S2** `mod/assign/db/install.xml` ve `mod/assign/locallib.php`; **S3** `mod/assign/submission/onlinetext/db/install.xml`; **S4** `mod/assign/submission/file/db/install.xml` ve `locallib.php`; **S5** `lib/grade/constants.php`; **S6** `lib/grade/grade_grade.php` ve `grade_item.php`; **S7** `lib/filestorage/file_system_filedir.php`. Dağıtım tablo öneki sabit varsayılmaz.
 
-Hedef kanıt: **T1** [ASG modelleri](../src/Moodle.Domain/Assignments/Assignment.cs), [teslim](../src/Moodle.Domain/Assignments/Submission.cs), [kural](../src/Moodle.Domain/Assignments/SubmissionRule.cs), [EF kısıtları](../src/Moodle.Infrastructure/Persistence/MoodleDbContext.cs) ve aynı klasördeki migration'lar; **T2** [GRD modelleri](../src/Moodle.Domain/Grading/GradingEntities.cs), [EF konfigürasyonu](../src/Moodle.Infrastructure/Grading/GrdDbContext.cs) ve `Grading/Migrations`; **T3** [FILE modelleri](../src/Moodle.Domain/Files/FileEntities.cs), [EF konfigürasyonu](../src/Moodle.Infrastructure/Files/FilesDbContext.cs), `Files/Migrations`, `AssignmentFilePolicy` ve `LocalDiskFileStore` (kesin dosya yolları şema kanıtında). Migration'lar ve EF tablo adları birlikte incelendi; gerçek DB introspection yapılmadı.
+Hedef kanıt: **T1** [ASG modelleri](../src/Moodle.Domain/Assignments/Assignment.cs), [teslim](../src/Moodle.Domain/Assignments/Submission.cs), [kural](../src/Moodle.Domain/Assignments/SubmissionRule.cs), [EF kısıtları](../src/Moodle.Infrastructure/Persistence/MoodleDbContext.cs) ve aynı klasördeki migration'lar; **T2** [GRD modelleri](../src/Moodle.Domain/Grading/GradingEntities.cs), [EF konfigürasyonu](../src/Moodle.Infrastructure/Grading/GrdDbContext.cs) ve `Grading/Migrations`; **T3** [FILE modelleri](../src/Moodle.Domain/Files/FileEntities.cs), [EF konfigürasyonu](../src/Moodle.Infrastructure/Files/FilesDbContext.cs), `Files/Migrations`, `AssignmentFilePolicy` ve `LocalDiskFileStore` (kesin dosya yolları şema kanıtında). Migration'lar ve EF tablo adları birlikte incelendi; ilk şema kanıtı gerçek DB testi değildir; güncel gerçek EF/DB testleri §5.7’dedir.
 
 #### A. Ödevler
 
@@ -431,6 +431,8 @@ Aşağıdaki tercihler **ekipçe onaylanmadı**. Önerilen engelleme davranış�
 
 ### 5.5 YZ kaydı
 
+Aşağıdaki ilk hazırlık kaydı tarihseldir. Güncel uygulama/gerçek test kaydı [adaptör rehberindedir](../ortam/testler/asg-grd/aktarim-gercek/README.md#yz-kaydı). Kullanıcı yeniden insan incelemesi/onay beklenmemesini yetkilendirdi; aktif efor ölçülmedi.
+
 **Model ve sürüm:** Codex oturumu (GPT-6 tabanlı; kesin alt sürüm bilgisi görünür değil).
 **Kullanılan adımlar:** kaynak kodu/şema okuma, alan eşleme ve kayıp analizi, sentetik test tasarımı, fixture ve yerel doğrulama betiği hazırlama, dokümantasyon.
 **Verilen bağlam:** kullanıcının onayladığı WBS-4 bağımsız hazırlık kapsamı; WBS-4 §0/§5; yerel Moodle XML/PHP; hedef ASG/GRD/FILE modelleri, EF ve migration'lar; yayımlanmış ekip dalları ve PR durumları.
@@ -443,7 +445,20 @@ Aşağıdaki tercihler **ekipçe onaylanmadı**. Önerilen engelleme davranış�
 
 ### 5.6 Sınırlılıklar ve gerçek uygulama ön koşulları
 
-Ortak aktarım altyapısı, bağlantı ve ID/bölüm/transaction/checkpoint/rapor sözleşmesi; gerçek veri altkümesini etkileyen D01–D13 ekip kararları; salt okunur tutarlı kaynak snapshot ve tam dosya deposu; boş/seed kapalı izole hedef; gerçek referans ve desteklenmeyen veri envanteri; FILE servis güvenlik/lock/staging koşulları; insan incelemesi bekleniyor. Bu hazırlık gerçek aktarımın veya WBS-4 görevinin tamamlandığını göstermez. WBS-5/6 ham kanıtları, eski stash ve yedekler değiştirilmedi. Diğer ekip üyelerinin §1–4 ve §6–7 bölümleri korunur.
+Teknik engeller: AUTH/CRS gerçek import kayıtları ve bölüm eşlemesi; kaynakta karşılığı olmayan dolu alanlar; D01–D13'ün temsil edilemeyen veri türlerine ilişkin kararları. Eski izole kopyada 4 ödev, 14 teslim (9 submitted, 1 draft, 4 new) ve 9 gerçek teslim olayı bulundu. SubmittedAt yalnız benzersiz olayın kimlik/ders/bağlam eşleşmesinden alınır; timemodified veya now kullanılmaz. Belirsiz olay, new/boş satırlar, rich text, tarihçe/grup, ayarlar ve flag zamanları onaysız sadeleştirilmez. #105 bu nedenle Draft; engel insan incelemesi beklemek değildir. Genel aktarım/cutover kabulü açık.
+
+### 5.7 Gerçek adaptör ve doğrulama — 06.12.2026
+
+| Kapsam | Gerçek sonuç | Sınır |
+| --- | --- | --- |
+| Ortak asg.grd_file step | 40 eşleme/13 karar/19 özgün fixture korunarak runner/map/store'a bağlandı | AUTH/CRS fixture eşlemeleri gerçek upstream import değildir |
+| Test | 52 entegrasyon +8 runner birim geçti,0 hata/0 skip | Kontrol scanner'ı ve ayrı gerçek ClamAV/EICAR kanıtı açıkça ayrıldı |
+| 19 fixture | 10 destekli import/tekrar/devam;9 gerekçeli engel | F07/F08 kayıplı dönüşümleri yeşile çevrilmedi |
+| Bütünlük | Metadata/sayı/FK, kaynak SHA-1+size / hedef SHA-256, dedup, tekrar koşuda0 yeni satır | Temsil edilemeyen gerçek kaynak kayıtları kabul edilmedi |
+| Kesinti | Kontrollü rollback ve iki gerçek child-process kill/resume geçti | Yerel staging/journal kanıtı genel cutover/geri dönüş değildir |
+| İlk hazırlık |788 statik kontrol geçti | Gerçek import testi sayısı değildir |
+
+[Gerçek test sonuçları ve kaynak hashleri](../ortam/testler/asg-grd/aktarim-gercek/evidence/test-results.json), [eski veri envanteri](../ortam/testler/asg-grd/aktarim-gercek/evidence/legacy-inventory.json), [tam protokol/yeniden üretim/YZ kaydı](../ortam/testler/asg-grd/aktarim-gercek/README.md). İlk başarısız derleme/bağlantı/null-ID koşuları özel loglarda korundu. Aktif YZ/insan eforu ölçülmedi. WBS-5/6 özgün kanıtları, stash ve yedekler değiştirilmedi; diğer ekip §0–4/§6–7 alanları korunur.
 
 ## 6. Dosya geri alma (Seray)
 

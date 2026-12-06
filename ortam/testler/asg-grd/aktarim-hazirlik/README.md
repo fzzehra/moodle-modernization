@@ -78,3 +78,7 @@ python3 -B ortam/testler/asg-grd/aktarim-hazirlik/verify.py \
 
 
 Son commit öncesi fetch sırasında #102 main'e merge edildi (`45955b2`). Gerçek diff üretim şemasını değiştirmedi; WBS-4 dalı fast-forward edildi. Son taban doğrulaması ayrı [validation-prepr-45955b2.json](validation-prepr-45955b2.json) dosyasında; önceki 774 ve 781 kontrol raporları korunur. T-GRD-03 notsuz ödev/kalem bulgusu açık; D07/D09 planında izlenir. #102'nin yayımladığı test kanıtları gerçek import doğrulaması değildir.
+
+## 06.12.2026 altyapı bağlantısı
+
+Bu dizin tarihsel hazırlığı korur. Gerçek IMigrationStep adaptörü, çalıştırılmış PostgreSQL/store/scanner ve kesinti kanıtları [ayrı pakettedir](../aktarim-gercek/README.md). Buradaki executed_import=false ilk tasarımın durumudur; yeni sonuçlar eski fixture üzerine yazılmadı. Tam CLI/13 kararın kabulü açık. verify.py --document-base-ref origin/main yalnız ortak belge sahiplik kıyasını günceller; şema/source hash snapshot’ları değişmez.

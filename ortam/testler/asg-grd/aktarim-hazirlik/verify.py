@@ -13,6 +13,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--moodle-root', type=Path, help='Optional pinned Moodle public/ checkout')
     parser.add_argument('--output', type=Path, help='Optional JSON validation report')
+    parser.add_argument('--document-base-ref', help='Current shared-document baseline; schema snapshots remain pinned')
     args = parser.parse_args()
     folder = Path(__file__).resolve().parent
     repo = folder.parents[3]
@@ -135,7 +136,7 @@ def main():
     check('negative fixture flattening collision is real', paths[0]['filename'] == paths[1]['filename'] and paths[0]['filepath'] != paths[1]['filepath'])
     # Ensure only the owner's section changed in the common WBS document.
     doc = repo / 'docs/WBS-4-yeni-islevler-aktarim.md'
-    baseline = subprocess.check_output(['git', 'show', schema['target_commit'] + ':docs/WBS-4-yeni-islevler-aktarim.md'], cwd=repo, text=True)
+    baseline = subprocess.check_output(['git', 'show', (args.document_base_ref or schema['target_commit']) + ':docs/WBS-4-yeni-islevler-aktarim.md'], cwd=repo, text=True)
     remove_section = lambda t: re.sub(r'(?ms)^## 5\. Veri aktarımı 2 \(Aslı Ceren\).*?(?=^## 6\.)', '<CEREN_SECTION>\n', t)
     current = doc.read_text(encoding='utf-8')
     check('common WBS4 other sections byte-equivalent text', remove_section(baseline) == remove_section(current))

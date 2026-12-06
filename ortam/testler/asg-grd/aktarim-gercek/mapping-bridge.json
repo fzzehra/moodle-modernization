@@ -1,0 +1,692 @@
+{
+  "count": 40,
+  "shared_step": "asg.grd_file",
+  "shared_interface": "Moodle.Application.DataMigration.IMigrationStep",
+  "runner_dependencies": [
+    "auth.users",
+    "crs.courses"
+  ],
+  "additional_required_map": "crs.sections",
+  "rows": [
+    {
+      "mapping": 1,
+      "source_table": "assign",
+      "source_fields": [
+        "id",
+        "course"
+      ],
+      "target_table": "Assignments",
+      "target_fields": [
+        "Id",
+        "CourseId"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "—",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 2,
+      "source_table": "course_modules",
+      "source_fields": [
+        "module",
+        "instance",
+        "course",
+        "section"
+      ],
+      "target_table": "Assignments",
+      "target_fields": [
+        "SectionId"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D06",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 3,
+      "source_table": "course_sections",
+      "source_fields": [
+        "id",
+        "course",
+        "section"
+      ],
+      "target_table": "Assignments",
+      "target_fields": [
+        "SectionId"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D06",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 4,
+      "source_table": "assign",
+      "source_fields": [
+        "name",
+        "intro",
+        "introformat"
+      ],
+      "target_table": "Assignments",
+      "target_fields": [
+        "Title",
+        "Instructions"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D04",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 5,
+      "source_table": "assign",
+      "source_fields": [
+        "allowsubmissionsfromdate",
+        "duedate",
+        "cutoffdate"
+      ],
+      "target_table": "Assignments",
+      "target_fields": [
+        "OpensAt",
+        "DueAt",
+        "CutoffAt"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "—",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 6,
+      "source_table": "assign",
+      "source_fields": [
+        "submissiondrafts"
+      ],
+      "target_table": "Assignments",
+      "target_fields": [
+        "RequiresConfirmation"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D09",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 7,
+      "source_table": "assign_plugin_config",
+      "source_fields": [
+        "assignment",
+        "plugin",
+        "subtype",
+        "name",
+        "value"
+      ],
+      "target_table": "Assignments",
+      "target_fields": [
+        "EnabledSubmissionTypes"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D09",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 8,
+      "source_table": "assign_user_flags",
+      "source_fields": [
+        "assignment",
+        "userid"
+      ],
+      "target_table": "SubmissionRules",
+      "target_fields": [
+        "AssignmentId",
+        "LearnerId"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D06",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 9,
+      "source_table": "assign_user_flags",
+      "source_fields": [
+        "locked",
+        "extensionduedate"
+      ],
+      "target_table": "SubmissionRules",
+      "target_fields": [
+        "Locked",
+        "ExtendedUntil"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D09",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 10,
+      "source_table": "assign_submission",
+      "source_fields": [
+        "id",
+        "assignment",
+        "userid"
+      ],
+      "target_table": "Submissions",
+      "target_fields": [
+        "Id",
+        "AssignmentId",
+        "LearnerId"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D02,D06",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 11,
+      "source_table": "assign_submission",
+      "source_fields": [
+        "attemptnumber",
+        "latest",
+        "groupid"
+      ],
+      "target_table": "Submissions",
+      "target_fields": [
+        "Attempt"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D01,D02",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 12,
+      "source_table": "assign_submission",
+      "source_fields": [
+        "status"
+      ],
+      "target_table": "Submissions",
+      "target_fields": [
+        "Status",
+        "SubmittedAt"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D03,D05",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 13,
+      "source_table": "assign_submission",
+      "source_fields": [
+        "timecreated",
+        "timemodified",
+        "timestarted"
+      ],
+      "target_table": "Submissions",
+      "target_fields": [
+        "UpdatedAt"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D05",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 14,
+      "source_table": "assignsubmission_onlinetext",
+      "source_fields": [
+        "assignment",
+        "submission",
+        "onlinetext",
+        "onlineformat"
+      ],
+      "target_table": "Submissions",
+      "target_fields": [
+        "Text"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D04",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 15,
+      "source_table": "assignsubmission_file",
+      "source_fields": [
+        "assignment",
+        "submission",
+        "numfiles"
+      ],
+      "target_table": "Submissions",
+      "target_fields": [
+        "FileCount"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D12",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 16,
+      "source_table": "assign_grades",
+      "source_fields": [
+        "id",
+        "assignment",
+        "userid",
+        "grader",
+        "attemptnumber"
+      ],
+      "target_table": "grd_assignment_grades",
+      "target_fields": [
+        "Id",
+        "AssignmentId",
+        "LearnerId",
+        "GraderId",
+        "Attempt"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D01,D06",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 17,
+      "source_table": "assign_grades",
+      "source_fields": [
+        "grade"
+      ],
+      "target_table": "grd_assignment_grades",
+      "target_fields": [
+        "Score"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D07",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 18,
+      "source_table": "assign_grades",
+      "source_fields": [
+        "timemodified",
+        "timecreated"
+      ],
+      "target_table": "grd_assignment_grades",
+      "target_fields": [
+        "GradedAt"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D05",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 19,
+      "source_table": "assign_grades",
+      "source_fields": [
+        "penalty"
+      ],
+      "target_table": "grd_assignment_grades",
+      "target_fields": [
+        "Feedback"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D09",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 20,
+      "source_table": "grade_categories",
+      "source_fields": [
+        "id",
+        "courseid",
+        "parent",
+        "fullname"
+      ],
+      "target_table": "grd_categories",
+      "target_fields": [
+        "Id",
+        "CourseId",
+        "ParentId",
+        "Name"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D06",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 21,
+      "source_table": "grade_categories",
+      "source_fields": [
+        "aggregation"
+      ],
+      "target_table": "grd_categories",
+      "target_fields": [
+        "Aggregation"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D07,D09",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 22,
+      "source_table": "grade_items",
+      "source_fields": [
+        "id",
+        "courseid",
+        "categoryid",
+        "itemtype",
+        "itemmodule",
+        "iteminstance",
+        "itemnumber"
+      ],
+      "target_table": "grd_items",
+      "target_fields": [
+        "Id",
+        "CourseId",
+        "CategoryId",
+        "AssignmentId",
+        "Type"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D06,D09",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 23,
+      "source_table": "grade_items",
+      "source_fields": [
+        "itemname",
+        "grademin",
+        "grademax",
+        "gradetype"
+      ],
+      "target_table": "grd_items",
+      "target_fields": [
+        "Name",
+        "MinScore",
+        "MaxScore"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D07",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 24,
+      "source_table": "grade_items",
+      "source_fields": [
+        "hidden",
+        "locked",
+        "locktime"
+      ],
+      "target_table": "grd_items",
+      "target_fields": [
+        "Hidden",
+        "HiddenUntil",
+        "Locked",
+        "LockAt"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D08",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 25,
+      "source_table": "grade_items",
+      "source_fields": [
+        "calculation",
+        "sortorder",
+        "aggregationcoef",
+        "aggregationcoef2",
+        "weightoverride"
+      ],
+      "target_table": "grd_items",
+      "target_fields": [],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D07,D09",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 26,
+      "source_table": "grade_grades",
+      "source_fields": [
+        "id",
+        "itemid",
+        "userid"
+      ],
+      "target_table": "grd_grades",
+      "target_fields": [
+        "Id",
+        "ItemId",
+        "LearnerId"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D06",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 27,
+      "source_table": "grade_grades",
+      "source_fields": [
+        "rawgrade",
+        "finalgrade"
+      ],
+      "target_table": "grd_grades",
+      "target_fields": [
+        "RawScore",
+        "FinalScore"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D07",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 28,
+      "source_table": "grade_grades",
+      "source_fields": [
+        "hidden",
+        "locked",
+        "locktime",
+        "overridden",
+        "timemodified"
+      ],
+      "target_table": "grd_grades",
+      "target_fields": [
+        "Hidden",
+        "HiddenUntil",
+        "Locked",
+        "LockAt",
+        "Overridden",
+        "UpdatedAt"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D08,D09",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 29,
+      "source_table": "files",
+      "source_fields": [
+        "contenthash",
+        "filesize"
+      ],
+      "target_table": "file_blob",
+      "target_fields": [
+        "ContentHash",
+        "SizeBytes",
+        "StorageKey"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D12",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 30,
+      "source_table": "files",
+      "source_fields": [
+        "contenthash"
+      ],
+      "target_table": "file_blob",
+      "target_fields": [
+        "ContentHash",
+        "StorageKey",
+        "OrphanedAt"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D12",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 31,
+      "source_table": "context",
+      "source_fields": [
+        "id",
+        "contextlevel",
+        "instanceid"
+      ],
+      "target_table": "file_entry",
+      "target_fields": [
+        "ContextId"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D06",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 32,
+      "source_table": "files",
+      "source_fields": [
+        "id",
+        "component",
+        "filearea",
+        "itemid"
+      ],
+      "target_table": "file_entry",
+      "target_fields": [
+        "Id",
+        "Component",
+        "Area",
+        "ItemId"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D13",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 33,
+      "source_table": "files",
+      "source_fields": [
+        "filepath",
+        "filename"
+      ],
+      "target_table": "file_entry",
+      "target_fields": [
+        "Path",
+        "Name"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D10",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 34,
+      "source_table": "files",
+      "source_fields": [
+        "userid",
+        "filesize",
+        "mimetype"
+      ],
+      "target_table": "file_entry",
+      "target_fields": [
+        "OwnerUserId",
+        "SizeBytes",
+        "MimeType"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D06",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 35,
+      "source_table": "files",
+      "source_fields": [
+        "timecreated",
+        "timemodified",
+        "source",
+        "author",
+        "license",
+        "sortorder",
+        "status"
+      ],
+      "target_table": "file_entry",
+      "target_fields": [
+        "CreatedAt",
+        "UpdatedAt",
+        "Source",
+        "Author",
+        "License",
+        "SortOrder",
+        "Status",
+        "DeletedAt"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D09",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 36,
+      "source_table": "files",
+      "source_fields": [
+        "referencefileid"
+      ],
+      "target_table": "file_entry",
+      "target_fields": [
+        "ReferenceId"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "D11",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 37,
+      "source_table": "assign",
+      "source_fields": [
+        "id"
+      ],
+      "target_table": "Assignments",
+      "target_fields": [
+        "Version"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "Ortak sözleşme",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 38,
+      "source_table": "assign_submission",
+      "source_fields": [
+        "id"
+      ],
+      "target_table": "Submissions",
+      "target_fields": [
+        "Version"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "Ortak sözleşme",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 39,
+      "source_table": "assign_grades",
+      "source_fields": [
+        "id"
+      ],
+      "target_table": "grd_assignment_grades",
+      "target_fields": [
+        "Version"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "Ortak sözleşme",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    },
+    {
+      "mapping": 40,
+      "source_table": "grade_grades",
+      "source_fields": [
+        "id"
+      ],
+      "target_table": "grd_grades",
+      "target_fields": [
+        "Version"
+      ],
+      "adapter": "AsgMigrationProjection.cs",
+      "decision": "Ortak sözleşme",
+      "mode": "fail_closed_for_unsupported_values; representable_subset_preserved; no decision auto-approved"
+    }
+  ]
+}

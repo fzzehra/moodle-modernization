@@ -1,0 +1,67 @@
+"""Static verification of executed migration evidence; sends no load and imports no data."""
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parents[3]
+def load(name):return json.loads((HERE/name).read_text())
+def git(*args):return subprocess.check_output(['git',*args],cwd=ROOT)
+tests=load('evidence/test-results.json')
+for report,expected in [('migration.trx',52),('migration-unit.trx',8)]:
+    counts=tests['tests'][report]['counts']
+    assert int(counts['total'])==int(counts['passed'])==expected
+    assert int(counts['failed'])==int(counts['notExecuted'])==0
+for path,digest in tests['source_hashes'].items():
+    assert hashlib.sha256((ROOT/path).read_bytes()).hexdigest()==digest,path
+assert len(load('mapping-bridge.json')['rows'])==40
+for number in range(1,20):
+    case=load(f'evidence/F{number:02}.json')
+    if number in [7,8,11,12,13,14,15,16,17]:
+        assert case['outcome']=='blocked_without_product_writes'
+        assert all(n==0 for n in case['counts'].values())
+    else:
+        assert case['first']['Success'] and case['second']['Success']
+        step=next(s for s in case['second']['Steps'] if s['Name']=='asg.grd_file')
+        assert step['Result']['Inserted']==step['Result']['Updated']==0
+for name in ['after-staging','after-commit-before-map']:
+    case=load('evidence/kill-'+name+'.json')
+    assert case['child_exit']!=0 and case['journal_identified_all_content'] and case['resumed']['Success']
+scanner=load('evidence/real-clamav.json')
+assert scanner['clean_import_passed'] and scanner['eicar_denied_before_store'] and scanner['product_rows_after_eicar']==0
+
+for name,start,end in [('WBS-4-yeni-islevler-aktarim.md','## 5. Veri aktarımı 2','## 6. Dosya geri alma'),('WBS-7-surec-modeli.md','## 4. Karar ve kontrol listeleri','## 5. Nihai proje raporu')]:
+    path='docs/'+name;before=git('show','origin/main:'+path).decode();now=(ROOT/path).read_text()
+    assert before[:before.index(start)]==now[:now.index(start)],name
+    assert before[before.index(end):]==now[now.index(end):],name
+preserved=[]
+old=ROOT/'ortam/testler/asg-grd/aktarim-hazirlik'
+for path in [old/'fixtures.json',old/'mappings.json',old/'manifest.json',*old.glob('filedir/**/*')]:
+    if not path.is_file():continue
+    relative=str(path.relative_to(ROOT));assert path.read_bytes()==git('show','feccfac:'+relative),relative
+    preserved.append(relative)
+
+files=[];findings=[];links=0
+patterns=[rb'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----',rb'\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})\b',rb'\b(?:AKIA|ASIA)[A-Z0-9]{16}\b',rb'\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b',rb'(?i)(?:MoodleSession|\.AspNetCore\.Identity\.Application)=[A-Za-z0-9%_.-]{20,}']
+owned=[*HERE.rglob('*'),*old.glob('*.md'),old/'verify.py',ROOT/'docs/WBS-4-yeni-islevler-aktarim.md',ROOT/'docs/WBS-7-surec-modeli.md',ROOT/'docs/izlenebilirlik.md',*ROOT.glob('src/Moodle.Infrastructure/Migration/Asg/*.cs'),ROOT/'tests/Moodle.IntegrationTests/AsgMigrationTests.cs',ROOT/'tests/Moodle.MigrationProbe/Program.cs']
+for path in owned:
+    if not path.is_file() or path.name in ['manifest.json','delivery-validation.json']:continue
+    data=path.read_bytes();relative=str(path.relative_to(ROOT))
+    for pattern in patterns:
+        if re.search(pattern,data):findings.append(relative)
+    if path.is_relative_to(HERE):files.append({'path':str(path.relative_to(HERE)),'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
+    if path.suffix=='.md':
+        for target in re.findall(r'\]\(([^)]+)\)',data.decode()):
+            if '://' in target or target.startswith('#'):continue
+            dest=target.split('#')[0]
+            if not dest:continue
+            links+=1
+            expected=(HERE/'manifest.json').resolve()
+            assert (path.parent/dest).exists() or (path.parent/dest).resolve()==expected,(relative,target)
+assert not findings,findings
+(HERE/'manifest.json').write_text(json.dumps({'files':files,'scope':'Runtime package excluding this manifest and delivery-validation.json; source code hashes are in test-results.json'},indent=2)+'\n')
+result={'integration_passed':52,'runner_unit_passed':8,'skipped':0,'original_fixture_files_unchanged':preserved,'mapping_rows':40,'fixture_cases':19,'source_hashes_match':True,'two_process_kill_recoveries':True,'other_owner_sections':'byte-identical outside WBS4 section5 and WBS7 section4','markdown_paths_checked':links,'secret_pattern_findings':findings,'full_legacy_acceptance':'open; real upstream import and data representation decisions required','limitations':'Pattern scan is not a guarantee against all unknown secret formats; test times are not active AI effort.'}
+(HERE/'delivery-validation.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+print(json.dumps(result,ensure_ascii=False,indent=2))

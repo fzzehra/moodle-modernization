@@ -1,0 +1,69 @@
+{
+  "counts": {
+    "old": [
+      {
+        "users": 15,
+        "courses": 3,
+        "assignments": 4,
+        "content_submissions": 10,
+        "numeric_grades": 5
+      }
+    ],
+    "new": [
+      {
+        "users": 15,
+        "courses": 3,
+        "assignments": 4,
+        "content_submissions": 10,
+        "numeric_grades": 5
+      }
+    ]
+  },
+  "new_file_blobs": [
+    {
+      "hash": "d40cca41df7f532feb8dc381b6e1749a11b0a7432e61bcccd977b2299b882a56",
+      "storage_key": "d4/0c/d40cca41df7f532feb8dc381b6e1749a11b0a7432e61bcccd977b2299b882a56",
+      "size": 609
+    },
+    {
+      "hash": "e50cd2ea5b2a2d21c9a634a3a419125ca15b892a591670ae42fe1fbe7a3cf03a",
+      "storage_key": "e5/0c/e50cd2ea5b2a2d21c9a634a3a419125ca15b892a591670ae42fe1fbe7a3cf03a",
+      "size": 234428
+    }
+  ],
+  "new_active_file_entries": [
+    {
+      "component": "course",
+      "area": "files",
+      "entries": 1
+    },
+    {
+      "component": "user",
+      "area": "private",
+      "entries": 1
+    }
+  ],
+  "old_file_area_inventory": [
+    {
+      "component": "assignfeedback_editpdf",
+      "filearea": "stamps",
+      "entries": 4
+    },
+    {
+      "component": "mod_resource",
+      "filearea": "content",
+      "entries": 1
+    },
+    {
+      "component": "user",
+      "filearea": "draft",
+      "entries": 1
+    }
+  ],
+  "source_db_preserved": "wbs6-new-db-9b99f11-preserved",
+  "new_db_volume": "ceren-wbs6-current-new-db",
+  "actual_import": false,
+  "file_reads_verified_sha256": true,
+  "clamav_ping": "PONG",
+  "file_equivalence_note": "Four read scenarios do not download blobs; file-area differences are inventoried, not equated."
+}

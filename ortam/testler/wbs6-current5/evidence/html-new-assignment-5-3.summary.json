@@ -1,0 +1,191 @@
+{
+  "root_group": {
+    "checks": [],
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": []
+  },
+  "options": {
+    "noColor": false,
+    "summaryTrendStats": [
+      "avg",
+      "med",
+      "p(95)"
+    ],
+    "summaryTimeUnit": ""
+  },
+  "state": {
+    "isStdErrTTY": false,
+    "testRunDurationMs": 15861.576926,
+    "isStdOutTTY": false
+  },
+  "metrics": {
+    "http_req_duration": {
+      "values": {
+        "med": 18.3153225,
+        "p(95)": 57.40264074999989,
+        "avg": 22.276916366666672
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_req_blocked": {
+      "contains": "time",
+      "values": {
+        "p(95)": 0.14125694999999983,
+        "avg": 0.0379951888888889,
+        "med": 0.0075084999999999995
+      },
+      "type": "trend"
+    },
+    "page_failure_rate": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 75
+      }
+    },
+    "iteration_duration": {
+      "values": {
+        "avg": 1020.6145491466667,
+        "med": 1019.569572,
+        "p(95)": 1036.7153173000002
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_req_sending": {
+      "contains": "time",
+      "values": {
+        "avg": 0.0352796111111111,
+        "med": 0.0237385,
+        "p(95)": 0.09008084999999999
+      },
+      "type": "trend"
+    },
+    "page_response_ms": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 19.614527506666665,
+        "med": 18.693942,
+        "p(95)": 35.6283695
+      }
+    },
+    "vus_max": {
+      "values": {
+        "value": 5,
+        "min": 5,
+        "max": 5
+      },
+      "type": "gauge",
+      "contains": "default"
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 90,
+        "rate": 5.674089053054598
+      }
+    },
+    "vus": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 5,
+        "min": 5,
+        "max": 5
+      }
+    },
+    "http_req_duration{expected_response:true}": {
+      "values": {
+        "avg": 22.276916366666672,
+        "med": 18.3153225,
+        "p(95)": 57.40264074999989
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_req_waiting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 18.159446,
+        "p(95)": 57.1934883999999,
+        "avg": 22.132266166666668
+      }
+    },
+    "http_req_failed": {
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 90
+      },
+      "type": "rate"
+    },
+    "http_req_tls_handshaking": {
+      "values": {
+        "med": 0,
+        "p(95)": 0,
+        "avg": 0
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 75,
+        "rate": 4.728407544212165
+      }
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 87360,
+        "rate": 5507.64910749833
+      }
+    },
+    "http_req_connecting": {
+      "values": {
+        "avg": 0.0162499,
+        "med": 0,
+        "p(95)": 0.11044559999999981
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "page_requests": {
+      "values": {
+        "count": 75,
+        "rate": 4.728407544212165
+      },
+      "type": "counter",
+      "contains": "default"
+    },
+    "http_req_receiving": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.10937058888888883,
+        "med": 0.08913399999999999,
+        "p(95)": 0.25412639999999986
+      }
+    },
+    "data_received": {
+      "values": {
+        "count": 254297,
+        "rate": 16032.264710273612
+      },
+      "type": "counter",
+      "contains": "data"
+    }
+  }
+}

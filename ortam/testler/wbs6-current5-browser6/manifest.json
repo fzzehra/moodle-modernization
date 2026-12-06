@@ -1,0 +1,1556 @@
+{
+  "scope": "wbs6-current5-browser6",
+  "application_commit": "12096949a23b07edc14f6a33c6c7f69a28ad816c",
+  "excludes": [
+    "manifest.json",
+    "delivery-validation.json"
+  ],
+  "excluded_local_only": "coverage private logs/.env/DB/dataroot/socket/cache; not deleted",
+  "count": 257,
+  "bytes": 751543,
+  "max_file_bytes": 117703,
+  "files": [
+    {
+      "path": "PROTOKOL.md",
+      "bytes": 1912,
+      "sha256": "d8e55207e4a27a3e8b1b03a999ff34a4c055e59bdd075aa6998eab602a44f1c2",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1860,
+      "sha256": "051c53b700c2c5f3a68d2a7deb2483f5b366809abc45dac1d73b81478aa03c1d",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "browser.cjs",
+      "bytes": 5903,
+      "sha256": "6b3881a2d61fce01e06f5836b977267a0e4f1bd9a9eee22f14ea8e359f1488ae",
+      "role": "reproduction-script"
+    },
+    {
+      "path": "capacity.py",
+      "bytes": 4758,
+      "sha256": "47afba681d17a88288336ed3717f3ad607b31e288a24f4f7a024e4e73d4ac4de",
+      "role": "reproduction-script"
+    },
+    {
+      "path": "evidence/TABLES.md",
+      "bytes": 4738,
+      "sha256": "ffc1665dfc8a469507bb660c7f18f16e439e8c2ff26fe8cbdfccb614e61596ad",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-1.execution.json",
+      "bytes": 114,
+      "sha256": "d41e2d83a2f086ecf5585eb042daaa0bbf3b45876d636684452d3f8c3a1eda0a",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-1.generator.jsonl",
+      "bytes": 2145,
+      "sha256": "d8751475989e346e8f4f036a347f21a34af3de91878a394f8308ca900d32cbec",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-1.points.jsonl",
+      "bytes": 7204,
+      "sha256": "ec3044f2a0312fcae52cd45653a07a91321fae19f0e121d0fde99f30fc22d230",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-1.stats.jsonl",
+      "bytes": 3063,
+      "sha256": "1489d4f9426431078d0682c014ef58eb7b96cb449f2cc7be4c78738894f719b8",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-1.summary.json",
+      "bytes": 372,
+      "sha256": "c28a48a02c0e823f6e1c560d4c717b7c17f83e0b430da6ba3eb65e61998f2331",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-2.execution.json",
+      "bytes": 114,
+      "sha256": "8268ab563cc048f62e5952797a3f6f74c8cce4486f1afe452738afd461c6ca94",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-2.generator.jsonl",
+      "bytes": 2145,
+      "sha256": "cd2e18c59704854003a1a4846efa76dfa2416bb8bcfc341f2554fc8d7850b1ce",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-2.points.jsonl",
+      "bytes": 7206,
+      "sha256": "ffcb03c9341fb73653b4ec57d17849dc897bc42f67a6c8cc1e8ff8e5117647a5",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-2.stats.jsonl",
+      "bytes": 3064,
+      "sha256": "edb70893f29bd6b821e83fd0355b132a084499ff493610062549efeaa01499a4",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-2.summary.json",
+      "bytes": 372,
+      "sha256": "5ff447537453a15ab79e9a85b3c7c9291b3ef045db0b5669f621d142cc9275a0",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-3.execution.json",
+      "bytes": 114,
+      "sha256": "3c5a6ded40f376de761b8fc6474140f149e69020128f48f65d2115b03bffc47a",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-3.generator.jsonl",
+      "bytes": 2145,
+      "sha256": "38f4ea391d7fc19893af133891aa9d833b39316a93540a6c7e6d135b843aa05b",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-3.points.jsonl",
+      "bytes": 7197,
+      "sha256": "0812e9226f281773ff05db0319fd224ce04b90f5e975823613750faa8aff54af",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-3.stats.jsonl",
+      "bytes": 3062,
+      "sha256": "cd64b7e5813473e18599e1a42127be28b2c75fb9a30bb17e4e6d788f62370b61",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-3.summary.json",
+      "bytes": 379,
+      "sha256": "b593f8c64f426c022c8023b50de5e2222888073e106638d17da2d4a87052ccc2",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-4.execution.json",
+      "bytes": 114,
+      "sha256": "9beece8bd689fe565a90866b202fe9cc658b5a4c3c7365d2e6ad8a746081f772",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-4.generator.jsonl",
+      "bytes": 2144,
+      "sha256": "52e7a06de6e3b51be5e9ab18eb87a1c9f7700aa5327189c7f72af0ce82101066",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-4.points.jsonl",
+      "bytes": 7199,
+      "sha256": "6768eadbdb0d943669786cb1f879204ca360e41588d881d6ad34a76f05ce3bce",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-4.stats.jsonl",
+      "bytes": 3061,
+      "sha256": "adb5a172ecb3e84ab5c7ab54a76f1b89c9c72a2204e5562b96d2467dfdf0b837",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-4.summary.json",
+      "bytes": 378,
+      "sha256": "4b96de32c8026ae625ec69812f74105a87e6ca94d3af5c595ecf4359f375ad8e",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-5.execution.json",
+      "bytes": 114,
+      "sha256": "cfc9c1d1d23a984cc1a1501bb706aaffde0ed1c0f91b28c6f1a36ee57747d521",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-5.generator.jsonl",
+      "bytes": 2145,
+      "sha256": "8e16da2fcd9684e0775bed40bd57dac638b4b5202444a571d80c27af997bcf44",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-5.points.jsonl",
+      "bytes": 7199,
+      "sha256": "fdbc8847d7d28dc173b82acc3f8a7d1a00cc094eaf121afb59d91ec5edf563b4",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-5.stats.jsonl",
+      "bytes": 3066,
+      "sha256": "180308ce6cfa412dacb1619b97451da2e3edee65258a94870a90b0173a06ebb6",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-5.summary.json",
+      "bytes": 373,
+      "sha256": "baa374c2dde06e2662e6e05b4071091d9759420c9f03a4106a9d072ea4462f28",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "bdbec40d64cb04ff6ac9176966aa1e9dd0a657a72008cf07ba64214af78bea39",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-warmup.generator.jsonl",
+      "bytes": 1715,
+      "sha256": "48f0411ad31dede1b2a2da412f322f114ab001e31734822903f5726c1e348522",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-warmup.points.jsonl",
+      "bytes": 5125,
+      "sha256": "55421492491fe5f3ce291503f4e46d6c6d563e85d1574ba183597628d2767b1a",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-warmup.stats.jsonl",
+      "bytes": 2299,
+      "sha256": "bc7983225a506ea102db50ccfce9a353c2b7f9a09a3366cb93192943daaf3015",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-new-assignment-5-warmup.summary.json",
+      "bytes": 363,
+      "sha256": "1cca9b7fd3df028916c6a44357f0e0d98079e09dbed8ec6b785c68dd4cc11b48",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-new-course-5-1.execution.json",
+      "bytes": 114,
+      "sha256": "e7a856eaf946bb72bd898bbc4d3f18b612414e1a94d59e8ab1adf7a19a9fdeb3",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-course-5-1.generator.jsonl",
+      "bytes": 2147,
+      "sha256": "728df156203526763eccde6e9f933f7c036aceba705f8474483c021efb9aa7c3",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-course-5-1.points.jsonl",
+      "bytes": 6916,
+      "sha256": "481167d7b440f48471b374790d4c5be9d565f4535d260958e3902cfad24babb8",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-course-5-1.stats.jsonl",
+      "bytes": 3062,
+      "sha256": "445bf23d1ecd2026fa33cf36dac74bab7a91b873267e24cd5e3f4ab60d4f26b4",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-course-5-1.summary.json",
+      "bytes": 376,
+      "sha256": "8ad9116972770441aa357a8e1c05921ba0fefa9e983cbbe56bad626addbf81ba",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-course-5-2.execution.json",
+      "bytes": 114,
+      "sha256": "1d2f61da2c79852cff09d96f1d56bca312095e41ae4135a8e0de42d2bea1030e",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-course-5-2.generator.jsonl",
+      "bytes": 2147,
+      "sha256": "5810b07fd7f80b82e944fadf769b119a84b2d6174dfca49366d17dd402973a76",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-course-5-2.points.jsonl",
+      "bytes": 6729,
+      "sha256": "e8f9469caab7106eb60f89a410b548a3e69e7c10996ba486521ba7b5b1cdcdf9",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-course-5-2.stats.jsonl",
+      "bytes": 3067,
+      "sha256": "ab668f88a227a3976e1d36ebb916168643e1f76b785a528f485fe7a7e428330d",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-course-5-2.summary.json",
+      "bytes": 377,
+      "sha256": "07487b6091e1350df9d82640bdef406d4350977103fcd72728f3613c3053e701",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-course-5-3.execution.json",
+      "bytes": 114,
+      "sha256": "4540732b02596e1073393f5a73039197f384fc9acc95506e3493671b47a201ce",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-course-5-3.generator.jsonl",
+      "bytes": 2147,
+      "sha256": "9b8b26aff213f787f0f524622eb148b0875d375249a738e4d2d26101c1eb47da",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-course-5-3.points.jsonl",
+      "bytes": 6819,
+      "sha256": "f827291e7383e459d399242f057a5de5f4f492d1943c62b23884e92b5bcdab34",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-course-5-3.stats.jsonl",
+      "bytes": 3060,
+      "sha256": "0371dc89d5c038aec04aff4a721369b73f177c1e6f632d647508d7b0b45f8a50",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-course-5-3.summary.json",
+      "bytes": 362,
+      "sha256": "51dc7bd4090eb0ae2de2811a4b76f8fced95ac2a638e4c8682fc8c065a53a0f8",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-course-5-4.execution.json",
+      "bytes": 114,
+      "sha256": "c83f29a5e2b5d3406269468749021bf3869651104aaeea568c9af47017d1f5f0",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-course-5-4.generator.jsonl",
+      "bytes": 2147,
+      "sha256": "e756e96d3ba71908f714cd191460a7f721035c3f6697506d4f8fad609fa5dc84",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-course-5-4.points.jsonl",
+      "bytes": 7226,
+      "sha256": "ace597433f31195d41ab48262c6b60f5e76f8f34dd24ffd58fb1fe03063358c0",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-course-5-4.stats.jsonl",
+      "bytes": 3068,
+      "sha256": "b1f27da02f94c6750db2378d36bf5ae48fc65a194e8fbd5aca181428def253dd",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-course-5-4.summary.json",
+      "bytes": 376,
+      "sha256": "8401e8b6950306c9fd93a2627c0376b441387d0bf8c4882ca000570720720155",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-course-5-5.execution.json",
+      "bytes": 114,
+      "sha256": "b7391c1dc45b7130e4791ab50b67d668f1387c5557577b0967120ba0ca5ced9a",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-course-5-5.generator.jsonl",
+      "bytes": 2147,
+      "sha256": "42fc1ee94ee2cb2934dd0cf5f5254cf4a69cdce80a2ac12444c46337e304284c",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-course-5-5.points.jsonl",
+      "bytes": 6815,
+      "sha256": "2954a1730dcb053922e7f1a2747d10a52bc5943ad708b3fdd5704cb95029de6f",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-course-5-5.stats.jsonl",
+      "bytes": 3070,
+      "sha256": "8acc4b42182e98fa583104a8744d6dc6db6ba68307c3f8d294e6c9398bd0b591",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-course-5-5.summary.json",
+      "bytes": 362,
+      "sha256": "ba81b0c56759981585f032b9fc194eb87842dae9aa23b50e5d2aa38c5699bf26",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-course-5-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "74dd5b316fe4e8c7341c5c9b8bb7c541c152e9496be027bb668df910958e3f96",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-new-course-5-warmup.generator.jsonl",
+      "bytes": 1716,
+      "sha256": "e550458008949425d51ee05e1aee3f2ebef5643cb656e071c47a308c9b75b460",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-new-course-5-warmup.points.jsonl",
+      "bytes": 4652,
+      "sha256": "f5f276d4f3353bd146bc9c7d1604de1334fb0321f563aeac3d2aac52f489711e",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-new-course-5-warmup.stats.jsonl",
+      "bytes": 2298,
+      "sha256": "65e13b97c7ccb72694e945de22f38375325f1f743a64dc98ecdce9323b92fb6d",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-new-course-5-warmup.summary.json",
+      "bytes": 362,
+      "sha256": "003cd69d13a78fc6d7464adf17ce3d1667e82c4cfb3a36164d3f97937945fc35",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-1.execution.json",
+      "bytes": 114,
+      "sha256": "a90eaaf560ba37fe66ec4a018ffa99903a761146bd26cfcedda132b3c7ab320d",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-1.generator.jsonl",
+      "bytes": 2148,
+      "sha256": "ed747eac82c2a7f5cdc1319cd292cac6ce7662ead87f25fe42a5ccfc59ae6fe0",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-1.points.jsonl",
+      "bytes": 6800,
+      "sha256": "72f6d0a24fd50eacf7535e2d43a738974bda44093ac5b1a3ef869736ef593fea",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-1.stats.jsonl",
+      "bytes": 3068,
+      "sha256": "79e0cab26450899d2f04b297edefb94147dea32e99097af53a656bea17800461",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-1.summary.json",
+      "bytes": 363,
+      "sha256": "0582dead65fce714f3d0341d0fed529e53552b4ef1153d4866200597b9d4655b",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-2.execution.json",
+      "bytes": 114,
+      "sha256": "43dfb40c5cfba6250eb7c7624e5cc125219e883c4cd85ff5485f61b48dec5467",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-2.generator.jsonl",
+      "bytes": 2148,
+      "sha256": "d1f038f2fdd50933408e6a72a2317ffd627c2685a9b2d3bba41d099f2ca02111",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-2.points.jsonl",
+      "bytes": 6708,
+      "sha256": "b29ed9c66be96b5cb271350b3fb404ec35963e96b93cd6944d3cf744058404a3",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-2.stats.jsonl",
+      "bytes": 3072,
+      "sha256": "35acc1eb5ac60af0d840c2a71b5cf9e2ee192a7bd2b1e2864c940e371c71bb1e",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-2.summary.json",
+      "bytes": 376,
+      "sha256": "7366a083fd6aedd7adb85ea637dee03cb61a6ada7dd68e96f2ff67d09f5b93aa",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-3.execution.json",
+      "bytes": 114,
+      "sha256": "f8fc87dcd5da078de3dc38ca2740e91326b59fce2de5c5b57a39327f6a6111a1",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-3.generator.jsonl",
+      "bytes": 2147,
+      "sha256": "f05622dff20bf9880326882b34fe2693ea713dc46f275d8348420fe213e3778c",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-3.points.jsonl",
+      "bytes": 6725,
+      "sha256": "d29c46805a05825ba214ab3df7f9fca828f1504ec7f5f2670e2301f362b3dee7",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-3.stats.jsonl",
+      "bytes": 3064,
+      "sha256": "561b1bcbedb18865ee657efe2fa224596a52df6abcb7efb463da64505606a876",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-3.summary.json",
+      "bytes": 376,
+      "sha256": "7872fd94059d6b75a4abf5f2338ad59cae09f594b1716b2bb5fb50ff95743551",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-4.execution.json",
+      "bytes": 114,
+      "sha256": "64ae06bc054eb10a9df69e9c8407c1392f32e4ee6d588f9dbcab2e31b0b6adff",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-4.generator.jsonl",
+      "bytes": 2162,
+      "sha256": "4105cb863805ecc13f75efe5480dd86644d1ad48f41940dc0b73db8e459ef09c",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-4.points.jsonl",
+      "bytes": 6708,
+      "sha256": "50b3e104ebd10d1c1d8e21c0d565b937e5600b3b21e87f17ba49c9ec1bb3bd26",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-4.stats.jsonl",
+      "bytes": 3074,
+      "sha256": "65a4a1384a2bbc3ef0130ad3e394572ed0fcfa5656e62cecfef0be79a9b03122",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-4.summary.json",
+      "bytes": 369,
+      "sha256": "c71b5ae06f15434b591c6284bbea4ab9616f385c4a4b2e298b88035d538d8012",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-5.execution.json",
+      "bytes": 114,
+      "sha256": "14e5f3e508949065d2df358504e6e7ebe235f3adab56840674c93c1c79f2556a",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-5.generator.jsonl",
+      "bytes": 2157,
+      "sha256": "6a1688930612b4ee4c87a52d371d32cca3fe6b75ff0af6b78476b3c9136a2400",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-5.points.jsonl",
+      "bytes": 6708,
+      "sha256": "2dd0b4276744d34c6021c85b8f1a9a2f44f6b588f63829133a2bdfd528f43708",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-5.stats.jsonl",
+      "bytes": 3064,
+      "sha256": "3ca48f02077b8278a9e407644a32b45525ebcbb4be03d45ac683623ef90631fc",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-5.summary.json",
+      "bytes": 377,
+      "sha256": "3b0dd80933167028b73bca7e217e72fcbed5640d1341b7632b0ce5b4f731f46c",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "525252afc440c0dcd4a943720d347cad5c66e5dd16306b90aa1a41e400e203c4",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-warmup.generator.jsonl",
+      "bytes": 1716,
+      "sha256": "41badefdb3ff700836ba82c6efd77250a010dd66b1cc7a2cc61bc9bb7a12c1aa",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-warmup.points.jsonl",
+      "bytes": 4641,
+      "sha256": "7e878c5d402f2c1d92dd1f40a3a1b18122f5a67e1baff8ebd17b0c9f1d6def2e",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-warmup.stats.jsonl",
+      "bytes": 2296,
+      "sha256": "ca52295220bee59293b2b54aa9812569baad8af2f3537979982057e1a217f53b",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-new-grades-5-warmup.summary.json",
+      "bytes": 362,
+      "sha256": "39e5df73f9b89c435d1d734b1298d78651a46b0e8e6199e6e80f3ef7b5af9853",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-new-list-5-1.execution.json",
+      "bytes": 114,
+      "sha256": "f4bcf82a13a0b3ac102d160c3b098491810ec30385573958b7ddfc2cd3e30b23",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-list-5-1.generator.jsonl",
+      "bytes": 2167,
+      "sha256": "ccdabe904006b43b4da2f875b7550e3d948224f29a5ae1f23a1c67da12a2d64c",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-list-5-1.points.jsonl",
+      "bytes": 6737,
+      "sha256": "f60d033c623350ad9ef299e98f5d58df6eaa1d6c8aa4b50ccf73d2e96a160b92",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-list-5-1.stats.jsonl",
+      "bytes": 3057,
+      "sha256": "ad82c69f3760e4852378e811688de8ccebd5665ba3e55010e750df9cc917e324",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-list-5-1.summary.json",
+      "bytes": 373,
+      "sha256": "ec6fb4d3744a8ef14e9122d8fc6228ff156cc1a66f760c0eb238733e0aa29a4c",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-list-5-2.execution.json",
+      "bytes": 114,
+      "sha256": "e192d784a6c10eb618336717a8efec79f9d5b7bf779912191149d6f9d62ae403",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-list-5-2.generator.jsonl",
+      "bytes": 2147,
+      "sha256": "616aa0bfd5ad69c30046011c6d22beef9ca915c9570005fa88430987fbaa090d",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-list-5-2.points.jsonl",
+      "bytes": 6723,
+      "sha256": "7f5442063920019d3d144d609df171c413d70c6a7f2e8c095c47618cbfa70dd4",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-list-5-2.stats.jsonl",
+      "bytes": 3056,
+      "sha256": "23f06c2e91d816b8149034ebaf4d4e3ba712e73ba14f71005d09df71ea4424e6",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-list-5-2.summary.json",
+      "bytes": 359,
+      "sha256": "c2ce7856fdacd9cd1c01023ec6617ab72c93dd85e750a801781b58de78bb1cb2",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-list-5-3.execution.json",
+      "bytes": 114,
+      "sha256": "19de69276519eaadf179adb0a2d04e0981b44dba6f858dec89d2acbe89198134",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-list-5-3.generator.jsonl",
+      "bytes": 2147,
+      "sha256": "828037fac8051672975c232f42db993d23befb57057abc11ab0f55226325c520",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-list-5-3.points.jsonl",
+      "bytes": 6815,
+      "sha256": "c9a952846e42086d477416aa5de249e96dbcbc491bf9a7b2623c6e7d9623c67c",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-list-5-3.stats.jsonl",
+      "bytes": 3067,
+      "sha256": "b4077b567697a51f73dd129c284ae7ca71e60fe7118a85b05eba76c3f514bdb3",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-list-5-3.summary.json",
+      "bytes": 353,
+      "sha256": "f9a1f0b222b9b1bb63cb8d0dca0cd3839edc65b46e67d2a3b8fb2933fa5581fb",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-list-5-4.execution.json",
+      "bytes": 114,
+      "sha256": "d45c7bf6c70c2b8c9433f491d57ad8a5a393c6b9c1e147a11c87eda95014a338",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-list-5-4.generator.jsonl",
+      "bytes": 2162,
+      "sha256": "029b98e98d5607265d8aeeef9b727794d742619254f48b0a3c24ea89374a8c6f",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-list-5-4.points.jsonl",
+      "bytes": 6817,
+      "sha256": "1a19d3c8ade8ad9dddce37545f42938193419e570f9790f2ad3ffd3d88b830a5",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-list-5-4.stats.jsonl",
+      "bytes": 3064,
+      "sha256": "afb1605aad1f624094a6b2b3f30acb8bd3d9826bdb77c91df30426ad42f36beb",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-list-5-4.summary.json",
+      "bytes": 360,
+      "sha256": "85035e9fe70a4e65fede4118b57bd9387a217d16624f8fc36b8a04dc5a2e9646",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-list-5-5.execution.json",
+      "bytes": 114,
+      "sha256": "2e11be0d1be495e1968ecbb5e6cf2171e9efe22d20ebe00e83a22dfeab25bb18",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-list-5-5.generator.jsonl",
+      "bytes": 2147,
+      "sha256": "549eac3d3ce17f4095305bf56241e2b9a508ce9662990bf8b84ac740d1815eed",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-list-5-5.points.jsonl",
+      "bytes": 6917,
+      "sha256": "7eb4feb509e7853b4bc6050b43a88a8e2b37746c7ab67439a9b4c9ddbe61aa10",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-list-5-5.stats.jsonl",
+      "bytes": 3069,
+      "sha256": "9085f0eacfde85945637c8f0dfa8966bc57a3ecf84bef78d3befaac30a0fc1fb",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-new-list-5-5.summary.json",
+      "bytes": 373,
+      "sha256": "2b4ed5604fa5691456160a4b5a91efb6dabf0f449fbf204c2d029b45206d7fac",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-new-list-5-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "abfa40be50c058e7a1ea1981357c03f79c127ddedc7a19a826709ff065146ecd",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-new-list-5-warmup.generator.jsonl",
+      "bytes": 1716,
+      "sha256": "2cca7c8df673ea6eacaf668209fc3725296d2c221a3c2a39231cba6effe3dc9d",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-new-list-5-warmup.points.jsonl",
+      "bytes": 4102,
+      "sha256": "9862c377919339126826135af430ef05ee5932c272a3131faa5f1b93f3de7660",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-new-list-5-warmup.stats.jsonl",
+      "bytes": 3031,
+      "sha256": "e937e2cf6b2360f4684e777b1662550263600d066bd14a9a86e01e19752003b6",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-new-list-5-warmup.summary.json",
+      "bytes": 352,
+      "sha256": "dce7f85d2ae3d776579a68f480c3dc0202a3434237159e64b8b2d0dca445fbd4",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-1.execution.json",
+      "bytes": 114,
+      "sha256": "dd75ceb6a85f144012822deff06e3ede14f74a1c3542a0735a8d83f8f5487006",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-1.generator.jsonl",
+      "bytes": 2582,
+      "sha256": "6d3807d14a8c07f92604a874a7182b2f946abf33cbc0f0e72596c997169cab8d",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-1.points.jsonl",
+      "bytes": 2130,
+      "sha256": "be2c2ac933418858d3391b8204e0f973dfda4acd30659fb538bd2edd40906759",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-1.stats.jsonl",
+      "bytes": 3899,
+      "sha256": "d1e5997bdcd98cfc4dd00b4aee3c39aab3ac96d3187fd2727d03a4e95746754b",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-1.summary.json",
+      "bytes": 359,
+      "sha256": "1bad07e5059dae86d9bb9afdd02d1a67791cdbfd15e55d60d97bfa783b5d6d03",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-2.execution.json",
+      "bytes": 114,
+      "sha256": "7cb2d0e03cb4dc80931ebdd0599ca7ba2c2636c0d30afbdfb14165b4ccd9135f",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-2.generator.jsonl",
+      "bytes": 2582,
+      "sha256": "4829dcb1f3312fb6c958a81902e2de09a35f02f4a81cf128cdb10ed343b5a1e5",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-2.points.jsonl",
+      "bytes": 2029,
+      "sha256": "19b87a3d4fa532024c647804ddea1b2d91afb684e7170901da1707ef7448d8cb",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-2.stats.jsonl",
+      "bytes": 3903,
+      "sha256": "bc657683c7ff1a42de9e4b26ad1ba7bfec4585c33d425af65a6111927cff4cb6",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-2.summary.json",
+      "bytes": 377,
+      "sha256": "b94280fd0e48f8e611f3bc21b984ba8c18b6c7ca060c2844323db6043ff0c8b0",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-3.execution.json",
+      "bytes": 114,
+      "sha256": "45f32aeefc3154653fade9a0c89ef905a1c2d96a7ec57b875d2168668f3485d1",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-3.generator.jsonl",
+      "bytes": 2583,
+      "sha256": "d1dac2cbfb91ef678ccd3cd0b68d3a5dceea7c6d0f3136df5b979968b7564d26",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-3.points.jsonl",
+      "bytes": 2028,
+      "sha256": "19884d9b246195789576ca2e6c8cf8a3efc77de26f8ea9d013061d44a1f6ccc4",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-3.stats.jsonl",
+      "bytes": 3886,
+      "sha256": "41ec464e04d83abc4a503cb60333e8ad34ab5e8b795dbd942d16b6047003fd4b",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-3.summary.json",
+      "bytes": 372,
+      "sha256": "3f65899b687f1c196e9f7017931ed2ea92b089df722d47a60acc75e5e10e2ad2",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-4.execution.json",
+      "bytes": 114,
+      "sha256": "c2827b5f5ed29618439a3bca170d65f7c0b29ccf6f122a4d823574ec84082f9a",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-4.generator.jsonl",
+      "bytes": 2583,
+      "sha256": "847f4544c3451e26289d68b6048896aed9328b4f4c0bb07b4ec7299f68b2a42f",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-4.points.jsonl",
+      "bytes": 2027,
+      "sha256": "8b5d7b98bdc0dd4c0bd62713e35911e461c39496b7b5666a9b415c040434e308",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-4.stats.jsonl",
+      "bytes": 3888,
+      "sha256": "b80849bb78623a550ba7538e8e2fb23fb4a9a8c4de27f1d28fdc3b43671c4258",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-4.summary.json",
+      "bytes": 373,
+      "sha256": "0d73eb3f4e41f528cc6be26ce5bdd4faf03a95af6e43c4538a25d0d77415e1ed",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-5.execution.json",
+      "bytes": 114,
+      "sha256": "514fa5f6af794409705b18f2546ddd9de7d98b39ccebff54ccc1478824387d19",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-5.generator.jsonl",
+      "bytes": 2583,
+      "sha256": "4279ce1c0f5dbd1334fce5842ee55dd6331c3f7a3b3d1c4e002d6aa6b514564e",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-5.points.jsonl",
+      "bytes": 2146,
+      "sha256": "679c3bcdb93d1f559d2a43108df17ed8ec8b7cd0890706421ae482ba9758b918",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-5.stats.jsonl",
+      "bytes": 4654,
+      "sha256": "77eabf755f1db3f8cab12bb0c28f8fe012f3228947218ccdfa93a01d2877f756",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-5.summary.json",
+      "bytes": 360,
+      "sha256": "0e26bd0975708ad52bf1bdb17b849c11f22cb8e73d0a3a7d4c8211ad099fccd4",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "2bb504575ba535cae652a2df41b38c841b96bdbad8848607695bb628bf92bad7",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-warmup.generator.jsonl",
+      "bytes": 1719,
+      "sha256": "634d08ec6be806a44581ea788d71ae2e5e75575fd02de0a494975a5f11acf0e4",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-warmup.points.jsonl",
+      "bytes": 1504,
+      "sha256": "67f9945bfe319fc5018505cb38eedf7c35f5d381c7ffcc16e57eeac81b2ac222",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-warmup.stats.jsonl",
+      "bytes": 3108,
+      "sha256": "60edd939bfbbdeff0b5ee0efa76331df8d09014ccedc17be9176ad298f17b5b2",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-old-assignment-5-warmup.summary.json",
+      "bytes": 360,
+      "sha256": "99466f24664831cbf93683af9e406548bd328b24c45a3f3dbf7e5ce1c44579ff",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-old-course-5-1.execution.json",
+      "bytes": 114,
+      "sha256": "866ea1e3e87af614eb991f0080c95b60936efe8217deeef54a5f43ef9a83b055",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-course-5-1.generator.jsonl",
+      "bytes": 2583,
+      "sha256": "c904dde721816b5ab8cc36aa89aa98cd10f203a48fa3b5506e1660a5bc2ca939",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-course-5-1.points.jsonl",
+      "bytes": 2140,
+      "sha256": "4055f6cb5e3c736f5afe3cfbaf2cddc08678d96329afa97157790b87b7501ec2",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-course-5-1.stats.jsonl",
+      "bytes": 3895,
+      "sha256": "7b7093698fdba91cdaf7d368105ef23983b47147f6caae7d9af940df883dc390",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-course-5-1.summary.json",
+      "bytes": 356,
+      "sha256": "fc0ed66689cf4bcb3beb941b11701ae74e6404ed7679caf13170eafec18d9442",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-course-5-2.execution.json",
+      "bytes": 114,
+      "sha256": "a970dba0790419dd95c4ea25da31db827fd5c2da4d2ec8729e9389e18238768f",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-course-5-2.generator.jsonl",
+      "bytes": 2583,
+      "sha256": "4431f4dd269b57801afa14460e1d571a2a39bc497f9cd17f68d83a403f6c7205",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-course-5-2.points.jsonl",
+      "bytes": 2041,
+      "sha256": "b59775e793ff61798b1ae8f0aeb2cb5ea08e2ff35475a6c40074563f82ab308a",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-course-5-2.stats.jsonl",
+      "bytes": 4649,
+      "sha256": "fe4a7bb5c59dc420e26f2c36e4ad8692ed099cc5603c1544c302fb619cb9b9f6",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-course-5-2.summary.json",
+      "bytes": 372,
+      "sha256": "e88577c655c3c00c7514ef512e9a3ebe583bd5f38788daa64faf7affbb14d297",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-course-5-3.execution.json",
+      "bytes": 114,
+      "sha256": "8f3cdbafa829edb453e1d51d3f44a73583b14197c5c8af5a91f534f48902fbd2",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-course-5-3.generator.jsonl",
+      "bytes": 2583,
+      "sha256": "8d634bfa0b4d7d6ce9c6f31d1ea0e8282d468f42e53ff5a2318dace34dac18ff",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-course-5-3.points.jsonl",
+      "bytes": 2121,
+      "sha256": "f23c0e11d998d7971e19fa8229687a0e067438842da4c98656d539c0d1c3a858",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-course-5-3.stats.jsonl",
+      "bytes": 3894,
+      "sha256": "112561f7210b2220bb9891a14caa0e59f5cee0d9a4ace3cc51e7e7b5fca23b1f",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-course-5-3.summary.json",
+      "bytes": 362,
+      "sha256": "449691743c9c4b61ab64d11b909b42ffb9a5cbce9da49cfaa2f7ab8f71d76d41",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-course-5-4.execution.json",
+      "bytes": 114,
+      "sha256": "b155c30311f7c06c0dfd1b86609315f5f6d483a1c1e0257ecaf45e02f00e525a",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-course-5-4.generator.jsonl",
+      "bytes": 2583,
+      "sha256": "5d7116fd8593927bb55cc8b8d7f881b42b5f14b98082f6292e90f03d39aae340",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-course-5-4.points.jsonl",
+      "bytes": 2158,
+      "sha256": "e1d1ae6dd423268df55f4b7322d14f4e732479bb951630846efde1e42f418456",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-course-5-4.stats.jsonl",
+      "bytes": 3895,
+      "sha256": "16ff60d5c7f989c0ca6a7850a04c82e778fb5614d1b176e71704b570bc491d69",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-course-5-4.summary.json",
+      "bytes": 355,
+      "sha256": "ac1d80065eb12439abb6c796fa72a75cdb74906f32c06b1e882fe38d48a1a92e",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-course-5-5.execution.json",
+      "bytes": 114,
+      "sha256": "9ba57d54897ae0eb287787f6426620adc5d3a1dc08ef94387a53e9fb07821cc3",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-course-5-5.generator.jsonl",
+      "bytes": 2582,
+      "sha256": "3652f5b6647d34901b55fed40a8e5f95d4b08f963267e458708768dbcad4ddd9",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-course-5-5.points.jsonl",
+      "bytes": 2137,
+      "sha256": "f6897536e3c640632d3836a7fd64e6b3e5f6f04669422cd3368b81ac7babd7ce",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-course-5-5.stats.jsonl",
+      "bytes": 3887,
+      "sha256": "07ba685c247387974d06bec3d21d1dd28200ed1665c5e2585ebb143782249384",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-course-5-5.summary.json",
+      "bytes": 356,
+      "sha256": "89b8721b5367846df63255cab9620e1c84fa9cecec964b230e12c482c6384303",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-course-5-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "029bb59585704bb961b1857c1896cd9eda6b2504615ef214355c52d074253d97",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-old-course-5-warmup.generator.jsonl",
+      "bytes": 1719,
+      "sha256": "b13b7163337f92eb5f9fe97f68d25d9d356e1b4a36cf26c3f34b112621121085",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-old-course-5-warmup.points.jsonl",
+      "bytes": 1528,
+      "sha256": "6c8278be74d1fa8eab3b3e7bd8db7bc80e205338f7c396a3f503cbb21735a987",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-old-course-5-warmup.stats.jsonl",
+      "bytes": 2336,
+      "sha256": "a9c76df3a4f0baffda06fc03c67ef37a180c5e928e3b9c60deda5697427cb885",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-old-course-5-warmup.summary.json",
+      "bytes": 360,
+      "sha256": "5bb5d94ed596907a92fea5ba6e23b93a5f973f1478bb90b7d4e9859266b311ce",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-1.execution.json",
+      "bytes": 114,
+      "sha256": "25902fa3d003b489f4c8e9e3de007612e5215623cd4aacb69b579e3d2a559d9c",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-1.generator.jsonl",
+      "bytes": 2583,
+      "sha256": "6ba8385e3af1661ee3488b0859eb601e7ca7b7f8734992ea0edddef07b086a5d",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-1.points.jsonl",
+      "bytes": 2034,
+      "sha256": "896e9c6e02f13ec2da5a5b7bcfa82f1359e394e61ff24958eaa0c384d796c8ce",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-1.stats.jsonl",
+      "bytes": 3898,
+      "sha256": "aebfe7ee7655d47c97f1a641a8b66de37eccbb19a573956a24cfcd007efda62e",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-1.summary.json",
+      "bytes": 372,
+      "sha256": "fd83e94c094eb4744ee48233b7c76e69954ad77ea821370e29675f2adbdb5d82",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-2.execution.json",
+      "bytes": 114,
+      "sha256": "5931ce3a3ed4d49cc8862a63bb34085670fb5b1aa4085b73919f64036163499a",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-2.generator.jsonl",
+      "bytes": 2583,
+      "sha256": "69b2fcc48d0e589393886403e8cc13dad07c509a52fb9619f5b71fea10ca9085",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-2.points.jsonl",
+      "bytes": 2044,
+      "sha256": "1bc0bba85edc7b3a3762ed1fae34c8f37e83862e4609a01b94c675f1d44053e4",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-2.stats.jsonl",
+      "bytes": 3890,
+      "sha256": "3b3a97651b5e3d05b31373b91531fea763f67d2bd5191c1638e8b9e46981a15e",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-2.summary.json",
+      "bytes": 372,
+      "sha256": "ab25ff16630e8dd37196e43cef8f0a529fa9f5f9e9c9ab55f66769a5c39ae824",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-3.execution.json",
+      "bytes": 114,
+      "sha256": "b6ccf31c0a773fe6b164db9c87cfd8b03a77e22ec0db43101c7b9ce272afe55c",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-3.generator.jsonl",
+      "bytes": 2583,
+      "sha256": "73e02f6d895dd25ab887a5ca9c3a5d0148f6db054ce38e2765fbf8800e039f79",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-3.points.jsonl",
+      "bytes": 2013,
+      "sha256": "e2bf71efc0933721233067564bc80b413103e0fd5dbe2a5122973c7f916b2a52",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-3.stats.jsonl",
+      "bytes": 3895,
+      "sha256": "d78d54b5262943bb260050dbcadbf64ee04a77558b89af6064109e5f069be895",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-3.summary.json",
+      "bytes": 367,
+      "sha256": "34ea9eee29226cfde12076dc81df993e3e82da06105a2a7635212dee017ea0ce",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-4.execution.json",
+      "bytes": 114,
+      "sha256": "252d52fa4571eb9b5527a9208f1828c6c9495b261e210c6385c14ca2d4b2bc58",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-4.generator.jsonl",
+      "bytes": 2583,
+      "sha256": "be5df893e402efed61e50666ada048ecb09106ac496a4a6e65c6ae3e862acbd7",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-4.points.jsonl",
+      "bytes": 2027,
+      "sha256": "e55787c07805340d26ef1fe6dc2190e5c62bfecd345325efcecf32fada0c729d",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-4.stats.jsonl",
+      "bytes": 3897,
+      "sha256": "11403fdc000b3a12e6c70a55b47ff9a30c258344be858754ce286267877c3d24",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-4.summary.json",
+      "bytes": 366,
+      "sha256": "e2870635f33431d04d9a6c228b6e203e18004fb48fdd319140a6e46fbc0250fe",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-5.execution.json",
+      "bytes": 114,
+      "sha256": "0304ad9c5c0e0c2cc5dbfda5abbcdb37c874b2c4ae5e00dd0aecd3977f5b4c7e",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-5.generator.jsonl",
+      "bytes": 2583,
+      "sha256": "fc82381cfa6be6dda2d0abf4154acc486050cdf895001bbd2ca21b9bdb85fc34",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-5.points.jsonl",
+      "bytes": 2042,
+      "sha256": "8af0187352b332d5b846e4a108133c5be3710d601b8e00212d74dcfaa2544556",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-5.stats.jsonl",
+      "bytes": 3894,
+      "sha256": "c7936534c047e5af8a414985a80878869b24233a359b691a6d40e80628a648b9",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-5.summary.json",
+      "bytes": 372,
+      "sha256": "fd639162ed138e1ce969ce6d07723840fc30481570c888ec5f977ec9b51534e3",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "f40849e22cd25ade45ef358dd2bcf47ba744815eefbd2de40c0a755a7e5f13c1",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-warmup.generator.jsonl",
+      "bytes": 2151,
+      "sha256": "ab187fb9911e5f5c6eb4039073d68910903b4978c871c42317ef0d7ed8572583",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-warmup.points.jsonl",
+      "bytes": 1506,
+      "sha256": "43f096938de8e567a467162a71ab73f3dd7fcb13b88f5048eacdd650be354562",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-warmup.stats.jsonl",
+      "bytes": 3110,
+      "sha256": "2311bbd62a5b342cf08e2f04e3db2716ffeefb3c37ba05781748fe58735aeee0",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-old-grades-5-warmup.summary.json",
+      "bytes": 355,
+      "sha256": "92b7c3289c6a3371afe5d20b9dadd93f42656f63a4b09a05fb804aa9cc607ca3",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-old-list-5-1.execution.json",
+      "bytes": 114,
+      "sha256": "6b176c9139a8d8d3f775d02bcfddca168ef30e2138cda2a0ae5e2990469573d0",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-list-5-1.generator.jsonl",
+      "bytes": 2575,
+      "sha256": "57aa3492e99fe084f7e02cb1f5efacbcc7ff8df1fec0eb71e075faa6f34795ab",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-list-5-1.points.jsonl",
+      "bytes": 2255,
+      "sha256": "9cb2396127d5e1f009aa6b62e943d190938287053ff7f5d96997a7dfaf4e49b1",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-list-5-1.stats.jsonl",
+      "bytes": 3882,
+      "sha256": "21c5d6194767e4c42c8e7d2926fbc0f58084e6b0355dffcc80d8c9a1b8d60308",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-list-5-1.summary.json",
+      "bytes": 358,
+      "sha256": "0d967be9edd1c78672f7153e81c1f57c6b323be979ae6cbf633fac160f7e2055",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-list-5-2.execution.json",
+      "bytes": 114,
+      "sha256": "c0ee97071e44f799720d814af442e20e60b3f6099a271f06051a839ce6aa5c4e",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-list-5-2.generator.jsonl",
+      "bytes": 2575,
+      "sha256": "d93e19b1c4c10e5d5598a1c14d1105fc6f21b18bcb406e044793f16c9fc8ccaf",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-list-5-2.points.jsonl",
+      "bytes": 2335,
+      "sha256": "6506cbf1ce6f7668744bdbf3982a5874219024c2db544fbb751272c47c976e70",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-list-5-2.stats.jsonl",
+      "bytes": 3889,
+      "sha256": "631a08d61f2d9424470eefaf8b6c9bc342dce688614a7c781a6b79a530c37e05",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-list-5-2.summary.json",
+      "bytes": 368,
+      "sha256": "7efbca10bd699bacfdb018772a759e04e978f63a67344378c0ac7ad8d9b3c72f",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-list-5-3.execution.json",
+      "bytes": 114,
+      "sha256": "be691204420d60ad6c841f0be91a17f845500dbfc516faa96e10544dbbc01180",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-list-5-3.generator.jsonl",
+      "bytes": 2580,
+      "sha256": "55e8db9ad7fa3fdfff947779aed6f921bc1b6830065089b66e9f535618f118b7",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-list-5-3.points.jsonl",
+      "bytes": 2249,
+      "sha256": "8435fdcb76ec393f7e6c4fb9debd7500f482bcd360507707a2f8c62ad4700a66",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-list-5-3.stats.jsonl",
+      "bytes": 3886,
+      "sha256": "f5d35ab1ba9bac022ee4a6916ff1a94f23241f1c72f561962a1735568e4b9231",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-list-5-3.summary.json",
+      "bytes": 364,
+      "sha256": "0477fbf7c1cc566f17d80276fa630ab8606dcd49e67869277c492b3304f7154c",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-list-5-4.execution.json",
+      "bytes": 114,
+      "sha256": "9ae839bb35b21500b9ce0371aac59cdf27a1f5443b64bf10306f0a272bb68b7a",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-list-5-4.generator.jsonl",
+      "bytes": 2581,
+      "sha256": "39edf6cc1a5fb6faa3ce3b22ce2a954c2d7dae94e30db8a454dee71b41c67b13",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-list-5-4.points.jsonl",
+      "bytes": 2234,
+      "sha256": "35e5875c6db166e3baeccf1d153087b4fa840af0e8417abbc06516a58fd42b09",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-list-5-4.stats.jsonl",
+      "bytes": 3891,
+      "sha256": "96a39e25e26d37181714eee66ce0892a692883a690942a28da3f44009220acdc",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-list-5-4.summary.json",
+      "bytes": 369,
+      "sha256": "3e374e56ea178a142a8f3644ddb28e0a06fee26f54c0d21ca52b5ceda89249ff",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-list-5-5.execution.json",
+      "bytes": 114,
+      "sha256": "24733f99d0feb21caea10e2cd2c8376fb73dab4333eceda26378a0daf7a41065",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-list-5-5.generator.jsonl",
+      "bytes": 2581,
+      "sha256": "e12edfc7cf9699694f14cfd6ac3b297f4b24dcb1535c87db9d47c85b46d435c4",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-list-5-5.points.jsonl",
+      "bytes": 2137,
+      "sha256": "ceff407843dedc29e10c59f2fdaf0ebb2ad3f7a20a431b5447f7d121a35d1acf",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-list-5-5.stats.jsonl",
+      "bytes": 3890,
+      "sha256": "b60572a39767501d44d99ea2e83e1181302ca75270fa4373e282479f03fa360b",
+      "role": "raw-samples"
+    },
+    {
+      "path": "evidence/browser-old-list-5-5.summary.json",
+      "bytes": 359,
+      "sha256": "5dd2c71f8ecf8c3ce314f8f255eeba41669ed79c014aedf3f2e384fd7d66d1ea",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/browser-old-list-5-warmup.execution.json",
+      "bytes": 114,
+      "sha256": "2c9a42c0ba7d25fc5f20bb784f0e486a48b8600dad933ca32b4f92ef9768f39f",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-old-list-5-warmup.generator.jsonl",
+      "bytes": 2142,
+      "sha256": "acfc6ac37051f3d8cbb30f5162ed9e7c2140e2db43112e17d987e4cd7d2fdce3",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-old-list-5-warmup.points.jsonl",
+      "bytes": 1523,
+      "sha256": "daee797a551a3cbed0be0bf1ba6bb2426c52ed8c4dd2fe71fd190b96513a8727",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-old-list-5-warmup.stats.jsonl",
+      "bytes": 3098,
+      "sha256": "a78718341c8f18c6c6cc07f899823c5b4b46d8fc7f1153245d1dade6ae9f5298",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/browser-old-list-5-warmup.summary.json",
+      "bytes": 359,
+      "sha256": "6aaebffe80e780e5de98e31006ffbddc7c2b625e1f8195929bd3b099ef441aff",
+      "role": "pilot-or-warmup-evidence"
+    },
+    {
+      "path": "evidence/capacity.json",
+      "bytes": 25027,
+      "sha256": "210ff8697a610292bffdb9d654abafa6c7b838448bb503feae9c9be6dd3f90bf",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/comparison.json",
+      "bytes": 54516,
+      "sha256": "0f279286d03cd9cdae61d137531ee9379fc3bea40e90244f7349a6e8ffaa143b",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/inference-sensitivity.json",
+      "bytes": 3134,
+      "sha256": "fcb87f74c283d22369d380ecb1ee52fa58e262ad7cb3afca4013cca4ab27f777",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/raw-verification.json",
+      "bytes": 117703,
+      "sha256": "6f1adbefb3048439fa82c2d0e1bcfc9511d567507b0be8596474639629056efd",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/run-manifest.json",
+      "bytes": 650,
+      "sha256": "7bc4d118665e1d328040ddf5f28dc1c056442d661cb8299be853cad20e202361",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "evidence/targets.json",
+      "bytes": 1188,
+      "sha256": "47ed06f6050c22423fe1e1e26811a988d025168d348012110ae79ac19ddffb42",
+      "role": "protocol-or-derived-validation"
+    },
+    {
+      "path": "html.js",
+      "bytes": 3279,
+      "sha256": "c8d5a45908d752154e68f3f4d00c3e3f1e5f373e6b20fa0ec5bea53561fef585",
+      "role": "reproduction-script"
+    },
+    {
+      "path": "inference.py",
+      "bytes": 1409,
+      "sha256": "edd1bc5b3429c56ed2687020953309a5a6dc6611d93768b414386d031bb84806",
+      "role": "reproduction-script"
+    },
+    {
+      "path": "load_driver.py",
+      "bytes": 5232,
+      "sha256": "aa7da7fede33b8f25bf80c62657f01af18a0882f563841fc333f0632d2c9a701",
+      "role": "reproduction-script"
+    },
+    {
+      "path": "run.py",
+      "bytes": 2304,
+      "sha256": "3e1f5b754b533f1151f90f52b5d45ca68001ec6cd63087bfa14b857089150306",
+      "role": "reproduction-script"
+    },
+    {
+      "path": "summarize.py",
+      "bytes": 10692,
+      "sha256": "2d500bbf77fdbef3497f6103dcc52f976ef7b33498c1b90413f58c9cc810a93e",
+      "role": "reproduction-script"
+    },
+    {
+      "path": "verify_raw.py",
+      "bytes": 7647,
+      "sha256": "08cc55d8d73df7e9df4f81e5b943b62439cd71f65067e1afc91ddb0ab74b1d49",
+      "role": "reproduction-script"
+    }
+  ]
+}

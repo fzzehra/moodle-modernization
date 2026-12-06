@@ -80,7 +80,7 @@ CPU yüzde (100 = bir mantıksal CPU), RAM MiB. Aşağıdaki örnekler dahil bü
 | HTML Katalog/50 | app | 394,95 / 4,11 | 408,00 / 5,36 | 462,00 / 148,56 | 506,00 / 161,10 |
 | HTML Katalog/50 | db | 69,27 / 0,09 | 99,46 / 0,85 | 59,39 / 26,53 | 81,25 / 27,04 |
 
-### 2.3 Son revizyon doğrulaması — 06.12.2026
+### 2.3 Önceki revizyon doğrulaması — 06.12.2026
 
 [Son ayrıntılı rapor](WBS-6-performans-guncel-asli-ceren.md): ölçülen uygulama `faea29755b3b3abe007ba6a7543e6838c9a6131a`, merge edilmemiş ASG arayüz PR #109; taban main `011f1f60e28df7fd1b4abbd984d68996565d4c24`. Sonraki main f790d60 yalnız kullanılmayan migration adımıdır. Önceki160 koşu ve yukarıdaki tablolar9b99f11 tarihsel verisidir. İlk c33aadd80 koşu da ayrı korunur; son revizyon için taze eski/yeni80 resmi50VU koşusu alındı.
 
@@ -99,9 +99,23 @@ CPU yüzde (100 = bir mantıksal CPU), RAM MiB. Aşağıdaki örnekler dahil bü
 
 App4CPU/2GiB,DB2CPU/1GiB,üretici4CPU/3GiB. Tarihsel üretici2CPU olduğundan eski160 ile doğrudan hız oranı kurulmaz. 15 kullanıcı/3ders/4ödev/10içerikli teslim/5not ve dosya hashleri doğrulandı; dosya alanları tam eşit değildir. Gerçek ClamAV doğrulaması yükten önce, tarayıcı durdurularak ölçüm yapıldı.5VU yalnız işlevsel pilot, yeni formal5VU performans kabulü yoktur. K11/K12 ölçülmedi.
 
-[CPU/RAM eski–yeni tam tablo](WBS-6-performans-guncel-asli-ceren.md#son-revizyonun-gerçek-sonuçları), [ham denetim](../ortam/testler/wbs6-current-latest/evidence/raw-verification.json), [kapasite sınırlılıkları](../ortam/testler/wbs6-current-latest/evidence/capacity.json), [protokol ve yeniden üretim](../ortam/testler/wbs6-current-latest/README.md). Aynı host, sabit sıra ve sansürlü browser kontrolü sınırlılıktır. Genel kabul açık; başarısız satırlar ve özgün tarihsel başarısızlıklar korunur. Aktif YZ/insan eforu ölçülmedi; insan incelemesi bekliyor.
+[CPU/RAM eski–yeni tam tablo](WBS-6-performans-guncel-asli-ceren.md#son-revizyonun-gerçek-sonuçları), [ham denetim](../ortam/testler/wbs6-current-latest/evidence/raw-verification.json), [kapasite sınırlılıkları](../ortam/testler/wbs6-current-latest/evidence/capacity.json), [protokol ve yeniden üretim](../ortam/testler/wbs6-current-latest/README.md). Aynı host, sabit sıra ve sansürlü browser kontrolü sınırlılıktır. Genel kabul açık; başarısız satırlar ve özgün tarihsel başarısızlıklar korunur. Aktif YZ/insan eforu ölçülmedi. Bu önceki teslimin insan incelemesi yapılmış sayılmadı; güncel takip aşağıdadır.
 
 **Kapasite engeli:** yeni browser gruplarında üretici örnek CPU tepeleri %409,55–418,00, kota %400; yeterli üretici kapasitesi doğrulanamadı. Tarayıcı K8 aşımı gözlendi fakat bağımsız sunucu kapasite kabulü sonuçlandırılamaz. Dört tarayıcı hedefi ayrı/kalibre edilmiş üreticiyle eski–yeni yeniden ölçülmelidir. Aynı8CPU hostta kota artırımı yeterli çözüm sayılmadı.
+
+### 2.4 Main 1209694 takip doğrulaması — 06.12.2026
+
+[Gerçek takip raporu](WBS-6-performans-takip-asli-ceren.md): ölçülen uygulama **12096949a23b07edc14f6a33c6c7f69a28ad816c**, #109 dahil altı PR main'e birleşmiştir. Tarihsel9b99f11/160 ve c33aadd/80, faea297/80 kanıtları değiştirilmedi. Raporun merge edilmesi performans kabulü değildir.
+
+Ayrı80 resmi5 VU koşu (HTML/browser × eski/yeni × dört hedef × beş15 sn tekrar),16 işlevsel pilot ve16 ısınma yapıldı. App4 CPU2 GiB,DB2 CPU1 GiB;üretici4 CPU3 GiB. Sayısalfixture/blob SHA256 ve gerçek ClamAV önkontrolü doğrulandı; scanner/test/profiler yük penceresinde durdu. Ham aritmetik1817/1817 geçti. HTML40/40 kapasite kapısı ve dört karşılaştırmada K8/K9/K10 eşikleri geçti. Browser gözlemsel K8/K9 dört hedefte geçti fakat K10 dört hedefte geçmedi;28/40 koşuda throttle nedeniyle browser kapasitesi sonuçlandırılamadı.5 VU'da50 VU'ya ait1 sn mutlak sınır uygulanmadı.
+
+Ayrı6 CPU/50 VU sekiz browser kalibrasyon pilotunda eski4/4, yeni0/4 kapasite kapısı geçti. Yeni üretici tepe %442,35–581,97 ve59throttled period; bu hostta yeterli50 VU kapasitesi doğrulanmadı, yeni resmi50 VU serisi başlatılmadı. Ayrı/kalibre üreticiyle dört hedefin taze eski/yeni beşli tekrarı zorunlu kalır. Pilotlar kabul tekrarı veya önceki4 CPU serisiyle doğrudan hız oranı değildir.
+
+K10 ayrı profil tamamlandı: gerçek System.Runtime CSV, cgroup ve read-only PostgreSQL durum örnekleri; collector exit0, sampler hata0, seçili iş tabloları hashleri aynı. İlk60 sn yeni DB yaklaşık130 MiB/50idle bağlantı tuttu; uzatılmış360 sn gözlemde1bağlantı/30,54 MiB'ye indi. Bu havuz tutulmasıyla ilişkiyi destekler; tek neden veya sızıntı yokluğu kanıtı değildir. Exception sayaçları sıfır değildir, HTTP hata oranıyla karıştırılmaz. Üretim/havuz ayarı değiştirilmedi, varsayılan uygulama geri yüklendi. K10 başarısızlıkları korunur.
+
+[5 VU tam tablolar](../ortam/testler/wbs6-current5/evidence/TABLES.md), [5 VU kapasite](../ortam/testler/wbs6-current5/evidence/capacity.json), [kalibrasyon](../ortam/testler/wbs6-profile/evidence/calibration6cpu/capacity.json), [K10 faz analizi](../ortam/testler/wbs6-profile/evidence/profile-summary.json), [protokol/yeniden üretim](../ortam/testler/wbs6-current5/README.md). Genel performans kabulü açık; K11/K12 ölçülmedi. Aktif YZ/insan süresi ölçülmedi; ek insan onayı beklenmiyor, teknik kapılar otomatik kapanmadı.
+
+**Hedefli5 VU browser tekrarı:** korunmuş varsayılan1209694 uygulamasında yalnız bu katman6 CPU üreticiyle taze eski/yeni40 resmi koşuyla tekrarlandı.40/40 kapasite ve929/929 ham kontrol geçti;0throttle/OOM. Eski/yeni p95 katalog4389,67/268,30;ders4644,30/246,71;ödev4553,26/154,08;not4778,22/292,79ms; tüm hata oranları0. K8 göreli veK9 dört hedefte geçti. **K10 dört hedefte de DB ortalama/tepe RAM nedeniyle geçmedi.** İlk4 CPU serisi silinmedi; HTML kendi4 CPU40 koşusuyla, browser kendi6 CPU40 koşusuyla ayrı değerlendirilir.50 VU engeli sürer. [Tam tablolar](../ortam/testler/wbs6-current5-browser6/evidence/TABLES.md), [kapasite](../ortam/testler/wbs6-current5-browser6/evidence/capacity.json), [ham doğrulama](../ortam/testler/wbs6-current5-browser6/evidence/raw-verification.json). Holm12 duyarlılığı p=0,095238; anlamlılık/üretim kapasitesi kabulü çıkarılmaz.
 
 ## 3. Kullanım kolaylığı ve erişilebilirlik: K11, K12 (İrem)
 

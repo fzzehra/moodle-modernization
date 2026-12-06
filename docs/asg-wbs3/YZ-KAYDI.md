@@ -153,3 +153,17 @@ Kanıt: ortak WBS-6 §2, ayrıntılı raporun güncellik bölümü, ortam/testle
 **Test ve doğrulama:** Bu belge turunda uygulama testi çalıştırılmadı. Eski Moodle karakterizasyonu, 22.11 finalSectionDelivery ve PR #59'daki 102 test ayrı tarihsel kanıtlar olarak kullanıldı; WBS-5 bütün özelliklerde bekliyor. 43 sabit commit/satır bağlantısı yerel kaynakla ve ilgili Git blobuyla, 17 tam test metodu adı gerçek tanımlarla doğrulandı. Yerel Markdown bağlantıları, on bölümün dört alanı, altı ASG kimliği ve mevcut/yeni dosya diff boşluk kontrolleri geçti. Uygulama test sonucu üretilmedi.
 **Harcanan süre:** Aktif YZ ve insan eforu ölçülmedi; süre atanmadı. Önceki 5:19:16 işlem toplamı aktif süreye veya özelliklere dağıtılmadı; bu tur o geçmiş toplama eklenmedi.
 **Kanıt:** docs/donusum/ASG.md; taban 9b99f11; ceren/asg-donusum-kaydi. Commit/push/PR/merge yapılmadı. Advisory protokolünün görev tarifinin yerine ekipçe kabulü ve gerçek WBS-5 karşılaştırmaları açık bırakıldı.
+
+
+## 06.12.2026 — main WBS-6 takip doğrulaması ve K10 profili
+
+**Araç/model:** Codex, GPT-6 tabanlı; kesin alt sürüm görünür değil.
+**Bağlam ve talimat:** kullanıcının kalan görevleri ek insan onayı beklemeden tamamlama, CI geçerse normal merge yetkisi; WBS-1 K8/K9/K10, tarihsel160 ve iki80 paket, main1209694, PR109, gerçek fixture/ClamAV ve kaynak koşulları. K11/K12 başkasının kapsamıdır.
+**YZ ile yapılan iş:** ayrı resmi5VU80 koşu ve ham aritmetik1817 kontrolü; gerçek cgroup/VM kapasite eşikleri,6CPU50VU sekiz kalibrasyon pilotu, ayrı dotnet-counters/PostgreSQL/cgroup profili ve kaynak hashleri, sayısal rapor/yeniden üretim kayıtları. Eski kanıtlar korunur, yeni veriler ayrı dizindedir. Oturum/.env/ham özel log/DB/heapdump Git'e girmez.
+**Gerçek sonuç ve düzeltmeler:** HTML40/40 kapasite, browser12/40;28 browser koşuda throttle. Daha yüksek6CPU50VU kalibrasyonu yeni dört hedefte kapasiteyi doğrulamadı; gereksiz tüm160 tekrar başlatılmadı. K10 profil collector exit0/sampler hata0; kısa gözlemde idle bağlantı50→1/DB bellek düşüşü kaydedildi. Sıfır olmayan exception sayaçları saklandı, kök neden/tek nedensellik varsayılmadı. Profil için özel Unix diagnostic socket kullanıldı, varsayılan uygulama geri yüklendi, üretim/havuz ayarı değiştirilmedi. Yalnız etkilenen5VU browser katmanı için ayrı6CPU protokolü önceden tanımlandı.
+**Efor/insan incelemesi:** aktif YZ ve insan süresi ölçülmedi; koşu/CI saatleri efora çevrilmedi. İnsan incelemesi yapılmış sayılmadı; kullanıcı ek onay beklenmemesini yetkilendirdi. Bu yetki performans kabulü veya veri kaybı kararını otomatik kapatmaz.
+**Kanıt:** [takip raporu](../WBS-6-performans-takip-asli-ceren.md), [5VU protokolü](../../ortam/testler/wbs6-current5/PROTOKOL.md), [K10/kalibrasyon](../../ortam/testler/wbs6-profile/README.md). Başka üyelerin belge/kod bölümleri değiştirilmedi.
+
+Hedefli tekrar tamamlandı: yalnız browser için6 CPU üreticiyle taze eski/yeni40 resmi5 VU koşu,40/40 kapasite ve929/929 ham kontrol geçti. K8/K9 dört hedefte geçti;K10 dört hedefte DB RAM nedeniyle geçmedi. Önceki4 CPU kayıtları korundu;50 VU kapasite engeli ve genel kabul açık. İki serinin12 eşleşme duyarlılığı pHolm0,095238; yerelHolm4 ile başarı seçilmedi. Aktif YZ/insan eforu ölçülmedi.
+
+İlk teslim denetiminde henüz üretilmeyen kendi makbuzuna bağlantı kontrolü başarısız oldu; özgün denetim coverage/delivery-initial-bootstrap.json içinde korundu. Denetleyicinin bu üretilen hedefi tanıması düzeltildi; ham ölçüm verisi değiştirilmedi.

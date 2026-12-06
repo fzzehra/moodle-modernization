@@ -1,0 +1,191 @@
+{
+  "metrics": {
+    "page_response_ms": {
+      "contains": "time",
+      "values": {
+        "avg": 2.668027533333334,
+        "med": 2.889394,
+        "p(95)": 3.8652321999999995
+      },
+      "type": "trend"
+    },
+    "vus_max": {
+      "values": {
+        "value": 5,
+        "min": 5,
+        "max": 5
+      },
+      "type": "gauge",
+      "contains": "default"
+    },
+    "http_req_tls_handshaking": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0,
+        "med": 0,
+        "p(95)": 0
+      }
+    },
+    "page_requests": {
+      "contains": "default",
+      "values": {
+        "count": 75,
+        "rate": 4.830668184703156
+      },
+      "type": "counter"
+    },
+    "vus": {
+      "values": {
+        "max": 5,
+        "value": 5,
+        "min": 5
+      },
+      "type": "gauge",
+      "contains": "default"
+    },
+    "iterations": {
+      "values": {
+        "count": 75,
+        "rate": 4.830668184703156
+      },
+      "type": "counter",
+      "contains": "default"
+    },
+    "http_req_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 7.3058814000000005,
+        "med": 3.049841,
+        "p(95)": 42.182273799999834
+      }
+    },
+    "http_req_duration{expected_response:true}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 7.3058814000000005,
+        "med": 3.049841,
+        "p(95)": 42.182273799999834
+      }
+    },
+    "http_req_connecting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.07520853333333333,
+        "med": 0,
+        "p(95)": 0.5872693499999984
+      }
+    },
+    "http_req_failed": {
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 90
+      },
+      "type": "rate"
+    },
+    "data_received": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 326217,
+        "rate": 21011.28110945746
+      }
+    },
+    "page_failure_rate": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 75
+      }
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 87810,
+        "rate": 5655.746310650456
+      }
+    },
+    "http_req_blocked": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.10717093333333332,
+        "med": 0.00638,
+        "p(95)": 0.6441653499999984
+      }
+    },
+    "http_req_receiving": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.09409811111111109,
+        "med": 0.08141100000000001,
+        "p(95)": 0.16205119999999998
+      }
+    },
+    "http_req_sending": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.03096206666666667,
+        "med": 0.022262,
+        "p(95)": 0.0854767
+      }
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 90,
+        "rate": 5.796801821643787
+      }
+    },
+    "http_req_waiting": {
+      "contains": "time",
+      "values": {
+        "avg": 7.180821222222218,
+        "med": 2.912459,
+        "p(95)": 42.03598129999983
+      },
+      "type": "trend"
+    },
+    "iteration_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 1005.5202214,
+        "avg": 1004.0233626666671,
+        "med": 1003.996746
+      }
+    }
+  },
+  "root_group": {
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": [],
+    "checks": []
+  },
+  "options": {
+    "summaryTrendStats": [
+      "avg",
+      "med",
+      "p(95)"
+    ],
+    "summaryTimeUnit": "",
+    "noColor": false
+  },
+  "state": {
+    "testRunDurationMs": 15525.802463,
+    "isStdOutTTY": false,
+    "isStdErrTTY": false
+  }
+}

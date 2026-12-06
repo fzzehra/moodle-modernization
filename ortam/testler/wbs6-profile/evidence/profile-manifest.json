@@ -1,0 +1,97 @@
+{
+  "application_commit": "12096949a23b07edc14f6a33c6c7f69a28ad816c",
+  "profiling_not_acceptance_run": true,
+  "tool": "dotnet-counters10.0.750501",
+  "new_config_delta": [
+    "private Unix diagnostic port",
+    "diagnostics enabled for profile only"
+  ],
+  "selected_business_tables_unchanged": true,
+  "queries_read_only": true,
+  "pooling_configuration_changed": false,
+  "old_quiescence_seconds": 60,
+  "new_quiescence_seconds": 360,
+  "runs": [
+    {
+      "system": "old",
+      "phases": [
+        {
+          "phase": "baseline",
+          "time": "2026-12-06T13:49:24.369329+00:00"
+        },
+        {
+          "phase": "load_with_setup",
+          "time": "2026-12-06T13:49:39.369749+00:00"
+        },
+        {
+          "phase": "quiescent",
+          "time": "2026-12-06T13:50:36.451078+00:00"
+        }
+      ],
+      "finished_utc": "2026-12-06T13:51:39.184789+00:00",
+      "sampler_errors": [],
+      "collector_exit": null,
+      "selected_business_tables_before": {
+        "m_assign": "8bbdc2e675d660d8f36e59f0627782017c43c7c706aa8d787de6a2745c131095",
+        "m_assign_submission": "f7c40e915bed53b7015e4d9903d305d6e647f7e4bec6147752c7361a3048f1f6",
+        "m_assign_user_flags": "54b10d60e1fdc6be79b50194bdb0e3e0d5f7158b1eead63089ee838746f0b0e9",
+        "m_assign_grades": "6dc3c9127b975acf431f3494f4b72c4db83d170a3a2f07a9a964f20964877195",
+        "m_grade_items": "a4c1367a1aaf8335458d2a730376aefdcbcd9c77af6e07558cde706d077617cb",
+        "m_grade_grades": "6164c8d68d3cba399d7904e3148eda041b257417f9481630a5e5e56b22b2715d"
+      },
+      "selected_business_tables_after": {
+        "m_assign": "8bbdc2e675d660d8f36e59f0627782017c43c7c706aa8d787de6a2745c131095",
+        "m_assign_submission": "f7c40e915bed53b7015e4d9903d305d6e647f7e4bec6147752c7361a3048f1f6",
+        "m_assign_user_flags": "54b10d60e1fdc6be79b50194bdb0e3e0d5f7158b1eead63089ee838746f0b0e9",
+        "m_assign_grades": "6dc3c9127b975acf431f3494f4b72c4db83d170a3a2f07a9a964f20964877195",
+        "m_grade_items": "a4c1367a1aaf8335458d2a730376aefdcbcd9c77af6e07558cde706d077617cb",
+        "m_grade_grades": "6164c8d68d3cba399d7904e3148eda041b257417f9481630a5e5e56b22b2715d"
+      },
+      "selected_business_tables_unchanged": true
+    },
+    {
+      "system": "new",
+      "phases": [
+        {
+          "phase": "baseline",
+          "time": "2026-12-06T13:51:45.226540+00:00"
+        },
+        {
+          "phase": "load_with_setup",
+          "time": "2026-12-06T13:52:00.226796+00:00"
+        },
+        {
+          "phase": "quiescent",
+          "time": "2026-12-06T13:52:40.629244+00:00"
+        }
+      ],
+      "finished_utc": "2026-12-06T13:58:42.980855+00:00",
+      "sampler_errors": [],
+      "collector_exit": 0,
+      "selected_business_tables_before": {
+        "Assignments": "bda8ca06bc08ab9c3ae1b0c1b9ada0a9e801606340006e62b3e94803e85db1de",
+        "Submissions": "9a7b76482f8889039b75cfd88846f75f7ad2f2c26953d821e4db494c2234e0e1",
+        "SubmissionRules": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "grd_assignment_grades": "5d4bb046d79a55a1f6a7eb0a6dc7bcd1970aa1d04a4302000063a6c47a5a5b3e",
+        "grd_categories": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "grd_items": "8d76d740b2622497d3e6f33de44083d0e03c2fc3b21a2fc6acc36274796b2c42",
+        "grd_grades": "f887250922018dee16f72bc130aaffeac0d1298aedd0e1e28a266340e5e6af96",
+        "file_blob": "e9a7a07ff0c403ac7a1dbaa9d5c116385b8067411d2b7f152dab1fdcb53a4ff0",
+        "file_entry": "a0695d207de4c275ffa3efea00e5ee31e1a9ee4b20626228eee7c124acad9307"
+      },
+      "selected_business_tables_after": {
+        "Assignments": "bda8ca06bc08ab9c3ae1b0c1b9ada0a9e801606340006e62b3e94803e85db1de",
+        "Submissions": "9a7b76482f8889039b75cfd88846f75f7ad2f2c26953d821e4db494c2234e0e1",
+        "SubmissionRules": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "grd_assignment_grades": "5d4bb046d79a55a1f6a7eb0a6dc7bcd1970aa1d04a4302000063a6c47a5a5b3e",
+        "grd_categories": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "grd_items": "8d76d740b2622497d3e6f33de44083d0e03c2fc3b21a2fc6acc36274796b2c42",
+        "grd_grades": "f887250922018dee16f72bc130aaffeac0d1298aedd0e1e28a266340e5e6af96",
+        "file_blob": "e9a7a07ff0c403ac7a1dbaa9d5c116385b8067411d2b7f152dab1fdcb53a4ff0",
+        "file_entry": "a0695d207de4c275ffa3efea00e5ee31e1a9ee4b20626228eee7c124acad9307"
+      },
+      "selected_business_tables_unchanged": true
+    }
+  ],
+  "limitations": "Collector overhead; first60s paired, new-only extension diagnostic. cgroup current includes page cache; not identical to Docker working-set RAM or managed heap. No leak absence proof."
+}

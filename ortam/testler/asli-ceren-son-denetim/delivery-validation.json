@@ -1,0 +1,809 @@
+{
+  "scope": "Offline integrity/scope;not full migration/performance acceptance",
+  "passed": 197,
+  "failed": 0,
+  "local_links": 187,
+  "secret_pattern_findings": [],
+  "preexisting_other_owner_missing_links": [
+    {
+      "file": "docs/WBS-6-kalite-olcumu.md",
+      "target": "../TestResults/wbs6-k4-real-auth-retry.trx",
+      "action": "pre-existing outside owned section;not edited"
+    },
+    {
+      "file": "docs/WBS-6-kalite-olcumu.md",
+      "target": "../TestResults/wbs6-k4-real-file.trx",
+      "action": "pre-existing outside owned section;not edited"
+    }
+  ],
+  "checks": [
+    {
+      "check": "tested-source:src/Moodle.Api/Errors/ApiErrorMiddleware.cs",
+      "passed": true
+    },
+    {
+      "check": "tested-source:tests/Moodle.FileConcurrencyProbe/Program.cs",
+      "passed": true
+    },
+    {
+      "check": "tested-source:tests/Moodle.E2eFixtures/Program.cs",
+      "passed": true
+    },
+    {
+      "check": "9actualHTTP/FILE tests",
+      "passed": true
+    },
+    {
+      "check": "other-owner-sections:WBS-4-yeni-islevler-aktarim.md",
+      "passed": true
+    },
+    {
+      "check": "other-owner-sections:WBS-6-kalite-olcumu.md",
+      "passed": true
+    },
+    {
+      "check": "other-owner-sections:WBS-7-surec-modeli.md",
+      "passed": true
+    },
+    {
+      "check": "append-only:docs/izlenebilirlik.md",
+      "passed": true
+    },
+    {
+      "check": "append-only:docs/asg-wbs3/YZ-KAYDI.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/asli-ceren-gorev-denetimi.md:WBS-1-analiz.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/asli-ceren-gorev-denetimi.md:WBS-2-tasarim.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/asli-ceren-gorev-denetimi.md:asg-file-wbs3/WBS3-FINAL-FOLLOWUP.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/asli-ceren-gorev-denetimi.md:asg-arayuz/README.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/asli-ceren-gorev-denetimi.md:donusum/ASG.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/asli-ceren-gorev-denetimi.md:WBS-5-karsilastirmali-test.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/asli-ceren-gorev-denetimi.md:WBS-7-surec-modeli.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/asli-ceren-gorev-denetimi.md:../ortam/testler/asli-ceren-son-denetim/quality-validation.json",
+      "passed": true
+    },
+    {
+      "check": "link:docs/asli-ceren-gorev-denetimi.md:../ortam/testler/asli-ceren-son-denetim/performance-capacity-review.json",
+      "passed": true
+    },
+    {
+      "check": "link:docs/asli-ceren-gorev-denetimi.md:WBS-6-performans-takip-asli-ceren.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/donusum/ASG.md:../WBS-1-analiz.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/donusum/ASG.md:../WBS-2-tasarim.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/donusum/ASG.md:../WBS-3-gelistirme.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/donusum/ASG.md:../izlenebilirlik.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/donusum/ASG.md:../asg-wbs3/YZ-KAYDI.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/donusum/ASG.md:../asg-file-wbs3/DOGRULAMA.json",
+      "passed": true
+    },
+    {
+      "check": "link:docs/donusum/ASG.md:../asg-file-wbs3/SON-BOLUM-ENTEGRASYONU.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/donusum/ASG.md:../../ortam/testler/asg-grd/SONUCLAR.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/donusum/ASG.md:../asli-ceren-gorev-denetimi.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/donusum/ASG.md:../asli-ceren-gorev-denetimi.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/WBS-4-yeni-islevler-aktarim.md:asli-ceren-gorev-denetimi.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/WBS-6-kalite-olcumu.md:WBS-6-performans-asli-ceren.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/WBS-6-kalite-olcumu.md:../ortam/testler/wbs6/evidence/TABLES.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/WBS-6-kalite-olcumu.md:../ortam/testler/wbs6/evidence/verification.json",
+      "passed": true
+    },
+    {
+      "check": "link:docs/WBS-6-kalite-olcumu.md:../ortam/testler/wbs6/README.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/WBS-6-kalite-olcumu.md:../ortam/testler/wbs6/INVENTORY.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/WBS-6-kalite-olcumu.md:../ortam/testler/wbs6/evidence/TABLES.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/WBS-6-kalite-olcumu.md:WBS-6-performans-guncel-asli-ceren.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/WBS-6-kalite-olcumu.md:WBS-6-performans-guncel-asli-ceren.md#son-revizyonun-gerçek-sonuçları",
+      "passed": true
+    },
+    {
+      "check": "link:docs/WBS-6-kalite-olcumu.md:../ortam/testler/wbs6-current-latest/evidence/raw-verification.json",
+      "passed": true
+    },
+    {
+      "check": "link:docs/WBS-6-kalite-olcumu.md:../ortam/testler/wbs6-current-latest/evidence/capacity.json",
+      "passed": true
+    },
+    {
+      "check": "link:docs/WBS-6-kalite-olcumu.md:../ortam/testler/wbs6-current-latest/README.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/WBS-6-kalite-olcumu.md:WBS-6-performans-takip-asli-ceren.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/WBS-6-kalite-olcumu.md:../ortam/testler/wbs6-current5/evidence/TABLES.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/WBS-6-kalite-olcumu.md:../ortam/testler/wbs6-current5/evidence/capacity.json",
+      "passed": true
+    },
+    {
+      "check": "link:docs/WBS-6-kalite-olcumu.md:../ortam/testler/wbs6-profile/evidence/calibration6cpu/capacity.json",
+      "passed": true
+    },
+    {
+      "check": "link:docs/WBS-6-kalite-olcumu.md:../ortam/testler/wbs6-profile/evidence/profile-summary.json",
+      "passed": true
+    },
+    {
+      "check": "link:docs/WBS-6-kalite-olcumu.md:../ortam/testler/wbs6-current5/README.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/WBS-6-kalite-olcumu.md:../ortam/testler/wbs6-current5-browser6/evidence/TABLES.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/WBS-6-kalite-olcumu.md:../ortam/testler/wbs6-current5-browser6/evidence/capacity.json",
+      "passed": true
+    },
+    {
+      "check": "link:docs/WBS-6-kalite-olcumu.md:../ortam/testler/wbs6-current5-browser6/evidence/raw-verification.json",
+      "passed": true
+    },
+    {
+      "check": "link:docs/WBS-6-kalite-olcumu.md:asli-ceren-gorev-denetimi.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/WBS-7-surec-modeli.md:../src/Moodle.Infrastructure/Files/SeedScannerWait.cs",
+      "passed": true
+    },
+    {
+      "check": "link:docs/WBS-7-surec-modeli.md:asli-ceren-gorev-denetimi.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-2-tasarim.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-auth-01/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-auth-02/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-auth-03/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-auth-04/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-auth-05/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-auth-06/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-auth-07/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-auth-08/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-auth-09/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-auth-06/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-auth-01/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-auth-05/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-auth-04/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-auth-06/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-auth-05/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-auth-01/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-auth-08/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-auth-02/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-auth-07/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-auth-10/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-auth-10/debug-gelistirici/kayit.json",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-auth-02/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-auth-07/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-2-tasarim.md#331-veri-tasarımı",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-2-tasarim.md#331-veri-tasarımı",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-2-tasarim.md#332-rest-api",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../src/Moodle.Infrastructure/Migration/Adv/CourseCompletionsStep.cs",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-4-yeni-islevler-aktarim.md#110-ders-tamamlama-verisinin-aktarımı-sinem",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/aktarim/evidence/adv-course-completions/first/report.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-2-tasarim.md#332-rest-api",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-2-tasarim.md#332-rest-api",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-2-tasarim.md#332-rest-api",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-2-tasarim.md#332-rest-api",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-2-tasarim.md#332-rest-api",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-2-tasarim.md#332-rest-api",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:asg-wbs3/TESLIM-RAPORU.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:asg-file-wbs3/TESLIM-RAPORU.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:asg-file-wbs3/SON-BOLUM-ENTEGRASYONU.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-asg-02/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:asg-arayuz/README.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-1-analiz.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:asg-wbs3/TESLIM-RAPORU.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:asg-file-wbs3/TESLIM-RAPORU.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:asg-file-wbs3/SON-BOLUM-ENTEGRASYONU.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:asg-arayuz/README.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-1-analiz.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:asg-wbs3/TESLIM-RAPORU.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:asg-file-wbs3/TESLIM-RAPORU.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:asg-file-wbs3/SON-BOLUM-ENTEGRASYONU.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-asg-03/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:asg-arayuz/README.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-1-analiz.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:asg-wbs3/TESLIM-RAPORU.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:asg-file-wbs3/TESLIM-RAPORU.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:asg-file-wbs3/SON-BOLUM-ENTEGRASYONU.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-asg-01/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:asg-arayuz/README.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:asg-wbs3/TESLIM-RAPORU.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:asg-file-wbs3/TESLIM-RAPORU.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:asg-file-wbs3/SON-BOLUM-ENTEGRASYONU.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-asg-04/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:asg-arayuz/README.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:asg-wbs3/TESLIM-RAPORU.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:asg-file-wbs3/TESLIM-RAPORU.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:asg-file-wbs3/SON-BOLUM-ENTEGRASYONU.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-asg-05/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:asg-arayuz/README.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:asg-file-wbs3/WBS3-FINAL-FOLLOWUP.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-grd-01/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-grd-02/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-1-analiz.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:wbs5-grd-karsilastirma.md#t-grd-03-kök-neden-ve-düzeltme-kaydı",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#53-bulgular",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:wbs5-grd-karsilastirma.md#t-grd-03-kalem-bulgusu-kök-neden-ve-önerilen-düzeltme",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-1-analiz.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:wbs5-grd-karsilastirma.md#t-grd-06-tarayıcı-kontrolü",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-grd-01/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-grd-04/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/karsilastirma/evidence/t-grd-05/tablo.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-6-performans-asli-ceren.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/wbs6/README.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/wbs6/evidence/TABLES.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/wbs6/evidence/verification.json",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/wbs6/evidence/failures/README.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/wbs6/evidence/comparison.json",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/wbs6/evidence/runtime-manifest.json",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/wbs6/evidence/roles-and-versions.json",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-6-kalite-olcumu.md#2-performans-k8-k9-k10-aslı-ceren",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-6-performans-guncel-asli-ceren.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/wbs6-current-latest/evidence/raw-verification.json",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-6-performans-guncel-asli-ceren.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/wbs6-current-latest/evidence/raw-verification.json",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-6-performans-guncel-asli-ceren.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/wbs6-current-latest/evidence/raw-verification.json",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:WBS-6-performans-takip-asli-ceren.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:../ortam/testler/wbs6-current5-browser6/README.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/izlenebilirlik.md:asli-ceren-gorev-denetimi.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/asg-wbs3/YZ-KAYDI.md:YZ-SURE-DEGERLENDIRMESI.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/asg-wbs3/YZ-KAYDI.md:YZ-SURE-KANITI.json",
+      "passed": true
+    },
+    {
+      "check": "link:docs/asg-wbs3/YZ-KAYDI.md:../WBS-6-performans-asli-ceren.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/asg-wbs3/YZ-KAYDI.md:../../ortam/testler/wbs6/README.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/asg-wbs3/YZ-KAYDI.md:../../ortam/testler/wbs6/evidence/verification.json",
+      "passed": true
+    },
+    {
+      "check": "link:docs/asg-wbs3/YZ-KAYDI.md:../WBS-6-performans-takip-asli-ceren.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/asg-wbs3/YZ-KAYDI.md:../../ortam/testler/wbs6-current5/PROTOKOL.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/asg-wbs3/YZ-KAYDI.md:../../ortam/testler/wbs6-profile/README.md",
+      "passed": true
+    },
+    {
+      "check": "link:docs/asg-wbs3/YZ-KAYDI.md:../asli-ceren-gorev-denetimi.md",
+      "passed": true
+    },
+    {
+      "check": "link:ortam/testler/asli-ceren-son-denetim/README.md:../../../docs/asli-ceren-gorev-denetimi.md",
+      "passed": true
+    },
+    {
+      "check": "link:ortam/testler/asli-ceren-son-denetim/README.md:quality-validation.json",
+      "passed": true
+    },
+    {
+      "check": "link:ortam/testler/asli-ceren-son-denetim/README.md:performance-capacity-review.json",
+      "passed": true
+    },
+    {
+      "check": "link:ortam/testler/asli-ceren-son-denetim/README.md:delivery-validation.json",
+      "passed": true
+    },
+    {
+      "check": "sensitive-patterns0",
+      "passed": true
+    }
+  ]
+}

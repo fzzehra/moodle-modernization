@@ -345,6 +345,9 @@ Seray #122/#127 gerçek adımları ve CLI ile62kaynak ID eşlemesi doğrulandı:
 
 [Gerçek kaynak ve test kanıtı](../ortam/testler/asg-grd/aktarim-gercek/README.md). Üretim/test source hashleri kayıtlı; aktif YZ/insan eforu ölçülmedi, hiçbir eski test yeni revizyonde çalışmış sayılmadı.
 
+
+**06.12.2026 son görev denetimi:** [Güncel sahiplik/gerçek sonuç tablosu](asli-ceren-gorev-denetimi.md). Seray gerçek AUTH/CRS ve62 IDeşleme doğrulandı; altyapı engeli kalktı. #105'te78 entegrasyon+8 birim,gerçekCLI/19 fixture geçti; özgün Moodle499 tablo hashleri dry/ilk/tekrar aynı. Tam ASG aktarımı üçünde exit1 ve kendi9 tabloda0 satır;4new/10 HTML/dolu eşlenmeyen ayarlar/not sırası/alan kapsamı nedeniyle D03/D04/D09/ilgiliD13 kabulü açık. Kaynak değiştirilmedi veya kapsam onaysız daraltılmadı. K8/K9 son geçerli5 VU'da geçti;K10 DB RAM geçmedi,50 VU için yeterli üretici yok; aynı8 CPUhostta geçersiz yük tekrar edilmedi. Ölçüm revizyonu1209694 olarak korunur, yeni main'e atfedilmez. K11/K12 başkasının işi. Aktif YZ/insan eforu ölçülmedi, ek insan incelemesi beklenmiyor. Başka sahiplerin bölümleri korunur.
+
 ## 5. Nihai proje raporu (Fatma Zehra)
 
 Nihai rapor ayrı bir dosyada hazırlanır; diğer parçalar bitince tamamlanır. Bu bölüm o zaman bağlantıyla güncellenir.

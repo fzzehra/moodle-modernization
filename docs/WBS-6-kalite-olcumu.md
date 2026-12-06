@@ -117,6 +117,9 @@ K10 ayrı profil tamamlandı: gerçek System.Runtime CSV, cgroup ve read-only Po
 
 **Hedefli5 VU browser tekrarı:** korunmuş varsayılan1209694 uygulamasında yalnız bu katman6 CPU üreticiyle taze eski/yeni40 resmi koşuyla tekrarlandı.40/40 kapasite ve929/929 ham kontrol geçti;0throttle/OOM. Eski/yeni p95 katalog4389,67/268,30;ders4644,30/246,71;ödev4553,26/154,08;not4778,22/292,79ms; tüm hata oranları0. K8 göreli veK9 dört hedefte geçti. **K10 dört hedefte de DB ortalama/tepe RAM nedeniyle geçmedi.** İlk4 CPU serisi silinmedi; HTML kendi4 CPU40 koşusuyla, browser kendi6 CPU40 koşusuyla ayrı değerlendirilir.50 VU engeli sürer. [Tam tablolar](../ortam/testler/wbs6-current5-browser6/evidence/TABLES.md), [kapasite](../ortam/testler/wbs6-current5-browser6/evidence/capacity.json), [ham doğrulama](../ortam/testler/wbs6-current5-browser6/evidence/raw-verification.json). Holm12 duyarlılığı p=0,095238; anlamlılık/üretim kapasitesi kabulü çıkarılmaz.
 
+
+**06.12.2026 son görev denetimi:** [Güncel sahiplik/gerçek sonuç tablosu](asli-ceren-gorev-denetimi.md). Seray gerçek AUTH/CRS ve62 IDeşleme doğrulandı; altyapı engeli kalktı. #105'te78 entegrasyon+8 birim,gerçekCLI/19 fixture geçti; özgün Moodle499 tablo hashleri dry/ilk/tekrar aynı. Tam ASG aktarımı üçünde exit1 ve kendi9 tabloda0 satır;4new/10 HTML/dolu eşlenmeyen ayarlar/not sırası/alan kapsamı nedeniyle D03/D04/D09/ilgiliD13 kabulü açık. Kaynak değiştirilmedi veya kapsam onaysız daraltılmadı. K8/K9 son geçerli5 VU'da geçti;K10 DB RAM geçmedi,50 VU için yeterli üretici yok; aynı8 CPUhostta geçersiz yük tekrar edilmedi. Ölçüm revizyonu1209694 olarak korunur, yeni main'e atfedilmez. K11/K12 başkasının işi. Aktif YZ/insan eforu ölçülmedi, ek insan incelemesi beklenmiyor. Başka sahiplerin bölümleri korunur.
+
 ## 3. Kullanım kolaylığı ve erişilebilirlik: K11, K12 (İrem)
 
 Herkesin arayüz düzeninden sonra ölçülür.

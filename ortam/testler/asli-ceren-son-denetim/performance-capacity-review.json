@@ -1,0 +1,12 @@
+{
+  "current_cpus": 8,
+  "current_memory_bytes": 8222576640,
+  "new_load_runs": 0,
+  "reference": "ortam/testler/wbs6-profile/evidence/calibration6cpu/capacity.json",
+  "last_calibration_new_targets_passed": 0,
+  "reason": "Same8CPU LinuxVM;6CPU50VU generator throttled in all4newtargets. No separate adequate generator supplied;do not repeat invalid50VU loads.",
+  "last_valid_application_revision": "12096949a23b07edc14f6a33c6c7f69a28ad816c",
+  "current_revision_has_new_AUTH_CRS_ADV_FILE_changes": true,
+  "current_main_performance_acceptance": false,
+  "K10": "Prior valid5VU browser K10failed DB RAM4/4; separate GC/DB profile preserved. No unvalidated pool tuning or relaxed criteria."
+}

@@ -1085,32 +1085,47 @@ Zorunlu ön şart sağlanmıyorsa kayıt talebi oluşturulmaz, `422` ile reddedi
 
 #### 3.3.2 REST API
 
-Yollar `/api/v1` önekini ve §3.4.2'deki hata biçimini kullanır (`401/403/404/409/422`).
+Yollar `/api/v1` önekini ve §3.4.2'deki hata biçimini kullanır (`401/403/404/409/422`). İlk taslak aşağıdaki gibiydi; **gerçekleşen uçlar farklı** — WBS-4'te ADV 1 (Sinem, `AdvEndpoints.cs`) ve ADV 2 (Fatma Zehra, `AdvDecisionEndpoints.cs`) olarak geliştirildi, uygulanmış dört uç aşağıda (05.12.2026'da koda bakılarak doğrulandı); geri kalanı henüz yazılmadı.
+
+**Uygulanmış (`src/Moodle.Api/Advising/`):**
+
+| Metot | Yol | İstek | Yanıt | Yetki |
+| --- | --- | --- | --- | --- |
+| GET | `/courses/{courseId}/advising-settings` | — | `200` `{maxActiveStudents, requiresAdvisorApproval, version}` | `adv.capacity.manage` (ders bağlamında: site yöneticisi veya öğretmen) |
+| PUT | `/courses/{courseId}/advising-settings` | `maxActiveStudents (null=sınırsız), requiresAdvisorApproval, version` (üçü de zorunlu) | `200` güncel ayar | `adv.capacity.manage` |
+| GET | `/enrollment-requests?status=pending[&advisorId=]` | — | `200` bekleyen taleplerin listesi (`id, courseId, courseName, studentUserId, status, requiresAdvisorApproval, createdAt, version`) | K4: öğrencinin **etkin danışmanı** veya site yöneticisi (danışman yalnız kendi öğrencilerini görür, `advisorId` olmadan oturumdaki danışmana süzülür) |
+| POST | `/enrollment-requests/{requestId}/decision` | `decision ("approve"\|"reject"), reason?, version` | `200` güncellenmiş talep; onaylandıysa CRS kaydını tetikler | Aynı K4 kuralı (etkin danışman veya yönetici); `reject` için `reason` zorunlu |
+
+`decision` uç noktasının gerçek hata kodları (WBS-2 §3.4.2'nin ötesinde, ADV'ye özgü): `422 invalid_decision`/`adv_reason_required`/`adv_reason_too_long`; `409 version_conflict`/`adv_request_not_pending`/`adv_course_full`/`adv_prerequisite_no_longer_met`/`adv_enrolment_conflict`/`adv_already_enrolled`; `503 auth_not_ready` (AUTH yer tutucuları ADV'yi açamaz, CRS ile aynı kural).
+
+**Henüz yazılmamış (orijinal taslaktan, hâlâ geçerli ihtiyaç):**
 
 | Metot | Yol | İstek | Yanıt | Hangi rol çağırabilir |
 | --- | --- | --- | --- | --- |
 | POST | `/courses/{courseId}/prerequisites` | `requiredCourseId, kind, note` | `201` ön şart kuralı | Dersi yönetebilen öğretmen veya yönetici |
 | GET | `/courses/{courseId}/prerequisites` | — | `200` kural listesi | Dersi görebilen herkes |
 | POST | `/students/{studentId}/advisor` | `advisorUserId` | `200` güncel atama | Yönetici |
-| GET | `/students/{studentId}/eligible-courses` | — | `200` `{ eligible: [...], blockedByHardPrerequisite: [...], softWarnings: [...] }` | Öğrencinin kendisi veya danışmanı |
-| POST | `/courses/{courseId}/enrollment-requests` | — (öğrenci kimliği oturumdan alınır) | `201` talep (`pending`/`autoApproved`) veya `422` (sağlanmayan zorunlu ön şart) | Öğrenci |
-| GET | `/enrollment-requests?status=pending` | Sorgu: `advisorId` | `200` danışmanın bekleyen talepleri | İlgili danışman veya yönetici |
-| POST | `/enrollment-requests/{id}/decision` | `decision (approve\|reject), reason, version` | `200` güncellenmiş talep; onaylandıysa CRS kaydını tetikler | Talebin atandığı danışman veya yönetici |
+| POST | `/courses/{courseId}/enrollment-requests` | — (öğrenci kimliği oturumdan alınır) | `201` talep (`pending`/`autoApproved`) veya `422` (sağlanmayan zorunlu ön şart) | Öğrenci (K4: hedef derste henüz rolü olmayan, yönetici olmayan herkes — bkz. `CapabilityRules.AdvRequestCreate`) |
+
+`GET /students/{studentId}/eligible-courses` orijinal taslaktan çıkarıldı: bu ihtiyaç PLAN modülünde karşılandı (`GET /students/me/plan`, §3.3 İrem → WBS-4 PLAN, `PlanRecommendationService`), ayrı bir ADV ucu olarak tekrar yazılmadı.
 
 #### 3.3.3 Gereksinim eşlemesi
 
-| Uç | Gereksinim |
-| --- | --- |
-| `POST`/`GET /courses/{id}/prerequisites` | ADV-FR-01 |
-| `POST /enrollment-requests` | ADV-FR-02, 03, 06 |
-| `GET /eligible-courses` | ADV-FR-07 |
-| `POST /enrollment-requests/{id}/decision` | ADV-FR-04, 05 |
-| `POST /students/{id}/advisor` | ADV-FR-04 (danışman ataması önkoşulu) |
+| Uç | Gereksinim | Durum |
+| --- | --- | --- |
+| `GET`/`PUT /courses/{id}/advising-settings` | ADV-FR-06 (kontenjan), K5 (danışman onayı ayarı) | Uygulandı |
+| `GET /enrollment-requests?status=pending` | ADV-FR-04 | Uygulandı |
+| `POST /enrollment-requests/{id}/decision` | ADV-FR-04, 05 | Uygulandı |
+| `POST`/`GET /courses/{id}/prerequisites` | ADV-FR-01 | Henüz yazılmadı |
+| `POST /courses/{id}/enrollment-requests` | ADV-FR-02, 03, 06 | Henüz yazılmadı |
+| `POST /students/{id}/advisor` | ADV-FR-04 (danışman ataması önkoşulu) | Henüz yazılmadı |
+| ~~`GET /eligible-courses`~~ | ADV-FR-07 | PLAN'a taşındı (`GET /students/me/plan`) |
 
 #### 3.3.4 Açık noktalar
 
-- CRS'nin kayıt API'si (WBS-2 §3.2) henüz yazılmadı; onay kararının CRS'yi nasıl tetikleyeceği (senkron çağrı mı, olay mı) Sinem'in tasarımıyla birlikte kesinleşecek.
-- Kontenjan bilgisinin ADV'ye CRS'den nasıl geleceği (sorgu mu, olay mı) aynı şekilde açık.
+- ~~CRS'nin kayıt API'si henüz yazılmadı~~ — çözüldü: onay kararı CRS'nin `ICourseEnrolmentCommand`'ını senkron çağırır (ADV kendi `user_enrolments` yazmaz).
+- ~~Kontenjan bilgisinin ADV'ye CRS'den nasıl geleceği~~ — çözüldü: `advising-settings`teki `maxActiveStudents` ADV'nin kendi verisi; etkin öğrenci sayımı K2 kararına göre (yalnızca etkin kayıtlar).
+- Ön şart kuralı tanımlama (`prerequisites`), öğrenciye danışman atama (`/advisor`) ve öğrencinin kendi kayıt talebini oluşturma (`POST enrollment-requests`) uçları hâlâ yazılmadı — K4'ün ilgili yetenekleri (`adv.prerequisite.manage`, `adv.request.create`) `CapabilityRules`'ta hazır, uçların kendisi bekliyor.
 - Danışmana "yeni talep var" bildirimi ilk sürüm kapsamı dışıdır (bkz. WBS-1 §4.3.8).
 
 ### 3.4 Ödev ve teslim (Aslı Ceren)

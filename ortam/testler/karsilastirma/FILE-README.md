@@ -39,7 +39,7 @@ Koşu çıktıları repo dışındaki `moodle-lab/ceren-file-wbs5-runs/functiona
 
 ## Bulgu sahipliği
 
-T-FILE-02 taslağın commit sonrası kalması/tüketilmesi, T-FILE-12 ad temizleme/ret farkları açıkça Fark'tır. Yeni sistemde üretim düzeltmesi yapılmadı. ASG/FILE sorumlusu ve gereksinim/ortak rapor sorumlusu bilinçli fark mı hata mı olduğunu değerlendirmelidir. T-FILE-07 retention farkı mevcut BUG-03 düzeltmesi bağlamında ayrı anlatılır. Genel K1–K3 oranları bu paket tarafından değiştirilmez.
+T-FILE-02 taslağın commit sonrası kalması/tüketilmesi, T-FILE-12 ad temizleme/ret farkları açıkça Fark'tır. Yeni sistemde üretim düzeltmesi yapılmadı. 08.12.2026’da kullanıcı, Zehra’nın bu iki senaryoyu bilinçli tasarım farkı olarak yazılı kesin kabul ettiğini iletti; [karar kaydı](../../../docs/donusum/FILE.md#t-file-02-ve-t-file-12). Bu kabul yeni koşu veya WBS-5 sonucunun Aynı yapılması değildir. T-FILE-07 retention farkı mevcut BUG-03 düzeltmesi bağlamında ayrı anlatılır. Genel K1–K3 oranları bu paket tarafından değiştirilmez.
 
 ## .NET ve teslim kontrolleri
 

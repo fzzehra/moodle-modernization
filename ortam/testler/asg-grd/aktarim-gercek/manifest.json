@@ -37,8 +37,8 @@
     },
     {
       "path": "APPROVED-ARCHIVE.md",
-      "bytes": 7765,
-      "sha256": "aebae05e698ebf4d07e125d79598f539e2b33288ea5cf5a69722602aec9bb18d"
+      "bytes": 7906,
+      "sha256": "ca9420734c2bf137304e54c8ce4049e8ae50b529aafa2875a30b0cf48dd21fd2"
     },
     {
       "path": "live_validate.py",

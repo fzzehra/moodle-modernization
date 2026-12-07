@@ -1,0 +1,4 @@
+/* ADV sayfaları: app.css'teki kabuk, renkler ve crs-* panel/tablo sınıfları üzerine küçük eklemeler. */
+.adv-decision { min-width: 16rem; }
+.adv-decision label { display: block; font-weight: 550; margin-bottom: .35rem; }
+.adv-decision textarea { display: block; width: 100%; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: .375rem; background: var(--bg); color: var(--fg); font: inherit; resize: vertical; }

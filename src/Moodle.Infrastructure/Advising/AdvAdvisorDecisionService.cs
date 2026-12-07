@@ -35,22 +35,43 @@ public sealed class AdvAdvisorDecisionService(
         var userId = RequireUser();
         if (advisorUserId is <= 0)
             throw AppException.Validation("invalid_user", "Geçersiz kullanıcı.");
-        if (advisorUserId is { } other && other != userId && !await IsSiteDeciderAsync(userId, ct))
+        var isSite = advisorUserId != userId && await IsSiteDeciderAsync(userId, ct);
+        if (advisorUserId is { } other && other != userId && !isSite)
             throw new AppException("forbidden", "Başka bir danışmanın taleplerini görme yetkiniz yok.", 403);
-        var advisor = advisorUserId ?? userId;
 
-        // Danışmanın öğrencileri ADV'nin kendi atama tablosundan okunur (aynı modül). IAdvisorAssignmentQuery'de bu sorgu
-        // yok; Sinem'in altıncı ortak sözleşmesi gelince ona taşınır.
-        return await (
-                from r in adv.EnrolmentRequests.AsNoTracking()
+        var pending = adv.EnrolmentRequests.AsNoTracking()
+            .Where(r => r.Status == EnrolmentRequestStatus.Pending && r.RequiresAdvisorApproval);
+        // Site yöneticisi parametresiz istekte bütün bekleyen talepleri görür (tek sorgu).
+        if (advisorUserId is null && isSite)
+            return await Project(pending).ToListAsync(ct);
+
+        var advisor = advisorUserId ?? userId;
+        // ADV-NFR-01: aday küme atama tablosuyla daraltılır (maliyet danışmanın kendi öğrencileriyle sınırlı); görünürlük
+        // kararı karar ucundakiyle aynı kontrolden, IAdvisorAssignmentQuery'den geçer. Öğrenci başına bir sorgu (N+1)
+        // bilinçli: Sinem'in altıncı ortak sözleşmesi (danışmanın öğrencileri) gelince tek sorguya çevrilecek.
+        var candidates = await Project(
+                from r in pending
                 join a in adv.AdvisorAssignments.AsNoTracking() on r.StudentUserId equals a.StudentUserId
                 where a.Active && a.AdvisorUserId == advisor
-                      && r.Status == EnrolmentRequestStatus.Pending && r.RequiresAdvisorApproval
-                orderby r.CreatedAt, r.Id
-                select new EnrolmentRequestInfo(r.Id, r.CourseId, r.StudentUserId, r.Status, r.RequiresAdvisorApproval,
-                    r.DecidedByUserId, r.DecidedAt, r.Reason, r.CreatedAt, r.Version))
+                select r)
             .ToListAsync(ct);
+        var visible = new Dictionary<int, bool>();
+        var result = new List<EnrolmentRequestInfo>(candidates.Count);
+        foreach (var request in candidates)
+        {
+            if (!visible.TryGetValue(request.StudentUserId, out var ok))
+                visible[request.StudentUserId] = ok =
+                    await advisors.FindActiveAdvisorIdAsync(request.StudentUserId, ct) == advisor;
+            if (ok)
+                result.Add(request);
+        }
+        return result;
     }
+
+    private static IQueryable<EnrolmentRequestInfo> Project(IQueryable<EnrolmentRequest> requests) =>
+        requests.OrderBy(r => r.CreatedAt).ThenBy(r => r.Id)
+            .Select(r => new EnrolmentRequestInfo(r.Id, r.CourseId, r.StudentUserId, r.Status, r.RequiresAdvisorApproval,
+                r.DecidedByUserId, r.DecidedAt, r.Reason, r.CreatedAt, r.Version));
 
     public async Task<EnrolmentRequestInfo> DecideAsync(int requestId, AdvisorDecisionRequest decision, CancellationToken ct = default)
     {

@@ -127,6 +127,25 @@ public sealed class AdvDecisionTests
     }
 
     [Fact]
+    public async Task ADV_FR_04_page_uses_shared_table_layout_and_shows_pending_status()
+    {
+        using var handler = Handler(_ => Json(new[] { Pending }));
+        await using var context = Context(handler);
+        var page = context.Render<AdvisorRequests>();
+        page.WaitForAssertion(() => page.Find("tr[data-request-id='11']"));
+
+        var table = page.Find(".crs-table-wrap > table");
+        Assert.False(table.HasAttribute("class"));
+        Assert.Empty(page.FindAll(".adv-table"));
+        Assert.Equal("Onay bekleyen 1 talep", table.QuerySelector("caption")!.TextContent);
+        Assert.Contains(page.FindAll("thead th"), th => th.TextContent == "Durum");
+        Assert.Contains("Onay bekliyor", page.Find("tr[data-request-id='11']").TextContent);
+        Assert.NotNull(page.Find("td.adv-decision textarea#adv-reason-11"));
+        Assert.Equal("crs-primary", page.FindAll("button").First(b => b.TextContent == "Onayla").GetAttribute("class"));
+        Assert.Equal("crs-danger", page.FindAll("button").First(b => b.TextContent == "Reddet").GetAttribute("class"));
+    }
+
+    [Fact]
     public async Task ADV_FR_05_page_requires_a_reason_before_rejecting()
     {
         using var handler = Handler(r => r.Method == "GET" ? Json(new[] { Pending }) : Json(Approved with { Status = 3, Reason = "Uygun değil" }));

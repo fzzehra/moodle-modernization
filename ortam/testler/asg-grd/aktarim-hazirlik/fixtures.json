@@ -1,0 +1,4195 @@
+{
+  "format_version": 1,
+  "scope": "Design fixtures, not runner output. Expected rows are proposals pending listed decisions and common contracts. Each fixture starts independently with declared prerequisites. Source rows are minimal table-shaped inputs for future extraction adapters, not executable complete Moodle SQL dumps; omitted unrelated required fields need a future DB fixture loader.",
+  "cases": [
+    {
+      "id": "F01",
+      "title": "Normal assignment: section ID is not ordinal",
+      "synthetic_only": true,
+      "executed_import": false,
+      "prerequisites": {
+        "target_empty": true,
+        "seed_disabled": true,
+        "users": [
+          710,
+          711,
+          720
+        ],
+        "courses": [
+          41
+        ],
+        "sections": [
+          {
+            "id": 501,
+            "courseId": 41,
+            "ordinal": 2
+          }
+        ],
+        "id_policy": "preserve source IDs; runner must validate identity sequences"
+      },
+      "source": {
+        "assign": [
+          {
+            "id": 101,
+            "course": 41,
+            "name": "Synthetic assignment",
+            "intro": "Synthetic instructions",
+            "introformat": 0,
+            "allowsubmissionsfromdate": 1700000000,
+            "duedate": 1700100000,
+            "cutoffdate": 1700200000,
+            "submissiondrafts": 1,
+            "teamsubmission": 0,
+            "grade": 100,
+            "timemodified": 1700000000
+          }
+        ],
+        "modules": [
+          {
+            "id": 7,
+            "name": "assign"
+          }
+        ],
+        "course_sections": [
+          {
+            "id": 501,
+            "course": 41,
+            "section": 2
+          }
+        ],
+        "course_modules": [
+          {
+            "id": 301,
+            "course": 41,
+            "module": 7,
+            "instance": 101,
+            "section": 501
+          }
+        ],
+        "context": [
+          {
+            "id": 901,
+            "contextlevel": 70,
+            "instanceid": 301
+          }
+        ],
+        "assign_plugin_config": [
+          {
+            "id": 1,
+            "assignment": 101,
+            "plugin": "onlinetext",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          },
+          {
+            "id": 2,
+            "assignment": 101,
+            "plugin": "file",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          }
+        ],
+        "assign_submission": [],
+        "assignsubmission_onlinetext": [],
+        "assignsubmission_file": [],
+        "assign_user_flags": [],
+        "assign_grades": [],
+        "grade_categories": [],
+        "grade_items": [],
+        "grade_grades": [],
+        "files": []
+      },
+      "expected": {
+        "classification": "proposed_importable",
+        "records": {
+          "Assignments": [
+            {
+              "Id": 101,
+              "CourseId": 41,
+              "SectionId": 501,
+              "Title": "Synthetic assignment",
+              "Instructions": "Synthetic instructions",
+              "OpensAt": "2023-11-14T22:13:20Z",
+              "DueAt": "2023-11-16T02:00:00Z",
+              "CutoffAt": "2023-11-17T05:46:40Z",
+              "RequiresConfirmation": true,
+              "EnabledSubmissionTypes": [
+                "text",
+                "file"
+              ],
+              "Version": 1
+            }
+          ],
+          "SubmissionRules": [],
+          "Submissions": [],
+          "grd_assignment_grades": [],
+          "grd_categories": [],
+          "grd_items": [],
+          "grd_grades": [],
+          "file_blob": [],
+          "file_entry": []
+        },
+        "counts": {
+          "Assignments": 1,
+          "SubmissionRules": 0,
+          "Submissions": 0,
+          "grd_assignment_grades": 0,
+          "grd_categories": 0,
+          "grd_items": 0,
+          "grd_grades": 0,
+          "file_blob": 0,
+          "file_entry": 0
+        },
+        "content_hashes": [],
+        "new_rows_on_second_run": null,
+        "unique_physical_contents": 0,
+        "source_row_counts": {
+          "assign": 1,
+          "modules": 1,
+          "course_sections": 1,
+          "course_modules": 1,
+          "context": 1,
+          "assign_plugin_config": 2,
+          "assign_submission": 0,
+          "assignsubmission_onlinetext": 0,
+          "assignsubmission_file": 0,
+          "assign_user_flags": 0,
+          "assign_grades": 0,
+          "grade_categories": 0,
+          "grade_items": 0,
+          "grade_grades": 0,
+          "files": 0
+        }
+      },
+      "acceptance": [
+        "One assignment; SectionId=501, never 2; source IDs preserved."
+      ],
+      "open_decisions": []
+    },
+    {
+      "id": "F02",
+      "title": "Text draft",
+      "synthetic_only": true,
+      "executed_import": false,
+      "prerequisites": {
+        "target_empty": true,
+        "seed_disabled": true,
+        "users": [
+          710,
+          711,
+          720
+        ],
+        "courses": [
+          41
+        ],
+        "sections": [
+          {
+            "id": 501,
+            "courseId": 41,
+            "ordinal": 2
+          }
+        ],
+        "id_policy": "preserve source IDs; runner must validate identity sequences"
+      },
+      "source": {
+        "assign": [
+          {
+            "id": 101,
+            "course": 41,
+            "name": "Synthetic assignment",
+            "intro": "Synthetic instructions",
+            "introformat": 0,
+            "allowsubmissionsfromdate": 1700000000,
+            "duedate": 1700100000,
+            "cutoffdate": 1700200000,
+            "submissiondrafts": 1,
+            "teamsubmission": 0,
+            "grade": 100,
+            "timemodified": 1700000000
+          }
+        ],
+        "modules": [
+          {
+            "id": 7,
+            "name": "assign"
+          }
+        ],
+        "course_sections": [
+          {
+            "id": 501,
+            "course": 41,
+            "section": 2
+          }
+        ],
+        "course_modules": [
+          {
+            "id": 301,
+            "course": 41,
+            "module": 7,
+            "instance": 101,
+            "section": 501
+          }
+        ],
+        "context": [
+          {
+            "id": 901,
+            "contextlevel": 70,
+            "instanceid": 301
+          }
+        ],
+        "assign_plugin_config": [
+          {
+            "id": 1,
+            "assignment": 101,
+            "plugin": "onlinetext",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          },
+          {
+            "id": 2,
+            "assignment": 101,
+            "plugin": "file",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          }
+        ],
+        "assign_submission": [
+          {
+            "id": 201,
+            "assignment": 101,
+            "userid": 710,
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "timestarted": 0,
+            "status": "draft",
+            "groupid": 0,
+            "attemptnumber": 0,
+            "latest": 1
+          }
+        ],
+        "assignsubmission_onlinetext": [
+          {
+            "id": 1201,
+            "assignment": 101,
+            "submission": 201,
+            "onlinetext": "Synthetic draft",
+            "onlineformat": 0
+          }
+        ],
+        "assignsubmission_file": [],
+        "assign_user_flags": [],
+        "assign_grades": [],
+        "grade_categories": [],
+        "grade_items": [],
+        "grade_grades": [],
+        "files": []
+      },
+      "expected": {
+        "classification": "proposed_importable",
+        "records": {
+          "Assignments": [
+            {
+              "Id": 101,
+              "CourseId": 41,
+              "SectionId": 501,
+              "Title": "Synthetic assignment",
+              "Instructions": "Synthetic instructions",
+              "OpensAt": "2023-11-14T22:13:20Z",
+              "DueAt": "2023-11-16T02:00:00Z",
+              "CutoffAt": "2023-11-17T05:46:40Z",
+              "RequiresConfirmation": true,
+              "EnabledSubmissionTypes": [
+                "text",
+                "file"
+              ],
+              "Version": 1
+            }
+          ],
+          "SubmissionRules": [],
+          "Submissions": [
+            {
+              "Id": 201,
+              "AssignmentId": 101,
+              "LearnerId": 710,
+              "FileCount": 0,
+              "Attempt": 0,
+              "Status": "draft",
+              "Text": "Synthetic draft",
+              "SubmittedAt": null,
+              "UpdatedAt": "2023-11-14T22:13:30Z",
+              "Version": 1
+            }
+          ],
+          "grd_assignment_grades": [],
+          "grd_categories": [],
+          "grd_items": [],
+          "grd_grades": [],
+          "file_blob": [],
+          "file_entry": []
+        },
+        "counts": {
+          "Assignments": 1,
+          "SubmissionRules": 0,
+          "Submissions": 1,
+          "grd_assignment_grades": 0,
+          "grd_categories": 0,
+          "grd_items": 0,
+          "grd_grades": 0,
+          "file_blob": 0,
+          "file_entry": 0
+        },
+        "content_hashes": [],
+        "new_rows_on_second_run": null,
+        "unique_physical_contents": 0,
+        "source_row_counts": {
+          "assign": 1,
+          "modules": 1,
+          "course_sections": 1,
+          "course_modules": 1,
+          "context": 1,
+          "assign_plugin_config": 2,
+          "assign_submission": 1,
+          "assignsubmission_onlinetext": 1,
+          "assignsubmission_file": 0,
+          "assign_user_flags": 0,
+          "assign_grades": 0,
+          "grade_categories": 0,
+          "grade_items": 0,
+          "grade_grades": 0,
+          "files": 0
+        }
+      },
+      "acceptance": [
+        "Text preserved; draft SubmittedAt=null; no files."
+      ],
+      "open_decisions": []
+    },
+    {
+      "id": "F03",
+      "title": "File draft",
+      "synthetic_only": true,
+      "executed_import": false,
+      "prerequisites": {
+        "target_empty": true,
+        "seed_disabled": true,
+        "users": [
+          710,
+          711,
+          720
+        ],
+        "courses": [
+          41
+        ],
+        "sections": [
+          {
+            "id": 501,
+            "courseId": 41,
+            "ordinal": 2
+          }
+        ],
+        "id_policy": "preserve source IDs; runner must validate identity sequences"
+      },
+      "source": {
+        "assign": [
+          {
+            "id": 101,
+            "course": 41,
+            "name": "Synthetic assignment",
+            "intro": "Synthetic instructions",
+            "introformat": 0,
+            "allowsubmissionsfromdate": 1700000000,
+            "duedate": 1700100000,
+            "cutoffdate": 1700200000,
+            "submissiondrafts": 1,
+            "teamsubmission": 0,
+            "grade": 100,
+            "timemodified": 1700000000
+          }
+        ],
+        "modules": [
+          {
+            "id": 7,
+            "name": "assign"
+          }
+        ],
+        "course_sections": [
+          {
+            "id": 501,
+            "course": 41,
+            "section": 2
+          }
+        ],
+        "course_modules": [
+          {
+            "id": 301,
+            "course": 41,
+            "module": 7,
+            "instance": 101,
+            "section": 501
+          }
+        ],
+        "context": [
+          {
+            "id": 901,
+            "contextlevel": 70,
+            "instanceid": 301
+          }
+        ],
+        "assign_plugin_config": [
+          {
+            "id": 1,
+            "assignment": 101,
+            "plugin": "onlinetext",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          },
+          {
+            "id": 2,
+            "assignment": 101,
+            "plugin": "file",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          }
+        ],
+        "assign_submission": [
+          {
+            "id": 201,
+            "assignment": 101,
+            "userid": 710,
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "timestarted": 0,
+            "status": "draft",
+            "groupid": 0,
+            "attemptnumber": 0,
+            "latest": 1
+          }
+        ],
+        "assignsubmission_onlinetext": [],
+        "assignsubmission_file": [
+          {
+            "id": 1501,
+            "assignment": 101,
+            "submission": 201,
+            "numfiles": 1
+          }
+        ],
+        "assign_user_flags": [],
+        "assign_grades": [],
+        "grade_categories": [],
+        "grade_items": [],
+        "grade_grades": [],
+        "files": [
+          {
+            "id": 401,
+            "contenthash": "c183b8ed8aa8506c337d72633a15f5fa0cc17321",
+            "contextid": 901,
+            "component": "assignsubmission_file",
+            "filearea": "submission_files",
+            "itemid": 201,
+            "filepath": "/",
+            "filename": "synthetic.txt",
+            "userid": 710,
+            "filesize": 26,
+            "mimetype": "text/plain",
+            "status": 0,
+            "source": null,
+            "author": "Synthetic author",
+            "license": "allrightsreserved",
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "sortorder": 0,
+            "referencefileid": null
+          }
+        ]
+      },
+      "expected": {
+        "classification": "proposed_importable",
+        "records": {
+          "Assignments": [
+            {
+              "Id": 101,
+              "CourseId": 41,
+              "SectionId": 501,
+              "Title": "Synthetic assignment",
+              "Instructions": "Synthetic instructions",
+              "OpensAt": "2023-11-14T22:13:20Z",
+              "DueAt": "2023-11-16T02:00:00Z",
+              "CutoffAt": "2023-11-17T05:46:40Z",
+              "RequiresConfirmation": true,
+              "EnabledSubmissionTypes": [
+                "text",
+                "file"
+              ],
+              "Version": 1
+            }
+          ],
+          "SubmissionRules": [],
+          "Submissions": [
+            {
+              "Id": 201,
+              "AssignmentId": 101,
+              "LearnerId": 710,
+              "FileCount": 1,
+              "Attempt": 0,
+              "Status": "draft",
+              "Text": "",
+              "SubmittedAt": null,
+              "UpdatedAt": "2023-11-14T22:13:30Z",
+              "Version": 1
+            }
+          ],
+          "grd_assignment_grades": [],
+          "grd_categories": [],
+          "grd_items": [],
+          "grd_grades": [],
+          "file_blob": [
+            {
+              "ContentHash": "ebeb6a4bdd427f7a92007d070f998bc66ad1574c88af074b20c95a22f9ccae32",
+              "SizeBytes": 26,
+              "StorageKey": "eb/eb/ebeb6a4bdd427f7a92007d070f998bc66ad1574c88af074b20c95a22f9ccae32",
+              "CreatedAt": "2023-11-14T22:13:30Z",
+              "OrphanedAt": null
+            }
+          ],
+          "file_entry": [
+            {
+              "Id": 401,
+              "ContentHash": "ebeb6a4bdd427f7a92007d070f998bc66ad1574c88af074b20c95a22f9ccae32",
+              "ContextId": 101,
+              "Component": "mod_assign",
+              "Area": "submission",
+              "ItemId": 201,
+              "Path": "/",
+              "Name": "synthetic.txt",
+              "OwnerUserId": 710,
+              "SizeBytes": 26,
+              "MimeType": "text/plain",
+              "Status": "active",
+              "Source": null,
+              "Author": "Synthetic author",
+              "License": "allrightsreserved",
+              "SortOrder": 0,
+              "ReferenceId": null,
+              "CreatedAt": "2023-11-14T22:13:30Z",
+              "UpdatedAt": "2023-11-14T22:13:30Z",
+              "DeletedAt": null
+            }
+          ]
+        },
+        "counts": {
+          "Assignments": 1,
+          "SubmissionRules": 0,
+          "Submissions": 1,
+          "grd_assignment_grades": 0,
+          "grd_categories": 0,
+          "grd_items": 0,
+          "grd_grades": 0,
+          "file_blob": 1,
+          "file_entry": 1
+        },
+        "content_hashes": [
+          "ebeb6a4bdd427f7a92007d070f998bc66ad1574c88af074b20c95a22f9ccae32"
+        ],
+        "new_rows_on_second_run": null,
+        "unique_physical_contents": 1,
+        "source_row_counts": {
+          "assign": 1,
+          "modules": 1,
+          "course_sections": 1,
+          "course_modules": 1,
+          "context": 1,
+          "assign_plugin_config": 2,
+          "assign_submission": 1,
+          "assignsubmission_onlinetext": 0,
+          "assignsubmission_file": 1,
+          "assign_user_flags": 0,
+          "assign_grades": 0,
+          "grade_categories": 0,
+          "grade_items": 0,
+          "grade_grades": 0,
+          "files": 1
+        }
+      },
+      "acceptance": [
+        "One metadata row and one verified SHA256 blob; FileCount=1."
+      ],
+      "open_decisions": []
+    },
+    {
+      "id": "F04",
+      "title": "Text and file draft",
+      "synthetic_only": true,
+      "executed_import": false,
+      "prerequisites": {
+        "target_empty": true,
+        "seed_disabled": true,
+        "users": [
+          710,
+          711,
+          720
+        ],
+        "courses": [
+          41
+        ],
+        "sections": [
+          {
+            "id": 501,
+            "courseId": 41,
+            "ordinal": 2
+          }
+        ],
+        "id_policy": "preserve source IDs; runner must validate identity sequences"
+      },
+      "source": {
+        "assign": [
+          {
+            "id": 101,
+            "course": 41,
+            "name": "Synthetic assignment",
+            "intro": "Synthetic instructions",
+            "introformat": 0,
+            "allowsubmissionsfromdate": 1700000000,
+            "duedate": 1700100000,
+            "cutoffdate": 1700200000,
+            "submissiondrafts": 1,
+            "teamsubmission": 0,
+            "grade": 100,
+            "timemodified": 1700000000
+          }
+        ],
+        "modules": [
+          {
+            "id": 7,
+            "name": "assign"
+          }
+        ],
+        "course_sections": [
+          {
+            "id": 501,
+            "course": 41,
+            "section": 2
+          }
+        ],
+        "course_modules": [
+          {
+            "id": 301,
+            "course": 41,
+            "module": 7,
+            "instance": 101,
+            "section": 501
+          }
+        ],
+        "context": [
+          {
+            "id": 901,
+            "contextlevel": 70,
+            "instanceid": 301
+          }
+        ],
+        "assign_plugin_config": [
+          {
+            "id": 1,
+            "assignment": 101,
+            "plugin": "onlinetext",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          },
+          {
+            "id": 2,
+            "assignment": 101,
+            "plugin": "file",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          }
+        ],
+        "assign_submission": [
+          {
+            "id": 201,
+            "assignment": 101,
+            "userid": 710,
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "timestarted": 0,
+            "status": "draft",
+            "groupid": 0,
+            "attemptnumber": 0,
+            "latest": 1
+          }
+        ],
+        "assignsubmission_onlinetext": [
+          {
+            "id": 1201,
+            "assignment": 101,
+            "submission": 201,
+            "onlinetext": "Synthetic draft",
+            "onlineformat": 0
+          }
+        ],
+        "assignsubmission_file": [
+          {
+            "id": 1501,
+            "assignment": 101,
+            "submission": 201,
+            "numfiles": 1
+          }
+        ],
+        "assign_user_flags": [],
+        "assign_grades": [],
+        "grade_categories": [],
+        "grade_items": [],
+        "grade_grades": [],
+        "files": [
+          {
+            "id": 401,
+            "contenthash": "c183b8ed8aa8506c337d72633a15f5fa0cc17321",
+            "contextid": 901,
+            "component": "assignsubmission_file",
+            "filearea": "submission_files",
+            "itemid": 201,
+            "filepath": "/",
+            "filename": "synthetic.txt",
+            "userid": 710,
+            "filesize": 26,
+            "mimetype": "text/plain",
+            "status": 0,
+            "source": null,
+            "author": "Synthetic author",
+            "license": "allrightsreserved",
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "sortorder": 0,
+            "referencefileid": null
+          }
+        ]
+      },
+      "expected": {
+        "classification": "proposed_importable",
+        "records": {
+          "Assignments": [
+            {
+              "Id": 101,
+              "CourseId": 41,
+              "SectionId": 501,
+              "Title": "Synthetic assignment",
+              "Instructions": "Synthetic instructions",
+              "OpensAt": "2023-11-14T22:13:20Z",
+              "DueAt": "2023-11-16T02:00:00Z",
+              "CutoffAt": "2023-11-17T05:46:40Z",
+              "RequiresConfirmation": true,
+              "EnabledSubmissionTypes": [
+                "text",
+                "file"
+              ],
+              "Version": 1
+            }
+          ],
+          "SubmissionRules": [],
+          "Submissions": [
+            {
+              "Id": 201,
+              "AssignmentId": 101,
+              "LearnerId": 710,
+              "FileCount": 1,
+              "Attempt": 0,
+              "Status": "draft",
+              "Text": "Synthetic draft",
+              "SubmittedAt": null,
+              "UpdatedAt": "2023-11-14T22:13:30Z",
+              "Version": 1
+            }
+          ],
+          "grd_assignment_grades": [],
+          "grd_categories": [],
+          "grd_items": [],
+          "grd_grades": [],
+          "file_blob": [
+            {
+              "ContentHash": "ebeb6a4bdd427f7a92007d070f998bc66ad1574c88af074b20c95a22f9ccae32",
+              "SizeBytes": 26,
+              "StorageKey": "eb/eb/ebeb6a4bdd427f7a92007d070f998bc66ad1574c88af074b20c95a22f9ccae32",
+              "CreatedAt": "2023-11-14T22:13:30Z",
+              "OrphanedAt": null
+            }
+          ],
+          "file_entry": [
+            {
+              "Id": 401,
+              "ContentHash": "ebeb6a4bdd427f7a92007d070f998bc66ad1574c88af074b20c95a22f9ccae32",
+              "ContextId": 101,
+              "Component": "mod_assign",
+              "Area": "submission",
+              "ItemId": 201,
+              "Path": "/",
+              "Name": "synthetic.txt",
+              "OwnerUserId": 710,
+              "SizeBytes": 26,
+              "MimeType": "text/plain",
+              "Status": "active",
+              "Source": null,
+              "Author": "Synthetic author",
+              "License": "allrightsreserved",
+              "SortOrder": 0,
+              "ReferenceId": null,
+              "CreatedAt": "2023-11-14T22:13:30Z",
+              "UpdatedAt": "2023-11-14T22:13:30Z",
+              "DeletedAt": null
+            }
+          ]
+        },
+        "counts": {
+          "Assignments": 1,
+          "SubmissionRules": 0,
+          "Submissions": 1,
+          "grd_assignment_grades": 0,
+          "grd_categories": 0,
+          "grd_items": 0,
+          "grd_grades": 0,
+          "file_blob": 1,
+          "file_entry": 1
+        },
+        "content_hashes": [
+          "ebeb6a4bdd427f7a92007d070f998bc66ad1574c88af074b20c95a22f9ccae32"
+        ],
+        "new_rows_on_second_run": null,
+        "unique_physical_contents": 1,
+        "source_row_counts": {
+          "assign": 1,
+          "modules": 1,
+          "course_sections": 1,
+          "course_modules": 1,
+          "context": 1,
+          "assign_plugin_config": 2,
+          "assign_submission": 1,
+          "assignsubmission_onlinetext": 1,
+          "assignsubmission_file": 1,
+          "assign_user_flags": 0,
+          "assign_grades": 0,
+          "grade_categories": 0,
+          "grade_items": 0,
+          "grade_grades": 0,
+          "files": 1
+        }
+      },
+      "acceptance": [
+        "Both contents retained; FileCount=1."
+      ],
+      "open_decisions": []
+    },
+    {
+      "id": "F05",
+      "title": "Locked learner and extension",
+      "synthetic_only": true,
+      "executed_import": false,
+      "prerequisites": {
+        "target_empty": true,
+        "seed_disabled": true,
+        "users": [
+          710,
+          711,
+          720
+        ],
+        "courses": [
+          41
+        ],
+        "sections": [
+          {
+            "id": 501,
+            "courseId": 41,
+            "ordinal": 2
+          }
+        ],
+        "id_policy": "preserve source IDs; runner must validate identity sequences"
+      },
+      "source": {
+        "assign": [
+          {
+            "id": 101,
+            "course": 41,
+            "name": "Synthetic assignment",
+            "intro": "Synthetic instructions",
+            "introformat": 0,
+            "allowsubmissionsfromdate": 1700000000,
+            "duedate": 1700100000,
+            "cutoffdate": 1700200000,
+            "submissiondrafts": 1,
+            "teamsubmission": 0,
+            "grade": 100,
+            "timemodified": 1700000000
+          }
+        ],
+        "modules": [
+          {
+            "id": 7,
+            "name": "assign"
+          }
+        ],
+        "course_sections": [
+          {
+            "id": 501,
+            "course": 41,
+            "section": 2
+          }
+        ],
+        "course_modules": [
+          {
+            "id": 301,
+            "course": 41,
+            "module": 7,
+            "instance": 101,
+            "section": 501
+          }
+        ],
+        "context": [
+          {
+            "id": 901,
+            "contextlevel": 70,
+            "instanceid": 301
+          }
+        ],
+        "assign_plugin_config": [
+          {
+            "id": 1,
+            "assignment": 101,
+            "plugin": "onlinetext",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          },
+          {
+            "id": 2,
+            "assignment": 101,
+            "plugin": "file",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          }
+        ],
+        "assign_submission": [],
+        "assignsubmission_onlinetext": [],
+        "assignsubmission_file": [],
+        "assign_user_flags": [
+          {
+            "id": 601,
+            "userid": 710,
+            "assignment": 101,
+            "locked": 1,
+            "extensionduedate": 1700300000,
+            "mailed": 0,
+            "workflowstate": ""
+          }
+        ],
+        "assign_grades": [],
+        "grade_categories": [],
+        "grade_items": [],
+        "grade_grades": [],
+        "files": []
+      },
+      "expected": {
+        "classification": "proposed_importable",
+        "records": {
+          "Assignments": [
+            {
+              "Id": 101,
+              "CourseId": 41,
+              "SectionId": 501,
+              "Title": "Synthetic assignment",
+              "Instructions": "Synthetic instructions",
+              "OpensAt": "2023-11-14T22:13:20Z",
+              "DueAt": "2023-11-16T02:00:00Z",
+              "CutoffAt": "2023-11-17T05:46:40Z",
+              "RequiresConfirmation": true,
+              "EnabledSubmissionTypes": [
+                "text",
+                "file"
+              ],
+              "Version": 1
+            }
+          ],
+          "SubmissionRules": [
+            {
+              "AssignmentId": 101,
+              "LearnerId": 710,
+              "ExtendedUntil": "2023-11-18T09:33:20Z",
+              "Locked": true
+            }
+          ],
+          "Submissions": [],
+          "grd_assignment_grades": [],
+          "grd_categories": [],
+          "grd_items": [],
+          "grd_grades": [],
+          "file_blob": [],
+          "file_entry": []
+        },
+        "counts": {
+          "Assignments": 1,
+          "SubmissionRules": 1,
+          "Submissions": 0,
+          "grd_assignment_grades": 0,
+          "grd_categories": 0,
+          "grd_items": 0,
+          "grd_grades": 0,
+          "file_blob": 0,
+          "file_entry": 0
+        },
+        "content_hashes": [],
+        "new_rows_on_second_run": null,
+        "unique_physical_contents": 0,
+        "source_row_counts": {
+          "assign": 1,
+          "modules": 1,
+          "course_sections": 1,
+          "course_modules": 1,
+          "context": 1,
+          "assign_plugin_config": 2,
+          "assign_submission": 0,
+          "assignsubmission_onlinetext": 0,
+          "assignsubmission_file": 0,
+          "assign_user_flags": 1,
+          "assign_grades": 0,
+          "grade_categories": 0,
+          "grade_items": 0,
+          "grade_grades": 0,
+          "files": 0
+        }
+      },
+      "acceptance": [
+        "Learner-specific rule retained; no new submission fabricated."
+      ],
+      "open_decisions": []
+    },
+    {
+      "id": "F06",
+      "title": "Old and future draft times",
+      "synthetic_only": true,
+      "executed_import": false,
+      "prerequisites": {
+        "target_empty": true,
+        "seed_disabled": true,
+        "users": [
+          710,
+          711,
+          720
+        ],
+        "courses": [
+          41
+        ],
+        "sections": [
+          {
+            "id": 501,
+            "courseId": 41,
+            "ordinal": 2
+          }
+        ],
+        "id_policy": "preserve source IDs; runner must validate identity sequences"
+      },
+      "source": {
+        "assign": [
+          {
+            "id": 101,
+            "course": 41,
+            "name": "Synthetic assignment",
+            "intro": "Synthetic instructions",
+            "introformat": 0,
+            "allowsubmissionsfromdate": 1700000000,
+            "duedate": 1700100000,
+            "cutoffdate": 1700200000,
+            "submissiondrafts": 1,
+            "teamsubmission": 0,
+            "grade": 100,
+            "timemodified": 1700000000
+          }
+        ],
+        "modules": [
+          {
+            "id": 7,
+            "name": "assign"
+          }
+        ],
+        "course_sections": [
+          {
+            "id": 501,
+            "course": 41,
+            "section": 2
+          }
+        ],
+        "course_modules": [
+          {
+            "id": 301,
+            "course": 41,
+            "module": 7,
+            "instance": 101,
+            "section": 501
+          }
+        ],
+        "context": [
+          {
+            "id": 901,
+            "contextlevel": 70,
+            "instanceid": 301
+          }
+        ],
+        "assign_plugin_config": [
+          {
+            "id": 1,
+            "assignment": 101,
+            "plugin": "onlinetext",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          },
+          {
+            "id": 2,
+            "assignment": 101,
+            "plugin": "file",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          }
+        ],
+        "assign_submission": [
+          {
+            "id": 201,
+            "assignment": 101,
+            "userid": 710,
+            "timecreated": 1,
+            "timemodified": 1,
+            "timestarted": 0,
+            "status": "draft",
+            "groupid": 0,
+            "attemptnumber": 0,
+            "latest": 1
+          },
+          {
+            "id": 202,
+            "assignment": 101,
+            "userid": 711,
+            "timecreated": 2000000000,
+            "timemodified": 2000000000,
+            "timestarted": 0,
+            "status": "draft",
+            "groupid": 0,
+            "attemptnumber": 0,
+            "latest": 1
+          }
+        ],
+        "assignsubmission_onlinetext": [
+          {
+            "id": 1201,
+            "assignment": 101,
+            "submission": 201,
+            "onlinetext": "Synthetic draft",
+            "onlineformat": 0
+          },
+          {
+            "id": 1202,
+            "assignment": 101,
+            "submission": 202,
+            "onlinetext": "Synthetic draft",
+            "onlineformat": 0
+          }
+        ],
+        "assignsubmission_file": [],
+        "assign_user_flags": [],
+        "assign_grades": [],
+        "grade_categories": [],
+        "grade_items": [],
+        "grade_grades": [],
+        "files": []
+      },
+      "expected": {
+        "classification": "proposed_importable",
+        "records": {
+          "Assignments": [
+            {
+              "Id": 101,
+              "CourseId": 41,
+              "SectionId": 501,
+              "Title": "Synthetic assignment",
+              "Instructions": "Synthetic instructions",
+              "OpensAt": "2023-11-14T22:13:20Z",
+              "DueAt": "2023-11-16T02:00:00Z",
+              "CutoffAt": "2023-11-17T05:46:40Z",
+              "RequiresConfirmation": true,
+              "EnabledSubmissionTypes": [
+                "text",
+                "file"
+              ],
+              "Version": 1
+            }
+          ],
+          "SubmissionRules": [],
+          "Submissions": [
+            {
+              "Id": 201,
+              "AssignmentId": 101,
+              "LearnerId": 710,
+              "FileCount": 0,
+              "Attempt": 0,
+              "Status": "draft",
+              "Text": "Synthetic draft",
+              "SubmittedAt": null,
+              "UpdatedAt": "1970-01-01T00:00:01Z",
+              "Version": 1
+            },
+            {
+              "Id": 202,
+              "AssignmentId": 101,
+              "LearnerId": 711,
+              "FileCount": 0,
+              "Attempt": 0,
+              "Status": "draft",
+              "Text": "Synthetic draft",
+              "SubmittedAt": null,
+              "UpdatedAt": "2033-05-18T03:33:20Z",
+              "Version": 1
+            }
+          ],
+          "grd_assignment_grades": [],
+          "grd_categories": [],
+          "grd_items": [],
+          "grd_grades": [],
+          "file_blob": [],
+          "file_entry": []
+        },
+        "counts": {
+          "Assignments": 1,
+          "SubmissionRules": 0,
+          "Submissions": 2,
+          "grd_assignment_grades": 0,
+          "grd_categories": 0,
+          "grd_items": 0,
+          "grd_grades": 0,
+          "file_blob": 0,
+          "file_entry": 0
+        },
+        "content_hashes": [],
+        "new_rows_on_second_run": null,
+        "unique_physical_contents": 0,
+        "source_row_counts": {
+          "assign": 1,
+          "modules": 1,
+          "course_sections": 1,
+          "course_modules": 1,
+          "context": 1,
+          "assign_plugin_config": 2,
+          "assign_submission": 2,
+          "assignsubmission_onlinetext": 2,
+          "assignsubmission_file": 0,
+          "assign_user_flags": 0,
+          "assign_grades": 0,
+          "grade_categories": 0,
+          "grade_items": 0,
+          "grade_grades": 0,
+          "files": 0
+        }
+      },
+      "acceptance": [
+        "UTC conversions exact, no current time substitution; draft SubmittedAt remains null. Submitted historical timestamps need D05."
+      ],
+      "open_decisions": [
+        "D05"
+      ]
+    },
+    {
+      "id": "F07",
+      "title": "Null versus zero assignment score",
+      "synthetic_only": true,
+      "executed_import": false,
+      "prerequisites": {
+        "target_empty": true,
+        "seed_disabled": true,
+        "users": [
+          710,
+          711,
+          720
+        ],
+        "courses": [
+          41
+        ],
+        "sections": [
+          {
+            "id": 501,
+            "courseId": 41,
+            "ordinal": 2
+          }
+        ],
+        "id_policy": "preserve source IDs; runner must validate identity sequences"
+      },
+      "source": {
+        "assign": [
+          {
+            "id": 101,
+            "course": 41,
+            "name": "Synthetic assignment",
+            "intro": "Synthetic instructions",
+            "introformat": 0,
+            "allowsubmissionsfromdate": 1700000000,
+            "duedate": 1700100000,
+            "cutoffdate": 1700200000,
+            "submissiondrafts": 1,
+            "teamsubmission": 0,
+            "grade": 100,
+            "timemodified": 1700000000
+          }
+        ],
+        "modules": [
+          {
+            "id": 7,
+            "name": "assign"
+          }
+        ],
+        "course_sections": [
+          {
+            "id": 501,
+            "course": 41,
+            "section": 2
+          }
+        ],
+        "course_modules": [
+          {
+            "id": 301,
+            "course": 41,
+            "module": 7,
+            "instance": 101,
+            "section": 501
+          }
+        ],
+        "context": [
+          {
+            "id": 901,
+            "contextlevel": 70,
+            "instanceid": 301
+          }
+        ],
+        "assign_plugin_config": [
+          {
+            "id": 1,
+            "assignment": 101,
+            "plugin": "onlinetext",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          },
+          {
+            "id": 2,
+            "assignment": 101,
+            "plugin": "file",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          }
+        ],
+        "assign_submission": [],
+        "assignsubmission_onlinetext": [],
+        "assignsubmission_file": [],
+        "assign_user_flags": [],
+        "assign_grades": [
+          {
+            "id": 701,
+            "assignment": 101,
+            "userid": 710,
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "grader": 720,
+            "grade": -1,
+            "attemptnumber": 0,
+            "penalty": 0
+          },
+          {
+            "id": 702,
+            "assignment": 101,
+            "userid": 711,
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "grader": 720,
+            "grade": 0,
+            "attemptnumber": 0,
+            "penalty": 0
+          }
+        ],
+        "grade_categories": [],
+        "grade_items": [],
+        "grade_grades": [],
+        "files": []
+      },
+      "expected": {
+        "classification": "proposed_importable",
+        "records": {
+          "Assignments": [
+            {
+              "Id": 101,
+              "CourseId": 41,
+              "SectionId": 501,
+              "Title": "Synthetic assignment",
+              "Instructions": "Synthetic instructions",
+              "OpensAt": "2023-11-14T22:13:20Z",
+              "DueAt": "2023-11-16T02:00:00Z",
+              "CutoffAt": "2023-11-17T05:46:40Z",
+              "RequiresConfirmation": true,
+              "EnabledSubmissionTypes": [
+                "text",
+                "file"
+              ],
+              "Version": 1
+            }
+          ],
+          "SubmissionRules": [],
+          "Submissions": [],
+          "grd_assignment_grades": [
+            {
+              "Id": 701,
+              "AssignmentId": 101,
+              "LearnerId": 710,
+              "Attempt": 0,
+              "GraderId": 720,
+              "Score": null,
+              "Feedback": null,
+              "GradedAt": "2023-11-14T22:13:30Z",
+              "Version": 1
+            },
+            {
+              "Id": 702,
+              "AssignmentId": 101,
+              "LearnerId": 711,
+              "Attempt": 0,
+              "GraderId": 720,
+              "Score": 0,
+              "Feedback": null,
+              "GradedAt": "2023-11-14T22:13:30Z",
+              "Version": 1
+            }
+          ],
+          "grd_categories": [],
+          "grd_items": [],
+          "grd_grades": [],
+          "file_blob": [],
+          "file_entry": []
+        },
+        "counts": {
+          "Assignments": 1,
+          "SubmissionRules": 0,
+          "Submissions": 0,
+          "grd_assignment_grades": 2,
+          "grd_categories": 0,
+          "grd_items": 0,
+          "grd_grades": 0,
+          "file_blob": 0,
+          "file_entry": 0
+        },
+        "content_hashes": [],
+        "new_rows_on_second_run": null,
+        "unique_physical_contents": 0,
+        "source_row_counts": {
+          "assign": 1,
+          "modules": 1,
+          "course_sections": 1,
+          "course_modules": 1,
+          "context": 1,
+          "assign_plugin_config": 2,
+          "assign_submission": 0,
+          "assignsubmission_onlinetext": 0,
+          "assignsubmission_file": 0,
+          "assign_user_flags": 0,
+          "assign_grades": 2,
+          "grade_categories": 0,
+          "grade_items": 0,
+          "grade_grades": 0,
+          "files": 0
+        }
+      },
+      "acceptance": [
+        "Two proposed target grades: source -1 ungraded sentinel becomes null only after D07 approval; numeric zero remains zero. This is a design expectation, not an approved lossy rule."
+      ],
+      "open_decisions": [
+        "D07"
+      ]
+    },
+    {
+      "id": "F08",
+      "title": "Hidden locked overridden manual grade",
+      "synthetic_only": true,
+      "executed_import": false,
+      "prerequisites": {
+        "target_empty": true,
+        "seed_disabled": true,
+        "users": [
+          710,
+          711,
+          720
+        ],
+        "courses": [
+          41
+        ],
+        "sections": [
+          {
+            "id": 501,
+            "courseId": 41,
+            "ordinal": 2
+          }
+        ],
+        "id_policy": "preserve source IDs; runner must validate identity sequences"
+      },
+      "source": {
+        "assign": [
+          {
+            "id": 101,
+            "course": 41,
+            "name": "Synthetic assignment",
+            "intro": "Synthetic instructions",
+            "introformat": 0,
+            "allowsubmissionsfromdate": 1700000000,
+            "duedate": 1700100000,
+            "cutoffdate": 1700200000,
+            "submissiondrafts": 1,
+            "teamsubmission": 0,
+            "grade": 100,
+            "timemodified": 1700000000
+          }
+        ],
+        "modules": [
+          {
+            "id": 7,
+            "name": "assign"
+          }
+        ],
+        "course_sections": [
+          {
+            "id": 501,
+            "course": 41,
+            "section": 2
+          }
+        ],
+        "course_modules": [
+          {
+            "id": 301,
+            "course": 41,
+            "module": 7,
+            "instance": 101,
+            "section": 501
+          }
+        ],
+        "context": [
+          {
+            "id": 901,
+            "contextlevel": 70,
+            "instanceid": 301
+          }
+        ],
+        "assign_plugin_config": [
+          {
+            "id": 1,
+            "assignment": 101,
+            "plugin": "onlinetext",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          },
+          {
+            "id": 2,
+            "assignment": 101,
+            "plugin": "file",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          }
+        ],
+        "assign_submission": [],
+        "assignsubmission_onlinetext": [],
+        "assignsubmission_file": [],
+        "assign_user_flags": [],
+        "assign_grades": [],
+        "grade_categories": [
+          {
+            "id": 801,
+            "courseid": 41,
+            "parent": null,
+            "fullname": "Synthetic category",
+            "aggregation": 13
+          }
+        ],
+        "grade_items": [
+          {
+            "id": 802,
+            "courseid": 41,
+            "categoryid": 801,
+            "itemname": "Synthetic manual grade",
+            "itemtype": "manual",
+            "itemmodule": null,
+            "iteminstance": null,
+            "itemnumber": 0,
+            "gradetype": 1,
+            "grademin": 0,
+            "grademax": 100,
+            "hidden": 1,
+            "locked": 1700000010,
+            "locktime": 0,
+            "calculation": null,
+            "sortorder": 1
+          }
+        ],
+        "grade_grades": [
+          {
+            "id": 803,
+            "itemid": 802,
+            "userid": 710,
+            "rawgrade": 0,
+            "finalgrade": 12,
+            "hidden": 1,
+            "locked": 1700000010,
+            "locktime": 0,
+            "overridden": 1700000010,
+            "timemodified": 1700000010
+          },
+          {
+            "id": 804,
+            "itemid": 802,
+            "userid": 711,
+            "rawgrade": null,
+            "finalgrade": null,
+            "hidden": 0,
+            "locked": 0,
+            "locktime": 0,
+            "overridden": 0,
+            "timemodified": 1700000010
+          }
+        ],
+        "files": []
+      },
+      "expected": {
+        "classification": "proposed_importable",
+        "records": {
+          "Assignments": [
+            {
+              "Id": 101,
+              "CourseId": 41,
+              "SectionId": 501,
+              "Title": "Synthetic assignment",
+              "Instructions": "Synthetic instructions",
+              "OpensAt": "2023-11-14T22:13:20Z",
+              "DueAt": "2023-11-16T02:00:00Z",
+              "CutoffAt": "2023-11-17T05:46:40Z",
+              "RequiresConfirmation": true,
+              "EnabledSubmissionTypes": [
+                "text",
+                "file"
+              ],
+              "Version": 1
+            }
+          ],
+          "SubmissionRules": [],
+          "Submissions": [],
+          "grd_assignment_grades": [],
+          "grd_categories": [
+            {
+              "Id": 801,
+              "CourseId": 41,
+              "ParentId": null,
+              "Name": "Synthetic category",
+              "Aggregation": "Natural"
+            }
+          ],
+          "grd_items": [
+            {
+              "Id": 802,
+              "CourseId": 41,
+              "CategoryId": 801,
+              "AssignmentId": null,
+              "Type": "Manual",
+              "Name": "Synthetic manual grade",
+              "MinScore": 0,
+              "MaxScore": 100,
+              "Hidden": true,
+              "HiddenUntil": null,
+              "Locked": true,
+              "LockAt": null
+            }
+          ],
+          "grd_grades": [
+            {
+              "Id": 803,
+              "ItemId": 802,
+              "LearnerId": 710,
+              "RawScore": 0,
+              "FinalScore": 12,
+              "Hidden": true,
+              "HiddenUntil": null,
+              "Locked": true,
+              "LockAt": null,
+              "Overridden": true,
+              "UpdatedAt": "2023-11-14T22:13:30Z",
+              "Version": 1
+            },
+            {
+              "Id": 804,
+              "ItemId": 802,
+              "LearnerId": 711,
+              "RawScore": null,
+              "FinalScore": null,
+              "Hidden": false,
+              "HiddenUntil": null,
+              "Locked": false,
+              "LockAt": null,
+              "Overridden": false,
+              "UpdatedAt": "2023-11-14T22:13:30Z",
+              "Version": 1
+            }
+          ],
+          "file_blob": [],
+          "file_entry": []
+        },
+        "counts": {
+          "Assignments": 1,
+          "SubmissionRules": 0,
+          "Submissions": 0,
+          "grd_assignment_grades": 0,
+          "grd_categories": 1,
+          "grd_items": 1,
+          "grd_grades": 2,
+          "file_blob": 0,
+          "file_entry": 0
+        },
+        "content_hashes": [],
+        "new_rows_on_second_run": null,
+        "unique_physical_contents": 0,
+        "source_row_counts": {
+          "assign": 1,
+          "modules": 1,
+          "course_sections": 1,
+          "course_modules": 1,
+          "context": 1,
+          "assign_plugin_config": 2,
+          "assign_submission": 0,
+          "assignsubmission_onlinetext": 0,
+          "assignsubmission_file": 0,
+          "assign_user_flags": 0,
+          "assign_grades": 0,
+          "grade_categories": 1,
+          "grade_items": 1,
+          "grade_grades": 2,
+          "files": 0
+        }
+      },
+      "acceptance": [
+        "Flags retained; raw 0 and final 12 remain distinct; no recalculation overwrites override. Source sortorder/override timestamp absent in target: retain in loss report pending D08.",
+        "Second learner has true source null/raw/final values retained as target null, distinct from zero."
+      ],
+      "open_decisions": [
+        "D08"
+      ]
+    },
+    {
+      "id": "F09",
+      "title": "Shared content distinct metadata",
+      "synthetic_only": true,
+      "executed_import": false,
+      "prerequisites": {
+        "target_empty": true,
+        "seed_disabled": true,
+        "users": [
+          710,
+          711,
+          720
+        ],
+        "courses": [
+          41
+        ],
+        "sections": [
+          {
+            "id": 501,
+            "courseId": 41,
+            "ordinal": 2
+          }
+        ],
+        "id_policy": "preserve source IDs; runner must validate identity sequences"
+      },
+      "source": {
+        "assign": [
+          {
+            "id": 101,
+            "course": 41,
+            "name": "Synthetic assignment",
+            "intro": "Synthetic instructions",
+            "introformat": 0,
+            "allowsubmissionsfromdate": 1700000000,
+            "duedate": 1700100000,
+            "cutoffdate": 1700200000,
+            "submissiondrafts": 1,
+            "teamsubmission": 0,
+            "grade": 100,
+            "timemodified": 1700000000
+          }
+        ],
+        "modules": [
+          {
+            "id": 7,
+            "name": "assign"
+          }
+        ],
+        "course_sections": [
+          {
+            "id": 501,
+            "course": 41,
+            "section": 2
+          }
+        ],
+        "course_modules": [
+          {
+            "id": 301,
+            "course": 41,
+            "module": 7,
+            "instance": 101,
+            "section": 501
+          }
+        ],
+        "context": [
+          {
+            "id": 901,
+            "contextlevel": 70,
+            "instanceid": 301
+          }
+        ],
+        "assign_plugin_config": [
+          {
+            "id": 1,
+            "assignment": 101,
+            "plugin": "onlinetext",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          },
+          {
+            "id": 2,
+            "assignment": 101,
+            "plugin": "file",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          }
+        ],
+        "assign_submission": [
+          {
+            "id": 201,
+            "assignment": 101,
+            "userid": 710,
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "timestarted": 0,
+            "status": "draft",
+            "groupid": 0,
+            "attemptnumber": 0,
+            "latest": 1
+          }
+        ],
+        "assignsubmission_onlinetext": [],
+        "assignsubmission_file": [
+          {
+            "id": 1501,
+            "assignment": 101,
+            "submission": 201,
+            "numfiles": 2
+          }
+        ],
+        "assign_user_flags": [],
+        "assign_grades": [],
+        "grade_categories": [],
+        "grade_items": [],
+        "grade_grades": [],
+        "files": [
+          {
+            "id": 401,
+            "contenthash": "c183b8ed8aa8506c337d72633a15f5fa0cc17321",
+            "contextid": 901,
+            "component": "assignsubmission_file",
+            "filearea": "submission_files",
+            "itemid": 201,
+            "filepath": "/",
+            "filename": "synthetic.txt",
+            "userid": 710,
+            "filesize": 26,
+            "mimetype": "text/plain",
+            "status": 0,
+            "source": null,
+            "author": "Synthetic author",
+            "license": "allrightsreserved",
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "sortorder": 0,
+            "referencefileid": null
+          },
+          {
+            "id": 402,
+            "contenthash": "c183b8ed8aa8506c337d72633a15f5fa0cc17321",
+            "contextid": 901,
+            "component": "assignsubmission_file",
+            "filearea": "submission_files",
+            "itemid": 201,
+            "filepath": "/",
+            "filename": "other.txt",
+            "userid": 710,
+            "filesize": 26,
+            "mimetype": "text/plain",
+            "status": 0,
+            "source": null,
+            "author": "Synthetic author",
+            "license": "allrightsreserved",
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "sortorder": 0,
+            "referencefileid": null
+          }
+        ]
+      },
+      "expected": {
+        "classification": "proposed_importable",
+        "records": {
+          "Assignments": [
+            {
+              "Id": 101,
+              "CourseId": 41,
+              "SectionId": 501,
+              "Title": "Synthetic assignment",
+              "Instructions": "Synthetic instructions",
+              "OpensAt": "2023-11-14T22:13:20Z",
+              "DueAt": "2023-11-16T02:00:00Z",
+              "CutoffAt": "2023-11-17T05:46:40Z",
+              "RequiresConfirmation": true,
+              "EnabledSubmissionTypes": [
+                "text",
+                "file"
+              ],
+              "Version": 1
+            }
+          ],
+          "SubmissionRules": [],
+          "Submissions": [
+            {
+              "Id": 201,
+              "AssignmentId": 101,
+              "LearnerId": 710,
+              "FileCount": 2,
+              "Attempt": 0,
+              "Status": "draft",
+              "Text": "",
+              "SubmittedAt": null,
+              "UpdatedAt": "2023-11-14T22:13:30Z",
+              "Version": 1
+            }
+          ],
+          "grd_assignment_grades": [],
+          "grd_categories": [],
+          "grd_items": [],
+          "grd_grades": [],
+          "file_blob": [
+            {
+              "ContentHash": "ebeb6a4bdd427f7a92007d070f998bc66ad1574c88af074b20c95a22f9ccae32",
+              "SizeBytes": 26,
+              "StorageKey": "eb/eb/ebeb6a4bdd427f7a92007d070f998bc66ad1574c88af074b20c95a22f9ccae32",
+              "CreatedAt": "2023-11-14T22:13:30Z",
+              "OrphanedAt": null
+            }
+          ],
+          "file_entry": [
+            {
+              "Id": 401,
+              "ContentHash": "ebeb6a4bdd427f7a92007d070f998bc66ad1574c88af074b20c95a22f9ccae32",
+              "ContextId": 101,
+              "Component": "mod_assign",
+              "Area": "submission",
+              "ItemId": 201,
+              "Path": "/",
+              "Name": "synthetic.txt",
+              "OwnerUserId": 710,
+              "SizeBytes": 26,
+              "MimeType": "text/plain",
+              "Status": "active",
+              "Source": null,
+              "Author": "Synthetic author",
+              "License": "allrightsreserved",
+              "SortOrder": 0,
+              "ReferenceId": null,
+              "CreatedAt": "2023-11-14T22:13:30Z",
+              "UpdatedAt": "2023-11-14T22:13:30Z",
+              "DeletedAt": null
+            },
+            {
+              "Id": 402,
+              "ContentHash": "ebeb6a4bdd427f7a92007d070f998bc66ad1574c88af074b20c95a22f9ccae32",
+              "ContextId": 101,
+              "Component": "mod_assign",
+              "Area": "submission",
+              "ItemId": 201,
+              "Path": "/",
+              "Name": "other.txt",
+              "OwnerUserId": 710,
+              "SizeBytes": 26,
+              "MimeType": "text/plain",
+              "Status": "active",
+              "Source": null,
+              "Author": "Synthetic author",
+              "License": "allrightsreserved",
+              "SortOrder": 0,
+              "ReferenceId": null,
+              "CreatedAt": "2023-11-14T22:13:30Z",
+              "UpdatedAt": "2023-11-14T22:13:30Z",
+              "DeletedAt": null
+            }
+          ]
+        },
+        "counts": {
+          "Assignments": 1,
+          "SubmissionRules": 0,
+          "Submissions": 1,
+          "grd_assignment_grades": 0,
+          "grd_categories": 0,
+          "grd_items": 0,
+          "grd_grades": 0,
+          "file_blob": 1,
+          "file_entry": 2
+        },
+        "content_hashes": [
+          "ebeb6a4bdd427f7a92007d070f998bc66ad1574c88af074b20c95a22f9ccae32"
+        ],
+        "new_rows_on_second_run": null,
+        "unique_physical_contents": 1,
+        "source_row_counts": {
+          "assign": 1,
+          "modules": 1,
+          "course_sections": 1,
+          "course_modules": 1,
+          "context": 1,
+          "assign_plugin_config": 2,
+          "assign_submission": 1,
+          "assignsubmission_onlinetext": 0,
+          "assignsubmission_file": 1,
+          "assign_user_flags": 0,
+          "assign_grades": 0,
+          "grade_categories": 0,
+          "grade_items": 0,
+          "grade_grades": 0,
+          "files": 2
+        }
+      },
+      "acceptance": [
+        "Two metadata rows, FileCount=2, one physical blob; retain distinct names."
+      ],
+      "open_decisions": []
+    },
+    {
+      "id": "F10",
+      "title": "Multiple different files",
+      "synthetic_only": true,
+      "executed_import": false,
+      "prerequisites": {
+        "target_empty": true,
+        "seed_disabled": true,
+        "users": [
+          710,
+          711,
+          720
+        ],
+        "courses": [
+          41
+        ],
+        "sections": [
+          {
+            "id": 501,
+            "courseId": 41,
+            "ordinal": 2
+          }
+        ],
+        "id_policy": "preserve source IDs; runner must validate identity sequences"
+      },
+      "source": {
+        "assign": [
+          {
+            "id": 101,
+            "course": 41,
+            "name": "Synthetic assignment",
+            "intro": "Synthetic instructions",
+            "introformat": 0,
+            "allowsubmissionsfromdate": 1700000000,
+            "duedate": 1700100000,
+            "cutoffdate": 1700200000,
+            "submissiondrafts": 1,
+            "teamsubmission": 0,
+            "grade": 100,
+            "timemodified": 1700000000
+          }
+        ],
+        "modules": [
+          {
+            "id": 7,
+            "name": "assign"
+          }
+        ],
+        "course_sections": [
+          {
+            "id": 501,
+            "course": 41,
+            "section": 2
+          }
+        ],
+        "course_modules": [
+          {
+            "id": 301,
+            "course": 41,
+            "module": 7,
+            "instance": 101,
+            "section": 501
+          }
+        ],
+        "context": [
+          {
+            "id": 901,
+            "contextlevel": 70,
+            "instanceid": 301
+          }
+        ],
+        "assign_plugin_config": [
+          {
+            "id": 1,
+            "assignment": 101,
+            "plugin": "onlinetext",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          },
+          {
+            "id": 2,
+            "assignment": 101,
+            "plugin": "file",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          }
+        ],
+        "assign_submission": [
+          {
+            "id": 201,
+            "assignment": 101,
+            "userid": 710,
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "timestarted": 0,
+            "status": "draft",
+            "groupid": 0,
+            "attemptnumber": 0,
+            "latest": 1
+          }
+        ],
+        "assignsubmission_onlinetext": [],
+        "assignsubmission_file": [
+          {
+            "id": 1501,
+            "assignment": 101,
+            "submission": 201,
+            "numfiles": 2
+          }
+        ],
+        "assign_user_flags": [],
+        "assign_grades": [],
+        "grade_categories": [],
+        "grade_items": [],
+        "grade_grades": [],
+        "files": [
+          {
+            "id": 401,
+            "contenthash": "c183b8ed8aa8506c337d72633a15f5fa0cc17321",
+            "contextid": 901,
+            "component": "assignsubmission_file",
+            "filearea": "submission_files",
+            "itemid": 201,
+            "filepath": "/",
+            "filename": "synthetic.txt",
+            "userid": 710,
+            "filesize": 26,
+            "mimetype": "text/plain",
+            "status": 0,
+            "source": null,
+            "author": "Synthetic author",
+            "license": "allrightsreserved",
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "sortorder": 0,
+            "referencefileid": null
+          },
+          {
+            "id": 402,
+            "contenthash": "36ec9595af2337d3183121067e7ca457b9f34676",
+            "contextid": 901,
+            "component": "assignsubmission_file",
+            "filearea": "submission_files",
+            "itemid": 201,
+            "filepath": "/",
+            "filename": "beta.txt",
+            "userid": 710,
+            "filesize": 25,
+            "mimetype": "text/plain",
+            "status": 0,
+            "source": null,
+            "author": "Synthetic author",
+            "license": "allrightsreserved",
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "sortorder": 0,
+            "referencefileid": null
+          }
+        ]
+      },
+      "expected": {
+        "classification": "proposed_importable",
+        "records": {
+          "Assignments": [
+            {
+              "Id": 101,
+              "CourseId": 41,
+              "SectionId": 501,
+              "Title": "Synthetic assignment",
+              "Instructions": "Synthetic instructions",
+              "OpensAt": "2023-11-14T22:13:20Z",
+              "DueAt": "2023-11-16T02:00:00Z",
+              "CutoffAt": "2023-11-17T05:46:40Z",
+              "RequiresConfirmation": true,
+              "EnabledSubmissionTypes": [
+                "text",
+                "file"
+              ],
+              "Version": 1
+            }
+          ],
+          "SubmissionRules": [],
+          "Submissions": [
+            {
+              "Id": 201,
+              "AssignmentId": 101,
+              "LearnerId": 710,
+              "FileCount": 2,
+              "Attempt": 0,
+              "Status": "draft",
+              "Text": "",
+              "SubmittedAt": null,
+              "UpdatedAt": "2023-11-14T22:13:30Z",
+              "Version": 1
+            }
+          ],
+          "grd_assignment_grades": [],
+          "grd_categories": [],
+          "grd_items": [],
+          "grd_grades": [],
+          "file_blob": [
+            {
+              "ContentHash": "ebeb6a4bdd427f7a92007d070f998bc66ad1574c88af074b20c95a22f9ccae32",
+              "SizeBytes": 26,
+              "StorageKey": "eb/eb/ebeb6a4bdd427f7a92007d070f998bc66ad1574c88af074b20c95a22f9ccae32",
+              "CreatedAt": "2023-11-14T22:13:30Z",
+              "OrphanedAt": null
+            },
+            {
+              "ContentHash": "3e7056b20d3bfc75ded2fd9e73b0a8d276c4ba8e46f25ed82ce6c51d39676a29",
+              "SizeBytes": 25,
+              "StorageKey": "3e/70/3e7056b20d3bfc75ded2fd9e73b0a8d276c4ba8e46f25ed82ce6c51d39676a29",
+              "CreatedAt": "2023-11-14T22:13:30Z",
+              "OrphanedAt": null
+            }
+          ],
+          "file_entry": [
+            {
+              "Id": 401,
+              "ContentHash": "ebeb6a4bdd427f7a92007d070f998bc66ad1574c88af074b20c95a22f9ccae32",
+              "ContextId": 101,
+              "Component": "mod_assign",
+              "Area": "submission",
+              "ItemId": 201,
+              "Path": "/",
+              "Name": "synthetic.txt",
+              "OwnerUserId": 710,
+              "SizeBytes": 26,
+              "MimeType": "text/plain",
+              "Status": "active",
+              "Source": null,
+              "Author": "Synthetic author",
+              "License": "allrightsreserved",
+              "SortOrder": 0,
+              "ReferenceId": null,
+              "CreatedAt": "2023-11-14T22:13:30Z",
+              "UpdatedAt": "2023-11-14T22:13:30Z",
+              "DeletedAt": null
+            },
+            {
+              "Id": 402,
+              "ContentHash": "3e7056b20d3bfc75ded2fd9e73b0a8d276c4ba8e46f25ed82ce6c51d39676a29",
+              "ContextId": 101,
+              "Component": "mod_assign",
+              "Area": "submission",
+              "ItemId": 201,
+              "Path": "/",
+              "Name": "beta.txt",
+              "OwnerUserId": 710,
+              "SizeBytes": 25,
+              "MimeType": "text/plain",
+              "Status": "active",
+              "Source": null,
+              "Author": "Synthetic author",
+              "License": "allrightsreserved",
+              "SortOrder": 0,
+              "ReferenceId": null,
+              "CreatedAt": "2023-11-14T22:13:30Z",
+              "UpdatedAt": "2023-11-14T22:13:30Z",
+              "DeletedAt": null
+            }
+          ]
+        },
+        "counts": {
+          "Assignments": 1,
+          "SubmissionRules": 0,
+          "Submissions": 1,
+          "grd_assignment_grades": 0,
+          "grd_categories": 0,
+          "grd_items": 0,
+          "grd_grades": 0,
+          "file_blob": 2,
+          "file_entry": 2
+        },
+        "content_hashes": [
+          "ebeb6a4bdd427f7a92007d070f998bc66ad1574c88af074b20c95a22f9ccae32",
+          "3e7056b20d3bfc75ded2fd9e73b0a8d276c4ba8e46f25ed82ce6c51d39676a29"
+        ],
+        "new_rows_on_second_run": null,
+        "unique_physical_contents": 2,
+        "source_row_counts": {
+          "assign": 1,
+          "modules": 1,
+          "course_sections": 1,
+          "course_modules": 1,
+          "context": 1,
+          "assign_plugin_config": 2,
+          "assign_submission": 1,
+          "assignsubmission_onlinetext": 0,
+          "assignsubmission_file": 1,
+          "assign_user_flags": 0,
+          "assign_grades": 0,
+          "grade_categories": 0,
+          "grade_items": 0,
+          "grade_grades": 0,
+          "files": 2
+        }
+      },
+      "acceptance": [
+        "Two metadata rows and two unique blobs; FileCount=2."
+      ],
+      "open_decisions": []
+    },
+    {
+      "id": "F11",
+      "title": "Missing physical content",
+      "synthetic_only": true,
+      "executed_import": false,
+      "prerequisites": {
+        "target_empty": true,
+        "seed_disabled": true,
+        "users": [
+          710,
+          711,
+          720
+        ],
+        "courses": [
+          41
+        ],
+        "sections": [
+          {
+            "id": 501,
+            "courseId": 41,
+            "ordinal": 2
+          }
+        ],
+        "id_policy": "preserve source IDs; runner must validate identity sequences"
+      },
+      "source": {
+        "assign": [
+          {
+            "id": 101,
+            "course": 41,
+            "name": "Synthetic assignment",
+            "intro": "Synthetic instructions",
+            "introformat": 0,
+            "allowsubmissionsfromdate": 1700000000,
+            "duedate": 1700100000,
+            "cutoffdate": 1700200000,
+            "submissiondrafts": 1,
+            "teamsubmission": 0,
+            "grade": 100,
+            "timemodified": 1700000000
+          }
+        ],
+        "modules": [
+          {
+            "id": 7,
+            "name": "assign"
+          }
+        ],
+        "course_sections": [
+          {
+            "id": 501,
+            "course": 41,
+            "section": 2
+          }
+        ],
+        "course_modules": [
+          {
+            "id": 301,
+            "course": 41,
+            "module": 7,
+            "instance": 101,
+            "section": 501
+          }
+        ],
+        "context": [
+          {
+            "id": 901,
+            "contextlevel": 70,
+            "instanceid": 301
+          }
+        ],
+        "assign_plugin_config": [
+          {
+            "id": 1,
+            "assignment": 101,
+            "plugin": "onlinetext",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          },
+          {
+            "id": 2,
+            "assignment": 101,
+            "plugin": "file",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          }
+        ],
+        "assign_submission": [
+          {
+            "id": 201,
+            "assignment": 101,
+            "userid": 710,
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "timestarted": 0,
+            "status": "draft",
+            "groupid": 0,
+            "attemptnumber": 0,
+            "latest": 1
+          }
+        ],
+        "assignsubmission_onlinetext": [],
+        "assignsubmission_file": [
+          {
+            "id": 1501,
+            "assignment": 101,
+            "submission": 201,
+            "numfiles": 1
+          }
+        ],
+        "assign_user_flags": [],
+        "assign_grades": [],
+        "grade_categories": [],
+        "grade_items": [],
+        "grade_grades": [],
+        "files": [
+          {
+            "id": 401,
+            "contenthash": "90d4149ba61428e54b27799e7e9ce1efab563add",
+            "contextid": 901,
+            "component": "assignsubmission_file",
+            "filearea": "submission_files",
+            "itemid": 201,
+            "filepath": "/",
+            "filename": "synthetic.txt",
+            "userid": 710,
+            "filesize": 25,
+            "mimetype": "text/plain",
+            "status": 0,
+            "source": null,
+            "author": "Synthetic author",
+            "license": "allrightsreserved",
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "sortorder": 0,
+            "referencefileid": null
+          }
+        ]
+      },
+      "expected": {
+        "classification": "blocked_pending_decision_or_error",
+        "records": {
+          "Assignments": [],
+          "SubmissionRules": [],
+          "Submissions": [],
+          "grd_assignment_grades": [],
+          "grd_categories": [],
+          "grd_items": [],
+          "grd_grades": [],
+          "file_blob": [],
+          "file_entry": []
+        },
+        "counts": {
+          "Assignments": 0,
+          "SubmissionRules": 0,
+          "Submissions": 0,
+          "grd_assignment_grades": 0,
+          "grd_categories": 0,
+          "grd_items": 0,
+          "grd_grades": 0,
+          "file_blob": 0,
+          "file_entry": 0
+        },
+        "content_hashes": [],
+        "new_rows_on_second_run": null,
+        "reason": "source_file_missing",
+        "unique_physical_contents": 0,
+        "source_row_counts": {
+          "assign": 1,
+          "modules": 1,
+          "course_sections": 1,
+          "course_modules": 1,
+          "context": 1,
+          "assign_plugin_config": 2,
+          "assign_submission": 1,
+          "assignsubmission_onlinetext": 0,
+          "assignsubmission_file": 1,
+          "assign_user_flags": 0,
+          "assign_grades": 0,
+          "grade_categories": 0,
+          "grade_items": 0,
+          "grade_grades": 0,
+          "files": 1
+        }
+      },
+      "acceptance": [
+        "Preflight reports reason and source IDs; no silent import. Zero proposed target rows for this isolated fixture unit; atomic boundary requires runner agreement."
+      ],
+      "open_decisions": [
+        "D12"
+      ]
+    },
+    {
+      "id": "F12",
+      "title": "Corrupt SHA1 and size",
+      "synthetic_only": true,
+      "executed_import": false,
+      "prerequisites": {
+        "target_empty": true,
+        "seed_disabled": true,
+        "users": [
+          710,
+          711,
+          720
+        ],
+        "courses": [
+          41
+        ],
+        "sections": [
+          {
+            "id": 501,
+            "courseId": 41,
+            "ordinal": 2
+          }
+        ],
+        "id_policy": "preserve source IDs; runner must validate identity sequences"
+      },
+      "source": {
+        "assign": [
+          {
+            "id": 101,
+            "course": 41,
+            "name": "Synthetic assignment",
+            "intro": "Synthetic instructions",
+            "introformat": 0,
+            "allowsubmissionsfromdate": 1700000000,
+            "duedate": 1700100000,
+            "cutoffdate": 1700200000,
+            "submissiondrafts": 1,
+            "teamsubmission": 0,
+            "grade": 100,
+            "timemodified": 1700000000
+          }
+        ],
+        "modules": [
+          {
+            "id": 7,
+            "name": "assign"
+          }
+        ],
+        "course_sections": [
+          {
+            "id": 501,
+            "course": 41,
+            "section": 2
+          }
+        ],
+        "course_modules": [
+          {
+            "id": 301,
+            "course": 41,
+            "module": 7,
+            "instance": 101,
+            "section": 501
+          }
+        ],
+        "context": [
+          {
+            "id": 901,
+            "contextlevel": 70,
+            "instanceid": 301
+          }
+        ],
+        "assign_plugin_config": [
+          {
+            "id": 1,
+            "assignment": 101,
+            "plugin": "onlinetext",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          },
+          {
+            "id": 2,
+            "assignment": 101,
+            "plugin": "file",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          }
+        ],
+        "assign_submission": [
+          {
+            "id": 201,
+            "assignment": 101,
+            "userid": 710,
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "timestarted": 0,
+            "status": "draft",
+            "groupid": 0,
+            "attemptnumber": 0,
+            "latest": 1
+          }
+        ],
+        "assignsubmission_onlinetext": [],
+        "assignsubmission_file": [
+          {
+            "id": 1501,
+            "assignment": 101,
+            "submission": 201,
+            "numfiles": 1
+          }
+        ],
+        "assign_user_flags": [],
+        "assign_grades": [],
+        "grade_categories": [],
+        "grade_items": [],
+        "grade_grades": [],
+        "files": [
+          {
+            "id": 401,
+            "contenthash": "dfaa95f1f820a473a04be5c2f45648783f523b31",
+            "contextid": 901,
+            "component": "assignsubmission_file",
+            "filearea": "submission_files",
+            "itemid": 201,
+            "filepath": "/",
+            "filename": "synthetic.txt",
+            "userid": 710,
+            "filesize": 26,
+            "mimetype": "text/plain",
+            "status": 0,
+            "source": null,
+            "author": "Synthetic author",
+            "license": "allrightsreserved",
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "sortorder": 0,
+            "referencefileid": null
+          }
+        ]
+      },
+      "expected": {
+        "classification": "blocked_pending_decision_or_error",
+        "records": {
+          "Assignments": [],
+          "SubmissionRules": [],
+          "Submissions": [],
+          "grd_assignment_grades": [],
+          "grd_categories": [],
+          "grd_items": [],
+          "grd_grades": [],
+          "file_blob": [],
+          "file_entry": []
+        },
+        "counts": {
+          "Assignments": 0,
+          "SubmissionRules": 0,
+          "Submissions": 0,
+          "grd_assignment_grades": 0,
+          "grd_categories": 0,
+          "grd_items": 0,
+          "grd_grades": 0,
+          "file_blob": 0,
+          "file_entry": 0
+        },
+        "content_hashes": [],
+        "new_rows_on_second_run": null,
+        "reason": "source_sha1_size_mismatch",
+        "unique_physical_contents": 0,
+        "source_row_counts": {
+          "assign": 1,
+          "modules": 1,
+          "course_sections": 1,
+          "course_modules": 1,
+          "context": 1,
+          "assign_plugin_config": 2,
+          "assign_submission": 1,
+          "assignsubmission_onlinetext": 0,
+          "assignsubmission_file": 1,
+          "assign_user_flags": 0,
+          "assign_grades": 0,
+          "grade_categories": 0,
+          "grade_items": 0,
+          "grade_grades": 0,
+          "files": 1
+        }
+      },
+      "acceptance": [
+        "Preflight reports reason and source IDs; no silent import. Zero proposed target rows for this isolated fixture unit; atomic boundary requires runner agreement."
+      ],
+      "open_decisions": [
+        "D12"
+      ]
+    },
+    {
+      "id": "F13",
+      "title": "Missing learner reference",
+      "synthetic_only": true,
+      "executed_import": false,
+      "prerequisites": {
+        "target_empty": true,
+        "seed_disabled": true,
+        "users": [
+          710,
+          711,
+          720
+        ],
+        "courses": [
+          41
+        ],
+        "sections": [
+          {
+            "id": 501,
+            "courseId": 41,
+            "ordinal": 2
+          }
+        ],
+        "id_policy": "preserve source IDs; runner must validate identity sequences"
+      },
+      "source": {
+        "assign": [
+          {
+            "id": 101,
+            "course": 41,
+            "name": "Synthetic assignment",
+            "intro": "Synthetic instructions",
+            "introformat": 0,
+            "allowsubmissionsfromdate": 1700000000,
+            "duedate": 1700100000,
+            "cutoffdate": 1700200000,
+            "submissiondrafts": 1,
+            "teamsubmission": 0,
+            "grade": 100,
+            "timemodified": 1700000000
+          }
+        ],
+        "modules": [
+          {
+            "id": 7,
+            "name": "assign"
+          }
+        ],
+        "course_sections": [
+          {
+            "id": 501,
+            "course": 41,
+            "section": 2
+          }
+        ],
+        "course_modules": [
+          {
+            "id": 301,
+            "course": 41,
+            "module": 7,
+            "instance": 101,
+            "section": 501
+          }
+        ],
+        "context": [
+          {
+            "id": 901,
+            "contextlevel": 70,
+            "instanceid": 301
+          }
+        ],
+        "assign_plugin_config": [
+          {
+            "id": 1,
+            "assignment": 101,
+            "plugin": "onlinetext",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          },
+          {
+            "id": 2,
+            "assignment": 101,
+            "plugin": "file",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          }
+        ],
+        "assign_submission": [
+          {
+            "id": 201,
+            "assignment": 101,
+            "userid": 999,
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "timestarted": 0,
+            "status": "draft",
+            "groupid": 0,
+            "attemptnumber": 0,
+            "latest": 1
+          }
+        ],
+        "assignsubmission_onlinetext": [
+          {
+            "id": 1201,
+            "assignment": 101,
+            "submission": 201,
+            "onlinetext": "Synthetic draft",
+            "onlineformat": 0
+          }
+        ],
+        "assignsubmission_file": [],
+        "assign_user_flags": [],
+        "assign_grades": [],
+        "grade_categories": [],
+        "grade_items": [],
+        "grade_grades": [],
+        "files": []
+      },
+      "expected": {
+        "classification": "blocked_pending_decision_or_error",
+        "records": {
+          "Assignments": [],
+          "SubmissionRules": [],
+          "Submissions": [],
+          "grd_assignment_grades": [],
+          "grd_categories": [],
+          "grd_items": [],
+          "grd_grades": [],
+          "file_blob": [],
+          "file_entry": []
+        },
+        "counts": {
+          "Assignments": 0,
+          "SubmissionRules": 0,
+          "Submissions": 0,
+          "grd_assignment_grades": 0,
+          "grd_categories": 0,
+          "grd_items": 0,
+          "grd_grades": 0,
+          "file_blob": 0,
+          "file_entry": 0
+        },
+        "content_hashes": [],
+        "new_rows_on_second_run": null,
+        "reason": "missing_user:999",
+        "unique_physical_contents": 0,
+        "source_row_counts": {
+          "assign": 1,
+          "modules": 1,
+          "course_sections": 1,
+          "course_modules": 1,
+          "context": 1,
+          "assign_plugin_config": 2,
+          "assign_submission": 1,
+          "assignsubmission_onlinetext": 1,
+          "assignsubmission_file": 0,
+          "assign_user_flags": 0,
+          "assign_grades": 0,
+          "grade_categories": 0,
+          "grade_items": 0,
+          "grade_grades": 0,
+          "files": 0
+        }
+      },
+      "acceptance": [
+        "Preflight reports reason and source IDs; no silent import. Zero proposed target rows for this isolated fixture unit; atomic boundary requires runner agreement."
+      ],
+      "open_decisions": [
+        "D06"
+      ]
+    },
+    {
+      "id": "F14",
+      "title": "Multiple attempts",
+      "synthetic_only": true,
+      "executed_import": false,
+      "prerequisites": {
+        "target_empty": true,
+        "seed_disabled": true,
+        "users": [
+          710,
+          711,
+          720
+        ],
+        "courses": [
+          41
+        ],
+        "sections": [
+          {
+            "id": 501,
+            "courseId": 41,
+            "ordinal": 2
+          }
+        ],
+        "id_policy": "preserve source IDs; runner must validate identity sequences"
+      },
+      "source": {
+        "assign": [
+          {
+            "id": 101,
+            "course": 41,
+            "name": "Synthetic assignment",
+            "intro": "Synthetic instructions",
+            "introformat": 0,
+            "allowsubmissionsfromdate": 1700000000,
+            "duedate": 1700100000,
+            "cutoffdate": 1700200000,
+            "submissiondrafts": 1,
+            "teamsubmission": 0,
+            "grade": 100,
+            "timemodified": 1700000000
+          }
+        ],
+        "modules": [
+          {
+            "id": 7,
+            "name": "assign"
+          }
+        ],
+        "course_sections": [
+          {
+            "id": 501,
+            "course": 41,
+            "section": 2
+          }
+        ],
+        "course_modules": [
+          {
+            "id": 301,
+            "course": 41,
+            "module": 7,
+            "instance": 101,
+            "section": 501
+          }
+        ],
+        "context": [
+          {
+            "id": 901,
+            "contextlevel": 70,
+            "instanceid": 301
+          }
+        ],
+        "assign_plugin_config": [
+          {
+            "id": 1,
+            "assignment": 101,
+            "plugin": "onlinetext",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          },
+          {
+            "id": 2,
+            "assignment": 101,
+            "plugin": "file",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          }
+        ],
+        "assign_submission": [
+          {
+            "id": 201,
+            "assignment": 101,
+            "userid": 710,
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "timestarted": 0,
+            "status": "draft",
+            "groupid": 0,
+            "attemptnumber": 0,
+            "latest": 1
+          },
+          {
+            "id": 202,
+            "assignment": 101,
+            "userid": 710,
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "timestarted": 0,
+            "status": "draft",
+            "groupid": 0,
+            "attemptnumber": 1,
+            "latest": 1
+          }
+        ],
+        "assignsubmission_onlinetext": [
+          {
+            "id": 1201,
+            "assignment": 101,
+            "submission": 201,
+            "onlinetext": "Synthetic draft",
+            "onlineformat": 0
+          },
+          {
+            "id": 1202,
+            "assignment": 101,
+            "submission": 202,
+            "onlinetext": "Synthetic draft",
+            "onlineformat": 0
+          }
+        ],
+        "assignsubmission_file": [],
+        "assign_user_flags": [],
+        "assign_grades": [],
+        "grade_categories": [],
+        "grade_items": [],
+        "grade_grades": [],
+        "files": []
+      },
+      "expected": {
+        "classification": "blocked_pending_decision_or_error",
+        "records": {
+          "Assignments": [],
+          "SubmissionRules": [],
+          "Submissions": [],
+          "grd_assignment_grades": [],
+          "grd_categories": [],
+          "grd_items": [],
+          "grd_grades": [],
+          "file_blob": [],
+          "file_entry": []
+        },
+        "counts": {
+          "Assignments": 0,
+          "SubmissionRules": 0,
+          "Submissions": 0,
+          "grd_assignment_grades": 0,
+          "grd_categories": 0,
+          "grd_items": 0,
+          "grd_grades": 0,
+          "file_blob": 0,
+          "file_entry": 0
+        },
+        "content_hashes": [],
+        "new_rows_on_second_run": null,
+        "reason": "attempt_not_supported",
+        "unique_physical_contents": 0,
+        "source_row_counts": {
+          "assign": 1,
+          "modules": 1,
+          "course_sections": 1,
+          "course_modules": 1,
+          "context": 1,
+          "assign_plugin_config": 2,
+          "assign_submission": 2,
+          "assignsubmission_onlinetext": 2,
+          "assignsubmission_file": 0,
+          "assign_user_flags": 0,
+          "assign_grades": 0,
+          "grade_categories": 0,
+          "grade_items": 0,
+          "grade_grades": 0,
+          "files": 0
+        }
+      },
+      "acceptance": [
+        "Preflight reports reason and source IDs; no silent import. Zero proposed target rows for this isolated fixture unit; atomic boundary requires runner agreement."
+      ],
+      "open_decisions": [
+        "D01"
+      ]
+    },
+    {
+      "id": "F15",
+      "title": "Group submission",
+      "synthetic_only": true,
+      "executed_import": false,
+      "prerequisites": {
+        "target_empty": true,
+        "seed_disabled": true,
+        "users": [
+          710,
+          711,
+          720
+        ],
+        "courses": [
+          41
+        ],
+        "sections": [
+          {
+            "id": 501,
+            "courseId": 41,
+            "ordinal": 2
+          }
+        ],
+        "id_policy": "preserve source IDs; runner must validate identity sequences"
+      },
+      "source": {
+        "assign": [
+          {
+            "id": 101,
+            "course": 41,
+            "name": "Synthetic assignment",
+            "intro": "Synthetic instructions",
+            "introformat": 0,
+            "allowsubmissionsfromdate": 1700000000,
+            "duedate": 1700100000,
+            "cutoffdate": 1700200000,
+            "submissiondrafts": 1,
+            "teamsubmission": 1,
+            "grade": 100,
+            "timemodified": 1700000000
+          }
+        ],
+        "modules": [
+          {
+            "id": 7,
+            "name": "assign"
+          }
+        ],
+        "course_sections": [
+          {
+            "id": 501,
+            "course": 41,
+            "section": 2
+          }
+        ],
+        "course_modules": [
+          {
+            "id": 301,
+            "course": 41,
+            "module": 7,
+            "instance": 101,
+            "section": 501
+          }
+        ],
+        "context": [
+          {
+            "id": 901,
+            "contextlevel": 70,
+            "instanceid": 301
+          }
+        ],
+        "assign_plugin_config": [
+          {
+            "id": 1,
+            "assignment": 101,
+            "plugin": "onlinetext",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          },
+          {
+            "id": 2,
+            "assignment": 101,
+            "plugin": "file",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          }
+        ],
+        "assign_submission": [
+          {
+            "id": 201,
+            "assignment": 101,
+            "userid": 0,
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "timestarted": 0,
+            "status": "draft",
+            "groupid": 88,
+            "attemptnumber": 0,
+            "latest": 1
+          }
+        ],
+        "assignsubmission_onlinetext": [
+          {
+            "id": 1201,
+            "assignment": 101,
+            "submission": 201,
+            "onlinetext": "Synthetic draft",
+            "onlineformat": 0
+          }
+        ],
+        "assignsubmission_file": [],
+        "assign_user_flags": [],
+        "assign_grades": [],
+        "grade_categories": [],
+        "grade_items": [],
+        "grade_grades": [],
+        "files": []
+      },
+      "expected": {
+        "classification": "blocked_pending_decision_or_error",
+        "records": {
+          "Assignments": [],
+          "SubmissionRules": [],
+          "Submissions": [],
+          "grd_assignment_grades": [],
+          "grd_categories": [],
+          "grd_items": [],
+          "grd_grades": [],
+          "file_blob": [],
+          "file_entry": []
+        },
+        "counts": {
+          "Assignments": 0,
+          "SubmissionRules": 0,
+          "Submissions": 0,
+          "grd_assignment_grades": 0,
+          "grd_categories": 0,
+          "grd_items": 0,
+          "grd_grades": 0,
+          "file_blob": 0,
+          "file_entry": 0
+        },
+        "content_hashes": [],
+        "new_rows_on_second_run": null,
+        "reason": "group_submission_not_supported",
+        "unique_physical_contents": 0,
+        "source_row_counts": {
+          "assign": 1,
+          "modules": 1,
+          "course_sections": 1,
+          "course_modules": 1,
+          "context": 1,
+          "assign_plugin_config": 2,
+          "assign_submission": 1,
+          "assignsubmission_onlinetext": 1,
+          "assignsubmission_file": 0,
+          "assign_user_flags": 0,
+          "assign_grades": 0,
+          "grade_categories": 0,
+          "grade_items": 0,
+          "grade_grades": 0,
+          "files": 0
+        }
+      },
+      "acceptance": [
+        "Preflight reports reason and source IDs; no silent import. Zero proposed target rows for this isolated fixture unit; atomic boundary requires runner agreement."
+      ],
+      "open_decisions": [
+        "D02"
+      ]
+    },
+    {
+      "id": "F16",
+      "title": "Unsupported file area",
+      "synthetic_only": true,
+      "executed_import": false,
+      "prerequisites": {
+        "target_empty": true,
+        "seed_disabled": true,
+        "users": [
+          710,
+          711,
+          720
+        ],
+        "courses": [
+          41
+        ],
+        "sections": [
+          {
+            "id": 501,
+            "courseId": 41,
+            "ordinal": 2
+          }
+        ],
+        "id_policy": "preserve source IDs; runner must validate identity sequences"
+      },
+      "source": {
+        "assign": [
+          {
+            "id": 101,
+            "course": 41,
+            "name": "Synthetic assignment",
+            "intro": "Synthetic instructions",
+            "introformat": 0,
+            "allowsubmissionsfromdate": 1700000000,
+            "duedate": 1700100000,
+            "cutoffdate": 1700200000,
+            "submissiondrafts": 1,
+            "teamsubmission": 0,
+            "grade": 100,
+            "timemodified": 1700000000
+          }
+        ],
+        "modules": [
+          {
+            "id": 7,
+            "name": "assign"
+          }
+        ],
+        "course_sections": [
+          {
+            "id": 501,
+            "course": 41,
+            "section": 2
+          }
+        ],
+        "course_modules": [
+          {
+            "id": 301,
+            "course": 41,
+            "module": 7,
+            "instance": 101,
+            "section": 501
+          }
+        ],
+        "context": [
+          {
+            "id": 901,
+            "contextlevel": 70,
+            "instanceid": 301
+          }
+        ],
+        "assign_plugin_config": [
+          {
+            "id": 1,
+            "assignment": 101,
+            "plugin": "onlinetext",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          },
+          {
+            "id": 2,
+            "assignment": 101,
+            "plugin": "file",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          }
+        ],
+        "assign_submission": [
+          {
+            "id": 201,
+            "assignment": 101,
+            "userid": 710,
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "timestarted": 0,
+            "status": "draft",
+            "groupid": 0,
+            "attemptnumber": 0,
+            "latest": 1
+          }
+        ],
+        "assignsubmission_onlinetext": [],
+        "assignsubmission_file": [
+          {
+            "id": 1501,
+            "assignment": 101,
+            "submission": 201,
+            "numfiles": 1
+          }
+        ],
+        "assign_user_flags": [],
+        "assign_grades": [],
+        "grade_categories": [],
+        "grade_items": [],
+        "grade_grades": [],
+        "files": [
+          {
+            "id": 401,
+            "contenthash": "c183b8ed8aa8506c337d72633a15f5fa0cc17321",
+            "contextid": 901,
+            "component": "assignsubmission_file",
+            "filearea": "intro",
+            "itemid": 201,
+            "filepath": "/",
+            "filename": "synthetic.txt",
+            "userid": 710,
+            "filesize": 26,
+            "mimetype": "text/plain",
+            "status": 0,
+            "source": null,
+            "author": "Synthetic author",
+            "license": "allrightsreserved",
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "sortorder": 0,
+            "referencefileid": null
+          }
+        ]
+      },
+      "expected": {
+        "classification": "blocked_pending_decision_or_error",
+        "records": {
+          "Assignments": [],
+          "SubmissionRules": [],
+          "Submissions": [],
+          "grd_assignment_grades": [],
+          "grd_categories": [],
+          "grd_items": [],
+          "grd_grades": [],
+          "file_blob": [],
+          "file_entry": []
+        },
+        "counts": {
+          "Assignments": 0,
+          "SubmissionRules": 0,
+          "Submissions": 0,
+          "grd_assignment_grades": 0,
+          "grd_categories": 0,
+          "grd_items": 0,
+          "grd_grades": 0,
+          "file_blob": 0,
+          "file_entry": 0
+        },
+        "content_hashes": [],
+        "new_rows_on_second_run": null,
+        "reason": "file_area_out_of_scope",
+        "unique_physical_contents": 0,
+        "source_row_counts": {
+          "assign": 1,
+          "modules": 1,
+          "course_sections": 1,
+          "course_modules": 1,
+          "context": 1,
+          "assign_plugin_config": 2,
+          "assign_submission": 1,
+          "assignsubmission_onlinetext": 0,
+          "assignsubmission_file": 1,
+          "assign_user_flags": 0,
+          "assign_grades": 0,
+          "grade_categories": 0,
+          "grade_items": 0,
+          "grade_grades": 0,
+          "files": 1
+        }
+      },
+      "acceptance": [
+        "Preflight reports reason and source IDs; no silent import. Zero proposed target rows for this isolated fixture unit; atomic boundary requires runner agreement."
+      ],
+      "open_decisions": [
+        "D13"
+      ]
+    },
+    {
+      "id": "F17",
+      "title": "Path flattening would collide",
+      "synthetic_only": true,
+      "executed_import": false,
+      "prerequisites": {
+        "target_empty": true,
+        "seed_disabled": true,
+        "users": [
+          710,
+          711,
+          720
+        ],
+        "courses": [
+          41
+        ],
+        "sections": [
+          {
+            "id": 501,
+            "courseId": 41,
+            "ordinal": 2
+          }
+        ],
+        "id_policy": "preserve source IDs; runner must validate identity sequences"
+      },
+      "source": {
+        "assign": [
+          {
+            "id": 101,
+            "course": 41,
+            "name": "Synthetic assignment",
+            "intro": "Synthetic instructions",
+            "introformat": 0,
+            "allowsubmissionsfromdate": 1700000000,
+            "duedate": 1700100000,
+            "cutoffdate": 1700200000,
+            "submissiondrafts": 1,
+            "teamsubmission": 0,
+            "grade": 100,
+            "timemodified": 1700000000
+          }
+        ],
+        "modules": [
+          {
+            "id": 7,
+            "name": "assign"
+          }
+        ],
+        "course_sections": [
+          {
+            "id": 501,
+            "course": 41,
+            "section": 2
+          }
+        ],
+        "course_modules": [
+          {
+            "id": 301,
+            "course": 41,
+            "module": 7,
+            "instance": 101,
+            "section": 501
+          }
+        ],
+        "context": [
+          {
+            "id": 901,
+            "contextlevel": 70,
+            "instanceid": 301
+          }
+        ],
+        "assign_plugin_config": [
+          {
+            "id": 1,
+            "assignment": 101,
+            "plugin": "onlinetext",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          },
+          {
+            "id": 2,
+            "assignment": 101,
+            "plugin": "file",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          }
+        ],
+        "assign_submission": [
+          {
+            "id": 201,
+            "assignment": 101,
+            "userid": 710,
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "timestarted": 0,
+            "status": "draft",
+            "groupid": 0,
+            "attemptnumber": 0,
+            "latest": 1
+          }
+        ],
+        "assignsubmission_onlinetext": [],
+        "assignsubmission_file": [
+          {
+            "id": 1501,
+            "assignment": 101,
+            "submission": 201,
+            "numfiles": 2
+          }
+        ],
+        "assign_user_flags": [],
+        "assign_grades": [],
+        "grade_categories": [],
+        "grade_items": [],
+        "grade_grades": [],
+        "files": [
+          {
+            "id": 401,
+            "contenthash": "c183b8ed8aa8506c337d72633a15f5fa0cc17321",
+            "contextid": 901,
+            "component": "assignsubmission_file",
+            "filearea": "submission_files",
+            "itemid": 201,
+            "filepath": "/a/",
+            "filename": "same.txt",
+            "userid": 710,
+            "filesize": 26,
+            "mimetype": "text/plain",
+            "status": 0,
+            "source": null,
+            "author": "Synthetic author",
+            "license": "allrightsreserved",
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "sortorder": 0,
+            "referencefileid": null
+          },
+          {
+            "id": 402,
+            "contenthash": "36ec9595af2337d3183121067e7ca457b9f34676",
+            "contextid": 901,
+            "component": "assignsubmission_file",
+            "filearea": "submission_files",
+            "itemid": 201,
+            "filepath": "/b/",
+            "filename": "same.txt",
+            "userid": 710,
+            "filesize": 25,
+            "mimetype": "text/plain",
+            "status": 0,
+            "source": null,
+            "author": "Synthetic author",
+            "license": "allrightsreserved",
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "sortorder": 0,
+            "referencefileid": null
+          }
+        ]
+      },
+      "expected": {
+        "classification": "blocked_pending_decision_or_error",
+        "records": {
+          "Assignments": [],
+          "SubmissionRules": [],
+          "Submissions": [],
+          "grd_assignment_grades": [],
+          "grd_categories": [],
+          "grd_items": [],
+          "grd_grades": [],
+          "file_blob": [],
+          "file_entry": []
+        },
+        "counts": {
+          "Assignments": 0,
+          "SubmissionRules": 0,
+          "Submissions": 0,
+          "grd_assignment_grades": 0,
+          "grd_categories": 0,
+          "grd_items": 0,
+          "grd_grades": 0,
+          "file_blob": 0,
+          "file_entry": 0
+        },
+        "content_hashes": [],
+        "new_rows_on_second_run": null,
+        "reason": "nested_path_policy_pending",
+        "unique_physical_contents": 0,
+        "source_row_counts": {
+          "assign": 1,
+          "modules": 1,
+          "course_sections": 1,
+          "course_modules": 1,
+          "context": 1,
+          "assign_plugin_config": 2,
+          "assign_submission": 1,
+          "assignsubmission_onlinetext": 0,
+          "assignsubmission_file": 1,
+          "assign_user_flags": 0,
+          "assign_grades": 0,
+          "grade_categories": 0,
+          "grade_items": 0,
+          "grade_grades": 0,
+          "files": 2
+        }
+      },
+      "acceptance": [
+        "Preflight reports reason and source IDs; no silent import. Zero proposed target rows for this isolated fixture unit; atomic boundary requires runner agreement.",
+        "Source tuple distinct; flattening both paths would violate target unique index. Never rename or flatten silently."
+      ],
+      "open_decisions": [
+        "D10"
+      ]
+    },
+    {
+      "id": "F18",
+      "title": "Identical second import",
+      "synthetic_only": true,
+      "executed_import": false,
+      "prerequisites": {
+        "target_empty": true,
+        "seed_disabled": true,
+        "users": [
+          710,
+          711,
+          720
+        ],
+        "courses": [
+          41
+        ],
+        "sections": [
+          {
+            "id": 501,
+            "courseId": 41,
+            "ordinal": 2
+          }
+        ],
+        "id_policy": "preserve source IDs; runner must validate identity sequences"
+      },
+      "source": {
+        "assign": [
+          {
+            "id": 101,
+            "course": 41,
+            "name": "Synthetic assignment",
+            "intro": "Synthetic instructions",
+            "introformat": 0,
+            "allowsubmissionsfromdate": 1700000000,
+            "duedate": 1700100000,
+            "cutoffdate": 1700200000,
+            "submissiondrafts": 1,
+            "teamsubmission": 0,
+            "grade": 100,
+            "timemodified": 1700000000
+          }
+        ],
+        "modules": [
+          {
+            "id": 7,
+            "name": "assign"
+          }
+        ],
+        "course_sections": [
+          {
+            "id": 501,
+            "course": 41,
+            "section": 2
+          }
+        ],
+        "course_modules": [
+          {
+            "id": 301,
+            "course": 41,
+            "module": 7,
+            "instance": 101,
+            "section": 501
+          }
+        ],
+        "context": [
+          {
+            "id": 901,
+            "contextlevel": 70,
+            "instanceid": 301
+          }
+        ],
+        "assign_plugin_config": [
+          {
+            "id": 1,
+            "assignment": 101,
+            "plugin": "onlinetext",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          },
+          {
+            "id": 2,
+            "assignment": 101,
+            "plugin": "file",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          }
+        ],
+        "assign_submission": [
+          {
+            "id": 201,
+            "assignment": 101,
+            "userid": 710,
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "timestarted": 0,
+            "status": "draft",
+            "groupid": 0,
+            "attemptnumber": 0,
+            "latest": 1
+          }
+        ],
+        "assignsubmission_onlinetext": [],
+        "assignsubmission_file": [
+          {
+            "id": 1501,
+            "assignment": 101,
+            "submission": 201,
+            "numfiles": 1
+          }
+        ],
+        "assign_user_flags": [],
+        "assign_grades": [],
+        "grade_categories": [],
+        "grade_items": [],
+        "grade_grades": [],
+        "files": [
+          {
+            "id": 401,
+            "contenthash": "c183b8ed8aa8506c337d72633a15f5fa0cc17321",
+            "contextid": 901,
+            "component": "assignsubmission_file",
+            "filearea": "submission_files",
+            "itemid": 201,
+            "filepath": "/",
+            "filename": "synthetic.txt",
+            "userid": 710,
+            "filesize": 26,
+            "mimetype": "text/plain",
+            "status": 0,
+            "source": null,
+            "author": "Synthetic author",
+            "license": "allrightsreserved",
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "sortorder": 0,
+            "referencefileid": null
+          }
+        ]
+      },
+      "expected": {
+        "classification": "proposed_importable",
+        "records": {
+          "Assignments": [
+            {
+              "Id": 101,
+              "CourseId": 41,
+              "SectionId": 501,
+              "Title": "Synthetic assignment",
+              "Instructions": "Synthetic instructions",
+              "OpensAt": "2023-11-14T22:13:20Z",
+              "DueAt": "2023-11-16T02:00:00Z",
+              "CutoffAt": "2023-11-17T05:46:40Z",
+              "RequiresConfirmation": true,
+              "EnabledSubmissionTypes": [
+                "text",
+                "file"
+              ],
+              "Version": 1
+            }
+          ],
+          "SubmissionRules": [],
+          "Submissions": [
+            {
+              "Id": 201,
+              "AssignmentId": 101,
+              "LearnerId": 710,
+              "FileCount": 1,
+              "Attempt": 0,
+              "Status": "draft",
+              "Text": "",
+              "SubmittedAt": null,
+              "UpdatedAt": "2023-11-14T22:13:30Z",
+              "Version": 1
+            }
+          ],
+          "grd_assignment_grades": [],
+          "grd_categories": [],
+          "grd_items": [],
+          "grd_grades": [],
+          "file_blob": [
+            {
+              "ContentHash": "ebeb6a4bdd427f7a92007d070f998bc66ad1574c88af074b20c95a22f9ccae32",
+              "SizeBytes": 26,
+              "StorageKey": "eb/eb/ebeb6a4bdd427f7a92007d070f998bc66ad1574c88af074b20c95a22f9ccae32",
+              "CreatedAt": "2023-11-14T22:13:30Z",
+              "OrphanedAt": null
+            }
+          ],
+          "file_entry": [
+            {
+              "Id": 401,
+              "ContentHash": "ebeb6a4bdd427f7a92007d070f998bc66ad1574c88af074b20c95a22f9ccae32",
+              "ContextId": 101,
+              "Component": "mod_assign",
+              "Area": "submission",
+              "ItemId": 201,
+              "Path": "/",
+              "Name": "synthetic.txt",
+              "OwnerUserId": 710,
+              "SizeBytes": 26,
+              "MimeType": "text/plain",
+              "Status": "active",
+              "Source": null,
+              "Author": "Synthetic author",
+              "License": "allrightsreserved",
+              "SortOrder": 0,
+              "ReferenceId": null,
+              "CreatedAt": "2023-11-14T22:13:30Z",
+              "UpdatedAt": "2023-11-14T22:13:30Z",
+              "DeletedAt": null
+            }
+          ]
+        },
+        "counts": {
+          "Assignments": 1,
+          "SubmissionRules": 0,
+          "Submissions": 1,
+          "grd_assignment_grades": 0,
+          "grd_categories": 0,
+          "grd_items": 0,
+          "grd_grades": 0,
+          "file_blob": 1,
+          "file_entry": 1
+        },
+        "content_hashes": [
+          "ebeb6a4bdd427f7a92007d070f998bc66ad1574c88af074b20c95a22f9ccae32"
+        ],
+        "new_rows_on_second_run": {
+          "Assignments": 0,
+          "SubmissionRules": 0,
+          "Submissions": 0,
+          "grd_assignment_grades": 0,
+          "grd_categories": 0,
+          "grd_items": 0,
+          "grd_grades": 0,
+          "file_blob": 0,
+          "file_entry": 0
+        },
+        "unique_physical_contents": 1,
+        "source_row_counts": {
+          "assign": 1,
+          "modules": 1,
+          "course_sections": 1,
+          "course_modules": 1,
+          "context": 1,
+          "assign_plugin_config": 2,
+          "assign_submission": 1,
+          "assignsubmission_onlinetext": 0,
+          "assignsubmission_file": 1,
+          "assign_user_flags": 0,
+          "assign_grades": 0,
+          "grade_categories": 0,
+          "grade_items": 0,
+          "grade_grades": 0,
+          "files": 1
+        }
+      },
+      "acceptance": [
+        "Second execution has same IDs, values and hashes; zero inserts and duplicate file writes. Runner not executed."
+      ],
+      "open_decisions": []
+    },
+    {
+      "id": "F19",
+      "title": "Controlled interruption after physical staging",
+      "synthetic_only": true,
+      "executed_import": false,
+      "prerequisites": {
+        "target_empty": true,
+        "seed_disabled": true,
+        "users": [
+          710,
+          711,
+          720
+        ],
+        "courses": [
+          41
+        ],
+        "sections": [
+          {
+            "id": 501,
+            "courseId": 41,
+            "ordinal": 2
+          }
+        ],
+        "id_policy": "preserve source IDs; runner must validate identity sequences"
+      },
+      "source": {
+        "assign": [
+          {
+            "id": 101,
+            "course": 41,
+            "name": "Synthetic assignment",
+            "intro": "Synthetic instructions",
+            "introformat": 0,
+            "allowsubmissionsfromdate": 1700000000,
+            "duedate": 1700100000,
+            "cutoffdate": 1700200000,
+            "submissiondrafts": 1,
+            "teamsubmission": 0,
+            "grade": 100,
+            "timemodified": 1700000000
+          }
+        ],
+        "modules": [
+          {
+            "id": 7,
+            "name": "assign"
+          }
+        ],
+        "course_sections": [
+          {
+            "id": 501,
+            "course": 41,
+            "section": 2
+          }
+        ],
+        "course_modules": [
+          {
+            "id": 301,
+            "course": 41,
+            "module": 7,
+            "instance": 101,
+            "section": 501
+          }
+        ],
+        "context": [
+          {
+            "id": 901,
+            "contextlevel": 70,
+            "instanceid": 301
+          }
+        ],
+        "assign_plugin_config": [
+          {
+            "id": 1,
+            "assignment": 101,
+            "plugin": "onlinetext",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          },
+          {
+            "id": 2,
+            "assignment": 101,
+            "plugin": "file",
+            "subtype": "assignsubmission",
+            "name": "enabled",
+            "value": "1"
+          }
+        ],
+        "assign_submission": [
+          {
+            "id": 201,
+            "assignment": 101,
+            "userid": 710,
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "timestarted": 0,
+            "status": "draft",
+            "groupid": 0,
+            "attemptnumber": 0,
+            "latest": 1
+          }
+        ],
+        "assignsubmission_onlinetext": [],
+        "assignsubmission_file": [
+          {
+            "id": 1501,
+            "assignment": 101,
+            "submission": 201,
+            "numfiles": 1
+          }
+        ],
+        "assign_user_flags": [],
+        "assign_grades": [],
+        "grade_categories": [],
+        "grade_items": [],
+        "grade_grades": [],
+        "files": [
+          {
+            "id": 401,
+            "contenthash": "c183b8ed8aa8506c337d72633a15f5fa0cc17321",
+            "contextid": 901,
+            "component": "assignsubmission_file",
+            "filearea": "submission_files",
+            "itemid": 201,
+            "filepath": "/",
+            "filename": "synthetic.txt",
+            "userid": 710,
+            "filesize": 26,
+            "mimetype": "text/plain",
+            "status": 0,
+            "source": null,
+            "author": "Synthetic author",
+            "license": "allrightsreserved",
+            "timecreated": 1700000010,
+            "timemodified": 1700000010,
+            "sortorder": 0,
+            "referencefileid": null
+          }
+        ]
+      },
+      "expected": {
+        "classification": "blocked_pending_decision_or_error",
+        "records": {
+          "Assignments": [],
+          "SubmissionRules": [],
+          "Submissions": [],
+          "grd_assignment_grades": [],
+          "grd_categories": [],
+          "grd_items": [],
+          "grd_grades": [],
+          "file_blob": [],
+          "file_entry": []
+        },
+        "counts": {
+          "Assignments": 0,
+          "SubmissionRules": 0,
+          "Submissions": 0,
+          "grd_assignment_grades": 0,
+          "grd_categories": 0,
+          "grd_items": 0,
+          "grd_grades": 0,
+          "file_blob": 0,
+          "file_entry": 0
+        },
+        "content_hashes": [],
+        "new_rows_on_second_run": null,
+        "reason": "runner_rollback_contract_pending",
+        "physical_after_failure": {
+          "accepted_references": 0,
+          "untracked_final_blobs": 0,
+          "staged_objects": "must be identifiable, resumable or removable under agreed runner contract"
+        },
+        "unique_physical_contents": 0,
+        "source_row_counts": {
+          "assign": 1,
+          "modules": 1,
+          "course_sections": 1,
+          "course_modules": 1,
+          "context": 1,
+          "assign_plugin_config": 2,
+          "assign_submission": 1,
+          "assignsubmission_onlinetext": 0,
+          "assignsubmission_file": 1,
+          "assign_user_flags": 0,
+          "assign_grades": 0,
+          "grade_categories": 0,
+          "grade_items": 0,
+          "grade_grades": 0,
+          "files": 1
+        }
+      },
+      "acceptance": [
+        "Preflight reports reason and source IDs; no silent import. Zero proposed target rows for this isolated fixture unit; atomic boundary requires runner agreement.",
+        "Committed dependency unit and checkpoint cannot disagree; retry must yield F03 exactly. Failure injection not executed."
+      ],
+      "open_decisions": [],
+      "fault_injection": {
+        "point": "after_verified_blob_staging_before_metadata_commit",
+        "only_design": true
+      }
+    }
+  ]
+}

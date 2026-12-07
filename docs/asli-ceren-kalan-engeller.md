@@ -1,26 +1,21 @@
-# Güncel kalan aktarım engelleri — 06.12.2026
+# Aslı Ceren — güncel kabul ve kalan sınırlar (08.12.2026)
 
-Bu kayıt önceki 55/78 test ve ilk gerçek Moodle denemesini değiştirmez. Uygulama tabanı main `532ef662f0ed29e9b8004125749177f7902a75ed`; test edilen dosyaların SHA-256 değerleri [ayrı 92+8 test kaydındadır](https://github.com/fzzehra/moodle-modernization/blob/ec204a82635033b54d2b7fbb305f25dff13866c8/ortam/testler/asg-grd/aktarim-gercek/evidence/compatible-retry-test-results.json). Uygulama kodu Draft #105 kapsamındadır; main üzerinde yük testi yapıldığı veya tam aktarım kabulü sağlandığı iddia edilmez.
+[WBS-4 §5 nihai sonuçları](WBS-4-yeni-islevler-aktarim.md#5-veri-aktarımı-2-aslı-ceren) · [Gerçek ham kanıt özeti/protokol](../ortam/testler/asg-grd/aktarim-gercek/APPROVED-ARCHIVE.md).
 
-| Alan | Gerçek sonuç / politika | Kalan zorunluluk |
-| --- | --- | --- |
-| D04 | Kaynaktaki format=1 olan 10 teslimin tamamı işaretsiz, düz metindir. Metin aynen kopyalanır; özgün biçim/ham değerler mevcut source_snapshot günlüğünde korunur. HTML, entity, biçime duyarlı boşluk ve gömülü dosya kabul edilmez. | Bu kaynakta renderer/şema gerekmez; genel rich text desteği eklenmedi. |
-| D09 sıra | 7 not kaleminin 3 ders içindeki kaynak sırası mevcut GrdService ID sırasıyla aynı. Yeniden numaralandırma yok; özgün sortorder günlükte korunur. Farklı/çelişkili sıra engellenir. | Bu kaynağın sırası için yeni şema gerekmez. |
-| D09 pasif ayarlar | Açıkça listelenen devre dışı/eşdeğer değerler özgün günlükte korunur. maxattempts=1 altında reopening ikinci deneme açmaz; yalnız bu koşul kabul edilir. Bilinmeyen sıfır alanlar genel olarak serbest bırakılmaz. | Aktif eksik davranışlar engellenmeye devam eder. |
-| D03 | 4 boş `new` satır hedefin içerikli draft/submitted sözleşmesinde temsil edilemiyor. | Kayıpsız arşiv temsili kabulü veya ayrı ürün/şema değişikliği kararı. Draft'a sessiz dönüştürme/silme yok. |
-| D09 aktif | 4 ödevde sendstudentnotifications=1. Gerçek dry/ilk/tekrar tam bu alanda durdu. Başka eşlenmeyen metadata da korumalıdır. | Bildirim davranışının açıkça arşivde saklanması kabulü veya ayrı kapsamlı uygulama kararı. Tek hata çözülünce tüm alanlar kabul edilmiş sayılmaz. |
-| D13 | 6 fiziksel dosya stamps/resource/draft alanlarında; gerçek ASG submission_files 0. Kaynak SHA-1/boyut/SHA-256 kontrolü önceki kanıtta başarılı. | Alan/context/yetki eşlemesi veya açık kayıpsız arşiv kapsamı kararı. Teslim diye yeniden etiketleme yok. |
+| Önceki engel | Güncel gerçek sonuç |
+| --- | --- |
+| D03 |4 new özgün durumda özel arşivde; 10 canlıteslim, sahte içerik yok |
+| D09 |4 ödev bildirim ayarı/toplam 199 metadata-config kaydı özel arşivde; eksikdavranış etkinleştirilmedi |
+| D13 |6 dosya+3 dizin metadata, 5 blob; özgünmetadata/MoodleSHA1/size/SHA256 eşleşti; teslimdiyeetiketlenmedi |
+| GRD entegrasyonu |#149 korundu; 7 min/max aynı(6×0–100, 1×0–200); backfill 4 mevcutödev kalemini değiştirmedi, mükerrer 0 |
+| Gerçek aktarım/tekrar/kesinti |58 ürün+13 arşivsatırı=71 kaynak; 4 CLIkoşuexit 0, ikigerçekkill/devambaşarılı, 499 kaynak tablo aynı |
 
-Yeni şema, API, yetkilendirme, ürün özelliği veya üretim havuz ayarı değiştirilmedi. Moodle kaynak `mod/assign/locallib.php` içindeki maxattempts kontrolü ve hedef GrdService.OrderBy(Id) incelendi. Bildirimler için ASG kapsamını açıkça arşive indirgeyen mevcut bir ekip kararı bulunmadı; ADV bildirimlerinin kapsam dışılığı ASG'ye uygulanmadı.
+Onay, kullanıcının ilettiği Zehra/Sinem yazılı ekip mesajlarıdır; GitHub review uydurulmaz. Arşiv gerçekten uygulanmış/doğrulanmıştır; önceki 06.12 karar matrisi ve başarısızraporlar Gitgeçmişi/özgünkanıtlarda korunur. İzolesnapshot kabulü üretim cutover veya eksikdavranışların yeniüründeeşdeğerliği değildir. TeslimCI/normalmergePR105 üzerinden izlenir.
 
-**Gerçek doğrulama:** 92 entegrasyon +8 runner birim geçti; 0 fail/skip. Yeni 14 vaka metnin birebir korunduğunu, sıralamayı ve aktif ayarların reddini kapsar. 19 özgün fixture değiştirilmedi:10 destekli/9 beklenen engel. Gerçek AUTH/CRS, ortak CLI, ClamAV/EICAR, ilişkisel/sayı/hash mutabakatı, idempotent tekrar ve iki gerçek process-kill/recovery bu yeni kohortta tekrar geçti. [70 ayrı vaka kaydı](https://github.com/fzzehra/moodle-modernization/blob/ec204a82635033b54d2b7fbb305f25dff13866c8/ortam/testler/asg-grd/aktarim-gercek/evidence/compatible-retry/shared-cli.json).
+| Kalan sınır / ekip kararı | Durum |
+| --- | --- |
+| K8 browser 50 VU |Aynı 8 CPUhost; önceki 6 CPUüretici kalibrasyonu geçmedi, yeterli bağımsız üretici sunulmadı. Geçersizyük tekrarlanmadı; eski ölçüm yeni main’e atfedilmez |
+| K10 |Son geçerli 5 VUbrowser 4 hedefteDBRAMbaşarısızlığı korunur; profil sonuçları eşik düşürülmeden [raporda](WBS-6-performans-takip-asli-ceren.md) |
+| T-FILE-02/12 |#142 bilinçlitasarımfarkı önerisi; ekip kabulüdoğrulanmadı. WBS-5 Farksonuçları korunur |
 
-**Tam kaynak denemesi:** Yeni boş hedef/ayrı dosya deposu, gerçek ClamAV ve readonly özgün Moodle soğuk kopyasında dry/ilk/tekrar çalıştırıldı. [Yeni gerçek rapor](https://github.com/fzzehra/moodle-modernization/blob/ec204a82635033b54d2b7fbb305f25dff13866c8/ortam/testler/asg-grd/aktarim-gercek/evidence/live-moodle-compatible-retry.json):üçü exit1/D09; ASG/GRD/FILE dokuz hedef tablosu0satır. 499 kaynak tablosunun tüm hashleri ilk deneme ve yeni önce/sonra kayıtlarıyla aynı. AUTH/CRS gerçek ilk aktarım başarılı, tekrar0insert/update; upstream lost-info sayıları raporda korunur. Tam kaynağın başarılı ASG sayı/hash/FK veya kesinti kabulü verilemez; fixture kanıtları bunun yerine geçirilmez. Eski hedef hacmi/konteyneri adlandırılarak korundu; yerel kaynak/kanıtlar silinmedi.
-
-[Karar ve kaynak uyumluluk sayıları](https://github.com/fzzehra/moodle-modernization/blob/ec204a82635033b54d2b7fbb305f25dff13866c8/ortam/testler/asg-grd/aktarim-gercek/evidence/compatible-retry-decisions.json). `verify_delivery.py` yeni test kaynak hashlerini, ham vaka/tekrar/kesinti kayıtlarını ve kendi bölüm sınırlarını denetler. Önceki README protokolüyle yeni isimli boş hedefte tekrar üretilebilir; önceki çıktılar üzerine yazılmaz. Kaynak satırlar, kişisel veri, bağlantı sırları ve ham TRX/loglar ignored coverage içinde kalır.
-
-**WBS-6:** Host hâlâ8CPU/8.222.576.640byte; daha önce6CPU üretici50VU kapasitesini sağlayamadı. Yeni bağımsız kalibre üretici yok; geçersiz yük tekrarlanmadı. Son geçerli5VU K8/K9 geçti, K10 dört browser hedefinde DB RAM nedeniyle başarısız; önceki profil/kanıtlar korunur. Performans kabulü açık.
-
-**YZ:** Codex GPT-6 tabanlı; kesin alt sürüm görünür değil. Kaynak semantiği ve mevcut mimari incelendi; kod, gerçek test ve güvenli durma sonucu kaydedildi. Aktif YZ/insan eforu ölçülmedi; koşu/CI süreleri efora çevrilmedi. İnsan incelemesi yapılmış sayılmadı; teknik kapsam kararları kullanıcı özerklik yetkisiyle uydurulmadı. Diğer ekip görevlerine müdahale edilmedi. #105 Draft ve tam kabul açık.
-
-Bu main durum kaydı Draft #105 uygulamasından bağımsızdır. Kaynak/test hashleri yukarıdaki sabit ec204a8 revizyonuna aittir; bu belge aktarım kodunu main'e taşımaz veya başarısız kabulü kapatmaz.
+K17 tamamlandı: üçownkapsamÖlçülmedi, COCOMOvekanıtlarıaynı. Diğer tamamlanmış görevler bu oturumda yeniden yapılmadı. Aktif YZ/insan eforu Ölçülmedi; başkasınıngörevi üstlenilmedi.

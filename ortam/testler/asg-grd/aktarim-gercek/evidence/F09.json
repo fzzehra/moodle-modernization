@@ -1,0 +1,122 @@
+{
+  "outcome": "import_repeat_and_reconciliation_verified",
+  "dry": {
+    "SourceCount": 4,
+    "Inserted": 5,
+    "Updated": 0,
+    "Skipped": 0,
+    "LostInfo": [],
+    "Errors": [],
+    "Failed": false
+  },
+  "first": {
+    "DryRun": false,
+    "StartedAt": "2026-12-06T12:59:44.2998009+00:00",
+    "FinishedAt": "2026-12-06T12:59:44.3941236+00:00",
+    "Steps": [
+      {
+        "Name": "auth.users",
+        "Status": 0,
+        "Result": {
+          "SourceCount": 0,
+          "Inserted": 0,
+          "Updated": 0,
+          "Skipped": 0,
+          "LostInfo": [],
+          "Errors": [],
+          "Failed": false
+        }
+      },
+      {
+        "Name": "crs.courses",
+        "Status": 0,
+        "Result": {
+          "SourceCount": 0,
+          "Inserted": 0,
+          "Updated": 0,
+          "Skipped": 0,
+          "LostInfo": [],
+          "Errors": [],
+          "Failed": false
+        }
+      },
+      {
+        "Name": "asg.grd_file",
+        "Status": 0,
+        "Result": {
+          "SourceCount": 4,
+          "Inserted": 5,
+          "Updated": 0,
+          "Skipped": 0,
+          "LostInfo": [],
+          "Errors": [],
+          "Failed": false
+        }
+      }
+    ],
+    "Success": true
+  },
+  "second": {
+    "DryRun": false,
+    "StartedAt": "2026-12-06T12:59:44.4339033+00:00",
+    "FinishedAt": "2026-12-06T12:59:44.5023043+00:00",
+    "Steps": [
+      {
+        "Name": "auth.users",
+        "Status": 0,
+        "Result": {
+          "SourceCount": 0,
+          "Inserted": 0,
+          "Updated": 0,
+          "Skipped": 0,
+          "LostInfo": [],
+          "Errors": [],
+          "Failed": false
+        }
+      },
+      {
+        "Name": "crs.courses",
+        "Status": 0,
+        "Result": {
+          "SourceCount": 0,
+          "Inserted": 0,
+          "Updated": 0,
+          "Skipped": 0,
+          "LostInfo": [],
+          "Errors": [],
+          "Failed": false
+        }
+      },
+      {
+        "Name": "asg.grd_file",
+        "Status": 0,
+        "Result": {
+          "SourceCount": 4,
+          "Inserted": 0,
+          "Updated": 0,
+          "Skipped": 5,
+          "LostInfo": [],
+          "Errors": [],
+          "Failed": false
+        }
+      }
+    ],
+    "Success": true
+  },
+  "counts": {
+    "Assignments": 1,
+    "SubmissionRules": 0,
+    "Submissions": 1,
+    "grd_assignment_grades": 0,
+    "grd_categories": 0,
+    "grd_items": 0,
+    "grd_grades": 0,
+    "file_blob": 1,
+    "file_entry": 2
+  },
+  "physical_hashes": [
+    "ebeb6a4bdd427f7a92007d070f998bc66ad1574c88af074b20c95a22f9ccae32"
+  ],
+  "source_sha256": "5cbb20be78cde636ced2e383eca0c7329b9fdc910a62d0912bdc160a51532745",
+  "source_unchanged": true
+}

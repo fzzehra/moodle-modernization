@@ -1,0 +1,519 @@
+{
+  "accepted": true,
+  "baseline": "ortam/testler/asg-grd/aktarim-gercek/evidence/approved-archive-live-final.json",
+  "real_source_interruptions": [
+    {
+      "checkpoint": "after-archive-blobs",
+      "real_cli_prerequisites": {
+        "exit": 0,
+        "steps": [
+          {
+            "name": "auth.users",
+            "status": "Succeeded",
+            "SourceCount": 17,
+            "Inserted": 16,
+            "Updated": 0,
+            "Skipped": 1,
+            "error_count": 0
+          },
+          {
+            "name": "crs.categories",
+            "status": "Succeeded",
+            "SourceCount": 4,
+            "Inserted": 4,
+            "Updated": 0,
+            "Skipped": 0,
+            "error_count": 0
+          },
+          {
+            "name": "auth.roles",
+            "status": "Succeeded",
+            "SourceCount": 2,
+            "Inserted": 2,
+            "Updated": 0,
+            "Skipped": 0,
+            "error_count": 0
+          },
+          {
+            "name": "crs.courses",
+            "status": "Succeeded",
+            "SourceCount": 3,
+            "Inserted": 3,
+            "Updated": 0,
+            "Skipped": 0,
+            "error_count": 0
+          },
+          {
+            "name": "crs.enrolments",
+            "status": "Succeeded",
+            "SourceCount": 24,
+            "Inserted": 24,
+            "Updated": 0,
+            "Skipped": 0,
+            "error_count": 0
+          },
+          {
+            "name": "crs.sections",
+            "status": "Succeeded",
+            "SourceCount": 15,
+            "Inserted": 15,
+            "Updated": 0,
+            "Skipped": 0,
+            "error_count": 0
+          }
+        ]
+      },
+      "child_exit": 137,
+      "scanner": "actual ClamAV at wbs6-clamav;no fake scanner",
+      "module_counts_after_kill": {
+        "Assignments": 0,
+        "Submissions": 0,
+        "SubmissionRules": 0,
+        "grd_assignment_grades": 0,
+        "grd_categories": 0,
+        "grd_items": 0,
+        "grd_grades": 0,
+        "file_blob": 0,
+        "file_entry": 0
+      },
+      "own_id_maps_before_resume": 0,
+      "archive_marker_before_resume": false,
+      "resumed": {
+        "exit": 0,
+        "steps": [
+          {
+            "name": "auth.users",
+            "status": "Succeeded",
+            "SourceCount": 17,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 17,
+            "error_count": 0
+          },
+          {
+            "name": "crs.categories",
+            "status": "Succeeded",
+            "SourceCount": 4,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 4,
+            "error_count": 0
+          },
+          {
+            "name": "auth.roles",
+            "status": "Succeeded",
+            "SourceCount": 2,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 2,
+            "error_count": 0
+          },
+          {
+            "name": "crs.courses",
+            "status": "Succeeded",
+            "SourceCount": 3,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 3,
+            "error_count": 0
+          },
+          {
+            "name": "crs.enrolments",
+            "status": "Succeeded",
+            "SourceCount": 24,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 24,
+            "error_count": 0
+          },
+          {
+            "name": "crs.sections",
+            "status": "Succeeded",
+            "SourceCount": 15,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 15,
+            "error_count": 0
+          },
+          {
+            "name": "asg.grd_file",
+            "status": "Succeeded",
+            "SourceCount": 71,
+            "Inserted": 58,
+            "Updated": 0,
+            "Skipped": 0,
+            "error_count": 0
+          },
+          {
+            "name": "grd.item_backfill",
+            "status": "Succeeded",
+            "SourceCount": 4,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 4,
+            "error_count": 0
+          }
+        ]
+      },
+      "repeated": {
+        "exit": 0,
+        "steps": [
+          {
+            "name": "auth.users",
+            "status": "Succeeded",
+            "SourceCount": 17,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 17,
+            "error_count": 0
+          },
+          {
+            "name": "crs.categories",
+            "status": "Succeeded",
+            "SourceCount": 4,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 4,
+            "error_count": 0
+          },
+          {
+            "name": "auth.roles",
+            "status": "Succeeded",
+            "SourceCount": 2,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 2,
+            "error_count": 0
+          },
+          {
+            "name": "crs.courses",
+            "status": "Succeeded",
+            "SourceCount": 3,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 3,
+            "error_count": 0
+          },
+          {
+            "name": "crs.enrolments",
+            "status": "Succeeded",
+            "SourceCount": 24,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 24,
+            "error_count": 0
+          },
+          {
+            "name": "crs.sections",
+            "status": "Succeeded",
+            "SourceCount": 15,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 15,
+            "error_count": 0
+          },
+          {
+            "name": "asg.grd_file",
+            "status": "Succeeded",
+            "SourceCount": 71,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 58,
+            "error_count": 0
+          },
+          {
+            "name": "grd.item_backfill",
+            "status": "Succeeded",
+            "SourceCount": 4,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 4,
+            "error_count": 0
+          }
+        ]
+      },
+      "final_counts": {
+        "Assignments": 4,
+        "Submissions": 10,
+        "SubmissionRules": 5,
+        "grd_assignment_grades": 5,
+        "grd_categories": 3,
+        "grd_items": 7,
+        "grd_grades": 24,
+        "file_blob": 0,
+        "file_entry": 0
+      },
+      "target_rows_equal_accepted_baseline": true,
+      "archive_sha1_sha256_manifest_equal_baseline": true,
+      "source_499_tables_unchanged": true,
+      "archive_counts": {
+        "fingerprint": "1c5d10f3def77f498590208703ef32d7bb7feeb7eb11a41bd9a6a73bd85140b4",
+        "d03_rows": 4,
+        "d09_notification_rows": 4,
+        "d09_metadata_rows": 199,
+        "d13_files": 6,
+        "d13_directory_rows": 3,
+        "distinct_blobs": 5
+      },
+      "archive_location": "coverage/wbs4-approved-archive-interruption-private/after-archive-blobs/archive/1c5d10f3def77f498590208703ef32d7bb7feeb7eb11a41bd9a6a73bd85140b4",
+      "target_volume_preserved": "ceren-wbs4-approved-archive-kill-0-20261208"
+    },
+    {
+      "checkpoint": "after-commit-before-map",
+      "real_cli_prerequisites": {
+        "exit": 0,
+        "steps": [
+          {
+            "name": "auth.users",
+            "status": "Succeeded",
+            "SourceCount": 17,
+            "Inserted": 16,
+            "Updated": 0,
+            "Skipped": 1,
+            "error_count": 0
+          },
+          {
+            "name": "crs.categories",
+            "status": "Succeeded",
+            "SourceCount": 4,
+            "Inserted": 4,
+            "Updated": 0,
+            "Skipped": 0,
+            "error_count": 0
+          },
+          {
+            "name": "auth.roles",
+            "status": "Succeeded",
+            "SourceCount": 2,
+            "Inserted": 2,
+            "Updated": 0,
+            "Skipped": 0,
+            "error_count": 0
+          },
+          {
+            "name": "crs.courses",
+            "status": "Succeeded",
+            "SourceCount": 3,
+            "Inserted": 3,
+            "Updated": 0,
+            "Skipped": 0,
+            "error_count": 0
+          },
+          {
+            "name": "crs.enrolments",
+            "status": "Succeeded",
+            "SourceCount": 24,
+            "Inserted": 24,
+            "Updated": 0,
+            "Skipped": 0,
+            "error_count": 0
+          },
+          {
+            "name": "crs.sections",
+            "status": "Succeeded",
+            "SourceCount": 15,
+            "Inserted": 15,
+            "Updated": 0,
+            "Skipped": 0,
+            "error_count": 0
+          }
+        ]
+      },
+      "child_exit": 137,
+      "scanner": "actual ClamAV at wbs6-clamav;no fake scanner",
+      "module_counts_after_kill": {
+        "Assignments": 4,
+        "Submissions": 10,
+        "SubmissionRules": 5,
+        "grd_assignment_grades": 5,
+        "grd_categories": 3,
+        "grd_items": 7,
+        "grd_grades": 24,
+        "file_blob": 0,
+        "file_entry": 0
+      },
+      "own_id_maps_before_resume": 0,
+      "archive_marker_before_resume": true,
+      "resumed": {
+        "exit": 0,
+        "steps": [
+          {
+            "name": "auth.users",
+            "status": "Succeeded",
+            "SourceCount": 17,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 17,
+            "error_count": 0
+          },
+          {
+            "name": "crs.categories",
+            "status": "Succeeded",
+            "SourceCount": 4,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 4,
+            "error_count": 0
+          },
+          {
+            "name": "auth.roles",
+            "status": "Succeeded",
+            "SourceCount": 2,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 2,
+            "error_count": 0
+          },
+          {
+            "name": "crs.courses",
+            "status": "Succeeded",
+            "SourceCount": 3,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 3,
+            "error_count": 0
+          },
+          {
+            "name": "crs.enrolments",
+            "status": "Succeeded",
+            "SourceCount": 24,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 24,
+            "error_count": 0
+          },
+          {
+            "name": "crs.sections",
+            "status": "Succeeded",
+            "SourceCount": 15,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 15,
+            "error_count": 0
+          },
+          {
+            "name": "asg.grd_file",
+            "status": "Succeeded",
+            "SourceCount": 71,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 58,
+            "error_count": 0
+          },
+          {
+            "name": "grd.item_backfill",
+            "status": "Succeeded",
+            "SourceCount": 4,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 4,
+            "error_count": 0
+          }
+        ]
+      },
+      "repeated": {
+        "exit": 0,
+        "steps": [
+          {
+            "name": "auth.users",
+            "status": "Succeeded",
+            "SourceCount": 17,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 17,
+            "error_count": 0
+          },
+          {
+            "name": "crs.categories",
+            "status": "Succeeded",
+            "SourceCount": 4,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 4,
+            "error_count": 0
+          },
+          {
+            "name": "auth.roles",
+            "status": "Succeeded",
+            "SourceCount": 2,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 2,
+            "error_count": 0
+          },
+          {
+            "name": "crs.courses",
+            "status": "Succeeded",
+            "SourceCount": 3,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 3,
+            "error_count": 0
+          },
+          {
+            "name": "crs.enrolments",
+            "status": "Succeeded",
+            "SourceCount": 24,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 24,
+            "error_count": 0
+          },
+          {
+            "name": "crs.sections",
+            "status": "Succeeded",
+            "SourceCount": 15,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 15,
+            "error_count": 0
+          },
+          {
+            "name": "asg.grd_file",
+            "status": "Succeeded",
+            "SourceCount": 71,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 58,
+            "error_count": 0
+          },
+          {
+            "name": "grd.item_backfill",
+            "status": "Succeeded",
+            "SourceCount": 4,
+            "Inserted": 0,
+            "Updated": 0,
+            "Skipped": 4,
+            "error_count": 0
+          }
+        ]
+      },
+      "final_counts": {
+        "Assignments": 4,
+        "Submissions": 10,
+        "SubmissionRules": 5,
+        "grd_assignment_grades": 5,
+        "grd_categories": 3,
+        "grd_items": 7,
+        "grd_grades": 24,
+        "file_blob": 0,
+        "file_entry": 0
+      },
+      "target_rows_equal_accepted_baseline": true,
+      "archive_sha1_sha256_manifest_equal_baseline": true,
+      "source_499_tables_unchanged": true,
+      "archive_counts": {
+        "fingerprint": "1c5d10f3def77f498590208703ef32d7bb7feeb7eb11a41bd9a6a73bd85140b4",
+        "d03_rows": 4,
+        "d09_notification_rows": 4,
+        "d09_metadata_rows": 199,
+        "d13_files": 6,
+        "d13_directory_rows": 3,
+        "distinct_blobs": 5
+      },
+      "archive_location": "coverage/wbs4-approved-archive-interruption-private/after-commit-before-map/archive/1c5d10f3def77f498590208703ef32d7bb7feeb7eb11a41bd9a6a73bd85140b4",
+      "target_volume_preserved": "ceren-wbs4-approved-archive-kill-1-20261208"
+    }
+  ],
+  "scope": "two separate fresh targets with original readonly Moodle source;all previous targets retained"
+}

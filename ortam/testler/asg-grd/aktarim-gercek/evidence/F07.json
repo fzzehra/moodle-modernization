@@ -1,0 +1,27 @@
+{
+  "outcome": "blocked_without_product_writes",
+  "failed": {
+    "SourceCount": 3,
+    "Inserted": 0,
+    "Updated": 0,
+    "Skipped": 0,
+    "LostInfo": [],
+    "Errors": [
+      "D07: score/sentinel/precision decision required"
+    ],
+    "Failed": true
+  },
+  "counts": {
+    "Assignments": 0,
+    "SubmissionRules": 0,
+    "Submissions": 0,
+    "grd_assignment_grades": 0,
+    "grd_categories": 0,
+    "grd_items": 0,
+    "grd_grades": 0,
+    "file_blob": 0,
+    "file_entry": 0
+  },
+  "source_sha256": "2a4edfc39b530163cd61d74432fd12afecd5f5663042b5cf9b744c01b596a99b",
+  "original_design": "proposed_importable"
+}

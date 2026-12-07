@@ -1,0 +1,27 @@
+{
+  "integration_passed": 13,
+  "runner_unit_passed": 8,
+  "skipped": 0,
+  "original_fixture_files_unchanged": [
+    "ortam/testler/asg-grd/aktarim-hazirlik/fixtures.json",
+    "ortam/testler/asg-grd/aktarim-hazirlik/mappings.json",
+    "ortam/testler/asg-grd/aktarim-hazirlik/manifest.json",
+    "ortam/testler/asg-grd/aktarim-hazirlik/filedir/c1/83/c183b8ed8aa8506c337d72633a15f5fa0cc17321",
+    "ortam/testler/asg-grd/aktarim-hazirlik/filedir/df/aa/dfaa95f1f820a473a04be5c2f45648783f523b31",
+    "ortam/testler/asg-grd/aktarim-hazirlik/filedir/36/ec/36ec9595af2337d3183121067e7ca457b9f34676"
+  ],
+  "mapping_rows": 40,
+  "fixture_cases": 19,
+  "source_hashes_match": true,
+  "two_process_kill_recoveries": true,
+  "other_owner_sections": "byte-identical outside WBS4 section5 and WBS7 section4",
+  "markdown_paths_checked": 279,
+  "secret_pattern_findings": [],
+  "full_legacy_acceptance": "accepted for the isolated original snapshot with approved private archive;production cutover and archived behavior activation not claimed",
+  "limitations": "Pattern scan is not a guarantee against all unknown secret formats; test times are not active AI effort.",
+  "regression_integration_passed": 159,
+  "targeted_final_integration_passed": 13,
+  "unit_total_passed": 20,
+  "real_source_process_kill_recoveries": 2,
+  "archive_contents_in_git": false
+}

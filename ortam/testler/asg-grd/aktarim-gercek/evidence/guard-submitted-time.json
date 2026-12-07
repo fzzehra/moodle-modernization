@@ -1,0 +1,16 @@
+{
+  "mutation": "submitted-time",
+  "result": {
+    "SourceCount": 2,
+    "Inserted": 0,
+    "Updated": 0,
+    "Skipped": 0,
+    "LostInfo": [],
+    "Errors": [
+      "D03/D05: missing or ambiguous submission event"
+    ],
+    "Failed": true
+  },
+  "product_rows": 0,
+  "source_unchanged": true
+}

@@ -1,0 +1,16 @@
+{
+  "mutation": "unsupported-field",
+  "result": {
+    "SourceCount": 2,
+    "Inserted": 0,
+    "Updated": 0,
+    "Skipped": 0,
+    "LostInfo": [],
+    "Errors": [
+      "D09: unsupported source field in assign"
+    ],
+    "Failed": true
+  },
+  "product_rows": 0,
+  "source_unchanged": true
+}

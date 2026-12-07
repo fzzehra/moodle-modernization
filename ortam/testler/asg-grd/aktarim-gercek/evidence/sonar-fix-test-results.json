@@ -1,0 +1,63 @@
+{
+  "scope": "Separate post-Sonar run; exact source hashes below. Previous92cohort and full-Moodle ec204a8 attempt preserved; full-Moodle data import not rerun for behavior-equivalent static analysis refactor.",
+  "tests": {
+    "migration.trx": {
+      "counts": {
+        "total": "92",
+        "executed": "92",
+        "passed": "92",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "sha256": "50a41f6cf1c35e5a2de83783ddce1e0f0b86cecdfbd441bf5ed1967cd3448128"
+    },
+    "migration-unit.trx": {
+      "counts": {
+        "total": "8",
+        "executed": "8",
+        "passed": "8",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "sha256": "f5273399766bbd321ec06d57d472d2a50cfec1f165412fa81c76ea65c0e269e7"
+    }
+  },
+  "source_hashes": {
+    "src/Moodle.Infrastructure/Migration/Asg/AsgGrdFileMigrationStep.cs": "d78be3212a29d66089bf07f4651c4dfb98e21f6c6c605a7555b28bffcde829cf",
+    "src/Moodle.Infrastructure/Migration/Asg/AsgMigrationProjection.cs": "baf48684c88f3cfb312c4d77a652ed33629a33645b5c6181a037c4a5872569ad",
+    "src/Moodle.Infrastructure/Migration/Asg/AsgMigrationSource.cs": "4508dea55d3a14f3ea55755ea3240a3834d54e63daacd1ddae2a2076ff5c94d2",
+    "src/Moodle.Migration/Program.cs": "5fc105c8b0c45303f40661b3dc7d82d2f0759ffffa54b5bdb8b059f4b0add0ec",
+    "tests/Moodle.IntegrationTests/AsgMigrationTests.cs": "7be962e8423709f0587c6ede4ffac1e78ad7a4bca9efac67319059d796eccacd",
+    "tests/Moodle.IntegrationTests/Moodle.IntegrationTests.csproj": "4a104c9d149512fd40b9e5651b62e4536eacf64f33ed4df5eef7b0882eb3190c",
+    "tests/Moodle.MigrationProbe/ProbeTypes.cs": "8a33a84d83fb3ccef6f174b6fb40613b505cfb22f09784766fae45d042294e6c",
+    "tests/Moodle.MigrationProbe/Program.cs": "576593ee1e8a168e61656a360f5d5eab72dea7d55f2d443d74e0e4b2da00459f"
+  },
+  "base_main": "683492189bddc27434a1e4674dc8d3dc8b1e76d5",
+  "raw_trx_private": true,
+  "previous_failed_build": {
+    "error": "CS0103 test static array initially in wrong fixture class; moved to test class before successful run",
+    "private_log": "coverage/wbs4-sonar-fix-private/tests.log"
+  }
+}

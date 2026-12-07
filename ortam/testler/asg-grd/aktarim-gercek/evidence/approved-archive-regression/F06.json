@@ -1,0 +1,198 @@
+{
+  "outcome": "import_repeat_and_reconciliation_verified",
+  "dry": {
+    "SourceCount": 3,
+    "Inserted": 3,
+    "Updated": 0,
+    "Skipped": 0,
+    "LostInfo": [],
+    "Errors": [],
+    "Failed": false
+  },
+  "first": {
+    "DryRun": false,
+    "StartedAt": "2026-12-07T21:09:46.0441636+00:00",
+    "FinishedAt": "2026-12-07T21:09:46.3074889+00:00",
+    "Steps": [
+      {
+        "Name": "auth.roles",
+        "Status": 0,
+        "Result": {
+          "SourceCount": 0,
+          "Inserted": 0,
+          "Updated": 0,
+          "Skipped": 0,
+          "LostInfo": [],
+          "Errors": [],
+          "Failed": false
+        }
+      },
+      {
+        "Name": "auth.users",
+        "Status": 0,
+        "Result": {
+          "SourceCount": 0,
+          "Inserted": 0,
+          "Updated": 0,
+          "Skipped": 0,
+          "LostInfo": [],
+          "Errors": [],
+          "Failed": false
+        }
+      },
+      {
+        "Name": "crs.courses",
+        "Status": 0,
+        "Result": {
+          "SourceCount": 0,
+          "Inserted": 0,
+          "Updated": 0,
+          "Skipped": 0,
+          "LostInfo": [],
+          "Errors": [],
+          "Failed": false
+        }
+      },
+      {
+        "Name": "crs.enrolments",
+        "Status": 0,
+        "Result": {
+          "SourceCount": 0,
+          "Inserted": 0,
+          "Updated": 0,
+          "Skipped": 0,
+          "LostInfo": [],
+          "Errors": [],
+          "Failed": false
+        }
+      },
+      {
+        "Name": "crs.sections",
+        "Status": 0,
+        "Result": {
+          "SourceCount": 0,
+          "Inserted": 0,
+          "Updated": 0,
+          "Skipped": 0,
+          "LostInfo": [],
+          "Errors": [],
+          "Failed": false
+        }
+      },
+      {
+        "Name": "asg.grd_file",
+        "Status": 0,
+        "Result": {
+          "SourceCount": 3,
+          "Inserted": 3,
+          "Updated": 0,
+          "Skipped": 0,
+          "LostInfo": [],
+          "Errors": [],
+          "Failed": false
+        }
+      }
+    ],
+    "Success": true
+  },
+  "second": {
+    "DryRun": false,
+    "StartedAt": "2026-12-07T21:09:46.4975091+00:00",
+    "FinishedAt": "2026-12-07T21:09:46.7817585+00:00",
+    "Steps": [
+      {
+        "Name": "auth.roles",
+        "Status": 0,
+        "Result": {
+          "SourceCount": 0,
+          "Inserted": 0,
+          "Updated": 0,
+          "Skipped": 0,
+          "LostInfo": [],
+          "Errors": [],
+          "Failed": false
+        }
+      },
+      {
+        "Name": "auth.users",
+        "Status": 0,
+        "Result": {
+          "SourceCount": 0,
+          "Inserted": 0,
+          "Updated": 0,
+          "Skipped": 0,
+          "LostInfo": [],
+          "Errors": [],
+          "Failed": false
+        }
+      },
+      {
+        "Name": "crs.courses",
+        "Status": 0,
+        "Result": {
+          "SourceCount": 0,
+          "Inserted": 0,
+          "Updated": 0,
+          "Skipped": 0,
+          "LostInfo": [],
+          "Errors": [],
+          "Failed": false
+        }
+      },
+      {
+        "Name": "crs.enrolments",
+        "Status": 0,
+        "Result": {
+          "SourceCount": 0,
+          "Inserted": 0,
+          "Updated": 0,
+          "Skipped": 0,
+          "LostInfo": [],
+          "Errors": [],
+          "Failed": false
+        }
+      },
+      {
+        "Name": "crs.sections",
+        "Status": 0,
+        "Result": {
+          "SourceCount": 0,
+          "Inserted": 0,
+          "Updated": 0,
+          "Skipped": 0,
+          "LostInfo": [],
+          "Errors": [],
+          "Failed": false
+        }
+      },
+      {
+        "Name": "asg.grd_file",
+        "Status": 0,
+        "Result": {
+          "SourceCount": 3,
+          "Inserted": 0,
+          "Updated": 0,
+          "Skipped": 3,
+          "LostInfo": [],
+          "Errors": [],
+          "Failed": false
+        }
+      }
+    ],
+    "Success": true
+  },
+  "counts": {
+    "Assignments": 1,
+    "SubmissionRules": 0,
+    "Submissions": 2,
+    "grd_assignment_grades": 0,
+    "grd_categories": 0,
+    "grd_items": 0,
+    "grd_grades": 0,
+    "file_blob": 0,
+    "file_entry": 0
+  },
+  "physical_hashes": [],
+  "source_sha256": "e1fe2f3ba8d1d199535f6318bc866668cd4a672510780447e2dbe358e5f26def",
+  "source_unchanged": true
+}

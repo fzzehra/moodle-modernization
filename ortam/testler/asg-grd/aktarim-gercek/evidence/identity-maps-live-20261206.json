@@ -1,0 +1,32 @@
+{
+  "actual_map_table": "migration_id_map",
+  "entities": [
+    {
+      "entity": "auth.users",
+      "entries": 16,
+      "ids_preserved": true
+    },
+    {
+      "entity": "crs.categories",
+      "entries": 4,
+      "ids_preserved": true
+    },
+    {
+      "entity": "crs.courses",
+      "entries": 3,
+      "ids_preserved": true
+    },
+    {
+      "entity": "crs.enrolments",
+      "entries": 24,
+      "ids_preserved": true
+    },
+    {
+      "entity": "crs.sections",
+      "entries": 15,
+      "ids_preserved": true
+    }
+  ],
+  "role_step": "auth.roles maps fixed target roles by name,not arbitrary source role IDs",
+  "source_read_only": true
+}

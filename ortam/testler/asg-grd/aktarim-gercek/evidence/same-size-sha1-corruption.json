@@ -1,0 +1,15 @@
+{
+  "result": {
+    "SourceCount": 3,
+    "Inserted": 0,
+    "Updated": 0,
+    "Skipped": 0,
+    "LostInfo": [],
+    "Errors": [
+      "D12: source SHA1 mismatch"
+    ],
+    "Failed": true
+  },
+  "source_size": 26,
+  "product_rows": 0
+}

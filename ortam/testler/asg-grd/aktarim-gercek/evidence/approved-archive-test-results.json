@@ -1,0 +1,124 @@
+{
+  "scope": "Separate cohorts,not additive:159regression before final fail-closed/decimal guards;13targeted final-source regression after those changes. All original19fixtures and historical55/78/92cohorts retained.",
+  "base_application_main": "325fdca",
+  "documentation_main": "73d582c04c0f56e87ccf21ede36af360be8e40d1",
+  "cohorts": {
+    "regression": {
+      "tests": {
+        "migration.trx": {
+          "counts": {
+            "total": "159",
+            "executed": "159",
+            "passed": "159",
+            "failed": "0",
+            "error": "0",
+            "timeout": "0",
+            "aborted": "0",
+            "inconclusive": "0",
+            "passedButRunAborted": "0",
+            "notRunnable": "0",
+            "notExecuted": "0",
+            "disconnected": "0",
+            "warning": "0",
+            "completed": "0",
+            "inProgress": "0",
+            "pending": "0"
+          },
+          "sha256": "ffdfd0bde50343ce301c10cb83b895032bb788f5ef508bb437c465ec6cf137cd"
+        },
+        "migration-unit.trx": {
+          "counts": {
+            "total": "20",
+            "executed": "20",
+            "passed": "20",
+            "failed": "0",
+            "error": "0",
+            "timeout": "0",
+            "aborted": "0",
+            "inconclusive": "0",
+            "passedButRunAborted": "0",
+            "notRunnable": "0",
+            "notExecuted": "0",
+            "disconnected": "0",
+            "warning": "0",
+            "completed": "0",
+            "inProgress": "0",
+            "pending": "0"
+          },
+          "sha256": "f91df0346c59544f7b7c4da852368370904f0995d7215767314e0d28b24aa3ed"
+        }
+      },
+      "source_hashes": {
+        "src/Moodle.Infrastructure/Migration/Asg/AsgGrdFileMigrationStep.cs": "7e54f39dc80dc090df8e75e5f53057eac6686a0a94331b83f341ea5498b23810",
+        "src/Moodle.Infrastructure/Migration/Asg/AsgMigrationProjection.cs": "bb24288037acc582f82dc75bacb2a46d3c93d559b303fa5de78daeb5430caaee",
+        "src/Moodle.Infrastructure/Migration/Asg/AsgMigrationSource.cs": "2277b55c9c90848227fe19feb71ae37184b1092f4861e30a93c04a06368fbba8",
+        "src/Moodle.Infrastructure/Migration/Asg/AsgMigrationArchive.cs": "34df15c0e611f8bd16a39ae1c7ae3c5fbfa06cebdc285c72fd9731692d8a4c8e",
+        "src/Moodle.Migration/Program.cs": "4ca34f596383d4b5a04673d5fcc7ade2687b8dd429148481bda3912e833718bd",
+        "tests/Moodle.IntegrationTests/AsgMigrationTests.cs": "8a1f8f5024914faa89ea1d58f19bc7cfe77049d2d310e130e704fcda86fa510e",
+        "tests/Moodle.MigrationProbe/Program.cs": "d8f89990a60532435eb51ee992a3178ef54beb81de51e3ef10235d43d085acf2",
+        "tests/Moodle.MigrationProbe/ProbeTypes.cs": "a068c4600763c139076bbf61fed737c7a1c0331741657876aec788ef06f579d0"
+      },
+      "raw_logs_and_trx_private": true,
+      "evidence_directory": "evidence/approved-archive-regression"
+    },
+    "latest": {
+      "tests": {
+        "migration.trx": {
+          "counts": {
+            "total": "13",
+            "executed": "13",
+            "passed": "13",
+            "failed": "0",
+            "error": "0",
+            "timeout": "0",
+            "aborted": "0",
+            "inconclusive": "0",
+            "passedButRunAborted": "0",
+            "notRunnable": "0",
+            "notExecuted": "0",
+            "disconnected": "0",
+            "warning": "0",
+            "completed": "0",
+            "inProgress": "0",
+            "pending": "0"
+          },
+          "sha256": "c0002f54b5549bc98604d19de632a8f4ea0ae804183b180d182cc28ae1503927"
+        },
+        "migration-unit.trx": {
+          "counts": {
+            "total": "20",
+            "executed": "20",
+            "passed": "20",
+            "failed": "0",
+            "error": "0",
+            "timeout": "0",
+            "aborted": "0",
+            "inconclusive": "0",
+            "passedButRunAborted": "0",
+            "notRunnable": "0",
+            "notExecuted": "0",
+            "disconnected": "0",
+            "warning": "0",
+            "completed": "0",
+            "inProgress": "0",
+            "pending": "0"
+          },
+          "sha256": "dd60e70f05e4cb3fad6f4f30b3987f7eadd8c31df459336fb17fd6a6d4c86b2c"
+        }
+      },
+      "source_hashes": {
+        "src/Moodle.Infrastructure/Migration/Asg/AsgGrdFileMigrationStep.cs": "7e54f39dc80dc090df8e75e5f53057eac6686a0a94331b83f341ea5498b23810",
+        "src/Moodle.Infrastructure/Migration/Asg/AsgMigrationProjection.cs": "08bae168accf382ee550b339f7a8b8d9bf06ee442a92fe5dddc3408363f85125",
+        "src/Moodle.Infrastructure/Migration/Asg/AsgMigrationSource.cs": "2277b55c9c90848227fe19feb71ae37184b1092f4861e30a93c04a06368fbba8",
+        "src/Moodle.Infrastructure/Migration/Asg/AsgMigrationArchive.cs": "34df15c0e611f8bd16a39ae1c7ae3c5fbfa06cebdc285c72fd9731692d8a4c8e",
+        "src/Moodle.Migration/Program.cs": "4ca34f596383d4b5a04673d5fcc7ade2687b8dd429148481bda3912e833718bd",
+        "tests/Moodle.IntegrationTests/AsgMigrationTests.cs": "4b906562fcd37b78afa8a56e0b7faa68f6ad3dbc56d695f14d2a2ffe051a62aa",
+        "tests/Moodle.MigrationProbe/Program.cs": "d8f89990a60532435eb51ee992a3178ef54beb81de51e3ef10235d43d085acf2",
+        "tests/Moodle.MigrationProbe/ProbeTypes.cs": "a068c4600763c139076bbf61fed737c7a1c0331741657876aec788ef06f579d0"
+      },
+      "raw_logs_and_trx_private": true,
+      "evidence_directory": "evidence/approved-archive-latest"
+    }
+  },
+  "application_code_commit": "dd2f380e3aae37f7212b9380ae76913c9d8399c4"
+}

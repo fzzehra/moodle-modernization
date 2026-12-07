@@ -1,0 +1,68 @@
+{
+  "scope": "Final78integration+8unit real local run,0skip. Original55cohort preserved in test-results.json;19real AUTH/CRS cases and actual shared CLI included. Test database connections use Pooling=false only to prevent accumulating one pool per ephemeral database; production and performance pool settings unchanged.",
+  "tests": {
+    "migration.trx": {
+      "counts": {
+        "total": "78",
+        "executed": "78",
+        "passed": "78",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "sha256": "420407384f4ccb293c0d89f40cdcced38454b97479766324363d93c5005bbddc"
+    },
+    "migration-unit.trx": {
+      "counts": {
+        "total": "8",
+        "executed": "8",
+        "passed": "8",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "sha256": "1652532204f71edbda2aea19600154ec2f68e653a6b980ae86c141dd72b8fedc"
+    }
+  },
+  "source_hashes": {
+    "src/Moodle.Infrastructure/Migration/Asg/AsgGrdFileMigrationStep.cs": "d78be3212a29d66089bf07f4651c4dfb98e21f6c6c605a7555b28bffcde829cf",
+    "src/Moodle.Infrastructure/Migration/Asg/AsgMigrationProjection.cs": "87939026447e282c07f74bf5663143d5ebd577b4ed4d29267343f543e5625283",
+    "src/Moodle.Infrastructure/Migration/Asg/AsgMigrationSource.cs": "4508dea55d3a14f3ea55755ea3240a3834d54e63daacd1ddae2a2076ff5c94d2",
+    "src/Moodle.Migration/Program.cs": "5fc105c8b0c45303f40661b3dc7d82d2f0759ffffa54b5bdb8b059f4b0add0ec",
+    "tests/Moodle.IntegrationTests/AsgMigrationTests.cs": "3e35665e395faea7ed7ad6e7bb6a9e4b7d4fb146e2852caa7cfe1e0f21d2079b",
+    "tests/Moodle.IntegrationTests/Moodle.IntegrationTests.csproj": "4a104c9d149512fd40b9e5651b62e4536eacf64f33ed4df5eef7b0882eb3190c",
+    "tests/Moodle.MigrationProbe/ProbeTypes.cs": "8a33a84d83fb3ccef6f174b6fb40613b505cfb22f09784766fae45d042294e6c",
+    "tests/Moodle.MigrationProbe/Program.cs": "576593ee1e8a168e61656a360f5d5eab72dea7d55f2d443d74e0e4b2da00459f"
+  },
+  "base_main": "75d37467841be42e8a022c49b06c6b6b297c03d6",
+  "live_cli_code_source_hashes": {
+    "src/Moodle.Migration/Program.cs": "5fc105c8b0c45303f40661b3dc7d82d2f0759ffffa54b5bdb8b059f4b0add0ec",
+    "src/Moodle.Infrastructure/Migration/Asg/AsgGrdFileMigrationStep.cs": "d78be3212a29d66089bf07f4651c4dfb98e21f6c6c605a7555b28bffcde829cf"
+  },
+  "first_failed_cohort": {
+    "passed": 64,
+    "failed": 13,
+    "reason": "Test-only many ephemeral EF pools exhaustedPostgres100clients;fullTRX retained in ignored coverage/wbs4-session2-private"
+  },
+  "raw_trx_private": true
+}

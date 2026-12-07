@@ -1,0 +1,33 @@
+{
+  "review_main": "45955b20fb57683d9c4b701513ef0322bee649a1",
+  "branch": "ceren/wbs4-asg-grd-file-aktarim",
+  "baseline_main": "4dcc3d916410a74d6385b381f00dcc50adea6c4a",
+  "changes_reviewed": [
+    "#100 WBS7 section3 templates/checkpoints",
+    "#103 WBS3/6 effort/general evaluation",
+    "#104 CI export restricted to main",
+    "#102 GRD comparative tests/evidence; no src/schema changes; ungraded assignment item issue remains open"
+  ],
+  "schema_changes": false,
+  "mapping_rows": 40,
+  "open_decisions": 13,
+  "fixtures": 19,
+  "source_schema_snapshot_preserved": true,
+  "previous_774_report_preserved": true,
+  "new_validation_report": "validation-prepr-45955b2.json",
+  "new_static_checks_passed": 784,
+  "new_static_checks_failed": 0,
+  "common_wbs4_other_sections": "byte-identical to origin/main",
+  "actual_import_executed": false,
+  "integrated_production_import_implemented": false,
+  "human_review": "pending",
+  "active_ai_effort": "not measured",
+  "infrastructure": "No published Moodle reader/runner/id-map/checkpoint implementation found in current main, published relevant Seray refs and open PR review; seed and EF migrations are not imports. Unpublished local work unknown.",
+  "decisions": "Feature-specific D01-D13 do not globally block unrelated fixture preparation. Shared runner, connection and ID contracts block integrated writing.",
+  "backup_sha256": "c847f4e8cedd7bfdf584307e26db7d7a642952c0693e7eff92a460b415d83b5b",
+  "initial_main": "dd8ca183294c9498e7234bdf16d19ec8fc163894",
+  "earlier_validation_reports_preserved": [
+    "validation.json",
+    "validation-prepr-dd8ca18.json"
+  ]
+}

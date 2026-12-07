@@ -1,0 +1,922 @@
+[
+  {
+    "group": "A",
+    "source_table": "assign",
+    "source_fields": [
+      "id",
+      "course"
+    ],
+    "target_class": "Assignment",
+    "target_table": "Assignments",
+    "target_fields": [
+      "Id",
+      "CourseId"
+    ],
+    "conversion": "int64 → int32; sınır kontrolü; kimlik koruma",
+    "dependency": "Önce AUTH/CRS kullanıcı, ders ve bölüm aktarımı",
+    "null_default": "Pozitif ve var olan kimlik; uydurma yok",
+    "unsupported": "Taşan veya çakışan ID",
+    "error_requirement": "Birim engellenir ve kaynak anahtar raporlanır",
+    "acceptance": "ID=101, CourseId=41",
+    "evidence": "F01; S1/T1",
+    "open_decision": "—"
+  },
+  {
+    "group": "A",
+    "source_table": "course_modules",
+    "source_fields": [
+      "module",
+      "instance",
+      "course",
+      "section"
+    ],
+    "target_class": "Assignment",
+    "target_table": "Assignments",
+    "target_fields": [
+      "SectionId"
+    ],
+    "conversion": "modules.name=assign; instance=assign.id; section=course_sections.id",
+    "dependency": "Dersler eşit; bölüm aynı derse ait",
+    "null_default": "Tek ve etkin modül ilişkisi gerekir",
+    "unsupported": "Eksik/çoklu modül veya silinmekte olan etkinlik",
+    "error_requirement": "D06 ile durdur",
+    "acceptance": "SectionId=501; section sıra numarası 2 değildir",
+    "evidence": "F01; S1/S2/T1",
+    "open_decision": "D06"
+  },
+  {
+    "group": "A",
+    "source_table": "course_sections",
+    "source_fields": [
+      "id",
+      "course",
+      "section"
+    ],
+    "target_class": "Assignment",
+    "target_table": "Assignments",
+    "target_fields": [
+      "SectionId"
+    ],
+    "conversion": "ID korunur; section yalnız sıra numarasıdır",
+    "dependency": "CRS bölüm kimlik sözleşmesi gerekir",
+    "null_default": "Pozitif ID; sıra 0 olabilir",
+    "unsupported": "Sadece bölüm adına/sırasına göre eşleme",
+    "error_requirement": "Bölüm sözleşmesi gelmeden import yok",
+    "acceptance": "501→501, hiçbir zaman 2",
+    "evidence": "F01; S1/T1",
+    "open_decision": "D06"
+  },
+  {
+    "group": "A",
+    "source_table": "assign",
+    "source_fields": [
+      "name",
+      "intro",
+      "introformat"
+    ],
+    "target_class": "Assignment",
+    "target_table": "Assignments",
+    "target_fields": [
+      "Title",
+      "Instructions"
+    ],
+    "conversion": "Metni koru; biçim kodunu yorumla; düz metin fixture güvenli altküme",
+    "dependency": "Rich text sanitizer ve gömülü dosya envanteri",
+    "null_default": "Boş intro=\"\"; boş başlık reddedilir",
+    "unsupported": "HTML/@@PLUGINFILE@@ ve desteklenmeyen biçim",
+    "error_requirement": "D04; kaynak metin kaybolmadan hata raporu",
+    "acceptance": "Başlık ve açıklama eşit",
+    "evidence": "F01; S2/T1",
+    "open_decision": "D04"
+  },
+  {
+    "group": "A",
+    "source_table": "assign",
+    "source_fields": [
+      "allowsubmissionsfromdate",
+      "duedate",
+      "cutoffdate"
+    ],
+    "target_class": "Assignment",
+    "target_table": "Assignments",
+    "target_fields": [
+      "OpensAt",
+      "DueAt",
+      "CutoffAt"
+    ],
+    "conversion": "Unix saniye→UTC DateTimeOffset; 0→null; tarih sırasını doğrula",
+    "dependency": "CK_Assignment_Dates",
+    "null_default": "Kaynak 0 tarih yok demektir",
+    "unsupported": "Ters sıra, negatif/taşan tarih",
+    "error_requirement": "Satırı engelle; now() ile doldurma",
+    "acceptance": "F01 UTC değerleri tam eşit",
+    "evidence": "F01/F06; S2/T1",
+    "open_decision": "—"
+  },
+  {
+    "group": "A",
+    "source_table": "assign",
+    "source_fields": [
+      "submissiondrafts"
+    ],
+    "target_class": "Assignment",
+    "target_table": "Assignments",
+    "target_fields": [
+      "RequiresConfirmation"
+    ],
+    "conversion": "0→false, 1→true; hedef onaysız gönderim akışı ayrıca kabul testine bağlı",
+    "dependency": "Teslim durum eşlemesi",
+    "null_default": "Varsayılanla değiştirme yok",
+    "unsupported": "requiresubmissionstatement ayrı beyan özelliğidir",
+    "error_requirement": "Desteklenmeyen beyan davranışını D09 raporuna koy",
+    "acceptance": "Kaynak draft onayı korunur",
+    "evidence": "F01; S2/T1",
+    "open_decision": "D09"
+  },
+  {
+    "group": "A",
+    "source_table": "assign_plugin_config",
+    "source_fields": [
+      "assignment",
+      "plugin",
+      "subtype",
+      "name",
+      "value"
+    ],
+    "target_class": "Assignment",
+    "target_table": "Assignments",
+    "target_fields": [
+      "EnabledSubmissionTypes"
+    ],
+    "conversion": "assignsubmission/onlinetext ve file için enabled=1 → text/file",
+    "dependency": "Ödev başına eklenti birleşimi",
+    "null_default": "Kapalı eklenti eklenmez; otomatik text varsayma",
+    "unsupported": "Üçüncü taraf eklenti, boyut/sayı kısıtları",
+    "error_requirement": "D09; bilinmeyen değerler raporlu engel",
+    "acceptance": "Fixture türleri text,file",
+    "evidence": "F01/F03; S2/T1",
+    "open_decision": "D09"
+  },
+  {
+    "group": "B",
+    "source_table": "assign_user_flags",
+    "source_fields": [
+      "assignment",
+      "userid"
+    ],
+    "target_class": "SubmissionRule",
+    "target_table": "SubmissionRules",
+    "target_fields": [
+      "AssignmentId",
+      "LearnerId"
+    ],
+    "conversion": "Kaynak kimlikleri korunur",
+    "dependency": "AUTH öğrenci ve Assignments varlığı; bileşik PK",
+    "null_default": "Eksik referans doldurulmaz",
+    "unsupported": "Kaybolmuş kullanıcı/ödev, yinelenen anahtar",
+    "error_requirement": "D06; referans anahtarlarıyla engelle",
+    "acceptance": "İlişkiler var ve tekil",
+    "evidence": "F05/F13; S2/T1",
+    "open_decision": "D06"
+  },
+  {
+    "group": "B",
+    "source_table": "assign_user_flags",
+    "source_fields": [
+      "locked",
+      "extensionduedate"
+    ],
+    "target_class": "SubmissionRule",
+    "target_table": "SubmissionRules",
+    "target_fields": [
+      "Locked",
+      "ExtendedUntil"
+    ],
+    "conversion": "locked 0/1→bool; Unix→UTC; 0→null",
+    "dependency": "Ödev ve öğrenci bazında",
+    "null_default": "Kilit ve uzatma birbirinden bağımsız",
+    "unsupported": "mailed/workflowstate hedefte yok",
+    "error_requirement": "Desteklenmeyen alanı kayıp raporunda belirt",
+    "acceptance": "Locked=true ve uzatma korunur",
+    "evidence": "F05; S2/T1",
+    "open_decision": "D09"
+  },
+  {
+    "group": "C",
+    "source_table": "assign_submission",
+    "source_fields": [
+      "id",
+      "assignment",
+      "userid"
+    ],
+    "target_class": "Submission",
+    "target_table": "Submissions",
+    "target_fields": [
+      "Id",
+      "AssignmentId",
+      "LearnerId"
+    ],
+    "conversion": "int aralık kontrolü; bireysel referansları koru",
+    "dependency": "AUTH, ASG; (AssignmentId,LearnerId,Attempt) tekil",
+    "null_default": "userid=0 için sahte kullanıcı yaratma",
+    "unsupported": "Grup teslimi, eksik kullanıcı",
+    "error_requirement": "D02/D06 ile engelle",
+    "acceptance": "Geçerli bireysel teslim",
+    "evidence": "F02/F13/F15; S2/T1",
+    "open_decision": "D02,D06"
+  },
+  {
+    "group": "C",
+    "source_table": "assign_submission",
+    "source_fields": [
+      "attemptnumber",
+      "latest",
+      "groupid"
+    ],
+    "target_class": "Submission",
+    "target_table": "Submissions",
+    "target_fields": [
+      "Attempt"
+    ],
+    "conversion": "Yalnız attemptnumber=0 ve groupid=0 destekli altküme",
+    "dependency": "latest tek başına tarihçeyi atma izni değildir",
+    "null_default": "0 korunur",
+    "unsupported": "Çoklu deneme veya grup",
+    "error_requirement": "Sıfıra indirgeyip birleştirme yok",
+    "acceptance": "F14/F15 sıfır önerilen hedef satır",
+    "evidence": "F14/F15; S2/T1",
+    "open_decision": "D01,D02"
+  },
+  {
+    "group": "C",
+    "source_table": "assign_submission",
+    "source_fields": [
+      "status"
+    ],
+    "target_class": "Submission",
+    "target_table": "Submissions",
+    "target_fields": [
+      "Status",
+      "SubmittedAt"
+    ],
+    "conversion": "draft→draft/null; submitted için doğrulanmış gönderim zamanı şart",
+    "dependency": "CK_Submission_State ve Values",
+    "null_default": "new/boş satır hedefe uydurulmaz",
+    "unsupported": "new,reopened,boş,kanıtsız submitted zamanı",
+    "error_requirement": "D03/D05 ile engelle",
+    "acceptance": "Draft içerik korunur; gerçek gönderim zamanı uydurulmaz",
+    "evidence": "F02/F06; S2/T1",
+    "open_decision": "D03,D05"
+  },
+  {
+    "group": "C",
+    "source_table": "assign_submission",
+    "source_fields": [
+      "timecreated",
+      "timemodified",
+      "timestarted"
+    ],
+    "target_class": "Submission",
+    "target_table": "Submissions",
+    "target_fields": [
+      "UpdatedAt"
+    ],
+    "conversion": "timemodified→UTC UpdatedAt; oluşturulma/başlama zamanı hedefte ayrı yok",
+    "dependency": "Tarih aralığı doğrulaması",
+    "null_default": "0 ve eksik için now() yok; engel",
+    "unsupported": "timemodified gerçek SubmittedAt kanıtı değildir",
+    "error_requirement": "D05; ek kaynak günlük kanıtı ve kararı gerekir",
+    "acceptance": "1 ve 2000000000 saniye tam dönüşür",
+    "evidence": "F06; S2/T1",
+    "open_decision": "D05"
+  },
+  {
+    "group": "C",
+    "source_table": "assignsubmission_onlinetext",
+    "source_fields": [
+      "assignment",
+      "submission",
+      "onlinetext",
+      "onlineformat"
+    ],
+    "target_class": "Submission",
+    "target_table": "Submissions",
+    "target_fields": [
+      "Text"
+    ],
+    "conversion": "submission.id üzerinden birleştir; biçim doğrula; ham HTML düz metin sayılmaz",
+    "dependency": "Ödev eşleşmeli; bir teslimde tek kayıt",
+    "null_default": "Eklenti kaydı yoksa Text=\"\"",
+    "unsupported": "Zengin metin/gömülü dosya",
+    "error_requirement": "D04; güvenli metin altkümesi dışında kabul yok",
+    "acceptance": "F02 metin aynı",
+    "evidence": "F02/F04; S3/T1",
+    "open_decision": "D04"
+  },
+  {
+    "group": "C",
+    "source_table": "assignsubmission_file",
+    "source_fields": [
+      "assignment",
+      "submission",
+      "numfiles"
+    ],
+    "target_class": "Submission",
+    "target_table": "Submissions",
+    "target_fields": [
+      "FileCount"
+    ],
+    "conversion": "FileCount=onaylı etkin normal file_entry sayısı; numfiles kontrol toplamı",
+    "dependency": "G eşlemesi tamamlanmalı; klasör . sayılmaz",
+    "null_default": "Dosyasız 0; uyumsuzluğu gizleme",
+    "unsupported": "Eksik/bozuk/atlanan dosya",
+    "error_requirement": "Bütün teslimin kabulünü durdur",
+    "acceptance": "F09 metadata=2/FileCount=2/blob=1",
+    "evidence": "F03/F09/F10; S4/T1",
+    "open_decision": "D12"
+  },
+  {
+    "group": "D",
+    "source_table": "assign_grades",
+    "source_fields": [
+      "id",
+      "assignment",
+      "userid",
+      "grader",
+      "attemptnumber"
+    ],
+    "target_class": "AssignmentGrade",
+    "target_table": "grd_assignment_grades",
+    "target_fields": [
+      "Id",
+      "AssignmentId",
+      "LearnerId",
+      "GraderId",
+      "Attempt"
+    ],
+    "conversion": "Kimlik koruma; int sınırı; yalnız destekli deneme",
+    "dependency": "AUTH öğrenci/değerlendirici; ASG ödev; çapraz FK DBde yok",
+    "null_default": "grader yoksa mevcut öğretmenle doldurma yok",
+    "unsupported": "Silinmiş değerlendirici ve çoklu deneme",
+    "error_requirement": "D01/D06; açık eşleme olmadan engelle",
+    "acceptance": "Tüm kullanıcı ve ödev referansları gerçek",
+    "evidence": "F07/F13/F14; S2/T2",
+    "open_decision": "D01,D06"
+  },
+  {
+    "group": "D",
+    "source_table": "assign_grades",
+    "source_fields": [
+      "grade"
+    ],
+    "target_class": "AssignmentGrade",
+    "target_table": "grd_assignment_grades",
+    "target_fields": [
+      "Score"
+    ],
+    "conversion": "decimal(10,5); null≠0; kaynak -1 ungraded sentinelini yalnız doğrulanmış kural+onayla null yap",
+    "dependency": "assign.grade>0 sayısal aralık; grade<0 ölçek",
+    "null_default": "Nullable extraction null→null; 0→0",
+    "unsupported": "Ölçek, geçersiz/aralık dışı değer, hassasiyet kaybı",
+    "error_requirement": "D07; clamp/yuvarlama/sıfıra dönüşüm yok",
+    "acceptance": "Null ve sıfır ayrı",
+    "evidence": "F07; S2/T2",
+    "open_decision": "D07"
+  },
+  {
+    "group": "D",
+    "source_table": "assign_grades",
+    "source_fields": [
+      "timemodified",
+      "timecreated"
+    ],
+    "target_class": "AssignmentGrade",
+    "target_table": "grd_assignment_grades",
+    "target_fields": [
+      "GradedAt"
+    ],
+    "conversion": "timemodified→son değerlendirme zamanı UTC; ilk değerlendirme iddiası yok",
+    "dependency": "Değerlendirme satırı geçerli olmalı",
+    "null_default": "0/eksik zamanı now() ile doldurma yok",
+    "unsupported": "İlk tarih kaybı",
+    "error_requirement": "Kayıp raporunda timecreated tut",
+    "acceptance": "F07 zaman eşit",
+    "evidence": "F07; S2/T2",
+    "open_decision": "D05"
+  },
+  {
+    "group": "D",
+    "source_table": "assign_grades",
+    "source_fields": [
+      "penalty"
+    ],
+    "target_class": "AssignmentGrade",
+    "target_table": "grd_assignment_grades",
+    "target_fields": [
+      "Feedback"
+    ],
+    "conversion": "Penalty için doğrudan hedef yok; Feedback bu alandan üretilmez",
+    "dependency": "Feedback ayrı feedback eklentileriyle gelir",
+    "null_default": "Feedback fixture null; gerçek dolu feedback envanteri şart",
+    "unsupported": "Ceza, rubrik, yorum eklentileri",
+    "error_requirement": "D09; bilinmeyen veriyi sessiz atma",
+    "acceptance": "Desteklenmeyen bilgi gerekçeli rapor",
+    "evidence": "F07; S2/T2",
+    "open_decision": "D09"
+  },
+  {
+    "group": "E",
+    "source_table": "grade_categories",
+    "source_fields": [
+      "id",
+      "courseid",
+      "parent",
+      "fullname"
+    ],
+    "target_class": "GradeCategory",
+    "target_table": "grd_categories",
+    "target_fields": [
+      "Id",
+      "CourseId",
+      "ParentId",
+      "Name"
+    ],
+    "conversion": "ID koru; parent null kök; ebeveynler önce",
+    "dependency": "Aynı ders bileşik FK; döngü kontrolü",
+    "null_default": "Null parent korunur; boş ad açıklanır",
+    "unsupported": "Döngü/çapraz ders kategori",
+    "error_requirement": "D06; topolojik sıralama sağlanmazsa engel",
+    "acceptance": "F08 kategori 801 ders41",
+    "evidence": "F08; S1/T2",
+    "open_decision": "D06"
+  },
+  {
+    "group": "E",
+    "source_table": "grade_categories",
+    "source_fields": [
+      "aggregation"
+    ],
+    "target_class": "GradeCategory",
+    "target_table": "grd_categories",
+    "target_fields": [
+      "Aggregation"
+    ],
+    "conversion": "0 Mean;2 Median;4 Lowest;6 Highest;10 WeightedMean;13 Natural; sayısal enum cast yok",
+    "dependency": "Moodle constants.php; GRD toplama davranışı ayrıca doğrulanır",
+    "null_default": "Bilinmeyene Natural varsayma yok",
+    "unsupported": "8/11/12 ve ağırlık, keephigh/droplow varyantları",
+    "error_requirement": "D07/D09; aynı isim aynı sonuç kanıtı değildir",
+    "acceptance": "F08 13→Natural",
+    "evidence": "F08; S1/S5/T2",
+    "open_decision": "D07,D09"
+  },
+  {
+    "group": "E",
+    "source_table": "grade_items",
+    "source_fields": [
+      "id",
+      "courseid",
+      "categoryid",
+      "itemtype",
+      "itemmodule",
+      "iteminstance",
+      "itemnumber"
+    ],
+    "target_class": "GradeItem",
+    "target_table": "grd_items",
+    "target_fields": [
+      "Id",
+      "CourseId",
+      "CategoryId",
+      "AssignmentId",
+      "Type"
+    ],
+    "conversion": "course/category/manual; mod+assign+itemnumber=0→Assignment; iteminstance=assign.id",
+    "dependency": "Aynı ders kategori; tek ödev ana kalemi",
+    "null_default": "Manual AssignmentId=null; course/category özel semantik için GRD kararı",
+    "unsupported": "Diğer modül/çoklu kalem",
+    "error_requirement": "D09; olmayan kategori/ödev için D06",
+    "acceptance": "Her kaynak kalem sınıflanır; yanlış FK üretilmez",
+    "evidence": "F08; S1/T2",
+    "open_decision": "D06,D09"
+  },
+  {
+    "group": "E",
+    "source_table": "grade_items",
+    "source_fields": [
+      "itemname",
+      "grademin",
+      "grademax",
+      "gradetype"
+    ],
+    "target_class": "GradeItem",
+    "target_table": "grd_items",
+    "target_fields": [
+      "Name",
+      "MinScore",
+      "MaxScore"
+    ],
+    "conversion": "Sayısal gradetype=1 decimal(10,5); min≤max",
+    "dependency": "assign.grade=0 ise var olan kalem taranır, otomatik not kalemi uydurulmaz",
+    "null_default": "Nullable itemname için kaynak ilişki+onay gereklidir",
+    "unsupported": "gradetype=0/2/3; ölçek; puanlanmamış ödev",
+    "error_requirement": "D07; kalem var/yok durumu kayıp raporunda",
+    "acceptance": "F08 0..100 korunur",
+    "evidence": "F08; S1/S5/T2",
+    "open_decision": "D07"
+  },
+  {
+    "group": "E",
+    "source_table": "grade_items",
+    "source_fields": [
+      "hidden",
+      "locked",
+      "locktime"
+    ],
+    "target_class": "GradeItem",
+    "target_table": "grd_items",
+    "target_fields": [
+      "Hidden",
+      "HiddenUntil",
+      "Locked",
+      "LockAt"
+    ],
+    "conversion": "hidden=0 false/null;1 true/null;>1 false/UTC; locked!=0→true; locktime=0 null,>0 UTC",
+    "dependency": "GRD görünürlük/kilit değerlendirmesi",
+    "null_default": "0/1 ile tarih ayrılır",
+    "unsupported": "Kilitlenme anı hedefte yok",
+    "error_requirement": "D08; kaynak kilit zamanı kayıp raporuna",
+    "acceptance": "Anlık gizlilik/kilit ve planlı tarihler korunmalı",
+    "evidence": "F08; S1/S6/T2",
+    "open_decision": "D08"
+  },
+  {
+    "group": "E",
+    "source_table": "grade_items",
+    "source_fields": [
+      "calculation",
+      "sortorder",
+      "aggregationcoef",
+      "aggregationcoef2",
+      "weightoverride"
+    ],
+    "target_class": "GradeItem",
+    "target_table": "grd_items",
+    "target_fields": [],
+    "conversion": "Hedefte formül/sıralama/ağırlık alanı yok",
+    "dependency": "GRD sahibinin kapsam kararı gerekir",
+    "null_default": "Boş formül sayısal kalem altkümesi",
+    "unsupported": "Hesaplanan kalem, özel ağırlık, sıralama",
+    "error_requirement": "D07/D09; recalculation yapıp kaynak finali ezme",
+    "acceptance": "Her taşınmayan alan raporlu",
+    "evidence": "F08; S1/T2",
+    "open_decision": "D07,D09"
+  },
+  {
+    "group": "E",
+    "source_table": "grade_grades",
+    "source_fields": [
+      "id",
+      "itemid",
+      "userid"
+    ],
+    "target_class": "LearnerGrade",
+    "target_table": "grd_grades",
+    "target_fields": [
+      "Id",
+      "ItemId",
+      "LearnerId"
+    ],
+    "conversion": "ID ve tekil item/user çifti korunur",
+    "dependency": "Not kalemi ve AUTH kullanıcıları önce",
+    "null_default": "Eksik kullanıcıyı silme yok",
+    "unsupported": "Bozuk FK/çift satır",
+    "error_requirement": "D06; açık hata",
+    "acceptance": "F08 ilişkiler tekil",
+    "evidence": "F08/F13; S1/T2",
+    "open_decision": "D06"
+  },
+  {
+    "group": "E",
+    "source_table": "grade_grades",
+    "source_fields": [
+      "rawgrade",
+      "finalgrade"
+    ],
+    "target_class": "LearnerGrade",
+    "target_table": "grd_grades",
+    "target_fields": [
+      "RawScore",
+      "FinalScore"
+    ],
+    "conversion": "decimal(10,5); raw ve final ayrı, nullable; 0 geçerli",
+    "dependency": "Kaynak aralık ve ölçekler denetlenir",
+    "null_default": "Null aynen null; final hamdan türetilmez",
+    "unsupported": "rawscaleid ve hassasiyet kaybı",
+    "error_requirement": "D07; kaynak değeri değiştirme yok",
+    "acceptance": "F08 raw0 final12",
+    "evidence": "F07/F08; S1/T2",
+    "open_decision": "D07"
+  },
+  {
+    "group": "E",
+    "source_table": "grade_grades",
+    "source_fields": [
+      "hidden",
+      "locked",
+      "locktime",
+      "overridden",
+      "timemodified"
+    ],
+    "target_class": "LearnerGrade",
+    "target_table": "grd_grades",
+    "target_fields": [
+      "Hidden",
+      "HiddenUntil",
+      "Locked",
+      "LockAt",
+      "Overridden",
+      "UpdatedAt"
+    ],
+    "conversion": "Gizlilik/kilit E kuralı; overridden!=0 bool; timemodified UTC",
+    "dependency": "Hedef ürün override/lock davranışı GRD sahibine ait",
+    "null_default": "0→false/null; override tarihini raporda sakla",
+    "unsupported": "excluded, feedback/information ve override zamanı hedefte yok",
+    "error_requirement": "D08/D09; aktarım sonrası yeniden hesaplama ile ezme yok",
+    "acceptance": "F08 raw0/final12/locked/overridden korunur",
+    "evidence": "F08; S1/S6/T2",
+    "open_decision": "D08,D09"
+  },
+  {
+    "group": "F",
+    "source_table": "files",
+    "source_fields": [
+      "contenthash",
+      "filesize"
+    ],
+    "target_class": "FileBlob",
+    "target_table": "file_blob",
+    "target_fields": [
+      "ContentHash",
+      "SizeBytes",
+      "StorageKey"
+    ],
+    "conversion": "Kaynak40hex SHA1; filedir/ab/cd/SHA1 oku; boyut+SHA1 doğrula; akışta SHA256 üret; hedef64hex",
+    "dependency": "Salt okunur kaynak kökü; hedef IFileStore sözleşmesi",
+    "null_default": "Boş/eksik hash kabul edilmez",
+    "unsupported": "Eksik/bozuk dosya; boyut uyuşmazlığı",
+    "error_requirement": "D12; metadata commit edilmeden birimi engelle",
+    "acceptance": "Kaynak SHA1 ve hedef SHA256 aynı byte dizisini doğrular",
+    "evidence": "F03/F11/F12; S1/S7/T3",
+    "open_decision": "D12"
+  },
+  {
+    "group": "F",
+    "source_table": "files",
+    "source_fields": [
+      "contenthash"
+    ],
+    "target_class": "FileBlob",
+    "target_table": "file_blob",
+    "target_fields": [
+      "ContentHash",
+      "StorageKey",
+      "OrphanedAt"
+    ],
+    "conversion": "SHA256 anahtarına tekilleştir; hedef ab/cd/SHA256; etkin referansta OrphanedAt=null",
+    "dependency": "IFileStore ve FILE ortak hash kilidi; cleanup ile yarışmama",
+    "null_default": "Her metadata için fiziksel kopya üretme",
+    "unsupported": "Kesinti, çakışma, yarım içerik",
+    "error_requirement": "Runner rollback/checkpoint ve staged blob sözleşmesi gerekir",
+    "acceptance": "F09 iki metadata tekblob; F19 tanımsız artık yok",
+    "evidence": "F09/F18/F19; S7/T3",
+    "open_decision": "D12"
+  },
+  {
+    "group": "G",
+    "source_table": "context",
+    "source_fields": [
+      "id",
+      "contextlevel",
+      "instanceid"
+    ],
+    "target_class": "FileEntry",
+    "target_table": "file_entry",
+    "target_fields": [
+      "ContextId"
+    ],
+    "conversion": "contextlevel=70; instanceid=course_modules.id; modules assign; cm.instance=assign.id→ContextId",
+    "dependency": "Kaynak contextID901 hedef assignmentID101 ile aynı alan değildir",
+    "null_default": "Doğrudan contextid kopyalama yok",
+    "unsupported": "Yanlış bağlam/modül/ders",
+    "error_requirement": "D06; zincir tam değilse engel",
+    "acceptance": "901→301→101; hedef101",
+    "evidence": "F03; S1/S4/T3",
+    "open_decision": "D06"
+  },
+  {
+    "group": "G",
+    "source_table": "files",
+    "source_fields": [
+      "id",
+      "component",
+      "filearea",
+      "itemid"
+    ],
+    "target_class": "FileEntry",
+    "target_table": "file_entry",
+    "target_fields": [
+      "Id",
+      "Component",
+      "Area",
+      "ItemId"
+    ],
+    "conversion": "assignsubmission_file/submission_files/itemid=assign_submission.id → mod_assign/submission/SubmissionId",
+    "dependency": "assignsubmission_file.assignment/submission ilişkileri ve context zinciri",
+    "null_default": "ID koruma; itemid açık teslim IDsi",
+    "unsupported": "draft/intro/feedback veya diğer alan",
+    "error_requirement": "D13; ayrı envanter, otomatik submission sayma yok",
+    "acceptance": "F03 Id401, Context101, Item201",
+    "evidence": "F03/F16; S1/S4/T3",
+    "open_decision": "D13"
+  },
+  {
+    "group": "G",
+    "source_table": "files",
+    "source_fields": [
+      "filepath",
+      "filename"
+    ],
+    "target_class": "FileEntry",
+    "target_table": "file_entry",
+    "target_fields": [
+      "Path",
+      "Name"
+    ],
+    "conversion": "Kaynak yolu/adı kayıpsız koruma önerisi; max1024/255, traversal ve unicode/çakışma kontrolü",
+    "dependency": "Etkin tuple(Context,Component,Area,Item,Path,Name) tekil",
+    "null_default": "Root /; Name=. klasör ayrı envanter; FileCounta katılmaz",
+    "unsupported": "Nested path canlı upload politikasıyla farklı; çakışma",
+    "error_requirement": "D10; flatten/rename/sanitize ile sessiz kayıp yok",
+    "acceptance": "F17 /a/same ve /b/same ayrı; karar bekliyor",
+    "evidence": "F17; S1/T3",
+    "open_decision": "D10"
+  },
+  {
+    "group": "G",
+    "source_table": "files",
+    "source_fields": [
+      "userid",
+      "filesize",
+      "mimetype"
+    ],
+    "target_class": "FileEntry",
+    "target_table": "file_entry",
+    "target_fields": [
+      "OwnerUserId",
+      "SizeBytes",
+      "MimeType"
+    ],
+    "conversion": "Owner kaynak kullanıcı; bytes blob ile aynı; MIME uzunluk/içerik doğrulaması",
+    "dependency": "AUTH sahiplik; owner ile learner farkı yetkiyle incelenir",
+    "null_default": "Owner null mümkün ama eksik IDyi null yapma; MIME bilinmiyorsa raporlu öneri",
+    "unsupported": "Kayıp sahip, farklı kullanıcı, geçersiz MIME",
+    "error_requirement": "D06; yetki kararı olmadan kullanıcının üstüne yazma yok",
+    "acceptance": "Boyut blob ile eşit; sahiplik doğru",
+    "evidence": "F03/F13; S1/T3",
+    "open_decision": "D06"
+  },
+  {
+    "group": "G",
+    "source_table": "files",
+    "source_fields": [
+      "timecreated",
+      "timemodified",
+      "source",
+      "author",
+      "license",
+      "sortorder",
+      "status"
+    ],
+    "target_class": "FileEntry",
+    "target_table": "file_entry",
+    "target_fields": [
+      "CreatedAt",
+      "UpdatedAt",
+      "Source",
+      "Author",
+      "License",
+      "SortOrder",
+      "Status",
+      "DeletedAt"
+    ],
+    "conversion": "Unix→UTC; nullable metadata ve sortorder koru; status=0→active,DeletedAt=null önerisi",
+    "dependency": "Hedef uzunluklar 255; kaynak status semantiği kontrol edilir",
+    "null_default": "Kaynak null metadata korunur; otomatik tarih yok",
+    "unsupported": "Nonzero status ve taşan metadata",
+    "error_requirement": "D09; truncation yok; kaynak PII ürün loglarına kopyalanmaz",
+    "acceptance": "F03 metadata/tarih birebir",
+    "evidence": "F03; S1/T3",
+    "open_decision": "D09"
+  },
+  {
+    "group": "G",
+    "source_table": "files",
+    "source_fields": [
+      "referencefileid"
+    ],
+    "target_class": "FileEntry",
+    "target_table": "file_entry",
+    "target_fields": [
+      "ReferenceId"
+    ],
+    "conversion": "Kaynak files_reference anahtarı hedefte kullanılır referans değildir",
+    "dependency": "Dış depo nesnesi ve erişilebilir byte çözümü gerekir",
+    "null_default": "Normal yerel dosyada null",
+    "unsupported": "Harici reference ve erişilemeyen içerik",
+    "error_requirement": "D11; referans IDsini doğrudan kopyalama yok",
+    "acceptance": "Dış referans sınıflanır; çözülmeden blob üretilmez",
+    "evidence": "S1/T3",
+    "open_decision": "D11"
+  },
+  {
+    "group": "A",
+    "source_table": "assign",
+    "source_fields": [
+      "id"
+    ],
+    "target_class": "Assignment",
+    "target_table": "Assignments",
+    "target_fields": [
+      "Version"
+    ],
+    "conversion": "Yeni yerel concurrency sürümü için 1 önerisi; kaynak sürümü değildir",
+    "dependency": "Runner initial/version+identity sequence sözleşmesi",
+    "null_default": "Hedef ASG Version>0; GRD yerel sürüm",
+    "unsupported": "Kaynak IDyi Version yapma",
+    "error_requirement": "Sözleşme netleşmeden yazıcı yok",
+    "acceptance": "Tekrar koşu sürümü sebepsiz artırmamalı",
+    "evidence": "F01/F18; T1/T2",
+    "open_decision": "Ortak sözleşme"
+  },
+  {
+    "group": "C",
+    "source_table": "assign_submission",
+    "source_fields": [
+      "id"
+    ],
+    "target_class": "Submission",
+    "target_table": "Submissions",
+    "target_fields": [
+      "Version"
+    ],
+    "conversion": "Yeni yerel concurrency sürümü için 1 önerisi; kaynak sürümü değildir",
+    "dependency": "Runner initial/version+identity sequence sözleşmesi",
+    "null_default": "Hedef ASG Version>0; GRD yerel sürüm",
+    "unsupported": "Kaynak IDyi Version yapma",
+    "error_requirement": "Sözleşme netleşmeden yazıcı yok",
+    "acceptance": "Tekrar koşu sürümü sebepsiz artırmamalı",
+    "evidence": "F01/F18; T1/T2",
+    "open_decision": "Ortak sözleşme"
+  },
+  {
+    "group": "D",
+    "source_table": "assign_grades",
+    "source_fields": [
+      "id"
+    ],
+    "target_class": "AssignmentGrade",
+    "target_table": "grd_assignment_grades",
+    "target_fields": [
+      "Version"
+    ],
+    "conversion": "Yeni yerel concurrency sürümü için 1 önerisi; kaynak sürümü değildir",
+    "dependency": "Runner initial/version+identity sequence sözleşmesi",
+    "null_default": "Hedef ASG Version>0; GRD yerel sürüm",
+    "unsupported": "Kaynak IDyi Version yapma",
+    "error_requirement": "Sözleşme netleşmeden yazıcı yok",
+    "acceptance": "Tekrar koşu sürümü sebepsiz artırmamalı",
+    "evidence": "F01/F18; T1/T2",
+    "open_decision": "Ortak sözleşme"
+  },
+  {
+    "group": "E",
+    "source_table": "grade_grades",
+    "source_fields": [
+      "id"
+    ],
+    "target_class": "LearnerGrade",
+    "target_table": "grd_grades",
+    "target_fields": [
+      "Version"
+    ],
+    "conversion": "Yeni yerel concurrency sürümü için 1 önerisi; kaynak sürümü değildir",
+    "dependency": "Runner initial/version+identity sequence sözleşmesi",
+    "null_default": "Hedef ASG Version>0; GRD yerel sürüm",
+    "unsupported": "Kaynak IDyi Version yapma",
+    "error_requirement": "Sözleşme netleşmeden yazıcı yok",
+    "acceptance": "Tekrar koşu sürümü sebepsiz artırmamalı",
+    "evidence": "F01/F18; T1/T2",
+    "open_decision": "Ortak sözleşme"
+  }
+]

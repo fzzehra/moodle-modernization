@@ -284,7 +284,7 @@ Bu sınıflandırma kanıta dayalı bir yöntem önerisidir; başka eski sisteml
 | Geri dönüş | Başarılı gerçek geçiş/geri yükleme iddiası yok. | Yedekten izole geri yükleme ve tutarlılık provası. | Geçiş sorumlusu; V08. |
 | Geçiş kabulü | Seray/Sinem adım eşlemesi ve gerçek geçiş sonucu açık. | Ortak süreç/kapı eşlemesi, import ve uçtan uca kabul/onay. | Seray/Sinem + ekip; bu bölüm onların geçiş planını yazmaz. |
 | Davranış ve kilit kabulü | T-FILE-02/12 ile advisory teknik tarif kabulü açık. | Gereksinim sahibi kararı ve gerekiyorsa doğrulanmış düzeltme. | İlgili modül/ekip karar sahipleri; teknik test tek başına kapatmaz. |
-| Güncel performans | Eski revizyonda ölçüm paketi var. | Güncel imaj/fixture, üretici kalibrasyonu ve ayrı eşlenmiş kampanya. | Performans/ortam sahibi; WBS-6 kapsamı bu tur uygulanmaz. |
+| Güncel performans | Main1209694 üzerinde ayrı5 VU doğrulaması/K10 profili var; genel kabul açık. | 50 VU için yeterli üretici ve K10 DB RAM kabulü; tarihsel başarısızlıklar korunur. | Aslı Ceren; [gerçek takip raporu](WBS-6-performans-takip-asli-ceren.md), [PR #120](https://github.com/fzzehra/moodle-modernization/pull/120). |
 
 **YZ kullanım kaydı — bu bölüm:** Araç/model Codex, gpt-6.1-sol. Adımlar: güncel kod/PR/belge okuma, karar ve kontrol listesi taslağı, kanıt türü/sınırı denetimi, aktarılabilirlik sınıflandırması ve belge kontrolü. Bağlam: WBS-1/2/3/4–7, açık #59/#60/#90/#94 sabit kaynakları, FILE kilit ve parola kodu, izlenebilirlik/YZ kayıtları. İnsan kararı: kullanıcı yalnız §4 uygulamasını onayladı; diğer sahiplerin işleri ve WBS-4/arayüz kapsamı alınmadı. İnsan incelemesi: bu taslak incelemeye sunulacak, bağımsız kabul yapılmış sayılmadı. Aktif YZ/insan eforu ölçülmedi; araç/işlem/test süreleri efora çevrilmedi. Bu belge turunda ürün testi/yük ölçümü yeniden yapılmaz; önceki sonuçlar yalnız kendi revizyonlarıyla kullanılır. Kontrol yöntemi: §4 dışı içerik eşitliği, kaynak dosyası/commit ve bağlantı kontrolü, sayısal iddia–JSON eşlemesi, `git diff --check`.
 
@@ -322,15 +322,53 @@ Bu sınıflandırma kanıta dayalı bir yöntem önerisidir; başka eski sisteml
 
 **06.12 YZ güncellik kaydı:** Codex ile yeni main ve yalnız Ceren §4 süreç bağlantıları incelendi; eski kanıt sayıları korundu, iki güncellik paragrafı güncellendi. Diğer ekip bölümlerinin aynılığı, yerel bağlantılar ve diff kontrol edildi. Yeni test/gerçek import veya V kabulü yapılmadı. İnsan incelemesi bekliyor; insan/YZ aktif eforu ölçülmedi.
 
+### 4.6 ASG/GRD/FILE gerçek adaptör kanıtı — 06.12.2026
+
+[Ortak altyapı adaptörü](../ortam/testler/asg-grd/aktarim-gercek/README.md):55 entegrasyon ve8 runner birim geçti.19 özgün fixture'ın10'u destekli import/tekrar/devam,9'u yazılmadan engel yolunda doğrulandı. Gerçek store/ClamAV/EICAR, SHA-1/SHA-256, metadata/sayı mutabakatı ve iki gerçek süreç öldürme/devam kanıtı vardır. İlk fixture beklentileri değiştirilmedi.
+
+Tam AUTH/CRS import ve bölüm sözleşmesi, kaynakta temsil edilemeyen alanlar ve D01–D13 kararları açık. V01 kısmi, V02–V08 bütün veri kümesi/gerçek geçiş için kapatılmadı; yerel rollback genel cutover kabulü değildir. Kullanıcı tekrar insan incelemesi beklenmemesini yetkilendirdi; teknik/veri kaybı engelleri bununla çözülmüş gösterilmedi. Aktif YZ/insan eforu ölçülmedi.
+
+### 4.7 Birleşme ve performans takip durumu — 06.12.2026
+
+#59,#60,#94,#109,#90,#97 ve performans takip [#120](https://github.com/fzzehra/moodle-modernization/pull/120), kendi PR kontrolleri başarılıyken normal yolla main'e birleşti. Ölçülen uygulama12096949a23b07edc14f6a33c6c7f69a28ad816c; rapor merge commit5484363 yeni uygulama ölçümü değildir. Orijinal160 ve iki80 paket korundu. Ayrı80 resmi5 VU koşunun HTML40 kapasite kapısı geçti; ilk browser28/40 koşuda throttle nedeniyle ayrı6 CPU40 eski/yeni tekrar yapıldı,40/40 kapasite ve929/929 ham kontrol geçti. K8 göreli/K9 dört hedefte geçti; K10 browser dört hedefte DB ortalama/tepe RAM nedeniyle geçmedi.6 CPU50 VU kalibrasyonu yeni dört hedefte kapasiteyi doğrulamadı; genel performans kabulü açık. K11/K12 başkasının kapsamıdır.
+
+K10 gerçek GC/cgroup/PostgreSQL profili ayrı tamamlandı; seçili iş tabloları hashleri aynı, idle bağlantı50→1/DB cgroup yaklaşık130→30,54MiB. Tek neden/sızıntı yokluğu kanıtı değildir; sıfır olmayan exception sayaçları ve kaynak başarısızlıkları raporda korunur. Üretim/havuz ayarı değişmedi. Main1209694 Sonar kapısındaki %75,6 kapsam/güvenilirlik C ayrıca açık ekip kalite konusudur; PR/performans kabulüyle eşitlenmedi.
+
+Draft #105 güncel main ile uzlaştırılırken tek gerçek çakışma izlenebilirliğe eklenen iki bağımsız EOF kaydıydı; iki tam blok birlikte korundu. Yerel55 entegrasyon+8 birim kanıtı uygulama/test commit8b1ce64'e aittir; belge/main uyumu bu eski koşu güncel sürümde yeni testmiş gibi gösterilmez. Üretim/test kaynak hashleri ayrıca doğrulanır. AUTH/CRS gerçek import/bölüm eşlemeleri ve D01–D13 kayıpsız temsil engelleri sürer; Draft105 hazır/merge sayılmaz. Aktif YZ/insan eforu ölçülmedi, ek insan incelemesi beklenmiyor. Diğer sahiplerin §1–3 ve §5+ alanları korunur. Son uzlaştırmada statik hazırlık793/793 ve239 yerel bağlantı kontrolü geçti; bunlar yeni import/ürün testi değildir.
+
+
+### 4.8 Güncel gerçek aktarım kabul kontrolü — 06.12.2026
+
+Seray #122/#127 gerçek adımları ve CLI ile62kaynak ID eşlemesi doğrulandı:16kullanıcı,4kategori,3ders,15bölüm,24kayıt;2sistem rolü. AUTH/CRS ilk koşu başarılı, tekrar0insert/update. Altyapı bekleme engeli kalktı. Yeni kaynakta78entegrasyon+8birim geçti;19gerçek öncül fixture, ortak CLI dry/import/tekrar ve iki gerçek süreç kesinti kanıtı vardır. Önceki55kanıtı ayrı korunur.
+
+Özgün Moodle soğuk kopyasında499tablo hashleri dry/ilk/tekrar aynı; ASG adımı D09 nedeniyle her üçünde başarısız, modülün9hedef tablosu0satır.4new,10HTML teslim,7not sırası ve dolu eşlenmeyen alanlar/onaysız alan kapsamı var.6fiziksel dosya SHA1/size/SHA256 geçti,gerçek submission_files0; diğer alanlar teslim diye taşınmadı.9submitted/9eşleşen gerçek olay var. D01/D02/D07/D08/D10/D11 bu kaynakta oluşmadı; D03/D04/D09 ve ilgiliD13 gerçek engellerdir. Tam kaynak kabulü/cutover kapatılmadı; Draft105 insan incelemesi değil bu veri temsili nedeniyle açık.
+
+[Gerçek kaynak ve test kanıtı](../ortam/testler/asg-grd/aktarim-gercek/README.md). Üretim/test source hashleri kayıtlı; aktif YZ/insan eforu ölçülmedi, hiçbir eski test yeni revizyonde çalışmış sayılmadı.
+
 
 **06.12.2026 son görev denetimi:** [Güncel sahiplik/gerçek sonuç tablosu](asli-ceren-gorev-denetimi.md). Seray gerçek AUTH/CRS ve62 IDeşleme doğrulandı; altyapı engeli kalktı. #105'te78 entegrasyon+8 birim,gerçekCLI/19 fixture geçti; özgün Moodle499 tablo hashleri dry/ilk/tekrar aynı. Tam ASG aktarımı üçünde exit1 ve kendi9 tabloda0 satır;4new/10 HTML/dolu eşlenmeyen ayarlar/not sırası/alan kapsamı nedeniyle D03/D04/D09/ilgiliD13 kabulü açık. Kaynak değiştirilmedi veya kapsam onaysız daraltılmadı. K8/K9 son geçerli5 VU'da geçti;K10 DB RAM geçmedi,50 VU için yeterli üretici yok; aynı8 CPUhostta geçersiz yük tekrar edilmedi. Ölçüm revizyonu1209694 olarak korunur, yeni main'e atfedilmez. K11/K12 başkasının işi. Aktif YZ/insan eforu ölçülmedi, ek insan incelemesi beklenmiyor. Başka sahiplerin bölümleri korunur.
 
+
+### Son kayıpsız uyumluluk tekrarı — 06.12.2026
+
+[92 entegrasyon+8 birim ve gerçek tekrar](../ortam/testler/asg-grd/aktarim-gercek/COMPATIBLE-RETRY.md). Önceki10 HTML biçim etiketli teslimin tamamı düz literal metin; birebir metin+özgün biçim günlüğüyle D04 bu kaynakta çözüldü.7not kaleminin mevcut ID sırası kaynakla aynı; sıralama/şema değiştirilmedi. Pasif ayarlar yalnız açık eşdeğer değerler için arşivlenir; aktif/bilinmeyen değerler engellenir. Yeni14test dahil92+8 geçti,0fail/skip;19 özgün fixture/gerçek öncül/CLI/ClamAV/iki process-kill tekrarı korundu.
+
+Yeni boş hedefte gerçek Moodle dry/ilk/tekrar exit1: `assign.sendstudentnotifications=1` mevcut ürün davranışında temsil edilmiyor.499 kaynak tablosu hashleri önceki ve yeni önce/sonra aynı; kendi9hedef tablosu0satır.4boşnew için kayıpsız temsil, aktif bildirim/diğer eşlenmeyen davranış ve stamps/resource/draft alanlarının kapsam/yetki kararı gerekir (D03/D09/D13). Genel rich text desteği eklenmedi; kanıtlar/yerel eski hedef korunur. Tam kaynak sayı/hash/FK/kesinti kabulü verilemedi; fixture başarısı bunun yerine geçirilmedi. #105 Draft. Yeterli bağımsız50VU üreticisi yok; K10 başarısızlıkları ve eski geçerli ölçümler korunur. Aktif YZ/insan eforu ölçülmedi; diğer sahiplerin bölümleri değişmedi.
 
 ### Güncel kalan engeller — 06.12.2026
 
 [Son gerçek tekrar ve karar ayrımı](asli-ceren-kalan-engeller.md). Draft #105 ec204a8 kaynaklarında92 entegrasyon+8 birim geçti,0fail/skip.10HTML biçim etiketli teslim aslında literal düz metin; birebir metin ve özgün biçim günlüğüyle bu kaynakta D04 çözüldü.7not kaleminin mevcut ID sırası kaynak sırasıyla aynı; şema/sıra değişmedi. Pasif/eşdeğer ayarlar açık listeyle korunur; aktif/bilinmeyen değerler engellenir.
 
 Yeni boş hedefte gerçek Moodle dry/ilk/tekrar exit1/`assign.sendstudentnotifications`;499kaynak tablo önceki/yeni önce-sonra aynı, kendi9hedef tablo0satır. Kalan ekip kararları D03 dört boşnew kaydın kayıpsız temsili, D09 aktif bildirim/diğer eşlenmeyen davranış, D13 stamps/resource/draft alan-kapsam-yetki eşlemesidir. Genel rich text desteği eklenmedi. Tam kaynak sayı/hash/FK/kesinti kabulü verilemedi; fixture başarısı yerine geçirilmedi. #105 Draft. Eski kanıt/yerel hedef korundu. Bağımsız kalibre50VU üreticisi yok; yeni geçersiz yük yok, K10 başarısızlığı korunur. Aktif YZ/insan eforu ölçülmedi. Önceki denetim kayıtları tarihseldir; güncel engel listesi bu kayıttır.
+
+
+### 4.9 Onaylı arşiv ve gerçek kaynak kabulü — 08.12.2026
+
+[WBS-4 §5 nihai sonuçları](WBS-4-yeni-islevler-aktarim.md#5-veri-aktarımı-2-aslı-ceren) ve [gerçek protokol/kanıt](../ortam/testler/asg-grd/aktarim-gercek/APPROVED-ARCHIVE.md). Önceki 06.12 açık karar/uygulama kayıtları tarihseldir. Kullanıcının ilettiği Zehra/Sinem yazılı onayıyla D03/D09/D13 uygulandı: 4 özgün new, 4 ödev bildirim ayarı(toplam 199 metadata/config), 6 dosya+3 dizin metadata, 5 benzersiz blob özel UTF-8 JSON+SHA256 arşivinde. Konum/0700-0600 erişim ve 6 dosyadaMoodleSHA1/SHA256/size doğrulandı; kişisel arşiv Git’te değildir.
+
+Gerçek özgün Moodle 499 tablo hashleri eski/yeni önce-sonra aynı; canlı 4 ödev/10 teslim/5 kural/5 ödev notu/3 kategori/7 kalem/24 öğrenci notu=58 ürün satırı.58+4 new+9 dosya/dizin=71 kaynak satırı.7 kalemin 6’sı 0–100, 1’i 0–200 kaynak sınırıyla aynı; Sinem#149 backfill 4 mevcut ödev kalemini değiştirmedi, 0 oluşturdu, tekrar 0 insert/update. İki ayrı gerçek hedefte arşivblob sonrası/DB commit-map öncesi exit 137, devam/tekrar aynı hedef+arşiv, mükerrer 0. Geniş 159 entegrasyon+20 birim ve son 13 hedefli+20 birim ayrı hashlerle kayıtlı; örtüşür, toplanmaz. İlk iki başarısız dry denemesi korundu. İzole kaynak+onaylı arşiv kabulü sağlandı; üretim cutover veya arşivlenen davranışın aktifleştirilmesi değildir.
+
+#142 T-FILE-02/12 ekip kabulü gelmediği için öneri korunur; K17 Ölçülmedi/COCOMO değişmez. K8 browser 50 VU donanım engeli ve K10 DBRAM başarısızlığı korunur; aynıhostta geçersiz yük tekrarı yok. Diğer ekip bölümleri değişmedi. Aktif YZ/insan eforu Ölçülmedi; CI/merge ayrı PR105 üzerinden izlenir.
 
 ## 5. Nihai proje raporu (Fatma Zehra)
 

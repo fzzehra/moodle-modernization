@@ -1,0 +1,44 @@
+{
+  "checkpoint": "after-archive-blobs",
+  "child_exit": 137,
+  "resumed": {
+    "SourceCount": 13,
+    "Inserted": 4,
+    "Updated": 0,
+    "Skipped": 0,
+    "LostInfo": [
+      "D03 approved archive: 4 original new rows; no live submission invented.",
+      "D09 approved archive: 1 assignment notification rows; 2 metadata/config rows total; unsupported behavior is not activated.",
+      "D13 approved archive: 6 files, 0 directory metadata rows, 1 distinct SHA256 blobs; original Moodle SHA1 retained.",
+      "Private archive format JSON UTF-8 plus content-addressed blobs; location /tmp/ceren-asg-migration-d698cacd9d984e338d1e20f335bd7e4b-archive/44d231ed775c30222cbc9b1bfa5ca7bd749254f04238ed6bae79174e44d5cc89; owner-only directory/file permissions on Unix. Archive integrity does not imply product behavior equivalence."
+    ],
+    "Errors": [],
+    "Failed": false
+  },
+  "repeated": {
+    "SourceCount": 13,
+    "Inserted": 0,
+    "Updated": 0,
+    "Skipped": 4,
+    "LostInfo": [
+      "D03 approved archive: 4 original new rows; no live submission invented.",
+      "D09 approved archive: 1 assignment notification rows; 2 metadata/config rows total; unsupported behavior is not activated.",
+      "D13 approved archive: 6 files, 0 directory metadata rows, 1 distinct SHA256 blobs; original Moodle SHA1 retained.",
+      "Private archive format JSON UTF-8 plus content-addressed blobs; location /tmp/ceren-asg-migration-d698cacd9d984e338d1e20f335bd7e4b-archive/44d231ed775c30222cbc9b1bfa5ca7bd749254f04238ed6bae79174e44d5cc89; owner-only directory/file permissions on Unix. Archive integrity does not imply product behavior equivalence."
+    ],
+    "Errors": [],
+    "Failed": false
+  },
+  "counts": {
+    "Assignments": 1,
+    "SubmissionRules": 0,
+    "Submissions": 1,
+    "grd_assignment_grades": 0,
+    "grd_categories": 0,
+    "grd_items": 0,
+    "grd_grades": 0,
+    "file_blob": 1,
+    "file_entry": 1
+  },
+  "archive_complete": true
+}

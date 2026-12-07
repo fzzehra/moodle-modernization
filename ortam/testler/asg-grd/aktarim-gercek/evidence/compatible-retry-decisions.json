@@ -1,0 +1,55 @@
+{
+  "source_499_table_fingerprints_equal_previous_attempt": true,
+  "D04": {
+    "format1_rows": 10,
+    "literal_safe_rows": 10,
+    "status": "Resolved for this source only; actual markup/entities/format-sensitive whitespace still blocked. Bytes unchanged; original format retained in journal."
+  },
+  "D09_order": {
+    "items": 7,
+    "courses": [
+      {
+        "course_id": 2,
+        "items": 3,
+        "existing_id_order_matches_source": true
+      },
+      {
+        "course_id": 3,
+        "items": 2,
+        "existing_id_order_matches_source": true
+      },
+      {
+        "course_id": 4,
+        "items": 2,
+        "existing_id_order_matches_source": true
+      }
+    ],
+    "status": "Resolved when existing ID order matches source; different order remains blocked."
+  },
+  "D03": {
+    "new_empty_rows": 4,
+    "decision": "Target supports only nonempty draft/submitted. Need accepted lossless archive representation or explicit product/schema extension; never silently relabel or omit."
+  },
+  "D09": {
+    "sendstudentnotifications_enabled": 4,
+    "first_live_block": "assign.sendstudentnotifications",
+    "decision": "Active notification behavior has no target equivalent. Need explicit archive-only behavior acceptance or separately scoped implementation. Other unrepresented active metadata remains guarded; solving this first error does not imply full acceptance."
+  },
+  "D13": {
+    "source_non_directory_files": 6,
+    "supported_assignment_submission_files": 0,
+    "areas": [
+      "assignfeedback_editpdf/stamps",
+      "mod_resource/content",
+      "user/draft"
+    ],
+    "decision": "Need area/context/permission mapping or explicitly accepted lossless archive scope; never relabel as assignment submissions."
+  },
+  "resources": {
+    "cpu": 8,
+    "memory_bytes": 8222576640,
+    "new_50vu_load_run": false,
+    "reason": "Same host; prior6CPU generator failed50VU capacity. No independent calibrated generator available."
+  },
+  "full_acceptance": false
+}

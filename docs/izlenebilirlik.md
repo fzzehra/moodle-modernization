@@ -173,6 +173,17 @@ Bu ek yalnız Aslı Ceren'in dört okuma senaryosundaki performans ölçümlerin
 
 Son tarayıcı doğrulamasında üretici %400 CPU kotasına dayandı (örnek tepe %409,55–418,00). K8 aşımı gözlemdir; bağımsız sunucu kapasite kabulü açık, dört browser hedefi ayrı/kalibre üreticiyle tekrar gerektirir.
 
+## WBS-4 ASG/GRD/FILE adaptörü — Aslı Ceren (06.12.2026)
+
+| Kapsam | Kanıtlanan | Kabul sınırı |
+| --- | --- | --- |
+| ASG-FR-01/02, BR-01/02 | Ödev/teslim/kural, ID/bölüm, UTC ve benzersiz kaynak olayı | Grup, deneme, new/boş ve rich text kararları açık |
+| GRD-FR-01–04 / BR-01 | Null/0/5 basamak, görünürlük/ham/final, sentinel ve flag timestamp engeli | D07/D08/D09 kapanmadı; ürün davranışı değişmedi |
+| FILE-BR-01/02/03/06 | SHA-1/size→SHA-256, metadata/dedup, gerçek store/ClamAV/EICAR | Dış referans/nested/kapsam dışı alanlar açık |
+| WBS-4 / WBS-7 |55 entegrasyon +8 runner birim; tekrar0 insert; iki gerçek process-kill/resume | Tam CLI/upstream import ve genel kabul açık; #105 Draft |
+
+[Gerçek sonuçlar](../ortam/testler/asg-grd/aktarim-gercek/evidence/test-results.json) · [Protokol ve açık engeller](../ortam/testler/asg-grd/aktarim-gercek/README.md). Aktif YZ/insan eforu ölçülmedi.
+
 
 ## WBS-6 main takip ve K10 profili — Aslı Ceren (06.12.2026)
 
@@ -187,6 +198,10 @@ Hedefli5 VU browser6 CPU tekrarı:40/40 kapasite,929/929 ham kontrol,0hedef hata
 
 [Güncel gerçek sonuç ve efor kaydı](asli-ceren-gorev-denetimi.md). Seray gerçek AUTH/CRS62 IDeşlemesi doğrulandı;78 entegrasyon+8 birim,gerçekCLI/19 fixture tamamlandı. Gerçek tam Moodle499 tablo aynı kaldı fakat ASG exit1/9 tabloda0 satır;D03/D04/D09/ilgiliD13 nedeniyle #105 Draft. Bağımsız kendi Sonar S8949/S3903 düzeltmeleri9gerçekHTTP/FILE testiyle doğrulandı. Yeterli50 VU üreticisi bulunmadığından geçersiz yük tekrarı yok;sonK10başarısızlıkları korunur. Kullanıcı ek insan onayı beklenmemesini yetkilendirdi; veri kaybı/kapsam kararı bununla uydurulmadı. Codex GPT-6 tabanlı,kesin alt sürüm görünür değil;aktifYZ/insan eforu ölçülmedi. Diğer ekip görevleri üstlenilmedi.
 
+## 06.12.2026 — Kayıpsız aktarım uyumluluk tekrarı (Aslı Ceren)
+
+[Kaynak hashleri ve gerçek sonuçlar](../ortam/testler/asg-grd/aktarim-gercek/COMPATIBLE-RETRY.md). ASG/GRD/FILE 92 entegrasyon+8 birim geçti; D04 literal10metin ve mevcut sırayla aynı7not kalemi çözüldü. Gerçek tam kaynak üç denemede aktif bildirim alanında güvenle engellendi;499kaynak tablo değişmedi,9hedef tablo0satır. D03/D09/D13 ekip kapsam/temsil kararları açık; #105 Draft. Yeni ürün/şema/API yok, eski kanıtlar korundu. 50VU için yeterli üretici yok; K10 başarısızlıkları korunur. Codex GPT-6 tabanlı,kesin alt sürüm görünür değil;aktifYZ/insan eforu ölçülmedi.
+
 ## 06.12.2026 — Güncel engel düzeltmesi (Aslı Ceren)
 
 [Son gerçek durum](asli-ceren-kalan-engeller.md). Önceki10format1metin gerçek HTML içeriği değildi;D04 literal metin ve mevcut sırayla aynı7not kalemi için kayıpsız uyumluluk çözüldü. #105 ec204a8:92entegrasyon+8birim geçti,gerçek tam kaynak dry/ilk/tekrar aktifbildirim nedeniyle exit1,499kaynak tablo aynı,9hedef tablo0satır. D03/D09/D13 zorunlu temsil/kapsam kararları açık; #105 Draft.50VU üreticisi yetersiz,K10 başarısızlıkları korunur. Codex GPT-6 tabanlı,kesin alt sürüm görünür değil;aktifYZ/insan eforu ölçülmedi. Bu belge yeni aktarım/performans kabulü değildir.
@@ -198,3 +213,7 @@ Hedefli5 VU browser6 CPU tekrarı:40/40 kapasite,929/929 ham kontrol,0hedef hata
 ## 07.12.2026 — WBS-4 §5.1–5.6 kanıta dayalı tamamlandı
 
 [Uygulama/test/karar/kabul ayrımı](WBS-4-yeni-islevler-aktarim.md#5-veri-aktarımı-2-aslı-ceren). Main d734aee tabanında #1058844d56 sabit kod/kanıt bağlantılarıyla altı boş başlık dolduruldu. Tarihsel92entegrasyon+8birim ve ec204a8 gerçek tam kaynak exit1/499tablo aynı/9hedef tablo0satır ayrı gösterildi; yeni aktarım testi yapılmadı. Kullanıcının ilettiği Zehra/Sinem ekip içi yazılı mesajlarıyla D03/D09/D13 kayıpsız arşivleme yaklaşımı onaylı, uygulama bekliyor olarak kaydedildi. Arşiv konumu/biçimi, D03:4, D13:6dosya+MoodleSHA1 içerik kontrolü, D09:4etkin ayarlı ödev ve henüz üretilmeyen nihai arşiv toplamı ayrıldı. GitHub onayı veya arşivlendi iddiası uydurulmadı; #105 Draft değişmedi. Codex GPT-6 tabanlı, kesin alt sürüm görünür değil; insan/aktifYZeforu Ölçülmedi. Bağlantı/bölüm sınırı/kanıt tutarlılığı kontrolleri yapılır; test/CI süresi efor değildir.
+
+## 08.12.2026 — Onaylı arşiv ve kalan kendi görevlerinin son denetimi
+
+[Nihai gerçek durum](WBS-4-yeni-islevler-aktarim.md#5-veri-aktarımı-2-aslı-ceren). Uygulama `dd2f380e3aae37f7212b9380ae76913c9d8399c4`:  D03 new 4, D09 ödev bildirim 4(toplammetadata/config 199), D13 dosya 6+dizin metadata 3/benzersiz blob 5 kayıpsız özel arşivlendi; SHA1/SHA256/size/metadata/izin/manifestmutabakatı geçti. Canlı 58 ürün satırı(4 ödev, 10 teslim, 5 kural, 5 ödev notu, 3 kategori, 7 kalem, 24 öğrenci notu); 71=58+4+9.7 gerçek puan aralığı aynı, Sinem#149 backfill başarılı asg sonrası, mevcutları değiştirmedi/mükerrer 0. Gerçek 4 CLIkoşu exit 0, iki ayrıhedefte gerçek ClamAV ileprocesskill 137 sonrası devam/tekraraynı, kaynak 499 tabloeski/yeniaynı. Geniş 159+20 ve son 13+20 ayrı kaynak hashleriyledir, toplanmaz. İlk gerçek dry engelleri kapalı comments ve numeric 0 penalty idi; gerekçeli düzeltme/testsonrasıgeçti, eski başarısızkanıtlar silinmedi. Yeniözel arşiv/DB/ham log/.env/oturumGitdışı; yalnızsafeözet/hash/protokol. Mevcut WBS3/5/arayüz ve önceki teslimler tekrarlanmadı; K17/COCOMO değişmedi, #142 kabulgelmediöneri, K8 browser 50 VU üretici yetersiz/K10 DBRAMbaşarısızlığıkorundu. Diğer ekipkod/belgebölümlerikorundu. CodexGPT-6 tabanlı, kesin alt sürüm görünür değil; insan/aktif YZeforu Ölçülmedi. İzolesnapshot+onaylı arşivkabulüdür, üretim cutoverdeğildir. CI/normalmergePR105 üzerindenizlenir.

@@ -219,3 +219,9 @@ Doğrulanabilir insan katkıları: commit ve PR'lar ekip üyelerince açıldı v
 [n-trash]: ../../src/Moodle.Infrastructure/Files/FileTrashService.cs
 [n-coursepolicy]: ../../src/Moodle.Infrastructure/Files/CourseFilePolicy.cs
 [t-store]: ../../tests/Moodle.UnitTests/LocalDiskFileStoreTests.cs
+
+## 08.12.2026 — Onaylı WBS-4 kayıpsız arşiv (Aslı Ceren)
+
+D13: yeni sistemde karşılığı olmayan stamps/resource/draft 6 dosya ve 3 dizin metadata arşivlendi. Özgünmetadata+MoodleSHA1 ve içerik korundu; 6 dosyaSHA1/SHA256/size, 5 benzersiz blob mutabakatı geçti. Bunlar canlı teslim alanına çevrilmedi; gerçek ASGsubmission_files 0 ve canlı file_entry/blob 0 doğru sonuçtur. Arşiv özel Linux operatör 0700/0600 erişimlidir, uygulamadan erişim verilmez. #142 T-FILE-02/12 tasarım farkı önerilerinin ekip kabulü doğrulanmadı; önceki öneri/WBS-5 Fark sonuçları değişmedi.
+
+[Gerçek sayı/konum/biçim/erişim ve kesinti kanıtları](../../ortam/testler/asg-grd/aktarim-gercek/APPROVED-ARCHIVE.md). Ana arşiv `coverage/wbs4-approved-archive-accepted-private/archive/1c5d10f3def77f498590208703ef32d7bb7feeb7eb11a41bd9a6a73bd85140b4`; format `ceren-asg-archive-v1`, UTF-8 JSON+SHA256 blobs, 11 dosya/171.614 byte. Zehra/Sinem yazılı ekip kararı kullanıcı tarafından iletildi; GitHub review uydurulmadı. Gerçekdry/ilk/tekrar/backfill-tekrar exit 0; iki gerçek süreç öldürme exit 137 sonrası aynı hedef/arşiv ile devam başarılı; 499 kaynak tablo aynı. Önceki “arşiv uygulanmadı” kayıtları tarihseldir. Bu izole kaynak kabulüdür, kurum üretim cutover veya arşivlenen davranışların ürün desteği değildir. Aktif YZ/insan eforu Ölçülmedi.

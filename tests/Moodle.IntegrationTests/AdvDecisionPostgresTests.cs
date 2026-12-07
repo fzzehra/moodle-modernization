@@ -197,7 +197,13 @@ public sealed class AdvDecisionPostgresTests(CrsPostgresFixture fixture) : IClas
         await using (var s = Open(manager, [manager]))
         {
             Assert.Equal(othersRequest, Assert.Single(await s.Service.ListPendingAsync(other)).Id);
-            Assert.Empty(await s.Service.ListPendingAsync()); // yöneticinin kendi atanmış öğrencisi yok
+            // Site yöneticisi parametresiz listede bütün danışman onayı bekleyen talepleri görür; karara bağlanmış ve
+            // yarım kalmış otomatik onay talepleri yine görünmez.
+            var all = (await s.Service.ListPendingAsync()).Select(r => r.Id).ToList();
+            Assert.Contains(visible, all);
+            Assert.Contains(othersRequest, all);
+            Assert.All(await s.Service.ListPendingAsync(), r =>
+                Assert.True(r.Status == EnrolmentRequestStatus.Pending && r.RequiresAdvisorApproval));
         }
         await using (var s = Open(NextUser()))
             Assert.Empty(await s.Service.ListPendingAsync());

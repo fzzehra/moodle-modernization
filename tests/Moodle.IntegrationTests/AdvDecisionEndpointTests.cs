@@ -88,6 +88,47 @@ public sealed class AdvDecisionEndpointTests(CrsApiFixture fixture) : IClassFixt
         Assert.Empty(JsonDocument.Parse(await client.GetStringAsync("/api/v1/enrollment-requests?status=pending")).RootElement.EnumerateArray());
     }
 
+    private static async Task<List<int>> PendingIdsAsync(HttpClient client)
+    {
+        var response = await client.GetAsync("/api/v1/enrollment-requests?status=pending");
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        return json.RootElement.EnumerateArray().Select(r => r.GetProperty("id").GetInt32()).ToList();
+    }
+
+    [Fact]
+    public async Task ADV_NFR_01_pending_list_hides_requests_of_another_advisors_students()
+    {
+        int advisorA = NextUser(), advisorB = NextUser();
+        var (_, requestA, _) = await SeedAsync(advisorA);
+        var (_, requestB, _) = await SeedAsync(advisorB);
+
+        using (var a = Client(advisorA))
+        {
+            var ids = await PendingIdsAsync(a);
+            Assert.Contains(requestA, ids);
+            Assert.DoesNotContain(requestB, ids);
+        }
+        using (var b = Client(advisorB))
+        {
+            var ids = await PendingIdsAsync(b);
+            Assert.Contains(requestB, ids);
+            Assert.DoesNotContain(requestA, ids);
+        }
+        using (var stranger = Client(NextUser()))
+        {
+            var ids = await PendingIdsAsync(stranger);
+            Assert.DoesNotContain(requestA, ids);
+            Assert.DoesNotContain(requestB, ids);
+        }
+        using (var manager = Client(NextUser(), manager: true))
+        {
+            var ids = await PendingIdsAsync(manager);
+            Assert.Contains(requestA, ids);
+            Assert.Contains(requestB, ids);
+        }
+    }
+
     [Fact]
     public async Task ADV_FR_05_reject_over_http_requires_reason_and_records_it()
     {

@@ -6,10 +6,13 @@
 @inject AdvApiClient Api
 
 @* ADV-FR-04, ADV-FR-05, ADV-NFR-01 (ADV 2): danışmanın bekleyen kayıt talepleri ve onay/ret ekranı.
-   Liste yalnızca oturumdaki danışmanın atanmış öğrencilerinin taleplerini içerir; yetki sunucuda denetlenir.
+   Liste oturumdaki danışmanın etkin danışmanı olduğu öğrencilerin taleplerini içerir; site yöneticisi tümünü görür.
+   Yetki sunucuda denetlenir. Düzen app.css'teki crs-* sınıflarını izler; adv.css yalnız gerekçe alanını biçimler.
    Ret gerekçesi zorunludur; onayda not isteğe bağlıdır. 409 durumlarında talep beklemede kalır. *@
 <PageTitle>Danışman onayları · Moodle</PageTitle>
-<div class="crs-heading"><div><h1>Danışman onayları</h1><p>Danışmanı olduğunuz öğrencilerin onay bekleyen kayıt talepleri.</p></div></div>
+<HeadContent><link rel="stylesheet" href="_content/Moodle.Web/adv.css" /></HeadContent>
+<div class="crs-heading"><div><h1>Danışman onayları</h1><p>Danışmanı olduğunuz öğrencilerin onay bekleyen kayıt talepleri. Site yöneticileri tüm bekleyen talepleri görür.</p></div></div>
+<noscript><p>Danışman onayları için JavaScript'i etkinleştirin.</p></noscript>
 
 @if (_loading)
 {
@@ -34,9 +37,10 @@
 }
 else if (_requests is not null)
 {
-    <div class="crs-table-wrap"><table class="adv-table">
-        <caption>Bekleyen talepler</caption>
-        <thead><tr><th scope="col">Ders</th><th scope="col">Öğrenci</th><th scope="col">Talep zamanı</th><th scope="col">Karar</th></tr></thead>
+    <p class="crs-muted">Öğrenci adları kimlik sistemi tamamlandığında gösterilebilecek. Şimdilik kullanıcı kimlikleri listelenir.</p>
+    <div class="crs-table-wrap"><table>
+        <caption>Onay bekleyen @_requests.Count talep</caption>
+        <thead><tr><th scope="col">Ders</th><th scope="col">Öğrenci</th><th scope="col">Durum</th><th scope="col">Talep zamanı</th><th scope="col">Karar</th></tr></thead>
         <tbody>
             @foreach (var request in _requests)
             {
@@ -44,14 +48,15 @@ else if (_requests is not null)
                 <tr @key="request.Id" data-request-id="@request.Id">
                     <th scope="row">@(request.CourseName ?? $"Ders #{request.CourseId}")<span class="crs-secondary">Ders #@request.CourseId</span></th>
                     <td>Öğrenci #@request.StudentUserId</td>
+                    <td>Onay bekliyor</td>
                     <td>@request.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
-                    <td>
+                    <td class="adv-decision">
                         <label for="@reasonId">Gerekçe (ret için zorunlu)</label>
                         <textarea id="@reasonId" maxlength="@ReasonMaxLength" rows="2" disabled="@_busy"
                                   value="@Reason(request.Id)" @oninput="e => _reasons[request.Id] = e.Value?.ToString()"></textarea>
                         <div class="crs-actions">
-                            <button type="button" disabled="@_busy" @onclick="() => DecideAsync(request, approve: true)">Onayla</button>
-                            <button type="button" disabled="@(_busy || string.IsNullOrWhiteSpace(Reason(request.Id)))"
+                            <button type="button" class="crs-primary" disabled="@_busy" @onclick="() => DecideAsync(request, approve: true)">Onayla</button>
+                            <button type="button" class="crs-danger" disabled="@(_busy || string.IsNullOrWhiteSpace(Reason(request.Id)))"
                                     @onclick="() => DecideAsync(request, approve: false)">Reddet</button>
                         </div>
                     </td>

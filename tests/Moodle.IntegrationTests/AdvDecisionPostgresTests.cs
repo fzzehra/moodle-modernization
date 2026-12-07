@@ -7,6 +7,7 @@ using Moodle.Domain.Advising;
 using Moodle.Domain.Courses;
 using Moodle.Infrastructure.Advising;
 using Moodle.Infrastructure.Courses;
+using Npgsql;
 
 namespace Moodle.IntegrationTests;
 
@@ -53,13 +54,34 @@ public sealed class AdvDecisionPostgresTests(CrsPostgresFixture fixture) : IClas
         public async ValueTask DisposeAsync() { await Adv.DisposeAsync(); await Crs.DisposeAsync(); }
     }
 
-    private Scope Open(int? user, int[]? managers = null, Func<ICourseEnrolmentCommand, ICourseEnrolmentCommand>? wrap = null)
+    /// <summary>Gerçek atama sorgusuna yönlendirir, çağrıları sayar (ADV-NFR-01 liste sorgu sayısı).</summary>
+    private sealed class CountingAdvisors(IAdvisorAssignmentQuery inner) : IAdvisorAssignmentQuery
+    {
+        public int FindCalls;
+        public int AdviseeCalls;
+
+        public Task<int?> FindActiveAdvisorIdAsync(int studentId, CancellationToken ct = default)
+        {
+            Interlocked.Increment(ref FindCalls);
+            return inner.FindActiveAdvisorIdAsync(studentId, ct);
+        }
+
+        public Task<IReadOnlyList<int>> GetAdviseeIdsAsync(int advisorId, CancellationToken ct = default)
+        {
+            Interlocked.Increment(ref AdviseeCalls);
+            return inner.GetAdviseeIdsAsync(advisorId, ct);
+        }
+    }
+
+    private Scope Open(int? user, int[]? managers = null, Func<ICourseEnrolmentCommand, ICourseEnrolmentCommand>? wrap = null,
+        Func<IAdvisorAssignmentQuery, IAdvisorAssignmentQuery>? wrapAdvisors = null)
     {
         var adv = fixture.CreateAdvContext();
         var crs = fixture.CreateContext();
         ICourseEnrolmentCommand command = new CrsCourseEnrolmentCommand(crs);
+        IAdvisorAssignmentQuery advisors = new AdvAdvisorAssignmentQuery(adv);
         var service = new AdvAdvisorDecisionService(new TestUser(user), new TestPolicy(managers ?? []), adv, crs,
-            new AdvAdvisorAssignmentQuery(adv), new AdvPrerequisiteQuery(adv, crs), new AdvStudentCapacityGate(adv, crs),
+            wrapAdvisors is null ? advisors : wrapAdvisors(advisors), new AdvPrerequisiteQuery(adv, crs), new AdvStudentCapacityGate(adv, crs),
             wrap is null ? command : wrap(command), TimeProvider.System);
         return new Scope { Adv = adv, Crs = crs, Service = service };
     }
@@ -483,5 +505,180 @@ public sealed class AdvDecisionPostgresTests(CrsPostgresFixture fixture) : IClas
         Assert.Equal((409, "version_conflict"), (error.StatusCode, error.Code));
         Assert.Equal(winner.Status, (await ReadAsync(id)).Status);
         Assert.Equal(winner.Status == EnrolmentRequestStatus.Approved ? 1 : 0, await StudentCountAsync(course));
+    }
+    // ------------------------------------------------------------- ADV-NFR-01: liste sorgu sayısı (altıncı sözleşme)
+
+    [Fact]
+    public async Task ADV_NFR_01_pending_list_reads_advisees_once_without_per_student_queries()
+    {
+        int advisor = NextUser(), other = NextUser();
+        var course = await CourseAsync();
+        var students = Enumerable.Range(0, 4).Select(_ => NextUser()).ToArray();
+        var expected = new List<int>();
+        foreach (var student in students)
+        {
+            await AssignAsync(advisor, student);
+            expected.Add(await RequestAsync(course, student));
+        }
+        var foreign = NextUser();
+        await AssignAsync(other, foreign);
+        await RequestAsync(course, foreign);
+
+        CountingAdvisors? counter = null;
+        await using var s = Open(advisor, wrapAdvisors: inner => counter = new CountingAdvisors(inner));
+        var listed = (await s.Service.ListPendingAsync()).Select(r => r.Id).ToList();
+
+        Assert.Equal(expected, listed);
+        Assert.Equal((1, 0), (counter!.AdviseeCalls, counter.FindCalls));
+    }
+
+    // ------------------------------------------------------------- U-8: silinmiş ders (ADV-FR-04, 05)
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task ADV_FR_04_approve_waits_for_course_deletion_and_returns_409_when_it_commits(bool commit)
+    {
+        using var timeout = new CancellationTokenSource(NoDeadlock * 2);
+        var ct = timeout.Token;
+        int advisor = NextUser(), student = NextUser(), course = await CourseAsync(max: 5);
+        await AssignAsync(advisor, student);
+        var id = await RequestAsync(course, student);
+        await using var deletion = await DeletionHold.StartAsync(fixture, course, ct);
+
+        await using var s = Open(advisor);
+        var approve = s.Service.DecideAsync(id, Approve(), ct);
+        await WaitForLifecycleWaiterAsync(course, ct);
+        Assert.False(approve.IsCompleted);
+
+        await deletion.FinishAsync(commit, ct);
+        if (commit)
+        {
+            await Fails(() => approve.WaitAsync(ct), 409, AdvAdvisorDecisionService.CourseDeleted);
+            await AssertStillPendingAsync(id);
+            Assert.Null(await EnrolmentAsync(course, student));
+        }
+        else
+        {
+            Assert.Equal(EnrolmentRequestStatus.Approved, (await approve.WaitAsync(ct)).Status);
+            Assert.NotNull(await EnrolmentAsync(course, student));
+        }
+    }
+
+    [Fact]
+    public async Task ADV_FR_05_reject_waits_for_course_deletion_and_keeps_the_request_pending()
+    {
+        using var timeout = new CancellationTokenSource(NoDeadlock * 2);
+        var ct = timeout.Token;
+        int advisor = NextUser(), student = NextUser(), course = await CourseAsync();
+        await AssignAsync(advisor, student);
+        var id = await RequestAsync(course, student);
+        await using var deletion = await DeletionHold.StartAsync(fixture, course, ct);
+
+        await using var s = Open(advisor);
+        var reject = s.Service.DecideAsync(id, Reject("uygun değil"), ct);
+        await WaitForLifecycleWaiterAsync(course, ct);
+        Assert.False(reject.IsCompleted);
+
+        await deletion.FinishAsync(commit: true, ct);
+        await Fails(() => reject.WaitAsync(ct), 409, AdvAdvisorDecisionService.CourseDeleted);
+        await AssertStillPendingAsync(id);
+        Assert.Null((await ReadAsync(id)).Reason);
+    }
+
+    [Theory]
+    [InlineData(AdvisorDecision.Approve)]
+    [InlineData(AdvisorDecision.Reject)]
+    public async Task ADV_FR_04_decision_on_a_course_with_a_pending_deletion_job_returns_409(AdvisorDecision kind)
+    {
+        int advisor = NextUser(), student = NextUser(), course = await CourseAsync();
+        await AssignAsync(advisor, student);
+        var id = await RequestAsync(course, student);
+        await using (var db = fixture.CreateContext())
+            await db.Database.ExecuteSqlAsync($"""
+                INSERT INTO crs_course_deletion_jobs ("Id", "CourseId", "State") VALUES ({Guid.NewGuid()}, {course}, 1)
+                """);
+
+        await using var s = Open(advisor);
+        var decision = kind == AdvisorDecision.Approve ? Approve() : Reject("ders kapanıyor");
+        await Fails(() => s.Service.DecideAsync(id, decision), 409, AdvAdvisorDecisionService.CourseDeleted);
+        await AssertStillPendingAsync(id);
+        Assert.Null(await EnrolmentAsync(course, student));
+    }
+
+    /// <summary>
+    /// CRS silmesinin korunan bölümünü taklit eder (Sinem'in <c>AdvLifecycleWritePathsTests</c> yardımcısının kopyası):
+    /// K1 (ADV) ve yaşam döngüsü (CRS) alınır, ders satırı silinir, ADV oturumu sonlandırılır (K1 bırakılır), CRS
+    /// transaction'ı yaşam döngüsü kilidiyle açık kalır. Karar talep kilidini ve K1'i alır, yaşam döngüsünde bekler.
+    /// </summary>
+    private sealed class DeletionHold : IAsyncDisposable
+    {
+        private AdvDbContext _adv = null!;
+        private CrsDbContext _crs = null!;
+        private Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction _advTx = null!;
+        private Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction _crsTx = null!;
+        private bool _finished;
+
+        public static async Task<DeletionHold> StartAsync(CrsPostgresFixture fixture, int courseId, CancellationToken ct)
+        {
+            var hold = new DeletionHold { _adv = fixture.CreateAdvContext(), _crs = fixture.CreateContext() };
+            hold._advTx = await hold._adv.Database.BeginTransactionAsync(ct);
+            hold._crsTx = await hold._crs.Database.BeginTransactionAsync(ct);
+            await AdvCourseLifecycleLock.AcquireForDeletionAsync(hold._adv, hold._crs, courseId, ct);
+            await hold._crs.Database.ExecuteSqlAsync($"""DELETE FROM crs_courses WHERE "Id" = {courseId}""", ct);
+            var pid = await hold._adv.Database.SqlQuery<int>($"""SELECT pg_backend_pid() AS "Value" """).SingleAsync(ct);
+            await using var admin = await OpenAdminAsync(fixture, ct);
+            await using var terminate = new NpgsqlCommand("SELECT pg_terminate_backend($1, 5000)", admin);
+            terminate.Parameters.AddWithValue(pid);
+            Assert.True(Assert.IsType<bool>(await terminate.ExecuteScalarAsync(ct)));
+            return hold;
+        }
+
+        public async Task FinishAsync(bool commit, CancellationToken ct)
+        {
+            _finished = true;
+            if (commit) await _crsTx.CommitAsync(ct);
+            else await _crsTx.RollbackAsync(ct);
+        }
+
+        public async ValueTask DisposeAsync()
+        {
+            if (!_finished) await _crsTx.RollbackAsync();
+            await _crsTx.DisposeAsync();
+            await _crs.DisposeAsync();
+            try
+            {
+                await _advTx.DisposeAsync();
+                await _adv.DisposeAsync();
+            }
+            catch (Exception)
+            {
+                // ADV oturumu bilerek sonlandırıldı.
+            }
+        }
+    }
+
+    private static async Task<NpgsqlConnection> OpenAdminAsync(CrsPostgresFixture fixture, CancellationToken ct)
+    {
+        await using var db = fixture.CreateContext();
+        var connection = new NpgsqlConnection(db.Database.GetConnectionString());
+        await connection.OpenAsync(ct);
+        return connection;
+    }
+
+    /// <summary>Bir oturum dersin yaşam döngüsü kilidini bekleyene kadar döner (iki tamsayılı anahtar: objsubid = 2).</summary>
+    private async Task WaitForLifecycleWaiterAsync(int courseId, CancellationToken ct)
+    {
+        await using var admin = await OpenAdminAsync(fixture, ct);
+        await using var query = new NpgsqlCommand("""
+            SELECT EXISTS (
+                SELECT 1 FROM pg_locks WHERE locktype = 'advisory' AND NOT granted
+                    AND classid::bigint = $1 AND objid::bigint = $2 AND objsubid = 2
+            )
+            """, admin);
+        query.Parameters.AddWithValue((long)AdvCourseLifecycleLock.Namespace);
+        query.Parameters.AddWithValue((long)courseId);
+        while (!(bool)(await query.ExecuteScalarAsync(ct))!)
+            await Task.Delay(TimeSpan.FromMilliseconds(25), ct);
     }
 }

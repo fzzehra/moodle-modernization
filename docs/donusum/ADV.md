@@ -5,7 +5,7 @@
 
 Kaydın dayandığı belgeler: [WBS-1 §4.3](../WBS-1-analiz.md) (ADV analizi, ADV-BUG-01–04, T-ADV-E01–E04), [WBS-2 §3.3](../WBS-2-tasarim.md) (tasarım), [ADV ortak sözleşmeleri][contracts] (K1–K7, arayüzler), [WBS-4 §1](../WBS-4-yeni-islevler-aktarim.md) (ADV 1 geliştirme ve YZ kayıtları), [WBS-5 §7](../WBS-5-karsilastirmali-test.md) (ADV kabul testleri) ve [izlenebilirlik][trace]. Moodle tablo adları kurulum öneki olmadan yazılmıştır. Moodle satır numaraları WSL'deki Moodle kaynak ağacında `cfe123f2` revizyonunda (`git rev-parse HEAD` ile) doğrulandı.
 
-Bu kayıt ADV 1'i (ön şart, kontenjan, kayıt talebi, ders tamamlama; Sinem) belgeler. ADV 2 (danışman onay akışı; Fatma Zehra) bölümü sorumlusu tarafından doldurulacaktır (bkz. [ADV 2](#adv-2-danışman-onay-akışı)).
+Bu kayıt ADV 1'i (ön şart, kontenjan, kayıt talebi, ders tamamlama; Sinem) ve ADV 2'yi (danışman onay akışı; Fatma Zehra, bkz. [ADV 2](#adv-2-danışman-onay-akışı)) belgeler.
 
 ## Dönüşümün kapsamı
 
@@ -237,7 +237,44 @@ Moodle'da aynı senaryo koşulmadı; **WBS-5 kapsam dışı** (GRD ve ASG temizl
 
 ## ADV 2: Danışman onay akışı
 
-> Bu bölüm Fatma Zehra tarafından doldurulacaktır (ADV-FR-04, ADV-FR-05, ADV-NFR-01; `IAdvisorDecisionService`, onay sayfası; #135, #137).
+ADV-FR-04, ADV-FR-05, ADV-NFR-01; `IAdvisorDecisionService`, onay sayfası. Sorumlu: Fatma Zehra. Kod: #135 (görev 12), #137 (görev 13, sayfa düzeni ve liste güvenliği), görev 15 (`fatma/adv2-tamamlama`: U-8 silinmiş ders kontrolü, altıncı sözleşmeyle liste).
+
+### Eskide
+
+Moodle'da danışman onayı yoktur. `enrol_user()` kaydı doğrudan oluşturur; kayıt satırı (`user_enrolments`) onay/ret durumu, gerekçe ya da onaylayan kişi taşımaz (ADV-BUG-02). "Danışman" rolü veya yeteneği de tanımlı değildir (ADV-BUG-03). Onay süreci sistem dışında (e-posta vb.) yürür. Kaynak satırları ve tablo tanımı [WBS-1 §4.3](../WBS-1-analiz.md) ADV-BUG-02/03 satırlarındadır; bu kayıt için yeniden doğrulanmadı. Moodle'da karşılaştırılacak bir davranış olmadığından bölüm Y sınıfıdır.
+
+### Yolu
+
+- **YZ bağlamı:** [ADV ortak sözleşmeleri][contracts] §5.6 (`IAdvisorDecisionService`) ve §6 (kilit sırası), Sinem'in ADV 1 servisleri (`AdvStudentCapacityGate`, `CrsCourseEnrolmentCommand`), İrem'in `CapabilityRules` (`adv.request.decide`, #123), mevcut CRS deseni (servis Infrastructure'da, uç Api'de, sayfa Web'de `*ApiClient` → `*BrowserHttpHandler` → `adv-api.js`). Kod Claude Code ile üretildi; her görevde plan uygulanmadan önce reviewer ajanına onaylatıldı.
+- **Kararlar:**
+  - Karar yetkisini ADV verir: öğrencinin etkin danışmanı (ADV ataması, K4) ya da site bağlamında `adv.request.decide` (yalnız site yöneticisi). CRS `course.role.assign`'ı tekrar sormaz (ekip kararı "Onayda yetki").
+  - Kilit sırası bütün kararlarda: talep satırı `FOR UPDATE` → K1 kontenjan kilidi → U-8 ders yaşam döngüsü kilidi (ikisi `IStudentCapacityGate` içinde) → CRS ders kilidi (komutun içinde). Bütün iş tek ADV transaction'ındadır; 404/409/422'de geri alınır, talep `Pending` kalır.
+  - Onayda kontenjan ve zorunlu ön şart (K7) kilit altında yeniden değerlendirilir; dolu derste `409 adv_course_full`, ön şart artık sağlanmıyorsa `409 adv_prerequisite_no_longer_met`.
+  - Danışman onayı istemeyen `Pending` talep yarım kalmış otomatik onaydır; danışman ona karar veremez (`409`). Aksi durumda ADV 1'in K1 → talep sırasıyla deadlock olurdu (görev 12 reviewer bulgusu).
+  - **Silinmiş ders (görev 15, ekip kararı):** yaşam döngüsü kilidi alındıktan sonra, onay ve ret dallanmasından önce ders CRS'den yeniden okunur (`AdvCourseLifecycleLock.IsCourseAvailableAsync`). Süren silme kilitte beklenir; silme commit edildiyse `409 adv_course_deleted` döner, talep değişmez ve ADV temizliği onu sonra `CourseDeleted` yapar. Önceden ret dalı dersi okumuyordu ve silinmiş dersin talebini `Rejected` yapabiliyordu. Sözleşme §6 bu durum için 404 öneriyordu; ekip kararı 409'dur (öteki ADV yazım yolları 404 verir).
+  - **Liste (görev 13 ve 15):** danışman yalnız etkin danışmanı olduğu öğrencilerin danışman onayı bekleyen taleplerini görür; site yöneticisi parametresiz istekte hepsini görür. Görünürlük karar ucundakiyle aynı sözleşmeden (`IAdvisorAssignmentQuery`) gelir. Görev 13'te öğrenci başına bir sorgu (N+1) bilinçli bırakılmıştı; görev 15'te altıncı ortak sözleşme (`GetAdviseeIdsAsync`, #139) ile öğrenci sayısından bağımsız iki gidiş-dönüşe indi.
+- **İnsan düzeltmeleri ve kararları:** ortak dosyalara (`DependencyInjection.cs`, `Program.cs`, `NavMenu.razor`) ve Sinem'in `AdvSkeletonTests.cs` dosyasına dokunma kullanıcı onayıyla yapıldı; 409 kararı ve kilit sırası Sinem'le birlikte alındı. YZ çıktısında elle kod düzeltmesi yapılmadı.
+
+### Yenide
+
+- **Servis:** `AdvAdvisorDecisionService` ([kaynak](../../src/Moodle.Infrastructure/Advising/AdvAdvisorDecisionService.cs)): `ListPendingAsync(advisorUserId?)`, `DecideAsync(requestId, {decision, reason, version})`. Kimlik `ICurrentUser`'dan, zaman `TimeProvider`'dan.
+- **Karar kaydı (ADV-FR-05):** `adv_enrolment_requests` satırında `Status` (`Approved`/`Rejected`), `DecidedByUserId`, `DecidedAt` (µs hassasiyeti), `Reason`; ret gerekçesi zorunlu (`422 adv_reason_required`), 1000 karakter üstü `422 adv_reason_too_long`; `Version` eşzamanlılık belirteci (`409 version_conflict`). Onayda CRS kaydının `EnrolledBy` alanı karar verendir. Yeni tablo veya migration yok.
+- **Uçlar** ([kaynak](../../src/Moodle.Api/Advising/AdvDecisionEndpoints.cs)): `GET /api/v1/enrollment-requests?status=pending[&advisorUserId=]`, `POST /api/v1/enrollment-requests/{id}/decision`. Oturumsuz `401`, AUTH yer tutucusu `503 auth_not_ready`, başka danışman `403`.
+- **Sayfa:** `/advising/requests` ([kaynak](../../src/Moodle.Web/Pages/AdvisorRequests.razor)), `crs-*` tablo düzeni, Durum sütunu, gerekçe alanı (`wwwroot/adv.css`), istek zinciri `AdvApiClient` → `AdvBrowserHttpHandler` → `wwwroot/adv-api.js`.
+- **Hata kodları:** `adv_course_deleted` ve `adv_reason_too_long` servis sabitleridir; `AdvErrorCodes` (Sinem) değişmedi.
+- **Sahte ile fark:** Liste artık tamamen `IAdvisorAssignmentQuery`'den gelir. Önceki kod gerçek atama tablosuyla join yaptığı için geliştirme sahtesi (`FakeAdvisorAssignmentQuery`) açıkken liste boş dönebiliyordu; şimdi karar ucuyla tutarlıdır.
+
+### Kanıt
+
+| Konu | Test | Kanıt türü ve sonuç |
+| --- | --- | --- |
+| Liste: yalnız atanmış öğrenciler, site yöneticisi, 401/403/422 | `AdvDecisionPostgresTests.ADV_FR_04_advisor_lists_only_pending_approval_requests_of_assigned_students`, `AdvDecisionEndpointTests.ADV_NFR_01_pending_list_hides_requests_of_another_advisors_students` | **Yeni koşu (görev 15):** geçti, değişmeden. |
+| Liste sorgu sayısı (altıncı sözleşme) | `ADV_NFR_01_pending_list_reads_advisees_once_without_per_student_queries` (sayaçlı sarmalayıcı: `GetAdviseeIdsAsync` 1, `FindActiveAdvisorIdAsync` 0 çağrı) | **Yeni koşu (görev 15):** geçti. |
+| Onay sırasında ders silme yarışı | `ADV_FR_04_approve_waits_for_course_deletion_and_returns_409_when_it_commits` (commit: `409`, talep `Pending`/sürüm 1, CRS kaydı yok; rollback: `Approved`), `ADV_FR_05_reject_waits_for_course_deletion_and_keeps_the_request_pending`; karar yaşam döngüsü kilidinde beklerken `pg_locks` ile doğrulanır | **Yeni koşu (görev 15):** geçti. |
+| Bekleyen silme işi olan ders | `ADV_FR_04_decision_on_a_course_with_a_pending_deletion_job_returns_409` (onay ve ret) | **Yeni koşu (görev 15):** geçti. |
+| Karar, gerekçe, kontenjan, K7, kısmi başarısızlık, yetki | `AdvDecisionPostgresTests` (`ADV_FR_04_*`, `ADV_FR_05_*`, `ADV_NFR_01_*`), `AdvDecisionEndpointTests`, `AdvDecisionTests` (birim/bUnit), `tests/web/adv-api.test.mjs` | **Yeni koşu (görev 15 tam paket):** geçti. |
+
+Moodle'da karşılığı olmadığı için WBS-5 karşılaştırması yapılmadı; kabul ölçütleri (T-ADV-04, 05, 08) geliştirme testleriyle karşılanır. Bağımsız WBS-5 testi bekliyor.
 
 ## Kapsam sınırları ve açık değerlendirmeler
 

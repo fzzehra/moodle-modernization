@@ -127,6 +127,9 @@ namespace Moodle.Infrastructure.Advising.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<DateTimeOffset?>("CourseDeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<int>("CourseId")
                         .HasColumnType("integer");
 
@@ -158,6 +161,8 @@ namespace Moodle.Infrastructure.Advising.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CourseId", "Id");
+
                     b.HasIndex("CourseId", "StudentUserId")
                         .IsUnique()
                         .HasDatabaseName("IX_adv_enrolment_requests_pending")
@@ -167,7 +172,9 @@ namespace Moodle.Infrastructure.Advising.Migrations
 
                     b.ToTable("adv_enrolment_requests", null, t =>
                         {
-                            t.HasCheckConstraint("CK_adv_enrolment_requests_decided_at", "(\"Status\" = 1) = (\"DecidedAt\" IS NULL)");
+                            t.HasCheckConstraint("CK_adv_enrolment_requests_course_deleted", "(\"Status\" <> 5 OR (\"CourseDeletedAt\" IS NOT NULL AND \"Reason\" IS NULL)) AND (\"Status\" <> 1 OR \"CourseDeletedAt\" IS NULL)");
+
+                            t.HasCheckConstraint("CK_adv_enrolment_requests_decided_at", "(\"Status\" IN (1, 5)) = (\"DecidedAt\" IS NULL)");
 
                             t.HasCheckConstraint("CK_adv_enrolment_requests_decided_by", "(\"Status\" IN (2, 3)) = (\"DecidedByUserId\" IS NOT NULL)");
 
@@ -175,7 +182,7 @@ namespace Moodle.Infrastructure.Advising.Migrations
 
                             t.HasCheckConstraint("CK_adv_enrolment_requests_reject_reason", "\"Status\" <> 3 OR (\"Reason\" IS NOT NULL AND btrim(\"Reason\") <> '')");
 
-                            t.HasCheckConstraint("CK_adv_enrolment_requests_status", "\"Status\" IN (1, 2, 3, 4)");
+                            t.HasCheckConstraint("CK_adv_enrolment_requests_status", "\"Status\" IN (1, 2, 3, 4, 5)");
                         });
                 });
 
@@ -219,6 +226,19 @@ namespace Moodle.Infrastructure.Advising.Migrations
 
                             t.HasCheckConstraint("CK_adv_prerequisite_rules_not_self", "\"CourseId\" <> \"RequiredCourseId\"");
                         });
+                });
+
+            modelBuilder.Entity("Moodle.Infrastructure.Advising.AdvCourseDeletionReceipt", b =>
+                {
+                    b.Property<long>("EventId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("CourseId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("EventId");
+
+                    b.ToTable("adv_course_deletion_receipts", (string)null);
                 });
 #pragma warning restore 612, 618
         }

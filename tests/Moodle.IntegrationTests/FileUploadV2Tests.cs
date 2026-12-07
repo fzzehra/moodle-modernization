@@ -32,7 +32,8 @@ public sealed class V2Fixture : WebApplicationFactory<Program>,IAsyncLifetime
         await postgres.StartAsync();
         using(var scope=Services.CreateScope()) {
             foreach(var db in new DbContext[]{scope.ServiceProvider.GetRequiredService<AuthDbContext>(),scope.ServiceProvider.GetRequiredService<CrsDbContext>(),
-                scope.ServiceProvider.GetRequiredService<MoodleDbContext>(),scope.ServiceProvider.GetRequiredService<FilesDbContext>(),scope.ServiceProvider.GetRequiredService<GrdDbContext>()})
+                scope.ServiceProvider.GetRequiredService<MoodleDbContext>(),scope.ServiceProvider.GetRequiredService<FilesDbContext>(),scope.ServiceProvider.GetRequiredService<GrdDbContext>(),
+                scope.ServiceProvider.GetRequiredService<Moodle.Infrastructure.Advising.AdvDbContext>()})
                 await db.Database.MigrateAsync();
         }
         StudentId=(await AuthPostgresFixture.SeedUserAsync(this,"v2-student","test-pass")).Id;
@@ -52,6 +53,7 @@ public sealed class V2Fixture : WebApplicationFactory<Program>,IAsyncLifetime
         })).ConfigureTestServices(services=>{
             Replace<AuthDbContext>(services);Replace<CrsDbContext>(services);Replace<MoodleDbContext>(services);
             Replace<FilesDbContext>(services);Replace<GrdDbContext>(services);
+            services.UseAdvDatabase(postgres.GetConnectionString());
             services.RemoveAll<IFileStore>();services.AddSingleton<IFileStore>(new LocalDiskFileStore(new(root)));
             services.RemoveAll<IVirusScanner>();services.AddSingleton<IVirusScanner>(Scanner);
             services.AddHttpClient<Moodle.Web.Assignments.AsgClient>(c=>c.BaseAddress=new Uri("http://localhost"))

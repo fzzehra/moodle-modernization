@@ -11,7 +11,8 @@ using Moodle.Domain.Courses;
 namespace Moodle.Infrastructure.Courses;
 
 // gate/logger: K1/K3 (docs/ADV-Ortak-Sozlesmeler-v3.md §6). gate null ise (ADV'siz birim testleri) yalnızca CRS ders kilidi alınır.
-public sealed class CrsService(CrsDbContext db, IStudentCapacityGate? gate = null, ILogger<CrsService>? logger = null)
+public sealed class CrsService(CrsDbContext db, IStudentCapacityGate? gate = null, ILogger<CrsService>? logger = null,
+    ICourseDeletionGuard? deletionGuard = null)
     : ICourseDirectory, ICourseCatalogQuery, IEnrolmentQuery, IAssignmentLearnerQuery
 {
     private readonly CrsQueryCache cache = new();
@@ -264,11 +265,16 @@ public sealed class CrsService(CrsDbContext db, IStudentCapacityGate? gate = nul
         return course;
     }
 
-    public async Task DeleteCourseAsync(
-        int id, CancellationToken ct = default)
+    public Task DeleteCourseAsync(int id, CancellationToken ct = default) =>
+        WithDeletionGuardAsync(id, () => DeleteCourseUnderGuardAsync(id, ct), ct);
+
+    internal Task<T> WithDeletionGuardAsync<T>(int id, Func<Task<T>> operation, CancellationToken ct) =>
+        deletionGuard is null ? operation() : deletionGuard.RunAsync(id, operation, ct);
+
+    internal Task<bool> DeleteCourseUnderGuardAsync(int id, CancellationToken ct)
     {
         var operations = new CrsCourseOperationRegistry(db);
-        await operations.WithCourseLockAsync(id, async () =>
+        return operations.WithCourseLockAsync(id, async () =>
         {
             await operations.EnsureDeletionAllowedAsync(id, ct);
             var course = await db.Courses.FindAsync([id], ct)

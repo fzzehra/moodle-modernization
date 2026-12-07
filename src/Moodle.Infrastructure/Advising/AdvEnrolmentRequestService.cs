@@ -13,8 +13,9 @@ namespace Moodle.Infrastructure.Advising;
 /// YZ destekli (Claude Code): gerçek <see cref="IEnrolmentRequestService"/> (ADV 1; sözleşme §5.5, §6).
 /// Kimlik <see cref="ICurrentUser"/>'dan okunur. Sözleşmedeki kontrol sırasında 403 yoktur: oturumu olan her kullanıcı
 /// kendi adına talep verebilir. Bilinmeyen ya da gizli ders 404'tür. Danışman onayı ders bazlıdır, varsayılan false (K5).
-/// Otomatik onay: Pending satırı commit edilir; ardından K1 kapısı altında (ADV kilidi → bağlayıcı sınır) komut çağrılır
-/// ve talep aynı ADV transaction'ında güncellenir. Kilit sırası ADV → CRS korunur.
+/// Otomatik onay: Pending satırı commit edilir; ardından talep satırı FOR UPDATE ile kilitlenir, K1 kapısı (ADV kilidi →
+/// U-8 yaşam döngüsü → bağlayıcı sınır) altında komut çağrılır ve talep aynı ADV transaction'ında güncellenir. Sıra danışman
+/// kararıyla (ADV 2) aynıdır: talep → K1 → yaşam döngüsü → CRS. K1 tutulurken hiçbir talep satırı beklenmez.
 /// </summary>
 public sealed class AdvEnrolmentRequestService(
     ICurrentUser user,
@@ -66,23 +67,8 @@ public sealed class AdvEnrolmentRequestService(
         if (snapshot.IsFull)
             throw AppException.Conflict(AdvErrorCodes.CourseFull, "Dersin kontenjanı dolu.");
 
-        var requiresApproval = await RequiresApprovalAsync(courseId, ct);
-        var request = new EnrolmentRequest
-        {
-            CourseId = courseId, StudentUserId = userId, Status = EnrolmentRequestStatus.Pending,
-            RequiresAdvisorApproval = requiresApproval, CreatedAt = DateTimeOffset.UtcNow, Version = 1,
-        };
-        adv.EnrolmentRequests.Add(request);
-        try
-        {
-            await adv.SaveChangesAsync(ct);
-        }
-        catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: PostgresErrorCodes.UniqueViolation })
-        {
-            adv.Entry(request).State = EntityState.Detached;
-            throw AppException.Conflict(AdvErrorCodes.RequestPending, "Bu ders için bekleyen bir talebiniz var.");
-        }
-        if (requiresApproval)
+        var request = await InsertPendingAsync(courseId, userId, ct);
+        if (request.RequiresAdvisorApproval)
             return Result(request, evaluation);
 
         return Result(await AutoApproveAsync(request, ct), evaluation);
@@ -105,6 +91,39 @@ public sealed class AdvEnrolmentRequestService(
         return ToInfo(request);
     }
 
+    /// <summary>
+    /// Yeni talep (§6, 1. tx): K1 → U-8 ders yaşam döngüsü kilidi; ders ve bekleyen talep kilit altında yeniden okunur.
+    /// Commit edilmiş bir silmeden sonra silinen derse Pending satırı bırakılmaz; silmeden önce commit edilen satırı ise
+    /// ADV temizliği görür (temizlik K1'i beklemez, doluysa sonraki turda yeniden dener).
+    /// </summary>
+    private async Task<EnrolmentRequest> InsertPendingAsync(int courseId, int userId, CancellationToken ct)
+    {
+        await using var transaction = await adv.Database.BeginTransactionAsync(ct);
+        await AdvCourseLifecycleLock.AcquireForWriteAsync(adv, crs, [courseId], ct);
+        if (!await AdvCourseLifecycleLock.IsCourseAvailableAsync(crs, courseId, ct))
+            throw AppException.NotFound("Ders bulunamadı.");
+        if (await FindPendingAsync(courseId, userId, ct) is not null)
+            throw AppException.Conflict(AdvErrorCodes.RequestPending, "Bu ders için bekleyen bir talebiniz var.");
+
+        var request = new EnrolmentRequest
+        {
+            CourseId = courseId, StudentUserId = userId, Status = EnrolmentRequestStatus.Pending,
+            RequiresAdvisorApproval = await RequiresApprovalAsync(courseId, ct), CreatedAt = DateTimeOffset.UtcNow, Version = 1,
+        };
+        adv.EnrolmentRequests.Add(request);
+        try
+        {
+            await adv.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: PostgresErrorCodes.UniqueViolation })
+        {
+            adv.Entry(request).State = EntityState.Detached;
+            throw AppException.Conflict(AdvErrorCodes.RequestPending, "Bu ders için bekleyen bir talebiniz var.");
+        }
+        await transaction.CommitAsync(ct);
+        return request;
+    }
+
     // ------------------------------------------------------------- otomatik onay (§6)
 
     private async Task<EnrolmentRequest> AutoApproveAsync(EnrolmentRequest request, CancellationToken ct)
@@ -112,9 +131,9 @@ public sealed class AdvEnrolmentRequestService(
         StudentEnrolmentResult? outcome;
         try
         {
-            outcome = await gate.RunAsync<StudentEnrolmentResult?>(request.CourseId, async max =>
+            outcome = await WithRequestLockAsync<StudentEnrolmentResult?>(request, async max =>
             {
-                // Kilit beklenirken aynı öğrencinin başka bir gönderimi bu talebi yarım kalan onay olarak tamamlamış
+                // Talep kilidi beklenirken aynı öğrencinin başka bir gönderimi bu talebi yarım kalan onay olarak tamamlamış
                 // olabilir (§6: tutarsızlık yalnızca onaya dönüşür). Eski kopyayla yazılmaz; güncel durum kilit altında okunur.
                 await adv.Entry(request).ReloadAsync(ct);
                 if (adv.Entry(request).State == EntityState.Detached
@@ -129,7 +148,7 @@ public sealed class AdvEnrolmentRequestService(
                     Complete(request);
                 else
                     adv.EnrolmentRequests.Remove(request);
-                await adv.SaveChangesAsync(CancellationToken.None); // kapının ADV transaction'ında
+                await adv.SaveChangesAsync(CancellationToken.None); // talep kilidinin ADV transaction'ında
                 return result;
             }, ct);
         }
@@ -170,10 +189,30 @@ public sealed class AdvEnrolmentRequestService(
         }
     }
 
+    /// <summary>
+    /// §6 sırası: talep satırı (FOR UPDATE, ADV) → kapı (K1 → U-8 yaşam döngüsü → sınır) → yazım (CRS ders kilidi komutta).
+    /// Kapı açık ADV transaction'ına katılır; talep güncellemesi ve kilitler aynı transaction'da commit edilir. Satır silinmişse
+    /// kilit alınmaz; yazım yeniden okumada bunu görür. CRS kaydı commit edildiyse iptal ADV'yi yarıda bırakmasın diye
+    /// commit <see cref="CancellationToken.None"/> ile yapılır.
+    /// </summary>
+    private async Task<T> WithRequestLockAsync<T>(EnrolmentRequest request, Func<int?, Task<T>> write, CancellationToken ct)
+    {
+        await using var transaction = await adv.Database.BeginTransactionAsync(ct);
+        await adv.Database.SqlQuery<int>($"""
+            SELECT "Id" AS "Value" FROM adv_enrolment_requests WHERE "Id" = {request.Id} FOR UPDATE
+            """).ToListAsync(ct);
+        var result = await gate.RunAsync(request.CourseId, write, ct);
+        await transaction.CommitAsync(CancellationToken.None);
+        return result;
+    }
+
     private async Task<EnrolmentRequest> CompleteHalfFinishedAsync(EnrolmentRequest pending, CancellationToken ct) =>
-        await gate.RunAsync(pending.CourseId, async _ =>
+        await WithRequestLockAsync(pending, async _ =>
         {
-            // Devam eden otomatik onayla aynı kilit altında: önce o commit eder, burada güncel durum okunur.
+            // Devam eden otomatik onayla aynı talep kilidi altında: önce o commit eder, burada güncel durum okunur.
+            // U-8: kapı yaşam döngüsü kilidini de aldı; bu yol CRS komutunu çağırmadığı için ders burada yeniden doğrulanır.
+            if (!await AdvCourseLifecycleLock.IsCourseAvailableAsync(crs, pending.CourseId, ct))
+                throw AppException.NotFound("Ders bulunamadı.");
             await adv.Entry(pending).ReloadAsync(ct);
             if (adv.Entry(pending).State == EntityState.Detached)
                 throw AppException.Conflict(AdvErrorCodes.RequestNotPending, "Talep artık beklemede değil.");

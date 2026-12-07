@@ -36,7 +36,7 @@ public static class DependencyInjection
     {
         // AUTH (İrem): gerçek kimlik ve yetki. Geliştirmede sahteler açıkça istenirse (Development:UseFakeIdentity)
         // diğer modüller AUTH'tan bağımsız denenebilir; aksi hâlde — Production dâhil — her zaman gerçek AUTH kullanılır.
-        services.AddDbContext<AuthDbContext>(options => options.UseNpgsql(AuthDatabaseConfiguration.ConnectionString));
+        services.AddDbContext<AuthDbContext>(AuthDatabaseConfiguration.Configure);
         services.AddHttpContextAccessor();
         // Ekip kararı ("Parolalar"): aktarılmış kullanıcılar Moodle'ın eski parola özetiyle gelir. Bu kayıt
         // AddIdentityCore'dan ÖNCE yapılmalı — Identity kendi varsayılanını TryAddScoped ile ekler, bu yüzden
@@ -148,10 +148,13 @@ public static class DependencyInjection
         services.AddScoped<IEnrolmentRequestService>(sp => useDevelopmentFakes(sp)
             ? ActivatorUtilities.CreateInstance<FakeEnrolmentRequestService>(sp)
             : ActivatorUtilities.CreateInstance<Moodle.Infrastructure.Advising.AdvEnrolmentRequestService>(sp));
-        services.AddScoped<IAdvisorDecisionService>(sp => DevelopmentOnly(sp, useDevelopmentFakes,
-            () => ActivatorUtilities.CreateInstance<FakeAdvisorDecisionService>(sp)));
+        // ADV 2 (Fatma Zehra): gerçek danışman kararı; geliştirme sahteleri açıkken sahte (sessiz düşüş yok).
+        services.AddScoped<IAdvisorDecisionService>(sp => useDevelopmentFakes(sp)
+            ? ActivatorUtilities.CreateInstance<FakeAdvisorDecisionService>(sp)
+            : ActivatorUtilities.CreateInstance<Moodle.Infrastructure.Advising.AdvAdvisorDecisionService>(sp));
         // CRS-FR-11 / CRS-NFR-06: Crs:BackgroundDeletion:Enabled (varsayılan false) / PollIntervalMilliseconds / MaxAttempts.
         services.AddSingleton(sp => CrsBackgroundDeletionOptions.FromConfiguration(sp.GetRequiredService<IConfiguration>()));
+        services.AddScoped<ICourseDeletionGuard, Moodle.Infrastructure.Advising.AdvCourseDeletionGuard>();
         services.AddScoped<CrsCourseDeletionJobs>();
         services.AddScoped<CrsCourseDeletionProcessor>();
         services.AddHostedService<CrsCourseDeletionWorker>();
@@ -161,6 +164,7 @@ public static class DependencyInjection
         services.AddHostedService<CrsEventDispatchWorker>();
         // FILE: course.deleted olayında ders dosyalarını çöpe taşır (Seray). ASG ve GRD kendi uzantılarını aynı şekilde kaydeder.
         services.AddScoped<ICrsEventExtension, FileCourseDeletedExtension>();
+        services.AddScoped<ICrsEventExtension, Moodle.Infrastructure.Advising.AdvCourseDeletedExtension>();
 
         // Real CRS data must never inherit the synthetic evaluator-2/learner-3..5 grants.
         services.AddScoped<ISubmissionAccessPolicy, Moodle.Infrastructure.Assignments.AssignmentSubmissionAccessPolicy>();
@@ -177,12 +181,17 @@ public static class DependencyInjection
         services.AddSingleton(TimeProvider.System);
 
         // GRD: Fatma Zehra. TimeProvider yukarıda (ASG) kaydedilir; GRD gizleme ve kilit hesaplarında onu kullanır.
-        services.AddDbContext<GrdDbContext>(options =>
-            options.UseNpgsql(GrdDatabaseConfiguration.ConnectionString));
+        services.AddDbContext<GrdDbContext>(GrdDatabaseConfiguration.Configure);
         services.AddScoped<GrdService>();
+        // T-GRD-03 (Sinem): ödev kalemini idempotent açan ortak arayüz. AssignmentStore yeni ödevin kalemini aynı
+        // transaction'da bununla açar; ASG ve GRD aynı veritabanını göstermelidir (aksi hâlde ödev oluşturma 503).
+        services.AddScoped<GrdItemProvisioner>();
+        services.AddScoped<IGradeItemProvisioner>(sp => sp.GetRequiredService<GrdItemProvisioner>());
+        // T-GRD-03: eksik ödev kalemlerini tamamlayan idempotent backfill; aktarım adımı grd.item_backfill de bunu çağırır.
+        services.AddScoped<GrdItemBackfill>();
 
         // FILE: Seray (altyapı), İrem, Aslı Ceren, Fatma Zehra. Gerçek gerçeklemeler hazır olunca sahteler silinir.
-        services.AddDbContext<FilesDbContext>(options => options.UseNpgsql(FilesDatabaseConfiguration.ConnectionString));
+        services.AddDbContext<FilesDbContext>(FilesDatabaseConfiguration.Configure);
         services.AddScoped<IFilePolicyRegistry, FilePolicyRegistry>();      // modüller IFilePolicy kaydeder; kayıtsız bileşende erişim reddedilir
         services.AddScoped<IFilePolicy, UserFilePolicy>();                  // İrem: taslak ve özel dosyalar yalnızca sahibine (component="user")
         // İçerik deposu: gerçek yerel disk gerçeklemesi (Seray, FILES_ROOT). Dosya servisi: geliştirmede açık istekle sahte.
@@ -218,10 +227,4 @@ public static class DependencyInjection
         services.AddScoped<ISeedContributor, FilesSeedContributor>(); // FILE örnek verisi (İrem)
         return services;
     }
-
-    private static T DevelopmentOnly<T>(IServiceProvider sp, Func<IServiceProvider, bool> useDevelopmentFakes, Func<T> fake) =>
-        useDevelopmentFakes(sp)
-            ? fake()
-            : throw new InvalidOperationException(
-                $"{typeof(T).Name} için gerçek gerçekleme henüz yok (WBS-4 ADV); yalnızca geliştirme sahteleriyle çözülebilir.");
 }

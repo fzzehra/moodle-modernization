@@ -5,11 +5,13 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Moodle.Application.Abstractions;
 using Moodle.Application.Assignments;
 using Moodle.Domain.Assignments;
+using Moodle.Infrastructure.Grading;
 using Moodle.Infrastructure.Persistence;
 using Testcontainers.PostgreSql;
 
@@ -24,6 +26,8 @@ public sealed class AsgFixture : WebApplicationFactory<Program>, IAsyncLifetime
         await postgres.StartAsync();
         using var scope = Services.CreateScope();
         await scope.ServiceProvider.GetRequiredService<MoodleDbContext>().Database.MigrateAsync();
+        // T-GRD-03: ödev oluşturma GRD kalemini aynı transaction'da açar; GRD şeması aynı veritabanında olmalı.
+        await scope.ServiceProvider.GetRequiredService<GrdDbContext>().Database.MigrateAsync();
     }
     async Task IAsyncLifetime.DisposeAsync() { await DisposeAsync(); await postgres.DisposeAsync(); }
     protected override void ConfigureWebHost(IWebHostBuilder builder)
@@ -32,6 +36,9 @@ public sealed class AsgFixture : WebApplicationFactory<Program>, IAsyncLifetime
         {
             services.RemoveAll<DbContextOptions<MoodleDbContext>>();
             services.AddDbContext<MoodleDbContext>(o => o.UseNpgsql(postgres.GetConnectionString()));
+            services.RemoveAll<GrdDbContext>(); services.RemoveAll<DbContextOptions<GrdDbContext>>();
+            services.RemoveAll<IDbContextOptionsConfiguration<GrdDbContext>>();
+            services.AddDbContext<GrdDbContext>(o => o.UseNpgsql(postgres.GetConnectionString()));
             services.RemoveAll<ICourseDirectory>(); services.AddScoped<ICourseDirectory, Moodle.Infrastructure.Fakes.FakeCourseDirectory>();
             services.RemoveAll<IEnrolmentQuery>(); services.AddScoped<IEnrolmentQuery, Moodle.Infrastructure.Fakes.FakeEnrolmentQuery>();
             services.RemoveAll<ICourseSectionQuery>(); services.AddScoped<ICourseSectionQuery, Moodle.Infrastructure.Fakes.FakeCourseSectionQuery>();
@@ -100,6 +107,15 @@ public class AssignmentApiTests(AsgFixture fixture) : IClassFixture<AsgFixture>
         Assert.False(string.IsNullOrWhiteSpace(json.RootElement.GetProperty("error").GetProperty("message").GetString()));
         if (code is not null) Assert.Equal(code, json.RootElement.GetProperty("error").GetProperty("code").GetString());
         Assert.DoesNotContain("StackTrace", body); Assert.DoesNotContain("Npgsql", body);
+    }
+    [Fact]
+    public async Task T_GRD_03_create_through_the_api_opens_the_grade_item_in_the_same_database()
+    {
+        var a = await Create(new(1, "Kalemli ödev", "", null, null, null, true, ["text"]));
+        using var scope = fixture.Services.CreateScope();
+        var item = await scope.ServiceProvider.GetRequiredService<GrdDbContext>().Items.AsNoTracking()
+            .SingleAsync(x => x.AssignmentId == a.Id);
+        Assert.Equal((1, "Kalemli ödev"), (item.CourseId, item.Name));
     }
     [Fact]
     public async Task T_ASG_02_ASG_FR_01_create_persists_and_student_sees_permissions()

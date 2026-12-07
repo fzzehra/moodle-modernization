@@ -19,6 +19,8 @@ public interface IAssignmentStore
     Task<Assignment?> FindAsync(int id, CancellationToken ct);
     Task AddAsync(Assignment assignment, CancellationToken ct);
     Task<IReadOnlyList<Assignment>> ListCourseAsync(int courseId,CancellationToken ct) => throw new NotSupportedException();
+    /// <summary>Kimliği <paramref name="afterId"/>'den büyük en fazla <paramref name="limit"/> ödev, kimliğe göre artan (IAssignmentQuery.ListAsync).</summary>
+    Task<IReadOnlyList<Assignment>> ListPageAsync(int afterId, int limit, CancellationToken ct) => throw new NotSupportedException();
     Task<Submission?> FindSubmissionAsync(int assignmentId, int learnerId, CancellationToken ct);
     Task<Submission?> FindSubmissionByIdAsync(int assignmentId, int submissionId, CancellationToken ct);
     Task<SubmissionRule?> FindRuleAsync(int assignmentId, int learnerId, CancellationToken ct);

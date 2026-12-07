@@ -622,14 +622,14 @@ Tasarım: WBS-2 §4.4, kriter K17 (eşik yok, raporlanır). Bütün kod YZ ile y
 | Altyapı | Ortak bileşenler (§1.1) | 729 | 505 | ~1 | 261,8 | 0,0038 | 2※ | 2,74 | | `yz-kaydi-seray.md` §1–2 (oturum kaydı, alt sınır); PR #19, #25, #26 |
 | AUTH | Kimlik ve yetki (§1.2) | 646 | 318 | ~1 | 230,6 | 0,0043 | 6† | 9,29 | 1 | PR (şube: `irem/auth-wbs3`); `ManualAccountStatusCheck.cs`¶ |
 | CRS | Ders ve kayıt (§1.3) | 1.467 | 1.366 | 2,215 | 545,5 | 0,0041 | | | | §1.3, PR #20, #58 |
-| ASG | Ödev ve teslim (§1.4) | 703 | 1.176 | Doğrulanamadı (※) | 252,0 | Hesaplanamaz | Kayıtta mevcut; kapsam bazında tekil sayım yok | Hesaplanamaz | Bağımsız insan turu doğrulanamadı | §1.4/§2.4; YZ-KAYDI; PR #21/#42/#51/#52 |
+| ASG | Ödev ve teslim (§1.4) | 703 | 1.176 | Ölçülmedi | 252,0 | Hesaplanamaz | Kayıtta mevcut; kapsam bazında tekil sayım yok | Hesaplanamaz | Bağımsız insan turu doğrulanamadı | §1.4/§2.4; YZ-KAYDI; PR #21/#42/#51/#52 |
 | GRD | Değerlendirme (§1.5) | 1.262 | 2.200 | ~1,1 | 465,8 | 0,0024 | 8◊ | 6,34 | | §1.5, PR #23, #67 |
 | **2. sürüm** | | | | | | | | | | |
 | FILE | Altyapı (§2.1) | 469 | 424 | ~1 | 164,7 | 0,0061 | 2‡ | 4,26 | | §2.1 |
 | FILE | Kaydetme, indirme, silme ve kota (§2.2) | 277 | 253 | ~0,5 | 94,8 | 0,0053 | 2§ | 7,22 | 1 | PR (şube: `irem/file-wbs3-2surum`); `ManualQuotaCalculator.cs`¶ |
-| FILE | Yükleme ve antivirüs (§2.4) | 286 | 1.000 | Doğrulanamadı (※) | 98,0 | Hesaplanamaz | Kayıtta mevcut; kapsam bazında tekil sayım yok | Hesaplanamaz | Bağımsız insan turu doğrulanamadı | §1.4/§2.4; YZ-KAYDI; PR #21/#42/#51/#52 |
+| FILE | Yükleme ve antivirüs (§2.4) | 286 | 1.000 | Ölçülmedi | 98,0 | Hesaplanamaz | Kayıtta mevcut; kapsam bazında tekil sayım yok | Hesaplanamaz | Bağımsız insan turu doğrulanamadı | §1.4/§2.4; YZ-KAYDI; PR #21/#42/#51/#52 |
 | FILE | Temizlik görevi ve ders dosyaları (§2.5) | 1.086 | 1.697 | ~1,0 | 397,8 | 0,0025 | 4△ | 3,68 | 1 | §2.5 |
-| ASG | Ödeve dosya teslimi (§2.4) | 409 | 549 | Doğrulanamadı (※) | 142,7 | Hesaplanamaz | Kayıtta mevcut; kapsam bazında tekil sayım yok | Hesaplanamaz | Bağımsız insan turu doğrulanamadı | §1.4/§2.4; YZ-KAYDI; PR #21/#42/#51/#52 |
+| ASG | Ödeve dosya teslimi (§2.4) | 409 | 549 | Ölçülmedi | 142,7 | Hesaplanamaz | Kayıtta mevcut; kapsam bazında tekil sayım yok | Hesaplanamaz | Bağımsız insan turu doğrulanamadı | §1.4/§2.4; YZ-KAYDI; PR #21/#42/#51/#52 |
 | AUTH ve CRS | Kalan gereksinimler (§2.3) | 787 | 3.156 | 3,085 | 283,7 | 0,0109 | | | | §2.3, PR #31, #43, #44, #45, #46, #47, #48, #49, #56, #58 |
 | **Toplam** | Tüm satırlar | 8.121 | 12.644 | Bekliyor | 3.289,6 | Bekliyor | | | | |
 | **Efor kaydı olan 8 satır** | Altyapı, AUTH §1.2, CRS, GRD, FILE §2.1, §2.2, §2.5, AUTH ve CRS §2.3 | 6.723 | 9.919 | ~10,9 | 2.697,7 | 0,0040 | | | | |
@@ -639,6 +639,8 @@ Sinem'in bu iki satırdaki net YZ eforu, PR #58 efor kaydına göre sırasıyla 
 **03.12.2026 dokümantasyon efor kaydı (Sinem, Codex):** §3 efor aktarımı, PR ve kod/test kanıtlarının incelenmesi, CRS-FR-05 düzeltmesi ve belge farkı kontrolü. Oturumda geçen süre yaklaşık 3 dk (araç beklemeleri dahil). Net YZ işlem süresi ayrıca ölçülmedi.
 
 ※ Aslı Ceren'in üç kapsamı için 26 tamamlanmış kök turun ortak işlem toplamı **5:19:16 (19.156.067 ms)**, 02.12.2026'da eski yerel oturumdaki aynı turn_id kayıtlarıyla yeniden doğrulandı. Araç/test/onay beklemelerini içerebilir; aktif efor değildir. Üç kapsama güvenilir süre dağılımı bulunmadığından hiçbir satıra saat atanmadı; toplam üç kez sayılmadı. Test sürelerinden veya araç dışı farktan aktif süre türetilmedi. SLOC/test satırı/COCOMO değerleri Fatma Zehra'nın 47a4105 tabanlı ortak hesabından aynen korunur; doğrulanamayan hata/inceleme sayıları sıfır kabul edilmedi. [Yöntem ve JSON](asg-wbs3/YZ-SURE-DEGERLENDIRMESI.md), [bu takip](asg-file-wbs3/WBS3-FINAL-FOLLOWUP.md).
+
+**07.12.2026 K17 netleştirmesi (Aslı Ceren):** ASG §1.4, ASG §2.4 ve FILE §2.4 gerçek YZ eforu **Ölçülmedi**. Bu, sıfır saat veya ortak işlem toplamının aktif efor olduğu anlamına gelmez. ※ notundaki özgün işlem toplamı ve kanıtları korunur; kapsamlara süre dağıtılmadı. SLOC/test satırı/COCOMO, toplamlar ve hesaplanamayan oranlar değiştirilmedi.
 
 † İnceleme turu sayısı, bu oturumdaki kendi kendine derleme/test döngülerinden (insan incelemesi değil) sayılmıştır: ilk derleme hatası (eksik `using`), ardından tam test koşusunda ortaya çıkan 3 CRS/GRD testi + 1 birim testi düzeltmesi, ardından AUTH'un kendi testlerinde 3 ayrı hata (kimlik çakışması, kilitlenme eşiği, `/permissions`'ın CRS'ye bağımlılığı). Bağımsız bir insan kod incelemesi henüz yapılmadı.
 § İlk derlemede iki hata (yanlış tam nitelikli tür adı, `Task`/`ValueTask` uyuşmazlığı); ikinci denemede derlendi ve tüm testler ilk çalıştırmada geçti.

@@ -122,6 +122,13 @@ public sealed class GrdApiFixture : IAsyncLifetime
 
         public Task<bool> HasSubmittedAsync(int assignmentId, int learnerId, CancellationToken ct = default) =>
             Task.FromResult(true);
+
+        /// <summary>
+        /// Ödev kümesi açık uçlu olduğundan listelenemez; API testleri listelemeyi kullanmaz. Boş liste dönülmez:
+        /// backfill bu sahteyle çalıştırılırsa "ödev yok" diye sessizce başarılı olmamalı.
+        /// </summary>
+        public Task<IReadOnlyList<AssignmentInfo>> ListAsync(int afterId, int limit, CancellationToken ct = default) =>
+            throw new NotSupportedException("GRD API sahte ödev sorgusu listeleme desteklemez.");
     }
 
     /// <summary>

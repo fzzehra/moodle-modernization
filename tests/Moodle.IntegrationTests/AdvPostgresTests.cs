@@ -39,7 +39,7 @@ public sealed class AdvPostgresTests(AdvPostgresFixture fixture) : IClassFixture
     }
 
     [Fact]
-    public async Task Migration_is_applied_and_creates_the_five_adv_tables()
+    public async Task Migration_is_applied_and_creates_the_adv_tables()
     {
         await using var db = fixture.CreateContext();
         Assert.Contains(await db.Database.GetAppliedMigrationsAsync(), m => m.EndsWith("_InitialAdv"));
@@ -50,7 +50,7 @@ public sealed class AdvPostgresTests(AdvPostgresFixture fixture) : IClassFixture
                 $"SELECT table_name AS \"Value\" FROM information_schema.tables WHERE table_name LIKE 'adv\\_%'")
             .ToListAsync();
         Assert.Equal(
-            ["adv_advisor_assignments", "adv_completed_courses", "adv_course_capacities", "adv_enrolment_requests",
+            ["adv_advisor_assignments", "adv_completed_courses", "adv_course_capacities", "adv_course_deletion_receipts", "adv_enrolment_requests",
              "adv_prerequisite_rules"],
             tables.Order());
     }

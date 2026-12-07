@@ -1,0 +1,363 @@
+# ADV dönüşüm kaydı
+
+**Tarih:** 07.12.2026 · **Sorumlu:** Sinem Sarıçiçek (ADV 1), Fatma Zehra (ADV 2)\
+**İnceleme tabanı:** Moodle 5.3.1, `cfe123f26fc7071981fe949cb16cd5a08a8234f1` · Yeni sistem main, `c165da777c872477710358d26592d9f64d0fd2e5` (#137); §7 için main `0422394` (#139); §8 (U-8) için `sinem/adv-u8-course-deletion` dalı, `d67e945` ve bu dalın main `0422394` ile birleşimi `128a9bd`.
+
+Kaydın dayandığı belgeler: [WBS-1 §4.3](../WBS-1-analiz.md) (ADV analizi, ADV-BUG-01–04, T-ADV-E01–E04), [WBS-2 §3.3](../WBS-2-tasarim.md) (tasarım), [ADV ortak sözleşmeleri][contracts] (K1–K7, arayüzler), [WBS-4 §1](../WBS-4-yeni-islevler-aktarim.md) (ADV 1 geliştirme ve YZ kayıtları), [WBS-5 §7](../WBS-5-karsilastirmali-test.md) (ADV kabul testleri) ve [izlenebilirlik][trace]. Moodle tablo adları kurulum öneki olmadan yazılmıştır. Moodle satır numaraları WSL'deki Moodle kaynak ağacında `cfe123f2` revizyonunda (`git rev-parse HEAD` ile) doğrulandı.
+
+Bu kayıt ADV 1'i (ön şart, kontenjan, kayıt talebi, ders tamamlama; Sinem) ve ADV 2'yi (danışman onay akışı; Fatma Zehra, bkz. [ADV 2](#adv-2-danışman-onay-akışı)) belgeler.
+
+## Dönüşümün kapsamı
+
+ADV, Moodle'da karşılığı olmayan yeni bir modüldür: Moodle çekirdeğinde "danışmanlık" eklentisi, danışman rolü veya ders-arası ön şart kontrolü yoktur ([WBS-1 §4.3.1](../WBS-1-analiz.md)). Bu yüzden dönüşüm iki türlüdür:
+
+- **Yeni işlev (Y sınıfı):** ders-arası zorunlu ve yumuşak ön şart (ADV-FR-01–03), danışman onayı (ADV-FR-04–05, ADV 2), alternatif ders önerisi (ADV-FR-07, İrem/PLAN).
+- **Korunan Moodle kuralları (K sınıfı):** kontenjan dolunca yeni kaydın reddi (ADV-FR-06, ADV-BR-03), kaydı yapan ve zamanın ayrı tutulması (ADV-BR-01), aynı kullanıcının aynı derse bir kez kaydı (ADV-BR-02), bağlam ve yetenek üzerinden yetki (ADV-BR-04). Bunlar Moodle'ın kayıt altyapısındaki (`enrol_user()`, self-enrolment kontenjanı, `has_capability()`) davranışlardır.
+
+Bilinçli değişiklik: Moodle'da kontenjan bir self-enrolment örneğinin sınırıdır; yeni sistemde ders başına tek kontenjandır ve tüm kayıt yollarını kapsar (ADV-BUG-04, K2). Dışarıda kalanlar ve henüz yapılmayanlar "Kapsam sınırları" bölümündedir.
+
+Teknolojik dönüşümde Moodle'ın `enrol_plugin::enrol_user()`, `enrol_self` kontenjan denetimi, `course_completions` tablosu ve `accesslib` yetenek denetimi; C# / .NET 10 modüler monolitte şu katmanlara taşındı:
+
+- **Domain:** `PrerequisiteRule`, `CourseCapacity`, `CompletedCourse`, `EnrolmentRequest`, `AdvisorAssignment` varlıkları ve enum'lar ([AdvisingEntities.cs][n-entities]); U-8 ile talebe `CourseDeletedAt` alanı ve `CourseDeleted = 5` durumu eklendi.
+- **Application:** ortak arayüzler ve DTO'lar: `IPrerequisiteQuery`, `ICapacityQuery`, `ICourseEnrolmentCommand`, `IEnrolmentRequestService`, `IAdvisorDecisionService`, `IAdvisorAssignmentQuery`, `IStudentCapacityGate`, `ICourseAdvisingSettingsService`; hata kodları ([AdvisingContracts.cs][n-contracts]). CRS ders silme yolları için `ICourseDeletionGuard` (U-8).
+- **Infrastructure:** EF Core/PostgreSQL ([AdvDbContext][n-db], `InitialAdv` ve `AdvCourseDeletionCleanup` migration'ları, beş iş tablosu ve `adv_course_deletion_receipts`), K1 kilidi ([AdvCourseCapacityLock][n-lock], [AdvStudentCapacityGate][n-gate]), gerçek servisler ve CRS kayıt komutu ([CrsCourseEnrolmentCommand][n-command]); `course_completions` aktarım adımı ([CourseCompletionsStep][n-completions-step]); U-8 ders yaşam döngüsü kilidi, silme ön kontrolü ve `course.deleted` temizliği ([AdvCourseLifecycleLock][n-lifecycle], [AdvCourseDeletionGuard][n-guard], [AdvCourseDeletedExtension][n-deleted]); yalnız geliştirme/testte çözülen sahteler (`Infrastructure/Fakes/`).
+- **Api:** kontenjan ve onay ayarı uçları ([AdvEndpoints][n-endpoints]). Öğrenci kayıt talebi API'si yoktur.
+- **Web:** ADV 1 sayfası yoktur.
+
+ADV ayrı bir `AdvDbContext` kullanır; diğer modüllere FK kurulmaz. CRS'ye yalnız `ICourseEnrolmentCommand` ve ders varlığı okumasıyla bağlanılır. Kimlik `ICurrentUser`'dan, zaman `TimeProvider`'dan alınır.
+
+### Kanıtların okunması
+
+- **Tarihsel:** Daha önce kaydedilmiş koşu (Moodle karakterizasyonu veya geçmiş yeni sistem koşusu). Tarih ve kaynakla yazılır; bu kayıt için yeniden koşulmuş sayılmaz.
+- **Yeni koşu:** Bu kayıt hazırlanırken (07.12.2026) çalıştırılan koşu. Revizyon: main `c165da7` üzerine `sinem/adv-advisor-query` dalının `IAdvisorAssignmentQuery.GetAdviseeIdsAsync` değişikliği (§7). Ortam: Testcontainers PostgreSQL 17. Hedefli sınıflar; tam paket çalıştırılmadı.
+  - Entegrasyon: `AdvServicesPostgresTests` 12, `AdvCourseSettingsTests` 7, `CrsCourseEnrolmentCommandPostgresTests` 17, `AdvPostgresTests` 16, `CrsEnrolmentAuditPostgresTests` 6, `CourseCompletionsMigrationTests` 1 → **59/59 başarılı**, 0 atlanan.
+  - Birim: `AdvSkeletonTests`, `AdvStudentCapacityGateTests`, `AdvDatabaseConfigurationTests`, `CrsEnrolmentAuditTests`, `AdvisorAssignmentQueryFakeTests` → **51/51 başarılı**.
+- **Yeni koşu (U-8, 07.12.2026):** U-8 değişiklikleri main `0422394` üzerine uygulanmış ağaçta tam paketler: birim **695/695**; entegrasyon **650 başarılı, 0 başarısız, 1 atlanan** (ClamAV gerektiren `T_FILE_14`). Koşulan ağaç (`e57ad87`) birleşim commit'i `128a9bd`'nin ağacıyla birebir aynıdır; birleşimden sonra yeniden koşulmadı.
+- **Kaynak testi:** Testin depoda bulunması. Başarılı koşu kanıtı sayılmaz.
+- **WBS-5:** Eski ve yeni sistemde aynı senaryoyla yapılan karşılaştırma. ADV için yapılmadı; yazıldığı yerde "WBS-5 bekliyor" denir. Bütün yeni sistem kanıtları servis veya API düzeyindeki geliştirme testleridir; öğrenci gözünden uçtan uca kabul testi değildir.
+
+## 1. Ders-arası ön şart değerlendirmesi (ADV-FR-01, 02, 03)
+
+### Eskide
+
+Moodle'da ders-arası ön şart yoktur (ADV-BUG-01). En yakın karşılık "Restrict access → Activity completion" koşuludur; `availability_completion\condition::is_available()` ([`condition.php:135`][m-availability]) yalnız aynı dersin `modinfo` verisinde bulunan etkinliği değerlendirir. T-ADV-E02'de SENG201'deki bir etkinlik SENG101'in `modinfo`'sunda bulunamadı; koşul erişimi kapatır, ders-arası kısıt kurulamaz ([WBS-1 §4.3.10](../WBS-1-analiz.md)). Ders tamamlama `course_completions` tablosundadır (`userid, course` benzersiz, `timecompleted`) ([`lib/db/install.xml:203`][m-course-completions]), ancak kayıt sırasında sorgulanmaz. "Önerilir" türünden yumuşak kısıt yoktur.
+
+### Yolu
+
+Arayüzler ve veri modeli ADV ortak sözleşmelerinde ekipçe kesinleştirildi; PLAN da aynı `IPrerequisiteQuery`'yi kullandığı için toplu sorgu eklendi ([sözleşme §5.1][contracts]). Kararlar:
+
+- Ön şart, öğrencinin ADV `adv_completed_courses` tablosunda gerekli ders için kaydı varsa sağlanmış sayılır; GRD notuna bağımlılık yoktur (ekip kararı "Ön şart tamamlama").
+- Yalnız doğrudan kurallar değerlendirilir; geçişli zinciri PLAN kendisi kurar.
+- Zorunlu ön şart sağlanmazsa talep `422 adv_prerequisite_not_met` ile reddedilir ve mesaj eksik dersin adını içerir; yumuşak kısıt kaydı engellemez, `SoftWarnings` olarak döner.
+
+Kod Claude Code (Claude Opus 5.5) ile üretildi ([WBS-4 §1.9](../WBS-4-yeni-islevler-aktarim.md), #119). Ön şart **tanımlama** (ADV-FR-01) ekip kararlarını beklediği için yazılmadı (döngüsel ön şart, yol adları; [WBS-4 §1.11](../WBS-4-yeni-islevler-aktarim.md)).
+
+### Yenide
+
+`AdvPrerequisiteQuery` ([kaynak][n-prereq]) `EvaluateAsync` (tekli ve toplu) ve `ListCompletedCoursesAsync` sunar; bilinmeyen ders `CourseNotFound`, geçersiz kullanıcı `422 invalid_user`. Kurallar `adv_prerequisite_rules` tablosundadır (`Kind`: Hard/Soft, `Version` eşzamanlılık belirteci; aynı kuralın tekrarı benzersiz indeksle engellenir). Talep servisi `AdvEnrolmentRequestService.SubmitAsync` ([kaynak][n-request]) zorunlu ön şart sağlanmazsa talep oluşturmadan `422` döndürür.
+
+### Kanıt
+
+| Gereksinim | Test | Kanıt türü ve sonuç |
+| --- | --- | --- |
+| ADV-FR-01 | T-ADV-01 | Tanımlama servisi ve `POST`/`GET /courses/{id}/prerequisites` uçları **yok**. Kural okuma `Prerequisite_query_evaluates_direct_rules_against_completed_courses` ile sınanır; kabul ölçütünü karşılamaz. **Bekliyor.** |
+| ADV-FR-02 | T-ADV-02; `AdvServicesPostgresTests.Unmet_hard_prerequisite_is_422_naming_the_course_then_auto_approval_enrols_with_soft_warnings`, `Prerequisite_query_evaluates_direct_rules_against_completed_courses` | **Yeni koşu:** geçti (422, mesajda ders adı, talep oluşmadı). **Tarihsel (Moodle):** T-ADV-E02, ders-arası kısıt yok. Talep API'si olmadığından uçtan uca kabul **bekliyor**. |
+| ADV-FR-03 | T-ADV-03; aynı test | **Yeni koşu:** geçti (yumuşak kısıt `SoftWarnings` içinde, kayıt oluştu). Uyarının öğrenciye gösterimi (API/sayfa) yok; kabul **bekliyor**. |
+
+## 2. Kontenjan (ADV-FR-06, ADV-BR-03; K1, K2, K3)
+
+### Eskide
+
+Self-enrolment kontenjanı `enrol_self::can_self_enrol()` içinde denetlenir: `customint3 > 0` ise `user_enrolments` satırları **aynı kayıt örneği** (`enrolid`) için sayılır ve sınıra ulaşıldıysa `maxenrolledreached` döner ([`enrol/self/lib.php:334-339`][m-self-capacity]). Var olan kayıtlar etkilenmez. T-ADV-E01'de kontenjan 1 iken ikinci öğrencinin self-enrol denemesi reddedildi; aynı derse manuel kayıtla eklenmiş 6 kullanıcının sayaca hiç girmediği görüldü (ADV-BUG-04).
+
+### Yolu
+
+Ekip kararlarıyla kontenjan ADV'de ders başına tek satır oldu ve tüm Student kayıt yollarını kapsadı:
+
+- **K2 (06.12.2026 güncellemesi):** rolü Student olan, askıda olmayan, süresi dolmamış kayıtlar sayılır; ileri tarihli kayıtlar dahildir; bekleyen talepler sayılmaz. İlk karar ileri tarihlileri saymıyordu; tarihi gelince loglanmayan aşım oluşabileceği gösterilince değiştirildi ([WBS-4 §1.12](../WBS-4-yeni-islevler-aktarim.md), #129).
+- **K1:** yarış ders başına ADV danışma kilidiyle (`pg_advisory_xact_lock`) çözüldü; sıra ADV kilidi → CRS ders kilidi; CRS ADV kilidini asla almaz ([sözleşme §6][contracts]).
+- **K3:** yetkili elle kayıt kontenjanı aşabilir, aynı protokole katılır, aşım loglanır.
+- Sınır kontenjandan sayılan öğrenci sayısının altına indirilebilir; mevcut kayıtlar çıkarılmaz (ADV-BR-03).
+
+Gerçek CRS komutu ve K1 protokolü #117, kontenjan sorgusu #119, ayar yönetimi #125, K2 güncellemesi #129 ile birleşti. Yeniden etkinleştirme yarışı ve K6 DI örtüşmesi geliştirme sırasında açık konu olarak kaydedilip kapatıldı ([WBS-4 §1.8](../WBS-4-yeni-islevler-aktarim.md)).
+
+### Yenide
+
+- `CrsCourseEnrolmentCommand` ([kaynak][n-command]) CRS ders kilidi altında mevcut kaydı okur, `CountsTowardCapacity` koşuluyla sayar, sınırı aşmıyorsa kaydeder; doluysa `CourseFull`. `AllowOverCapacity` (K3) aşımı loglar.
+- `AdvStudentCapacityGate` ([kaynak][n-gate]) ADV transaction'ında K1 kilidini alır, sınırı okur ve komuta verir; ADV ve CRS'nin aynı veritabanında olduğunu doğrular. CRS elle Student kaydı ve kaydı kontenjandan sayılır hâle getiren güncellemeler de kapıdan geçer (`CrsService`).
+- `AdvCapacityQuery` ([kaynak][n-capacity]) kilitsiz, bağlayıcı olmayan anlık görüntüdür (PLAN ve uygunluk için); satır yoksa sınırsız.
+- Tablo: `adv_course_capacities` (`MaxActiveStudents` boş = sınırsız, `RequiresAdvisorApproval` varsayılan false, `Version`).
+- Hata: `409 adv_course_full`.
+
+### Kanıt
+
+| Gereksinim | Test | Kanıt türü ve sonuç |
+| --- | --- | --- |
+| ADV-FR-06 | T-ADV-06; `AdvServicesPostgresTests.Existing_enrolments_and_full_course_are_reported_in_contract_order`, `K1_Concurrent_auto_approvals_fill_exactly_the_capacity_and_leave_no_pending_rows`, `Capacity_query_counts_capacity_students_including_future_dated_and_omits_unknown_courses`; `CrsCourseEnrolmentCommandPostgresTests` (K1/K2/K3); `AdvPostgresTests.K1_*` | **Yeni koşu:** geçti (dolu derste 409; 8 eşzamanlı talepte kontenjan 2 iken tam 2 kayıt; ileri tarihli sayılır, askıdaki/süresi dolmuş sayılmaz). **Tarihsel (Moodle):** T-ADV-E01 geçti. **WBS-5 bekliyor** (öğrenci talep API'si yok). |
+| ADV-BR-03 | `AdvCourseSettingsTests.Lowering_the_limit_below_active_students_keeps_existing_enrolments_and_blocks_new_ones` | **Yeni koşu:** geçti (mevcut kayıtlar silinmedi, ders dolu göründü). **WBS-5 bekliyor.** |
+
+## 3. Kayıt talebi ve otomatik onay (ADV-BR-02; K5)
+
+### Eskide
+
+Moodle'da talep ve onay kavramı yoktur; kayıt `enrol_user()` ile doğrudan yazılır ([`lib/enrollib.php:2113`][m-enrol-user]). Aynı kayıt örneğine ikinci kayıt `user_enrolments (enrolid, userid)` benzersiz indeksiyle engellenir ([`install.xml:321`][m-ue-unique]); bir derste birden çok kayıt örneği olabileceği için kural örnek başınadır.
+
+### Yolu
+
+Sözleşme §5.5 kontrol sırasını ve §6 protokolünü belirledi. Kararlar:
+
+- Danışman onayı ders bazlıdır, varsayılan kapalıdır (K5). Kapalıysa talep otomatik onaylanır: Pending satırı commit edilir, ardından K1 kapısı altında komut çağrılır ve talep aynı ADV transaction'ında güncellenir.
+- Bir öğrencinin aynı derste en fazla bir bekleyen talebi olur (kısmi benzersiz indeks); CRS kaydı zaten benzersizdir.
+- Komut başarılı olup talep güncellenemezse ("yarım kalan onay") sonraki gönderim tamamlar; komut başarısızsa engelleyici satır kalmaz. Kilit beklenirken eşzamanlı bir gönderimle tamamlanmış talep yeniden okunur ve hatasız döner; bu yarış ilk sürümde başarısızdı ve test eklenerek düzeltildi ([WBS-4 §1.9](../WBS-4-yeni-islevler-aktarim.md)).
+- Talebi yalnız sahibi, öğrencinin etkin danışmanı ve site yöneticisi görür; görme yetkisi olmayana `404` (varlık sızdırılmaz).
+
+### Yenide
+
+`AdvEnrolmentRequestService` ([kaynak][n-request]): `SubmitAsync`, `ListMineAsync`, `GetAsync`, `GetEligibilityAsync`. Kontrol sırası ([sözleşme §5.5][contracts]): `401 not_authenticated` → bilinmeyen veya gizli ders `404` → var olan kayıt `409 adv_already_enrolled` / `adv_enrolment_conflict` → bekleyen talep `409 adv_request_pending` → zorunlu ön şart `422 adv_prerequisite_not_met` (talep oluşturulmaz) → dolu ders `409 adv_course_full`. Tablo: `adv_enrolment_requests` (durum, karar zamanı, karar veren, gerekçe, `Version`). Otomatik onayda talep `AutoApproved` olarak karar zamanıyla kaydedilir. Ders silinirse bekleyen talep `CourseDeleted` olur (§8). Bu servisin HTTP ucu ve sayfası yoktur.
+
+### Kanıt
+
+| Gereksinim | Test | Kanıt türü ve sonuç |
+| --- | --- | --- |
+| ADV-BR-02 | `AdvPostgresTests.Unique_indexes_reject_duplicate_rules_completions_pending_requests_and_active_advisors`; `AdvServicesPostgresTests.K5_Course_requiring_approval_creates_one_pending_request_and_no_enrolment`, `Existing_enrolments_and_full_course_are_reported_in_contract_order` | **Yeni koşu:** geçti (eşzamanlı iki gönderimde tek Pending; var olan kayıtta 409). **WBS-5 bekliyor.** |
+| Otomatik onay ve dayanıklılık | `Half_finished_auto_approval_is_completed_and_failed_command_leaves_no_blocking_row`, `Auto_approval_completed_meanwhile_by_a_concurrent_submission_returns_it_without_error`, `Submit_checks_session_and_course_visibility_first`, `K4_Request_is_visible_to_owner_assigned_advisor_and_site_manager_only` | **Yeni koşu:** geçti. Ayrı gereksinim kimliği yok (sözleşme §5.5, §6). |
+
+## 4. Kaydı yapan ve kayıt zamanı (ADV-BR-01, ADV 1 tarafı)
+
+### Eskide
+
+`enrol_user()` yeni `user_enrolments` satırında `modifierid = $USER->id` ve `timecreated = time()` yazar ([`enrollib.php:2145-2147`][m-modifier-create]). `update_user_enrol()` her güncellemede `modifierid`'i üzerine yazar ([`enrollib.php:2261-2262`][m-modifier-update]); yani Moodle'da `modifierid` ilk kaydı yapanı değil son değiştireni gösterebilir.
+
+### Yolu
+
+Ekip kararıyla CRS kayıt tablosuna `EnrolledBy` ve `EnrolledAt` eklendi (#85). Değerler yalnız kayıt oluşturulurken yazılır, güncellemeler değiştirmez; istemci bu alanları gönderemez. Eski kayıtlar ve örnek veri için bilgi uydurulmadı, `null` kalır. Elle kayıt ucunun da alanları doldurması Sinem'in önerisidir (U-10), ekip cevabı bekler. ADV yolunda `CrsCourseEnrolmentCommand` aynı alanları yazar (#117). Aktarımdaki `modifierid → EnrolledBy` eşlemesi Seray'ın işidir (#127).
+
+### Yenide
+
+`crs_enrolments.EnrolledBy` (`integer`, FK yok) ve `EnrolledAt` (`timestamptz`), nullable ve varsayılansız (migration `20261205134752_CrsEnrolmentAudit`). Elle kayıtta oturum kullanıcısı ve sunucu zamanı, ADV otomatik onayında talebi veren öğrenci ve sunucu zamanı yazılır. Danışman kararının bilgisi (karar veren, gerekçe) ADV 2'dedir.
+
+### Kanıt
+
+| Gereksinim | Test | Kanıt türü ve sonuç |
+| --- | --- | --- |
+| ADV-BR-01 (ADV 1 tarafı) | T-ADV-E01 (izlenebilirlik eşlemesi); `CrsEnrolmentAuditPostgresTests` (6), `CrsEnrolmentAuditTests` (birim), `CrsCourseEnrolmentCommandPostgresTests.Command_enrols_with_audit_counts_only_active_students_and_retries_idempotently`, otomatik onay testi | **Yeni koşu:** geçti. Danışman karar bilgisi olmadan ADV-BR-01 **karşılanmış sayılmaz** (ADV 2). Moodle `modifierid`/`timecreated` ile karşılaştırma **WBS-5 bekliyor**. |
+
+## 5. Ders tamamlama verisi ve aktarımı
+
+### Eskide
+
+`course_completions` satırı öğrenci, ders, `timeenrolled`, `timestarted`, `timecompleted` (boş olabilir) ve `reaggregate` alanlarını tutar ([`install.xml:203`][m-course-completions]).
+
+### Yolu
+
+Ekip kararıyla tamamlama ADV'de ayrı tabloda tutulur ve Moodle verisi aktarımla taşınır; aktarım boş veritabanına, Moodle kimlikleri korunarak yapılır. Adım ortak aktarım CLI'ına bağlandı (#118, #128). Öğretmen veya yöneticinin tamamlama işaretlemesi (`adv.completion.manage`, #123 ile `CapabilityRules`'ta tanımlı) için servis ve uç yazılmadı.
+
+### Yenide
+
+`adv_completed_courses` (`StudentUserId, CourseId` benzersiz, `CompletedAt`, `Source`: `MoodleImport` / elle). `CourseCompletionsStep` ([kaynak][n-completions-step]) kimliği korur, kullanıcı ve ders eşlemesi yoksa satırı atlar ve kayıp bilgi raporuna yazar; pozitif `timecompleted` UTC'ye çevrilir, boş/sıfır tamamlanmamış sayılır; `timeenrolled`, `timestarted`, `reaggregate` hedefte karşılıksızdır ve raporlanır. Tekrar koşusu yeni satır eklemez; deneme modu hedefe yazmaz.
+
+### Kanıt
+
+`CourseCompletionsMigrationTests.Runner_imports_using_mapped_references_and_preserves_ids_across_retries` — **Yeni koşu:** geçti. **Tarihsel (06.12.2026, main `428a126`):** CLI ile geçici PostgreSQL veritabanlarında örnek veriyle deneme / ilk aktarım / tekrar koşuları ([deneme][e-dry], [ilk][e-first], [tekrar][e-second]). Gerçek Moodle verisiyle aktarım **yapılmadı**.
+
+## 6. Kontenjan ve danışman onayı ayarı yönetimi (ADV-BR-04, ADV 1 tarafı)
+
+### Eskide
+
+Moodle'da kayıt ve yetki kontrolleri bağlam ve yetenek üzerinden `has_capability()` ile yapılır ([`accesslib.php:432`][m-has-capability]; WBS-1 ADV-BR-04). T-ADV-E03'te `danisman1`'in `enrol/manual:enrol` yeteneği olmadığı doğrulandı: Moodle'da danışman yetkisi tanımlı değildir (ADV-BUG-03).
+
+### Yolu
+
+K4 ile ADV yetenekleri `CapabilityRules`'a eklendi (İrem, #123). WBS-2 ve sözleşmeler kontenjan yönetimi için yol tanımlamadığından `/advising-settings` yolları **geçici tasarım kararıdır** ve ekip onayını bekler ([WBS-4 §1.11](../WBS-4-yeni-islevler-aktarim.md), #125). Ayar yazımı K1 kilidini alır ve dersin varlığını kilit altında yeniden doğrular (silme işi bekleyen ders `404`).
+
+### Yenide
+
+`GET`/`PUT /api/v1/courses/{courseId}/advising-settings` ([AdvEndpoints][n-endpoints], [AdvCourseAdvisingSettingsService][n-settings]) ders bağlamında `adv.capacity.manage` ister (site yöneticisi ve dersin öğretmeni). Kontrol sırası `401` → `403` → `422` → `404` → `409 version_conflict`; bilinmeyen alan `400`.
+
+### Kanıt
+
+| Gereksinim | Test | Kanıt türü ve sonuç |
+| --- | --- | --- |
+| ADV-BR-04 (ADV 1 tarafı) | T-ADV-E03 (Moodle, tarihsel); `AdvCourseSettingsTests` (7; ör. `Endpoints_require_a_session_and_adv_capacity_manage_in_the_course_context`, `Concurrent_updates_with_the_same_version_have_exactly_one_winner`, `Update_waits_for_a_running_capacity_gate_and_the_next_gate_reads_the_new_limit`) | **Yeni koşu:** geçti. `adv.request.create`, `adv.prerequisite.manage` ve `adv.completion.manage` `CapabilityRules`'ta tanımlı ama ADV servislerinde **uygulanmıyor** (talep servisi oturumu olan her kullanıcıya açık; yönetim uçları yok). **WBS-5 bekliyor.** |
+
+## 7. Danışman ataması sorgusu (`IAdvisorAssignmentQuery`; K4)
+
+### Eskide
+
+Moodle'da danışman ataması yoktur (ADV-BUG-03); `danisman1` örnek veride özel oluşturulmuş bir hesaptır ([WBS-1 §4.3.1](../WBS-1-analiz.md)).
+
+### Yolu
+
+Arayüz PLAN için İrem tarafından tanımlandı (PLAN-FR-05); ADV 1 gerçek gerçeklemesini yazdı (#119) ve ADV 2 karar yetkisinde kullanıyor. "Danışmanın öğrencileri" sorgusu ADV 2 için ihtiyaç olarak belirlendi ([WBS-4 §1.9](../WBS-4-yeni-islevler-aktarim.md)). Bu ihtiyaç için arayüze `GetAdviseeIdsAsync(advisorId)` eklendi ve main'e birleşti (#139); arayüz böylece ADV'nin altıncı ortak sözleşmesi oldu. `FindActiveAdvisorIdAsync` davranışı değişmedi. Sözleşme belgesi U-8 kapsamında güncellendi: [ADV ortak sözleşmeleri][contracts] altı ortak arayüz listeler ve tanımı §5.7'de verir. Exception fırlatmama garantisi yalnız geçersiz kimlik (≤ 0) içindir; geçerli kimlikle yapılan çağrıda veritabanı hataları ve iptal çağırana yayılır (§5.0).
+
+### Yenide
+
+- `FindActiveAdvisorIdAsync(studentId)`: öğrencinin etkin danışmanı; yoksa veya kimlik ≤ 0 ise `null`. `adv_advisor_assignments` tablosunda öğrenci başına tek etkin atama kısmi benzersiz indeksle garanti edilir; geçmiş atamalar silinmez.
+- `GetAdviseeIdsAsync(advisorId)`: yalnız etkin atamalardaki öğrenci kimlikleri, artan sırada ve tekrarsız; yoksa veya kimlik ≤ 0 ise boş liste; sayfalama yok. `(AdvisorUserId, Active)` indeksini kullanır.
+- Gerçek: `AdvAdvisorAssignmentQuery` ([kaynak][n-advisor]); sahte: `FakeAdvisorAssignmentQuery` (danışman 5 → öğrenci 6, 7), yalnız geliştirme sahteleri açıkken.
+
+### Kanıt
+
+`AdvServicesPostgresTests.Advisor_query_returns_only_the_active_assignment` ve `Advisee_query_returns_only_students_of_active_assignments_in_ascending_order` (pasif atama, başka danışmana geçen öğrenci, geçersiz kimlik, iki sorgunun tutarlılığı); `AdvisorAssignmentQueryFakeTests` (birim) — **Yeni koşu:** geçti. Danışman atamasını yöneten servis veya aktarım yoktur; inceleme tabanında atama verisi yalnız testlerde yazılır.
+
+## 8. Ders silindiğinde ADV verisi (U-8)
+
+### Eskide
+
+`delete_course()` ([`moodlelib.php:4470`][m-delete-course]) içeriği `remove_course_contents()` ([`moodlelib.php:4594`][m-remove-contents]) ile temizler. Tamamlama bilgisi notlardan ve kayıtlardan önce silinir ([`moodlelib.php:4617-4619`][m-remove-completion]): `completion_info::clear_criteria()` dersin tamamlama ölçütlerini ve başka derslerde bu dersi "ders tamamlama" ölçütü olarak gösteren kayıtları kaldırır, ardından `course_completions` satırlarını siler ([`completionlib.php:497`][m-clear-criteria], [`completionlib.php:918-922`][m-delete-completions]). Kayıtlar `enrol_course_delete()` ile silinir ([`moodlelib.php:4766`][m-enrol-delete]). Moodle'da kayıt talebi ve onay geçmişi olmadığı için korunacak bir karar geçmişi de yoktur. Ayrıntılı silme akışı: [CRS kaydı §3](CRS.md#3-senkron-ve-arka-planda-ders-silme).
+
+### Yolu
+
+ADV tabloları ayrı `AdvDbContext`'te ve `CourseId`'ye FK'siz olduğu için silinen dersin ADV satırları kendiliğinden temizlenmiyordu (sözleşme U-8). Çözüm, diğer modüllerdeki gibi CRS'nin commit sonrası `course.deleted` olayına bağlanan bir uzantı ve silmeden önce çalışan bir ön kontrol oldu. Kararlar ([sözleşme §6 "U-8 ders yaşam döngüsü kilidi"][contracts]):
+
+- **Karar geçmişi korunur.** Talepler silinmez; olay zamanı `CourseDeletedAt` olarak yazılır. Karar verilmiş talepler (`Approved`, `Rejected`, `AutoApproved`) durumlarını ve karar alanlarını korur.
+- **Bekleyen talep kapanır.** `Pending` talepler yeni `CourseDeleted = 5` durumuna geçer; karar veren, karar zamanı ve gerekçe boş kalır.
+- **Ön şart olan ders silinemez.** Başka bir dersin ön şartı olan dersin silinmesi `409 course_required_as_prerequisite` ile reddedilir. Moodle başka derslerdeki bağlı ölçütleri sessizce kaldırır; yeni sistem ön şart grafiğini bozmamak için silmeyi engeller (bilinçli fark).
+- **Yarış ders başına yaşam döngüsü kilidiyle çözülür** (`pg_advisory_xact_lock(0x55384C43, courseId)`). Silme bu kilidi CRS transaction'ında, ADV yazım yolları ADV transaction'ında K1'den sonra alır ve dersi kilit altında yeniden okur. Böylece silme sırasında yeni talep, ayar yazımı veya otomatik onay silinen derste satır bırakmaz. Önceki "danışman onayı gereken derste Pending satırı ADV kilidi olmadan eklenir" riski bu kuralla kapandı.
+
+Aşama 1–3 (yaşam döngüsü kilidi, CRS silme ön kontrolü, temizlik ve işleme kaydı) Codex ile, aşama 4 (ADV yazım yollarının kilide katılması) Claude Code (Claude Opus 5.5) ile üretildi. Kapsam dışında kalan iki konu aşağıda açık tutuldu.
+
+### Yenide
+
+- **Ön kontrol:** `AdvCourseDeletionGuard` ([kaynak][n-guard]) `ICourseDeletionGuard`'ı uygular. CRS senkron silme, kuyruğa alma ve işçi yolları bu kontrolden geçer; işçi kontrolü tekrarlar ve ön şart çakışmasını kalıcı iş hatası olarak kaydeder.
+- **Temizlik:** `AdvCourseDeletedExtension` ([kaynak][n-deleted], `adv.course-deleted.v1`) commit sonrası çalışır. Önce silinen derse ait işaretlenmemiş talep satırlarını `FOR UPDATE` ile kilitler, sonra K1'i beklemeden dener (meşgulse olay sonraki turda yeniden denenir). Talepleri işaretler; dersin ön şart kurallarını, kontenjan satırını ve her iki kaynaktan (`Manual`, `MoodleImport`) gelen tamamlama kayıtlarını siler. Danışman atamaları derse bağlı olmadığı için korunur. Silinen ders beklenmedik şekilde hâlâ başka bir dersin ön şartıysa temizlik durur ve alındı yazılmaz.
+- **Tekrar teslim:** İşleme kaydı (`adv_course_deletion_receipts`, olay kimliği birincil anahtar) temizlikle aynı ADV transaction'ında yazılır; aynı olay ikinci kez işlenmez. CRS teslim alındısı ADV commit'inden sonra yazılır.
+- **Veri bütünlüğü:** `CK_adv_enrolment_requests_course_deleted` kısıtı `CourseDeleted` durumunda `CourseDeletedAt`'in dolu ve gerekçenin boş olmasını, `Pending` talepte `CourseDeletedAt`'in boş olmasını zorlar. `AdvCourseDeletionCleanup` migration'ı eski kararları korur.
+
+### Kanıt
+
+| Konu | Test | Kanıt türü ve sonuç |
+| --- | --- | --- |
+| Temizlik, geçmişin korunması, Pending → `CourseDeleted`, tekrar teslim | `AdvCourseDeletedExtensionTests` (ör. `Committed_deletion_preserves_history_and_dispatch_replay_is_idempotent`, `Receipt_insert_failure_rolls_back_cleanup_and_delivery_can_be_retried`, `An_unexpected_incoming_prerequisite_blocks_cleanup_without_acknowledgement`, `Cleanup_waits_for_request_row_before_taking_k1`) | **Yeni koşu (U-8 tam paket):** geçti. |
+| Ön şart olan dersin silinmesi | `CrsAdvDeletionGuardTests` (ör. `Delete_returns_409_for_a_required_course_without_enqueuing`, `Worker_rechecks_rules_after_enqueuing_and_does_not_retry_a_conflict`) | **Yeni koşu:** geçti. |
+| Yaşam döngüsü kilidi ve ADV yazım yolları | `AdvCourseLifecycleLockTests`, `AdvLifecycleWritePathsTests` (ör. `New_request_waits_for_deletion_and_is_not_left_on_a_deleted_course`, `Settings_update_waits_for_deletion_and_rechecks_the_course`, `Half_finished_auto_approval_is_not_completed_for_a_deleted_course`), `AdvAutoApprovalLockOrderTests` | **Yeni koşu:** geçti. |
+| Migration | `AdvCourseDeletionMigrationTests.Upgrade_preserves_legacy_decisions_and_requires_a_deletion_marker_for_status_five`; `dotnet ef migrations has-pending-model-changes` (bekleyen model değişikliği yok); son migration'ın hedef modeli model anlık görüntüsüyle aynı | **Yeni koşu:** geçti. |
+
+Moodle'da aynı senaryo koşulmadı; **WBS-5 kapsam dışı** (GRD ve ASG temizliği gibi).
+
+## ADV 2: Danışman onay akışı
+
+ADV-FR-04, ADV-FR-05, ADV-NFR-01; `IAdvisorDecisionService`, onay sayfası. Sorumlu: Fatma Zehra. Kod: #135 (görev 12), #137 (görev 13, sayfa düzeni ve liste güvenliği), görev 15 (`fatma/adv2-tamamlama`: U-8 silinmiş ders kontrolü, altıncı sözleşmeyle liste).
+
+### Eskide
+
+Moodle'da danışman onayı yoktur. `enrol_user()` kaydı doğrudan oluşturur; kayıt satırı (`user_enrolments`) onay/ret durumu, gerekçe ya da onaylayan kişi taşımaz (ADV-BUG-02). "Danışman" rolü veya yeteneği de tanımlı değildir (ADV-BUG-03). Onay süreci sistem dışında (e-posta vb.) yürür. Kaynak satırları ve tablo tanımı [WBS-1 §4.3](../WBS-1-analiz.md) ADV-BUG-02/03 satırlarındadır; bu kayıt için yeniden doğrulanmadı. Moodle'da karşılaştırılacak bir davranış olmadığından bölüm Y sınıfıdır.
+
+### Yolu
+
+- **YZ bağlamı:** [ADV ortak sözleşmeleri][contracts] §5.6 (`IAdvisorDecisionService`) ve §6 (kilit sırası), Sinem'in ADV 1 servisleri (`AdvStudentCapacityGate`, `CrsCourseEnrolmentCommand`), İrem'in `CapabilityRules` (`adv.request.decide`, #123), mevcut CRS deseni (servis Infrastructure'da, uç Api'de, sayfa Web'de `*ApiClient` → `*BrowserHttpHandler` → `adv-api.js`). Kod Claude Code ile üretildi; her görevde plan uygulanmadan önce reviewer ajanına onaylatıldı.
+- **Kararlar:**
+  - Karar yetkisini ADV verir: öğrencinin etkin danışmanı (ADV ataması, K4) ya da site bağlamında `adv.request.decide` (yalnız site yöneticisi). CRS `course.role.assign`'ı tekrar sormaz (ekip kararı "Onayda yetki").
+  - Kilit sırası bütün kararlarda: talep satırı `FOR UPDATE` → K1 kontenjan kilidi → U-8 ders yaşam döngüsü kilidi (ikisi `IStudentCapacityGate` içinde) → CRS ders kilidi (komutun içinde). Bütün iş tek ADV transaction'ındadır; 404/409/422'de geri alınır, talep `Pending` kalır.
+  - Onayda kontenjan ve zorunlu ön şart (K7) kilit altında yeniden değerlendirilir; dolu derste `409 adv_course_full`, ön şart artık sağlanmıyorsa `409 adv_prerequisite_no_longer_met`.
+  - Danışman onayı istemeyen `Pending` talep yarım kalmış otomatik onaydır; danışman ona karar veremez (`409`). Aksi durumda ADV 1'in K1 → talep sırasıyla deadlock olurdu (görev 12 reviewer bulgusu).
+  - **Silinmiş ders (görev 15, ekip kararı):** yaşam döngüsü kilidi alındıktan sonra, onay ve ret dallanmasından önce ders CRS'den yeniden okunur (`AdvCourseLifecycleLock.IsCourseAvailableAsync`). Süren silme kilitte beklenir; silme commit edildiyse `409 adv_course_deleted` döner, talep değişmez ve ADV temizliği onu sonra `CourseDeleted` yapar. Önceden ret dalı dersi okumuyordu ve silinmiş dersin talebini `Rejected` yapabiliyordu. Sözleşme §6 bu durum için 404 öneriyordu; ekip kararı 409'dur (öteki ADV yazım yolları 404 verir).
+  - **Liste (görev 13 ve 15):** danışman yalnız etkin danışmanı olduğu öğrencilerin danışman onayı bekleyen taleplerini görür; site yöneticisi parametresiz istekte hepsini görür. Görünürlük karar ucundakiyle aynı sözleşmeden (`IAdvisorAssignmentQuery`) gelir. Görev 13'te öğrenci başına bir sorgu (N+1) bilinçli bırakılmıştı; görev 15'te altıncı ortak sözleşme (`GetAdviseeIdsAsync`, #139) ile öğrenci sayısından bağımsız iki gidiş-dönüşe indi.
+- **İnsan düzeltmeleri ve kararları:** ortak dosyalara (`DependencyInjection.cs`, `Program.cs`, `NavMenu.razor`) ve Sinem'in `AdvSkeletonTests.cs` dosyasına dokunma kullanıcı onayıyla yapıldı; 409 kararı ve kilit sırası Sinem'le birlikte alındı. YZ çıktısında elle kod düzeltmesi yapılmadı.
+
+### Yenide
+
+- **Servis:** `AdvAdvisorDecisionService` ([kaynak](../../src/Moodle.Infrastructure/Advising/AdvAdvisorDecisionService.cs)): `ListPendingAsync(advisorUserId?)`, `DecideAsync(requestId, {decision, reason, version})`. Kimlik `ICurrentUser`'dan, zaman `TimeProvider`'dan.
+- **Karar kaydı (ADV-FR-05):** `adv_enrolment_requests` satırında `Status` (`Approved`/`Rejected`), `DecidedByUserId`, `DecidedAt` (µs hassasiyeti), `Reason`; ret gerekçesi zorunlu (`422 adv_reason_required`), 1000 karakter üstü `422 adv_reason_too_long`; `Version` eşzamanlılık belirteci (`409 version_conflict`). Onayda CRS kaydının `EnrolledBy` alanı karar verendir. Yeni tablo veya migration yok.
+- **Uçlar** ([kaynak](../../src/Moodle.Api/Advising/AdvDecisionEndpoints.cs)): `GET /api/v1/enrollment-requests?status=pending[&advisorUserId=]`, `POST /api/v1/enrollment-requests/{id}/decision`. Oturumsuz `401`, AUTH yer tutucusu `503 auth_not_ready`, başka danışman `403`.
+- **Sayfa:** `/advising/requests` ([kaynak](../../src/Moodle.Web/Pages/AdvisorRequests.razor)), `crs-*` tablo düzeni, Durum sütunu, gerekçe alanı (`wwwroot/adv.css`), istek zinciri `AdvApiClient` → `AdvBrowserHttpHandler` → `wwwroot/adv-api.js`.
+- **Hata kodları:** `adv_course_deleted` ve `adv_reason_too_long` servis sabitleridir; `AdvErrorCodes` (Sinem) değişmedi.
+- **Sahte ile fark:** Liste artık tamamen `IAdvisorAssignmentQuery`'den gelir. Önceki kod gerçek atama tablosuyla join yaptığı için geliştirme sahtesi (`FakeAdvisorAssignmentQuery`) açıkken liste boş dönebiliyordu; şimdi karar ucuyla tutarlıdır.
+
+### Kanıt
+
+| Konu | Test | Kanıt türü ve sonuç |
+| --- | --- | --- |
+| Liste: yalnız atanmış öğrenciler, site yöneticisi, 401/403/422 | `AdvDecisionPostgresTests.ADV_FR_04_advisor_lists_only_pending_approval_requests_of_assigned_students`, `AdvDecisionEndpointTests.ADV_NFR_01_pending_list_hides_requests_of_another_advisors_students` | **Yeni koşu (görev 15):** geçti, değişmeden. |
+| Liste sorgu sayısı (altıncı sözleşme) | `ADV_NFR_01_pending_list_reads_advisees_once_without_per_student_queries` (sayaçlı sarmalayıcı: `GetAdviseeIdsAsync` 1, `FindActiveAdvisorIdAsync` 0 çağrı) | **Yeni koşu (görev 15):** geçti. |
+| Onay sırasında ders silme yarışı | `ADV_FR_04_approve_waits_for_course_deletion_and_returns_409_when_it_commits` (commit: `409`, talep `Pending`/sürüm 1, CRS kaydı yok; rollback: `Approved`), `ADV_FR_05_reject_waits_for_course_deletion_and_keeps_the_request_pending`; karar yaşam döngüsü kilidinde beklerken `pg_locks` ile doğrulanır | **Yeni koşu (görev 15):** geçti. |
+| Bekleyen silme işi olan ders | `ADV_FR_04_decision_on_a_course_with_a_pending_deletion_job_returns_409` (onay ve ret) | **Yeni koşu (görev 15):** geçti. |
+| Karar, gerekçe, kontenjan, K7, kısmi başarısızlık, yetki | `AdvDecisionPostgresTests` (`ADV_FR_04_*`, `ADV_FR_05_*`, `ADV_NFR_01_*`), `AdvDecisionEndpointTests`, `AdvDecisionTests` (birim/bUnit), `tests/web/adv-api.test.mjs` | **Yeni koşu (görev 15 tam paket):** geçti. |
+
+Moodle'da karşılığı olmadığı için WBS-5 karşılaştırması yapılmadı; kabul ölçütleri (T-ADV-04, 05, 08) geliştirme testleriyle karşılanır. Bağımsız WBS-5 testi bekliyor.
+
+## Kapsam sınırları ve açık değerlendirmeler
+
+| Moodle davranışı / konu | Yeni sistem karşılığı / sınır |
+| --- | --- |
+| Self-enrolment örneği başına kontenjan (`customint3`) | Ders başına tek kontenjan, tüm Student kayıt yollarını kapsar (K2). `customint3` → `MaxActiveStudents` aktarım eşlemesi ekip kararı değil, açık (U-9). |
+| Kayıt anahtarı, kohort kısıtı (self-enrolment) | Taşınmadı; ADV'nin kapsamında değil. |
+| Ön şart tanımlama (ADV-FR-01) | **Yapılmadı.** Servis, API ve sayfa yok; döngüsel ön şart ve yol adları ekip kararını bekliyor. |
+| Öğrenci kayıt talebi API'si ve sayfası | **Yapılmadı.** `IEnrolmentRequestService` yalnız servis düzeyinde var; uçtan uca kabul (T-ADV-01–03, 06) bunu bekliyor. |
+| Tamamlanan dersin elle işaretlenmesi | **Yapılmadı.** `adv.completion.manage` tanımlı, servis ve uç yok. |
+| K4 `adv.request.create` | `CapabilityRules`'ta kural var (#123), talep servisi uygulamıyor; "öğrenci" tanımı ekip kararı. |
+| Ders silmede bağlı tamamlama ölçütlerinin kaldırılması (`clear_criteria()`) | Başka bir dersin ön şartı olan ders silinemez (`409 course_required_as_prerequisite`); bilinçli fark (§8). |
+| Ders silmede kayıt ve tamamlama verisinin silinmesi | Talepler silinmez, `CourseDeletedAt` ile işaretlenir; Pending → `CourseDeleted`. Ön şart, kontenjan ve tamamlama satırları silinir (§8). |
+| Tamamlama aktarımı ile ders silme eşzamanlılığı (U-8) | **Açık, ekip kararı bekliyor.** `CourseCompletionsStep` yaşam döngüsü protokolüne katılmaz; canlı silmeyle eşzamanlı ya da silinmiş derse ait eşlemeyle çalışırsa yetim tamamlama kaydı bırakabilir. Karar verilene kadar canlı silmeyle eşzamanlı çalıştırılmamalı ([sözleşme §6][contracts]). |
+| ADV 2 ret dalında silinmiş ders kontrolü (U-8) | **Açık (Fatma Zehra).** Ret dalı dersi kilit altında yeniden okumaz; silme commit'i ile ADV temizliği arasında verilen ret, silinen dersin talebini `Rejected` yapabilir ([sözleşme §6][contracts]). |
+| `modifierid` → `EnrolledBy` | Moodle son değiştireni tutabilir; yeni sistem ilk kaydı yapanı tutar. Sonradan güncellenmiş Moodle kayıtlarında aktarılan değer farklı anlam taşır (aktarım kayıp bilgi raporu). |
+| Elle kayıt ucunun `EnrolledBy/EnrolledAt` yazması (U-10) | Uygulanmış öneri; ekip cevabı bekliyor. |
+| `/advising-settings` yolları | Geçici tasarım kararı; ekip onayı bekliyor. |
+| Danışman ataması yönetimi | Atama yazan servis, API veya aktarım yok. |
+| Moodle tamamlama verisinin gerçek aktarımı | Yalnız örnek veriyle doğrulandı. |
+
+## YZ kullanımı ve doğrulanabilir insan katkısı
+
+ADV 1 kodu, testleri ve belgeleri Claude Code (Claude Opus 5.5) ile üretildi; adım adım YZ kayıtları [WBS-4 §1.5–1.12](../WBS-4-yeni-islevler-aktarim.md) bölümündedir. Doğrulanabilir insan kararları: K1–K7 ekip kararları ve K2'nin 06.12.2026 güncellemesi ([sözleşme §8][contracts]); K1 için tek sahipli ADV danışma kilidinin seçimi; fast-forward ve birleştirme adımlarının onayı; kapsamın her adımda daraltılması (ön şart yönetimi, talep API'si, U-8 bekletildi); commit, push ve PR'ların kullanıcı tarafından yapılması (#85, #114, #117, #118, #119, #125, #128, #129, #131). WBS-4'teki kayıtlara göre insan incelemesi bu adımlar için henüz kaydedilmedi. Harcanan süre ölçülmedi.
+
+## WBS-5 karşılaştırma durumu
+
+- **Eski sistem gözlemleri:** T-ADV-E01–E04, Moodle 5.3.1'de PHP CLI ile ([WBS-1 §4.3.10](../WBS-1-analiz.md), İrem, 22.11.2026 onaylı). Bu kayıt için yeniden koşulmadı.
+- **Yeni sistem kanıtı:** Bu kayıttaki yeni koşu (59/59 entegrasyon, 51/51 birim, 07.12.2026) ve [WBS-5 §7](../WBS-5-karsilastirmali-test.md) ADV 1 koşusu (57/57, main `12ad697`, 06.12.2026). Hepsi servis/API düzeyindedir.
+- **WBS-5:** ADV için eski–yeni karşılaştırma **bekliyor**. K sınıfı satırlar (ADV-FR-06, ADV-BR-01–04) öğrenci talep API'si yazılınca Moodle self-enrolment ile aynı senaryoda koşulacak. Beklenen farklar: kontenjanın kapsamı (örnek başına → ders başına), hata biçimi (Moodle mesajı → `409 adv_course_full`), `EnrolledBy`'ın anlamı.
+
+## Gereksinim, kaynak, uygulama ve test eşleme tablosu
+
+| Gereksinim | Eski kaynak ve veri | Yeni uygulama ve veri | Test eşlemesi | Doğrulanmış sonuç / açık nokta |
+| --- | --- | --- | --- | --- |
+| ADV-FR-01 (§1) | Karşılığı yok (ADV-BUG-01) | — | T-ADV-01 | **Yapılmadı.** |
+| ADV-FR-02 (§1) | [`condition.php:135`][m-availability], `course_completions` | `AdvPrerequisiteQuery`, `SubmitAsync`, `adv_prerequisite_rules`, `adv_completed_courses` | T-ADV-02; `AdvServicesPostgresTests` | Yeni koşu: servis testi geçti. Kabul bekliyor (talep API'si). |
+| ADV-FR-03 (§1) | Karşılığı yok | `SoftWarnings` | T-ADV-03 | Yeni koşu: servis testi geçti. Kabul bekliyor. |
+| ADV-FR-06 (§2) | [`enrol/self/lib.php:334-339`][m-self-capacity] | `CrsCourseEnrolmentCommand`, `AdvStudentCapacityGate`, `adv_course_capacities` | T-ADV-06, T-ADV-E01; `AdvServicesPostgresTests`, `CrsCourseEnrolmentCommandPostgresTests` | Yeni koşu geçti; Moodle T-ADV-E01 tarihsel geçti. WBS-5 bekliyor. |
+| ADV-BR-01 (§4) | [`enrollib.php:2145-2147`][m-modifier-create], [`2261-2262`][m-modifier-update] | `crs_enrolments.EnrolledBy/EnrolledAt` | `CrsEnrolmentAuditPostgresTests`, `CrsCourseEnrolmentCommandPostgresTests` | ADV 1 tarafı geçti; karar bilgisi ADV 2. WBS-5 bekliyor. |
+| ADV-BR-02 (§3) | [`install.xml:321`][m-ue-unique] | Bekleyen talep kısmi benzersiz indeksi, CRS benzersiz kaydı | `AdvPostgresTests`, `AdvServicesPostgresTests.K5_*` | Yeni koşu geçti. WBS-5 bekliyor. |
+| ADV-BR-03 (§2) | [`enrol/self/lib.php:334-339`][m-self-capacity] | Sınır düşürme, mevcut kayıt korunur | `AdvCourseSettingsTests` | Yeni koşu geçti. WBS-5 bekliyor. |
+| ADV-BR-04 (§6) | [`accesslib.php:432`][m-has-capability] | `adv.capacity.manage`, `AdvAuthorization` | T-ADV-E03; `AdvCourseSettingsTests` | Yeni koşu geçti; `adv.request.create`/`prerequisite.manage`/`completion.manage` uygulanmıyor. |
+| K4 danışman ataması (§7) | Karşılığı yok (ADV-BUG-03) | `AdvAdvisorAssignmentQuery`, `adv_advisor_assignments` | `AdvServicesPostgresTests.Advisor_query_*`, `Advisee_query_*` | Yeni koşu geçti. Main'de (#139); sözleşme §5.7. |
+| U-8 ders silme (§8) | [`moodlelib.php:4594`][m-remove-contents], [`completionlib.php:497`][m-clear-criteria] | `AdvCourseDeletionGuard`, `AdvCourseDeletedExtension`, `AdvCourseLifecycleLock`, `adv_course_deletion_receipts` | `AdvCourseDeletedExtensionTests`, `CrsAdvDeletionGuardTests`, `AdvLifecycleWritePathsTests` | Yeni koşu (tam paket) geçti. Tamamlama aktarımı ve ADV 2 ret dalı açık. |
+| ADV-FR-04, 05, ADV-NFR-01 | — | — | — | ADV 2 bölümünde (Fatma Zehra). |
+
+**YZ çalışma kaydı (07.12.2026):** Claude Code (Claude Opus 5.5) ile mevcut belgeler (WBS-1 §4.3, ADV ortak sözleşmeleri, WBS-4 §1, WBS-5 §7, izlenebilirlik) ve main `c165da7` üzerindeki ADV kodu derlendi; belgelerdeki iddialar koda karşı denetlendi (ör. `adv.request.create`'in servislerde uygulanmadığı, ADV `course.deleted` uzantısının olmadığı). Moodle satır numaraları WSL'deki `cfe123f2` kaynak ağacında okunarak doğrulandı. Build başarılı; hedefli ADV testleri yukarıdaki "Yeni koşu" sonuçlarıyla çalıştırıldı; tam paket çalıştırılmadı.
+
+**YZ çalışma kaydı (07.12.2026, U-8 güncellemesi):** Claude Code (Claude Opus 5.5) ile §7, §8 ve kapsam sınırları U-8 dalının (`d67e945`) koduna, sözleşme §6'ya ve testlerine göre güncellendi. Moodle silme akışı satırları `cfe123f2` kaynağında doğrulandı. Migration tutarlılığı EF aracıyla denetlendi. Tam paketler U-8 + main `0422394` ağacında çalıştırıldı (yukarıda); birleşim commit'inin ağacı koşulan ağaçla aynı olduğu için yeniden koşulmadı. ADV 2 bölümü değiştirilmedi.
+
+[m-availability]: https://github.com/moodle/moodle/blob/cfe123f26fc7071981fe949cb16cd5a08a8234f1/public/availability/condition/completion/classes/condition.php#L135
+[m-course-completions]: https://github.com/moodle/moodle/blob/cfe123f26fc7071981fe949cb16cd5a08a8234f1/public/lib/db/install.xml#L203
+[m-self-capacity]: https://github.com/moodle/moodle/blob/cfe123f26fc7071981fe949cb16cd5a08a8234f1/public/enrol/self/lib.php#L334-L339
+[m-enrol-user]: https://github.com/moodle/moodle/blob/cfe123f26fc7071981fe949cb16cd5a08a8234f1/public/lib/enrollib.php#L2113
+[m-ue-unique]: https://github.com/moodle/moodle/blob/cfe123f26fc7071981fe949cb16cd5a08a8234f1/public/lib/db/install.xml#L321
+[m-modifier-create]: https://github.com/moodle/moodle/blob/cfe123f26fc7071981fe949cb16cd5a08a8234f1/public/lib/enrollib.php#L2145-L2147
+[m-modifier-update]: https://github.com/moodle/moodle/blob/cfe123f26fc7071981fe949cb16cd5a08a8234f1/public/lib/enrollib.php#L2261-L2262
+[m-has-capability]: https://github.com/moodle/moodle/blob/cfe123f26fc7071981fe949cb16cd5a08a8234f1/public/lib/accesslib.php#L432
+[n-entities]: ../../src/Moodle.Domain/Advising/AdvisingEntities.cs
+[n-contracts]: ../../src/Moodle.Application/Advising/AdvisingContracts.cs
+[n-db]: ../../src/Moodle.Infrastructure/Advising/AdvDbContext.cs
+[n-lock]: ../../src/Moodle.Infrastructure/Advising/AdvCourseCapacityLock.cs
+[n-gate]: ../../src/Moodle.Infrastructure/Advising/AdvStudentCapacityGate.cs
+[n-command]: ../../src/Moodle.Infrastructure/Courses/CrsCourseEnrolmentCommand.cs
+[n-prereq]: ../../src/Moodle.Infrastructure/Advising/AdvPrerequisiteQuery.cs
+[n-capacity]: ../../src/Moodle.Infrastructure/Advising/AdvCapacityQuery.cs
+[n-request]: ../../src/Moodle.Infrastructure/Advising/AdvEnrolmentRequestService.cs
+[n-settings]: ../../src/Moodle.Infrastructure/Advising/AdvCourseAdvisingSettingsService.cs
+[n-advisor]: ../../src/Moodle.Infrastructure/Advising/AdvAdvisorAssignmentQuery.cs
+[n-endpoints]: ../../src/Moodle.Api/Advising/AdvEndpoints.cs
+[n-completions-step]: ../../src/Moodle.Infrastructure/Migration/Adv/CourseCompletionsStep.cs
+[m-delete-course]: https://github.com/moodle/moodle/blob/cfe123f26fc7071981fe949cb16cd5a08a8234f1/public/lib/moodlelib.php#L4470
+[m-remove-contents]: https://github.com/moodle/moodle/blob/cfe123f26fc7071981fe949cb16cd5a08a8234f1/public/lib/moodlelib.php#L4594
+[m-remove-completion]: https://github.com/moodle/moodle/blob/cfe123f26fc7071981fe949cb16cd5a08a8234f1/public/lib/moodlelib.php#L4617-L4619
+[m-enrol-delete]: https://github.com/moodle/moodle/blob/cfe123f26fc7071981fe949cb16cd5a08a8234f1/public/lib/moodlelib.php#L4766
+[m-clear-criteria]: https://github.com/moodle/moodle/blob/cfe123f26fc7071981fe949cb16cd5a08a8234f1/public/lib/completionlib.php#L497
+[m-delete-completions]: https://github.com/moodle/moodle/blob/cfe123f26fc7071981fe949cb16cd5a08a8234f1/public/lib/completionlib.php#L918-L922
+[n-lifecycle]: ../../src/Moodle.Infrastructure/Advising/AdvCourseLifecycleLock.cs
+[n-guard]: ../../src/Moodle.Infrastructure/Advising/AdvCourseDeletionGuard.cs
+[n-deleted]: ../../src/Moodle.Infrastructure/Advising/AdvCourseDeletedExtension.cs
+[contracts]: ../ADV-Ortak-Sozlesmeler-v3.md
+[trace]: ../izlenebilirlik.md
+[e-dry]: ../../ortam/testler/aktarim/evidence/adv-course-completions/dry/report.md
+[e-first]: ../../ortam/testler/aktarim/evidence/adv-course-completions/first/report.md
+[e-second]: ../../ortam/testler/aktarim/evidence/adv-course-completions/second/report.md

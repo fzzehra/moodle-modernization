@@ -40,6 +40,7 @@ internal static class CrsCourseDeletionRules
 {
     internal const string OperationInProgress = "course_operation_in_progress";
     internal const string CourseNotFound = "course_not_found";
+    internal const string RequiredAsPrerequisite = ICourseDeletionGuard.PrerequisiteConflict;
     internal const string Conflict = "course_deletion_conflict";
     internal const string DeletionFailed = "deletion_failed";
 
@@ -52,6 +53,8 @@ internal static class CrsCourseDeletionRules
     {
         CrsConflictException { Code: OperationInProgress } => new(CrsCourseDeletionJobState.Failed, OperationInProgress,
             "Bekleyen veya devam eden yedekleme/geri yükleme işlemi bulunduğu için ders silinemedi."),
+        CrsConflictException { Code: RequiredAsPrerequisite } => new(CrsCourseDeletionJobState.Failed, RequiredAsPrerequisite,
+            "Ders başka bir dersin ön koşulu olduğu için silinemez."),
         CrsConflictException => new(CrsCourseDeletionJobState.Failed, Conflict, "Ders silme işlemi mevcut kayıtlarla çakıştı."),
         KeyNotFoundException => new(CrsCourseDeletionJobState.Failed, CourseNotFound, "Silinecek ders bulunamadı."),
         _ when attempts < maxAttempts => new(CrsCourseDeletionJobState.Pending, DeletionFailed,
@@ -62,7 +65,7 @@ internal static class CrsCourseDeletionRules
 }
 
 /// <summary>Kalıcı silme kuyruğu. Kuyruğa alma, silme ile aynı ders satırı kilidi altında yapılır.</summary>
-public sealed class CrsCourseDeletionJobs(CrsDbContext db)
+public sealed class CrsCourseDeletionJobs(CrsDbContext db, ICourseDeletionGuard? deletionGuard = null)
 {
     /// <summary>
     /// Ders yoksa <see cref="KeyNotFoundException"/>, NFR-03 engeli varsa <see cref="CrsConflictException"/>.
@@ -74,7 +77,7 @@ public sealed class CrsCourseDeletionJobs(CrsDbContext db)
         var operations = new CrsCourseOperationRegistry(db);
         try
         {
-            var id = await operations.WithCourseLockAsync(courseId, async () =>
+            Task<Guid> EnqueueUnderGuardAsync() => operations.WithCourseLockAsync(courseId, async () =>
             {
                 // Ön kontrol; asıl kontrol worker'da silme kilidi altında tekrarlanır.
                 await operations.EnsureDeletionAllowedAsync(courseId, ct);
@@ -88,6 +91,9 @@ public sealed class CrsCourseDeletionJobs(CrsDbContext db)
                     """, ct);
                 return created;
             }, ct);
+            var id = await (deletionGuard is null
+                ? EnqueueUnderGuardAsync()
+                : deletionGuard.RunAsync(courseId, EnqueueUnderGuardAsync, ct));
             return (await FindAsync(id, ct))!;
         }
         catch (PostgresException ex) when (ex.SqlState == PostgresErrorCodes.UniqueViolation)

@@ -93,5 +93,8 @@ public class PlanAuthorizationTests
 
         public Task<int?> FindActiveAdvisorIdAsync(int studentId, CancellationToken ct = default) =>
             Task.FromResult(Assignments.TryGetValue(studentId, out var advisorId) ? (int?)advisorId : null);
+
+        public Task<IReadOnlyList<int>> GetAdviseeIdsAsync(int advisorId, CancellationToken ct = default) =>
+            Task.FromResult<IReadOnlyList<int>>(Assignments.Where(a => a.Value == advisorId).Select(a => a.Key).Order().ToList());
     }
 }

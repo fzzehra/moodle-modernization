@@ -106,3 +106,23 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Yapılan düzeltmeler:** İlk koşuda ders silme onay karması yanlış yerde arandı ve güncelleme formunda olmayan düğme (`saveandreturn`) kullanıldı; ikisi düzeltilip yeniden koşuldu. Mükerrer kısa ad mesajı boş okunuyordu; `alan_hatasi` eklendi. İnsan düzeltmesi: yok.
 **Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ~0,5 saat (oturum süresi, 06.12.2026 17:03–17:30 UTC)
 **Kanıt:** `seray/wbs5-wbs6-olcumler` (commit bekliyor), `ortam/testler/karsilastirma/evidence/t-crs-01-07/`, `ortam/testler/wbs6-k5/`, `ortam/testler/wbs6-k15/`. T-CRS `565aa5a`'da koşuldu; K5 ve K15 `fd142c7`'de (PR #126, #127 dahil) yeniden ölçüldü.
+
+## 10. WBS-6 §4 K13/K14 SonarCloud sonuçlarının yazılması
+
+**Model ve sürüm:** Claude Opus 5.5 (Claude Code, bulut oturumu + Mac klasör erişimi)
+**Kullanılan adım(lar):** Ölçüm sonuçlarının okunması ve yorumlanması, belge yazımı
+**Verilen bağlam:** WBS-6 §4, `quality/README.md` (resmî ölçüm koşulları), `quality/scripts/scope.py`, GitHub Actions'taki SonarCloud koşu sayfaları (#98 yeni, #3 eski), Seray'ın indirdiği iki rapor artifact'ı
+**Yapılan iş:** Analizlerin main'de koştuğu ve resmî ölçüm sayıldığı doğrulandı; K13 (derece, tekrar, S3776) ve K14 (`convention`) değerleri artifact'lardan okunup WBS-6 §4, §4.1 ve özet tablosuna yazıldı; kanıt dosyaları `ortam/testler/wbs6-k13-k14/` altına kopyalandı. Analiz yeniden koşulmadı.
+**Yapılan düzeltmeler:** S3776 eşik kaydı boş döndüğü için "0 aşım" karmaşıklık kanıtı sayılmadı. İnsan düzeltmesi: yok (inceleme bekliyor).
+**Harcanan süre:** İnsan: ~0,1 saat (artifact indirme) · YZ ile çalışma: ~0,3 saat (oturum süresi, 07.12.2026 11:40–12:00 UTC, tahmin)
+**Kanıt:** `seray/wbs6-k13-k14` (commit bekliyor), `ortam/testler/wbs6-k13-k14/NOT.md`
+
+## 11. FILE bağlantı dizesinde gömülü parolanın kaldırılması (SonarCloud S2068)
+
+**Model ve sürüm:** Claude Opus 5.5 (Claude Code, bulut oturumu)
+**Kullanılan adım(lar):** Kod düzeltme, birim testi yazımı, test koşusu
+**Verilen bağlam:** WBS-6 K6 bulgusu (`ortam/testler/wbs6-k6/NOT.md`, `FilesDatabaseConfiguration.cs` S2068), ADV/CRS düzeltmeleri (PR #114, #116) ve AUTH'taki aynı düzeltme (PR #143)
+**Yapılan iş:** `FilesDatabaseConfiguration` içindeki `Password=moodle` yedek bağlantı dizesi kaldırıldı; ADV/AUTH deseni uygulandı (`FILES_CONNECTION_STRING`, sonra `ConnectionStrings__Default`; ikisi de yoksa değer içermeyen hata). EF tasarım zamanı fabrikası katı kaldı, DI kaydı `FilesDatabaseConfiguration.Configure` ile bağlantı açılana kadar hata vermiyor (`UnconfiguredConnectionInterceptor`). `FilesDatabaseConfigurationTests` (13 test) eklendi. GRD (Zehra) ve AUTH'a (İrem) dokunulmadı.
+**Yapılan düzeltmeler:** YZ çıktısında düzeltme gerekmedi. İnsan düzeltmesi: yok (inceleme bekliyor).
+**Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ~0,1 saat (oturum süresi, 07.12.2026 19:29–19:35 UTC)
+**Kanıt:** `seray/file-s2068-fix` (commit bekliyor). Birim testleri 721/721, FILE ile ilgili entegrasyon testleri 146 geçti, 1 atlandı (önceden var olan atlama). Sinem'in K6 yeniden ölçümü bekleniyor.

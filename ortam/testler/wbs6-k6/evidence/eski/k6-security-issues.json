@@ -1,0 +1,843 @@
+{
+ "source": "sonar-security-issues.json ve sonar-vulnerabilities.json (artifact); author alanı çıkarıldı",
+ "security_issues": [
+  {
+   "key": "AaJIBjMSJfbagd_j3aJQ",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/course/classes/category.php",
+   "line": 1449,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjLzJfbagd_j3aJO",
+   "rule": "php:S2245",
+   "type": "VULNERABILITY",
+   "severity": "MAJOR",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "MEDIUM"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/course/classes/output/actionbar/group_selector_dropdown_form.php",
+   "line": 49,
+   "message": "Make sure that using this pseudorandom number generator is safe here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjL0Jfbagd_j3aJP",
+   "rule": "php:S2245",
+   "type": "VULNERABILITY",
+   "severity": "MAJOR",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "MEDIUM"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/course/classes/output/actionbar/user_selector_button.php",
+   "line": 59,
+   "message": "Make sure that using this pseudorandom number generator is safe here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjNGJfbagd_j3aKL",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/course/delete.php",
+   "line": 55,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjNGJfbagd_j3aKM",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/course/delete.php",
+   "line": 110,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjP1Jfbagd_j3aK8",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/draftfile.php",
+   "line": 80,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjPzJfbagd_j3aK6",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/enrol/locallib.php",
+   "line": 239,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjPzJfbagd_j3aK7",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/enrol/locallib.php",
+   "line": 345,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjONJfbagd_j3aKa",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/classes/session/database.php",
+   "line": 151,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjONJfbagd_j3aKb",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/classes/session/database.php",
+   "line": 194,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjONJfbagd_j3aKc",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/classes/session/database.php",
+   "line": 197,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjONJfbagd_j3aKd",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/classes/session/database.php",
+   "line": 223,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjOXJfbagd_j3aKe",
+   "rule": "php:S2092",
+   "type": "VULNERABILITY",
+   "severity": "MINOR",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "LOW"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/classes/session/manager.php",
+   "line": 520,
+   "message": "Make sure creating this cookie without the \"secure\" flag is safe here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjOKJfbagd_j3aKT",
+   "rule": "php:S2245",
+   "type": "VULNERABILITY",
+   "severity": "MAJOR",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "MEDIUM"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/classes/session/redis.php",
+   "line": 343,
+   "message": "Make sure that using this pseudorandom number generator is safe here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjOKJfbagd_j3aKU",
+   "rule": "php:S2245",
+   "type": "VULNERABILITY",
+   "severity": "MAJOR",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "MEDIUM"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/classes/session/redis.php",
+   "line": 417,
+   "message": "Make sure that using this pseudorandom number generator is safe here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjOKJfbagd_j3aKX",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/classes/session/redis.php",
+   "line": 483,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjOKJfbagd_j3aKY",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/classes/session/redis.php",
+   "line": 504,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjOKJfbagd_j3aKZ",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/classes/session/redis.php",
+   "line": 563,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjOKJfbagd_j3aKV",
+   "rule": "php:S2245",
+   "type": "VULNERABILITY",
+   "severity": "MAJOR",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "MEDIUM"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/classes/session/redis.php",
+   "line": 880,
+   "message": "Make sure that using this pseudorandom number generator is safe here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjOKJfbagd_j3aKW",
+   "rule": "php:S2245",
+   "type": "VULNERABILITY",
+   "severity": "MAJOR",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "MEDIUM"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/classes/session/redis.php",
+   "line": 885,
+   "message": "Make sure that using this pseudorandom number generator is safe here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjPIJfbagd_j3aKn",
+   "rule": "php:S2245",
+   "type": "VULNERABILITY",
+   "severity": "MAJOR",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "MEDIUM"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/filelib.php",
+   "line": 342,
+   "message": "Make sure that using this pseudorandom number generator is safe here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjPIJfbagd_j3aKo",
+   "rule": "php:S2245",
+   "type": "VULNERABILITY",
+   "severity": "MAJOR",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "MEDIUM"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/filelib.php",
+   "line": 344,
+   "message": "Make sure that using this pseudorandom number generator is safe here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjPIJfbagd_j3aKp",
+   "rule": "php:S5122",
+   "type": "VULNERABILITY",
+   "severity": "MAJOR",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "MEDIUM"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/filelib.php",
+   "line": 2123,
+   "message": "Make sure this permissive CORS policy is safe here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjPIJfbagd_j3aKq",
+   "rule": "php:S5122",
+   "type": "VULNERABILITY",
+   "severity": "MAJOR",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "MEDIUM"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/filelib.php",
+   "line": 2742,
+   "message": "Make sure this permissive CORS policy is safe here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjPIJfbagd_j3aKr",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/filelib.php",
+   "line": 4362,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjPIJfbagd_j3aKs",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/filelib.php",
+   "line": 4387,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjPIJfbagd_j3aKt",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/filelib.php",
+   "line": 4536,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjPIJfbagd_j3aKu",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/filelib.php",
+   "line": 4573,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjPIJfbagd_j3aKv",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/filelib.php",
+   "line": 4594,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjPIJfbagd_j3aKw",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/filelib.php",
+   "line": 5223,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjOlJfbagd_j3aKf",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/filestorage/file_storage.php",
+   "line": 120,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjOlJfbagd_j3aKg",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/filestorage/file_storage.php",
+   "line": 2063,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjOlJfbagd_j3aKh",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/filestorage/file_storage.php",
+   "line": 2107,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjOlJfbagd_j3aKi",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/filestorage/file_storage.php",
+   "line": 2179,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjOlJfbagd_j3aKj",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/filestorage/file_storage.php",
+   "line": 2393,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjOlJfbagd_j3aKk",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/filestorage/file_storage.php",
+   "line": 2420,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjOlJfbagd_j3aKl",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/filestorage/file_storage.php",
+   "line": 2474,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjOEJfbagd_j3aKS",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/lib/grade/grade_category.php",
+   "line": 2767,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjPXJfbagd_j3aK0",
+   "rule": "php:S5122",
+   "type": "VULNERABILITY",
+   "severity": "MAJOR",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "MEDIUM"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/login/token.php",
+   "line": 31,
+   "message": "Make sure this permissive CORS policy is safe here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjKcJfbagd_j3aJB",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/mod/assign/lib.php",
+   "line": 1422,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjLeJfbagd_j3aJL",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/mod/assign/locallib.php",
+   "line": 11971,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjLeJfbagd_j3aJM",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/mod/assign/locallib.php",
+   "line": 11978,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjKLJfbagd_j3aI9",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/mod/assign/submission/file/lib.php",
+   "line": 83,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  },
+  {
+   "key": "AaJIBjKMJfbagd_j3aI-",
+   "rule": "php:S4790",
+   "type": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "HIGH"
+    }
+   ],
+   "component": "fzzehra_moodle-legacy:public/mod/assign/submission/onlinetext/lib.php",
+   "line": 83,
+   "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-05T21:03:54+0000"
+  }
+ ],
+ "vulnerability_type_keys": [
+  "AaJIBjKLJfbagd_j3aI9",
+  "AaJIBjKMJfbagd_j3aI-",
+  "AaJIBjKcJfbagd_j3aJB",
+  "AaJIBjL0Jfbagd_j3aJP",
+  "AaJIBjLeJfbagd_j3aJL",
+  "AaJIBjLeJfbagd_j3aJM",
+  "AaJIBjLzJfbagd_j3aJO",
+  "AaJIBjMSJfbagd_j3aJQ",
+  "AaJIBjNGJfbagd_j3aKL",
+  "AaJIBjNGJfbagd_j3aKM",
+  "AaJIBjOEJfbagd_j3aKS",
+  "AaJIBjOKJfbagd_j3aKT",
+  "AaJIBjOKJfbagd_j3aKU",
+  "AaJIBjOKJfbagd_j3aKV",
+  "AaJIBjOKJfbagd_j3aKW",
+  "AaJIBjOKJfbagd_j3aKX",
+  "AaJIBjOKJfbagd_j3aKY",
+  "AaJIBjOKJfbagd_j3aKZ",
+  "AaJIBjONJfbagd_j3aKa",
+  "AaJIBjONJfbagd_j3aKb",
+  "AaJIBjONJfbagd_j3aKc",
+  "AaJIBjONJfbagd_j3aKd",
+  "AaJIBjOXJfbagd_j3aKe",
+  "AaJIBjOlJfbagd_j3aKf",
+  "AaJIBjOlJfbagd_j3aKg",
+  "AaJIBjOlJfbagd_j3aKh",
+  "AaJIBjOlJfbagd_j3aKi",
+  "AaJIBjOlJfbagd_j3aKj",
+  "AaJIBjOlJfbagd_j3aKk",
+  "AaJIBjOlJfbagd_j3aKl",
+  "AaJIBjP1Jfbagd_j3aK8",
+  "AaJIBjPIJfbagd_j3aKn",
+  "AaJIBjPIJfbagd_j3aKo",
+  "AaJIBjPIJfbagd_j3aKp",
+  "AaJIBjPIJfbagd_j3aKq",
+  "AaJIBjPIJfbagd_j3aKr",
+  "AaJIBjPIJfbagd_j3aKs",
+  "AaJIBjPIJfbagd_j3aKt",
+  "AaJIBjPIJfbagd_j3aKu",
+  "AaJIBjPIJfbagd_j3aKv",
+  "AaJIBjPIJfbagd_j3aKw",
+  "AaJIBjPXJfbagd_j3aK0",
+  "AaJIBjPzJfbagd_j3aK6",
+  "AaJIBjPzJfbagd_j3aK7"
+ ]
+}

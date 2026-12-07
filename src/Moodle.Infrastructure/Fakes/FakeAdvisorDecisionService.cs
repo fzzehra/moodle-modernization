@@ -25,9 +25,12 @@ public sealed class FakeAdvisorDecisionService(
     public async Task<IReadOnlyList<EnrolmentRequestInfo>> ListPendingAsync(int? advisorUserId = null, CancellationToken ct = default)
     {
         var userId = FakeAdvisingAccess.RequireUser(currentUser);
-        if (advisorUserId is { } other && other != userId && !state.ManagerUserIds.Contains(userId))
+        var isManager = advisorUserId != userId && state.ManagerUserIds.Contains(userId);
+        if (advisorUserId is { } other && other != userId && !isManager)
             throw new AppException("forbidden", "Başka bir danışmanın taleplerini görme yetkiniz yok.", 403);
         var advisor = advisorUserId ?? userId;
+        // Gerçek ADV 2 servisiyle aynı: yönetici parametresiz istekte bütün bekleyen talepleri görür.
+        var all = advisorUserId is null && isManager;
 
         List<EnrolmentRequest> pending;
         await state.RequestGate.WaitAsync(ct);
@@ -43,7 +46,7 @@ public sealed class FakeAdvisorDecisionService(
 
         var result = new List<EnrolmentRequestInfo>();
         foreach (var request in pending)
-            if (await advisors.FindActiveAdvisorIdAsync(request.StudentUserId, ct) == advisor)
+            if (all || await advisors.FindActiveAdvisorIdAsync(request.StudentUserId, ct) == advisor)
                 result.Add(FakeAdvisingState.ToInfo(request));
         return result;
     }
@@ -63,7 +66,8 @@ public sealed class FakeAdvisorDecisionService(
                 throw new AppException("forbidden", "Bu talep için karar yetkiniz yok.", 403);
             if (decision.Version != request.Version)
                 throw AppException.Conflict("version_conflict", "Talep başka bir istekle değişti; sayfayı yenileyip yeniden deneyin.");
-            if (request.Status != EnrolmentRequestStatus.Pending)
+            // Gerçek ADV 2 servisiyle aynı: onay istemeyen Pending talep yarım kalmış otomatik onaydır; onu ADV 1 tamamlar.
+            if (request.Status != EnrolmentRequestStatus.Pending || !request.RequiresAdvisorApproval)
                 throw AppException.Conflict(AdvErrorCodes.RequestNotPending, "Talep artık beklemede değil.");
 
             var now = state.Time.GetUtcNow();

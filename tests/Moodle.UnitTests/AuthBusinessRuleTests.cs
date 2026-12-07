@@ -369,6 +369,10 @@ public sealed class AuthBusinessRuleTests
 
         public Task<bool> HasSubmittedAsync(int assignmentId, int learnerId, CancellationToken ct = default) =>
             Task.FromResult(false);
+
+        public Task<IReadOnlyList<AssignmentInfo>> ListAsync(int afterId, int limit, CancellationToken ct = default) =>
+            Task.FromResult<IReadOnlyList<AssignmentInfo>>(this.Where(x => x.Key > afterId).OrderBy(x => x.Key).Take(limit)
+                .Select(x => new AssignmentInfo(x.Key, x.Value, "Ödev", null, null, null, false)).ToList());
     }
 
     private sealed class SuppressSave : SaveChangesInterceptor

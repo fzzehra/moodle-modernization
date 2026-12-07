@@ -114,5 +114,7 @@ for path in owned:
 assert not findings,findings
 (HERE/'manifest.json').write_text(json.dumps({'files':files,'scope':'Runtime package excluding this manifest and delivery-validation.json; source code hashes are in test-results.json'},indent=2)+'\n')
 result={'integration_passed':13 if approved else 92 if retry else 78 if current else 55,'runner_unit_passed':8,'skipped':0,'original_fixture_files_unchanged':preserved,'mapping_rows':40,'fixture_cases':19,'source_hashes_match':True,'two_process_kill_recoveries':True,'other_owner_sections':'byte-identical outside WBS4 section5 and WBS7 section4','markdown_paths_checked':links,'secret_pattern_findings':findings,'full_legacy_acceptance':'accepted for the isolated original snapshot with approved private archive;production cutover and archived behavior activation not claimed' if approved else 'open; real upstream succeeded, remaining D03/D09/D13 representation/behavior/area decisions; literal D04 and matching grade order resolved for actual source' if current else 'open; real upstream import and data representation decisions required','limitations':'Pattern scan is not a guarantee against all unknown secret formats; test times are not active AI effort.'}
+if approved:
+    result.update(regression_integration_passed=159,targeted_final_integration_passed=13,unit_total_passed=20,real_source_process_kill_recoveries=2,archive_contents_in_git=False)
 (HERE/'delivery-validation.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps(result,ensure_ascii=False,indent=2))

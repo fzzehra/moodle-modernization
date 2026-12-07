@@ -7,8 +7,8 @@
     },
     {
       "path": "verify_delivery.py",
-      "bytes": 9853,
-      "sha256": "84b42391bf128457434aab5917cdfdad97b8088f0a879f496ce8bb850bd4cb96"
+      "bytes": 10045,
+      "sha256": "3098a2effdb7d6ab78bf8aae73e21eef9c89a2390325157a2155716f834fcac4"
     },
     {
       "path": "COMPATIBLE-RETRY.md",
@@ -22,8 +22,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 16468,
-      "sha256": "5beea6196a08efac3df9577d321a4e68130a5ef3509403f8f0599b4deb767e6d"
+      "bytes": 16983,
+      "sha256": "22297b7fc610d66dd3224ce2002488d2314b47811d613c9c9c382ad90cceac37"
     },
     {
       "path": "inventory_live.py",
@@ -34,6 +34,11 @@
       "path": "mapping-bridge.json",
       "bytes": 18623,
       "sha256": "25d694cff6515cdc9d734c51cb1f374adf5c3716064cf39f5d4ef395731fb71a"
+    },
+    {
+      "path": "APPROVED-ARCHIVE.md",
+      "bytes": 7765,
+      "sha256": "aebae05e698ebf4d07e125d79598f539e2b33288ea5cf5a69722602aec9bb18d"
     },
     {
       "path": "live_validate.py",
@@ -297,8 +302,8 @@
     },
     {
       "path": "evidence/approved-archive-test-results.json",
-      "bytes": 5402,
-      "sha256": "d370a8ad64fd5954aec81380e076bc54e655d172fe33b6a8ace68c5d4fb0a340"
+      "bytes": 5475,
+      "sha256": "b3f793603e216fd6d845cffe1d891b6ee86634aae8533e9ac2af6022e5e85696"
     },
     {
       "path": "evidence/F11.json",

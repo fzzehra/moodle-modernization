@@ -119,5 +119,6 @@
       "raw_logs_and_trx_private": true,
       "evidence_directory": "evidence/approved-archive-latest"
     }
-  }
+  },
+  "application_code_commit": "dd2f380e3aae37f7212b9380ae76913c9d8399c4"
 }

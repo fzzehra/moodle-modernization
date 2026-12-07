@@ -361,6 +361,15 @@ Yeni boş hedefte gerçek Moodle dry/ilk/tekrar exit1: `assign.sendstudentnotifi
 
 Yeni boş hedefte gerçek Moodle dry/ilk/tekrar exit1/`assign.sendstudentnotifications`;499kaynak tablo önceki/yeni önce-sonra aynı, kendi9hedef tablo0satır. Kalan ekip kararları D03 dört boşnew kaydın kayıpsız temsili, D09 aktif bildirim/diğer eşlenmeyen davranış, D13 stamps/resource/draft alan-kapsam-yetki eşlemesidir. Genel rich text desteği eklenmedi. Tam kaynak sayı/hash/FK/kesinti kabulü verilemedi; fixture başarısı yerine geçirilmedi. #105 Draft. Eski kanıt/yerel hedef korundu. Bağımsız kalibre50VU üreticisi yok; yeni geçersiz yük yok, K10 başarısızlığı korunur. Aktif YZ/insan eforu ölçülmedi. Önceki denetim kayıtları tarihseldir; güncel engel listesi bu kayıttır.
 
+
+### 4.9 Onaylı arşiv ve gerçek kaynak kabulü — 08.12.2026
+
+[WBS-4 §5 nihai sonuçları](WBS-4-yeni-islevler-aktarim.md#5-veri-aktarımı-2-aslı-ceren) ve [gerçek protokol/kanıt](../ortam/testler/asg-grd/aktarim-gercek/APPROVED-ARCHIVE.md). Önceki 06.12 açık karar/uygulama kayıtları tarihseldir. Kullanıcının ilettiği Zehra/Sinem yazılı onayıyla D03/D09/D13 uygulandı: 4 özgün new, 4 ödev bildirim ayarı(toplam 199 metadata/config), 6 dosya+3 dizin metadata, 5 benzersiz blob özel UTF-8 JSON+SHA256 arşivinde. Konum/0700-0600 erişim ve 6 dosyadaMoodleSHA1/SHA256/size doğrulandı; kişisel arşiv Git’te değildir.
+
+Gerçek özgün Moodle 499 tablo hashleri eski/yeni önce-sonra aynı; canlı 4 ödev/10 teslim/5 kural/5 ödev notu/3 kategori/7 kalem/24 öğrenci notu=58 ürün satırı.58+4 new+9 dosya/dizin=71 kaynak satırı.7 kalemin 6’sı 0–100, 1’i 0–200 kaynak sınırıyla aynı; Sinem#149 backfill 4 mevcut ödev kalemini değiştirmedi, 0 oluşturdu, tekrar 0 insert/update. İki ayrı gerçek hedefte arşivblob sonrası/DB commit-map öncesi exit 137, devam/tekrar aynı hedef+arşiv, mükerrer 0. Geniş 159 entegrasyon+20 birim ve son 13 hedefli+20 birim ayrı hashlerle kayıtlı; örtüşür, toplanmaz. İlk iki başarısız dry denemesi korundu. İzole kaynak+onaylı arşiv kabulü sağlandı; üretim cutover veya arşivlenen davranışın aktifleştirilmesi değildir.
+
+#142 T-FILE-02/12 ekip kabulü gelmediği için öneri korunur; K17 Ölçülmedi/COCOMO değişmez. K8 browser 50 VU donanım engeli ve K10 DBRAM başarısızlığı korunur; aynıhostta geçersiz yük tekrarı yok. Diğer ekip bölümleri değişmedi. Aktif YZ/insan eforu Ölçülmedi; CI/merge ayrı PR105 üzerinden izlenir.
+
 ## 5. Nihai proje raporu (Fatma Zehra)
 
 Nihai rapor ayrı bir dosyada hazırlanır: [final-rapor.md](final-rapor.md). 07.12.2026 itibarıyla yalnız iskelet (bölümler, hedef uzunluklar, kaynaklar, bekleyenler) hazırdır; tam metin diğer parçalar bitince yazılır.

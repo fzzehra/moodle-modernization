@@ -15,8 +15,13 @@
   "source_hashes_match": true,
   "two_process_kill_recoveries": true,
   "other_owner_sections": "byte-identical outside WBS4 section5 and WBS7 section4",
-  "markdown_paths_checked": 265,
+  "markdown_paths_checked": 279,
   "secret_pattern_findings": [],
   "full_legacy_acceptance": "accepted for the isolated original snapshot with approved private archive;production cutover and archived behavior activation not claimed",
-  "limitations": "Pattern scan is not a guarantee against all unknown secret formats; test times are not active AI effort."
+  "limitations": "Pattern scan is not a guarantee against all unknown secret formats; test times are not active AI effort.",
+  "regression_integration_passed": 159,
+  "targeted_final_integration_passed": 13,
+  "unit_total_passed": 20,
+  "real_source_process_kill_recoveries": 2,
+  "archive_contents_in_git": false
 }

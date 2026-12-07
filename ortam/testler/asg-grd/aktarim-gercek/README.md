@@ -102,3 +102,7 @@ Yeni izole ortamda tekrar için prepare-schema test-only probe'u ve publish edil
 ## Sonar takip doğrulaması
 
 Main belge PR134 `6834921` normal merge ile korundu; yalnız kendi ek kayıtlarındaki çakışmalarda iki tam blok birlikte saklandı. ec204a8 CI SonarCloud reliability C bulgusunun kendi alanındaki döngü tanısı, nullable tarih dönüş tipi ve test dizi ayırması düzeltildi; suppress/eşik değişmedi. İlk yeniden derlemede test sabiti yanlış fixture sınıfına konduğu için CS0103 oluştu; başarısız log korundu, doğru test sınıfına taşındı. Sonra **92 entegrasyon+8 birim tekrar geçti,0fail/skip**. [Ayrı kaynak hashli kayıt](evidence/sonar-fix-test-results.json), ayrı70vaka evidence/sonar-fix altında. Eski92/78/55 kanıtları değişmedi. Bu davranış eşdeğer statik analiz düzeltmesi için tam Moodle tekrar çalıştırılmadı; gerçek tam kaynak raporu ec204a8 ikililerine aittir. D03/D09/D13 kabulü değişmedi; #105 Draft. Aktif YZ/insan eforu ölçülmedi. Son uzak CI sonucu ayrıca denetlenir.
+
+## 08.12.2026 güncel onaylı arşiv ve kabul
+
+[Onaylı arşiv, gerçek aktarım sayıları ve tekrar/kesinti](APPROVED-ARCHIVE.md). Önceki bölümler tarihsel kohortlardır;D03/D09/D13 artık bu özgün izole kaynakta uygulandı ve doğrulandı. Canlı58satır +arşiv4new/9dosya-dizin metadata=71kaynak satırı;D09bildirim4,toplammetadata199.6dosyaSHA1/SHA256/size eşleşti;backfill7gerçek kalemin sınırlarını değiştirmedi. Üretimcutover/eksikdavranışların yeniüründeetkinleşmesi iddia edilmez.

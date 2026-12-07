@@ -284,7 +284,7 @@ Moodle'da karşılığı olmadığı için WBS-5 karşılaştırması yapılmad�
 | Kayıt anahtarı, kohort kısıtı (self-enrolment) | Taşınmadı; ADV'nin kapsamında değil. |
 | Ön şart tanımlama (ADV-FR-01) | **Yapılmadı.** Servis, API ve sayfa yok; döngüsel ön şart ve yol adları ekip kararını bekliyor. |
 | Öğrenci kayıt talebi API'si ve sayfası | **Yapılmadı.** `IEnrolmentRequestService` yalnız servis düzeyinde var; uçtan uca kabul (T-ADV-01–03, 06) bunu bekliyor. |
-| Tamamlanan dersin elle işaretlenmesi | **Yapılmadı.** `adv.completion.manage` tanımlı, servis ve uç yok. |
+| Tamamlanan dersin elle işaretlenmesi | **Yapılmadı.** `adv.completion.manage` tanımlı, servis ve uç yok. Sözleşme 08.12.2026'da kararlaştırıldı ([WBS-2 §3.3.2][wbs2-adv]): `GET`/`PUT`/`DELETE /courses/{id}/completions...`; `MoodleImport` kaydı `409 adv_completion_imported`; `Version` yok, lifecycle kilidiyle son yazım kalır (bilinçli sınır); etkin Student kaydı şartı aranmaz. |
 | K4 `adv.request.create` | `CapabilityRules`'ta kural var (#123), talep servisi uygulamıyor; "öğrenci" tanımı ekip kararı. |
 | Ders silmede bağlı tamamlama ölçütlerinin kaldırılması (`clear_criteria()`) | Başka bir dersin ön şartı olan ders silinemez (`409 course_required_as_prerequisite`); bilinçli fark (§8). |
 | Ders silmede kayıt ve tamamlama verisinin silinmesi | Talepler silinmez, `CourseDeletedAt` ile işaretlenir; Pending → `CourseDeleted`. Ön şart, kontenjan ve tamamlama satırları silinir (§8). |

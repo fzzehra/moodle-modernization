@@ -473,6 +473,7 @@ ADV işleme kaydı (`adv_course_deletion_receipts`) ve temizlik tek ADV transact
 | K5 | `RequiresAdvisorApproval` | Ders bazlı, varsayılan false | `CourseCapacity.RequiresAdvisorApproval` (DB varsayılanı false) |
 | K6 | Kalıcılık | `AdvDbContext` ve `InitialAdv` iskelet PR'ına dahil | `src/Moodle.Infrastructure/Advising/` |
 | K7 | Onayda yeniden kontrol | Zorunlu ön şart ve kontenjan yeniden kontrol edilir; başarısızlıkta 409, talep Pending kalır | §5.6, `adv_prerequisite_no_longer_met` |
+| K8 | Tamamlama yönetimi uçları (08.12.2026, Sinem/Fatma Zehra/İrem) | `GET`/`PUT`/`DELETE /courses/{id}/completions...`, yetki `adv.completion.manage`. `Source=MoodleImport` kaydı değiştirilemez/silinemez (`409 adv_completion_imported`). `CompletedCourse`'a `Version` eklenmez; K1 ailesinden bir lifecycle kilidiyle yazımlar sıralanır, eşzamanlı iki yazımda **son yazım kalır** (bilinçli sınır, final raporda belirtilecek). Hedef öğrencinin derste etkin Student kaydı şart değildir; hedef kullanıcı var olmalı, öğretmen/yönetici yetki sınırı korunur | [WBS-2 §3.3.2](WBS-2-tasarim.md#332-rest-api) (servis/uç henüz yazılmadı) |
 
 ## 9. Güncel main ile uyumsuzluklar ve ek açık noktalar
 

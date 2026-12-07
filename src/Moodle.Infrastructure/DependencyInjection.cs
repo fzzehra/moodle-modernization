@@ -186,7 +186,7 @@ public static class DependencyInjection
         services.AddScoped<GrdService>();
 
         // FILE: Seray (altyapı), İrem, Aslı Ceren, Fatma Zehra. Gerçek gerçeklemeler hazır olunca sahteler silinir.
-        services.AddDbContext<FilesDbContext>(options => options.UseNpgsql(FilesDatabaseConfiguration.ConnectionString));
+        services.AddDbContext<FilesDbContext>(FilesDatabaseConfiguration.Configure);
         services.AddScoped<IFilePolicyRegistry, FilePolicyRegistry>();      // modüller IFilePolicy kaydeder; kayıtsız bileşende erişim reddedilir
         services.AddScoped<IFilePolicy, UserFilePolicy>();                  // İrem: taslak ve özel dosyalar yalnızca sahibine (component="user")
         // İçerik deposu: gerçek yerel disk gerçeklemesi (Seray, FILES_ROOT). Dosya servisi: geliştirmede açık istekle sahte.

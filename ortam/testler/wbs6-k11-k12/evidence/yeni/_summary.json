@@ -1,0 +1,57 @@
+[
+  {
+    "name": "login",
+    "url": "http://localhost:8080/login",
+    "totalViolations": 0,
+    "byImpact": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0
+    }
+  },
+  {
+    "name": "dashboard",
+    "url": "http://localhost:8080/courses",
+    "totalViolations": 0,
+    "byImpact": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0
+    }
+  },
+  {
+    "name": "course-view",
+    "url": "http://localhost:8080/courses/1",
+    "totalViolations": 0,
+    "byImpact": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0
+    }
+  },
+  {
+    "name": "assignment-view",
+    "url": "http://localhost:8080/assignments/1",
+    "totalViolations": 0,
+    "byImpact": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0
+    }
+  },
+  {
+    "name": "gradebook",
+    "url": "http://localhost:8080/courses/1/gradebook",
+    "totalViolations": 0,
+    "byImpact": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0
+    }
+  }
+]

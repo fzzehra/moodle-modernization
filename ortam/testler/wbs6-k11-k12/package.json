@@ -1,0 +1,13 @@
+{
+  "name": "wbs6-k11-k12-accessibility",
+  "private": true,
+  "description": "K12 (erişilebilirlik) ölçümü: axe-core ile WCAG 2.1 AA otomatik denetimi, eski Moodle ve yeni sistem.",
+  "type": "module",
+  "scripts": {
+    "scan": "node scan.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2",
+    "@axe-core/playwright": "4.10.1"
+  }
+}

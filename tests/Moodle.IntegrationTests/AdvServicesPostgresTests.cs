@@ -193,6 +193,38 @@ public sealed class AdvServicesPostgresTests(CrsPostgresFixture fixture) : IClas
         Assert.Null(await query.FindActiveAdvisorIdAsync(0));
     }
 
+    [Fact]
+    public async Task Advisee_query_returns_only_students_of_active_assignments_in_ascending_order()
+    {
+        int advisor = NextUser(), other = NextUser();
+        int first = NextUser(), second = NextUser(), moved = NextUser(), past = NextUser(), foreign = NextUser();
+        await using var s = Open(advisor);
+        var query = new AdvAdvisorAssignmentQuery(s.Adv);
+        Assert.Empty(await query.GetAdviseeIdsAsync(advisor));
+
+        var now = DateTimeOffset.UtcNow;
+        await AdvAsync(a => a.AdvisorAssignments.AddRange(
+            new AdvisorAssignment { AdvisorUserId = advisor, StudentUserId = second, AssignedAt = now, Active = true },
+            new AdvisorAssignment { AdvisorUserId = advisor, StudentUserId = first, AssignedAt = now, Active = true },
+            // Öğrenci başka danışmana geçti: eski atama pasif, etkin atama diğer danışmanda.
+            new AdvisorAssignment { AdvisorUserId = advisor, StudentUserId = moved, AssignedAt = now.AddYears(-1), Active = false },
+            new AdvisorAssignment { AdvisorUserId = other, StudentUserId = moved, AssignedAt = now, Active = true },
+            // Etkin ataması kalmamış öğrenci.
+            new AdvisorAssignment { AdvisorUserId = advisor, StudentUserId = past, AssignedAt = now.AddYears(-2), Active = false },
+            new AdvisorAssignment { AdvisorUserId = other, StudentUserId = foreign, AssignedAt = now, Active = true }));
+
+        Assert.Equal([first, second], await query.GetAdviseeIdsAsync(advisor));
+        Assert.Equal([moved, foreign], await query.GetAdviseeIdsAsync(other));
+        Assert.Empty(await query.GetAdviseeIdsAsync(first));       // öğrenci danışman değildir
+        Assert.Empty(await query.GetAdviseeIdsAsync(0));
+        Assert.Empty(await query.GetAdviseeIdsAsync(-1));
+
+        // İki sorgu aynı veriden tutarlı yanıt verir.
+        foreach (var student in await query.GetAdviseeIdsAsync(advisor))
+            Assert.Equal(advisor, await query.FindActiveAdvisorIdAsync(student));
+        Assert.Null(await query.FindActiveAdvisorIdAsync(past));
+    }
+
     // ------------------------------------------------------------- IEnrolmentRequestService
 
     [Fact]

@@ -1,0 +1,43 @@
+guest | 1
+silinmis | 0
+askida_veya_nologin | 0
+parola_6_disi(guest haric) | 0
+auth_manual_disi | 0
+profil_dolu(lang/tz/city/country/phone/address/desc/picture) | 0
+lang_dolu | 16
+sistem_rolu_manager_disi | 0
+siteadmins | 2
+ders_rolu_desteklenmeyen | 0
+ders_rolleri | editingteacher | 3
+ders_rolleri | student | 20
+ders_rolleri | teacher | 1
+kategori_ayrinti_dolu | 3
+kategori_ad_255_ustu | 0
+site_dersi | 1
+site_dersi_bolumleri | 0
+ders_ozet_dolu | 3
+ders_bicimleri | topics | 3
+bolum_ozet_dolu | 0
+bolum_gizli | 0
+bolum_kosullu | 0
+bolum_sequence_dolu | 4
+bolum_adi_bos | 3
+bolum_bileseni | 0
+enrol_ornekleri | manual | 3
+enrol_ornekleri | self | 3
+enrol_ornekleri | guest | 3
+kayit_yontemine_gore | manual | 24
+tekil_ders_kullanici | 24
+cok_yontemli_cift | 0
+cok_rollu_cift | 0
+rolsuz_kayit | 0
+askida_kayit | 0
+kayit_sureli(timestart/timeend) | 0
+modifierid_0 | 0
+modifierid_aktarilmayan | 0
+modifierid_dagilimi | 2 | 24
+sonradan_degismis_kayit | 0
+kontenjan_customint3 | 0
+gruplar | 0 | 0
+ders_tamamlama | 0
+kisa_ad_gorunmeyen_karakter | 0

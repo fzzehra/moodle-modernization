@@ -1,0 +1,11 @@
+select 'AspNetUsers', count(*) from "AspNetUsers";
+select 'kullanici_min_max_id', min("Id"), max("Id") from "AspNetUsers";
+select 'parola_ozeti_dolu', count(*) from "AspNetUsers" where "PasswordHash" is not null;
+select 'crs_categories', count(*) from crs_categories;
+select 'crs_courses', count(*) from crs_courses;
+select 'crs_sections', count(*) from crs_sections;
+select 'crs_enrolments', count(*) from crs_enrolments;
+select 'kayit_rolleri', "Role", count(*) from crs_enrolments group by 2 order by 2;
+select 'EnrolledBy_dolu', count("EnrolledBy"), 'EnrolledAt_dolu', count("EnrolledAt") from crs_enrolments;
+select 'askida_kayit', count(*) from crs_enrolments where "Suspended";
+select 'genel_bolum', count(*) from crs_sections where "Name"='Genel';

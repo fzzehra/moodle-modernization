@@ -22,7 +22,10 @@ public sealed class AdvStudentCapacityGate(AdvDbContext db, CrsDbContext crs) : 
         EnsureSameDatabase(db.Database.GetConnectionString(), crs.Database.GetConnectionString());
         // Çağıran ADV transaction'ı açtıysa ona katılır; danışma kilidi aynı oturumda yeniden girilebilir.
         await using var owned = db.Database.CurrentTransaction is null ? await db.Database.BeginTransactionAsync(ct) : null;
-        await AdvCourseCapacityLock.AcquireAsync(db, courseId, ct);
+        // U-8: K1 → ders yaşam döngüsü kilidi. Süren bir silme commit/rollback olana kadar beklenir; ADV bağlantısı kopsa
+        // bile kilit CRS transaction'ındadır. Dersin varlığını ve silme durumunu yazım kendi sırasıyla kilit altında okur
+        // (CRS komutu ders satırı + silme işi; CRS elle kayıt ders satırı), böylece mevcut hata öncelikleri değişmez.
+        await AdvCourseLifecycleLock.AcquireForWriteAsync(db, crs, [courseId], ct);
         var max = await db.CourseCapacities.AsNoTracking()
             .Where(x => x.CourseId == courseId).Select(x => x.MaxActiveStudents).SingleOrDefaultAsync(ct);
         var result = await write(max);

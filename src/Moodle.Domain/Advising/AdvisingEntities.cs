@@ -56,6 +56,9 @@ public sealed class EnrolmentRequest
 
     public DateTimeOffset? DecidedAt { get; set; }
 
+    /// <summary>Time of the CRS course deletion event, independent of the decision history.</summary>
+    public DateTimeOffset? CourseDeletedAt { get; set; }
+
     /// <summary>Rejected için zorunlu.</summary>
     public string? Reason { get; set; }
 

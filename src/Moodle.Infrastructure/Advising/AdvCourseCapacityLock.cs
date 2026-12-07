@@ -18,10 +18,23 @@ public static class AdvCourseCapacityLock
     /// komut biter bitmez bırakılır ve hiçbir şeyi korumaz.</exception>
     public static async Task AcquireAsync(AdvDbContext db, int courseId, CancellationToken ct)
     {
+        RequireTransaction(db, courseId);
+        await db.Database.ExecuteSqlAsync($"SELECT pg_advisory_xact_lock({Namespace}, {courseId})", ct);
+    }
+
+    internal static Task<bool> TryAcquireAsync(AdvDbContext db, int courseId, CancellationToken ct)
+    {
+        RequireTransaction(db, courseId);
+        return db.Database.SqlQuery<bool>($"""
+            SELECT pg_try_advisory_xact_lock({Namespace}, {courseId}) AS "Value"
+            """).SingleAsync(ct);
+    }
+
+    private static void RequireTransaction(AdvDbContext db, int courseId)
+    {
         ArgumentNullException.ThrowIfNull(db);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(courseId);
         if (db.Database.CurrentTransaction is null)
             throw new InvalidOperationException("ADV kontenjan kilidi açık bir ADV transaction'ı içinde alınmalıdır.");
-        await db.Database.ExecuteSqlAsync($"SELECT pg_advisory_xact_lock({Namespace}, {courseId})", ct);
     }
 }

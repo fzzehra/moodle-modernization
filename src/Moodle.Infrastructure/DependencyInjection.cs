@@ -154,6 +154,7 @@ public static class DependencyInjection
             : ActivatorUtilities.CreateInstance<Moodle.Infrastructure.Advising.AdvAdvisorDecisionService>(sp));
         // CRS-FR-11 / CRS-NFR-06: Crs:BackgroundDeletion:Enabled (varsayılan false) / PollIntervalMilliseconds / MaxAttempts.
         services.AddSingleton(sp => CrsBackgroundDeletionOptions.FromConfiguration(sp.GetRequiredService<IConfiguration>()));
+        services.AddScoped<ICourseDeletionGuard, Moodle.Infrastructure.Advising.AdvCourseDeletionGuard>();
         services.AddScoped<CrsCourseDeletionJobs>();
         services.AddScoped<CrsCourseDeletionProcessor>();
         services.AddHostedService<CrsCourseDeletionWorker>();
@@ -163,6 +164,7 @@ public static class DependencyInjection
         services.AddHostedService<CrsEventDispatchWorker>();
         // FILE: course.deleted olayında ders dosyalarını çöpe taşır (Seray). ASG ve GRD kendi uzantılarını aynı şekilde kaydeder.
         services.AddScoped<ICrsEventExtension, FileCourseDeletedExtension>();
+        services.AddScoped<ICrsEventExtension, Moodle.Infrastructure.Advising.AdvCourseDeletedExtension>();
 
         // Real CRS data must never inherit the synthetic evaluator-2/learner-3..5 grants.
         services.AddScoped<ISubmissionAccessPolicy, Moodle.Infrastructure.Assignments.AssignmentSubmissionAccessPolicy>();

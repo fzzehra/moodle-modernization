@@ -49,14 +49,17 @@ public sealed class CrsCourseDeletionProcessor(
         if (claimed is null) return false;
 
         // 2. Silme ve başarı kaydı aynı transaction'da: silindiği hâlde başarısız görünen iş oluşmaz.
-        Exception? failure = null;
-        await using (var transaction = await db.Database.BeginTransactionAsync(ct))
+        Exception failure;
+        try
         {
-            try
+            return await service.WithDeletionGuardAsync(claimed.CourseId, async () =>
             {
+                // The production guard owns the transaction. Direct CRS-only callers retain their local transaction.
+                await using var transaction = db.Database.CurrentTransaction is null
+                    ? await db.Database.BeginTransactionAsync(ct) : null;
                 var owned = await db.Database.SqlQuery<Guid>($"""
                     SELECT "Id" AS "Value" FROM crs_course_deletion_jobs
-                    WHERE "Id" = {claimed.Id} AND "State" = 2 FOR UPDATE
+                    WHERE "Id" = {claimed.Id} AND "State" = 2 AND "Attempts" = {claimed.Attempts} FOR UPDATE
                     """).ToListAsync(ct);
                 if (owned.Count == 0) return true; // Kurtarma tarafından geri alındı; başka bir tur işleyecek.
 
@@ -67,33 +70,32 @@ public sealed class CrsCourseDeletionProcessor(
                 if (categories.Count == 0) throw new KeyNotFoundException("Ders bulunamadı.");
 
                 // Mevcut silme: aynı ders kilidi, NFR-03 kontrolü, cascade ve CRS olayları (trigger) korunur.
-                await service.DeleteCourseAsync(claimed.CourseId, ct);
+                await service.DeleteCourseUnderGuardAsync(claimed.CourseId, ct);
                 await db.Database.ExecuteSqlInterpolatedAsync($"""
                     UPDATE crs_course_deletion_jobs
                     SET "State" = 3, "CompletedAt" = clock_timestamp(), "CategoryId" = {categories[0]},
                         "ErrorCode" = NULL, "ErrorMessage" = NULL
                     WHERE "Id" = {claimed.Id}
                     """, ct);
-                await transaction.CommitAsync(ct);
+                if (transaction is not null)
+                    await transaction.CommitAsync(ct);
                 return true;
-            }
-            catch (OperationCanceledException) when (ct.IsCancellationRequested)
-            {
-                await RollbackQuietlyAsync(transaction);
-                db.ChangeTracker.Clear();
-                await ReturnToPendingAsync(claimed.Id);
-                throw;
-            }
-            catch (Exception ex)
-            {
-                await RollbackQuietlyAsync(transaction);
-                failure = ex;
-            }
+            }, ct);
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            db.ChangeTracker.Clear();
+            await ReturnToPendingAsync(claimed.Id, claimed.Attempts);
+            throw;
+        }
+        catch (Exception ex)
+        {
+            failure = ex;
         }
 
         // 3. Hata kaydı silme transaction'ından ayrı, yeni bir transaction'da yapılır.
         db.ChangeTracker.Clear();
-        var outcome = CrsCourseDeletionRules.Classify(failure!, claimed.Attempts, options.MaxAttempts);
+        var outcome = CrsCourseDeletionRules.Classify(failure, claimed.Attempts, options.MaxAttempts);
         if (outcome.State == CrsCourseDeletionJobState.Failed && outcome.Code == CrsCourseDeletionRules.DeletionFailed)
             logger.LogError(failure, "Ders silme işi {JobId} (ders {CourseId}) başarısız oldu.", claimed.Id, claimed.CourseId);
         else
@@ -104,32 +106,26 @@ public sealed class CrsCourseDeletionProcessor(
             UPDATE crs_course_deletion_jobs
             SET "State" = {(int)outcome.State}, "ErrorCode" = {outcome.Code}, "ErrorMessage" = {outcome.Message},
                 "CompletedAt" = CASE WHEN {(int)outcome.State} = 4 THEN clock_timestamp() END
-            WHERE "Id" = {claimed.Id} AND "State" = 2
+            WHERE "Id" = {claimed.Id} AND "State" = 2 AND "Attempts" = {claimed.Attempts}
             """, CancellationToken.None);
         await failureTransaction.CommitAsync(CancellationToken.None);
         return true;
     }
 
-    private async Task ReturnToPendingAsync(Guid id)
+    private async Task ReturnToPendingAsync(Guid id, int attempts)
     {
         try
         {
             // Kapanış bir deneme hakkı tüketmez; başarısız olursa açılış kurtarması işi geri alır.
             await db.Database.ExecuteSqlInterpolatedAsync($"""
                 UPDATE crs_course_deletion_jobs SET "State" = 1, "Attempts" = GREATEST("Attempts" - 1, 0)
-                WHERE "Id" = {id} AND "State" = 2
+                WHERE "Id" = {id} AND "State" = 2 AND "Attempts" = {attempts}
                 """, CancellationToken.None);
         }
         catch (Exception ex)
         {
             logger.LogWarning(ex, "Ders silme işi {JobId} kapanışta Pending'e döndürülemedi.", id);
         }
-    }
-
-    private static async Task RollbackQuietlyAsync(Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction)
-    {
-        try { await transaction.RollbackAsync(CancellationToken.None); }
-        catch { /* Bağlantı koptuysa sunucu transaction'ı zaten geri alır. */ }
     }
 
     private sealed class ClaimRow

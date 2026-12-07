@@ -9,8 +9,9 @@ namespace Moodle.Infrastructure.Advising;
 /// <summary>
 /// YZ destekli (Claude Code). ADV 1 (Sinem): <see cref="ICourseAdvisingSettingsService"/> gerçeklemesi.
 /// Yazım, otomatik onay ve danışman onayıyla aynı ders başına ADV kontenjan kilidini alır (K1, sözleşme §6): kapı
-/// altında okunan sınır, komut dönene kadar bayatlamaz. CRS'de kilit alınmaz; dersin varlığı düz okumayla doğrulanır.
-/// Bu yüzden CRS ders kilidini tutan bir silme bu yazımı bekletmez, bu yazım da CRS'yi bekletmez.
+/// altında okunan sınır, komut dönene kadar bayatlamaz. K1'den sonra U-8 ders yaşam döngüsü kilidi ADV bağlantısında
+/// alınır; süren bir ders silmesi bitene kadar beklenir. CRS'de satır kilidi alınmaz; dersin varlığı kilit altında düz
+/// okumayla doğrulanır.
 /// </summary>
 public sealed class AdvCourseAdvisingSettingsService(AdvDbContext adv, CrsDbContext crs) : ICourseAdvisingSettingsService
 {
@@ -30,8 +31,9 @@ public sealed class AdvCourseAdvisingSettingsService(AdvDbContext adv, CrsDbCont
             throw AppException.Validation("validation_failed", "Sürüm negatif olamaz.");
 
         await using var transaction = await adv.Database.BeginTransactionAsync(ct);
-        await AdvCourseCapacityLock.AcquireAsync(adv, courseId, ct);
-        // Kilit beklenirken ders silinmiş ya da silme işine alınmış olabilir: varlık kilit altında yeniden doğrulanır.
+        // K1 → U-8 yaşam döngüsü kilidi. Kilit beklenirken ders silinmiş ya da silme işine alınmış olabilir: varlık
+        // kilit altında yeniden doğrulanır. Silme ADV bağlantısını kaybetse bile yaşam döngüsü kilidi CRS'de tutulur.
+        await AdvCourseLifecycleLock.AcquireForWriteAsync(adv, crs, [courseId], ct);
         await RequireCourseAsync(courseId, ct);
 
         var row = await adv.CourseCapacities.SingleOrDefaultAsync(x => x.CourseId == courseId, ct);
@@ -53,11 +55,7 @@ public sealed class AdvCourseAdvisingSettingsService(AdvDbContext adv, CrsDbCont
     /// <summary>CRS komutuyla aynı ölçüt: ders satırı yoksa ya da bekleyen/süren silme işi varsa 404.</summary>
     private async Task RequireCourseAsync(int courseId, CancellationToken ct)
     {
-        var exists = courseId > 0 && await crs.Courses.AnyAsync(c => c.Id == courseId, ct);
-        if (!exists || await crs.Database.SqlQuery<int>($"""
-                SELECT 1 AS "Value" FROM crs_course_deletion_jobs
-                WHERE "CourseId" = {courseId} AND "State" IN (1, 2)
-                """).AnyAsync(ct))
+        if (!await AdvCourseLifecycleLock.IsCourseAvailableAsync(crs, courseId, ct))
             throw AppException.NotFound("Ders bulunamadı.");
     }
 

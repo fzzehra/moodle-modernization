@@ -400,6 +400,34 @@ public sealed class AdvSkeletonTests
         Assert.Single(await Decisions(state, Manager).ListPendingAsync(Advisor));
     }
 
+    [Fact]
+    public async Task List_pending_without_parameter_returns_every_pending_approval_to_the_manager_only()
+    {
+        const int Unassigned = 8;
+        var (state, own) = await PendingAsync();
+        var unassigned = state.AddRequest(Seng201, Unassigned, requiresApproval: true, DateTimeOffset.UtcNow);
+        state.AddRequest(Seng101, Student7, requiresApproval: false, DateTimeOffset.UtcNow);   // yarım kalan otomatik onay
+
+        Assert.Equal([own.Id, unassigned.Id], (await Decisions(state, Manager).ListPendingAsync()).Select(r => r.Id));
+        Assert.Empty(await Decisions(state, Manager).ListPendingAsync(Manager));   // kendi öğrencileri: yok
+        Assert.Equal([own.Id], (await Decisions(state, Advisor).ListPendingAsync()).Select(r => r.Id));
+        Assert.Empty(await Decisions(state, Outsider).ListPendingAsync());
+    }
+
+    [Fact]
+    public async Task Decision_on_a_request_without_advisor_approval_is_409_and_changes_nothing()
+    {
+        var state = new FakeAdvisingState();
+        var request = state.AddRequest(Seng201, Student6, requiresApproval: false, DateTimeOffset.UtcNow);
+
+        await Fails(() => Decisions(state, Advisor).DecideAsync(request.Id, new(AdvisorDecision.Approve, null, request.Version)),
+            409, AdvErrorCodes.RequestNotPending);
+        await Fails(() => Decisions(state, Manager).DecideAsync(request.Id, new(AdvisorDecision.Reject, "Gerekçe", request.Version)),
+            409, AdvErrorCodes.RequestNotPending);
+        Assert.Equal((EnrolmentRequestStatus.Pending, 1L), (request.Status, request.Version));
+        Assert.Null(state.FindEnrolment(Seng201, Student6));
+    }
+
     // ------------------------------------------------------------- DI
 
     [Fact]

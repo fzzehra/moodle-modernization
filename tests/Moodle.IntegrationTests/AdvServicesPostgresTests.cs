@@ -108,6 +108,23 @@ public sealed class AdvServicesPostgresTests(CrsPostgresFixture fixture) : IClas
         return e.Id;
     }
 
+    /// <summary>Bir oturum adv_enrolment_requests satır kilidini (FOR UPDATE) bekleyene ya da <paramref name="task"/> bitene kadar döner.</summary>
+    private async Task WaitForRequestRowLockWaiterAsync(Task task)
+    {
+        await using var db = fixture.CreateContext();
+        await using var admin = new Npgsql.NpgsqlConnection(db.Database.GetConnectionString());
+        await admin.OpenAsync();
+        await using var query = new Npgsql.NpgsqlCommand("""
+            SELECT EXISTS (
+                SELECT 1 FROM pg_stat_activity
+                WHERE wait_event_type = 'Lock' AND query LIKE '%adv_enrolment_requests%FOR UPDATE%'
+            )
+            """, admin);
+        using var timeout = new CancellationTokenSource(NoDeadlock);
+        while (!task.IsCompleted && !(bool)(await query.ExecuteScalarAsync(timeout.Token))!)
+            await Task.Delay(TimeSpan.FromMilliseconds(25), timeout.Token);
+    }
+
     private static async Task<AppException> Fails(Func<Task> action, int status, string code)
     {
         var error = await Assert.ThrowsAsync<AppException>(action);
@@ -360,19 +377,24 @@ public sealed class AdvServicesPostgresTests(CrsPostgresFixture fixture) : IClas
     {
         var course = await CourseAsync(max: 1);
         var student = NextUser();
-        EnrolmentRequestResult? concurrent = null;
+        Task<EnrolmentRequestResult>? concurrent = null;
+        await using var second = Open(student);
 
-        // Talep eklendikten sonra, kilit alınmadan önce: öğrenci elle kaydedilir ve ikinci gönderim talebi tamamlar.
+        // Talep eklendikten sonra, K1'den önce (§6: ilk gönderim talep satırını kilitlemiştir): öğrenci elle kaydedilir ve
+        // ikinci gönderim yarım kalan onayı tamamlamaya çalışır. İkinci gönderim talep kilidinde bekler; ilk gönderim
+        // tamamlayınca güncel durumu okur ve aynı talebi döndürür.
         await using (var first = Open(student, beforeLock: async () =>
                      {
                          await EnrolAsync(course, student);
-                         await using var second = Open(student);
-                         concurrent = await second.Service.SubmitAsync(course);
+                         concurrent = second.Service.SubmitAsync(course);
+                         await WaitForRequestRowLockWaiterAsync(concurrent);
                      }))
         {
             var result = await first.Service.SubmitAsync(course).WaitAsync(NoDeadlock);
             Assert.Equal(EnrolmentRequestStatus.AutoApproved, result.Request.Status);
-            Assert.Equal(concurrent!.Request.Id, result.Request.Id);
+            var other = await concurrent!.WaitAsync(NoDeadlock);
+            Assert.Equal(EnrolmentRequestStatus.AutoApproved, other.Request.Status);
+            Assert.Equal(other.Request.Id, result.Request.Id);
         }
 
         await using var adv = fixture.CreateAdvContext();

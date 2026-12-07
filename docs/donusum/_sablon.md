@@ -1,6 +1,6 @@
 # Dönüşüm kaydı şablonu
 
-> Bu dosyayı `docs/donusum/<MODÜL>.md` adıyla kopyalayın, köşeli parantezli yönergeleri silip doldurun. Yapı, şablondan önce yazılan [CRS kaydı](CRS.md) ve [ASG kaydı](https://github.com/fzzehra/moodle-modernization/blob/199b871f5da0701fe7d96ff77dc7c544927f3047/docs/donusum/ASG.md) ile uyumludur; bu iki kayıt örnek olarak okunabilir ve şablona göre yeniden yazılmaları gerekmez.
+> Bu dosyayı `docs/donusum/<MODÜL>.md` adıyla kopyalayın, köşeli parantezli yönergeleri silip doldurun. Yapı, şablondan önce yazılan [CRS kaydı](CRS.md) ve [ASG kaydı](ASG.md) ile uyumludur; bu iki kayıt örnek olarak okunabilir ve şablona göre yeniden yazılmaları gerekmez.
 >
 > Kayıt, hocanın "Siteyi nasıl yeniledik?" sorusunu her özellik için şu zincirle yanıtlar: **Eskide** (Moodle'da nasıldı) → **Yolu** (nasıl dönüştürdük) → **Yenide** (yeni sistemde nasıl) → **Kanıt** (hangi test gösteriyor). Kaynak: WBS-4–7 iş bölümü (01.12.2026).
 

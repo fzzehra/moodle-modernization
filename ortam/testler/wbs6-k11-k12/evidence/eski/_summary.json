@@ -1,0 +1,57 @@
+[
+  {
+    "name": "login",
+    "url": "http://localhost:8000/login/index.php",
+    "totalViolations": 0,
+    "byImpact": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0
+    }
+  },
+  {
+    "name": "dashboard",
+    "url": "http://localhost:8000/my/",
+    "totalViolations": 0,
+    "byImpact": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0
+    }
+  },
+  {
+    "name": "course-view",
+    "url": "http://localhost:8000/course/view.php?id=2",
+    "totalViolations": 0,
+    "byImpact": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0
+    }
+  },
+  {
+    "name": "assignment-view",
+    "url": "http://localhost:8000/mod/assign/view.php?id=1",
+    "totalViolations": 0,
+    "byImpact": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0
+    }
+  },
+  {
+    "name": "gradebook",
+    "url": "http://localhost:8000/grade/report/grader/index.php?id=2",
+    "totalViolations": 0,
+    "byImpact": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0
+    }
+  }
+]

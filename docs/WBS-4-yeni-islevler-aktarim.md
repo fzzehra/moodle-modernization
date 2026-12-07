@@ -619,7 +619,7 @@ Bu durum Zehra’nın konum/biçim/sayı/D13 SHA1 ve raporlama koşullarını ve
 
 Bilinmeyen alanlar, dolu desteklenmeyen feedbackpayload’ı, etkin yorum eklentisi, gizli/koşullu etkinlik, temsil edilemeyen kategori/puan dönüşümü, gerçek rich text/gömülü dosya/grup/çoklu deneme/ölçek vb. genel olarak desteklenmiş değildir; güvenli engel korunur. Arşivlemeye konu kaynak değerler silinmedi/kısaltılmadı/yeniden hesaplanmadı. İç kurtarma journal’ı onaylı özel arşivin yerine kullanılmadı.
 
-**Kabulün sınırı: ** Bu özgün izole Moodle snapshot’ının onaylı arşivle birlikte aktarımı ve kesinti/tekrar kabulü sağlandı. Kurum üretim cutover/dağıtımı bu görev değildir; arşivlenen davranışlar ürün özelliğine dönüşmedi. Önceki başarısız kaynak/test kayıtları ve özel DB/filedir/hedef/arşiv kopyaları korunur. #142 T-FILE-02/12 ekip kabulü doğrulanmadığından öneri kalır. K17 tamamdır; K8 browser 50 VU için aynı 8 CPUhostta yeterli bağımsız üretici yoktur, geçersiz ölçüm tekrarlanmadı; K10 DBRAM başarısızlığı korunur.
+**Kabulün sınırı: ** Bu özgün izole Moodle snapshot’ının onaylı arşivle birlikte aktarımı ve kesinti/tekrar kabulü sağlandı. Kurum üretim cutover/dağıtımı bu görev değildir; arşivlenen davranışlar ürün özelliğine dönüşmedi. Önceki başarısız kaynak/test kayıtları ve özel DB/filedir/hedef/arşiv kopyaları korunur. #142 T-FILE-02/12 Zehra’nın kullanıcı tarafından iletilen yazılı kesin kabulüyle bilinçli tasarım farkıdır. K17 Ölçülmedi kayıtları kabul edildi. K8 tarayıcı 50 VU ölçülemedi/donanım sınırlılığı olarak kapatıldı; geçerli 5 VU sonuçları ve K10 DB RAM başarısızlığı korunur.
 
 [w4-archive-report]: ../ortam/testler/asg-grd/aktarim-gercek/APPROVED-ARCHIVE.md
 [w4-map]: ../ortam/testler/asg-grd/aktarim-gercek/mapping-bridge.json

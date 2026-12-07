@@ -14,8 +14,8 @@ Onay, kullanıcının ilettiği Zehra/Sinem yazılı ekip mesajlarıdır; GitHub
 
 | Kalan sınır / ekip kararı | Durum |
 | --- | --- |
-| K8 browser 50 VU |Aynı 8 CPUhost; önceki 6 CPUüretici kalibrasyonu geçmedi, yeterli bağımsız üretici sunulmadı. Geçersizyük tekrarlanmadı; eski ölçüm yeni main’e atfedilmez |
+| K8 tarayıcı 50 VU | **Ölçülemedi — donanım sınırlılığı olarak kapatıldı.** Başarılı ölçüm değildir; geçerli 5 VU verileri ve eski başarısız/pilot kayıtlar korunur. Yeni ölçüm yapılmadı |
 | K10 |Son geçerli 5 VUbrowser 4 hedefteDBRAMbaşarısızlığı korunur; profil sonuçları eşik düşürülmeden [raporda](WBS-6-performans-takip-asli-ceren.md) |
-| T-FILE-02/12 |#142 bilinçlitasarımfarkı önerisi; ekip kabulüdoğrulanmadı. WBS-5 Farksonuçları korunur |
+| T-FILE-02/12 | **Bilinçli tasarım farkı olarak kesin kabul edildi.** Kaynak: kullanıcının ilettiği Zehra’nın yazılı kabulü (08.12.2026). WBS-5 Fark sonuçları korunur |
 
-K17 tamamlandı: üçownkapsamÖlçülmedi, COCOMOvekanıtlarıaynı. Diğer tamamlanmış görevler bu oturumda yeniden yapılmadı. Aktif YZ/insan eforu Ölçülmedi; başkasınıngörevi üstlenilmedi.
+K17’nin üç kendi kapsamı için **Ölçülmedi** kayıtları kabul edildi; COCOMO ve kanıtları aynı. Diğer tamamlanmış görevler bu oturumda yeniden yapılmadı. Aktif YZ/insan eforu Ölçülmedi; başkasınıngörevi üstlenilmedi.

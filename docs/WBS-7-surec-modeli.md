@@ -368,7 +368,7 @@ Yeni boş hedefte gerçek Moodle dry/ilk/tekrar exit1/`assign.sendstudentnotific
 
 Gerçek özgün Moodle 499 tablo hashleri eski/yeni önce-sonra aynı; canlı 4 ödev/10 teslim/5 kural/5 ödev notu/3 kategori/7 kalem/24 öğrenci notu=58 ürün satırı.58+4 new+9 dosya/dizin=71 kaynak satırı.7 kalemin 6’sı 0–100, 1’i 0–200 kaynak sınırıyla aynı; Sinem#149 backfill 4 mevcut ödev kalemini değiştirmedi, 0 oluşturdu, tekrar 0 insert/update. İki ayrı gerçek hedefte arşivblob sonrası/DB commit-map öncesi exit 137, devam/tekrar aynı hedef+arşiv, mükerrer 0. Geniş 159 entegrasyon+20 birim ve son 13 hedefli+20 birim ayrı hashlerle kayıtlı; örtüşür, toplanmaz. İlk iki başarısız dry denemesi korundu. İzole kaynak+onaylı arşiv kabulü sağlandı; üretim cutover veya arşivlenen davranışın aktifleştirilmesi değildir.
 
-#142 T-FILE-02/12 ekip kabulü gelmediği için öneri korunur; K17 Ölçülmedi/COCOMO değişmez. K8 browser 50 VU donanım engeli ve K10 DBRAM başarısızlığı korunur; aynıhostta geçersiz yük tekrarı yok. Diğer ekip bölümleri değişmedi. Aktif YZ/insan eforu Ölçülmedi; CI/merge ayrı PR105 üzerinden izlenir.
+#142 T-FILE-02/12, Zehra’nın kullanıcı tarafından iletilen yazılı kesin kabulüyle bilinçli tasarım farkı olarak kabul edildi. K17 Ölçülmedi kayıtları kabul edildi; COCOMO değişmez. K8 tarayıcı 50 VU ölçülemedi/donanım sınırlılığı olarak kapatıldı; geçerli 5 VU verileri ve K10 DB RAM başarısızlığı korunur. Diğer ekip bölümleri değişmedi. Aktif YZ/insan eforu Ölçülmedi; CI/merge ayrı PR105 üzerinden izlenir.
 
 ## 5. Nihai proje raporu (Fatma Zehra)
 

@@ -13,8 +13,12 @@ namespace Moodle.Infrastructure.Advising;
 /// Kimlik <see cref="ICurrentUser"/>'dan okunur. Karar yetkisi: öğrencinin etkin danışmanı (ADV atama verisi, K4) ya da
 /// site bağlamında <c>adv.request.decide</c> (yalnız site yöneticisi). CRS <c>course.role.assign</c>'ı tekrar kontrol etmez.
 /// Kilit sırası (bütün kararlar): talep satırı FOR UPDATE → ADV kontenjan kilidi (K1, <see cref="IStudentCapacityGate"/>) →
-/// CRS ders kilidi (komutun içinde). Bütün iş tek ADV transaction'ındadır; 404/409/422'de geri alınır ve talep Pending kalır.
-/// Silinmiş ders kontrolü (<c>CourseDeletedAt</c>) Sinem'in U-8 PR'ı ile eklenecek; bugün silinmekte olan derste komut 404 verir.
+/// U-8 ders yaşam döngüsü kilidi (kapının içinde) → CRS ders kilidi (komutun içinde). Bütün iş tek ADV transaction'ındadır;
+/// 404/409/422'de geri alınır ve talep Pending kalır.
+/// Silinmiş ders (U-8): yaşam döngüsü kilidi alındıktan sonra, onay ve ret dallanmasından önce ders CRS'den yeniden okunur
+/// (<see cref="AdvCourseLifecycleLock.IsCourseAvailableAsync"/>: ders satırı var, bekleyen/süren silme işi yok). Süren bir
+/// silme kilitte beklenir; silme commit edildiyse <c>409 adv_course_deleted</c> döner ve talep değişmez (ADV temizliği onu
+/// sonra <c>CourseDeleted</c> yapar). Ekip kararı 409'dur; öteki ADV yazım yolları bu durumda 404 verir.
 /// </summary>
 public sealed class AdvAdvisorDecisionService(
     ICurrentUser user,
@@ -29,6 +33,9 @@ public sealed class AdvAdvisorDecisionService(
 {
     /// <summary>Gerekçe <see cref="AdvDbContext.ReasonMaxLength"/> karakteri aşıyor (422). Sözleşme dışı ek kod; AdvErrorCodes değişmedi.</summary>
     public const string ReasonTooLong = "adv_reason_too_long";
+
+    /// <summary>Ders silinmiş ya da silinmekte (409); talep değişmez. Sözleşme dışı ek kod; AdvErrorCodes değişmedi.</summary>
+    public const string CourseDeleted = "adv_course_deleted";
 
     public async Task<IReadOnlyList<EnrolmentRequestInfo>> ListPendingAsync(int? advisorUserId = null, CancellationToken ct = default)
     {
@@ -45,27 +52,14 @@ public sealed class AdvAdvisorDecisionService(
         if (advisorUserId is null && isSite)
             return await Project(pending).ToListAsync(ct);
 
-        var advisor = advisorUserId ?? userId;
-        // ADV-NFR-01: aday küme atama tablosuyla daraltılır (maliyet danışmanın kendi öğrencileriyle sınırlı); görünürlük
-        // kararı karar ucundakiyle aynı kontrolden, IAdvisorAssignmentQuery'den geçer. Öğrenci başına bir sorgu (N+1)
-        // bilinçli: Sinem'in altıncı ortak sözleşmesi (danışmanın öğrencileri) gelince tek sorguya çevrilecek.
-        var candidates = await Project(
-                from r in pending
-                join a in adv.AdvisorAssignments.AsNoTracking() on r.StudentUserId equals a.StudentUserId
-                where a.Active && a.AdvisorUserId == advisor
-                select r)
-            .ToListAsync(ct);
-        var visible = new Dictionary<int, bool>();
-        var result = new List<EnrolmentRequestInfo>(candidates.Count);
-        foreach (var request in candidates)
-        {
-            if (!visible.TryGetValue(request.StudentUserId, out var ok))
-                visible[request.StudentUserId] = ok =
-                    await advisors.FindActiveAdvisorIdAsync(request.StudentUserId, ct) == advisor;
-            if (ok)
-                result.Add(request);
-        }
-        return result;
+        // ADV-NFR-01: görünürlük karar ucundakiyle aynı sözleşmeden (IAdvisorAssignmentQuery) gelir. Danışmanın etkin
+        // öğrencileri bir kez okunur (altıncı ortak sözleşme), bekleyen talepler tek sorguyla süzülür: öğrenci sayısından
+        // bağımsız iki gidiş-dönüş.
+        var advisees = await advisors.GetAdviseeIdsAsync(advisorUserId ?? userId, ct);
+        if (advisees.Count == 0)
+            return [];
+        var ids = advisees.ToArray();
+        return await Project(pending.Where(r => ids.Contains(r.StudentUserId))).ToListAsync(ct);
     }
 
     private static IQueryable<EnrolmentRequestInfo> Project(IQueryable<EnrolmentRequest> requests) =>
@@ -122,6 +116,9 @@ public sealed class AdvAdvisorDecisionService(
         // Gate mevcut ADV transaction'ına katılır: K1 kilidi talep kilidinden sonra alınır, sınır kilit altında okunur.
         await gate.RunAsync(request.CourseId, async max =>
         {
+            // U-8: kapı K1 ve yaşam döngüsü kilidini aldı; süren silme bitti. Ders kilit altında yeniden okunur (iki dal).
+            if (!await AdvCourseLifecycleLock.IsCourseAvailableAsync(crs, request.CourseId, ct))
+                throw CourseDeletedConflict();
             if (decision.Decision == AdvisorDecision.Reject)
                 await RejectAsync(request, userId, reason!, ct);
             else
@@ -148,7 +145,7 @@ public sealed class AdvAdvisorDecisionService(
         // K7: zorunlu ön şart kilit altında yeniden değerlendirilir.
         var evaluation = await prerequisites.EvaluateAsync(request.StudentUserId, request.CourseId, ct);
         if (evaluation.Status == PrerequisiteEvaluationStatus.CourseNotFound)
-            throw AppException.NotFound("Ders bulunamadı.");
+            throw CourseDeletedConflict(); // talep yalnız var olan derse açılır: ders sonradan silinmiştir
         if (!evaluation.HardSatisfied)
             throw AppException.Conflict(AdvErrorCodes.PrerequisiteNoLongerMet,
                 "Zorunlu ön şart artık sağlanmıyor; talep beklemede kaldı.");
@@ -178,6 +175,9 @@ public sealed class AdvAdvisorDecisionService(
         request.Version++;
         await adv.SaveChangesAsync(ct);
     }
+
+    private static AppException CourseDeletedConflict() =>
+        AppException.Conflict(CourseDeleted, "Ders silinmiş ya da silinmekte; talep beklemede kaldı.");
 
     /// <summary>PostgreSQL timestamptz mikrosaniye saklar; yanıt ile sonradan okunan değer aynı olsun.</summary>
     internal static DateTimeOffset AtDatabasePrecision(DateTimeOffset value) =>

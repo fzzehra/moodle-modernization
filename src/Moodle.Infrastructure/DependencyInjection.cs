@@ -181,8 +181,7 @@ public static class DependencyInjection
         services.AddSingleton(TimeProvider.System);
 
         // GRD: Fatma Zehra. TimeProvider yukarıda (ASG) kaydedilir; GRD gizleme ve kilit hesaplarında onu kullanır.
-        services.AddDbContext<GrdDbContext>(options =>
-            options.UseNpgsql(GrdDatabaseConfiguration.ConnectionString));
+        services.AddDbContext<GrdDbContext>(GrdDatabaseConfiguration.Configure);
         services.AddScoped<GrdService>();
 
         // FILE: Seray (altyapı), İrem, Aslı Ceren, Fatma Zehra. Gerçek gerçeklemeler hazır olunca sahteler silinir.

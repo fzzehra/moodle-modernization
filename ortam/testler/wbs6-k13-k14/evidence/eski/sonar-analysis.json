@@ -1,0 +1,13 @@
+{
+  "analysisId": "cc38ea97-6d5f-4e66-b241-1b0821dd0f0e",
+  "projectKey": "fzzehra_moodle-legacy",
+  "context": "branch",
+  "branch": "main",
+  "pullRequest": null,
+  "mainBranch": "main",
+  "revision": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+  "expectedRevision": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+  "executedAt": "2026-12-05T21:04:58+0000",
+  "official": true,
+  "problems": []
+}

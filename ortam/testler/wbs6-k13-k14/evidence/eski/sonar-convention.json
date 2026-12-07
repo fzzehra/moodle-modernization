@@ -1,0 +1,14 @@
+{
+  "total": 30,
+  "facets": [
+    {
+      "property": "rules",
+      "values": [
+        {
+          "val": "javascript:S7773",
+          "count": 30
+        }
+      ]
+    }
+  ]
+}

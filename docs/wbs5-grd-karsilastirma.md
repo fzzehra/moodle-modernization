@@ -49,7 +49,7 @@ T-GRD-03 ve T-GRD-05 [ortak karşılaştırma çatısına](../ortam/testler/kars
 
 ## T-GRD-03 kalem bulgusu: kök neden ve önerilen düzeltme
 
-**Durum (05.12.2026): açık.** Ekip koordinasyonu tamamlanmadığı için üretim kodu değiştirilmedi. Bu bölüm analiz ve öneridir.
+**Durum (07.12.2026): teknik düzeltme hazır, kabul açık.** Teknik düzeltme `sinem/grd-item-provisioner` dalında. Ayrıntılar aşağıdaki "Uygulanan teknik düzeltme" alt bölümündedir. Düzeltme henüz main'e alınmadı. T-GRD-03 karşılaştırma çatısında yeniden koşulmadı; bu yüzden bulgu kapatılmış sayılmaz. Karşılaştırmayı ve GRD kabul güncellemesini Zehra yapacak. Aşağıdaki ilk maddeler 05.12'deki analiz ve öneridir.
 
 - **Gereksinim:** GRD-FR-03, "İzinli öğrenciler ve dersin not kalemleri görüntülenir" ([WBS-1 §4.5](WBS-1-analiz.md)). [WBS-2 §3.5.1](WBS-2-tasarim.md) kişisel rapor için de aynı kuralı koyar: politika satıra izin veriyorsa kalem adı ve boş puan gösterilir. Bu nedenle bulgu GRD-FR-02'yi de etkiler. Puanlanmamış ödevin satırı öğrencinin `my-grades` yanıtında da yoktur. T-GRD-02 bunu göstermez, çünkü senaryo önce 85 puanı yazar. GRD-BR-01, puanın kaleme aktarılmasını tanımlar; kalemin ne zaman oluşacağını tanımlamaz.
 - **ASG–GRD ilişkisi:** Ödev ASG'ye aittir (`asg_*`). GRD, ödevi yalnızca `IAssignmentQuery.FindAsync` ile tek ödev olarak okur. Dersin ödevlerini listeleyen bir arayüz de, ödev oluşturulduğunda GRD'ye haber veren bir arayüz de yoktur. `AssignmentService.CreateAsync` yalnızca ödevi kaydeder. Ödevde puan aralığı alanı bulunmaz; GRD varsayılan 0–100'ü kullanır.
@@ -61,6 +61,58 @@ T-GRD-03 ve T-GRD-05 [ortak karşılaştırma çatısına](../ortam/testler/kars
   4. Var olan ödevler için bir geri doldurma gerekir: ASG örnek verisinden sonra çalışan bir GRD tohum katkısı (`Order` > 40) ya da tek seferlik bir başlangıç adımı.
 - **Alternatif:** Okuma anında birleştirmek, yani `IAssignmentQuery`'ye ders ödevlerini listeleyen bir yöntem eklemek ve kalemi olmayan ödevleri not defterinde sanal sütun olarak göstermek. Bu yol ASG'nin yazma akışına dokunmaz. Ancak sanal sütunun `ItemId` değeri yoktur, `GradebookItem` ve `MyGradeRow` sözleşmesi buna göre değişmek zorunda kalır. Bu nedenle önerilmez.
 - **Etkilenecek dosyalar (öneri):** `src/Moodle.Application/Abstractions/` altında yeni arayüz; `src/Moodle.Infrastructure/Grading/GrdService.cs`; `src/Moodle.Application/Assignments/AssignmentService.cs` (ASG modülü; modül sahibiyle koordinasyon gerekir); `src/Moodle.Infrastructure/DependencyInjection.cs`; geri doldurma için yeni bir GRD tohum katkısı. Testler: ödevi API ile oluşturduktan sonra not defterinde boş hücreli sütunun ve `my-grades` satırının (puan `null`) göründüğünü doğrulayan entegrasyon testi; `GrdApiFixture` ve ASG testlerinde arayüzün sahte uygulaması; düzeltmeden sonra T-GRD-03'ün çatıda yeniden koşusu.
+
+### Uygulanan teknik düzeltme (07.12.2026)
+
+Ekip kararları:
+- İrem ve Zehra ASG–GRD ortak transaction'ını onayladı.
+- Aslı Ceren listeleme sözleşmesini ve idempotent backfill'i onayladı.
+
+Bu kararlarla yukarıdaki önerinin 3. adımı değişti: kalem artık ödevle **aynı transaction'da** açılıyor. Kalem açılamazsa ödev de oluşmuyor. İlk puan kaydındaki yedek oluşturma (`GrdService.SaveAssignmentGradeAsync`) korunuyor.
+
+- **Ortak transaction sözleşmesi:**
+  - Yeni aşırı yükleme `IGradeItemProvisioner.EnsureAssignmentItemAsync(assignmentId, courseId, title, DbTransaction)`. GRD bağlamı çağıranın bağlantısı üzerinde kurulur ve `UseTransactionAsync` ile bu transaction'a katılır. Commit ya da rollback çağıranındır.
+  - `AssignmentStore.AddAsync` önce ödevi yazar (commit etmez), sonra bu yöntemi çağırır. Hata olursa ödev de geri alınır.
+  - ASG yazma çiti ile GRD ders kilidi aynı danışma kilididir (`'ASGC'`, ders). Kilit aynı oturumda yeniden alınır; ayrı bağlantıda beklenmez, kilit sırası değişmez.
+  - Var olan kalem, not, puan sınırı ve kalem bilgilerine (metadata) yazılmaz.
+  - Kalem açılamazsa hata kodları ve durumları şöyledir:
+
+    | Durum | HTTP | Kod |
+    | --- | --- | --- |
+    | Bilinmeyen ya da silinmiş ders | 404 | `not_found` |
+    | Kalem başka derse bağlı | 409 | `grade_item_course_mismatch` |
+    | Geçersiz girdi | 422 | `invalid_assignment`, `invalid_course`, `validation_failed` |
+    | ASG ve GRD aynı veritabanında değil | 503 | `grade_item_transaction_unavailable` |
+
+  - Ödev güncelleme ve silme bu düzeltmenin kapsamı dışındadır.
+- **Bağlantı yapılandırması eşitliği:**
+  - ASG ile GRD'nin bağlantı dizelerinde host, port, veritabanı ve kullanıcı adı aynı olmalıdır. Eşit değilse hiçbir şey yazılmaz ve ödev oluşturma 503 döner. İleti bağlantı dizesini, sunucu adını ya da parolayı içermez.
+  - Bağlantıların kaynağı: ASG bağlantısı `ConnectionStrings:Default` değerinden gelir. GRD bağlantısı önce `GRD_CONNECTION_STRING`, yoksa `ConnectionStrings__Default` değerinden gelir.
+  - Docker Compose iki modüle de aynı `ConnectionStrings__Default` değerini verir. `GRD_CONNECTION_STRING` ayrı bir veritabanına ayarlanırsa ödev oluşturulamaz.
+  - Host karşılaştırması büyük/küçük harfe duyarsızdır, ama ad çözümlemesi yapılmaz: `localhost` ile `127.0.0.1` farklı sayılır.
+  - GRD bağlantısı yapılandırılmamışsa da (S2068 düzeltmesi #146 ile `GrdDatabaseConfiguration.Configure` bağlantı dizesiz kayıt yapar) aynı 503 verilir; ödev yazılmaz. Bunu `AsgGrdCreateTransactionTests.Unconfigured_grd_connection_is_rejected_with_503_and_writes_nothing` sınar.
+- **Seed kayıtları backfill ister:** ASG örnek verisi ödevleri doğrudan `MoodleDbContext` ile yazar, `AssignmentStore.AddAsync` kullanmaz. Bu yollar `AsgSampleSeedContributor` ve `AsgSeed.ApplyAsync`'tir. Bu ödevlerin kalemi ilk puan kaydında ya da `GrdItemBackfill` ile açılır.
+  - Uygulamada backfill'i kendiliğinden çalıştıran bir başlangıç adımı yoktur.
+  - Aktarılan veride backfill, `grd.item_backfill` aktarım adımıdır.
+- **Backfill (`GrdItemBackfill`, aktarım adımı `grd.item_backfill`):**
+  - İdempotenttir ve kalemi olan ödeve yazmaz. Kimliğe göre artan sayfalarla ilerler (`IAssignmentQuery.ListAsync`).
+  - Sonuç alanlarının anlamı:
+    - `Created`: bu çalışmanın açtığı kalemler.
+    - `CreatedConcurrently`: eşzamanlı bir not girişinin açtığı kalemler. Bunlar adım raporunda `Skipped` olarak sayılır.
+  - Dry-run gerçek çalıştırmayla aynı ön kontrolleri yapar ve aynı sayıları verir. Hata alan ödevler raporlanır, adım `Failed` olur. Açılan kalemler geri alınmaz; yeniden çalıştırma eksikleri tamamlar.
+  - Bağlı aktarım adımı başarısız olursa backfill atlanır (`SkippedDependency`).
+- **#105 entegrasyon noktası:** Adım henüz aktarım aracına kaydedilmedi. Kayıt, Aslı Ceren'in açık PR #105'inin değiştirdiği `src/Moodle.Migration/Program.cs` dosyasına yapılacak:
+  - `if (withAsg)` bloğunda `AddAsgGrdFileMigration(...)` çağrısından sonra `services.AddGrdItemBackfillMigration(target, "asg.grd_file")` eklenmeli. Böylece adım ASG/GRD aktarımından sonra çalışır, o başarısızsa atlanır.
+  - `--only` ile adım seçiliyorsa listeye `grd.item_backfill` da yazılmalıdır.
+- **Bilinen sınır:** `IAssignmentStore.ListPageAsync` varsayılan gövdeli bir arayüz yöntemi olarak kaldı (ekip kararı: abstract yapılmadı). Gerçeklemeyen bir depo derlemede yakalanmaz. Çalışırken `NotSupportedException` verir ve adım `Failed` olur; boş sonuçla sessizce başarılı olmaz. Bunu birim testleri sınar.
+- **Testler:**
+  - `AsgGrdCreateTransactionTests` (gerçek PostgreSQL) şunları sınar:
+    - atomik oluşturma ve rollback;
+    - bağlantı uyuşmazlığı;
+    - eşzamanlı oluşturma, not girişi ve backfill'de kilitlenme ve mükerrer kalem olmaması;
+    - ders silmeyle yarış;
+    - var olan notların korunması.
+  - Backfill ve provisioner'ı ayrıca `GrdItemBackfillTests`, `GrdItemProvisionerTests` ve `GrdItemBackfillUnitTests` sınar. API yolunu `AssignmentApiTests.T_GRD_03_*` sınar.
 
 ## T-GRD-06 tarayıcı kontrolü
 

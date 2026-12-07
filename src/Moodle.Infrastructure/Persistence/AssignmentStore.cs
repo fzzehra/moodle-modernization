@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using Moodle.Application.Abstractions;
 using Moodle.Application.Files;
 using Moodle.Infrastructure.Files;
 using Moodle.Infrastructure.Assignments;
@@ -10,8 +11,14 @@ using Moodle.Domain.Assignments;
 using Npgsql;
 namespace Moodle.Infrastructure.Persistence;
 
-/// <summary>ASG-only change tracking, shared transaction with savepoint when owned by caller.</summary>
-public sealed class AssignmentStore(MoodleDbContext db, IServiceProvider? services = null) : IAssignmentStore
+/// <summary>
+/// ASG-only change tracking, shared transaction with savepoint when owned by caller.
+/// T-GRD-03: <paramref name="grades"/> verildiğinde (uygulama DI'ı her zaman verir) yeni ödevin GRD not kalemi aynı
+/// transaction'da açılır. Yalnız ASG'yi sınayan elle kurulmuş depolarda null'dır; kalem o zaman ilk not girişinde ya da
+/// backfill ile açılır.
+/// </summary>
+public sealed class AssignmentStore(MoodleDbContext db, IServiceProvider? services = null, IGradeItemProvisioner? grades = null)
+    : IAssignmentStore
 {
     private MoodleDbContext? writer;
     private MoodleDbContext Current => writer ?? db;
@@ -19,11 +26,21 @@ public sealed class AssignmentStore(MoodleDbContext db, IServiceProvider? servic
         => Current.Assignments.AsNoTracking().SingleOrDefaultAsync(x => x.Id == id, ct);
     public async Task<IReadOnlyList<Assignment>> ListCourseAsync(int courseId,CancellationToken ct)
         => await Current.Assignments.AsNoTracking().Where(a=>a.CourseId==courseId).OrderBy(a=>a.Id).ToArrayAsync(ct);
+    public async Task<IReadOnlyList<Assignment>> ListPageAsync(int afterId, int limit, CancellationToken ct)
+        => await Current.Assignments.AsNoTracking().Where(a => a.Id > afterId).OrderBy(a => a.Id).Take(limit).ToArrayAsync(ct);
     public async Task AddAsync(Assignment assignment, CancellationToken ct)
         => await InTransactionAsync(null, async () =>
         {
             await AsgCourseWriteFence.RequireLiveAsync(Current, assignment.CourseId, ct);
             Current.Assignments.Add(assignment);
+            if (grades is not null)
+            {
+                // Kalem ödev kimliğine bağlı: önce ödev yazılır (commit edilmez), sonra kalem aynı bağlantı ve
+                // transaction'da açılır. Kalem açılamazsa InTransactionAsync ödevle birlikte geri alır.
+                await Current.SaveChangesAsync(ct);
+                await grades.EnsureAssignmentItemAsync(assignment.Id, assignment.CourseId, assignment.Title,
+                    Current.Database.CurrentTransaction!.GetDbTransaction(), ct);
+            }
             return true;
         }, ct);
     public Task<Submission?> FindSubmissionAsync(int assignmentId, int learnerId, CancellationToken ct)

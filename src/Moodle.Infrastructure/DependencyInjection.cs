@@ -183,6 +183,12 @@ public static class DependencyInjection
         // GRD: Fatma Zehra. TimeProvider yukarıda (ASG) kaydedilir; GRD gizleme ve kilit hesaplarında onu kullanır.
         services.AddDbContext<GrdDbContext>(GrdDatabaseConfiguration.Configure);
         services.AddScoped<GrdService>();
+        // T-GRD-03 (Sinem): ödev kalemini idempotent açan ortak arayüz. AssignmentStore yeni ödevin kalemini aynı
+        // transaction'da bununla açar; ASG ve GRD aynı veritabanını göstermelidir (aksi hâlde ödev oluşturma 503).
+        services.AddScoped<GrdItemProvisioner>();
+        services.AddScoped<IGradeItemProvisioner>(sp => sp.GetRequiredService<GrdItemProvisioner>());
+        // T-GRD-03: eksik ödev kalemlerini tamamlayan idempotent backfill; aktarım adımı grd.item_backfill de bunu çağırır.
+        services.AddScoped<GrdItemBackfill>();
 
         // FILE: Seray (altyapı), İrem, Aslı Ceren, Fatma Zehra. Gerçek gerçeklemeler hazır olunca sahteler silinir.
         services.AddDbContext<FilesDbContext>(FilesDatabaseConfiguration.Configure);

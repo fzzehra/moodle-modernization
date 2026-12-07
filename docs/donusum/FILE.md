@@ -48,7 +48,7 @@ FILE-FR-06, FILE-BR-01, 03, FILE-NFR-02. `LocalDiskFileStoreTests` (`Eszamanli_a
 
 ### Yolu
 
-İrem, `IFileService` tabanında taslak işlemlerini yazdı (PR #29). Aslı Ceren ad, boyut, tür ve antivirüs kurallarını ekleyip HTTP yüzeyini açtı (PR #42, #51, #52). Moodle'dan bilinçli fark: geçersiz karakterli ad temizlenmez, reddedilir (T-FILE-12 farkı; ekip kararı değil, kayda geçen gözlem).
+İrem, `IFileService` tabanında taslak işlemlerini yazdı (PR #29). Aslı Ceren ad, boyut, tür ve antivirüs kurallarını ekleyip HTTP yüzeyini açtı (PR #42, #51, #52). Moodle’dan gözlenen fark: geçersiz karakterli ad temizlenmez, reddedilir (T-FILE-12). Bilinçli tasarım farkı olarak kabul gerekçesi aşağıdaki öneride ayrılır; kesinleşmiş ekip kararı değildir.
 
 ### Yenide
 
@@ -135,7 +135,7 @@ FILE-FR-13. **WBS-5:** T-FILE-05 Aynı (öğretmen yönetebildi, öğrenci yöne
 | Moodle davranışı | Yeni sistem karşılığı / sınır |
 | --- | --- |
 | Silinen dosya kaydı geri gelmez; içerik `trashdir`'den elle kurtarılabilir | Kayıt çöpte `TrashRetentionHours` boyunca durur; kullanıcı çöpü listeleyip geri alabilir (PR #126). Aynı ad çakışmasında `409`, süre dolunca `410`. Yeni işlev (Y), WBS-5'te karşılaştırılamaz |
-| Taslak kaydetmeden sonra kalır, 4 gün sonra cron siler | Kaydetme taslağı tüketir (T-FILE-02 Fark); bilinçli sadeleştirme |
+| Taslak kaydetmeden sonra kalır, 4 gün sonra cron siler | Kaydetme taslaktaki dosya kayıtlarını hedefe taşır (T-FILE-02 Fark); bilinçli sadeleştirme olarak kabul **önerisi**, ekip kabulü doğrulanmadı |
 | Geçersiz karakterli ad temizlenip kaydedilir | Reddedilir (T-FILE-12 Fark) |
 | Çok sayıda depo eklentisi (sunucu dosyaları, URL, bulut) | Yalnız bilgisayardan yükleme |
 | Takma ad (reference/alias), `files_reference` | Yok; `FileEntry.ReferenceId` yer tutucu |
@@ -150,6 +150,28 @@ FILE-FR-13. **WBS-5:** T-FILE-05 Aynı (öğretmen yönetebildi, öğrenci yöne
 Tüm FILE kodu YZ ile üretildi (hoca kararı, 18.11.2026: elle yazım yok). Seray'ın işleri Claude Code (Sonnet 5.5 ve Opus 5.5) ile: veri modeli ve arayüzler (PR #27), depo (PR #35), eşzamanlı yazım düzeltmesi (PR #39), `course.deleted` uzantısı (PR #50), çöp kutusu ve geri alma (PR #126), eski Moodle'da T-FILE-01–16 koşuları (PR #36, #37). Ayrıntı ve süreler: [yz-kaydi-seray.md](../yz-kaydi-seray.md) §1, §4, §5, §7, §8; [WBS-3 §2.1](../WBS-3-gelistirme.md). İrem (PR #29, #54, #74), Aslı Ceren (PR #42, #51, #52) ve Fatma Zehra (PR #40) kayıtları WBS-3 §2.2, §2.4, §2.5'tedir. WBS-5 FILE karşılaştırması Codex ile yapıldı (WBS-5 §6).
 
 Doğrulanabilir insan katkıları: commit ve PR'lar ekip üyelerince açıldı ve birleştirildi; T-FILE-02 beklenen sonucunun yanlış olduğu ve sonucun "beklenenden farklı" yazılması kararı (yz-kaydi-seray §4); SHA-256 ve aktarımda yeniden özetleme ekip kararı. Kod satırı düzeyinde insan düzeltmesi kaydı yok. Süreler yalnız YZ kayıtlarındaki kadardır; bu belge için ölçülmedi.
+
+## T-FILE-02 ve T-FILE-12
+
+**07.12.2026 — Aslı Ceren; durum: öneri, kesinleşmiş ekip kabulü değil.** İnceleme tabanı güncel main `71938ed` (#135–141 ekip değişiklikleri dahil). Aşağıdaki gerekçeler davranış farkını açıklayan kabul önerileridir; gereksinimleri veya K1 kabulünü kendiliğinden değiştirmez. Mevcut FILE kaydı, karşılaştırma protokolü ve #94/#132 PR yorumlarında bu iki farkı açıkça onaylayan ekip kararı doğrulanmadı. Kodun veya dönüşüm belgesinin merge edilmiş olması bu kabulün yerine sayılmaz. Karar, ilgili FILE davranışı sahibi ve ortak gereksinim/kalite sorumlularınca kayıt altına alınmalıdır.
+
+### T-FILE-02 — Kalıcı kaydetmede taslak dosyalarının taşınması
+
+- **Gereksinim ve fark:** [WBS-1 §4.6](../WBS-1-analiz.md) FILE-FR-02 kalıcı alanda dosyanın bulunmasını ister; T-FILE-02 bekleneni ayrıca taslağın temizlenmesini söyler. Moodle `file_save_draft_area_files()` kalıcı kopya oluştururken taslak dosyayı tutar. [WBS-2 §3.6](../WBS-2-tasarim.md) taslaktan kalıcı alana geçişi tanımlar; kopyala/taşı farkı için açık kabul değildir.
+- **Mevcut kod:** [FileService.CommitAsync](../../src/Moodle.Infrastructure/Files/FileService.cs) sahibini ve hedef yazma yetkisini denetler; aynı `FileEntry` kayıtlarının ContextId/Component/Area/ItemId alanlarını hedefe çevirip transaction içinde kaydeder. Taslak dosya listesi boşalır; `FileDraft` metadata satırı silinmez, LastActivityAt güncellenir. İçerik blobunun silindiği veya taslak kimliğinin iptal edildiği ileri sürülmez.
+- **Kabul gerekçesi önerisi:** Tek dosya kaydının kalıcı alana geçirilmesi mevcut sahiplik/politika ve içerik adresli depo mimarisiyle uyumludur; kalıcı kayıt koşulu sağlanır, aynı dosyanın ayrıca taslak kaydı olarak tutulması gerekmez. Bu gerekçe yeni bir API veya depolama özelliği gerektirmez.
+- **Bedel ve karar sınırı:** Aynı taslaktan tekrar kopyalama, kayıttan sonra taslak dosyayı düzenleme ve aynı taslakla yeniden commit etme Moodle ile eşdeğer değildir. Boşalan taslağın `replace=true` ile yeniden commit edilmesinin hedefteki eski kayıtları soft-delete edebilmesi mevcut koddaki bir sınırdır; bu not idempotent tekrar garantisi vermez. Çoklu kullanım/yeniden kaydetme sözleşmesi açıkça kabul edilmeden K sınıfındaki fark kapatılamaz; kabul edilmezse ayrı davranış düzeltmesi gerekir.
+- **Gerçek kanıt:** [05.12.2026 ham kayıt](../../ortam/testler/karsilastirma/evidence/t-file-02/kayit.json) ve [tablo](../../ortam/testler/karsilastirma/evidence/t-file-02/tablo.md): iki sistemde permanent_exists=true; Moodle draft_retained=true, yeni sistem false. Yeni sistemde gerçek commit HTTP200’dür; dış gözlemdeki HTTP201 temiz yükleme adımına aittir. [Commit_moves_draft_files_to_target_area](../../tests/Moodle.IntegrationTests/FileEndpointTests.cs) mevcut kaynak testidir; tek başına yeni koşu veya tekrar commit kabulü değildir.
+
+### T-FILE-12 — Geçersiz dosya adını temizleme yerine reddetme
+
+- **Gereksinim ve fark:** [WBS-1 §4.6](../WBS-1-analiz.md) FILE-FR-10 anlaşılır ret/5xx olmamasını, FILE-BR-06 ise Moodle `PARAM_FILE` temizliğini tanımlar; T-FILE-12 ad hatası **veya** temizlenmiş ada izin verir. Ret yaklaşımı FR-10 ve senaryo beklenenine uyumludur, fakat BR-06 temizleme davranışını birebir korumaz.
+- **Mevcut kod:** [UploadValidation.Name](../../src/Moodle.Application/Files/UploadValidation.cs) geçersiz karakter, kontrol karakteri, yol ve 255 karakter sınırını denetleyip HTTP400/invalid_name verir; adı değiştirmez. [DraftUploadService.AddAsync](../../src/Moodle.Infrastructure/Files/DraftUploadService.cs) bu kontrolü karantina/depo yazımından önce çağırır.
+- **Kabul gerekçesi önerisi:** Kullanıcının verdiği adı sessiz değiştirmemek, yol/işletim sistemi karakterlerini açıkça reddetmek ve düz dosya adı sözleşmesini korumak mevcut mimariye uygundur. Kullanıcı adı düzelterek yeniden gönderebilir. Bu davranış tüm güvenlik risklerinin çözüldüğü veya otomatik ad temizliğinin eşdeğeri olduğu anlamına gelmez.
+- **Bedel ve karar sınırı:** Moodle’ın otomatik temizleyerek kabul ettiği bazı adlar artık kullanıcı düzeltmesi gerektirir. BR-06 ile uyumluluk istisnası ve kullanıcı deneyimi ekipçe kabul edilmelidir; öneri kabul edilmezse ayrı uygulama işi gerekir. Uzun adın iki sistemde de reddedilmesi bu farkı ortadan kaldırmaz.
+- **Gerçek kanıt:** [05.12.2026 ham kayıt](../../ortam/testler/karsilastirma/evidence/t-file-12/kayit.json) ve [tablo](../../ortam/testler/karsilastirma/evidence/t-file-12/tablo.md): uzun ad iki tarafta reddedildi; `a<b>:c*|d.txt` Moodle’da `abc*d.txt` oldu, yenide HTTP400/invalid_name ile reddedildi; 5xx yok. Dış kayıttaki HTTP201 ret yanıtı değildir, temiz yükleme adımıdır. [UploadValidationTests](../../tests/Moodle.UnitTests/UploadValidationTests.cs) ad/uzunluk testlerini içerir; burada yeniden çalıştırılmış sayılmaz.
+
+**Tarihsel sonuçlar korunur:** 05.12.2026 WBS-5 uygulama sürümü `558a2ff0b6f8bcd0d652b36177fa0bc4fd9edb35`, Moodle `cfe123f26fc7071981fe949cb16cd5a08a8234f1`; iki senaryo da **Fark**; FILE toplamı12 Aynı/2 Düzeldi/2 Fark. Tarihsel61/61 entegrasyon ve78/78 birim kayıtları yeni main koşusu veya ekip onayı değildir. `FileService.cs` ve `UploadValidation.cs`, ölçülen `558a2ff` ile bu inceleme tabanı arasında byte olarak aynı bulundu; bu, güncel sistemin yeniden test edildiği anlamına gelmez. Bu görevde uygulama/test kodu ve WBS-5 ham veri/sonuçları değiştirilmedi; yalnız belge/bağlantı/bütünlük kontrolleri yapıldı. #105 kapsam dışıdır.
 
 ## WBS-5 karşılaştırma durumu
 

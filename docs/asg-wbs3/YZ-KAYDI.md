@@ -176,3 +176,7 @@ Hedefli tekrar tamamlandı: yalnız browser için6 CPU üreticiyle taze eski/yen
 ## 06.12.2026 — Güncel engel düzeltmesi (Aslı Ceren)
 
 [Son gerçek durum](../asli-ceren-kalan-engeller.md). Önceki10format1metin gerçek HTML içeriği değildi;D04 literal metin ve mevcut sırayla aynı7not kalemi için kayıpsız uyumluluk çözüldü. #105 ec204a8:92entegrasyon+8birim geçti,gerçek tam kaynak dry/ilk/tekrar aktifbildirim nedeniyle exit1,499kaynak tablo aynı,9hedef tablo0satır. D03/D09/D13 zorunlu temsil/kapsam kararları açık; #105 Draft.50VU üreticisi yetersiz,K10 başarısızlıkları korunur. Codex GPT-6 tabanlı,kesin alt sürüm görünür değil;aktifYZ/insan eforu ölçülmedi. Bu belge yeni aktarım/performans kabulü değildir.
+
+## 07.12.2026 — FILE tasarım farkı önerileri ve K17 (Aslı Ceren)
+
+[T-FILE-02/12 gerekçeleri ve kabul sınırları](../donusum/FILE.md#t-file-02-ve-t-file-12). FILE-FR-02 ve FILE-FR-10/BR-06 için kalıcı kayda taşıma/ad reddi mevcut kod ve 05.12.2026 gerçek kanıtlarıyla incelendi. Ekip kabulü doğrulanmadığından bilinçli tasarım farkı **önerisi**; WBS-5 iki Fark sonucu ve ham kanıtlar korundu, K1 sonucu değiştirilmedi. Güncel main71938ed ekip değişiklikleri korundu; #105 üzerinde işlem yapılmadı. WBS-3 K17 tablosunda yalnız ASG§1.4/§2.4 ve FILE§2.4 eforları Ölçülmedi olarak netleştirildi; COCOMO/SLOC/oran/özgün zaman kanıtları aynı. Codex GPT-6 tabanlı; kesin alt sürüm görünür değil. Kod/gereksinim/ham kayıt incelendi; yeni işlevsel test veya insan incelemesi yapılmış sayılmadı. Aktif YZ/insan eforu ölçülmedi; araç/CI süresinden süre türetilmedi.

@@ -126,7 +126,7 @@ Herkesin arayüz düzeninden sonra ölçülür.
 
 | Ölçüt | Eşik | Revizyon ve kapsam | Tarihsel referans (eski) | Yeni koşu | Kanıt | Fark ve karar | İlgili mimari karar |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| K11 Kullanım kolaylığı | Tamamlama ≥ %90; süre ve tıklama ≤ eski; SUS ≥ 68 | | | | | | |
+| K11 Kullanım kolaylığı | Tamamlama ≥ %90; süre ve tıklama ≤ eski; SUS ≥ 68 | Görev listesi, test protokolü ve SUS anketi hazır ([protokol](../ortam/testler/wbs6-k11/protokol.md)); en az 5 gerçek katılımcıyla uygulanacak. | — | — | [protokol](../ortam/testler/wbs6-k11/protokol.md) · [SUS anketi](../ortam/testler/wbs6-k11/sus-anketi.md) · [görev sonuç şablonu](../ortam/testler/wbs6-k11/sonuc-sablonu.csv) · [SUS sonuç şablonu](../ortam/testler/wbs6-k11/sus-sonuc-sablonu.csv) | **Bekliyor.** Materyaller hazır; ekip gerçek katılımcılarla uygulayıp sonuçları şablonlara işleyecek. | — |
 | K12 Erişilebilirlik | Kritik ihlal 0; toplam ≤ eski | | | | | | |
 
 _Bulgular ve değerlendirme: doldurulacak._

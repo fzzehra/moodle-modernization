@@ -1,0 +1,111 @@
+{
+  "title": "SonarCloud: yeni sistem",
+  "revision": "d734aee025233a761f770f4038b2e44eb3eb25ff",
+  "expected_files": 234,
+  "expected_by_extension": {
+    ".cs": 189,
+    ".js": 7,
+    ".razor": 38
+  },
+  "cloc": {
+    "summary": {
+      "cloc_version": "2.06",
+      "languages": {
+        "C#": {
+          "files": 189,
+          "blank": 1339,
+          "comment": 1472,
+          "code": 8807
+        },
+        "Razor": {
+          "files": 38,
+          "blank": 142,
+          "comment": 47,
+          "code": 1933
+        },
+        "JavaScript": {
+          "files": 7,
+          "blank": 7,
+          "comment": 12,
+          "code": 266
+        }
+      },
+      "total_code": 11006,
+      "total_files": 234
+    },
+    "missing": [],
+    "complete": true
+  },
+  "sonar": {
+    "analysis": {
+      "analysisId": "2cb0ab9c-1d8d-40be-9a10-2433b8dfc3b7",
+      "projectKey": "fzzehra_moodle-modernization",
+      "context": "branch",
+      "branch": "main",
+      "pullRequest": null,
+      "mainBranch": "main",
+      "revision": "d734aee025233a761f770f4038b2e44eb3eb25ff",
+      "expectedRevision": "d734aee025233a761f770f4038b2e44eb3eb25ff",
+      "executedAt": "2026-12-07T20:11:52+0000",
+      "official": true,
+      "problems": []
+    },
+    "measures": {
+      "reliability_rating": "3.0",
+      "complexity": "3686",
+      "duplicated_lines_density": "4.4",
+      "ncloc_language_distribution": "cs=10297;js=266",
+      "code_smells": "66",
+      "duplicated_lines": "622",
+      "functions": "1519",
+      "security_rating": "3.0",
+      "security_hotspots": "0",
+      "sqale_index": "65",
+      "sqale_rating": "1.0",
+      "bugs": "3",
+      "cognitive_complexity": "2187",
+      "ncloc": "10563",
+      "vulnerabilities": "2",
+      "files": "234",
+      "lines": "14256"
+    },
+    "k6": {
+      "basis": "software quality: SECURITY",
+      "findings": 2,
+      "by_impact_severity": {
+        "MEDIUM": 2
+      },
+      "high_critical": 0,
+      "per_kloc": 0.1893,
+      "type_crosscheck": {
+        "vulnerabilities": 2,
+        "by_severity": {
+          "MAJOR": 2
+        },
+        "high_critical": 0
+      },
+      "classification_mismatch": [],
+      "count_mismatch": false,
+      "hotspots": 0,
+      "hotspots_by_status": {}
+    },
+    "k13": {
+      "maintainability_rating": "A",
+      "duplicated_lines_density": "4.4",
+      "cognitive_over_threshold": {},
+      "thresholds": {
+        "csharpsquid:S3776": [],
+        "javascript:S3776": [],
+        "php:S3776": []
+      }
+    },
+    "k14": {
+      "convention_issues": 0
+    },
+    "scanned_files": 234,
+    "missing_in_sonar": [],
+    "unexpected_in_sonar": [],
+    "official": true
+  },
+  "problems": []
+}

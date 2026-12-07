@@ -1,0 +1,66 @@
+{
+ "source": "Artifact sonar-security-issues.json ve sonar-vulnerabilities.json; yazar alanları dahil edilmedi.",
+ "security_issues": [
+  {
+   "key": "AaJMUYCvntwfU7YxhJL-",
+   "rule": "csharpsquid:S2077",
+   "type": "VULNERABILITY",
+   "severity": "MAJOR",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "MEDIUM"
+    },
+    {
+     "softwareQuality": "MAINTAINABILITY",
+     "severity": "LOW"
+    }
+   ],
+   "component": "fzzehra_moodle-modernization:src/Moodle.Infrastructure/Migration/MigrationHelpers.cs",
+   "line": 26,
+   "message": "Use a parameterized query instead of string formatting.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-12-06T16:55:26+0000"
+  },
+  {
+   "key": "AaJHusOfJnoYVeJxM_VF",
+   "rule": "csharpsquid:S5693",
+   "type": "VULNERABILITY",
+   "severity": "MAJOR",
+   "impacts": [
+    {
+     "softwareQuality": "SECURITY",
+     "severity": "MEDIUM"
+    }
+   ],
+   "component": "fzzehra_moodle-modernization:src/Moodle.Web/Files/FileManager.razor",
+   "line": 119,
+   "message": "Limit the content length of HTTP requests.",
+   "status": "OPEN",
+   "issueStatus": "OPEN",
+   "creationDate": "2026-11-20T20:38:21+0000"
+  }
+ ],
+ "vulnerability_type_keys": [
+  "AaJHusOfJnoYVeJxM_VF",
+  "AaJMUYCvntwfU7YxhJL-"
+ ],
+ "prior_s2068_absent_from_open_findings": [
+  {
+   "key": "AaI8uoI3LrHhANOcXV7N",
+   "rule": "csharpsquid:S2068",
+   "component": "fzzehra_moodle-modernization:src/Moodle.Infrastructure/Auth/AuthDatabaseConfiguration.cs"
+  },
+  {
+   "key": "AaI8uoIcLrHhANOcXV7M",
+   "rule": "csharpsquid:S2068",
+   "component": "fzzehra_moodle-modernization:src/Moodle.Infrastructure/Files/FilesDatabaseConfiguration.cs"
+  },
+  {
+   "key": "AaI8uoJQLrHhANOcXV7O",
+   "rule": "csharpsquid:S2068",
+   "component": "fzzehra_moodle-modernization:src/Moodle.Infrastructure/Grading/GrdDatabaseConfiguration.cs"
+  }
+ ]
+}

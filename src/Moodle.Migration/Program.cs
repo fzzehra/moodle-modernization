@@ -5,6 +5,7 @@ using Moodle.Infrastructure.DataMigration;
 using Npgsql;
 using Moodle.Infrastructure.DataMigration.Asg;
 using Moodle.Infrastructure.Files;
+using Moodle.Infrastructure.DataMigration.Grd;
 using Moodle.Application.Files;
 
 // Kullanım:
@@ -22,8 +23,9 @@ if (source is null || target is null)
 }
 var sourceFiles = Arg("--source-filedir");
 var targetFiles = Arg("--target-filedir");
-var wantsAsg = (Arg("--only") ?? "").Split(',', StringSplitOptions.TrimEntries).Contains("asg.grd_file");
-var withAsg = sourceFiles is not null || targetFiles is not null || wantsAsg;
+var wantsAsg = (Arg("--only") ?? "").Split(',', StringSplitOptions.TrimEntries).Any(n=>n is "asg.grd_file" or "grd.item_backfill");
+var archiveDirectory=Arg("--approved-archive-directory");
+var withAsg = sourceFiles is not null || targetFiles is not null || wantsAsg || archiveDirectory is not null;
 var clamHost = Arg("--clamav-host") ?? "clamav";
 var clamPort = 3310;
 if (withAsg && (sourceFiles is null || targetFiles is null || !args.Contains("--offline-target") ||
@@ -45,6 +47,15 @@ if (withAsg)
     }
 }
 
+if(archiveDirectory is not null)
+{
+    archiveDirectory=Path.GetFullPath(archiveDirectory);
+    var paths=new[]{sourceFiles!,targetFiles!,archiveDirectory};
+    if(paths.Any(p=>paths.Any(q=>p!=q && p.StartsWith(q.TrimEnd(Path.DirectorySeparatorChar)+Path.DirectorySeparatorChar,StringComparison.Ordinal)))
+        || paths.Distinct(StringComparer.Ordinal).Count()!=3)
+    { await Console.Error.WriteLineAsync("Arşiv, kaynak filedir ve hedef store ayrı/iç içe olmayan özel dizinlerde olmalıdır.");return 2; }
+}
+
 var dryRun = args.Contains("--dry-run");
 var reportDir = Arg("--report-dir") ?? "migration-report";
 
@@ -59,7 +70,8 @@ if (withAsg)
 {
     services.AddSingleton<IFileStore>(new LocalDiskFileStore(new FileStoreOptions(targetFiles!)));
     services.AddSingleton<IVirusScanner>(new ClamAvVirusScanner(new ClamAvOptions { Host = clamHost, Port = clamPort }));
-    services.AddAsgGrdFileMigration(new AsgMigrationOptions(sourceFiles!, OfflineTarget: true));
+    services.AddAsgGrdFileMigration(new AsgMigrationOptions(sourceFiles!, OfflineTarget: true, ApprovedArchiveDirectory: archiveDirectory));
+    services.AddGrdItemBackfillMigration(target,"asg.grd_file");
 }
 await using var provider = services.BuildServiceProvider();
 
@@ -81,6 +93,7 @@ if (only is not null)
         if (wanted.Add(n)) foreach (var d in st.DependsOn) Add(d);
     }
     foreach (var n in only.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)) Add(n);
+    if(wanted.Contains("asg.grd_file"))Add("grd.item_backfill");
     all = all.Where(s => wanted.Contains(s.Name)).ToList();
 }
 var runner = new MigrationRunner(all, probe);

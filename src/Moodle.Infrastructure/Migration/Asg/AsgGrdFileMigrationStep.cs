@@ -26,7 +26,7 @@ public sealed class AsgGrdFileMigrationStep(NpgsqlDataSource target, IFileStore 
         var count=0;
         try
         {
-            var source=await AsgMigrationSource.ReadAsync(ctx,options.TablePrefix,ct);
+            var source=await AsgMigrationSource.ReadAsync(ctx,options.TablePrefix,ct,options.ApprovedArchiveDirectory is not null);
             count=source.Tables.Where(t=>t.Key is not ("modules" or "course_sections" or "course_modules" or "context" or "assign_plugin_config" or "assignsubmission_onlinetext" or "assignsubmission_file" or "assign_submission_events")).Sum(t=>t.Value.Count);
             var projection=new AsgMigrationProjection(ctx,options);
             await projection.BuildAsync(source,ct);
@@ -69,7 +69,7 @@ public sealed class AsgGrdFileMigrationStep(NpgsqlDataSource target, IFileStore 
     private async Task<MigrationStepResult> ApplyAsync(MigrationContext ctx,AsgMigrationSource source,AsgMigrationProjection plan,int count,CancellationToken ct)
     {
         var snapshot=JsonSerializer.Serialize(source.Tables);
-        var content=JsonSerializer.Serialize(plan.Contents.Values.Select(c=>new{c.Sha256,c.Size}).OrderBy(c=>c.Sha256));
+        var content=JsonSerializer.Serialize(plan.Contents.Values.Concat(plan.Archive.Contents.Values).DistinctBy(c=>c.Sha256).Select(c=>new{c.Sha256,c.Size}).OrderBy(c=>c.Sha256));
         var fingerprint=Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(snapshot+content)));
         var observer=ctx.Services.GetService<IAsgMigrationCheckpoint>();
         if(!ctx.DryRun) await JournalAsync(fingerprint,snapshot,content,ct);
@@ -85,11 +85,17 @@ public sealed class AsgGrdFileMigrationStep(NpgsqlDataSource target, IFileStore 
             if(ctx.DryRun)
             {
                 await transaction.RollbackAsync(ct);
-                return new(count,inserted,0,skipped,[],[]);
+                return new(count,inserted,0,skipped,plan.Archive.Report(fingerprint),[]);
             }
+            await plan.Archive.EnsureAsync(fingerprint,scanner,point=>NotifyAsync(observer,point,ct),ct);
             await StageAsync(plan,written,ct);
             await NotifyAsync(observer,"after-staging",ct);
             await PersistAsync(connection,transaction,plan,ct);
+            if(plan.ReservedSubmissionId>0)
+            {
+                await using var reserve=new NpgsqlCommand("SELECT setval(seq,GREATEST(COALESCE(pg_sequence_last_value(seq),0),$1)) FROM (SELECT pg_get_serial_sequence('\"Submissions\"','Id')::regclass seq) s WHERE seq IS NOT NULL",connection,transaction);
+                reserve.Parameters.AddWithValue(plan.ReservedSubmissionId);await reserve.ExecuteNonQueryAsync(ct);
+            }
             await using(var mark=new NpgsqlCommand("UPDATE migration_asg_batches SET state='committed' WHERE fingerprint=$1",connection,transaction))
             { mark.Parameters.AddWithValue(fingerprint);await mark.ExecuteNonQueryAsync(ct); }
             await NotifyAsync(observer,"before-commit",ct);
@@ -98,7 +104,7 @@ public sealed class AsgGrdFileMigrationStep(NpgsqlDataSource target, IFileStore 
             // Like the shared ADV step: preserved IDs plus durable snapshot allow recovery if map publication is interrupted.
             foreach(var row in plan.Rows.Where(r=>r.Entity.Length>0)) await ctx.IdMap.SetAsync(row.Entity,row.SourceId,row.SourceId,ct);
             await NotifyAsync(observer,"after-map",ct);
-            return new(count,inserted,0,skipped,[],[]);
+            return new(count,inserted,0,skipped,plan.Archive.Report(fingerprint),[]);
         }
         catch
         {

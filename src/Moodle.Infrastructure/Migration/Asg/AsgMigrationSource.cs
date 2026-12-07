@@ -8,7 +8,7 @@ using Npgsql;
 namespace Moodle.Infrastructure.DataMigration.Asg;
 
 public sealed record AsgMigrationOptions(string SourceFileDirectory, bool OfflineTarget = false,
-    string TablePrefix = "m_", long MaxFileBytes = 50L * 1024 * 1024);
+    string TablePrefix = "m_", long MaxFileBytes = 50L * 1024 * 1024, string? ApprovedArchiveDirectory = null);
 
 /// <summary>Checkpoint observer; integration tests also use it for controlled process interruption.</summary>
 public interface IAsgMigrationCheckpoint
@@ -24,7 +24,7 @@ internal sealed record AsgMigrationSource(Dictionary<string, List<JsonObject>> T
         "assign_plugin_config", "assign_submission", "assignsubmission_onlinetext", "assignsubmission_file",
         "assign_user_flags", "assign_grades", "grade_categories", "grade_items", "grade_grades", "files", "assign_submission_events"];
     public List<JsonObject> this[string name] => Tables[name];
-    public static async Task<AsgMigrationSource> ReadAsync(MigrationContext ctx, string prefix, CancellationToken ct)
+    public static async Task<AsgMigrationSource> ReadAsync(MigrationContext ctx, string prefix, CancellationToken ct, bool approvedArchive = false)
     {
         if (!Regex.IsMatch(prefix, "^[a-z_][a-z0-9_]{0,23}$", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1)))
             throw new AsgMigrationBlocked("D09: invalid source prefix");
@@ -57,6 +57,21 @@ internal sealed record AsgMigrationSource(Dictionary<string, List<JsonObject>> T
             while (await rows.ReadAsync(ct)) data.Add(JsonNode.Parse(rows.GetString(0))!.AsObject());
             tables[name] = data;
         }
+        if(approvedArchive)
+        {
+            // Known unsupported plugin payloads must never disappear behind an enabled/disabled config.
+            foreach(var suffix in new[]{"assignfeedback_comments","assignfeedback_file","assignfeedback_editpdf_annot","assignfeedback_editpdf_cmnt","comments"})
+            {
+                await using var check=ctx.Source.CreateCommand();check.Transaction=snapshot;
+                check.CommandText="SELECT to_regclass(@table) IS NOT NULL";
+                var parameter=check.CreateParameter();parameter.ParameterName="table";parameter.Value=prefix+suffix;check.Parameters.Add(parameter);
+                if(!(bool)(await check.ExecuteScalarAsync(ct))!)continue;
+                check.Parameters.Clear();
+                check.CommandText=SelectSql(prefix,suffix);
+                if(Convert.ToInt64(await check.ExecuteScalarAsync(ct))!=0)
+                    throw new AsgMigrationBlocked("D09: nonempty unsupported feedback payload; no archive or import success claimed");
+            }
+        }
         await snapshot.CommitAsync(ct);
         return new(tables);
     }
@@ -64,9 +79,11 @@ internal sealed record AsgMigrationSource(Dictionary<string, List<JsonObject>> T
     [SuppressMessage("Security", "S2077", Justification = "Only SQL identifiers vary: prefix is strict ASCII-regex validated, table suffix is a fixed allowlist, and the identifier is provider-quoted. All data values (including event name) are parameters; table identifiers cannot be SQL parameters.")]
     private static string SelectSql(string prefix,string name)
     {
-        if(!Names.Contains(name,StringComparer.Ordinal))throw new AsgMigrationBlocked("D09: unknown source table");
+        var payload=name is "assignfeedback_comments" or "assignfeedback_file" or "assignfeedback_editpdf_annot" or "assignfeedback_editpdf_cmnt" or "comments";
+        if(!payload && !Names.Contains(name,StringComparer.Ordinal))throw new AsgMigrationBlocked("D09: unknown source table");
         using var builder=new NpgsqlCommandBuilder();
         var table=builder.QuoteIdentifier(prefix+(name=="assign_submission_events"?"logstore_standard_log":name));
+        if(payload)return "SELECT count(*) FROM "+table+(name=="comments"?" WHERE component='assignsubmission_comments'":"");
         return name=="assign_submission_events"
             ? $"SELECT jsonb_build_object('id',id,'objectid',objectid,'userid',userid,'contextid',contextid,'courseid',courseid,'timecreated',timecreated)::text FROM {table} WHERE eventname=@event AND objecttable='assign_submission' ORDER BY id"
             : $"SELECT to_jsonb(t)::text FROM {table} t ORDER BY id";

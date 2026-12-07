@@ -3,7 +3,7 @@ using Moodle.Infrastructure.DataMigration.Asg;
 
 namespace Moodle.MigrationProbe;
 
-record Input(string Target,string Source,string Store,string Filedir,string Checkpoint);
+record Input(string Target,string Source,string Store,string Filedir,string Checkpoint,string? Archive=null,string? ClamHost=null);
 sealed class ControlledCleanScanner:IVirusScanner
 {public Task<VirusScanResult> ScanAsync(Stream content,CancellationToken ct)=>Task.FromResult(VirusScanResult.Clean);}
 sealed class Pause(string checkpoint) : IAsgMigrationCheckpoint

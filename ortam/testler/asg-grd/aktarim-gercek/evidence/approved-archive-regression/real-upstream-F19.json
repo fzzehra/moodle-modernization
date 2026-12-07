@@ -1,0 +1,127 @@
+{
+  "fixture": "F19",
+  "real_steps": [
+    "auth.users",
+    "auth.roles",
+    "crs.categories",
+    "crs.courses",
+    "crs.sections",
+    "crs.enrolments",
+    "asg.grd_file"
+  ],
+  "first": {
+    "DryRun": false,
+    "StartedAt": "2026-12-07T21:10:29.5042966+00:00",
+    "FinishedAt": "2026-12-07T21:10:30.1645555+00:00",
+    "Steps": [
+      {
+        "Name": "auth.users",
+        "Status": 0,
+        "Result": {
+          "SourceCount": 3,
+          "Inserted": 3,
+          "Updated": 0,
+          "Skipped": 0,
+          "LostInfo": [
+            "3 kullan\u0131c\u0131n\u0131n parola \u00F6zeti $6$ (SHA-512 crypt) bi\u00E7iminde de\u011Fil; parola bo\u015F b\u0131rak\u0131ld\u0131 ve ilk giri\u015Fte parola de\u011Fi\u015Fikli\u011Fi zorunlu (parola s\u0131f\u0131rlama gerekir).",
+            "Moodle kullan\u0131c\u0131 profil alanlar\u0131 (telefon, adres, dil, saat dilimi, resim vb.) hedefte tutulmaz."
+          ],
+          "Errors": [],
+          "Failed": false
+        }
+      },
+      {
+        "Name": "crs.categories",
+        "Status": 0,
+        "Result": {
+          "SourceCount": 1,
+          "Inserted": 1,
+          "Updated": 0,
+          "Skipped": 0,
+          "LostInfo": [
+            "Kategori a\u00E7\u0131klamas\u0131, idnumber, tema, s\u0131ra (sortorder) ve g\u00F6r\u00FCn\u00FCrl\u00FCk alanlar\u0131 hedefte tutulmaz."
+          ],
+          "Errors": [],
+          "Failed": false
+        }
+      },
+      {
+        "Name": "auth.roles",
+        "Status": 0,
+        "Result": {
+          "SourceCount": 0,
+          "Inserted": 0,
+          "Updated": 0,
+          "Skipped": 0,
+          "LostInfo": [
+            "Moodle\u0027\u0131n \u00F6zel rol/yetenek tan\u0131mlar\u0131 (m_role_capabilities) ta\u015F\u0131nmaz; yetkiler CapabilityRules ile belirlenir."
+          ],
+          "Errors": [],
+          "Failed": false
+        }
+      },
+      {
+        "Name": "crs.courses",
+        "Status": 0,
+        "Result": {
+          "SourceCount": 1,
+          "Inserted": 1,
+          "Updated": 0,
+          "Skipped": 0,
+          "LostInfo": [
+            "Ders \u00F6zeti, bi\u00E7im (format), ders ayarlar\u0131, grup modu, dil, tema, biti\u015F-izleme ve b\u00F6l\u00FCm s\u0131ras\u0131 alanlar\u0131 hedefte tutulmaz."
+          ],
+          "Errors": [],
+          "Failed": false
+        }
+      },
+      {
+        "Name": "crs.enrolments",
+        "Status": 0,
+        "Result": {
+          "SourceCount": 3,
+          "Inserted": 3,
+          "Updated": 0,
+          "Skipped": 0,
+          "LostInfo": [
+            "EnrolledAt = Moodle timecreated. Kay\u0131t y\u00F6ntemi (enrol), grup \u00FCyelikleri ve kay\u0131t s\u00FCresi hedefte tutulmaz."
+          ],
+          "Errors": [],
+          "Failed": false
+        }
+      },
+      {
+        "Name": "crs.sections",
+        "Status": 0,
+        "Result": {
+          "SourceCount": 1,
+          "Inserted": 1,
+          "Updated": 0,
+          "Skipped": 0,
+          "LostInfo": [
+            "B\u00F6l\u00FCm \u00F6zeti, g\u00F6r\u00FCn\u00FCrl\u00FCk, kullan\u0131labilirlik ko\u015Fullar\u0131 ve etkinlik s\u0131ras\u0131 (sequence) hedefte tutulmaz.",
+            "Ad\u0131 bo\u015F b\u00F6l\u00FCmlere ad verildi: 0 \u2192 \u0022Genel\u0022, di\u011Ferleri \u2192 \u0022B\u00F6l\u00FCm N\u0022."
+          ],
+          "Errors": [],
+          "Failed": false
+        }
+      },
+      {
+        "Name": "asg.grd_file",
+        "Status": 0,
+        "Result": {
+          "SourceCount": 3,
+          "Inserted": 4,
+          "Updated": 0,
+          "Skipped": 0,
+          "LostInfo": [],
+          "Errors": [],
+          "Failed": false
+        }
+      }
+    ],
+    "Success": true
+  },
+  "blocked": false,
+  "source_unchanged": true
+}

@@ -9,17 +9,18 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[3]
 def load(name):return json.loads((HERE/name).read_text())
 def git(*args):return subprocess.check_output(['git',*args],cwd=ROOT)
+approved=(HERE/'evidence/approved-archive-test-results.json').exists()
 latest=(HERE/'evidence/sonar-fix-test-results.json').exists()
 retry=(HERE/'evidence/compatible-retry-test-results.json').exists()
 current=(HERE/'evidence/current-test-results.json').exists()
-tests=load('evidence/sonar-fix-test-results.json' if latest else 'evidence/compatible-retry-test-results.json' if retry else 'evidence/current-test-results.json' if current else 'evidence/test-results.json')
-for report,expected in [('migration.trx',92 if retry else 78 if current else 55),('migration-unit.trx',8)]:
+tests=load('evidence/approved-archive-test-results.json')['cohorts']['latest'] if approved else load('evidence/sonar-fix-test-results.json' if latest else 'evidence/compatible-retry-test-results.json' if retry else 'evidence/current-test-results.json' if current else 'evidence/test-results.json')
+for report,expected in [('migration.trx',13 if approved else 92 if retry else 78 if current else 55),('migration-unit.trx',20 if approved else 8)]:
     counts=tests['tests'][report]['counts']
     assert int(counts['total'])==int(counts['passed'])==expected
     assert int(counts['failed'])==int(counts['notExecuted'])==0
 for path,digest in tests['source_hashes'].items():
     assert hashlib.sha256((ROOT/path).read_bytes()).hexdigest()==digest,path
-case_prefix='evidence/sonar-fix/' if latest else 'evidence/compatible-retry/' if retry else 'evidence/upstream-20261206/' if current else 'evidence/'
+case_prefix='evidence/approved-archive-regression/' if approved else 'evidence/sonar-fix/' if latest else 'evidence/compatible-retry/' if retry else 'evidence/upstream-20261206/' if current else 'evidence/'
 assert len(load('mapping-bridge.json')['rows'])==40
 for number in range(1,20):
     case=load(f'{case_prefix}F{number:02}.json')
@@ -63,6 +64,25 @@ if retry:
     for name,accepted in [('literal-html-supported',True),('grade-order-preserved',True),('grade-order-blocked',False),('inactive-settings-none',True),('inactive-settings-notifications',False),('inactive-settings-timelimit',False),('inactive-settings-anonymous',False),('inactive-settings-attempts',False)]:
         assert load(case_prefix+name+'.json')['accepted']==accepted,name
 
+if approved:
+    regression=load('evidence/approved-archive-test-results.json')['cohorts']['regression']
+    assert int(regression['tests']['migration.trx']['counts']['passed'])==159
+    accepted=load('evidence/approved-archive-live-final.json')
+    assert accepted['full_acceptance'] and accepted['source_all_tables_unchanged'] and len(accepted['source_tables'])==499
+    assert accepted['module_actual_counts']==accepted['module_expected_counts']
+    assert accepted['archive']['d03_rows']==4 and accepted['archive']['d09_notification_rows']==4 and accepted['archive']['d13_files']==6
+    assert accepted['archive']['d09_metadata_rows']==199 and accepted['archive']['d13_directory_rows']==3 and accepted['archive']['distinct_blobs']==5
+    assert accepted['all_7_existing_items_unchanged_by_backfill'] and accepted['backfill_created']==0
+    assert all(r['success'] and r['returncode']==0 for r in accepted['runs'])
+    interruption=load('evidence/approved-archive-live-interruptions.json')
+    assert interruption['accepted'] and len(interruption['real_source_interruptions'])==2
+    for case in interruption['real_source_interruptions']:
+        assert case['child_exit']==137 and case['own_id_maps_before_resume']==0 and case['source_499_tables_unchanged']
+        assert case['target_rows_equal_accepted_baseline'] and case['archive_sha1_sha256_manifest_equal_baseline']
+    for label in ['attempt1','attempt2']:
+        previous=load('evidence/approved-archive-live-'+label+'.json')
+        assert not previous['full_acceptance'] and not any(previous['failed_run']['module_target_counts'].values())
+
 for name,start,end in [('WBS-4-yeni-islevler-aktarim.md','## 5. Veri aktarımı 2','## 6. Dosya geri alma'),('WBS-7-surec-modeli.md','## 4. Karar ve kontrol listeleri','## 5. Nihai proje raporu')]:
     path='docs/'+name;before=git('show','origin/main:'+path).decode();now=(ROOT/path).read_text()
     assert before[:before.index(start)]==now[:now.index(start)],name
@@ -93,6 +113,6 @@ for path in owned:
             assert (path.parent/dest).exists() or (path.parent/dest).resolve()==expected,(relative,target)
 assert not findings,findings
 (HERE/'manifest.json').write_text(json.dumps({'files':files,'scope':'Runtime package excluding this manifest and delivery-validation.json; source code hashes are in test-results.json'},indent=2)+'\n')
-result={'integration_passed':92 if retry else 78 if current else 55,'runner_unit_passed':8,'skipped':0,'original_fixture_files_unchanged':preserved,'mapping_rows':40,'fixture_cases':19,'source_hashes_match':True,'two_process_kill_recoveries':True,'other_owner_sections':'byte-identical outside WBS4 section5 and WBS7 section4','markdown_paths_checked':links,'secret_pattern_findings':findings,'full_legacy_acceptance':'open; real upstream succeeded, remaining D03/D09/D13 representation/behavior/area decisions; literal D04 and matching grade order resolved for actual source' if current else 'open; real upstream import and data representation decisions required','limitations':'Pattern scan is not a guarantee against all unknown secret formats; test times are not active AI effort.'}
+result={'integration_passed':13 if approved else 92 if retry else 78 if current else 55,'runner_unit_passed':8,'skipped':0,'original_fixture_files_unchanged':preserved,'mapping_rows':40,'fixture_cases':19,'source_hashes_match':True,'two_process_kill_recoveries':True,'other_owner_sections':'byte-identical outside WBS4 section5 and WBS7 section4','markdown_paths_checked':links,'secret_pattern_findings':findings,'full_legacy_acceptance':'accepted for the isolated original snapshot with approved private archive;production cutover and archived behavior activation not claimed' if approved else 'open; real upstream succeeded, remaining D03/D09/D13 representation/behavior/area decisions; literal D04 and matching grade order resolved for actual source' if current else 'open; real upstream import and data representation decisions required','limitations':'Pattern scan is not a guarantee against all unknown secret formats; test times are not active AI effort.'}
 (HERE/'delivery-validation.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps(result,ensure_ascii=False,indent=2))

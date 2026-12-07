@@ -1,0 +1,27 @@
+{
+  "outcome": "blocked_without_product_writes",
+  "failed": {
+    "SourceCount": 3,
+    "Inserted": 0,
+    "Updated": 0,
+    "Skipped": 0,
+    "LostInfo": [],
+    "Errors": [
+      "D12: declared file count mismatch"
+    ],
+    "Failed": true
+  },
+  "counts": {
+    "Assignments": 0,
+    "SubmissionRules": 0,
+    "Submissions": 0,
+    "grd_assignment_grades": 0,
+    "grd_categories": 0,
+    "grd_items": 0,
+    "grd_grades": 0,
+    "file_blob": 0,
+    "file_entry": 0
+  },
+  "source_sha256": "f027ae8c80ce7d5315c0e4d5b78290270edbf36f5d8e4a107d082aee7b0c518f",
+  "original_design": "blocked_pending_decision_or_error"
+}

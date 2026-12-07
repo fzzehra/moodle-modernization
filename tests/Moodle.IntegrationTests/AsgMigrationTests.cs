@@ -14,6 +14,7 @@ using Moodle.Infrastructure.DataMigration;
 using Moodle.Infrastructure.DataMigration.Asg;
 using Moodle.Infrastructure.Files;
 using Moodle.Infrastructure.Grading;
+using Moodle.Infrastructure.DataMigration.Grd;
 using Moodle.Infrastructure.Persistence;
 using Npgsql;
 using NpgsqlTypes;
@@ -155,9 +156,9 @@ public sealed class AsgMigrationTests(AsgMigrationDatabase database) : IClassFix
         Assert.Equal(0,await Run("dry",[..options,"--dry-run"]));
         Assert.False(await lab.Map.AnyAsync(default));Assert.Equal(0,await lab.CountAsync("AspNetUsers"));
         Assert.Equal(0,await Run("first",options));
-        await lab.AssertRowsAsync(lab.Case["expected"]!["records"]!.AsObject());
+        await lab.AssertRowsAsync(lab.Case["expected"]!["records"]!.AsObject(),provisioned:true);
         Assert.Equal(0,await Run("second",options));
-        await lab.AssertRowsAsync(lab.Case["expected"]!["records"]!.AsObject());
+        await lab.AssertRowsAsync(lab.Case["expected"]!["records"]!.AsObject(),provisioned:true);
         Assert.Equal(before,await lab.SourceSnapshotAsync());
         await EvidenceAsync("shared-cli",new{real_cli_process=true,missing_options_exit=2,overlap_exit=2,dry_exit=0,first_exit=0,second_exit=0,source_unchanged=true});
     }
@@ -227,6 +228,123 @@ public sealed class AsgMigrationTests(AsgMigrationDatabase database) : IClassFix
         }
         else {Assert.Equal(0,await lab.CountAsync("Assignments"));Assert.Contains(result.Steps.Single(s=>s.Name=="asg.grd_file").Result.Errors,e=>e.StartsWith("D09:",StringComparison.Ordinal));}
         await EvidenceAsync("inactive-settings-"+mutation,new{accepted,result,original_settings_preserved=accepted});
+    }
+
+    [Fact]
+    public async Task Decimal_zero_penalty_from_real_Moodle_numeric_scale_is_not_coerced_to_integer()
+    {
+        var input=Case("F07");input["source"]!["assign_grades"]![0]!["grade"]=25m;
+        await using var lab=await LabAsync(input);
+        await using(var alter=new NpgsqlCommand("ALTER TABLE m_assign_grades ALTER COLUMN penalty TYPE numeric(10,5)",lab.Source))await alter.ExecuteNonQueryAsync();
+        var result=await lab.Step().RunAsync(lab.Context(false),default);Assert.False(result.Failed,string.Join(';',result.Errors));
+        await using var q=lab.Target.CreateCommand("SELECT \"Score\" FROM grd_assignment_grades");Assert.Equal(25m,(decimal)(await q.ExecuteScalarAsync())!);
+        await EvidenceAsync("moodle-decimal-penalty",new{numeric_scale=5,score_preserved=25,penalty_zero_preserved=true});
+    }
+
+    private static JsonObject ArchiveFixture()
+    {
+        var input=Case("F03");var source=input["source"]!;
+        source["assign"]![0]!["sendstudentnotifications"]=1;
+        source["assign_plugin_config"]!.AsArray().Add(new JsonObject{["id"]=3,["assignment"]=101,["plugin"]="comments",["subtype"]="assignsubmission",["name"]="enabled",["value"]="0"});
+        for(var i=0;i<4;i++)
+        {
+            var row=source["assign_submission"]![0]!.DeepClone();row["id"]=202+i;row["status"]="new";source["assign_submission"]!.AsArray().Add(row);
+        }
+        for(var i=0;i<6;i++)
+        {
+            var row=source["files"]![0]!.DeepClone();row["id"]=501+i;
+            row["component"]=i<2?"assignfeedback_editpdf":i<4?"mod_resource":"user";
+            row["filearea"]=i<2?"stamps":i<4?"content":"draft";row["itemid"]=900+i;row["filename"]="archive-"+i+".txt";
+            source["files"]!.AsArray().Add(row);
+        }
+        return input;
+    }
+
+    [Fact]
+    public async Task Approved_archive_preserves_original_states_notifications_bytes_and_metadata_and_repeats()
+    {
+        var input=ArchiveFixture();await using var lab=await LabAsync(input);var before=await lab.SourceSnapshotAsync();var step=lab.Step(archive:true);
+        Assert.False((await step.RunAsync(lab.Context(true),default)).Failed);Assert.False(Directory.Exists(lab.Root+"-archive"));
+        var first=await step.RunAsync(lab.Context(false),default);Assert.False(first.Failed,string.Join(';',first.Errors));
+        var directory=Assert.Single(Directory.GetDirectories(lab.Root+"-archive"));
+        var empty=JsonNode.Parse(await File.ReadAllTextAsync(Path.Combine(directory,"d03.json")))!.AsArray();Assert.Equal(4,empty.Count);Assert.All(empty,r=>Assert.Equal("new",r!["status"]!.GetValue<string>()));
+        var metadata=JsonNode.Parse(await File.ReadAllTextAsync(Path.Combine(directory,"d09.json")))!.AsArray();
+        Assert.Contains(metadata,r=>r!["table"]!.GetValue<string>()=="assign" && r["source"]!["sendstudentnotifications"]!.GetValue<int>()==1);
+        var files=JsonNode.Parse(await File.ReadAllTextAsync(Path.Combine(directory,"d13.json")))!.AsArray();Assert.Equal(6,files.Count);
+        foreach(var row in files)
+        {
+            Assert.True(JsonNode.DeepEquals(input["source"]!["files"]!.AsArray().Single(f=>f!["id"]!.GetValue<int>()==row!["source"]!["id"]!.GetValue<int>()),row!["source"]));
+            var bytes=await File.ReadAllBytesAsync(Path.Combine(directory,row["archive_content"]!.GetValue<string>()));Assert.Equal(row["sha256"]!.GetValue<string>(),Convert.ToHexStringLower(SHA256.HashData(bytes)));
+        }
+        var manifest=await File.ReadAllTextAsync(Path.Combine(directory,"manifest.json"));
+        Assert.False((await step.RunAsync(lab.Context(false),default)).Failed);Assert.Equal(manifest,await File.ReadAllTextAsync(Path.Combine(directory,"manifest.json")));
+        Assert.Equal(1,await lab.CountAsync("Submissions"));Assert.Equal(1,await lab.CountAsync("file_entry"));Assert.Equal(before,await lab.SourceSnapshotAsync());
+        if(!OperatingSystem.IsWindows())Assert.Equal(UnixFileMode.UserRead|UnixFileMode.UserWrite|UnixFileMode.UserExecute,File.GetUnixFileMode(directory));
+        await EvidenceAsync("archive-approved",new{d03_rows=4,d09_notification_rows=1,d13_files=6,source_unchanged=true,repeat_manifest_unchanged=true,product_counts=await lab.CountsAsync(),first});
+        await File.WriteAllTextAsync(Path.Combine(directory,"d03.json"),"tampered");
+        var rejected=await step.RunAsync(lab.Context(false),default);Assert.True(rejected.Failed);Assert.Equal("tampered",await File.ReadAllTextAsync(Path.Combine(directory,"d03.json")));
+        await EvidenceAsync("archive-tamper",new{rejected=true,not_overwritten=true,product_counts=await lab.CountsAsync()});
+    }
+
+    [Theory]
+    [InlineData("unknown-field")]
+    [InlineData("nonempty-new")]
+    [InlineData("bad-file-size")]
+    [InlineData("active-comments")]
+    [InlineData("hidden-activity")]
+    [InlineData("hidden-category")]
+    public async Task Archive_approval_does_not_bypass_unapproved_or_corrupt_data(string mutation)
+    {
+        var input=ArchiveFixture();var source=input["source"]!;
+        if(mutation=="unknown-field")source["assign"]![0]!["unapproved_new_feature"]=1;
+        if(mutation=="nonempty-new")source["assignsubmission_onlinetext"]!.AsArray().Add(new JsonObject{["id"]=1600,["assignment"]=101,["submission"]=202,["onlinetext"]="Do not discard",["onlineformat"]=0});
+        if(mutation=="bad-file-size")source["files"]![1]!["filesize"]=999;
+        if(mutation=="active-comments")source["assign_plugin_config"]![2]!["value"]="1";
+        if(mutation=="hidden-activity")source["course_modules"]![0]!["visible"]=0;
+        if(mutation=="hidden-category")source["grade_categories"]!.AsArray().Add(new JsonObject{["id"]=801,["courseid"]=41,["parent"]=0,["fullname"]="Private category",["aggregation"]=13,["hidden"]=1});
+        await using var lab=await LabAsync(input);var result=await lab.Step(archive:true).RunAsync(lab.Context(false),default);Assert.True(result.Failed);
+        Assert.All((await lab.CountsAsync()).Values,n=>Assert.Equal(0,n));
+        await EvidenceAsync("archive-block-"+mutation,new{blocked=true,product_counts=await lab.CountsAsync()});
+    }
+
+    [Theory]
+    [InlineData("after-archive-blobs")]
+    [InlineData("before-archive-complete")]
+    [InlineData("after-commit-before-map")]
+    public async Task Real_process_kill_preserves_archive_and_recovers_without_duplicate_product_rows(string checkpoint)
+    {
+        await using var lab=await LabAsync(ArchiveFixture());
+        var configuration=new DirectoryInfo(AppContext.BaseDirectory).Parent!.Name;
+        var probe=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../Moodle.MigrationProbe/bin",configuration,"net10.0/Moodle.MigrationProbe.dll"));
+        var start=new ProcessStartInfo(Environment.GetEnvironmentVariable("DOTNET_HOST_PATH")??"dotnet"){RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true,UseShellExecute=false,CreateNoWindow=true};
+        start.ArgumentList.Add(probe);using var child=Process.Start(start)!;
+        try
+        {
+            await child.StandardInput.WriteLineAsync(JsonSerializer.Serialize(new{Target=lab.TargetConnection,Source=lab.SourceConnection,Store=lab.Root,Filedir=Path.Combine(FixtureRoot,"filedir"),Checkpoint=checkpoint,Archive=lab.Root+"-archive"}));
+            Assert.Equal(checkpoint,await child.StandardOutput.ReadLineAsync().WaitAsync(TimeSpan.FromSeconds(45)));child.Kill(true);await child.WaitForExitAsync();Assert.NotEqual(0,child.ExitCode);
+            var step=lab.Step(archive:true);var resumed=await step.RunAsync(lab.Context(false),default);Assert.False(resumed.Failed,string.Join(';',resumed.Errors));
+            var repeated=await step.RunAsync(lab.Context(false),default);Assert.False(repeated.Failed);Assert.Equal(0,repeated.Inserted);
+            var directory=Assert.Single(Directory.GetDirectories(lab.Root+"-archive"));Assert.True(File.Exists(Path.Combine(directory,"archive-complete.json")));
+            await EvidenceAsync("archive-kill-"+checkpoint,new{checkpoint,child_exit=child.ExitCode,resumed,repeated,counts=await lab.CountsAsync(),archive_complete=true});
+        }
+        finally{if(!child.HasExited){child.Kill(true);await child.WaitForExitAsync();}}
+    }
+
+    [Fact]
+    public async Task Imported_grade_ranges_are_unchanged_and_backfill_runs_only_after_success_without_duplicates()
+    {
+        var input=Case("F03");var source=input["source"]!;
+        var assignment=source["assign"]![0]!.DeepClone();assignment["id"]=102;source["assign"]!.AsArray().Add(assignment);
+        var module=source["course_modules"]![0]!.DeepClone();module["id"]=302;module["instance"]=102;source["course_modules"]!.AsArray().Add(module);
+        var plugin=source["assign_plugin_config"]![0]!.DeepClone();plugin["id"]=3;plugin["assignment"]=102;source["assign_plugin_config"]!.AsArray().Add(plugin);
+        source["grade_items"]!.AsArray().Add(new JsonObject{["id"]=802,["courseid"]=41,["categoryid"]=0,["itemname"]="Original range",["itemtype"]="mod",["itemmodule"]="assign",["iteminstance"]=101,["itemnumber"]=0,["gradetype"]=1,["grademin"]=5,["grademax"]=200,["hidden"]=0,["locked"]=0,["locktime"]=0,["calculation"]="",["sortorder"]=0});
+        await using var lab=await LabAsync(input);
+        await using var services=new ServiceCollection().AddGrdItemBackfillMigration(lab.TargetConnection,"asg.grd_file").BuildServiceProvider();
+        IMigrationStep[] steps=[new Prerequisite("auth.users"),new Prerequisite("auth.roles"),new Prerequisite("crs.courses"),new Prerequisite("crs.sections"),new Prerequisite("crs.enrolments"),lab.Step(),..services.GetServices<IMigrationStep>()];
+        var first=await new MigrationRunner(steps).RunAsync(lab.Context(false,services),default);Assert.True(first.Success,first.ToJson());Assert.Equal(1,first.Steps.Single(s=>s.Name=="grd.item_backfill").Result.Inserted);
+        await using var q=lab.Target.CreateCommand("SELECT to_jsonb(t)::text FROM grd_items t WHERE \"Id\"=802");var original=(string)(await q.ExecuteScalarAsync())!;var row=JsonNode.Parse(original)!;Assert.Equal(5,row["MinScore"]!.GetValue<decimal>());Assert.Equal(200,row["MaxScore"]!.GetValue<decimal>());
+        var second=await new MigrationRunner(steps).RunAsync(lab.Context(false,services),default);Assert.True(second.Success,second.ToJson());Assert.Equal(0,second.Steps.Single(s=>s.Name=="grd.item_backfill").Result.Inserted);Assert.Equal(original,(string)(await q.ExecuteScalarAsync())!);Assert.Equal(2,await lab.CountAsync("grd_items"));
+        await EvidenceAsync("archive-grd-backfill",new{first,second,original_range_preserved=true,duplicates=0});
     }
 
     [Theory]
@@ -514,7 +632,7 @@ public sealed class AsgMigrationTests(AsgMigrationDatabase database) : IClassFix
         public readonly NpgsqlIdMap Map=new(target);
         public readonly LocalDiskFileStore Store=new(new FileStoreOptions(root));
         private readonly ServiceProvider services=new ServiceCollection().BuildServiceProvider();
-        public AsgGrdFileMigrationStep Step(IVirusScanner? scanner=null)=>new(target,Store,new(Path.Combine(FixtureRoot,"filedir"),true),scanner??new ControlledScanner());
+        public AsgGrdFileMigrationStep Step(IVirusScanner? scanner=null,bool archive=false)=>new(target,Store,new(Path.Combine(FixtureRoot,"filedir"),true,ApprovedArchiveDirectory:archive?root+"-archive":null),scanner??new ControlledScanner());
         public MigrationContext Context(bool dry,ServiceProvider? alternate=null)=>new(source,dry?new DryRunIdMap(Map):Map,dry,alternate??services);
         public Task<MigrationReport> RunnerAsync()=>new MigrationRunner([new Prerequisite("auth.users"),new Prerequisite("crs.courses"),new Prerequisite("auth.roles"),new Prerequisite("crs.sections"),new Prerequisite("crs.enrolments"),Step()]).RunAsync(Context(false),default);
         public FilesDbContext Files()=>new(new DbContextOptionsBuilder<FilesDbContext>().UseNpgsql(targetConnection).Options);
@@ -528,12 +646,18 @@ public sealed class AsgMigrationTests(AsgMigrationDatabase database) : IClassFix
             {await using var c=new NpgsqlCommand($"SELECT coalesce(jsonb_agg(to_jsonb(t) ORDER BY id),'[]'::jsonb)::text FROM m_{name} t",source);snapshot[name]=(string)(await c.ExecuteScalarAsync())!;}
             return JsonSerializer.Serialize(snapshot);
         }
-        public async Task AssertRowsAsync(JsonObject expected)
+        public async Task AssertRowsAsync(JsonObject expected,bool provisioned=false)
         {
             foreach(var table in Tables)
             {
                 await using var c=target.CreateCommand($"SELECT coalesce(jsonb_agg(to_jsonb(t)),'[]'::jsonb)::text FROM \"{table}\" t");
                 var actual=JsonNode.Parse((string)(await c.ExecuteScalarAsync())!)!.AsArray();var wanted=expected[table]!.AsArray();
+                if(provisioned && table=="grd_items" && wanted.Count==0)
+                {
+                    var item=Assert.Single(actual)!;
+                    Assert.Equal(101,item["AssignmentId"]!.GetValue<int>());Assert.Equal(0,item["MinScore"]!.GetValue<decimal>());Assert.Equal(100,item["MaxScore"]!.GetValue<decimal>());
+                    continue;
+                }
                 Assert.Equal(wanted.Count,actual.Count);
                 foreach(var row in wanted)
                 {

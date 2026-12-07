@@ -27,7 +27,7 @@ if(input.Checkpoint=="prepare-schema")
 }
 await using var source=new NpgsqlConnection(input.Source);await source.OpenAsync();
 await using var services=new ServiceCollection().AddSingleton<IAsgMigrationCheckpoint>(new Pause(input.Checkpoint)).BuildServiceProvider();
-var step=new AsgGrdFileMigrationStep(target,new LocalDiskFileStore(new FileStoreOptions(input.Store)),new(input.Filedir,true),new ControlledCleanScanner());
+var step=new AsgGrdFileMigrationStep(target,new LocalDiskFileStore(new FileStoreOptions(input.Store)),new(input.Filedir,true,ApprovedArchiveDirectory:input.Archive),input.ClamHost is null?new ControlledCleanScanner():new ClamAvVirusScanner(new ClamAvOptions{Host=input.ClamHost,Port=3310}));
 var result=await step.RunAsync(new(source,new NpgsqlIdMap(target),false,services),default);
 Console.WriteLine(result.Failed?"failed":"finished");
 return result.Failed?1:0;

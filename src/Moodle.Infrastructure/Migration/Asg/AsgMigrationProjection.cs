@@ -11,6 +11,8 @@ internal sealed record AsgMigrationRow(string Table, string Entity, long SourceI
 internal sealed record AsgMigrationContent(string SourcePath, string Sha256, long Size);
 internal sealed class AsgMigrationProjection(MigrationContext ctx, AsgMigrationOptions options)
 {
+    public AsgMigrationArchive Archive { get; } = new(options);
+    public long ReservedSubmissionId { get; private set; }
     public List<AsgMigrationRow> Rows { get; } = [];
     public Dictionary<string, AsgMigrationContent> Contents { get; } = new(StringComparer.Ordinal);
     private readonly Dictionary<long, int> assignments = [], courses = [];
@@ -36,10 +38,12 @@ internal sealed class AsgMigrationProjection(MigrationContext ctx, AsgMigrationO
 
     public async Task BuildAsync(AsgMigrationSource source, CancellationToken ct)
     {
+        await Archive.PrepareAsync(source,ct);
+        ReservedSubmissionId=source["assign_submission"].Select(r=>N(r,"id")).DefaultIfEmpty().Max();
         ValidateFields(source);
         ValidateGradeOrder(source);
         foreach(var row in source["assign"]) await BuildAssignmentAsync(row,source,ct);
-        foreach(var row in source["assign_submission"]) await BuildSubmissionAsync(row,source,ct);
+        foreach(var row in source["assign_submission"].Where(r=>!Archive.SubmissionIds.Contains(N(r,"id")))) await BuildSubmissionAsync(row,source,ct);
         Require(source["assignsubmission_onlinetext"].All(r=>submissions.ContainsKey(N(r,"submission"))) && source["assignsubmission_file"].All(r=>submissions.ContainsKey(N(r,"submission"))),"D06: orphan submission plugin");
         foreach(var row in source["assign_user_flags"]) await BuildRuleAsync(row,source,ct);
         foreach(var row in source["assign_grades"]) await BuildAssignmentGradeAsync(row,source,ct);
@@ -95,14 +99,14 @@ internal sealed class AsgMigrationProjection(MigrationContext ctx, AsgMigrationO
         };
     }
 
-    private static void ValidateFields(AsgMigrationSource source)
+    private void ValidateFields(AsgMigrationSource source)
     {
         foreach (var (table, rows) in source.Tables)
         {
             var allowed = AllowedFields[table].Split(' ').ToHashSet(StringComparer.Ordinal);
             foreach (var row in rows)
             {
-                var unsupported=row.FirstOrDefault(field=>!allowed.Contains(field.Key) && field.Value is not null && !(table=="assign" && InactiveAssignmentSetting(row,field.Key)));
+                var unsupported=row.FirstOrDefault(field=>!allowed.Contains(field.Key) && field.Value is not null && !(table=="assign" && InactiveAssignmentSetting(row,field.Key)) && !Archive.CanPreserveField(table,field.Key));
                 if(unsupported.Key is { } fieldName)
                     throw new AsgMigrationBlocked($"D09: unrepresented source field {table}.{fieldName}; no value discarded");
             }
@@ -118,6 +122,12 @@ internal sealed class AsgMigrationProjection(MigrationContext ctx, AsgMigrationO
         var section = source["course_sections"].SingleOrDefault(s => N(s,"id")==N(modules[0],"section"));
         Require(section is not null && N(section,"course")==N(row,"course"), $"D06: assignment #{id} section relationship");
         var sectionId = await Map("crs.sections", N(section!,"id"), ct);
+        if(Archive.Enabled)
+        {
+            Require(modules[0]["visible"] is null || N(modules[0],"visible")==1,"D09: hidden activity cannot silently become visible");
+            Require(modules[0]["availability"] is null || S(modules[0],"availability")=="","D09: activity availability policy is not representable");
+            Require(section!["visible"] is null || N(section,"visible")==1,"D09: hidden section cannot silently become visible");
+        }
         Require(N(row,"teamsubmission")==0, $"D02: assignment #{id} group submission");
         Require(N(row,"submissiondrafts") is 0 or 1,"D09: unsupported confirmation flag");
         var gradeMaximum=Score(row,"grade");
@@ -126,8 +136,8 @@ internal sealed class AsgMigrationProjection(MigrationContext ctx, AsgMigrationO
         Require(SupportedText(row,"intro","introformat"), $"D04: assignment #{id} rich text");
         Require(!string.IsNullOrWhiteSpace(S(row,"name")), "D09: empty assignment title");
         var plugins = source["assign_plugin_config"].Where(p => N(p,"assignment")==id).ToList();
-        Require(plugins.All(p => S(p,"subtype")=="assignsubmission" && S(p,"name")=="enabled" && (S(p,"plugin") is "file" or "onlinetext") && (S(p,"value") is "0" or "1")), "D09: unsupported plugin/configuration");
-        var types = plugins.Where(p=>S(p,"value")=="1").Select(p=>S(p,"plugin")=="file"?"file":"text").Distinct().OrderBy(t=>t=="text"?0:1).ToArray();
+        Require(plugins.All(p => S(p,"subtype")=="assignsubmission" && S(p,"name")=="enabled" && (S(p,"plugin") is "file" or "onlinetext") && (S(p,"value") is "0" or "1") || Archive.CanPreservePlugin(p)), "D09: unsupported plugin/configuration");
+        var types = plugins.Where(p=>S(p,"subtype")=="assignsubmission" && S(p,"name")=="enabled" && (S(p,"plugin") is "file" or "onlinetext") && S(p,"value")=="1").Select(p=>S(p,"plugin")=="file"?"file":"text").Distinct().OrderBy(t=>t=="text"?0:1).ToArray();
         Require(types.Length>0, "D09: no supported submission type");
         var opens=N(row,"allowsubmissionsfromdate");var due=N(row,"duedate");var cutoff=N(row,"cutoffdate");
         Require((opens==0||due==0||opens<=due)&&(due==0||cutoff==0||due<=cutoff)&&(opens==0||cutoff==0||opens<=cutoff),"D09: invalid assignment dates");
@@ -147,7 +157,7 @@ internal sealed class AsgMigrationProjection(MigrationContext ctx, AsgMigrationO
         var texts=source["assignsubmission_onlinetext"].Where(t=>N(t,"submission")==id).ToList();
         Require(texts.Count<=1 && texts.All(t=>N(t,"assignment")==assignment && SupportedText(t,"onlinetext","onlineformat")), "D04: unsupported submission text");
         var text=texts.Count==0?"":S(texts[0],"onlinetext");
-        var files=source["files"].Where(f=>N(f,"itemid")==id && S(f,"filename")!=".").ToList();
+        var files=source["files"].Where(f=>S(f,"component")=="assignsubmission_file" && S(f,"filearea")=="submission_files" && N(f,"itemid")==id && S(f,"filename")!=".").ToList();
         var count=source["assignsubmission_file"].Where(f=>N(f,"submission")==id).ToList();
         Require(count.Count<=1 && count.All(f=>N(f,"assignment")==assignment && N(f,"numfiles")==files.Count) && (files.Count==0||count.Count==1), "D12: declared file count mismatch");
         Require(!string.IsNullOrWhiteSpace(text)||files.Count>0, "D03: empty submission");
@@ -183,7 +193,7 @@ internal sealed class AsgMigrationProjection(MigrationContext ctx, AsgMigrationO
     private async Task BuildAssignmentGradeAsync(JsonObject row,AsgMigrationSource source,CancellationToken ct)
     {
         var a=Id(N(row,"assignment"));Require(assignments.ContainsKey(a),"D06: grade assignment");
-        Require(N(row,"attemptnumber")==0,"D01: grade attempt");Require(N(row,"penalty")==0,"D09: grade penalty");
+        Require(N(row,"attemptnumber")==0,"D01: grade attempt");Require(Score(row,"penalty")==0,"D09: grade penalty");
         var score=Score(row,"grade");var maximum=Score(source["assign"].Single(r=>N(r,"id")==a),"grade");
         Require(score is null || score<=maximum,"D07: assignment score outside range");
         Add("grd_assignment_grades","grd.assignment_grades",N(row,"id"),Value(("Id",Id(N(row,"id"))),("AssignmentId",a),("LearnerId",await Map("auth.users",N(row,"userid"),ct)),("GraderId",await Map("auth.users",N(row,"grader"),ct)),("Attempt",0),("Score",score),("Feedback",null),("GradedAt",Time(N(row,"timemodified"),false)),("Version",1)));
@@ -194,7 +204,7 @@ internal sealed class AsgMigrationProjection(MigrationContext ctx, AsgMigrationO
     {
         var categoryIds=source["grade_categories"].Select(r=>N(r,"id")).ToHashSet();
         Require(N(row,"gradetype")==1 && string.IsNullOrEmpty(S(row,"calculation")) && N(row,"itemnumber")==0,"D07/D09: unsupported grade item");
-        foreach(var field in new[]{"aggregationcoef","aggregationcoef2","weightoverride"}) Require(row[field] is null || row[field]!.GetValue<decimal>()==0,"D09: grade weights");
+        foreach(var field in new[]{"aggregationcoef","aggregationcoef2","weightoverride"}) Require(row[field] is null || row[field]!.GetValue<decimal>()==0 || Archive.Enabled && field=="aggregationcoef2" && row[field]!.GetValue<decimal>() is >=0 and <=1,"D09: grade weights");
         // ValidateGradeOrder proves the existing GrdService OrderBy(Id) preserves source order.
         // Original sortorder values remain verbatim in the durable source_snapshot.
         Require(N(row,"hidden")>=0 && N(row,"locked")==0,"D08: lock timestamp has no lossless target field");
@@ -202,6 +212,9 @@ internal sealed class AsgMigrationProjection(MigrationContext ctx, AsgMigrationO
         var assignment=type=="mod"?N(row,"iteminstance"):0;
         Require(type!="mod" || S(row,"itemmodule")=="assign" && assignments.ContainsKey(assignment),"D09: unsupported activity item");
         var category=N(row,"categoryid");Require(category==0||categoryIds.Contains(category),"D06: grade item category");
+
+        if(Archive.Enabled)
+            Require((row["needsupdate"] is null || N(row,"needsupdate")==0) && (row["multfactor"] is null || row["multfactor"]!.GetValue<decimal>()==1) && (row["plusfactor"] is null || row["plusfactor"]!.GetValue<decimal>()==0),"D09: stale/transformed grade item cannot silently change grading behavior");
         var min=Score(row,"grademin");var max=Score(row,"grademax");Require(min is not null && max is not null && min<=max,"D07: grade range");
         var course=await Map("crs.courses",N(row,"courseid"),ct);
         if(category>0) Require(source["grade_categories"].Any(c=>N(c,"id")==category && N(c,"courseid")==N(row,"courseid")),"D06: cross-course item category");
@@ -214,6 +227,7 @@ internal sealed class AsgMigrationProjection(MigrationContext ctx, AsgMigrationO
     {
         var item=source["grade_items"].SingleOrDefault(i=>N(i,"id")==N(row,"itemid"));Require(item is not null,"D06: grade item");
         Require(N(row,"hidden")>=0 && N(row,"locked")==0 && N(row,"overridden")==0,"D08: grade flag timestamp has no lossless target field");
+        if(Archive.Enabled)Require(N(row,"excluded")==0,"D09: excluded grade cannot silently become included");
         var raw=Score(row,"rawgrade");var final=Score(row,"finalgrade");
         ValidateRange(item!,raw);ValidateRange(item!,final);
         Add("grd_grades","grd.grades",N(row,"id"),Value(("Id",Id(N(row,"id"))),("ItemId",Id(N(row,"itemid"))),("LearnerId",await Map("auth.users",N(row,"userid"),ct)),("RawScore",raw),("FinalScore",final),("Hidden",N(row,"hidden")==1),("HiddenUntil",N(row,"hidden")>1?Time(N(row,"hidden")):null),("Locked",B(row,"locked")),("LockAt",Time(N(row,"locktime"))),("Overridden",B(row,"overridden")),("UpdatedAt",Time(N(row,"timemodified"),false)),("Version",1)));
@@ -232,6 +246,8 @@ internal sealed class AsgMigrationProjection(MigrationContext ctx, AsgMigrationO
             foreach(var row in ready)
             {
                 Require(N(row,"aggregation")==13,"D09: category aggregation");
+                if(Archive.Enabled)
+                    Require(N(row,"hidden")==0 && N(row,"droplow")==0 && N(row,"keephigh")==0 && N(row,"aggregateoutcomes")==0 && (row["aggregateonlygraded"] is null || N(row,"aggregateonlygraded")==1),"D09: category visibility/aggregation behavior is not representable");
                 var parent=N(row,"parent");var id=Id(N(row,"id"));
                 if(parent>0) Require(source["grade_categories"].Any(p=>N(p,"id")==parent && N(p,"courseid")==N(row,"courseid")),"D06: cross-course category");
                 Add("grd_categories","grd.categories",id,Value(("Id",id),("CourseId",await Map("crs.courses",N(row,"courseid"),ct)),("ParentId",parent==0?null:(object)Id(parent)),("Name",S(row,"fullname")),("Aggregation","Natural")));
@@ -242,7 +258,7 @@ internal sealed class AsgMigrationProjection(MigrationContext ctx, AsgMigrationO
 
     private async Task FilesAsync(AsgMigrationSource source,CancellationToken ct)
     {
-        foreach(var row in source["files"])
+        foreach(var row in source["files"].Where(r=>!Archive.FileIds.Contains(N(r,"id"))))
         {
             Require(S(row,"component")=="assignsubmission_file" && S(row,"filearea")=="submission_files","D13: unsupported file area");
             Require(N(row,"referencefileid")==0,"D11: external file reference");
@@ -275,7 +291,7 @@ internal sealed class AsgMigrationProjection(MigrationContext ctx, AsgMigrationO
     }
 
     [SuppressMessage("Security", "S4790", Justification = "Required legacy Moodle filedir address checksum only, not authenticity or a target key. Source is an offline snapshot; target content is SHA256-verified and virus scanned. Replacing this with SHA256 would skip the required source-address integrity check.")]
-    private static async Task<string> LegacyMoodleAddressAsync(Stream stream,CancellationToken ct) =>
+    internal static async Task<string> LegacyMoodleAddressAsync(Stream stream,CancellationToken ct) =>
         Convert.ToHexStringLower(await SHA1.HashDataAsync(stream,ct));
 
     private static readonly Dictionary<string,string> AllowedFields=new()

@@ -1,0 +1,33 @@
+{
+  "archives": [
+    {
+      "location": "coverage/wbs4-approved-archive-accepted-private/archive/1c5d10f3def77f498590208703ef32d7bb7feeb7eb11a41bd9a6a73bd85140b4",
+      "files": 11,
+      "bytes": 171614,
+      "manifest_sha256": "0999d37d1b17217d4b7a76b7ab1a1f4ce4a3da2714f468ef2e37cefc9e282cdd",
+      "permissions_verified": true
+    },
+    {
+      "location": "coverage/wbs4-approved-archive-interruption-private/after-archive-blobs/archive/1c5d10f3def77f498590208703ef32d7bb7feeb7eb11a41bd9a6a73bd85140b4",
+      "files": 11,
+      "bytes": 171614,
+      "manifest_sha256": "0999d37d1b17217d4b7a76b7ab1a1f4ce4a3da2714f468ef2e37cefc9e282cdd",
+      "permissions_verified": true
+    },
+    {
+      "location": "coverage/wbs4-approved-archive-interruption-private/after-commit-before-map/archive/1c5d10f3def77f498590208703ef32d7bb7feeb7eb11a41bd9a6a73bd85140b4",
+      "files": 11,
+      "bytes": 171614,
+      "manifest_sha256": "0999d37d1b17217d4b7a76b7ab1a1f4ce4a3da2714f468ef2e37cefc9e282cdd",
+      "permissions_verified": true
+    }
+  ],
+  "contents_not_uploaded": true,
+  "only_hashes_counts_and_protocols_public": true,
+  "host": {
+    "cpu": 8,
+    "memory_bytes": 8222568448
+  },
+  "new_50vu_run": false,
+  "source_unchanged_499_tables": true
+}

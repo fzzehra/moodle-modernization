@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 using Moodle.Application.Abstractions;
 using Moodle.Application.Advising;
 using Moodle.Application.Auth;
@@ -11,8 +12,8 @@ namespace Moodle.Infrastructure.Advising;
 
 /// <summary>
 /// YZ destekli (Claude Code): gerçek <see cref="IEnrolmentRequestService"/> (ADV 1; sözleşme §5.5, §6).
-/// Kimlik <see cref="ICurrentUser"/>'dan okunur. Sözleşmedeki kontrol sırasında 403 yoktur: oturumu olan her kullanıcı
-/// kendi adına talep verebilir. Bilinmeyen ya da gizli ders 404'tür. Danışman onayı ders bazlıdır, varsayılan false (K5).
+/// Kimlik <see cref="ICurrentUser"/>'dan okunur. Servisin kontrol sırasında 403 yoktur: oturumu olan her kullanıcı
+/// kendi adına talep verebilir; 403 HTTP katmanındaki K4 yetenek denetimidir (sözleşme §5.5). Bilinmeyen ya da gizli ders 404'tür. Danışman onayı ders bazlıdır, varsayılan false (K5).
 /// Otomatik onay: Pending satırı commit edilir; ardından talep satırı FOR UPDATE ile kilitlenir, K1 kapısı (ADV kilidi →
 /// U-8 yaşam döngüsü → bağlayıcı sınır) altında komut çağrılır ve talep aynı ADV transaction'ında güncellenir. Sıra danışman
 /// kararıyla (ADV 2) aynıdır: talep → K1 → yaşam döngüsü → CRS. K1 tutulurken hiçbir talep satırı beklenmez.
@@ -52,9 +53,12 @@ public sealed class AdvEnrolmentRequestService(
 
         if (existing is not null && CrsCourseEnrolmentCommand.IsActiveStudent(existing, DateTimeOffset.UtcNow))
         {
-            // Yarım kalmış otomatik onay: CRS kaydı yapıldı, talep güncellenemedi. Kapı altında tamamlanır.
+            // Yarım kalmış otomatik onay: CRS kaydı yapıldı, talep güncellenemedi. Kapı altında tamamlanır; kayıt kilit
+            // altında artık etkin Student değilse (eşzamanlı askıya alma, silme) tamamlanmaz.
             if (pending is { RequiresAdvisorApproval: false })
-                return Result(await CompleteHalfFinishedAsync(pending, ct), evaluation);
+                return await CompleteHalfFinishedAsync(pending, ct) is { } done
+                    ? Result(done.Request, done.Evaluation ?? evaluation, created: false)
+                    : throw AppException.Conflict(AdvErrorCodes.EnrolmentConflict, ConflictMessage);
             throw AppException.Conflict(AdvErrorCodes.AlreadyEnrolled, "Bu derse zaten kayıtlısınız.");
         }
         if (existing is not null)
@@ -72,6 +76,28 @@ public sealed class AdvEnrolmentRequestService(
             return Result(request, evaluation);
 
         return Result(await AutoApproveAsync(request, ct), evaluation);
+    }
+
+    /// <summary>
+    /// K4 reddettiğinde HTTP katmanının çağırdığı dar kurtarma (sözleşme §5.5). Yeni satır eklemez, CRS'ye yazmaz; yalnızca
+    /// oturum sahibinin danışman onayı gerektirmeyen Pending talebini, etkin Student kaydı kilit altında doğrulanırsa
+    /// AutoApproved yapar. Site yöneticisi (ADV yönetim yetkisi) bu yolu kullanamaz: K4 onu bilinçli olarak dışarıda tutar.
+    /// </summary>
+    public async Task<EnrolmentRequestResult?> CompleteOwnHalfFinishedAsync(int courseId, CancellationToken ct = default)
+    {
+        var userId = RequireUser();
+        if (courseId <= 0)
+            return null;
+        var pending = await FindPendingAsync(courseId, userId, ct);
+        if (pending is not { RequiresAdvisorApproval: false })
+            return null;   // kurtarılacak talep yok: ek yetki sorgusu yapılmaz
+        if (await policy.HasCapabilityAsync(userId, CapabilityRules.AdvRequestDecide, ContextRef.Site, ct))
+            return null;   // site yöneticisi
+        var done = await CompleteHalfFinishedAsync(pending, ct);
+        if (done is null)
+            return null;
+        var evaluation = done.Evaluation ?? await prerequisites.EvaluateAsync(userId, courseId, ct);
+        return new EnrolmentRequestResult(ToInfo(done.Request), evaluation.UnmetSoft, Created: false);
     }
 
     public async Task<IReadOnlyList<EnrolmentRequestInfo>> ListMineAsync(CancellationToken ct = default)
@@ -206,23 +232,78 @@ public sealed class AdvEnrolmentRequestService(
         return result;
     }
 
-    private async Task<EnrolmentRequest> CompleteHalfFinishedAsync(EnrolmentRequest pending, CancellationToken ct) =>
-        await WithRequestLockAsync(pending, async _ =>
+    /// <summary>
+    /// Yarım kalan otomatik onayı tamamlar. Sıra: talep satırı (FOR UPDATE) → K1 → U-8 yaşam döngüsü → CRS kayıt satırı
+    /// (FOR SHARE, CRS transaction'ı). Kontenjandan sayılmayan CRS güncellemeleri (askıya alma, rol değişikliği, geçmiş bitiş)
+    /// ve kayıt silme K1 almaz; satır kilidi bunları ADV commit'ine kadar bekletir, böylece "etkin Student" doğrulaması commit
+    /// anında da geçerlidir. Sayılan CRS yazımları ve ders silme önce K1'i alır; satır kilidi yalnızca K1 tutulurken alındığı
+    /// için kilitlenme döngüsü oluşmaz. Dönüş: tamamlanan (ya da eşzamanlı çağrının tamamladığı) talep; talep artık Pending
+    /// değilse ya da kayıt etkin Student değilse null (hiçbir şey yazılmaz). Ders silinmiş/siliniyorsa 409 adv_course_deleted.
+    /// Kurtarma yeni bir kayıt/onay kararı değildir (§6): kontenjan (öğrenci bir kez sayılır) ve zorunlu ön koşul kilit altında
+    /// yeniden değerlendirilir, ihlal tamamlamayı engellemez ve talebin <c>Reason</c> alanına yazılır (<see cref="AdvRecoveryReason"/>).
+    /// </summary>
+    private async Task<Completion?> CompleteHalfFinishedAsync(EnrolmentRequest pending, CancellationToken ct)
+    {
+        await using var transaction = await adv.Database.BeginTransactionAsync(ct);
+        await adv.Database.SqlQuery<int>($"""
+            SELECT "Id" AS "Value" FROM adv_enrolment_requests WHERE "Id" = {pending.Id} FOR UPDATE
+            """).ToListAsync(ct);
+        IDbContextTransaction? crsTransaction = null;
+        try
         {
-            // Devam eden otomatik onayla aynı talep kilidi altında: önce o commit eder, burada güncel durum okunur.
-            // U-8: kapı yaşam döngüsü kilidini de aldı; bu yol CRS komutunu çağırmadığı için ders burada yeniden doğrulanır.
-            if (!await AdvCourseLifecycleLock.IsCourseAvailableAsync(crs, pending.CourseId, ct))
-                throw AppException.NotFound("Ders bulunamadı.");
-            await adv.Entry(pending).ReloadAsync(ct);
-            if (adv.Entry(pending).State == EntityState.Detached)
-                throw AppException.Conflict(AdvErrorCodes.RequestNotPending, "Talep artık beklemede değil.");
-            if (pending.Status == EnrolmentRequestStatus.Pending)
+            var done = await gate.RunAsync<Completion?>(pending.CourseId, async max =>
             {
+                // U-8: kapı yaşam döngüsü kilidini aldı; bu yol CRS komutunu çağırmadığı için ders burada yeniden doğrulanır.
+                // Var olan talep değişmez, ADV temizliği onu CourseDeleted yapar: ADV 2 kararıyla aynı 409 (sözleşme §6).
+                if (!await AdvCourseLifecycleLock.IsCourseAvailableAsync(crs, pending.CourseId, ct))
+                    throw AppException.Conflict(AdvErrorCodes.CourseDeleted, "Ders silinmiş ya da silinmekte; talep beklemede kaldı.");
+                // Devam eden otomatik onayla aynı talep kilidi altında: önce o commit eder, burada güncel durum okunur.
+                await adv.Entry(pending).ReloadAsync(ct);
+                if (adv.Entry(pending).State == EntityState.Detached)
+                    return null;
+                if (pending.Status == EnrolmentRequestStatus.AutoApproved)
+                    return new Completion(pending, null);
+                if (pending.Status != EnrolmentRequestStatus.Pending || pending.RequiresAdvisorApproval)
+                    return null;
+
+                crsTransaction = await crs.Database.BeginTransactionAsync(ct);
+                await crs.Database.SqlQuery<int>($"""
+                    SELECT "Id" AS "Value" FROM crs_enrolments
+                    WHERE "CourseId" = {pending.CourseId} AND "UserId" = {pending.StudentUserId} FOR SHARE
+                    """).ToListAsync(ct);
+                var now = DateTimeOffset.UtcNow;
+                var enrolment = await FindEnrolmentAsync(pending.CourseId, pending.StudentUserId, ct);
+                if (enrolment is null || !CrsCourseEnrolmentCommand.IsActiveStudent(enrolment, now))
+                    return null;
+
+                // Kilit altında yeniden değerlendirme: sınır kapıdan (K1 altında), sayım CRS'den. Etkin Student kontenjana
+                // zaten sayıldığı için öğrenci dışarıda bırakılıp bir kez eklenir. İhlal engellemez; kaydedilir.
+                var evaluation = await prerequisites.EvaluateAsync(pending.StudentUserId, pending.CourseId, ct);
+                if (evaluation.Status == PrerequisiteEvaluationStatus.CourseNotFound)
+                    throw AppException.Conflict(AdvErrorCodes.CourseDeleted, "Ders silinmiş ya da silinmekte; talep beklemede kaldı.");
+                var others = await CrsCourseEnrolmentCommand.CountCapacityStudentsAsync(
+                    crs, pending.CourseId, now, pending.StudentUserId, ct);
+                var reason = AdvRecoveryReason.Format(others + 1, max,
+                    evaluation.HardSatisfied ? [] : await NamesAsync(evaluation.UnmetHard, ct));
+
                 Complete(pending);
+                pending.Reason = reason;
                 await adv.SaveChangesAsync(CancellationToken.None);
-            }
-            return pending;
-        }, ct);
+                return new Completion(pending, evaluation);
+            }, ct);
+            await transaction.CommitAsync(CancellationToken.None);
+            return done;
+        }
+        finally
+        {
+            // CRS satır kilidi ADV commit'inden sonra bırakılır; transaction yalnızca okuma yaptı, kapatılması geri almadır.
+            if (crsTransaction is not null)
+                await crsTransaction.DisposeAsync();
+        }
+    }
+
+    /// <summary>Tamamlanan talep ve kilit altındaki değerlendirme (eşzamanlı çağrı tamamladıysa null).</summary>
+    private sealed record Completion(EnrolmentRequest Request, PrerequisiteEvaluation? Evaluation);
 
     private static void Complete(EnrolmentRequest request)
     {
@@ -277,8 +358,8 @@ public sealed class AdvEnrolmentRequestService(
         // adv.request.decide site bağlamında yalnızca site yöneticisine açıktır (CapabilityRules: danışmanlık ders rolü değil).
         || await policy.HasCapabilityAsync(userId, CapabilityRules.AdvRequestDecide, ContextRef.Site, ct);
 
-    private static EnrolmentRequestResult Result(EnrolmentRequest request, PrerequisiteEvaluation evaluation) =>
-        new(ToInfo(request), evaluation.UnmetSoft);
+    private static EnrolmentRequestResult Result(EnrolmentRequest request, PrerequisiteEvaluation evaluation, bool created = true) =>
+        new(ToInfo(request), evaluation.UnmetSoft, created);
 
     private static EnrolmentRequestInfo ToInfo(EnrolmentRequest r) => new(
         r.Id, r.CourseId, r.StudentUserId, r.Status, r.RequiresAdvisorApproval,

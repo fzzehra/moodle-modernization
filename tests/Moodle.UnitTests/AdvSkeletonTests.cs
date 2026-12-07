@@ -290,6 +290,108 @@ public sealed class AdvSkeletonTests
     }
 
     [Fact]
+    public async Task Submit_marks_new_requests_created_and_a_completed_half_finished_request_not_created()
+    {
+        var state = new FakeAdvisingState();
+        Assert.True((await Requests(state, Student6).SubmitAsync(Seng201)).Created);    // HTTP 201
+
+        state.AddRequest(Seng101, Student7, requiresApproval: false, DateTimeOffset.UtcNow);
+        state.AddEnrolment(Seng101, Student7);
+        Assert.False((await Requests(state, Student7).SubmitAsync(Seng101)).Created);   // HTTP 200
+    }
+
+    [Fact]
+    public async Task Recovery_completes_only_the_callers_own_no_approval_pending_request_while_active_student()
+    {
+        var state = new FakeAdvisingState();
+        var pending = state.AddRequest(Seng201, Student6, requiresApproval: false, DateTimeOffset.UtcNow);
+        state.AddEnrolment(Seng201, Student6);
+
+        // Başka kullanıcı (bu derste talebi yok) başkasının talebini tamamlayamaz.
+        Assert.Null(await Requests(state, Student7).CompleteOwnHalfFinishedAsync(Seng201));
+        Assert.Equal(EnrolmentRequestStatus.Pending, pending.Status);
+
+        var result = await Requests(state, Student6).CompleteOwnHalfFinishedAsync(Seng201);
+        Assert.NotNull(result);
+        Assert.False(result.Created);
+        Assert.Equal((pending.Id, EnrolmentRequestStatus.AutoApproved, 2L), (result.Request.Id, result.Request.Status, result.Request.Version));
+        Assert.Single(await Requests(state, Student6).ListMineAsync());                      // yeni talep yok
+
+        Assert.Null(await Requests(state, Student6).CompleteOwnHalfFinishedAsync(Seng201)); // tamamlanacak talep kalmadı
+        await Fails(() => Requests(state, null).CompleteOwnHalfFinishedAsync(Seng201), 401, "not_authenticated");
+    }
+
+    [Theory]
+    [InlineData("manager")]
+    [InlineData("approval")]
+    [InlineData("suspended")]
+    [InlineData("teacher")]
+    [InlineData("expired")]
+    [InlineData("no-enrolment")]
+    public async Task Recovery_is_refused_and_writes_nothing_when_conditions_are_not_met(string scenario)
+    {
+        var state = new FakeAdvisingState();
+        var user = scenario == "manager" ? Manager : Student6;
+        var pending = state.AddRequest(Seng201, user, requiresApproval: scenario == "approval", DateTimeOffset.UtcNow);
+        if (scenario != "no-enrolment")
+            state.AddEnrolment(Seng201, user, role: scenario == "teacher" ? "Teacher" : "Student", suspended: scenario == "suspended",
+                endsAt: scenario == "expired" ? DateTimeOffset.UtcNow.AddDays(-1) : null);
+
+        Assert.Null(await Requests(state, user).CompleteOwnHalfFinishedAsync(Seng201));
+        Assert.Equal((EnrolmentRequestStatus.Pending, 1L), (pending.Status, pending.Version));
+        Assert.Single(await Requests(state, user).ListMineAsync());
+    }
+
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    [InlineData(true, true)]
+    public async Task Recovery_reconciles_despite_capacity_or_prerequisite_violations_and_records_them(bool overCapacity, bool unmetHard)
+    {
+        // SENG201, SENG101'i zorunlu ister: öğrenci 6 tamamladı, 7 tamamlamadı.
+        var student = unmetHard ? Student7 : Student6;
+        var state = new FakeAdvisingState();
+        var pending = state.AddRequest(Seng201, student, requiresApproval: false, DateTimeOffset.UtcNow);
+        state.AddEnrolment(Seng201, student);
+        if (overCapacity)
+            state.AddEnrolment(Seng201, Outsider);   // sınır 1, öğrenciyle birlikte 2 sayılır (öğrenci bir kez)
+
+        var result = await Requests(state, student, max: overCapacity ? 1 : null).CompleteOwnHalfFinishedAsync(Seng201);
+
+        Assert.NotNull(result);
+        Assert.Equal((EnrolmentRequestStatus.AutoApproved, (int?)null, false),
+            (result.Request.Status, result.Request.DecidedByUserId, result.Created));
+        Assert.Equal(overCapacity, result.Request.Reason?.Contains("kontenjan aşımı (sayılan 2/1)") == true);
+        Assert.Equal(unmetHard, result.Request.Reason?.Contains($"zorunlu ön koşul sağlanmıyor (ders {Seng101})") == true);
+        Assert.Equal(overCapacity || unmetHard, result.Request.Reason is not null);
+        Assert.Equal(result.Request.Reason, (await Requests(state, Manager).GetAsync(pending.Id)).Reason);   // yönetici görür
+    }
+
+    [Fact]
+    public async Task Normal_submission_still_enforces_capacity_and_hard_prerequisites()
+    {
+        var state = new FakeAdvisingState();
+        await Fails(() => Requests(state, Student7).SubmitAsync(Seng201), 422, AdvErrorCodes.PrerequisiteNotMet);
+        state.AddEnrolment(Seng101, Outsider);
+        await Fails(() => Requests(state, Student6, max: 1).SubmitAsync(Seng101), 409, AdvErrorCodes.CourseFull);
+        Assert.Empty(await Requests(state, Student6).ListMineAsync());
+        Assert.Empty(await Requests(state, Student7).ListMineAsync());
+    }
+
+    [Fact]
+    public async Task Half_finished_completion_and_recovery_on_a_deleted_course_return_409_and_keep_the_request()
+    {
+        var state = new FakeAdvisingState { KnownCourseIds = [Seng101] };   // SENG201 silinmiş
+        var pending = state.AddRequest(Seng201, Student6, requiresApproval: false, DateTimeOffset.UtcNow);
+        state.AddEnrolment(Seng201, Student6);
+
+        await Fails(() => Requests(state, Student6).CompleteOwnHalfFinishedAsync(Seng201), 409, AdvErrorCodes.CourseDeleted);
+        await Fails(() => Requests(state, Student6).SubmitAsync(Seng201), 409, AdvErrorCodes.CourseDeleted);
+        Assert.Equal((EnrolmentRequestStatus.Pending, 1L), (pending.Status, pending.Version));
+    }
+
+    [Fact]
     public async Task Request_is_visible_to_owner_advisor_and_manager_only()
     {
         var state = new FakeAdvisingState();

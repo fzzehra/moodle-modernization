@@ -241,6 +241,64 @@ Tam paketler: birim 657/657; entegrasyon 593 başarılı, 0 başarısız, 1 atla
 
 **YZ kaydı:** Model ve sürüm: Claude Code (Claude Opus 5.5). Kullanılan adımlar: K2 etki analizi, hedef dilde kod üretme, PostgreSQL regresyon testleri, sözleşme ve belge güncelleme. İnsan kararları: K2 değişikliği ekip kararıdır; kapsam K2 sayımıyla sınırlandı (U-8 ve diğer ADV yönetim görevleri hariç). İnsan incelemesi: henüz yapılmadı. Harcanan süre: ölçülmedi.
 
+### 1.13 Öğrenci kayıt talebi API'si (07–08.12.2026; geliştirme; sözleşme kararları onaylandı, kabul bekliyor)
+
+**Kapsam:** `IEnrolmentRequestService` için dört HTTP ucu ve K4 ile yarım kalan otomatik onay çakışması için dar kapsamlı kurtarma. İş kuralları serviste kalır; uçlar yalnızca oturum, K4 yeteneği ve öğrenci kapsamını uygular. Sözleşmeye bir yöntem (`CompleteOwnHalfFinishedAsync`), `EnrolmentRequestResult.Created` alanı ve ortak `AdvErrorCodes.CourseDeleted` kodu eklendi (§5.4, §5.5; varsayılan değer mevcut çağıranları değiştirmez). Dört sözleşme kararı (kurtarma yöntemi ve `Created`, `409 adv_course_deleted` hizalaması, geçici yollar, sayısal `status`) Fatma Zehra tarafından onaylandı (08.12.2026). Veri modeli, K4 kuralı ve `status` biçimi değişmedi. Bu adımda yok: öğrenci sayfası, ön şart yönetimi, ders tamamlama yönetimi. Kod `sinem/adv1-student-api` dalında, commit edilmedi.
+
+| Katman | Dosya |
+| --- | --- |
+| API | `src/Moodle.Api/Advising/AdvStudentEndpoints.cs` (yeni; uçlar ve `AdvEligibilityView`), `AdvEndpoints.cs` (`AdvAuthorization.RequireSession`, `HasAsync` ve `Forbidden` ayrıldı; `RequireAsync` davranışı aynı), `Program.cs` (`MapAdvStudentEndpoints`) |
+| Sözleşme | `src/Moodle.Application/Advising/AdvisingContracts.cs` (`Created`, `AdvErrorCodes.CourseDeleted`), `IEnrolmentRequestService.cs` (`CompleteOwnHalfFinishedAsync`) |
+| Servis | `src/Moodle.Infrastructure/Advising/AdvEnrolmentRequestService.cs` (kurtarma, kilit altında etkin Student doğrulaması, kontenjan/ön koşul yeniden değerlendirmesi), `AdvRecoveryReason.cs` (yeni; ihlal kaydı metni), `Fakes/FakeEnrolmentRequestService.cs` (aynı anlam) |
+| Test | `tests/Moodle.UnitTests/AdvStudentApiTests.cs`, `AdvSkeletonTests.cs`, `tests/Moodle.IntegrationTests/AdvStudentApiTests.cs`, `AdvServicesPostgresTests.cs`, `AdvLifecycleWritePathsTests.cs` (yarım kalan onayda silinmiş ders `404` → `409 adv_course_deleted`) |
+
+| Metot | Yol | Yetki | Başarılı yanıt | Durum |
+| --- | --- | --- | --- | --- |
+| GET | `/api/v1/courses/{courseId}/enrollment-eligibility` | Oturum. K4 sonucu yanıtta (`requestCreateAllowed`) | `200` sözleşmedeki `EnrolmentEligibility` alanları + `requestCreateAllowed` + `canSubmit` | Geçici yol |
+| POST | `/api/v1/courses/{courseId}/enrollment-requests` | Oturum + `adv.request.create` (ders bağlamı); K4 reddinde yalnız kendi yarım kalan talebinin kurtarılması | Yeni talep: `201` `{request, softWarnings, created}`, `Location: /api/v1/enrollment-requests/{id}`. Var olan kendi talebi tamamlandı: `200`, `Location` yok | WBS-2 §3.3.2 |
+| GET | `/api/v1/enrollment-requests/mine` | Oturum; yalnız kendi talepleri | `200` talep listesi | Geçici yol |
+| GET | `/api/v1/enrollment-requests/{requestId}` | Oturum; talep sahibi, etkin danışman veya site yöneticisi (servis kuralı) | `200` talep; diğerlerine `404` | WBS-2'de yok (201 `Location` hedefi) |
+
+**Hata sırası (POST):** `503 auth_not_ready` (AUTH yer tutucusu) → `400 invalid_csrf` (çerez oturumunda) → `401 not_authenticated` → `400 student_selection_not_allowed` → `403 forbidden` (K4; kurtarma koşulu yoksa; kurtarmada ders silinmiş/silinmekte ise `409 adv_course_deleted`) → `404 not_found` → `409 adv_already_enrolled` / `adv_enrolment_conflict` → `409 adv_request_pending` → `422 adv_prerequisite_not_met` → `409 adv_course_full`. GET uçlarında K4 sorulmaz. Öğrenci kimliği yalnız oturumdan alınır; sorguda ya da gövdede gelen herhangi bir değer `400`'dür.
+
+**K4 ile yarım kalan otomatik onay (uygulandı; ekip onayı 08.12.2026).** Yarım kalan onayda CRS kaydı yapılmış, talep güncellenememiştir; öğrenci etkin Student olduğu için K4 `POST`'u reddeder ve talep süresiz Pending kalırdı. K4 kuralı değiştirilmedi. K4 reddederse uç `CompleteOwnHalfFinishedAsync`'i çağırır:
+- Yalnız oturum sahibinin bu dersteki, danışman onayı gerektirmeyen `Pending` talebi tamamlanır. Yeni talep oluşturulmaz, CRS'ye yazılmaz.
+- Site yöneticisi, başka kullanıcı, danışman onayı gerektiren talep ve etkin olmayan kayıt (askıda, süresi dolmuş, başka rol) kurtarılmaz; `403 forbidden` korunur.
+- Kilit sırası: talep satırı `FOR UPDATE` → K1 → U-8 yaşam döngüsü → CRS kayıt satırı `FOR SHARE`. Ders kilit altında yeniden okunur; silinmiş ya da silinmekte ise `409 adv_course_deleted` döner ve talep değişmez (ADV 2 ile aynı kod, `AdvErrorCodes`). Talep yeniden okunur; eşzamanlı çağrı tamamladıysa aynı talep döner.
+- Etkin Student durumu satır kilidi altında yeniden doğrulanır. İnceleme sonucu: sonucu kontenjandan sayılmayan CRS güncellemeleri (askıya alma, rol değişikliği, geçmiş bitiş) ve kayıt silme K1 almıyor. Yalnız K1 altında okumak, doğrulamadan hemen sonra commit edilen bir askıya almaya karşı korumasızdı. `FOR SHARE` bu yazımları ADV commit'ine kadar bekletir; sayılan yazımlar ve ders silme önce K1'i aldığından kilitlenme döngüsü yoktur (sözleşme §6).
+- **Kurtarma yeni bir kayıt/onay kararı değildir** (sözleşme §6). Etkin Student doğrulandıktan sonra kontenjan ve zorunlu ön koşul kilit altında yeniden değerlendirilir. Etkin Student kontenjana zaten sayıldığı için öğrenci bir kez sayılır (aşım: öğrenci dahil sayılan > sınır). İhlal tamamlamayı engellemez; talep `AutoApproved` olur, karar veren boş kalır.
+- İhlaller talebin mevcut `Reason` alanına yazılır (`AdvRecoveryReason`; ör. "kontenjan aşımı (sayılan 2/1); zorunlu ön koşul sağlanmıyor (Veri Yapıları)"). Yeni tablo ya da sütun eklenmedi; `Reason`'ı AutoApproved'da kısıtlayan bir veritabanı kuralı yoktur. Kayıt talep detayında (`GET /enrollment-requests/{id}`) site yöneticisi, öğrencinin danışmanı ve talep sahibi tarafından görülür. CRS'deki K3 aşım logu yalnız uygulama günlüğünde kaldığı ve yöneticiye görünmediği için seçilmedi.
+- Etkin Student doğrulanamazsa talep `AutoApproved` yapılmaz; normal akış ve K4 geçerlidir. Normal akışta (yeni talep, otomatik onay, ADV 2 onayı) kontenjan ve ön koşul kuralları değişmedi.
+- `SubmitAsync`'in yarım kalan dalı da aynı kilitli yolu kullanır. Kayıt kilit altında artık etkin değilse `409 adv_enrolment_conflict` döner.
+
+**Testler:** birim: `AdvStudentApiTests` (uygunluk görünümü, oturum ve yetenek sırası, AUTH yer tutucusunda `503`, tek tip `403`, ADV 1–ADV 2 ortak `adv_course_deleted` kodu) ve `AdvSkeletonTests` sahte servis durumları (`Created` ayrımı; kurtarmanın yalnız kendi, onay gerektirmeyen, etkin Student talebinde çalışması; yetkisiz ve etkin olmayan durumlarda yazımsızlık; kontenjan, ön koşul ve birlikte ihlal kaydı; silinmiş derste `409`; normal akışta `422`/`409`). Entegrasyon, PostgreSQL: `AdvStudentApiTests`, `AdvServicesPostgresTests`, `AdvLifecycleWritePathsTests`. Kapsam:
+- Dört uçta `401`.
+- `adv.request.create`'in ders bağlamında sorulması ve reddin talep bırakmaması.
+- Derste etkin rolü olanlara ve site yöneticisine `403`.
+- İlgisiz kullanıcıya bilinmeyen ya da gizli derste `404`.
+- Askıdaki kayıtta K4'ün geçmesi ve servisin `409 adv_enrolment_conflict` vermesi.
+- Öğrenci seçiminde `400`.
+- Talebin yalnız sahibine listelenmesi.
+- Otomatik onayda `201`, `Location`, yumuşak uyarı ve `EnrolledBy`.
+- Onay gereken derste Pending ve ikinci gönderimde `409`.
+- Servis hata kodlarının (`422`, `409 adv_course_full`) değişmeden iletilmesi.
+- **Kurtarma:** başarılı kurtarmada `200`, `Location` yok, yeni satır ve CRS yazımı yok, ikinci istekte `403`. Başka kullanıcı (derste öğretmen), kendi talebi olan site yöneticisi ve onay gerektiren talep için `403`; talep Pending kalır. Askıdaki kayıtta talep tamamlanmaz.
+- **Ders silme:** silme işi kuyrukta, sürüyor ya da ders satırı silinmiş: kurtarma `409 adv_course_deleted`, talep Pending kalır. `SubmitAsync`'in yarım kalan dalı da silme sürerken `409`; ders satırı silinmişse ders baştaki okumada bulunamaz (`404`, değişmedi). Kilit beklenirken commit edilen silmede `409`.
+- **Kontenjan ve ön koşul ihlali:** kontenjan ihlali, zorunlu ön koşul ihlali ve ikisi birlikte: kurtarma `200`/AutoApproved, CRS'ye yazım yok, ihlal `Reason`'da ve site yöneticisi talep detayında görüyor. İhlal yokken `Reason` boş (öğrenci tek sayılan: 1/1 aşım değil). Aynı derse yeni öğrenci yine `422 adv_prerequisite_not_met` ya da `409 adv_course_full` alıyor.
+- **Eşzamanlılık:** iki eşzamanlı kurtarma aynı talebi döndürür, talep bir kez güncellenir (`Version` 2). Dört eşzamanlı yeni gönderimden yalnız biri `201` alır; ötekiler `200` (aynı talep), `409 adv_request_pending` ya da `403`; tek talep, tek kayıt.
+- **Eşzamanlı CRS yazımı:** kilitlerden önce commit edilen askıya alma kurtarmayı engeller. Kayıt satırını tutan commit edilmemiş bir CRS güncellemesi varken kurtarma `FOR SHARE` kilidinde bekler; commit sonrası satırı yeniden okur ve tamamlamaz.
+
+K4 testleri gerçek `CapabilityRules` kuralını CRS rolüyle uygulayan bir test ilkesiyle koşar; üretimdeki `AuthAccessPolicy` aynı kuralı kullanır ve AUTH testleriyle ayrıca sınanır. Tam paketler (main `af5fd72` ve commit edilmemiş değişiklikler, 08.12.2026): birim 771/771; entegrasyon 814 başarılı, 0 başarısız, 2 atlanan (ClamAV, `CLAMAV_TEST_HOST` yok). Not: Windows çalışma kopyasında `core.autocrlf` ASG aktarım fixture'larını (`filedir`) CRLF'ye çevirdiği için ilk koşuda `AsgMigrationTests`'in 21 durumu boyut/SHA1 uyuşmazlığıyla düştü; fixture'lar build çıktısına depodaki içerikle yazılınca sınıf 88/88 geçti (1 atlanan, ClamAV). Bu ADV değişikliğiyle ilgili değildir.
+
+**Ekip kararları (08.12.2026, Fatma Zehra onayladı):**
+- **Kurtarma yöntemi ve `Created`.** Sözleşme §5.4, §5.5'e eklendi. Kurtarmada kontenjan ve ön koşul ihlali engellemez, kaydedilir (§6).
+- **`403` ve `409` ayrımı (servis ve HTTP katmanı).** Servisin kontrol sırasında `403` yoktur; `403` HTTP katmanındaki K4 denetimidir. Etkin kaydı olan öğrenci `403` alır; askıdaki, süresi dolmuş veya ileri tarihli kaydı olanın etkin rolü olmadığı için K4 geçer ve servis `409 adv_enrolment_conflict` verir. Bu yüzden `409 adv_already_enrolled` API'den pratikte dönmez. WBS-2 §2.4 yetkisiz isteğe `404` öngörür; K4 reddi `403` döner (sözleşme §5.5).
+- **Silinmiş ders.** Yarım kalan onay ve K4 kurtarması `409 adv_course_deleted` verir (ADV 2 ile aynı, `AdvErrorCodes.CourseDeleted`). Başlangıçta bulunamayan ya da gizli ders, yeni talep ve otomatik onay yollarındaki `404` değişmedi (sözleşme §6).
+- **Dört uç yolu ve `201`/`200`.** `enrollment-eligibility` ve `enrollment-requests/mine` dahil dört yol korunuyor. `201` yalnız yeni satır oluştuğunda döner; var olan talep döndürüldüğünde `200`. WBS-2 §3.3 güncellemesi İrem'dedir.
+- **`status` sayı olarak döner** (`Pending = 1` … `CourseDeleted = 5`); ADV 2 uçları da aynı.
+
+**YZ kaydı:** Model ve sürüm: Claude Code (Claude Opus 5.5). Kullanılan adımlar: sözleşme, WBS-2 yetki kuralları ve mevcut servislerin incelenmesi, hedef dilde kod üretme, birim ve PostgreSQL API testleri, güncel main ile birleştirme ve regresyon koşusu, belge güncelleme. İnsan kararları: kapsam dört uçla sınırlandı (sayfa yok); ADV 2 koduna ve U-8 dalına dokunulmadı; yarım kalan onay çözümü önce öneri olarak sunuldu, Sinem'in onayıyla dar kapsamlı olarak uygulandı (K4 kuralı, geçici yollar ve `status` biçimi değişmedi). Kurtarmada kontenjan/ön koşul değerlendirmesinin kurtarmanın amacıyla çeliştiği uygulamadan önce bildirildi; Fatma Zehra'nın kararıyla ihlal engellemeyen, `Reason`'a kaydedilen biçimde uygulandı. Silinmiş derste `409` hizalaması ekip kararıyla yalnız yarım kalan onay ve kurtarma yoluna uygulandı. İnsan incelemesi: henüz yapılmadı. Harcanan süre: ölçülmedi.
+
 ## 2. ADV 2: Danışman onay akışı (Fatma Zehra)
 
 ADV-FR-04, 05, ADV-NFR-01: danışman rolü, onay/red, karar kaydı (karar veren, zaman, gerekçe), yetkisiz kişinin karar verememesi; onayda kontenjanın `FOR UPDATE` ile yeniden kontrolü; onaylanan talebin `ICourseEnrolmentCommand` ile CRS'ye kaydı; danışmanın bekleyen talepler ve onay/red sayfası. ADV 1 iskeletine bağlıdır.

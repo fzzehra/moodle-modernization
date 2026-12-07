@@ -1,0 +1,145 @@
+@page "/advising/requests"
+@rendermode InteractiveServer
+@using System.Net
+@using Moodle.Web.Adv
+@implements IDisposable
+@inject AdvApiClient Api
+
+@* ADV-FR-04, ADV-FR-05, ADV-NFR-01 (ADV 2): danışmanın bekleyen kayıt talepleri ve onay/ret ekranı.
+   Liste yalnızca oturumdaki danışmanın atanmış öğrencilerinin taleplerini içerir; yetki sunucuda denetlenir.
+   Ret gerekçesi zorunludur; onayda not isteğe bağlıdır. 409 durumlarında talep beklemede kalır. *@
+<PageTitle>Danışman onayları · Moodle</PageTitle>
+<div class="crs-heading"><div><h1>Danışman onayları</h1><p>Danışmanı olduğunuz öğrencilerin onay bekleyen kayıt talepleri.</p></div></div>
+
+@if (_loading)
+{
+    <p role="status" class="crs-notice">Talepler yükleniyor…</p>
+}
+@if (_error is not null)
+{
+    <section class="crs-notice crs-error" role="alert" data-error-code="@_error.Code">
+        <h2>@(_error.Code == "auth_not_ready" ? "Danışman onayları henüz kullanılamıyor" : "İşlem tamamlanamadı")</h2>
+        <p>@_error.Message</p>
+        <button type="button" disabled="@_busy" @onclick="ReloadAsync">Listeyi yenile</button>
+    </section>
+}
+@if (!string.IsNullOrEmpty(_success))
+{
+    <p role="status" class="crs-notice crs-success">@_success</p>
+}
+
+@if (_requests is { Count: 0 })
+{
+    <p class="crs-panel">Onay bekleyen talep yok.</p>
+}
+else if (_requests is not null)
+{
+    <div class="crs-table-wrap"><table class="adv-table">
+        <caption>Bekleyen talepler</caption>
+        <thead><tr><th scope="col">Ders</th><th scope="col">Öğrenci</th><th scope="col">Talep zamanı</th><th scope="col">Karar</th></tr></thead>
+        <tbody>
+            @foreach (var request in _requests)
+            {
+                var reasonId = $"adv-reason-{request.Id}";
+                <tr @key="request.Id" data-request-id="@request.Id">
+                    <th scope="row">@(request.CourseName ?? $"Ders #{request.CourseId}")<span class="crs-secondary">Ders #@request.CourseId</span></th>
+                    <td>Öğrenci #@request.StudentUserId</td>
+                    <td>@request.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>
+                        <label for="@reasonId">Gerekçe (ret için zorunlu)</label>
+                        <textarea id="@reasonId" maxlength="@ReasonMaxLength" rows="2" disabled="@_busy"
+                                  value="@Reason(request.Id)" @oninput="e => _reasons[request.Id] = e.Value?.ToString()"></textarea>
+                        <div class="crs-actions">
+                            <button type="button" disabled="@_busy" @onclick="() => DecideAsync(request, approve: true)">Onayla</button>
+                            <button type="button" disabled="@(_busy || string.IsNullOrWhiteSpace(Reason(request.Id)))"
+                                    @onclick="() => DecideAsync(request, approve: false)">Reddet</button>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table></div>
+}
+
+@code {
+    internal const int ReasonMaxLength = 1000;
+    private readonly CancellationTokenSource _lifetime = new();
+    private readonly Dictionary<int, string?> _reasons = new();
+    private List<AdvPendingRequest>? _requests;
+    private AdvApiException? _error;
+    private string? _success;
+    private bool _loading = true;
+    private bool _busy;
+    private bool _started;
+    private bool _disposed;
+
+    private string? Reason(int id) => _reasons.GetValueOrDefault(id);
+
+    // Tarayıcı HTTP'si yalnız etkileşimli render'dan sonra kullanılabilir (GrdPageBase deseni).
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_started) return;
+        _started = true;
+        await ReloadAsync();
+    }
+
+    private async Task ReloadAsync()
+    {
+        _success = null;
+        await RunAsync(async () =>
+        {
+            _requests = await Api.PendingAsync(_lifetime.Token);
+            _reasons.Keys.Where(id => _requests.All(r => r.Id != id)).ToList().ForEach(id => _reasons.Remove(id));
+        });
+        _loading = false;
+        if (!_disposed) StateHasChanged();
+    }
+
+    private async Task DecideAsync(AdvPendingRequest request, bool approve)
+    {
+        var reason = Reason(request.Id);
+        reason = string.IsNullOrWhiteSpace(reason) ? null : reason.Trim();
+        _success = null;
+        var done = await RunAsync(async () =>
+        {
+            await Api.DecideAsync(request.Id, new AdvDecisionRequest(approve ? "approve" : "reject", reason, request.Version), _lifetime.Token);
+            _requests?.Remove(request);
+            _reasons.Remove(request.Id);
+        });
+        if (done)
+            _success = approve
+                ? $"Talep onaylandı; öğrenci #{request.StudentUserId} derse kaydedildi."
+                : $"Talep reddedildi (öğrenci #{request.StudentUserId}).";
+    }
+
+    private async Task<bool> RunAsync(Func<Task> action)
+    {
+        if (_busy || _disposed) return false;
+        _busy = true;
+        _error = null;
+        try
+        {
+            await action();
+            return true;
+        }
+        catch (AdvApiException ex)
+        {
+            _error = ex;
+            if (ex.Status is HttpStatusCode.Unauthorized || ex.Code == "auth_not_ready") _requests = null;
+            return false;
+        }
+        catch (OperationCanceledException) when (_lifetime.IsCancellationRequested) { return false; }
+        finally
+        {
+            _busy = false;
+            if (!_disposed) StateHasChanged();
+        }
+    }
+
+    public void Dispose()
+    {
+        _disposed = true;
+        _lifetime.Cancel();
+        _lifetime.Dispose();
+    }
+}

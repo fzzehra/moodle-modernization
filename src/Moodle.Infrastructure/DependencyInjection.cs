@@ -36,7 +36,7 @@ public static class DependencyInjection
     {
         // AUTH (İrem): gerçek kimlik ve yetki. Geliştirmede sahteler açıkça istenirse (Development:UseFakeIdentity)
         // diğer modüller AUTH'tan bağımsız denenebilir; aksi hâlde — Production dâhil — her zaman gerçek AUTH kullanılır.
-        services.AddDbContext<AuthDbContext>(options => options.UseNpgsql(AuthDatabaseConfiguration.ConnectionString));
+        services.AddDbContext<AuthDbContext>(AuthDatabaseConfiguration.Configure);
         services.AddHttpContextAccessor();
         // Ekip kararı ("Parolalar"): aktarılmış kullanıcılar Moodle'ın eski parola özetiyle gelir. Bu kayıt
         // AddIdentityCore'dan ÖNCE yapılmalı — Identity kendi varsayılanını TryAddScoped ile ekler, bu yüzden

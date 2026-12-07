@@ -1,0 +1,108 @@
+{
+  "title": "SonarCloud: eski Moodle",
+  "revision": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+  "expected_files": 514,
+  "expected_by_extension": {
+    ".js": 69,
+    ".php": 445
+  },
+  "cloc": {
+    "summary": {
+      "cloc_version": "2.06",
+      "languages": {
+        "PHP": {
+          "files": 445,
+          "blank": 16690,
+          "comment": 45457,
+          "code": 80290
+        },
+        "JavaScript": {
+          "files": 69,
+          "blank": 1188,
+          "comment": 4220,
+          "code": 7236
+        }
+      },
+      "total_code": 87526,
+      "total_files": 514
+    },
+    "missing": [],
+    "complete": true
+  },
+  "sonar": {
+    "analysis": {
+      "analysisId": "cc38ea97-6d5f-4e66-b241-1b0821dd0f0e",
+      "projectKey": "fzzehra_moodle-legacy",
+      "context": "branch",
+      "branch": "main",
+      "pullRequest": null,
+      "mainBranch": "main",
+      "revision": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+      "expectedRevision": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+      "executedAt": "2026-12-05T21:04:58+0000",
+      "official": true,
+      "problems": []
+    },
+    "measures": {
+      "reliability_rating": "4.0",
+      "complexity": "18585",
+      "duplicated_lines_density": "3.6",
+      "ncloc_language_distribution": "js=7236;php=79976",
+      "code_smells": "44",
+      "duplicated_lines": "5537",
+      "functions": "4433",
+      "security_rating": "4.0",
+      "security_hotspots": "0",
+      "sqale_index": "140",
+      "sqale_rating": "1.0",
+      "bugs": "58",
+      "cognitive_complexity": "24537",
+      "ncloc": "87212",
+      "vulnerabilities": "44",
+      "files": "514",
+      "lines": "155589"
+    },
+    "k6": {
+      "basis": "software quality: SECURITY",
+      "findings": 44,
+      "by_impact_severity": {
+        "HIGH": 32,
+        "MEDIUM": 11,
+        "LOW": 1
+      },
+      "high_critical": 32,
+      "per_kloc": 0.5045,
+      "type_crosscheck": {
+        "vulnerabilities": 44,
+        "by_severity": {
+          "CRITICAL": 32,
+          "MAJOR": 11,
+          "MINOR": 1
+        },
+        "high_critical": 32
+      },
+      "classification_mismatch": [],
+      "count_mismatch": false,
+      "hotspots": 0,
+      "hotspots_by_status": {}
+    },
+    "k13": {
+      "maintainability_rating": "A",
+      "duplicated_lines_density": "3.6",
+      "cognitive_over_threshold": {},
+      "thresholds": {
+        "csharpsquid:S3776": [],
+        "javascript:S3776": [],
+        "php:S3776": []
+      }
+    },
+    "k14": {
+      "convention_issues": 30
+    },
+    "scanned_files": 514,
+    "missing_in_sonar": [],
+    "unexpected_in_sonar": [],
+    "official": true
+  },
+  "problems": []
+}

@@ -148,8 +148,10 @@ public static class DependencyInjection
         services.AddScoped<IEnrolmentRequestService>(sp => useDevelopmentFakes(sp)
             ? ActivatorUtilities.CreateInstance<FakeEnrolmentRequestService>(sp)
             : ActivatorUtilities.CreateInstance<Moodle.Infrastructure.Advising.AdvEnrolmentRequestService>(sp));
-        services.AddScoped<IAdvisorDecisionService>(sp => DevelopmentOnly(sp, useDevelopmentFakes,
-            () => ActivatorUtilities.CreateInstance<FakeAdvisorDecisionService>(sp)));
+        // ADV 2 (Fatma Zehra): gerçek danışman kararı; geliştirme sahteleri açıkken sahte (sessiz düşüş yok).
+        services.AddScoped<IAdvisorDecisionService>(sp => useDevelopmentFakes(sp)
+            ? ActivatorUtilities.CreateInstance<FakeAdvisorDecisionService>(sp)
+            : ActivatorUtilities.CreateInstance<Moodle.Infrastructure.Advising.AdvAdvisorDecisionService>(sp));
         // CRS-FR-11 / CRS-NFR-06: Crs:BackgroundDeletion:Enabled (varsayılan false) / PollIntervalMilliseconds / MaxAttempts.
         services.AddSingleton(sp => CrsBackgroundDeletionOptions.FromConfiguration(sp.GetRequiredService<IConfiguration>()));
         services.AddScoped<CrsCourseDeletionJobs>();
@@ -218,10 +220,4 @@ public static class DependencyInjection
         services.AddScoped<ISeedContributor, FilesSeedContributor>(); // FILE örnek verisi (İrem)
         return services;
     }
-
-    private static T DevelopmentOnly<T>(IServiceProvider sp, Func<IServiceProvider, bool> useDevelopmentFakes, Func<T> fake) =>
-        useDevelopmentFakes(sp)
-            ? fake()
-            : throw new InvalidOperationException(
-                $"{typeof(T).Name} için gerçek gerçekleme henüz yok (WBS-4 ADV); yalnızca geliştirme sahteleriyle çözülebilir.");
 }

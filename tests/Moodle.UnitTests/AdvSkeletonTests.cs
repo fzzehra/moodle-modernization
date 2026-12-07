@@ -413,7 +413,7 @@ public sealed class AdvSkeletonTests
         {
             Assert.IsType<Moodle.Infrastructure.Courses.CrsCourseEnrolmentCommand>(scope.ServiceProvider.GetRequiredService<ICourseEnrolmentCommand>());
             Assert.IsType<Moodle.Infrastructure.Advising.AdvEnrolmentRequestService>(scope.ServiceProvider.GetRequiredService<IEnrolmentRequestService>());
-            Assert.Throws<InvalidOperationException>(() => scope.ServiceProvider.GetRequiredService<IAdvisorDecisionService>());
+            Assert.IsType<Moodle.Infrastructure.Advising.AdvAdvisorDecisionService>(scope.ServiceProvider.GetRequiredService<IAdvisorDecisionService>());
         }
 
         using var development = new ServiceCollection().AddInfrastructure(useDevelopmentFakes: true).BuildServiceProvider();

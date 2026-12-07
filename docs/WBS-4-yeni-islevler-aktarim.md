@@ -247,27 +247,58 @@ ADV-FR-04, 05, ADV-NFR-01: danışman rolü, onay/red, karar kaydı (karar veren
 
 ### 2.1 Kapsam ve gereksinimler
 
-_Doldurulacak._
+**Durum (07.12.2026, `fatma/adv2`).** Gerçek `IAdvisorDecisionService`, iki HTTP ucu ve danışman onay sayfası yapıldı. Sinem'in ADV iskeleti (#114), ADV 1 servisleri (#119), yönetim servisleri (#125), İrem'in ADV yetkileri (#123) ve ileri tarihli kayıtların kontenjana sayılması (#129) üzerine kuruldu.
+
+| Kimlik | Sınıf | Öncelik | Durum |
+| --- | --- | --- | --- |
+| ADV-FR-04 | Y | M | **Yapıldı.** Danışman yalnız etkin atamalı öğrencilerinin danışman onayı bekleyen taleplerini görür ve onaylar ya da reddeder; onaylanan talep `ICourseEnrolmentCommand` ile CRS'ye kaydedilir. |
+| ADV-FR-05 | Y | M | **Yapıldı.** Karar veren, zaman ve gerekçe talep satırında tutulur; ret gerekçesi zorunludur. |
+| ADV-NFR-01 | Y | M | **Yapıldı.** Danışman olmayan (başka danışman, öğrencinin kendisi, öğretmen) karar veremez, `403`. |
+
+"Danışman rolü" bir AUTH ders rolü değildir: danışmanlık ADV'nin `adv_advisor_assignments` verisidir (K4). Danışman ataması ucu (`POST /students/{id}/advisor`, WBS-2 §3.3.2) bu işin kapsamında yapılmadı; atamalar aktarım/örnek veri ya da veritabanı ile girilir.
 
 ### 2.2 Tasarım
 
-_Doldurulacak._
+- **Uçlar (WBS-2 §3.3.2):** `GET /api/v1/enrollment-requests?status=pending[&advisorId=]` ve `POST /api/v1/enrollment-requests/{id}/decision` (`{decision: "approve"|"reject", reason, version}`). `status` yalnız `pending` olabilir (`422 invalid_status`); `advisorId` başka danışman içinse yalnız site yöneticisi (`403`). Liste yanıtı sözleşmedeki `EnrolmentRequestInfo` alanlarına ders adını ekler (yalnız gösterim, sözleşme değişmedi). Karar ucu antiforgery ister (`CookieWriteProtection`).
+- **Yetki:** öğrencinin etkin danışmanı ya da site bağlamında `adv.request.decide` (İrem #123'te yalnız site yöneticisi). CRS `course.role.assign`'ı tekrar kontrol etmez (ekip kararı). Uçlar AUTH yer tutucularıyla `503 auth_not_ready` döner.
+- **Kontrol sırası (sözleşme §5.6):** 401 → talep `FOR UPDATE` → 404 → 403 → `409 version_conflict` → `409 adv_request_not_pending` → `422 adv_reason_required` / `adv_reason_too_long` → (ret) `409 adv_already_enrolled` / (onay) K7 `409 adv_prerequisite_no_longer_met` → `409 adv_course_full` / `adv_enrolment_conflict`. Her `404/409/422`'de ADV transaction'ı geri alınır; talep `Pending` kalır, sürümü değişmez.
+- **Kilit sırası (ekip kararı, §6):** talep satırı (`FOR UPDATE`, ADV) → ADV kontenjan kilidi K1 (`IStudentCapacityGate`, mevcut ADV transaction'ına katılır, sınırı kilit altında okur) → CRS ders kilidi (komutun içinde). Ret de aynı sırayla K1'i alır; "zaten kayıtlı" kontrolü gated kayıt yollarıyla sıralanır.
+- **Danışman onayı istemeyen `Pending` talep (`RequiresAdvisorApproval = false`)** yarım kalmış otomatik onaydır; karar ucu onu `409 adv_request_not_pending` ile reddeder ve listede göstermez. Gerekçe: ADV 1'in otomatik onay yolu önce K1'i, sonra talep satırını alır; karar akışı böyle bir satırı kilitleyip K1'i bekleseydi PostgreSQL deadlock (40P01) oluşurdu. `409`, K1'den önce döndüğü için döngü oluşmaz.
+- **Gerekçe uzunluğu** (1000) her iki kararda kilitten ve komuttan önce kontrol edilir; aksi halde onayda CRS kaydı commit edilip ADV yazımı sınırda başarısız olurdu.
+- **Kısmi başarısızlık (§6):** CRS kaydı commit edilip ADV commit edilemezse talep `Pending` kalır; sonraki onay `AlreadyActiveStudent` ile `Approved` olur, ret `409` alır.
+- **Danışmanın öğrenci listesi:** `IAdvisorAssignmentQuery`'de bu sorgu yok; arayüze metot eklenmedi. Liste ADV modülünün kendi `AdvDbContext`'inden okunur. Sinem'in altıncı ortak sözleşmesi gelince ona taşınacak.
 
 ### 2.3 Uygulama
 
-_Doldurulacak._
+- `src/Moodle.Infrastructure/Advising/AdvAdvisorDecisionService.cs`: gerçek servis; `TimeProvider` ile zaman, `DecidedAt` mikrosaniyeye yuvarlanır.
+- `src/Moodle.Api/Advising/AdvDecisionEndpoints.cs`: uçlar, `AdvisorDecisionBody`, `AdvPendingRequestView`, `AdvDecisionAuthorization`.
+- `src/Moodle.Web/Adv/` (`AdvApiClient`, `AdvBrowserHttpHandler`, `AdvModels`), `src/Moodle.Web/wwwroot/adv-api.js` (yalnız iki rota; POST'ta antiforgery belirteci), `src/Moodle.Web/Pages/AdvisorRequests.razor` (`/advising/requests`): bekleyen talepler, "Onayla" (isteğe bağlı not), "Reddet" (zorunlu gerekçe), `409`'larda "talep beklemede kaldı" mesajı.
+- Ortak dosyalar (kullanıcı onayıyla): `DependencyInjection.cs` (sahteler kapalıyken gerçek servis; kullanılmayan `DevelopmentOnly` yardımcısı kaldırıldı), `Program.cs` (`AddAdvDecisionApi`, `AddAdvWeb`, `MapAdvDecisionEndpoints`), `NavMenu.razor` ("Danışman onayları"), Sinem'in `AdvSkeletonTests.cs` üretim DI beklentisi (`Assert.Throws` → `Assert.IsType<AdvAdvisorDecisionService>`). Yeni migration ve şema değişikliği yok.
 
 ### 2.4 Testler
 
-_Doldurulacak._
+Koşu 07.12.2026, gerçek PostgreSQL 17 (Testcontainers):
+
+- `AdvDecisionPostgresTests` 14/14: liste kapsamı (geçmiş atama, başka danışman, otomatik onay talebi, karara bağlanmış talep hariç), onay ve karar kaydı (`EnrolledBy` = danışman), zorunlu gerekçe, uzun not `422` ve kayıt yok, yetki (`401/403/404`, yönetici izinli), otomatik onay talebine `409`, sürüm çakışması, K7, dolu ders ve çakışan kayıt, etkin öğrenciye ret `409`, kısmi başarısızlık ve yeniden onay, **iki eşzamanlı onayda tek boş yer** (K1 üçüncü bağlantıda tutulur, iki isteğin K1'de beklediği `pg_locks` ile doğrulanır, sonra bırakılır: tam bir onay, bir `409 adv_course_full`), onay ile eşzamanlı elle kayıt (deadlock yok, onay kontenjanı aşmaz), aynı talebe eşzamanlı iki karar.
+- `AdvDecisionEndpointTests` 4/4: HTTP akışı, ders adı, ret, `401/403/422/400/409`, üretim DI'sinde gerçek servis.
+- `AdvDecisionTests` (birim ve bUnit) 18/18; `tests/web/adv-api.test.mjs` 4/4.
 
 ### 2.5 YZ kaydı
 
-_Doldurulacak._
+| Tarih | Araç | İş | Süre (YZ) |
+| --- | --- | --- | --- |
+| 07.12.2026 | Claude Code | Plan, reviewer (2 tur), servis, uçlar, sayfa, testler, belgeler | Rapordaki başlangıç–bitiş (`date`) |
+
+Reviewer düzeltmeleri: gerekçe uzunluğunun onayda da kilitten önce kontrolü, `RequiresAdvisorApproval = false` talebine `409` ve gerekçesi, yarış testinin K1'i gerçekten sınaması (`pg_locks`), kısmi başarısızlık testinde başarılı komuttan sonra hata, hata yolunda `ChangeTracker` temizliği, `DecidedAt` hassasiyeti.
 
 ### 2.6 Sınırlılıklar
 
-_Doldurulacak._
+- **U-8:** `CourseDeletedAt` main'de yok. Kilitten sonra "ders silinmiş mi" kontrolü Sinem'in U-8 PR'ından sonra eklenecek. Bugün silinmekte olan derste komut `404` verir, talep `Pending` kalır; silinmiş dersin talepleri listede `courseName = null` ile görünebilir.
+- **Altıncı ortak sözleşme:** danışmanın öğrencileri `AdvDbContext`'ten okunuyor; sözleşme gelince taşınacak.
+- **404/403 tutarsızlığı:** sözleşme sırası (404 → 403) gereği, oturumu olan biri talep kimliğinin varlığını `403` ile öğrenebilir; `IEnrolmentRequestService.GetAsync` ise görme yetkisi olmayana `404` döner.
+- **Gizli ders:** danışman onayı gizli derste de kaydı açar (görünürlük kontrolü sözleşmede yok).
+- **Sahte servis farkı:** `FakeAdvisorDecisionService` `RequiresAdvisorApproval = false` olan `Pending` talebi onaylıyor; gerçek servis `409` veriyor.
+- Öğrenci adı arayüzde gösterilmiyor (kullanıcı dizini sözleşmesi yok), "Öğrenci #id" yazılıyor. Danışman ataması ucu yok. Bağımsız WBS-5 karşılaştırması yapılmadı.
 
 ## 3. PLAN, alternatif ders önerisi ve Moodle parola doğrulayıcı (İrem)
 

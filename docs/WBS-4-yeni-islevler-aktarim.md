@@ -379,7 +379,7 @@ Migration/tablo yok (PLAN'ın kendi kalıcı durumu yok). PR'lar bu dalda: `irem
 
 Aktarım aracının iskeleti ve `IMigrationStep` arayüzü; kullanıcılar, roller, kategoriler, dersler, kayıtlar (id'ler korunur, en yetkili rol, `EnrolledBy`/`EnrolledAt`); tekrar çalıştırılabilirlik, sayı karşılaştırma raporu ve kaybolan bilgi raporu. Regresyon paketi: Playwright ve JS testlerinin CI'a eklenmesi.
 
-**Durum (06.12.2026, main `565aa5a`).** Aktarım aracı (PR #121) ve AUTH/CRS adımları (PR #122) main'de. Sayı ve kaybolan bilgi raporunu araç her koşuda üretir; ancak **gerçek Moodle verisiyle koşu henüz yapılmadı**, bu yüzden aşağıda gerçek veri sayısı yoktur. `EnrolledBy ← modifierid` eşlemesi ilk sürümde eksikti, `seray/wbs4-enrolledby` dalında eklendi (§4.6). Regresyon paketi (Playwright ve JS testlerinin CI'a eklenmesi) başlanmadı.
+**Durum (06.12.2026, main `565aa5a`).** Aktarım aracı (PR #121) ve AUTH/CRS adımları (PR #122) main'de. Sayı ve kaybolan bilgi raporunu araç her koşuda üretir. **07.12.2026'da gerçek Moodle 5.3.1 kurulumunda (ekip örnek verisi) deneme, ilk ve tekrar koşusu yapıldı**; sayılar Moodle'da ve hedefte bağımsız sorgularla karşılaştırıldı, fark yok (§4.4). `EnrolledBy ← modifierid` eşlemesi ilk sürümde eksikti, PR #127 ile eklendi (§4.6). Regresyon paketi (Playwright ve JS testlerinin CI'a eklenmesi) başlanmadı.
 
 ### 4.1 Kapsam ve gereksinimler
 
@@ -393,10 +393,10 @@ Aktarımın WBS-1'de ayrı gereksinim kimliği yoktur. Dayanak: [WBS-2](WBS-2-ta
 | `crs.categories`, `crs.courses`, `crs.sections` (id korunur, site dersi alınmaz) | Yapıldı | PR #122 |
 | `crs.enrolments`: id korunur, aynı derste en yetkili rol, yöntemler tek kayda düşer | Yapıldı | PR #122 |
 | `EnrolledAt` ← `timecreated` | Yapıldı | PR #122 |
-| `EnrolledBy` ← `modifierid` (ekip kararı, ADV-BR-01) | Yapıldı (`seray/wbs4-enrolledby`, PR açılacak); #122'de eksikti | §4.6 |
-| Tekrar çalıştırılabilirlik (ikinci koşuda ekleme/güncelleme yok, parola ezilmez) | Yapıldı, test verisiyle | §4.4 |
-| Sayı karşılaştırma raporu | Kısmen: adım başına Moodle/eklenen/güncellenen/atlanan sayısı var; hedefte bağımsız sayım sorgusu yok; gerçek veriyle **ölçülmedi** | §4.4 |
-| Kaybolan bilgi raporu | Kısmen: rapor bölümü ve maddeler kodda; gerçek veriyle **üretilmedi** | §4.6 |
+| `EnrolledBy` ← `modifierid` (ekip kararı, ADV-BR-01) | Yapıldı (PR #127); #122'de eksikti | §4.6 |
+| Tekrar çalıştırılabilirlik (ikinci koşuda ekleme/güncelleme yok, parola ezilmez) | Yapıldı; test verisiyle ve gerçek Moodle'da (tekrar koşusu 0 ekleme/0 güncelleme) | §4.4 |
+| Sayı karşılaştırma raporu | Yapıldı: araç raporu + Moodle ve hedefte bağımsız sayım ve alan karşılaştırması, gerçek Moodle (örnek veri) üzerinde; bağımsız sorgular araca gömülü değil, ayrı SQL dosyası | §4.4 |
+| Kaybolan bilgi raporu | Yapıldı: araç raporu gerçek Moodle'da üretildi; maddelerin etkilediği satırlar Moodle'da sayıldı | §4.6 |
 | Regresyon paketi (Playwright, JS → CI) | Başlanmadı: `.github/workflows/ci.yml` yalnız .NET koşuyor | — |
 
 ### 4.2 Tasarım
@@ -446,7 +446,23 @@ Aynı testte: deneme modu hiçbir şey yazmaz ama sonraki adımlar eşlemeyi gö
 
 **Yeni koşu (06.12.2026, main `565aa5a`, bulut ortamı, PostgreSQL 17 Testcontainers):** birim `FullyQualifiedName~Migration` filtresi 10/10 başarılı (`MigrationRunnerTests`, `AuthCrsPlanTests` dahil); entegrasyon `AuthCrsMigrationTests` + `CourseCompletionsMigrationTests` 3/3 başarılı, 0 atlanan. Tam paket bu bölüm için koşulmadı.
 
-**Gerçek Moodle verisiyle sayı karşılaştırma: ölçülmedi.** Araç eski Moodle'a (`moodle-docker`) karşı henüz çalıştırılmadı. Yapılınca bu bölüme `report.md` tablosu ve hedefte bağımsız sayım (ör. `SELECT count(*) FROM crs_enrolments` ↔ Moodle'da tekil ders-kullanıcı çifti sayısı) birlikte yazılmalı. Beklenen farklar: guest kullanıcı (−1), site dersi (−1) ve bölümleri, birden çok kayıt yöntemli ders-kullanıcı çiftleri.
+**Gerçek Moodle verisiyle koşu (07.12.2026, main `d734aee`, bulut).** Kaynak: izole Moodle 5.3.1 (`cfe123f2`, `moodle-docker`, PostgreSQL 17), ekip örnek verisi [`ortam/ornek-veri.feature`](../ortam/ornek-veri.feature) (14/14 adım). Hedef: boş PostgreSQL 17, şema migration'larla kuruldu, örnek veri yüklenmedi. Araç tüm kayıtlı adımlarla üç kez koşuldu: deneme (`--dry-run`), ilk koşu, tekrar. Üçü de başarılı (çıkış 0), her biri ~2,5 sn. Kanıt: [`ortam/testler/wbs4-auth-crs-gercek/`](../ortam/testler/wbs4-auth-crs-gercek/NOT.md) (üç `report.md`/`report.json`, SQL dosyaları ve çıktıları).
+
+| Adım | Moodle (bağımsız sayım) | Araç: Moodle | Eklenen (ilk) | Atlanan (ilk) | Hedef (bağımsız sayım) | Tekrar: eklenen / güncellenen | Fark |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `auth.users` | 17 `m_user` (1 guest) | 17 | 16 | 1 (guest) | 16 `AspNetUsers` (id 2–17) | 0 / 0 | Beklenen −1 (guest) |
+| `auth.roles` | 1 site yöneticisi (`siteadmins`) + 1 sistem `manager` | 2 | 2 | 0 | SiteAdmin 1, Manager 1 | 0 / 0 | Yok |
+| `crs.categories` | 4 | 4 | 4 | 0 | 4 | 0 / 0 | Yok |
+| `crs.courses` | 4 `m_course` (1 site dersi) | 3 | 3 | 0 | 3 | 0 / 0 | Beklenen −1 (site dersi) |
+| `crs.sections` | 15 (site dersinin bölümü yok) | 15 | 15 | 0 | 15 | 0 / 0 | Yok |
+| `crs.enrolments` | 24 `user_enrolments` = 24 tekil ders-kullanıcı çifti | 24 | 24 | 0 | 24 (Student 20, Teacher 1, EditingTeacher 3) | 0 / 0 | Yok |
+| `adv.completed_courses` | 0 `course_completions` | 0 | 0 | 0 | 0 | 0 / 0 | Yok |
+
+- **Deneme koşusu** ilk koşuyla aynı sayıları verdi ve hedefe yazmadı (ilk koşu yine 16/2/4/3/15/24 ekledi).
+- **Kimlik koruma:** `migration_id_map` 62 satır (16 + 4 + 3 + 15 + 24), hepsinde `moodle_id = new_id`.
+- **Alan karşılaştırması** (Moodle ↔ hedef, id sırasıyla `diff`): kullanıcı (kullanıcı adı, e-posta, ad, soyad, parola özeti) 16/16, kategori (üst, ad) 4/4, ders (kategori, ad, kısa ad) 3/3, bölüm (ders) 15/15, kayıt (ders, kullanıcı, `modifierid` → `EnrolledBy`, `timecreated` → `EnrolledAt`) 24/24 aynı. Ders rolleri Moodle'daki `role_assignments` dağılımıyla (student 20, teacher 1, editingteacher 3) aynı.
+- **Kaynak değişmedi:** ilgili 7 Moodle tablosunun satır sayısı ve içerik özeti (md5) koşulardan önce ve sonra aynı.
+- **Sınır:** veri küçük ekip örnek verisidir (üretim verisi değil). Birden çok kayıt yöntemli çift, rolsüz kayıt, `$6$` dışı parola, grup, askıda kullanıcı ve ders tamamlama bu veride yok; bu kurallar yalnız test verisiyle (yukarıdaki entegrasyon testleri) doğrulandı.
 
 ### 4.5 YZ kaydı
 
@@ -460,7 +476,28 @@ Aynı testte: deneme modu hiçbir şey yazmaz ama sonraki adımlar eşlemeyi gö
 
 ### 4.6 Sınırlılıklar ve kaybolan bilgi
 
-**Kaybolan veya değişen bilgi.** Araç bu maddeleri her koşuda raporun "Kaybolan bilgi" bölümüne yazar. Gerçek veride kaç satırı etkilediği **ölçülmedi**.
+**Kaybolan veya değişen bilgi.** Araç bu maddeleri her koşuda raporun "Kaybolan bilgi" bölümüne yazar. Gerçek Moodle koşusunda (07.12.2026, §4.4) etkilenen satırlar Moodle'da ayrı sorguyla sayıldı ([`kaynak-kayip.sql`](../ortam/testler/wbs4-auth-crs-gercek/kaynak-kayip.sql)):
+
+| Madde | Etkilenen (örnek veri) |
+| --- | --- |
+| Misafir hesabı | 1 kullanıcı |
+| `$6$` dışı parola özeti | 0 |
+| `manual` dışı kimlik doğrulama, askıda/`nologin`, silinmiş kullanıcı | 0 |
+| Profil alanları | Dil (`lang`) 16 kullanıcının hepsinde dolu, kaybolur; telefon, adres, şehir, ülke, açıklama, resim, saat dilimi dolu kullanıcı yok |
+| Manager dışı sistem rolü, desteklenmeyen ders rolü | 0 |
+| Kategori ayrıntıları (açıklama, idnumber, tema, gizli) | 3 kategori (idnumber dolu: MUH, SENG, CENG) |
+| Site dersi | 1 ders, 0 bölüm |
+| Ders özeti | 3 ders (biçim üçünde de `topics`) |
+| Bölüm etkinlik sırası (`sequence`) | 4 bölüm; özet, gizli, koşullu bölüm 0 |
+| Boş ada verilen ad ("Genel") | 3 bölüm |
+| Kayıt yöntemleri | 9 yöntem örneği (her derste manual, self, guest); 24 kaydın hepsi manual, birden çok yöntemli çift 0 |
+| Birden çok ders rolü, rolsüz kayıt, askıda kayıt, süreli kayıt | 0 |
+| Gruplar | 0 grup, 0 üye |
+| `modifierid = 0` veya aktarılmamış kullanıcı | 0 (24 kaydın hepsinde `modifierid = 2`, admin) |
+| Sonradan değiştirilmiş kayıt (`timemodified > timecreated`) | 0 |
+| Kontenjan (`customint3`) | 0 |
+
+Rapordaki "Kaybolan bilgi" listesi bu sayımlarla tutarlı: sayısı 0 olan maddeler (`modifierid`, `$6$` dışı) rapora yazılmadı. Not: dil alanı rapordaki "profil alanları" maddesine girer ama örnek veride tek dolu profil alanıdır.
 
 | Konu | Moodle | Yeni sistem | Tür |
 | --- | --- | --- | --- |
@@ -489,8 +526,8 @@ Aynı testte: deneme modu hiçbir şey yazmaz ama sonraki adımlar eşlemeyi gö
 
 **Diğer sınırlılıklar**
 
-- Gerçek Moodle verisiyle uçtan uca koşu ve sayı karşılaştırması yapılmadı (§4.4).
-- Rapordaki sayılar adımın kendi sayımıdır; hedefte bağımsız doğrulama sorgusu yok.
+- Gerçek Moodle koşusu ekip örnek verisiyle yapıldı (§4.4); üretim büyüklüğünde veriyle koşulmadı. Birden çok kayıt yöntemi, rolsüz kayıt, `$6$` dışı parola gibi durumlar bu veride olmadığından gerçek koşuda sınanmadı.
+- Bağımsız doğrulama sorguları araca gömülü değil; ayrı SQL dosyalarıyla elle koşuldu (§4.4).
 - [WBS-2](WBS-2-tasarim.md) ders kısa adlarında görünmeyen karakterlerin aktarımdan önce tespitini ister; `crs.courses` yalnız baştaki/sondaki boşluğu siler, görünmeyen karakter denetimi yok.
 - `enrol.customint3` → `CourseCapacity` kontenjan eşlemesi bu adımlarda yok (ekip kararı değil, Sinem'in önerisi; ADV sözleşmeleri U-9).
 - Yalnız `$6$` biçimi tanınıyor; İrem'in notuna göre (§3.6) gerçek aktarımda tüm özetlerin biçimi kontrol edilmeli. Araç `$6$` dışı sayısını kaybolan bilgiye yazar.
@@ -681,8 +718,24 @@ Kabul ölçütleri [WBS-1 §4.5.9](WBS-1-analiz.md) bölümündedir. T-GRD-06 ka
 
 ### 7.1 Kapsam ve kabul
 
-_Doldurulacak._
+GRD-FR-04, yetkili öğretmenin not defterindeki kilitli ve elle değiştirilmiş puanları renk algısına bağlı kalmadan ayırt edebilmesini ve durumları ekran okuyucuyla anlayabilmesini kapsar. Öğrencinin öğretmen not defterine erişimi engellenir. Gereksinim, WBS-1 §3.4 Tema 6'daki öğretmen anketiyle (2/2) desteklenir ve §4.5.9'da mevcut işlevin korunması (**K**) olarak sınıflandırılır.
+
+**Mevcut uygulama.** WBS-3 [PR #23](https://github.com/fzzehra/moodle-modernization/pull/23) ile `GrdService.GetGradebookAsync` iki durumu ayrı API bayrakları olarak sağlar. `Gradebook.razor` ve `GrdFlags.razor` kilit ve kalem simgelerini açıklamalarıyla birlikte gösterir. Sinem, [PR #63](https://github.com/fzzehra/moodle-modernization/pull/63) (`0fdd4dd`) ile kabul ölçütlerini ve izlenebilirliği düzenledi. `GRD_FR_03_gradebook_shows_learners_items_flags_and_editor_links` bileşen testine aynı hücrede iki göstergeyi ve ekran okuyucu metinlerini, yalnız elle değiştirilmiş hücrede ise kilit simgesinin yokluğunu doğrulayan kontroller ekledi. Sinem'in bu PR'daki değişiklikleri test ve belge dosyalarıyla sınırlıydı.
+
+| Doğrulama | Sonuç ve kanıt |
+| --- | --- |
+| Bileşen ve API | 03.12.2026 tarihli `GrdBlazorTests` koşusu 35/35 başarılı. Bileşen testi simgeleri ve metinleri, `GrdReportEndpointTests` API bayraklarını ve yetki sınırlarını kapsar. [İzlenebilirlik kaydı](izlenebilirlik.md) · [Bileşen testi](../tests/Moodle.UnitTests/GrdBlazorTests.cs) · [API testleri](../tests/Moodle.IntegrationTests/GrdReportEndpointTests.cs) |
+| T-GRD-06, eski Moodle | 03.12.2026'da izole kopyada otomatik headless Chrome kontrolü, DOM, erişilebilirlik ağacı, ekran görüntüsü ve gri tonlama üzerinden normal, yalnız kilitli, yalnız elle değiştirilmiş ve birleşik durumları doğruladı. Öğrenci erişimi reddedildi (HTTP 404). Birleşik hücrenin erişilebilir adı “Overridden” olarak kaldı, kilit bilgisi alt görselin adında yer aldı. [PR #71](https://github.com/fzzehra/moodle-modernization/pull/71) · [Tarayıcı kaydı](../ortam/testler/legacy-comparison/evidence/t-grd-06-moodle.json) · [Gri tonlama kanıtı](../ortam/testler/legacy-comparison/evidence/t-grd-06-moodle-ogretmen-gri.png) |
+| T-GRD-06, yeni sistem | Sinem'in 03.12.2026 tarihli manuel Chrome kontrolü dört durumu, renk dışı ayrımı, birleşik hücrenin erişilebilir adında iki açıklamanın bulunmasını ve öğrenci erişiminin reddini doğruladı. Manuel kontrolün sonucu WBS-5'te kayıtlıdır. Yeni sistem ekran görüntüleri depoya eklenmemiştir. [WBS-5 tarayıcı kaydı](wbs5-grd-karsilastirma.md#t-grd-06-tarayıcı-kontrolü) |
+
+**Kabul durumu.** T-GRD-06 eski–yeni karşılaştırması başarılıdır (WBS-5 sonucu **Aynı**). Yeni sistem birleşik hücrede iki durumu erişilebilir adında birlikte verir. T-GRD-03, GRD-FR-03 kapsamındaki ayrı not defteri kalemi senaryosudur. Puanlanmamış ödev için kalem oluşturma ve mevcut kayıtları tamamlama düzeltmesi [PR #149](https://github.com/fzzehra/moodle-modernization/pull/149) ile main'e alındı. T-GRD-03'ün nihai karşılaştırmalı kabulü Zehra tarafından yapılacaktır.
 
 ### 7.2 YZ kaydı
 
-_Doldurulacak._
+**Model ve araç.** Mevcut GRD uygulamasının WBS-3 kaydında Claude Code (Claude Opus 5.5, Medium) ve istem hazırlama ile çıktı incelemesi için claude.ai kayıtlıdır. Sinem'in #63 ve T-GRD-06 çalışmalarında kullanılan YZ aracı ve model sürümü mevcut kayıtlardan doğrulanamadı. Bu §7 güncellemesinde Git geçmişi, PR, test ve belge kanıtlarını incelemek ve metni hazırlamak için Codex (GPT-6 tabanlı, kesin alt sürüm görünür değil) kullanıldı. [WBS-3 §1.5](WBS-3-gelistirme.md)
+
+**Kullanılan adımlar ve yapılan düzeltmeler.** Gereksinim ve mevcut API/arayüz davranışı eşleştirildi, birleşik durum bileşen testi genişletildi ve tarayıcı kabulü belgelendi. Tarihsel doğrulamada bUnit, Chrome Accessibility paneli ve headless Chrome kullanıldı. §7 güncellemesinde mevcut kayıtlar incelendi, işlevsel testler yeniden çalıştırılmadı.
+
+**İnsan incelemesi ve karar.** Sinem, yeni sistemin Chrome kontrolünü manuel olarak yaptı ve sonucunu bildirdi. Eski sistemin kontrolü otomatikti. #63 için ayrı bir GitHub inceleme onayı doğrulanamadı.
+
+**Harcanan süre.** İnsan eforu ve aktif YZ eforu **ölçülmedi**. WBS-3'teki modül geneli süre kaydı GRD-FR-04'e paylaştırılmadı.

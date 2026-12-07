@@ -1,0 +1,13 @@
+AspNetUsers | 16
+kullanici_min_max_id | 2 | 17
+parola_ozeti_dolu | 16
+crs_categories | 4
+crs_courses | 3
+crs_sections | 15
+crs_enrolments | 24
+kayit_rolleri | EditingTeacher | 3
+kayit_rolleri | Student | 20
+kayit_rolleri | Teacher | 1
+EnrolledBy_dolu | 24 | EnrolledAt_dolu | 24
+askida_kayit | 0
+genel_bolum | 3

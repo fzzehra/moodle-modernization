@@ -126,3 +126,13 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Yapılan düzeltmeler:** YZ çıktısında düzeltme gerekmedi. İnsan düzeltmesi: yok (inceleme bekliyor).
 **Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ~0,1 saat (oturum süresi, 07.12.2026 19:29–19:35 UTC)
 **Kanıt:** `seray/file-s2068-fix` (commit bekliyor). Birim testleri 721/721, FILE ile ilgili entegrasyon testleri 146 geçti, 1 atlandı (önceden var olan atlama). Sinem'in K6 yeniden ölçümü bekleniyor.
+
+## 12. WBS-4 §4 AUTH/CRS aktarımının gerçek Moodle verisiyle koşusu
+
+**Model ve sürüm:** Claude Opus 5.5 (Claude Code, bulut oturumu)
+**Kullanılan adım(lar):** Test ortamı kurma, aktarım aracını koşma, bağımsız sayım sorguları yazma, belge güncelleme
+**Verilen bağlam:** WBS-4 §4 ("ölçülmedi" yerleri), aktarım aracı (PR #121, #122, #127), `ortam/ornek-veri.feature`, Moodle 5.3.1 şeması
+**Yapılan iş:** Bulutta izole Moodle 5.3.1 (moodle-docker, PostgreSQL 17) kuruldu, ekip örnek verisi yüklendi. Boş hedefe aktarım deneme, ilk ve tekrar olarak koşuldu (üçü başarılı). Moodle ve hedefte bağımsız sayım, alan karşılaştırması (62 kimlik korunmuş) ve kaybolan bilgi maddelerinin satır sayıları çıkarıldı; WBS-4 §4.1, §4.4 ve §4.6 dolduruldu. Kod değişmedi.
+**Yapılan düzeltmeler:** Bir sayım sorgusunda GROUP BY hatası düzeltildi. İnsan düzeltmesi: yok (inceleme bekliyor).
+**Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ~0,4 saat (oturum süresi, 07.12.2026 20:09–20:35 UTC)
+**Kanıt:** `ortam/testler/wbs4-auth-crs-gercek/` (commit bekliyor).

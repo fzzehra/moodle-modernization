@@ -1,0 +1,7 @@
+user 17 504e0410df65ea8bf9e2cbca9aa3bbc3
+course 4 1e938268ab6b775a6ee1ad7ed9d8fb4f
+course_categories 4 db02ba8b972de3038a0efc0781a4aa9a
+course_sections 15 1545cd42264ab1d8df68e731b06c36aa
+user_enrolments 24 316a5c85e2a16fb699789fb5da8c2935
+enrol 9 524a285b016ccaeee74655314f285487
+role_assignments 25 2f9e5e5511ffeffd7280b81442d12ec1

@@ -177,7 +177,11 @@ public sealed class AdvLifecycleWritePathsTests(CrsPostgresFixture fixture) : IC
 
         await deletion.FinishAsync(commit, ct);
         if (commit)
-            Assert.Equal(404, (await Assert.ThrowsAsync<AppException>(() => submit.WaitAsync(ct))).StatusCode);
+        {
+            // Var olan talebin dersi silindi: ADV 2 kararıyla aynı 409 adv_course_deleted (ekip kararı, sözleşme §6).
+            var error = await Assert.ThrowsAsync<AppException>(() => submit.WaitAsync(ct));
+            Assert.Equal((409, AdvErrorCodes.CourseDeleted), (error.StatusCode, error.Code));
+        }
         else
             Assert.Equal(EnrolmentRequestStatus.AutoApproved, (await submit.WaitAsync(ct)).Request.Status);
 

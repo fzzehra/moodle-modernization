@@ -2,6 +2,7 @@ using Moodle.Application.Abstractions;
 using Moodle.Application.Advising;
 using Moodle.Application.Errors;
 using Moodle.Domain.Advising;
+using Moodle.Infrastructure.Advising;
 
 namespace Moodle.Infrastructure.Fakes;
 
@@ -46,6 +47,7 @@ public sealed class FakeEnrolmentRequestService(
         var (evaluation, snapshot) = await LoadCourseAsync(userId, courseId, ct);
         var now = state.Time.GetUtcNow();
         var requiresApproval = state.CoursesRequiringApproval.Contains(courseId);
+        var max = snapshot.MaxActiveStudents;
 
         EnrolmentRequest request;
         await state.RequestGate.WaitAsync(ct);
@@ -57,7 +59,10 @@ public sealed class FakeEnrolmentRequestService(
             {
                 // Yarım kalmış otomatik onay: Pending satırı commit edilmiş, kayıt yapılmış, talep güncellenememiş.
                 if (pending is { RequiresAdvisorApproval: false })
-                    return Result(Complete(pending, now), evaluation);
+                {
+                    EnsureCourseNotDeleted(courseId);
+                    return Result(Reconcile(pending, evaluation, max, now), evaluation, created: false);
+                }
                 throw AppException.Conflict(AdvErrorCodes.AlreadyEnrolled, "Bu derse zaten kayıtlısınız.");
             }
             if (existing is not null)
@@ -107,6 +112,36 @@ public sealed class FakeEnrolmentRequestService(
         }
     }
 
+    /// <summary>
+    /// Gerçek servisle aynı dar kurtarma (§5.5): yönetici hariç, yalnızca oturum sahibinin danışman onayı gerektirmeyen
+    /// Pending talebi ve öğrenci <see cref="FakeAdvisingState.RequestGate"/> altında etkin Student ise. Yeni talep eklemez,
+    /// kayıt yazmaz. Ders silinmişse (<see cref="FakeAdvisingState.KnownCourseIds"/> dışında) 409 adv_course_deleted.
+    /// </summary>
+    public async Task<EnrolmentRequestResult?> CompleteOwnHalfFinishedAsync(int courseId, CancellationToken ct = default)
+    {
+        var userId = FakeAdvisingAccess.RequireUser(currentUser);
+        if (courseId <= 0 || state.ManagerUserIds.Contains(userId))
+            return null;
+        var evaluation = await prerequisites.EvaluateAsync(userId, courseId, ct);
+        var max = (await capacity.GetAsync(courseId, ct))?.MaxActiveStudents;
+        await state.RequestGate.WaitAsync(ct);
+        try
+        {
+            var now = state.Time.GetUtcNow();
+            var pending = PendingOf(courseId, userId);
+            if (pending is not { RequiresAdvisorApproval: false })
+                return null;
+            EnsureCourseNotDeleted(courseId);
+            if (state.FindEnrolment(courseId, userId)?.IsActiveStudent(now) != true)
+                return null;
+            return Result(Reconcile(pending, evaluation, max, now), evaluation, created: false);
+        }
+        finally
+        {
+            state.RequestGate.Release();
+        }
+    }
+
     public async Task<IReadOnlyList<EnrolmentRequestInfo>> ListMineAsync(CancellationToken ct = default)
     {
         var userId = FakeAdvisingAccess.RequireUser(currentUser);
@@ -149,6 +184,28 @@ public sealed class FakeEnrolmentRequestService(
         return (evaluation, snapshot with { ActiveStudents = state.CountActiveStudents(courseId, state.Time.GetUtcNow()) });
     }
 
+    /// <summary>
+    /// Kurtarma (§6): etkin Student kaydı doğrulandıktan sonra talep AutoApproved yapılır. Kontenjan (öğrenci zaten sayıldığı
+    /// için bir kez) ve zorunlu ön koşul ihlali engellemez, gerçek servisle aynı metinle <c>Reason</c>'a yazılır.
+    /// Çağıran <see cref="FakeAdvisingState.RequestGate"/>'i tutmalıdır.
+    /// </summary>
+    private EnrolmentRequest Reconcile(EnrolmentRequest pending, PrerequisiteEvaluation evaluation, int? max, DateTimeOffset now)
+    {
+        var counted = state.CountActiveStudents(pending.CourseId, now);   // etkin Student olarak öğrenci dahil
+        var reason = AdvRecoveryReason.Format(counted, max,
+            evaluation.HardSatisfied ? [] : evaluation.UnmetHard.Select(r => $"ders {r.RequiredCourseId}").ToList());
+        Complete(pending, now);
+        pending.Reason = reason;
+        return pending;
+    }
+
+    /// <summary>Gerçek servisteki kilit altı U-8 okumasının karşılığı: var olan talebin dersi silinmişse talep değişmez.</summary>
+    private void EnsureCourseNotDeleted(int courseId)
+    {
+        if (state.KnownCourseIds is { } known && !known.Contains(courseId))
+            throw AppException.Conflict(AdvErrorCodes.CourseDeleted, "Ders silinmiş ya da silinmekte; talep beklemede kaldı.");
+    }
+
     private EnrolmentRequest? PendingOf(int courseId, int userId) =>
         state.Requests.FirstOrDefault(r => r.CourseId == courseId && r.StudentUserId == userId
                                            && r.Status == EnrolmentRequestStatus.Pending);
@@ -162,8 +219,8 @@ public sealed class FakeEnrolmentRequestService(
         return request;
     }
 
-    private static EnrolmentRequestResult Result(EnrolmentRequest request, PrerequisiteEvaluation evaluation) =>
-        new(FakeAdvisingState.ToInfo(request), evaluation.UnmetSoft);
+    private static EnrolmentRequestResult Result(EnrolmentRequest request, PrerequisiteEvaluation evaluation, bool created = true) =>
+        new(FakeAdvisingState.ToInfo(request), evaluation.UnmetSoft, created);
 }
 
 /// <summary>ADV sahtelerinin ortak oturum ve görünürlük kontrolleri.</summary>

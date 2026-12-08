@@ -72,6 +72,7 @@ app.MapPlanEndpoints();
 app.MapAdvEndpoints();
 app.MapAdvCompletionEndpoints();
 app.MapAdvDecisionEndpoints();
+app.MapAdvStudentEndpoints();
 app.MapGet("/api/v1/antiforgery", (HttpContext context, Microsoft.AspNetCore.Antiforgery.IAntiforgery csrf) => Results.Ok(new { token = csrf.GetAndStoreTokens(context).RequestToken }));
 app.MapFileAdminEndpoints();
 app.MapStaticAssets($"{typeof(Program).Assembly.GetName().Name}.staticwebassets.endpoints.json");

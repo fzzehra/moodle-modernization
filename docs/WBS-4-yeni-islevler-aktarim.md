@@ -181,6 +181,8 @@ Gerçek Moodle verisiyle aktarım ve üretime geçiş bu doğrulamanın dışın
 
 ### 1.11 Kontenjan ve danışman onayı ayarı yönetimi (06.12.2026)
 
+**Blazor yönetimi (Sinem).** Ders detayındaki iki bağlantı ilgili yönetim API'sinin ders bağlamındaki yetki denetimi başarılı olduğunda görünür. Danışmanlık ayarlarında sınırsız kontenjan `null` gönderilir. `409 version_conflict` taslağı korur ve kullanıcı güncel sunucu ayarlarını yükledikten sonra yeniden kaydetmeyi seçer. Tamamlama yönetiminde sayısal kullanıcı kimliği ve UTC tamamlanma zamanı kullanılır. Manual kayıtlar düzenlenebilir ve silinebilir. MoodleImport kayıtları salt okunur. Tamamlama yazımlarında sürüm alanı ve etkin Student şartı yoktur.
+
 **Kapsam:** Ders bazlı `MaxActiveStudents` ve `RequiresAdvisorApproval` (K5) için yönetim servisi ve API. Bu adımda yok: ön şart yönetimi, ders tamamlama yönetimi, öğrenci kayıt talebi API'si, sayfalar ve U-8.
 
 | Katman | Dosya |

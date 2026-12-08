@@ -168,6 +168,8 @@ Ekip kararıyla tamamlama ADV'de ayrı tabloda tutulur ve Moodle verisi aktarım
 
 ## 6. Kontenjan ve danışman onayı ayarı yönetimi (ADV-BR-04, ADV 1 tarafı)
 
+Ders detayındaki yönetim bağlantıları ilgili API yetkisine bağlıdır. Blazor ayar sayfası sınırsız kontenjanı ve danışman onayı seçeneğini destekler. Sürüm çakışmasında yerel taslak korunur. Güncel değerlerin yüklenmesi bir okuma işlemidir ve yeniden yazım kullanıcının Kaydet seçimini gerektirir.
+
 ### Eskide
 
 Moodle'da kayıt ve yetki kontrolleri bağlam ve yetenek üzerinden `has_capability()` ile yapılır ([`accesslib.php:432`][m-has-capability]; WBS-1 ADV-BR-04). T-ADV-E03'te `danisman1`'in `enrol/manual:enrol` yeteneği olmadığı doğrulandı: Moodle'da danışman yetkisi tanımlı değildir (ADV-BUG-03).
@@ -291,7 +293,7 @@ Moodle'da karşılığı olmadığı için WBS-5 karşılaştırması yapılmad�
 | Kayıt anahtarı, kohort kısıtı (self-enrolment) | Taşınmadı; ADV'nin kapsamında değil. |
 | Ön şart tanımlama (ADV-FR-01) | **Yapılmadı.** Servis, API ve sayfa yok; döngüsel ön şart ve yol adları ekip kararını bekliyor. |
 | Öğrenci kayıt talebi API'si ve sayfası | **API #158 ile main'e alındı.** Dört uç `sinem/adv1-student-api` dalında geliştirildi; sözleşme kararları (dört yol, `201`/`200`, K4–yarım kalan onay kurtarması, silinmiş derste `409`) 08.12.2026'da onaylandı. Sayfa yapılmadı; uçtan uca kabul (T-ADV-01–03, 06) bekliyor. |
-| Tamamlanan dersin elle işaretlenmesi | **Yapıldı.** Sözleşme 08.12.2026'da kararlaştırıldı ([WBS-2 §3.3.2][wbs2-adv]). GET/PUT/DELETE uçları ders bağlamında `adv.completion.manage` kullanır. `MoodleImport` kaydı `409 adv_completion_imported` ile korunur. `Version` yok, K1 → yaşam döngüsü kilidiyle son geçerli yazım kalır. Etkin Student kaydı aranmaz. Arayüz bu kapsamın dışında. |
+| Tamamlanan dersin elle işaretlenmesi | **Yapıldı.** Sözleşme 08.12.2026'da kararlaştırıldı ([WBS-2 §3.3.2][wbs2-adv]). GET/PUT/DELETE uçları ders bağlamında `adv.completion.manage` kullanır. `MoodleImport` kaydı `409 adv_completion_imported` ile korunur. `Version` yok, K1 → yaşam döngüsü kilidiyle son geçerli yazım kalır. Etkin Student kaydı aranmaz. Blazor arayüzü sayısal kullanıcı kimliği ve UTC zamanla Manual kayıtları yönetir, MoodleImport kayıtlarını salt okunur gösterir. |
 | K4 `adv.request.create` | `CapabilityRules`'ta kural var (#123). Talep servisi uygulamıyor; `POST` ucu ders bağlamında uyguluyor. Yarım kalan otomatik onay için K4'ü değiştirmeyen dar kurtarma yolu uygulandı ve ekip tarafından onaylandı (08.12.2026). |
 | Ders silmede bağlı tamamlama ölçütlerinin kaldırılması (`clear_criteria()`) | Başka bir dersin ön şartı olan ders silinemez (`409 course_required_as_prerequisite`); bilinçli fark (§8). |
 | Ders silmede kayıt ve tamamlama verisinin silinmesi | Talepler silinmez, `CourseDeletedAt` ile işaretlenir; Pending → `CourseDeleted`. Ön şart, kontenjan ve tamamlama satırları silinir (§8). |

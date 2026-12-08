@@ -61,10 +61,27 @@ test("ADV-NFR-01 transport refuses other routes, methods, queries and origins", 
         ["/app/api/v1/enrollment-requests", "GET"],
         ["/app/api/v1/enrollment-requests/11/decision", "GET"],
         ["/app/api/v1/enrollment-requests/11/decision", "DELETE"],
-        ["/app/api/v1/courses/7/advising-settings", "PUT"],
+        ["/app/api/v1/courses/7/advising-settings", "DELETE"],
         ["http://evil.example/app/api/v1/enrollment-requests?status=pending", "GET"],
         ["/other/api/v1/enrollment-requests?status=pending", "GET"]
     ]) {
         await assert.rejects(send(path, method, null), /Unsupported ADV request/, `${method} ${path}`);
     }
+});
+
+test("ADV management allows only the approved course writes with CSRF and preserves 204", async () => {
+    const writes = [];
+    globalThis.fetch = async (url, init) => {
+        if (url.pathname.endsWith("/antiforgery")) return { status: 200, text: async () => '{"token":"management"}' };
+        writes.push({ url, init });
+        return { status: init.method === "DELETE" ? 204 : 200, text: async () => "" };
+    };
+    const base = "/app/api/v1/courses/7";
+    await send(base + "/advising-settings", "PUT", '{"maxActiveStudents":null,"requiresAdvisorApproval":true,"version":2}');
+    await send(base + "/completions/42", "PUT", '{"completedAt":"2026-12-08T00:05:10Z"}');
+    assert.deepEqual(await send(base + "/completions/42", "DELETE", null), { status: 204, body: "" });
+    assert.deepEqual(writes.map(call => call.init.method), ["PUT", "PUT", "DELETE"]);
+    assert.ok(writes.every(call => call.init.headers["X-CSRF-TOKEN"] === "management"));
+    await assert.rejects(send(base + "/completions/42?source=Manual", "DELETE", null), /Unsupported ADV request/);
+    await assert.rejects(send(base + "/completions", "PUT", "{}"), /Unsupported ADV request/);
 });

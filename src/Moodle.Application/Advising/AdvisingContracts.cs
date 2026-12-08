@@ -52,4 +52,14 @@ public static class AdvErrorCodes
     /// <summary>409: var olan talebin dersi silinmiş ya da silinmekte (U-8, kilit altında okunur); talep değişmez, ADV temizliği
     /// onu CourseDeleted yapar. ADV 2 kararı ve ADV 1 yarım kalan onay/K4 kurtarması aynı kodu verir.</summary>
     public const string CourseDeleted = "adv_course_deleted";
+
+    // Ön koşul yönetimi (ADV 1, Sinem). K9 ile onaylandı (08.12.2026).
+    /// <summary>422: ders kendisine ön koşul olarak eklenemez.</summary>
+    public const string PrerequisiteSelf = "adv_prerequisite_self";
+    /// <summary>409: aynı (ders, gerekli ders) kuralı zaten var.</summary>
+    public const string PrerequisiteDuplicate = "adv_prerequisite_duplicate";
+    /// <summary>409: kural doğrudan ya da dolaylı bir döngü oluşturur.</summary>
+    public const string PrerequisiteCycle = "adv_prerequisite_cycle";
+    /// <summary>404 (K9): gerekli ders bulunamadı ya da çağıran onu göremiyor; iki durum ayırt edilmez.</summary>
+    public const string CourseNotFound = "course_not_found";
 }

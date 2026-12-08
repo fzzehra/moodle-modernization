@@ -9,14 +9,16 @@ namespace Moodle.Infrastructure.Fakes;
 /// tamamlama verisi. Sinem/Fatma Zehra gerçek ADV'yi (WBS-4) bağlayınca bu sınıf ve DI kaydı kaldırılır.
 /// Sözleşme: docs/ADV-Ortak-Sozlesmeler-v3.md §5.1 (Sinem).
 /// </summary>
-public sealed class FakePrerequisiteQuery(FakeAdvisingState? state = null) : IPrerequisiteQuery
+public sealed class FakePrerequisiteQuery(FakePrerequisiteState rules, FakeAdvisingState? state = null) : IPrerequisiteQuery
 {
-    private static readonly IReadOnlyList<PrerequisiteRuleInfo> Rules =
-    [
-        new PrerequisiteRuleInfo(1, CourseId: 2, RequiredCourseId: 1, PrerequisiteKind.Hard, null, Version: 1), // SENG201 <- SENG101
-        new PrerequisiteRuleInfo(2, CourseId: 3, RequiredCourseId: 2, PrerequisiteKind.Hard, null, Version: 1), // CENG301 <- SENG201
-        new PrerequisiteRuleInfo(3, CourseId: 3, RequiredCourseId: 1, PrerequisiteKind.Soft, null, Version: 1), // CENG301 <- SENG101 (önerilir)
-    ];
+    /// <summary>Kendi başlangıç verisiyle (SENG101 → SENG201 → CENG301 zinciri) bağımsız örnek.</summary>
+    public FakePrerequisiteQuery() : this(new FakePrerequisiteState()) { }
+
+    /// <summary>Kendi kural verisiyle, tamamlamaları paylaşılan sahte ADV durumundan okuyan örnek (tamamlama yönetimi sahtesi).</summary>
+    public FakePrerequisiteQuery(FakeAdvisingState state) : this(new FakePrerequisiteState(), state) { }
+
+    // Kurallar ön koşul yönetimi sahtesiyle paylaşılır (FakePrerequisiteState); başlangıç verisi aynı zincirdir.
+    private IReadOnlyList<PrerequisiteRuleInfo> Rules => rules.Snapshot();
 
     private readonly FakeAdvisingState _state = state ?? new();
 

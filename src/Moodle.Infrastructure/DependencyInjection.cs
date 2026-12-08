@@ -122,7 +122,8 @@ public static class DependencyInjection
         // demekti. Diğer Fake/gerçek çiftleriyle (ICurrentUser, IAccessPolicy, IFileService) aynı desene
         // getirildi: üretimde ADV'nin gerçek servisi bağlanana kadar PLAN açıkça başarısız olur.
         // ADV 1 (Sinem): üretimde gerçek ADV servisleri; geliştirme sahteleri açıkken sahte veri (sessiz düşüş yok).
-        services.AddScoped<IPrerequisiteQuery>(sp => useDevelopmentFakes(sp) ? new FakePrerequisiteQuery(sp.GetRequiredService<FakeAdvisingState>())
+        services.AddScoped<IPrerequisiteQuery>(sp => useDevelopmentFakes(sp)
+            ? new FakePrerequisiteQuery(sp.GetRequiredService<FakePrerequisiteState>(), sp.GetRequiredService<FakeAdvisingState>())
             : ActivatorUtilities.CreateInstance<Moodle.Infrastructure.Advising.AdvPrerequisiteQuery>(sp));
         services.AddScoped<ICapacityQuery>(sp => useDevelopmentFakes(sp) ? new FakeCapacityQuery()
             : ActivatorUtilities.CreateInstance<Moodle.Infrastructure.Advising.AdvCapacityQuery>(sp));
@@ -144,6 +145,12 @@ public static class DependencyInjection
             ? ActivatorUtilities.CreateInstance<FakeCompletionManagementService>(sp)
             : ActivatorUtilities.CreateInstance<Moodle.Infrastructure.Advising.AdvCompletionManagementService>(sp));
         services.AddSingleton<FakeAdvisingState>();
+        // ADV 1 ön koşul yönetimi (Sinem): grafik kilidi → K1 → yaşam döngüsü. Sahte, sahte ön koşul sorgusuyla aynı
+        // bellek içi kuralları paylaşır.
+        services.AddSingleton<FakePrerequisiteState>();
+        services.AddScoped<IPrerequisiteManagementService>(sp => useDevelopmentFakes(sp)
+            ? ActivatorUtilities.CreateInstance<FakePrerequisiteManagementService>(sp)
+            : ActivatorUtilities.CreateInstance<Moodle.Infrastructure.Advising.AdvPrerequisiteManagementService>(sp));
         // Gerçek CRS komutu; geliştirme sahteleri açıkken sahte ADV servisleriyle aynı bellek içi durumu paylaşan sahte.
         services.AddScoped<ICourseEnrolmentCommand>(sp => useDevelopmentFakes(sp)
             ? ActivatorUtilities.CreateInstance<FakeCourseEnrolmentCommand>(sp)

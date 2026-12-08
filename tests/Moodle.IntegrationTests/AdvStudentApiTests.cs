@@ -497,8 +497,10 @@ public sealed class AdvStudentApiTests(CrsApiFixture fixture) : IClassFixture<Cr
         Assert.Equal($"/api/v1/enrollment-requests/{id}", created.Headers.Location?.OriginalString);
         foreach (var other in responses.Where(r => r != created))
         {
-            // Diğerleri: aynı talebi tamamlanmış olarak döndürür (200), bekleyen talebi görür (409) ya da artık etkin Student
-            // olduğu için K4'e takılır (403). Hiçbiri yeni satır ya da ikinci kayıt oluşturmaz.
+            // Diğerleri: aynı talebi tamamlanmış olarak döndürür (200), bekleyen talebi görür (409 adv_request_pending),
+            // K4'ü ilk gönderimin commit'inden önce geçip servis okumasında öğrenciyi etkin Student bulur (409
+            // adv_already_enrolled; sıra Already_enrolled_after_k4_... testinde deterministik) ya da artık etkin Student olduğu
+            // için K4'e takılır (403). Hiçbiri yeni satır ya da ikinci kayıt oluşturmaz.
             switch (other.StatusCode)
             {
                 case HttpStatusCode.OK:
@@ -506,13 +508,62 @@ public sealed class AdvStudentApiTests(CrsApiFixture fixture) : IClassFixture<Cr
                     Assert.Equal(id, (await JsonAsync(other, HttpStatusCode.OK)).GetProperty("request").GetProperty("id").GetInt32());
                     break;
                 case HttpStatusCode.Conflict:
-                    await AssertErrorAsync(other, HttpStatusCode.Conflict, AdvErrorCodes.RequestPending);
+                    var code = (await JsonAsync(other, HttpStatusCode.Conflict)).GetProperty("error").GetProperty("code").GetString();
+                    Assert.Contains(code, new[] { AdvErrorCodes.RequestPending, AdvErrorCodes.AlreadyEnrolled });
+                    await AssertErrorAsync(other, HttpStatusCode.Conflict, code);
                     break;
                 default:
                     await AssertErrorAsync(other, HttpStatusCode.Forbidden, "forbidden");
                     break;
             }
         }
+        Assert.Equal((EnrolmentRequestStatus.AutoApproved, 2L), await StateAsync(id));
+        Assert.Equal(1, await RequestCountAsync(course));
+        Assert.Equal(1, await EnrolmentCountAsync(course));
+    }
+
+    /// <summary>
+    /// K4'ün kararından hemen sonra, servis çağrılmadan önce bir kez <paramref name="afterAllowed"/>'ı çalıştırır. Eşzamanlı
+    /// gönderim sırasını deterministik kurar: K4 eski durumu (etkin rol yok) görmüş, servis yeni durumu okur.
+    /// </summary>
+    private sealed class AfterK4Policy(IAccessPolicy inner, Func<Task> afterAllowed) : IAccessPolicy
+    {
+        private Func<Task>? _afterAllowed = afterAllowed;
+
+        public async Task<bool> HasCapabilityAsync(int userId, string capability, ContextRef context, CancellationToken ct = default)
+        {
+            var allowed = await inner.HasCapabilityAsync(userId, capability, context, ct);
+            if (allowed && capability == CapabilityRules.AdvRequestCreate && Interlocked.Exchange(ref _afterAllowed, null) is { } hook)
+                await hook();
+            return allowed;
+        }
+    }
+
+    [Fact]
+    public async Task Already_enrolled_after_k4_when_a_concurrent_submission_commits_in_between_is_409_and_writes_nothing()
+    {
+        var course = await CourseAsync();
+        var student = NextUser();
+        HttpResponseMessage? concurrent = null;
+        using var other = Factory(student);
+        using var otherClient = other.CreateClient();
+        var roles = new Dictionary<int, string[]> { [student] = [] };
+
+        // B, K4'ü öğrencinin etkin rolü yokken geçer; servis çağrılmadan önce A'nın gönderimi otomatik onayla tamamlanır.
+        using var factory = fixture.CreateFactory(userId: student).WithWebHostBuilder(builder => builder.ConfigureTestServices(services =>
+        {
+            services.RemoveAll<IAccessPolicy>();
+            services.AddScoped<IAccessPolicy>(sp => new AfterK4Policy(
+                new CrsRolePolicy(sp.GetRequiredService<IEnrolmentQuery>(), roles),
+                async () => concurrent = await otherClient.PostAsync(Submit(course), null)));
+        }));
+        using var client = factory.CreateClient();
+
+        var response = await client.PostAsync(Submit(course), null);
+
+        var id = (await JsonAsync(concurrent!, HttpStatusCode.Created)).GetProperty("request").GetProperty("id").GetInt32();
+        // Servis kontrol sırası: etkin Student ve bekleyen talep yok → 409 adv_already_enrolled (uygulama davranışı).
+        await AssertErrorAsync(response, HttpStatusCode.Conflict, AdvErrorCodes.AlreadyEnrolled);
         Assert.Equal((EnrolmentRequestStatus.AutoApproved, 2L), await StateAsync(id));
         Assert.Equal(1, await RequestCountAsync(course));
         Assert.Equal(1, await EnrolmentCountAsync(course));

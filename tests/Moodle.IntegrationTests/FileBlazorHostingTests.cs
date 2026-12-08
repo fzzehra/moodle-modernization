@@ -16,6 +16,7 @@ public sealed class FileBlazorHostingTests(FileHostingFactory factory) : IClassF
     [Theory]
     [InlineData("/courses/1/files", "Ders dosyaları", "Dosyalar y")]
     [InlineData("/admin/files", "Dosya ayarları", "Dosya ayarları y")]
+    [InlineData("/courses/1/files/trash", "Çöp kutusu", "Çöp kutusu y")]
     public async Task FILE_pages_use_the_existing_shell_and_prerender_loading(string path, string heading, string loading)
     {
         using var client = factory.CreateClient();
@@ -53,6 +54,11 @@ public sealed class FileBlazorHostingTests(FileHostingFactory factory) : IClassF
         Assert.Equal(HttpStatusCode.Unauthorized, list.Status);
         Assert.Equal("not_authenticated", list.Code);
         Assert.Contains("oturum açmanız gerekiyor", list.Message);
+
+        var trash = await Assert.ThrowsAsync<FileApiException>(() => client.TrashAsync(FileAreaRef.CourseFiles(1)));
+        Assert.Equal(HttpStatusCode.Unauthorized, trash.Status);
+        var restore = await Assert.ThrowsAsync<FileApiException>(() => client.RestoreAsync(1));
+        Assert.Equal(HttpStatusCode.Unauthorized, restore.Status);
 
         var settings = await Assert.ThrowsAsync<FileApiException>(() => client.SettingsAsync());
         Assert.Equal(HttpStatusCode.Unauthorized, settings.Status);

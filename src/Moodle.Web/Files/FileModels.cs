@@ -28,6 +28,16 @@ public sealed record FileDraftInfo(long DraftId, DateTimeOffset ExpiresAt);
 /// <summary><c>POST /file-drafts/{id}/files</c> yanıtı. <c>Name</c> sunucunun kaydettiği gerçek addır (FILE-FR-07).</summary>
 public sealed record FileUploadResult(long FileId, string Name, [property: System.Text.Json.Serialization.JsonPropertyName("sizeBytes")] long Size, string MimeType, string ContentHash);
 
+/// <summary>
+/// Çöpteki kayıt (<c>GET {alan}/trash</c>; WBS-4 §6). <c>SuggestedName</c> yalnızca aynı adda etkin dosya varken
+/// (<c>NameTaken</c>) doludur; geri yüklemede yeni ad olarak önerilir.
+/// </summary>
+public sealed record TrashedFileItem(
+    long FileId, string Name, string Path, long SizeBytes, string MimeType,
+    DateTimeOffset DeletedAt, DateTimeOffset PurgeAt, bool NameTaken, string? SuggestedName);
+
+public sealed record TrashListResponse(List<TrashedFileItem> Files);
+
 public sealed record FileQuota(long LimitBytes, long UsedBytes, bool Unlimited);
 
 /// <summary>Yönetici dosya ayarları (<c>/admin/file-settings</c>).</summary>

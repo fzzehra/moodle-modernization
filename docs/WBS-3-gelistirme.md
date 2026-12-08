@@ -184,6 +184,16 @@ Bu tablo ön tahmindir; COCOMO hesabı raporda herkes için aynı kurallarla top
 **Harcanan süre:** İnsan: ~0,3 saat (tahmin) · YZ ile çalışma: ~0,3 saat (tahmin; oturum kaydı alt sınırı ~0,1 saat)
 **Kanıt:** PR #50 (main'de, birleştirme `4d53353`)
 
+#### YZ kaydı (Seray, FILE çöp kutusu arayüzü)
+
+**Model ve sürüm:** Claude Opus 5.5 (Claude Code)
+**Kullanılan adım(lar):** Kod üretimi, test yazımı
+**Verilen bağlam:** WBS-4 §6 çöp uçları (PR #126), mevcut FILE Blazor sayfaları ve testleri
+**Yapılan iş:** `FileTrash` bileşeni ve `/courses/{id}/files/trash` sayfası (listeleme, geri alma, ad çakışmasında yeni ad), istemci ve JS izin listesi, 17 bUnit testi
+**Yapılan düzeltmeler:** Bir test erişilemeyen `internal` metodu çağırıyordu, istemci üzerinden yeniden yazıldı. İnsan düzeltmesi: yok.
+**Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ~0,3 saat (oturum süresi)
+**Kanıt:** `seray/file-cop-kutusu-arayuz` (commit bekliyor); ayrıntı [yz-kaydi-seray.md §13](yz-kaydi-seray.md)
+
 ### 2.2 Dosya kaydetme, indirme, silme ve kota (İrem)
 
 **Kapsam:** FILE-FR-02, 03, 04, 05, 09; FILE-BR-10, 11, 12, 13, 14; FILE-BUG-01 (WBS-1 §4.6, WBS-2 §3.6).

@@ -136,3 +136,23 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Yapılan düzeltmeler:** Bir sayım sorgusunda GROUP BY hatası düzeltildi. İnsan düzeltmesi: yok (inceleme bekliyor).
 **Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ~0,4 saat (oturum süresi, 07.12.2026 20:09–20:35 UTC)
 **Kanıt:** `ortam/testler/wbs4-auth-crs-gercek/` (commit bekliyor).
+
+## 13. FILE çöp kutusu ve geri alma arayüzü (Blazor)
+
+**Model ve sürüm:** Claude Opus 5.5 (Claude Code, bulut oturumu)
+**Kullanılan adım(lar):** Mevcut FILE sayfalarının (CourseFiles, AdminFileSettings, FileManager) ve çöp uçlarının (PR #126) incelenmesi, hedef dilde kod üretme, bUnit/JS test yazımı, test koşusu, belge güncelleme
+**Verilen bağlam:** WBS-4 §6, `FileTrashEndpoints`, `IFileTrashService`, `FilePageBase`/`FileNotice` deseni, `FileBlazorTests`, `file-api.js`
+**Yapılan iş:** `FileTrash` bileşeni (liste, silinme ve kalıcı silinme zamanı, "Geri al"; ad çakışmasında sunucunun önerdiği adla "Yeni adla geri al"), `/courses/{id}/files/trash` sayfası, ders dosyaları sayfasına bağlantı, `FileApiClient.TrashAsync/RestoreAsync` ve 409 `file_name_conflict`, 410 `restore_expired`, 400 `invalid_name` Türkçe mesajları; `file-api.js` izin listesine iki uç. `FileTrashBlazorTests` (17), hosting ve JS testleri genişletildi. API'ye dokunulmadı.
+**Yapılan düzeltmeler:** `FileApiClient.Friendly` `internal` olduğu için ilk test taslağı derlenmezdi; mesaj testi istemci üzerinden yazıldı. Diğer testler ilk koşuda geçti. İnsan düzeltmesi: yok (inceleme bekliyor).
+**Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ~0,3 saat (oturum süresi, 08.12.2026 19:08–19:25 UTC)
+**Kanıt:** `seray/file-cop-kutusu-arayuz` (commit bekliyor). Birim 790/790, `FileBlazorHostingTests` 5/5, JS 36/36.
+
+## 14. WBS-4 §4 regresyon paketi: JS ve Playwright testlerinin CI'a eklenmesi
+
+**Model ve sürüm:** Claude Opus 5.5 (Claude Code, bulut oturumu)
+**Kullanılan adım(lar):** Mevcut CI, Compose ve `tests/e2e` çalıştırıcısının incelenmesi, CI yapılandırması yazma, uçtan uca test senaryosu yazma
+**Verilen bağlam:** `.github/workflows/ci.yml`, `docker/docker-compose*.yml`, `tests/e2e/README.md`, `run-isolated.sh`, `asg-file.spec.mjs`, WBS-4 §4
+**Yapılan iş:** `ci.yml`'a `js-tests` ve `e2e` işleri eklendi (izole Compose kurulumu, sağlık bekleme, gerçek Identity fixture'ı, Playwright, rapor artifact'ı, her durumda ortamı kaldırma). `asg-file.spec.mjs`'e çöp kutusu senaryosu eklendi (öğretmen siler, öğrenci geri alamaz `404`, öğretmen çöp sayfasından geri alır, dosya listede yeniden görünür).
+**Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: yok (inceleme bekliyor).
+**Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ~0,2 saat (oturum süresi, 08.12.2026 19:25–19:40 UTC, tahmin)
+**Kanıt:** `seray/file-cop-kutusu-arayuz` (commit bekliyor). JS 63/63 yerelde geçti. `e2e` işi yerelde koşulamadı (bulutta ClamAV imza sunucusu 403); ilk sonucu PR'ın CI koşusu verecek.

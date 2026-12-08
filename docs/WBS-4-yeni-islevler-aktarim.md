@@ -439,7 +439,7 @@ Migration/tablo yok (PLAN'ın kendi kalıcı durumu yok). PR'lar bu dalda: `irem
 
 Aktarım aracının iskeleti ve `IMigrationStep` arayüzü; kullanıcılar, roller, kategoriler, dersler, kayıtlar (id'ler korunur, en yetkili rol, `EnrolledBy`/`EnrolledAt`); tekrar çalıştırılabilirlik, sayı karşılaştırma raporu ve kaybolan bilgi raporu. Regresyon paketi: Playwright ve JS testlerinin CI'a eklenmesi.
 
-**Durum (06.12.2026, main `565aa5a`).** Aktarım aracı (PR #121) ve AUTH/CRS adımları (PR #122) main'de. Sayı ve kaybolan bilgi raporunu araç her koşuda üretir. **07.12.2026'da gerçek Moodle 5.3.1 kurulumunda (ekip örnek verisi) deneme, ilk ve tekrar koşusu yapıldı**; sayılar Moodle'da ve hedefte bağımsız sorgularla karşılaştırıldı, fark yok (§4.4). `EnrolledBy ← modifierid` eşlemesi ilk sürümde eksikti, PR #127 ile eklendi (§4.6). Regresyon paketi (Playwright ve JS testlerinin CI'a eklenmesi) başlanmadı.
+**Durum (06.12.2026, main `565aa5a`).** Aktarım aracı (PR #121) ve AUTH/CRS adımları (PR #122) main'de. Sayı ve kaybolan bilgi raporunu araç her koşuda üretir. **07.12.2026'da gerçek Moodle 5.3.1 kurulumunda (ekip örnek verisi) deneme, ilk ve tekrar koşusu yapıldı**; sayılar Moodle'da ve hedefte bağımsız sorgularla karşılaştırıldı, fark yok (§4.4). `EnrolledBy ← modifierid` eşlemesi ilk sürümde eksikti, PR #127 ile eklendi (§4.6). Regresyon paketi (Playwright ve JS testlerinin CI'a eklenmesi) 08.12.2026'da yazıldı, CI'daki ilk koşusu bekleniyor (§4.1).
 
 ### 4.1 Kapsam ve gereksinimler
 
@@ -457,7 +457,7 @@ Aktarımın WBS-1'de ayrı gereksinim kimliği yoktur. Dayanak: [WBS-2](WBS-2-ta
 | Tekrar çalıştırılabilirlik (ikinci koşuda ekleme/güncelleme yok, parola ezilmez) | Yapıldı; test verisiyle ve gerçek Moodle'da (tekrar koşusu 0 ekleme/0 güncelleme) | §4.4 |
 | Sayı karşılaştırma raporu | Yapıldı: araç raporu + Moodle ve hedefte bağımsız sayım ve alan karşılaştırması, gerçek Moodle (örnek veri) üzerinde; bağımsız sorgular araca gömülü değil, ayrı SQL dosyası | §4.4 |
 | Kaybolan bilgi raporu | Yapıldı: araç raporu gerçek Moodle'da üretildi; maddelerin etkilediği satırlar Moodle'da sayıldı | §4.6 |
-| Regresyon paketi (Playwright, JS → CI) | Başlanmadı: `.github/workflows/ci.yml` yalnız .NET koşuyor | — |
+| Regresyon paketi (Playwright, JS → CI) | Yapıldı, CI'da ilk koşu bekliyor (08.12.2026): `ci.yml`'a `js-tests` (`node --test tests/web/*.test.mjs`, yerelde 63/63) ve `e2e` (izole Compose: PostgreSQL 17 + ClamAV + örnek veri, `tests/e2e/run-isolated.sh`, Playwright raporu artifact) işleri eklendi; yeni çöp kutusu senaryosu eklendi. Bulutta ClamAV imza sunucusu engelli olduğu için e2e yerelde koşulamadı | `seray/file-cop-kutusu-arayuz` |
 
 ### 4.2 Tasarım
 
@@ -736,6 +736,7 @@ Silinen dosya (FILE-FR-05) `DeletedAt` ile çöpe taşınır; bu bölüm çöpte
 | Application | `Files/IFileTrashService.cs` (arayüz, `TrashedFile`), `Files/FileTrashRules.cs` (saf kurallar: taslak çöpü yok, süre, ad, hata kodları) |
 | Infrastructure | `Files/FileTrashService.cs`, `DependencyInjection.cs` (kayıt) |
 | Api | `Files/FileTrashEndpoints.cs`, `Program.cs` (`MapFileTrashEndpoints`) |
+| Web (08.12.2026) | `Files/FileTrash.razor` (çöp listesi, geri al, ad çakışmasında yeni ad), `Pages/CourseFileTrash.razor` (`/courses/{id}/files/trash`), `Pages/CourseFiles.razor` (çöp kutusu bağlantısı), `Files/FileApiClient.cs` (`TrashAsync`, `RestoreAsync`, 409/410/400 Türkçe mesajları), `wwwroot/file-api.js` (iki uç izin listesine eklendi) |
 
 Veritabanı değişikliği yok (mevcut `DeletedAt`, `OrphanedAt` ve `DeletedAt IS NULL` süzgeçli benzersiz dizin yeterli).
 
@@ -745,16 +746,22 @@ Veritabanı değişikliği yok (mevcut `DeletedAt`, `OrphanedAt` ve `DeletedAt I
 | --- | --- | --- |
 | `FileTrashRulesTests` | Birim (13) | R4, R5 sınırı, R9, hata kodları |
 | `FileTrashEndpointTests` | Entegrasyon, PostgreSQL (7) | R1–R3, R5–R8, R9; eşzamanlı iki geri yüklemeden yalnız biri `200` |
+| `FileTrashBlazorTests` | bUnit (17) | Liste ve süreler, boş çöp, eski adla geri alma, önerilen adla yeni adla geri alma, 409/410/422, yetkisiz 404 (düğmeler gizlenir), başkası geri aldıysa 404, yükleme hataları, sayfa ve bağlantı, hata mesajları |
+| `FileBlazorHostingTests` | Entegrasyon (gerçek host) | `/courses/1/files/trash` mevcut kabukla açılır; anonim çöp listesi ve geri alma `401` |
+| `tests/web/file-api.test.mjs` | JS | Çöp listesi (`GET`) ve geri alma (`POST`) izinli; başka yöntemler reddedilir |
 
 Koşu (06.12.2026, `565aa5a` tabanı + bu değişiklik, bulut): birim 657/657; entegrasyon FILE + hata gövdesi + duman filtresi 130 başarılı, 1 atlanan (ClamAV, `CLAMAV_TEST_HOST` yok). Tam entegrasyon paketi bu oturumda koşulmadı.
 
+Arayüz koşusu (08.12.2026, `e5270aa` tabanı + arayüz değişikliği, bulut): birim 790/790, `FileBlazorHostingTests` 5/5, JS `file-api.test.mjs` 36/36. Playwright senaryosu yazılmadı.
+
 ### 6.5 YZ kaydı
 
-Model ve sürüm: Claude Opus 5.5 (Claude Code, bulut oturumu). Kullanılan adımlar: mevcut FILE kodu ve WBS-2 §3.6.4 tasarımının incelenmesi, kod üretimi, test yazımı ve koşusu, belge güncelleme. Düzeltmeler: ilk taslakta süresi dolmuş kayıt `404` dönüyordu; WBS-2'deki `410 restore_expired` ile uyumlu hale getirildi. Testler ilk koşuda geçti. İnsan incelemesi: henüz yapılmadı. Ayrıntı: [yz-kaydi-seray.md §8](yz-kaydi-seray.md).
+Model ve sürüm: Claude Opus 5.5 (Claude Code, bulut oturumu). Kullanılan adımlar: mevcut FILE kodu ve WBS-2 §3.6.4 tasarımının incelenmesi, kod üretimi, test yazımı ve koşusu, belge güncelleme. Düzeltmeler: ilk taslakta süresi dolmuş kayıt `404` dönüyordu; WBS-2'deki `410 restore_expired` ile uyumlu hale getirildi. Testler ilk koşuda geçti. İnsan incelemesi: henüz yapılmadı. Ayrıntı: [yz-kaydi-seray.md §8](yz-kaydi-seray.md). Arayüz (08.12.2026): [yz-kaydi-seray.md §13](yz-kaydi-seray.md).
 
 ### 6.6 Sınırlılıklar
 
-- Arayüz sayfası (çöp kutusu / geri al düğmesi) yok; yalnızca API.
+- Arayüz yalnızca ders dosyaları için var (`/courses/{id}/files/trash`); ödev ve kullanıcı alanlarının çöp sayfası yok (`FileTrash` bileşeni alan parametresiyle yeniden kullanılabilir). Playwright uçtan uca senaryosu yok.
+- `DELETE /files/{id}` gibi `POST /files/{id}/restore` de `CookieWriteProtection` (antiforgery) süzgecinde değil; yalnızca taslak uçları süzgeçli. Ekip kararı gerekir (tahmin: SameSite çerez riski azaltır).
 - Ders dosyaları (`component=course`) için ayrı entegrasyon testi yazılmadı; yetki aynı `CourseFilePolicy.CanWriteAsync` üzerinden gider. Ders silinince kayıtlar `FileCourseDeletedExtension` ile kaldırıldığından geri yüklenemez.
 - Klasör kaydı (`"."`) geri yüklenir ama klasörün içindekiler tek tek geri yüklenmelidir; toplu geri yükleme yok.
 - Geliştirme sahteleri açıkken (`FakeFileService`) çöp uçları yine gerçek veritabanını okur; sahte serviste çöp kavramı yok.

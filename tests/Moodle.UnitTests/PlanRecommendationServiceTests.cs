@@ -170,13 +170,64 @@ public class PlanRecommendationServiceTests
         Assert.Contains(blocked.Reasons, r => r.Contains("#2"));
     }
 
-    /// <summary>FakeCourseCatalogQuery'nin aynısı, tek bir ders dışında — o ders gizlenir (Visible=false).</summary>
-    private sealed class HiddenCourseCatalog(int hiddenCourseId) : ICourseCatalogQuery
+    // Varlık sızdırılmaz: birden fazla gizli gerekli ders olsa bile TEK bir ortak satır eklenir — aksi
+    // halde "erişiminiz olmayan..." satır sayısı gizli ön koşul adedini dolaylı sızdırırdı (Sinem'in ADV
+    // tarafındaki toplam sayıyı ayrıca bildirmeme kararıyla aynı ilke).
+    [Fact]
+    public async Task Multiple_hidden_required_courses_collapse_into_a_single_masked_reason()
     {
+        var service = new PlanRecommendationService(
+            new HiddenCourseCatalog(hiddenCourseIds: [2, 3]), new TwoHardPrerequisites(target: 1, required: [2, 3]),
+            new FakeCapacityQuery(), new StubAccessPolicy());
+
+        var plan = await service.BuildPlanAsync(studentId: 999, callerId: 999);
+
+        var blocked = Assert.Single(plan.Blocked, c => c.CourseId == 1);
+        Assert.Single(blocked.Reasons, r => r.Contains("erişiminiz olmayan")); // 2 gizli kural, 1 satır
+    }
+
+    /// <summary>FakeCourseCatalogQuery'nin aynısı, verilen dersler dışında — bunlar gizlenir (Visible=false).</summary>
+    private sealed class HiddenCourseCatalog(params int[] hiddenCourseIds) : ICourseCatalogQuery
+    {
+        private readonly HashSet<int> _hidden = hiddenCourseIds.ToHashSet();
+
+        public HiddenCourseCatalog(int hiddenCourseId) : this([hiddenCourseId]) { }
+
         public async Task<IReadOnlyList<CourseInfo>> ListAllAsync(CancellationToken ct = default) =>
             (await new FakeCourseCatalogQuery().ListAllAsync(ct))
-                .Select(c => c.Id == hiddenCourseId ? c with { Visible = false } : c)
+                .Select(c => _hidden.Contains(c.Id) ? c with { Visible = false } : c)
                 .ToList();
+    }
+
+    /// <summary>Tek bir hedef ders için sabit, birden çok zorunlu ön şart kuralı (gerçek fixture'da yok,
+    /// yalnızca çoklu-gizli-kural senaryosunu izole test etmek için).</summary>
+    private sealed class TwoHardPrerequisites(int target, IReadOnlyList<int> required) : IPrerequisiteQuery
+    {
+        public Task<IReadOnlyList<PrerequisiteRuleInfo>> ListRulesAsync(int courseId, CancellationToken ct = default) =>
+            Task.FromResult<IReadOnlyList<PrerequisiteRuleInfo>>(courseId == target
+                ? required.Select((id, i) => new PrerequisiteRuleInfo(i + 1, target, id, PrerequisiteKind.Hard, null, 1)).ToList()
+                : []);
+
+        public Task<IReadOnlyList<PrerequisiteRuleInfo>> ListRulesAsync(IReadOnlyCollection<int> courseIds, CancellationToken ct = default) =>
+            Task.FromResult<IReadOnlyList<PrerequisiteRuleInfo>>([]);
+
+        public Task<IReadOnlyList<CompletedCourseInfo>> ListCompletedCoursesAsync(int studentUserId, CancellationToken ct = default) =>
+            Task.FromResult<IReadOnlyList<CompletedCourseInfo>>([]);
+
+        public async Task<PrerequisiteEvaluation> EvaluateAsync(int studentUserId, int courseId, CancellationToken ct = default)
+        {
+            var rules = await ListRulesAsync(courseId, ct);
+            return new PrerequisiteEvaluation(studentUserId, courseId, PrerequisiteEvaluationStatus.Evaluated, rules, []);
+        }
+
+        public async Task<IReadOnlyList<PrerequisiteEvaluation>> EvaluateAsync(
+            int studentUserId, IReadOnlyCollection<int> courseIds, CancellationToken ct = default)
+        {
+            var results = new List<PrerequisiteEvaluation>();
+            foreach (var courseId in courseIds.Distinct())
+                results.Add(await EvaluateAsync(studentUserId, courseId, ct));
+            return results;
+        }
     }
 
     /// <summary>Yalnızca listelenen ders kimlikleri için <c>course.viewhidden</c> döner; çağıran kimliğinden

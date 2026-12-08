@@ -32,9 +32,9 @@ async function request(url, init, timeoutMs) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), timeoutMs);
     try {
-        // Draft writes share cookie-based antiforgery protection.
-        const draftRoot = new URL("api/v1/file-drafts", document.baseURI);
-        if (init.method !== "GET" && (url.pathname === draftRoot.pathname || url.pathname.startsWith(draftRoot.pathname + "/"))) {
+        // All FILE writes (commit, delete, restore, admin settings/maintenance, drafts) share
+        // cookie-based antiforgery protection — same pattern as adv-api.js.
+        if (init.method !== "GET") {
             const csrf = await fetch(new URL("api/v1/antiforgery", document.baseURI), {
                 credentials: "same-origin", redirect: "error", cache: "no-store", signal: controller.signal
             });

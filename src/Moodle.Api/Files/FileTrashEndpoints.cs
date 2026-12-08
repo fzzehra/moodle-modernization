@@ -17,7 +17,7 @@ public static class FileTrashEndpoints
 {
     public static IEndpointRouteBuilder MapFileTrashEndpoints(this IEndpointRouteBuilder endpoints)
     {
-        var api = endpoints.MapGroup("/api/v1").WithTags("FILE");
+        var api = endpoints.MapGroup("/api/v1").WithTags("FILE").AddEndpointFilter<CookieWriteProtection>();
 
         api.MapGet("/file-areas/{contextId:int}/{component}/{area}/{itemId:long}/trash",
             async (int contextId, string component, string area, long itemId,

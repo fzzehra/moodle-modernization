@@ -49,7 +49,7 @@ public static class FileAdminEndpoints
 
     public static IEndpointRouteBuilder MapFileAdminEndpoints(this IEndpointRouteBuilder endpoints)
     {
-        var admin = endpoints.MapGroup("/api/v1/admin").WithTags("FILE");
+        var admin = endpoints.MapGroup("/api/v1/admin").WithTags("FILE").AddEndpointFilter<CookieWriteProtection>();
 
         admin.MapGet("/file-settings", async (FileAdminAuthorization auth, IFileSettingsService settings, CancellationToken ct) =>
         {

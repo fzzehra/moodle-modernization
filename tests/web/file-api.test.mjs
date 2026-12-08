@@ -28,9 +28,13 @@ test("FILE reads use the same-origin browser session and keep auth_not_ready unc
 
 test("settings save sends the supplied JSON with PUT and never synthesizes credentials", async () => {
     globalThis.fetch = async (url, options) => {
+        if (url.pathname === "/app/api/v1/antiforgery") {
+            return { status: 200, text: async () => '{"token":"csrf-test"}' };
+        }
         assert.equal(url.pathname, "/app/api/v1/admin/file-settings");
         assert.equal(options.method, "PUT");
         assert.equal(options.headers["Content-Type"], "application/json");
+        assert.equal(options.headers["X-CSRF-TOKEN"], "csrf-test");
         assert.equal(options.headers.Authorization, undefined);
         assert.equal(options.headers.Cookie, undefined);
         assert.equal(options.body, '{"maxFileBytes":1,"userQuotaBytes":0,"draftTtlHours":1,"trashRetentionHours":0}');

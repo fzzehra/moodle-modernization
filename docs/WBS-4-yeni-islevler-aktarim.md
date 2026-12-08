@@ -43,7 +43,7 @@ ADV veri modeli, beş ortak arayüz ve sahte gerçeklemeleri; ADV-FR-01, 02, 03,
 | Kimlik | Sınıf | Öncelik | Bu bölümdeki durum |
 | --- | --- | --- | --- |
 | ADV-BR-01 | K | M | **Kısmen.** CRS tarafı yapıldı: kayıt satırında kaydı yapan ve kayıt zamanı tutuluyor. Otomatik onayda talep, karar zamanıyla `AutoApproved` olarak kaydedilir (§1.9). Danışman kararının bilgisi (karar veren, gerekçe) ADV 2'dedir. ADV-BR-01 karşılanmış sayılmaz. |
-| ADV-FR-01 | Y | — | **Kısmen.** Ön şart yönetim servisi, geliştirme sahtesi ve API uçları hazır (§1.14); sözleşme ekipçe onaylandı (K9, K9b, 08.12.2026). Sayfa yok. |
+| ADV-FR-01 | Y | — | **Kısmen.** Ön şart yönetim servisi, geliştirme sahtesi ve API uçları hazır (§1.14); sözleşme ekipçe onaylandı (K9, K9b, 08.12.2026). Yönetim sayfası geliştirildi (§1.16); kabul bekliyor. |
 | ADV-FR-02, 03, 06 | Y/K | — | **Kısmen.** Servisler ve PostgreSQL testleri hazır (§1.8, §1.9). API ve sayfa yok. |
 | ADV-BR-02 | K | — | **Kısmen.** CRS kaydı benzersiz. Aynı derste ikinci bekleyen talep `409 adv_request_pending` ile reddediliyor, eşzamanlı gönderimde de (§1.9). |
 | ADV-BR-03 | K | — | **Kısmen.** Kontenjan kontrolü K1 kilidi altında (§1.8, §1.9). Kontenjan yönetimi servisi ve API'si var (§1.11). Sayfa yok. |
@@ -468,6 +468,41 @@ Ek koşular:
   - PostgreSQL eşzamanlılık ve silme yarışı testleri;
   - belge güncelleme.
 - İnsan kararları: Sinem, `PUT`/`DELETE` için geçici yolları ve yeni `adv_prerequisite_*` kodlarını onayladı; ekip bunları K9 ile onayladı ve gerekli ders görünürlük kontrolünü ekledi; K9b listeleme süzmesini ve `PUT` davranışını netleştirdi (İrem, 08.12.2026). `404 course_not_found` durumunu Sinem onayladı. Döngü engelleme görev tanımıyla istendi.
+- İnsan incelemesi: henüz yapılmadı.
+- Harcanan süre: ölçülmedi.
+
+### 1.16 Ön şart yönetimi arayüzü (08.12.2026; geliştirme; kabul bekliyor)
+
+**Kapsam:** §1.14'teki ön şart API'si için Blazor yönetim sayfası. API sözleşmesi, K9/K9b davranışları, CSRF ve arka uç yetkisi değişmedi. #165 yönetim arayüzü mimarisi izlendi (`AdvManagementPage`, `AdvApiClient`, `adv-api.js` rota listesi, `AdvManagementLinks`).
+
+**Uygulama:**
+- `src/Moodle.Web/Pages/CoursePrerequisites.razor` (`/courses/{courseId}/manage-prerequisites`): listeleme, ekleme, düzenleme ve silme. Alanlar: tür (Hard/Soft), gerekli ders ID'si, not (en çok 1000 karakter). Gerekli ders adları CRS ders ayrıntısından okunur; okunamazsa "Ders #id" gösterilir.
+- `src/Moodle.Web/Adv/AdvApiClient.Prerequisites.cs`: mevcut `GET`/`POST`/`PUT`/`DELETE …/prerequisites` uçları için istemci ve hata iletileri (`AdvPrerequisiteMessages`).
+- `adv-api.js`: yalnız bu dört uç izin listesine eklendi; yazma istekleri antiforgery belirteci taşır, `DELETE` yalnız `?version=<sayı>` ile kabul edilir.
+- Ders ayrıntısındaki `AdvManagementLinks`: "Ön koşulları yönet" bağlantısı eklendi; diğer yönetim bağlantıları değişmedi.
+- `src/Moodle.Web/Auth/AuthApiClient.cs`: mevcut `GET /api/v1/auth/permissions` ucu için `PermissionsAsync` ve `HasCapabilityAsync` eklendi (yalnız istemci; uç ve `auth-api.js` değişmedi).
+
+**Kararlar ve davranış:**
+- Erişim: ön şart `GET` ucu yalnız `course.view` ister; yönetim yetkisini kanıtlamaz. Bağlantı ve sayfa, mevcut AUTH ucu `GET /api/v1/auth/permissions?courseId={id}&capabilities=adv.prerequisite.manage` ile `adv.prerequisite.manage` yetkisini ders bağlamında doğrudan sorgular (AUTH-FR-02, 03, 07; WBS-2 §3.3.2). `adv.capacity.manage` ve danışmanlık ayarları ucu kullanılmaz. Yanıt başka derse aitse, yetkiyi tam adıyla içermiyorsa ya da sorgu başarısızsa (oturum, bağlantı, geçersiz yanıt) bağlantı gösterilmez, sayfa listeyi hiç istemez ve yönetim denetimlerini göstermez. Yazma yetkisini her durumda arka uç denetler (değişmedi).
+- Sürüm: düzenleme ve silme satırdaki `Version` değerini gönderir. `409 version_conflict` durumunda girilen değerler korunur, Kaydet "Güncel listeyi yükle" yapılana dek kapalı kalır; yeniden yüklemede sunucudaki sürüm alınır. Düzenlenen kural artık yoksa form kapanır.
+- Hata eşlemesi: `adv_prerequisite_cycle`, `adv_prerequisite_duplicate`, `adv_prerequisite_self`, `course_not_found` (bulunamayan ve görünmeyen ders için aynı ileti; K9), `version_conflict` ve `403` için Türkçe iletiler; sunucu ayrıntısı kullanıcıya yansıtılmaz.
+- Silme, satır içi onay panelinden ("Silmeyi onayla"/"Vazgeç") sonra gönderilir.
+
+**Testler (08.12.2026, `2eb5ea1` tabanı ve commit edilmemiş değişiklikler):**
+- Build 0 hata; 4 uyarı main'de önceden var ve bu değişikliğin dışındaki test dosyalarında (`AdvDecisionPostgresTests.cs` CS4014 ve xUnit1031, `CrsCourseEnrolmentCommandPostgresTests.cs` EF1002, `LocalDiskFileStoreTests.cs` xUnit2031).
+- bUnit `AdvPrerequisiteUiTests` 23/23: iki yetkinin bağımsızlığı (danışmanlık ayarı yetkisi var, ön şart yetkisi yok → sayfa kapalı ve liste istenmez; ön şart yetkisi var, danışmanlık ayarı yetkisi yok → sayfa açık ve ayarlar ucu hiç çağrılmaz), başarısız ya da belirsiz yetki sorgusu (401, 500, geçersiz JSON, başka ders, büyük/küçük harf farkı, eksik liste), ad/ID gösterimi, ekleme gövdesi, biçim doğrulaması, döngü/tekrar/kendine ön şart/`course_not_found`/doğrulama hataları, sürüm çakışması ve yeniden kaydetme, kaldırılmış kural, silme onayı ve sürümü, silme çakışması, sunucu ayrıntısının gösterilmemesi.
+- `AdvManagementUiTests` 9/9: bağlantı testi beş senaryoyla üç denetimin bağımsızlığını sınar (ör. ayarlar var/ön şart yok, ayarlar yok/ön şart var, yetki sorgusu başarısız).
+- Hedefli ADV/CRS/AUTH web birim testleri 87/87; tam birim paketi 842/842.
+- JS `tests/web/*.test.mjs` 70/70; `adv-prerequisite-api.test.mjs` CSRF, `?version=` zorunluluğu, reddedilen rotalar ve yetki sorgusunun aynı kökenli `GET` olarak gitmesini sınar.
+
+**Açık noktalar:**
+- Öğrenci yanıtlarında gizli ön şart bilgisinin maskelenmesi bu bölümün kapsamı dışındadır; #171 ile main'e alındı (§1.13, "Ön koşul görünürlüğü"). Yönetim listesi zaten K9b ile süzülür.
+- T-ADV-01 işlevsel kabulü yapılmadı.
+
+**YZ kaydı:**
+- Model ve sürüm: Claude Code (Claude Opus 5.5).
+- Kullanılan adımlar: #165 yönetim arayüzü mimarisinin ve §1.14 API'sinin incelenmesi, hedef dilde kod üretme, bUnit ve JS testleri, belge güncelleme.
+- İnsan kararları: Sinem görev tanımında alanları, sürüm/çakışma işlemeyi, silme onayını ve API sözleşmesinin değişmemesini belirledi. Sinem dolaylı `adv.capacity.manage` denetimini reddetti; YZ'nin önerdiği mevcut AUTH permissions ucuyla doğrudan `adv.prerequisite.manage` sorgusunu onayladı (08.12.2026).
 - İnsan incelemesi: henüz yapılmadı.
 - Harcanan süre: ölçülmedi.
 

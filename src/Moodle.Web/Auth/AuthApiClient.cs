@@ -13,6 +13,7 @@ public sealed class AuthApiException(HttpStatusCode status, string code, string 
 
 public sealed record AuthLoginResult(bool Authenticated, bool RequiresPasswordChange);
 public sealed record AuthSession(bool Authenticated, string? Username);
+public sealed record AuthPermissions(int CourseId, IReadOnlyList<string>? Permissions);
 
 public sealed class AuthApiClient(HttpClient http) : IDisposable
 {
@@ -24,6 +25,18 @@ public sealed class AuthApiClient(HttpClient http) : IDisposable
 
     public Task<AuthSession> SessionAsync(CancellationToken ct = default) =>
         WriteAsync<AuthSession>(HttpMethod.Get, "session", null, ct);
+
+    /// <summary>Çağıranın ders bağlamındaki yetkileri: mevcut <c>GET /api/v1/auth/permissions</c> (AUTH-FR-02, 03, 07).</summary>
+    public Task<AuthPermissions> PermissionsAsync(int courseId, IReadOnlyCollection<string> capabilities, CancellationToken ct = default) =>
+        WriteAsync<AuthPermissions>(HttpMethod.Get,
+            $"permissions?courseId={courseId}&capabilities={Uri.EscapeDataString(string.Join(',', capabilities))}", null, ct);
+
+    /// <summary>Yanıt istenen derse aitse ve yetkiyi açıkça içeriyorsa true; aksi her durumda false.</summary>
+    public async Task<bool> HasCapabilityAsync(int courseId, string capability, CancellationToken ct = default)
+    {
+        var result = await PermissionsAsync(courseId, [capability], ct);
+        return result.CourseId == courseId && result.Permissions is { } granted && granted.Contains(capability, StringComparer.Ordinal);
+    }
 
     public Task ChangePasswordAsync(string currentPassword, string newPassword, CancellationToken ct = default) =>
         SendAsync(HttpMethod.Post, "change-password", new { currentPassword, newPassword }, ct);

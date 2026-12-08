@@ -43,6 +43,7 @@ internal static class CrsWebTestSupport
         var context = new BunitContext();
         var advHandler = new GrdWebHandler((_, _) => Task.FromResult(new HttpResponseMessage(HttpStatusCode.Forbidden)));
         context.Services.AddSingleton(new Moodle.Web.Adv.AdvApiClient(new HttpClient(advHandler) { BaseAddress = new("http://localhost/") }));
+        context.Services.AddSingleton(new Moodle.Web.Auth.AuthApiClient(new HttpClient(advHandler) { BaseAddress = new("http://localhost/") }));
         context.Services.AddSingleton(new CrsApiClient(new HttpClient(handler) { BaseAddress = new("http://localhost/") }));
         return context;
     }

@@ -65,12 +65,10 @@ public sealed class PlanRecommendationService(
             var evaluation = await prerequisites.EvaluateAsync(studentId, course.Id, ct);
             if (!evaluation.HardSatisfied)
             {
-                var reasons = new List<string>();
-                foreach (var r in evaluation.UnmetHard)
-                    reasons.Add(await DescribeUnmetAsync(
-                        "Zorunlu ön şart sağlanmadı: ders #{0} tamamlanmamış.",
-                        "Zorunlu ön şart sağlanmadı: erişiminiz olmayan bir ders tamamlanmamış.",
-                        r, coursesById, callerId, ct));
+                var reasons = await DescribeUnmetGroupAsync(
+                    "Zorunlu ön şart sağlanmadı: ders #{0} tamamlanmamış.",
+                    "Zorunlu ön şart sağlanmadı: erişiminiz olmayan bir ders tamamlanmamış.",
+                    evaluation.UnmetHard, coursesById, callerId, ct);
                 blocked.Add(new PlannedCourse(course.Id, course.ShortName, course.FullName, PlanStatus.Blocked, reasons));
                 continue;
             }
@@ -85,12 +83,10 @@ public sealed class PlanRecommendationService(
 
             if (evaluation.UnmetSoft.Count > 0)
             {
-                var reasons = new List<string>();
-                foreach (var r in evaluation.UnmetSoft)
-                    reasons.Add(await DescribeUnmetAsync(
-                        "Önerilir: ders #{0} önce tamamlanmış olmalı.",
-                        "Önerilir: erişiminiz olmayan bir ders önce tamamlanmış olmalı.",
-                        r, coursesById, callerId, ct));
+                var reasons = await DescribeUnmetGroupAsync(
+                    "Önerilir: ders #{0} önce tamamlanmış olmalı.",
+                    "Önerilir: erişiminiz olmayan bir ders önce tamamlanmış olmalı.",
+                    evaluation.UnmetSoft, coursesById, callerId, ct);
                 softWarnings.Add(new PlannedCourse(course.Id, course.ShortName, course.FullName, PlanStatus.SoftWarning, reasons));
                 continue;
             }
@@ -108,15 +104,26 @@ public sealed class PlanRecommendationService(
     private async Task<bool> IsVisibleToCallerAsync(CourseInfo course, int callerId, CancellationToken ct) =>
         course.Visible || await policy.HasCapabilityAsync(callerId, "course.viewhidden", ContextRef.ForCourse(course.Id), ct);
 
-    /// <summary>Gerekli ders çağırana görünürse kimliğiyle, görünmezse (gizli ve çağıranın erişimi yok)
-    /// kimlik vermeden anılır — zorunlu/yumuşak kısıt etkisi korunur, yalnızca erişilemeyen dersin kimliği
-    /// sızdırılmaz (K9b, docs/ADV-Ortak-Sozlesmeler-v3.md: ADV'nin öğrenci tarafındaki aynı sızıntının
-    /// maskeleme çözümüyle aynı ilke, ortak görünürlük projeksiyonu).</summary>
-    private async Task<string> DescribeUnmetAsync(string visibleTemplate, string maskedMessage, PrerequisiteRuleInfo rule,
-        IReadOnlyDictionary<int, CourseInfo> coursesById, int callerId, CancellationToken ct) =>
-        coursesById.TryGetValue(rule.RequiredCourseId, out var required) && await IsVisibleToCallerAsync(required, callerId, ct)
-            ? string.Format(visibleTemplate, rule.RequiredCourseId)
-            : maskedMessage;
+    /// <summary>Görünür gerekli dersler kimlikleriyle, birer gerekçe satırı olarak anılır. Görünmeyenler
+    /// (gizli ve çağıranın erişimi yok) **tek bir** ortak satırda toplanır — kaç tane olursa olsun, çünkü
+    /// her biri için ayrı bir satır eklemek sayısını (gizli kural adedini) dolaylı olarak sızdırırdı; Sinem'in
+    /// ADV'deki aynı ilkesiyle aynı (toplam sayı ayrıca bildirilmez, yalnız "var/yok" göstergesi). Zorunlu/
+    /// yumuşak kısıt etkisi korunur, yalnızca erişilemeyen dersin kimliği ve adedi sızdırılmaz.</summary>
+    private async Task<List<string>> DescribeUnmetGroupAsync(string visibleTemplate, string maskedMessage,
+        IReadOnlyList<PrerequisiteRuleInfo> rules, IReadOnlyDictionary<int, CourseInfo> coursesById, int callerId, CancellationToken ct)
+    {
+        var reasons = new List<string>();
+        var hasHidden = false;
+        foreach (var rule in rules)
+        {
+            if (coursesById.TryGetValue(rule.RequiredCourseId, out var required) && await IsVisibleToCallerAsync(required, callerId, ct))
+                reasons.Add(string.Format(visibleTemplate, rule.RequiredCourseId));
+            else
+                hasHidden = true;
+        }
+        if (hasHidden) reasons.Add(maskedMessage);
+        return reasons;
+    }
 
     /// <summary>
     /// ADV-FR-07: bir öğrenci <paramref name="rejectedCourseId"/>'e kaydı reddedildiğinde (zorunlu ön şart

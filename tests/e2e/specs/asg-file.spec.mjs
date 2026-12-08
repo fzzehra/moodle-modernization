@@ -172,6 +172,47 @@ test('Ortak FILE yöneticisi: öğretmen yükler, kaydeder, öğrenci indirir, �
   } finally {await context.close();}
 });
 
+test('FILE çöp kutusu: öğretmen sildiği dosyayı geri alır, öğrenci geri alamaz', async({page,browser})=>{
+  await login(page,'ogretmen1');
+  const courseId=await course(page);
+  const name='trash-'+crypto.randomUUID()+'.txt';
+  await page.goto('/courses/'+courseId+'/files');
+  const manager=page.getByTestId('file-manager');
+  await expect(manager.locator('input[type=file]')).toBeEnabled({timeout:15000});
+  await manager.locator('input[type=file]').setInputFiles({name,mimeType:'application/octet-stream',buffer:Buffer.from('Trash restore '+name)});
+  await manager.getByTestId('upload').click();
+  await expect(manager.getByTestId('draft')).toContainText(name);
+  await manager.getByTestId('commit').click();
+  const row=manager.locator('tr').filter({hasText:name});
+  await expect(row).toBeVisible();
+  const fileId=Number(await row.getAttribute('data-file-id'));
+  await row.getByTestId('delete').click();
+  await page.getByRole('button',{name:'Evet, sil',exact:true}).click();
+  await expect(row).toHaveCount(0);
+
+  const context=await browser.newContext({baseURL:process.env.E2E_BASE_URL||'http://localhost:8080'});
+  try {
+    const student=await context.newPage(); const studentHeaders=await login(student);
+    expect((await student.request.post('/api/v1/files/'+fileId+'/restore',{headers:studentHeaders,data:{}})).status()).toBe(404);
+  } finally {await context.close();}
+
+  await page.getByTestId('trash-link').click();
+  await expect(page).toHaveURL(new RegExp('/courses/'+courseId+'/files/trash$'));
+  const trash=page.getByTestId('file-trash');
+  const trashed=trash.locator('tr[data-file-id="'+fileId+'"]');
+  await expect(trashed).toContainText(name,{timeout:15000});
+  await trashed.getByTestId('restore').click();
+  await expect(page.getByText('"'+name+'" geri alındı.',{exact:true})).toBeVisible();
+  await expect(trashed).toHaveCount(0);
+
+  await page.goto('/courses/'+courseId+'/files');
+  const restored=page.getByTestId('file-manager').locator('tr[data-file-id="'+fileId+'"]');
+  await expect(restored).toContainText(name,{timeout:15000});
+  await restored.getByTestId('delete').click(); // temizlik: dosya yeniden çöpe
+  await page.getByRole('button',{name:'Evet, sil',exact:true}).click();
+  await expect(restored).toHaveCount(0);
+});
+
 test('Gerçek öğrenci dosya yönetici ayarlarını okuyamaz veya değiştiremez',async({page})=>{
   await login(page);
   await page.goto('/admin/files');

@@ -1,0 +1,117 @@
+@inherits FilePageBase
+
+@* Çöp kutusu ve geri alma (WBS-4 §6; WBS-2 §3.6.4). Alanın süresi dolmamış çöp kayıtlarını listeler; "Geri al" kaydı
+   aynı yere geri yükler. Aynı adda etkin dosya varsa (NameTaken / 409 file_name_conflict) yeni ad istenir; sunucunun
+   önerdiği ad hazır gelir. Süresi dolan kayıt 410 restore_expired verir ve listeden düşer. Yetki sunucuda denetlenir;
+   geri alma 403/404 ile reddedilir ve kayıt hâlâ listedeyse geri alma düğmeleri gizlenir. *@
+<section class="file-trash" data-testid="file-trash">
+    <FileNotice Loading="Loading" LoadingText="Çöp kutusu yükleniyor…" Busy="Busy" Error="Error" Success="@Success" OnRetry="RefreshAsync" />
+
+    @if (HasData && _files is not null)
+    {
+        @if (_files.Count == 0)
+        {
+            <p class="crs-panel" data-testid="trash-empty">Çöp kutusu boş. Silinen dosyalar bekleme süresi boyunca burada görünür.</p>
+        }
+        else
+        {
+            <div class="crs-table-wrap"><table class="file-table">
+                <caption>Çöpteki dosyalar</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Ad</th><th scope="col">Boyut</th><th scope="col">Silinme</th><th scope="col">Kalıcı silinme</th>
+                        @if (_canRestore) { <th scope="col">İşlem</th> }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var file in _files)
+                    {
+                        <tr @key="file.FileId" data-file-id="@file.FileId">
+                            <th scope="row">@file.Name
+                                @if (file.NameTaken)
+                                {
+                                    <span class="crs-muted" data-testid="name-taken"> (bu adla etkin bir dosya var)</span>
+                                }
+                            </th>
+                            <td>@FileDisplay.Size(file.SizeBytes)</td>
+                            <td>@FileDisplay.Date(file.DeletedAt)</td>
+                            <td data-testid="purge-at">@FileDisplay.Date(file.PurgeAt)</td>
+                            @if (_canRestore)
+                            {
+                                <td>
+                                    @if (file.NameTaken)
+                                    {
+                                        <label for="restore-name-@file.FileId">Yeni ad</label>
+                                        <input id="restore-name-@file.FileId" data-testid="restore-name" maxlength="255"
+                                               value="@NewName(file)" disabled="@(!CanAct)"
+                                               @onchange="e => _names[file.FileId] = e.Value?.ToString() ?? string.Empty" />
+                                        <button type="button" class="crs-primary" data-testid="restore" disabled="@(!CanAct || string.IsNullOrWhiteSpace(NewName(file)))"
+                                                @onclick="() => RestoreAsync(file, NewName(file).Trim())">Yeni adla geri al</button>
+                                    }
+                                    else
+                                    {
+                                        <button type="button" class="crs-primary" data-testid="restore" disabled="@(!CanAct)"
+                                                @onclick="() => RestoreAsync(file, null)">Geri al</button>
+                                    }
+                                </td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table></div>
+        }
+    }
+</section>
+
+@code {
+    [Parameter, EditorRequired] public FileAreaRef Area { get; set; } = default!;
+
+    private FileAreaRef? _loadedArea;
+    private List<TrashedFileItem>? _files;
+    private readonly Dictionary<long, string> _names = [];
+    private bool _canRestore = true;
+
+    protected override void OnParametersSet()
+    {
+        if (_loadedArea == Area) return;
+        _loadedArea = Area;
+        _names.Clear();
+        _canRestore = true;
+        RequestLoad();
+    }
+
+    protected override async Task LoadAsync() => _files = [.. await Api.TrashAsync(Area, Token)];
+
+    private string NewName(TrashedFileItem file) =>
+        _names.TryGetValue(file.FileId, out var name) ? name : file.SuggestedName ?? file.Name;
+
+    private Task RestoreAsync(TrashedFileItem file, string? newName) => ExecuteAsync(async () =>
+    {
+        try
+        {
+            var restored = await Api.RestoreAsync(file.FileId, newName, Token);
+            _names.Remove(file.FileId);
+            _files = [.. await Api.TrashAsync(Area, Token)];
+            Success = restored.Name == file.Name
+                ? $"\"{restored.Name}\" geri alındı."
+                : $"\"{file.Name}\", \"{restored.Name}\" adıyla geri alındı.";
+        }
+        catch (FileApiException ex) when (ex.Status is System.Net.HttpStatusCode.Conflict or System.Net.HttpStatusCode.Gone)
+        {
+            // 409: liste NameTaken ve önerilen adla yenilenir; 410: süresi dolan kayıt listeden düşer.
+            _files = [.. await Api.TrashAsync(Area, Token)];
+            throw;
+        }
+        catch (FileApiException ex) when (ex.IsDenied)
+        {
+            // FILE yetkisizlikte de 404 döner: kayıt listede duruyorsa yetki yok, durmuyorsa başka biri geri almış/silinmiş.
+            _files = [.. await Api.TrashAsync(Area, Token)];
+            if (_files.Any(f => f.FileId == file.FileId))
+            {
+                _canRestore = false;
+                throw;
+            }
+            Success = "Dosya artık çöpte değil; liste güncellendi.";
+        }
+    });
+}

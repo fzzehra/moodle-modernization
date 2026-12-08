@@ -4,6 +4,8 @@ const area = String.raw`file-areas\/\d+\/[A-Za-z0-9_]+\/[A-Za-z0-9_]+\/\d+`;
 const routes = [
     { method: "GET", pattern: new RegExp(`^${area}\\/files$`) },
     { method: "POST", pattern: new RegExp(`^${area}\\/commit$`) },
+    { method: "GET", pattern: new RegExp(`^${area}\\/trash$`) },
+    { method: "POST", pattern: /^files\/\d+\/restore$/ },
     { method: "GET", pattern: /^files\/\d+$/ },
     { method: "DELETE", pattern: /^files\/\d+$/ },
     { method: "GET", pattern: /^users\/me\/quota$/ },

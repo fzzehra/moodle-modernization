@@ -102,6 +102,48 @@ public class PlanRecommendationServiceTests
         Assert.DoesNotContain(alternatives, c => c.CourseId == 2);
     }
 
+    // Varlık sızdırılmaz (K9b ile aynı ilke): gizli bir ders, hedef ders olarak hiçbir listede
+    // (önerilen/uyarılı/engellenen) görünmez — öğrencinin kendisi görebileceği halde tamamlanmamış
+    // olsa bile. SENG201 (id 2) burada gizlendi; normalde öğrenci 6 için (SENG101 tamamlandı) önerilirdi.
+    [Fact]
+    public async Task Hidden_course_never_appears_in_the_plan()
+    {
+        var service = new PlanRecommendationService(
+            new HiddenCourseCatalog(hiddenCourseId: 2), new FakePrerequisiteQuery(), new FakeCapacityQuery());
+
+        var plan = await service.BuildPlanAsync(studentId: 6);
+
+        Assert.DoesNotContain(plan.Recommended, c => c.CourseId == 2);
+        Assert.DoesNotContain(plan.Blocked, c => c.CourseId == 2);
+        Assert.DoesNotContain(plan.SoftWarnings, c => c.CourseId == 2);
+    }
+
+    // Varlık sızdırılmaz: hedef ders (CENG301) görünür olsa da, onun gerektirdiği gizli bir ders
+    // (SENG201) engellenme nedeninde kimliğiyle anılmaz — zorunlu kısıt etkisi (Blocked durumu) korunur,
+    // yalnızca erişilemeyen dersin kimliği maskelenir.
+    [Fact]
+    public async Task Hidden_required_course_is_masked_in_the_blocked_reason_but_still_blocks()
+    {
+        var service = new PlanRecommendationService(
+            new HiddenCourseCatalog(hiddenCourseId: 2), new FakePrerequisiteQuery(), new FakeCapacityQuery());
+
+        var plan = await service.BuildPlanAsync(studentId: 7); // hiçbir dersi tamamlamamış
+
+        var blocked = Assert.Single(plan.Blocked, c => c.CourseId == 3); // CENG301: SENG201 (gizli) ister
+        Assert.Equal(PlanStatus.Blocked, blocked.Status);
+        Assert.DoesNotContain(blocked.Reasons, r => r.Contains("#2"));
+        Assert.Contains(blocked.Reasons, r => r.Contains("erişiminiz olmayan"));
+    }
+
+    /// <summary>FakeCourseCatalogQuery'nin aynısı, tek bir ders dışında — o ders gizlenir (Visible=false).</summary>
+    private sealed class HiddenCourseCatalog(int hiddenCourseId) : ICourseCatalogQuery
+    {
+        public async Task<IReadOnlyList<CourseInfo>> ListAllAsync(CancellationToken ct = default) =>
+            (await new FakeCourseCatalogQuery().ListAllAsync(ct))
+                .Select(c => c.Id == hiddenCourseId ? c with { Visible = false } : c)
+                .ToList();
+    }
+
     /// <summary>Kurallar gerçek FakePrerequisiteQuery'den, tamamlama kümesi ise test senaryosundan gelir.</summary>
     private sealed class CompletedOnly(IReadOnlyList<int> completedCourseIds) : IPrerequisiteQuery
     {

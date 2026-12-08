@@ -39,6 +39,7 @@ public sealed class PlanRecommendationService(
     public async Task<PlanResult> BuildPlanAsync(int studentId, CancellationToken ct = default)
     {
         var courses = await catalog.ListAllAsync(ct);
+        var coursesById = courses.ToDictionary(c => c.Id);
         var completed = (await prerequisites.ListCompletedCoursesAsync(studentId, ct)).Select(c => c.CourseId).ToHashSet();
 
         var recommended = new List<PlannedCourse>();
@@ -48,6 +49,10 @@ public sealed class PlanRecommendationService(
         foreach (var course in courses)
         {
             if (completed.Contains(course.Id)) continue;
+            // Varlık sızdırılmaz: gizli bir ders, öğrencinin kendi planında (danışman salt okunur görünümü
+            // dahil) hiç görünmez — bu, ADV'nin öğretmen tarafı ön şart listesinde aynı ilkeyle (K9b,
+            // docs/ADV-Ortak-Sozlesmeler-v3.md) satırı tamamen çıkarmasıyla aynı yaklaşımdır.
+            if (!course.Visible) continue;
 
             // ADV'nin EvaluateAsync'i uygunluk kararını verir (docs/ADV-Ortak-Sozlesmeler-v3.md §5.1);
             // PLAN burada ön şart kurallarını kendisi yorumlamaz.
@@ -55,7 +60,9 @@ public sealed class PlanRecommendationService(
             if (!evaluation.HardSatisfied)
             {
                 blocked.Add(new PlannedCourse(course.Id, course.ShortName, course.FullName, PlanStatus.Blocked,
-                    evaluation.UnmetHard.Select(r => $"Zorunlu ön şart sağlanmadı: ders #{r.RequiredCourseId} tamamlanmamış.").ToList()));
+                    evaluation.UnmetHard.Select(r => DescribeUnmet(
+                        "Zorunlu ön şart sağlanmadı: ders #{0} tamamlanmamış.",
+                        "Zorunlu ön şart sağlanmadı: erişiminiz olmayan bir ders tamamlanmamış.", r, coursesById)).ToList()));
                 continue;
             }
 
@@ -70,7 +77,9 @@ public sealed class PlanRecommendationService(
             if (evaluation.UnmetSoft.Count > 0)
             {
                 softWarnings.Add(new PlannedCourse(course.Id, course.ShortName, course.FullName, PlanStatus.SoftWarning,
-                    evaluation.UnmetSoft.Select(r => $"Önerilir: ders #{r.RequiredCourseId} önce tamamlanmış olmalı.").ToList()));
+                    evaluation.UnmetSoft.Select(r => DescribeUnmet(
+                        "Önerilir: ders #{0} önce tamamlanmış olmalı.",
+                        "Önerilir: erişiminiz olmayan bir ders önce tamamlanmış olmalı.", r, coursesById)).ToList()));
                 continue;
             }
 
@@ -80,6 +89,15 @@ public sealed class PlanRecommendationService(
 
         return new PlanResult(recommended, softWarnings, blocked);
     }
+
+    /// <summary>Gerekli ders öğrenciye görünürse kimliğiyle, görünmezse (gizli) kimlik vermeden anılır —
+    /// zorunlu/yumuşak kısıt etkisi korunur, yalnızca erişilemeyen dersin kimliği sızdırılmaz (bkz. K9b,
+    /// docs/ADV-Ortak-Sozlesmeler-v3.md: ADV'nin öğrenci tarafındaki aynı sızıntının maskeleme çözümü).</summary>
+    private static string DescribeUnmet(
+        string visibleTemplate, string maskedMessage, PrerequisiteRuleInfo rule, IReadOnlyDictionary<int, CourseInfo> coursesById) =>
+        coursesById.TryGetValue(rule.RequiredCourseId, out var required) && required.Visible
+            ? string.Format(visibleTemplate, rule.RequiredCourseId)
+            : maskedMessage;
 
     /// <summary>
     /// ADV-FR-07: bir öğrenci <paramref name="rejectedCourseId"/>'e kaydı reddedildiğinde (zorunlu ön şart

@@ -29,6 +29,8 @@
         <a href="@($"/courses/{CourseId}/gradebook")">Not defteri</a>
         <a href="@($"/courses/{CourseId}/my-grades")">Notlarım</a>
         <Moodle.Web.Adv.AdvManagementLinks @key="CourseId" CourseId="CourseId" />
+        @* ADV 1: uygunluk ve talep kararını sunucu verir; bağlantı yalnızca gezinme sağlar. *@
+        <a href="@($"/courses/{CourseId}/enrollment")">Kayıt uygunluğu ve talep</a>
     </section>
     @if (_editor is not null)
     {

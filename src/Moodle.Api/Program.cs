@@ -44,6 +44,7 @@ builder.Services.AddAuthWeb();
 builder.Services.AddFileWeb();
 builder.Services.AddPlanWeb();
 builder.Services.AddAdvWeb();
+builder.Services.AddAdvStudentWeb();
 builder.Services.AddHealthChecks();
 
 var app = builder.Build();

@@ -86,13 +86,13 @@ public sealed class AdvDecisionPostgresTests(CrsPostgresFixture fixture) : IClas
         return new Scope { Adv = adv, Crs = crs, Service = service };
     }
 
-    private async Task<int> CourseAsync(int? max = null, string name = "ADV2 dersi")
+    private async Task<int> CourseAsync(int? max = null, string name = "ADV2 dersi", bool visible = true)
     {
         await using var db = fixture.CreateContext();
         var category = new CourseCategory { Name = "ADV2 " + Guid.NewGuid() };
         db.Categories.Add(category);
         await db.SaveChangesAsync();
-        var course = new Course { CategoryId = category.Id, FullName = name, ShortName = "A2-" + Guid.NewGuid().ToString("N")[..12] };
+        var course = new Course { CategoryId = category.Id, FullName = name, Visible = visible, ShortName = "A2-" + Guid.NewGuid().ToString("N")[..12] };
         db.Courses.Add(course);
         await db.SaveChangesAsync();
         await using var adv = fixture.CreateAdvContext();
@@ -348,17 +348,18 @@ public sealed class AdvDecisionPostgresTests(CrsPostgresFixture fixture) : IClas
     [Fact]
     public async Task ADV_FR_04_K7_approval_rechecks_hard_prerequisite_and_keeps_request_pending()
     {
-        int advisor = NextUser(), student = NextUser(), basics = await CourseAsync(name: "Temel"), course = await CourseAsync();
+        int advisor = NextUser(), student = NextUser(), basics = await CourseAsync(name: "HiddenK7Course", visible: false), course = await CourseAsync();
         await AssignAsync(advisor, student);
         var id = await RequestAsync(course, student);
         await using (var adv = fixture.CreateAdvContext())
         {
-            adv.PrerequisiteRules.Add(new() { CourseId = course, RequiredCourseId = basics, Kind = PrerequisiteKind.Hard, Version = 1 });
+            adv.PrerequisiteRules.Add(new() { CourseId = course, RequiredCourseId = basics, Kind = PrerequisiteKind.Hard, Note = "HiddenK7Note", Version = 1 });
             await adv.SaveChangesAsync();
         }
 
         await using var s = Open(advisor);
-        await Fails(() => s.Service.DecideAsync(id, Approve()), 409, AdvErrorCodes.PrerequisiteNoLongerMet);
+        var error = await Fails(() => s.Service.DecideAsync(id, Approve()), 409, AdvErrorCodes.PrerequisiteNoLongerMet);
+        Assert.Equal("Zorunlu ön şart artık sağlanmıyor; talep beklemede kaldı.", error.Message);
         await AssertStillPendingAsync(id);
         Assert.Null(await EnrolmentAsync(course, student));
 

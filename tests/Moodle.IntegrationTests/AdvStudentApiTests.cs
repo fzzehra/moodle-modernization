@@ -100,6 +100,139 @@ public sealed class AdvStudentApiTests(CrsApiFixture fixture) : IClassFixture<Cr
         return document.RootElement.Clone();
     }
 
+    [Fact]
+    public async Task Visibility_hidden_hard_rule_blocks_without_disclosing_its_details()
+    {
+        const string hiddenName = "HardVisibilitySecret";
+        var hidden = await CourseAsync(hiddenName, visible: false);
+        var visible = await CourseAsync("VisiblePrerequisite");
+        var course = await CourseAsync();
+        await AdvAsync(a => a.PrerequisiteRules.AddRange(
+            new PrerequisiteRule { CourseId = course, RequiredCourseId = hidden, Kind = PrerequisiteKind.Hard, Note = "SecretHardNote", Version = 1 },
+            new PrerequisiteRule { CourseId = course, RequiredCourseId = visible, Kind = PrerequisiteKind.Hard, Note = "VisibleNote", Version = 1 }));
+
+        var teacher = NextUser();
+        await EnrolAsync(course, teacher, role: "Teacher");
+        using (var teacherFactory = Factory(teacher))
+        using (var teacherClient = teacherFactory.CreateClient())
+        {
+            var rules = (await JsonAsync(await teacherClient.GetAsync(Eligibility(course)), HttpStatusCode.OK))
+                .GetProperty("prerequisites").GetProperty("unmetHard");
+            Assert.Equal(visible, Assert.Single(rules.EnumerateArray()).GetProperty("requiredCourseId").GetInt32());
+        }
+
+        var student = NextUser();
+        using var factory = Factory(student);
+        using var client = factory.CreateClient();
+        var eligibility = await JsonAsync(await client.GetAsync(Eligibility(course)), HttpStatusCode.OK);
+        Assert.False(eligibility.GetProperty("canSubmit").GetBoolean());
+        var prerequisites = eligibility.GetProperty("prerequisites");
+        Assert.False(prerequisites.GetProperty("hardSatisfied").GetBoolean());
+        Assert.True(prerequisites.GetProperty("hasHiddenHardPrerequisite").GetBoolean());
+        Assert.False(prerequisites.GetProperty("hasHiddenSoftPrerequisite").GetBoolean());
+        Assert.Equal(PrerequisiteVisibility.HiddenMessage, prerequisites.GetProperty("hiddenPrerequisiteMessage").GetString());
+        Assert.Equal(visible, Assert.Single(prerequisites.GetProperty("unmetHard").EnumerateArray())
+            .GetProperty("requiredCourseId").GetInt32());
+        Assert.DoesNotContain("SecretHardNote", prerequisites.ToString());
+
+        var failure = await JsonAsync(await client.PostAsync(Submit(course), null), HttpStatusCode.UnprocessableEntity);
+        var error = failure.GetProperty("error");
+        Assert.Equal(AdvErrorCodes.PrerequisiteNotMet, error.GetProperty("code").GetString());
+        var message = error.GetProperty("message").GetString()!;
+        Assert.Contains(PrerequisiteVisibility.HiddenMessage, message);
+        Assert.Contains("VisiblePrerequisite", message);
+        Assert.DoesNotContain(hiddenName, message);
+        Assert.DoesNotContain(hidden.ToString(), message);
+        Assert.DoesNotContain("SecretHardNote", message);
+        Assert.Equal(0, await RequestCountAsync(course));
+
+        await AdvAsync(a => a.CompletedCourses.Add(new CompletedCourse
+        {
+            StudentUserId = student, CourseId = visible, CompletedAt = DateTimeOffset.UtcNow, Source = CompletionSource.Manual
+        }));
+        var onlyHidden = await JsonAsync(await client.GetAsync(Eligibility(course)), HttpStatusCode.OK);
+        Assert.False(onlyHidden.GetProperty("canSubmit").GetBoolean());
+        Assert.False(onlyHidden.GetProperty("prerequisites").GetProperty("hardSatisfied").GetBoolean());
+        Assert.Empty(onlyHidden.GetProperty("prerequisites").GetProperty("unmetHard").EnumerateArray());
+        var hiddenFailure = await JsonAsync(await client.PostAsync(Submit(course), null), HttpStatusCode.UnprocessableEntity);
+        Assert.Equal(PrerequisiteVisibility.HiddenMessage, hiddenFailure.GetProperty("error").GetProperty("message").GetString());
+        Assert.Equal(0, await RequestCountAsync(course));
+
+        using var managerFactory = Factory(NextUser(), CapabilityRules.SiteAdmin);
+        using var manager = managerFactory.CreateClient();
+        var allowed = (await JsonAsync(await manager.GetAsync(Eligibility(course)), HttpStatusCode.OK)).GetProperty("prerequisites");
+        Assert.False(allowed.GetProperty("hasHiddenHardPrerequisite").GetBoolean());
+        Assert.Contains(allowed.GetProperty("unmetHard").EnumerateArray(), row =>
+            row.GetProperty("requiredCourseId").GetInt32() == hidden && row.GetProperty("note").GetString() == "SecretHardNote");
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Visibility_soft_warning_is_masked_in_creation_and_recovery(bool recover)
+    {
+        var hidden = await CourseAsync("SoftVisibilitySecret", visible: false);
+        var course = await CourseAsync(approval: !recover);
+        await AdvAsync(a => a.PrerequisiteRules.Add(new PrerequisiteRule
+        {
+            CourseId = course, RequiredCourseId = hidden, Kind = PrerequisiteKind.Soft, Note = "SecretSoftNote", Version = 1
+        }));
+        var student = NextUser();
+        if (recover)
+        {
+            await PendingAsync(course, student);
+            await EnrolAsync(course, student);
+        }
+
+        using var factory = Factory(student);
+        using var client = factory.CreateClient();
+        var eligibility = (await JsonAsync(await client.GetAsync(Eligibility(course)), HttpStatusCode.OK)).GetProperty("prerequisites");
+        Assert.True(eligibility.GetProperty("hardSatisfied").GetBoolean());
+        Assert.True(eligibility.GetProperty("hasHiddenSoftPrerequisite").GetBoolean());
+        Assert.Empty(eligibility.GetProperty("unmetSoft").EnumerateArray());
+        var result = await JsonAsync(await client.PostAsync(Submit(course), null), recover ? HttpStatusCode.OK : HttpStatusCode.Created);
+        Assert.Empty(result.GetProperty("softWarnings").EnumerateArray());
+        Assert.True(result.GetProperty("hasHiddenSoftPrerequisite").GetBoolean());
+        Assert.Equal(PrerequisiteVisibility.HiddenMessage, result.GetProperty("hiddenPrerequisiteMessage").GetString());
+        Assert.DoesNotContain("SecretSoftNote", result.ToString());
+        Assert.DoesNotContain("SoftVisibilitySecret", result.ToString());
+    }
+
+    [Fact]
+    public async Task Visibility_legacy_recovery_reason_is_redacted_without_overwriting_history_or_manual_reasons()
+    {
+        const string manualText = "Manuel gerekce korunur";
+        const string legacy = "Kurtarma: talep mevcut CRS kaydıyla uyumlu hale getirildi, yeni kayıt kararı değildir. Kilit altında tespit edilen ihlal: kontenjan aşımı (sayılan 2/1); zorunlu ön koşul sağlanmıyor (LegacySecret 714290; kontenjan aşımı (sayılan 9/1)).";
+        var student = NextUser();
+        var course = await CourseAsync();
+        var recovered = new EnrolmentRequest
+        {
+            CourseId = course, StudentUserId = student, Status = EnrolmentRequestStatus.AutoApproved,
+            DecidedAt = DateTimeOffset.UtcNow, CreatedAt = DateTimeOffset.UtcNow, Reason = legacy, Version = 2
+        };
+        var manual = new EnrolmentRequest
+        {
+            CourseId = course, StudentUserId = student, Status = EnrolmentRequestStatus.Rejected,
+            DecidedByUserId = NextUser(), DecidedAt = DateTimeOffset.UtcNow, CreatedAt = DateTimeOffset.UtcNow,
+            RequiresAdvisorApproval = true, Reason = manualText, Version = 2
+        };
+        await AdvAsync(a => a.EnrolmentRequests.AddRange(recovered, manual));
+        using var factory = Factory(student);
+        using var client = factory.CreateClient();
+        var list = await JsonAsync(await client.GetAsync(Mine), HttpStatusCode.OK);
+        var reason = list.EnumerateArray().Single(row => row.GetProperty("id").GetInt32() == recovered.Id).GetProperty("reason").GetString()!;
+        Assert.Contains("kontenjan aşımı (sayılan 2/1)", reason);
+        Assert.Contains("zorunlu ön koşul sağlanmıyor", reason);
+        Assert.DoesNotContain(PrerequisiteVisibility.HiddenMessage, reason);
+        Assert.DoesNotContain("LegacySecret", reason);
+        Assert.DoesNotContain("714290", reason);
+        Assert.DoesNotContain("9/1", reason);
+        Assert.Equal(reason, (await JsonAsync(await client.GetAsync(Detail(recovered.Id)), HttpStatusCode.OK)).GetProperty("reason").GetString());
+        Assert.Equal(manualText, (await JsonAsync(await client.GetAsync(Detail(manual.Id)), HttpStatusCode.OK)).GetProperty("reason").GetString());
+        await using var adv = fixture.Database.CreateAdvContext();
+        Assert.Equal(legacy, (await adv.EnrolmentRequests.FindAsync(recovered.Id))!.Reason);
+    }
+
     // ------------------------------------------------------------- kimlik ve K4 yetkisi
 
     [Fact]
@@ -392,7 +525,7 @@ public sealed class AdvStudentApiTests(CrsApiFixture fixture) : IClassFixture<Cr
     [Fact]
     public async Task Recovery_with_capacity_and_prerequisite_violations_returns_200_and_the_site_manager_sees_the_record()
     {
-        int basics = await CourseAsync("Veri Yapıları"), course = await CourseAsync(max: 1);
+        int basics = await CourseAsync("Veri Yapıları", visible: false), course = await CourseAsync(max: 1);
         await AdvAsync(a => a.PrerequisiteRules.Add(new PrerequisiteRule { CourseId = course, RequiredCourseId = basics, Kind = PrerequisiteKind.Hard, Version = 1 }));
         var student = NextUser();
         var id = await PendingAsync(course, student);
@@ -412,7 +545,17 @@ public sealed class AdvStudentApiTests(CrsApiFixture fixture) : IClassFixture<Cr
         {
             var reason = (await JsonAsync(await client.GetAsync(Detail(id)), HttpStatusCode.OK)).GetProperty("reason").GetString();
             Assert.Contains("kontenjan aşımı (sayılan 2/1)", reason);
-            Assert.Contains("zorunlu ön koşul sağlanmıyor (Veri Yapıları)", reason);
+            Assert.Contains("zorunlu ön koşul sağlanmıyor", reason);
+            Assert.DoesNotContain(PrerequisiteVisibility.HiddenMessage, reason);
+            Assert.DoesNotContain("Veri Yapıları", reason);
+        }
+
+        await using (var adv = fixture.Database.CreateAdvContext())
+        {
+            var persisted = (await adv.EnrolmentRequests.FindAsync(id))!.Reason!;
+            Assert.DoesNotContain("Veri Yapıları", persisted);
+            Assert.Contains("zorunlu ön koşul sağlanmıyor", persisted);
+            Assert.DoesNotContain(PrerequisiteVisibility.HiddenMessage, persisted);
         }
 
         // Normal akış: yeni öğrenci aynı derse yine 422 alır.

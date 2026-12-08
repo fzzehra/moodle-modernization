@@ -1,29 +1,40 @@
+using System.Text.RegularExpressions;
+using Moodle.Domain.Advising;
+
 namespace Moodle.Infrastructure.Advising;
 
-/// <summary>
-/// YZ destekli (Claude Code). Yarım kalan otomatik onayın kurtarılmasında kilit altında tespit edilen kontenjan ve zorunlu ön
-/// koşul ihlallerinin talebin <c>Reason</c> alanına yazılan metni (sözleşme §6). Kurtarma yeni bir kayıt/onay kararı değildir;
-/// CRS'de etkin Student kaydı doğrulandığı için ihlal kurtarmayı engellemez, yalnızca kaydedilir. Alan talep detayında
-/// (<c>GET /enrollment-requests/{id}</c>) site yöneticisine, öğrencinin danışmanına ve talep sahibine görünür. Gerçek ve
-/// sahte servis aynı metni üretir.
-/// </summary>
-internal static class AdvRecoveryReason
+/// <summary>Automatic recovery reasons can be read by people with different course visibility.</summary>
+internal static partial class AdvRecoveryReason
 {
-    /// <param name="counted">Öğrenci dahil kontenjana sayılan öğrenci sayısı (öğrenci bir kez sayılır).</param>
-    /// <param name="max">Bağlayıcı sınır; null ise sınırsız.</param>
-    /// <param name="unmetHard">Sağlanmayan zorunlu ön koşulların adları.</param>
-    /// <returns>İhlal yoksa null.</returns>
-    public static string? Format(int counted, int? max, IReadOnlyList<string> unmetHard)
+    private const string Prefix =
+        "Kurtarma: talep mevcut CRS kaydıyla uyumlu hale getirildi, yeni kayıt kararı değildir. Kilit altında tespit edilen ihlal: ";
+    private const string HardViolation = "zorunlu ön koşul sağlanmıyor";
+
+    public static string? Format(int counted, int? max, bool unmetHard)
     {
-        var violations = new List<string>();
-        if (max is int limit && counted > limit)
-            violations.Add($"kontenjan aşımı (sayılan {counted}/{limit})");
-        if (unmetHard.Count > 0)
-            violations.Add("zorunlu ön koşul sağlanmıyor (" + string.Join(", ", unmetHard) + ")");
-        if (violations.Count == 0)
-            return null;
-        var text = "Kurtarma: talep mevcut CRS kaydıyla uyumlu hale getirildi, yeni kayıt kararı değildir. Kilit altında tespit edilen ihlal: "
-                   + string.Join("; ", violations) + ".";
-        return text.Length <= AdvDbContext.ReasonMaxLength ? text : text[..(AdvDbContext.ReasonMaxLength - 1)] + "…";
+        var capacity = max is int limit && counted > limit ? $"kontenjan aşımı (sayılan {counted}/{limit})" : null;
+        return Build(capacity, unmetHard);
     }
+
+    public static string? ForRead(EnrolmentRequestStatus status, string? reason)
+    {
+        if (status != EnrolmentRequestStatus.AutoApproved || reason is null ||
+            !reason.StartsWith(Prefix, StringComparison.Ordinal))
+            return reason;
+
+        var details = reason[Prefix.Length..];
+        var match = CapacityPrefix().Match(details);
+        var capacity = match.Success ? match.Groups[1].Value : null;
+        // Only the fixed numeric capacity prefix is safe to echo. A legacy course name could contain delimiters.
+        return Build(capacity, !match.Success || details.Length != match.Length || details[match.Length - 1] != '.');
+    }
+
+    private static string? Build(string? capacity, bool unmetHard)
+    {
+        if (!unmetHard) return capacity is null ? null : Prefix + capacity + ".";
+        return Prefix + (capacity is null ? "" : capacity + "; ") + HardViolation + ".";
+    }
+
+    [GeneratedRegex(@"\A(kontenjan aşımı \(sayılan [0-9]+/[0-9]+\))(?:\.\z|; )", RegexOptions.CultureInvariant)]
+    private static partial Regex CapacityPrefix();
 }

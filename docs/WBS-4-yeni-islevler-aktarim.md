@@ -766,13 +766,13 @@ Rapordaki "Kaybolan bilgi" listesi bu sayımlarla tutarlı: sayısı 0 olan madd
 
 ## 5. Veri aktarımı 2 (Aslı Ceren)
 
-**08.12.2026 nihai izole kaynak kabulü: ** Onaylı D03/D09/D13 kayıpsız arşivleme uygulandı; gerçek özgün Moodle soğuk kopyasında dry/ilk/tekrar/backfill-tekrar ve iki gerçek süreç kesintisi/devam doğrulandı. Canlı hedefte 58 ürün satırı, özel arşivde 4 new teslim ve 9 dosya/dizin metadata satırı vardır. Bu özgün veri kümesi için **aktarım+arşiv kabulü sağlandı**; kurum üretim ortamına kesme-geçiş/dağıtım veya arşivlenen davranışların yeni özellik olarak çalışması iddia edilmez. Teslim [#105](https://github.com/fzzehra/moodle-modernization/pull/105), uygulama kaynak commit’i `dd2f380e3aae37f7212b9380ae76913c9d8399c4`; [kaynak/ikili hashleri ve protokol][w 4-archive-report]. CI ve birleştirme ayrıca PR üzerinden izlenir.
+**08.12.2026 nihai izole kaynak kabulü:** Onaylı D03/D09/D13 kayıpsız arşivleme uygulandı; gerçek özgün Moodle soğuk kopyasında dry/ilk/tekrar/backfill-tekrar ve iki gerçek süreç kesintisi/devam doğrulandı. Canlı hedefte 58 ürün satırı, özel arşivde 4 new teslim ve 9 dosya/dizin metadata satırı vardır. Bu özgün veri kümesi için **aktarım+arşiv kabulü sağlandı**; kurum üretim ortamına kesme-geçiş/dağıtım veya arşivlenen davranışların yeni özellik olarak çalışması iddia edilmez. Teslim [#105](https://github.com/fzzehra/moodle-modernization/pull/105), uygulama kaynak commit’i `dd2f380e3aae37f7212b9380ae76913c9d8399c4`; [kaynak/ikili hashleri ve protokol][w4-archive-report]. CI ve birleştirme ayrıca PR üzerinden izlenir.
 
 ### 5.1 Kapsam ve gereksinimler
 
 ASG-FR-01/02, ASG-BR-01/02; GRD-FR-01–04/GRD-BR-01; FILE-BR-01/02/03/06 ve §0 dosya özet/kimlik kararları kapsamında ödev, teslim, kural, ödev puanı, kategori/kalem/öğrenci notu, dosya metadata/içeriği taşınır. K/D/Y ve öncelikler [WBS-1](WBS-1-analiz.md) tanımlarından değiştirilmeden alınır. Seray gerçek AUTH/CRS ve IDaltyapısı, Sinem’in #149 ile main’e giren `IAssignmentQuery.ListAsync` ve GRD backfill’i kullanılır; başkasının davranışı yeniden yazılmaz.
 
-[40 eşleme][w 4-map], [13 özgün karar][w 4-decisions] ve [19 özgün fixture][w 4-fixtures] korunur. Arşiv politikası, 07.12.2026’da kullanıcının ilettiği Zehra/Sinem ekip içi yazılı mesajlarıyla onaylanmıştır; GitHub review/onay bağlantısı uydurulmaz. Önceki 06–07.12 belgelerindeki “arşivleme uygulanmadı/karar bekleniyor” ifadeleri tarihseldir; bu bölüm yeni uygulama/kanıtı esas alır.
+[40 eşleme][w4-map], [13 özgün karar][w4-decisions] ve [19 özgün fixture][w4-fixtures] korunur. Arşiv politikası, 07.12.2026’da kullanıcının ilettiği Zehra/Sinem ekip içi yazılı mesajlarıyla onaylanmıştır; GitHub review/onay bağlantısı uydurulmaz. Önceki 06–07.12 belgelerindeki “arşivleme uygulanmadı/karar bekleniyor” ifadeleri tarihseldir; bu bölüm yeni uygulama/kanıtı esas alır.
 
 ### 5.2 Tasarım
 
@@ -782,17 +782,17 @@ Kaynak read-only/repeatable-read, hedef offline/seed kapalıdır. Kendi ürün s
 
 Arşiv dizini `--approved-archive-directory` ile açıkça verilir, kaynak filedir/hedef store’dan ayrıdır. Format `ceren-asg-archive-v1`: UTF-8 JSON `source.json`, `d03.json`, `d09.json`, `d13.json`,`blobs/<SHA256>`, manifest ve son yazılan tamamlanma makbuzu. Kaynak metadata/durumlar özgün değerleriyle saklanır; D13 fiziksel içerik MoodleSHA1+boyut ve hedef SHA256 ile tekrar okunup doğrulanır, gerçek ClamAV taranır. Farklı mevcut arşiv üstüne yazılmaz; manifest/token tek başına yeterli olmayıp payloadlar yeniden denetlenir.
 
-Ana arşiv konumu:`coverage/wbs4-approved-archive-accepted-private/archive/1c5d10f3def77f498590208703ef32d7bb7feeb7eb11a41bd9a6a73bd85140b4`.11 dosya/171.614 byte; 9 manifest payloadı=4 JSON+5 benzersiz blob, ayrıca manifest ve tamamlanma makbuzu. Linux offline operatör(uid 1000), dizin 0700/dosya 0600; uygulamadan erişim ucu yoktur. İçerik/kişisel metadata/.env/DB/oturum/log/TRX Git dışında tutulur; yalnız sayı/özet/protokol yayımlanır. İki bağımsız kurtarma arşivi de [özel bütünlük makbuzunda][w 4-private-integrity] kayıtlıdır; önceki hedefler ve yedekler korunmuştur.
+Ana arşiv konumu:`coverage/wbs4-approved-archive-accepted-private/archive/1c5d10f3def77f498590208703ef32d7bb7feeb7eb11a41bd9a6a73bd85140b4`.11 dosya/171.614 byte; 9 manifest payloadı=4 JSON+5 benzersiz blob, ayrıca manifest ve tamamlanma makbuzu. Linux offline operatör(uid 1000), dizin 0700/dosya 0600; uygulamadan erişim ucu yoktur. İçerik/kişisel metadata/.env/DB/oturum/log/TRX Git dışında tutulur; yalnız sayı/özet/protokol yayımlanır. İki bağımsız kurtarma arşivi de [özel bütünlük makbuzunda][w4-private-integrity] kayıtlıdır; önceki hedefler ve yedekler korunmuştur.
 
 ### 5.3 Uygulama
 
 | Bileşen | Görevi |
 | --- | --- |
-| [AsgMigrationSource][w 4-source] |Salt okunur kaynak/context/olay verisi; dolu desteklenmeyen feedback/commentpayload’ı sessiz atılmaz |
-| [AsgMigrationProjection][w 4-projection] |ID/FK, UTC, puan/flag/metadata korumaları; literalsafe format 1 metni birebir koruma ve kaynakla aynı not sırası; bilinmeyen/temsil edilemeyen davranışta güvenli durma |
-| [AsgMigrationArchive][w 4-archive-code] |OnaylıD03/D09/D13, kayıpsız JSON+dosya arşivi, özel izinler, hashmanifest/tekrar/kesinti doğrulaması |
-| [AsgGrdFileMigrationStep][w 4-step] |Öncül/gerçek hedef aidiyeti, atomic ürün yazımı, journal, kilit, sequence ve ID map yayımı |
-| [Ortak CLI][w 4-cli] |Ayrıfiledir/store/arşiv, offline/ClamAV seçimi; asg başarılı olduktan sonra `grd.item_backfill`; asg başarısızsa backfill atlanır |
+| [AsgMigrationSource][w4-source] |Salt okunur kaynak/context/olay verisi; dolu desteklenmeyen feedback/commentpayload’ı sessiz atılmaz |
+| [AsgMigrationProjection][w4-projection] |ID/FK, UTC, puan/flag/metadata korumaları; literalsafe format 1 metni birebir koruma ve kaynakla aynı not sırası; bilinmeyen/temsil edilemeyen davranışta güvenli durma |
+| [AsgMigrationArchive][w4-archive-code] |OnaylıD03/D09/D13, kayıpsız JSON+dosya arşivi, özel izinler, hashmanifest/tekrar/kesinti doğrulaması |
+| [AsgGrdFileMigrationStep][w4-step] |Öncül/gerçek hedef aidiyeti, atomic ürün yazımı, journal, kilit, sequence ve ID map yayımı |
+| [Ortak CLI][w4-cli] |Ayrıfiledir/store/arşiv, offline/ClamAV seçimi; asg başarılı olduktan sonra `grd.item_backfill`; asg başarısızsa backfill atlanır |
 
 Sinem’in GRD/provisioner kodu korunur.7 gerçek Moodle kaleminin 6’sı 0–100, 1’i 0–200 aralığındadır; hepsi aynen aktarıldı. Backfill 4 ödevde mevcut kalem buldu, 0 açtı; 7 kalemin ad/puan sınırı/diğer değerleri değişmedi, tekrar mükerrer üretmedi. Ayrı bütünleşik testte 5–200 kaynak kalemi değişmeden kaldı, eksik ikinci ödevin kalemi 1 kez açıldı. Onaylı archive yaklaşımı öğrenci bildirimi veya başka eksik ürün özelliğini etkinleştirmez.
 
@@ -800,13 +800,13 @@ Sinem’in GRD/provisioner kodu korunur.7 gerçek Moodle kaleminin 6’sı 0–1
 
 | Gerçek doğrulama | Sonuç / kanıt |
 | --- | --- |
-| Geniş aktarım/FILE/GRD/provisioner/ASG transactionregresyonu |159 entegrasyon+20 birim geçti, 0 fail/skip; son küçük koruma/decimaldüzeltmesinden önceki ayrı kaynak hashleriyle [kayıt][w 4-tests] |
+| Geniş aktarım/FILE/GRD/provisioner/ASG transactionregresyonu |159 entegrasyon+20 birim geçti, 0 fail/skip; son küçük koruma/decimaldüzeltmesinden önceki ayrı kaynak hashleriyle [kayıt][w4-tests] |
 | Son kaynakta hedefli arşiv/CLI/GRD/süreç kesintisi ve decimal 0 penalty |13 entegrasyon+20 birim geçti, 0 fail/skip; 20 birim=8 runner+12 GRDbackfill. Kohortlar örtüşür, toplanmaz |
 |19 özgün fixture |Defaultstrict yolda 10 destekli/9 beklenen güvenli engel korunur; beklentiler onaysız değiştirilmedi. Onaylı arşiv ek vakalarla ayrıca denenir |
-| Gerçek dry/ilk/tekrar/backfill-tekrar |Dördü exit 0; ilk 58 ürün satırı, tekrarlarda 0 insert/0 update; ilişki/ID/sayı/metin/durum/gerçek olay zamanı/raw-final/hash doğrulandı; [tam rapor][w 4-live] |
-| Gerçek süreç öldürme ve devam |Ayrı iki yeni hedefte after-archive-blobs / after-commit-before-map exit 137; ilkinde ürün 0, ikincide 58 ürün satırı ama kendiIDmap 0. Devam+tekrar aynı hedef satırhashleri/arşiv manifesti; [kesinti kanıtı][w 4-kills] |
+| Gerçek dry/ilk/tekrar/backfill-tekrar |Dördü exit 0; ilk 58 ürün satırı, tekrarlarda 0 insert/0 update; ilişki/ID/sayı/metin/durum/gerçek olay zamanı/raw-final/hash doğrulandı; [tam rapor][w4-live] |
+| Gerçek süreç öldürme ve devam |Ayrı iki yeni hedefte after-archive-blobs / after-commit-before-map exit 137; ilkinde ürün 0, ikincide 58 ürün satırı ama kendiIDmap 0. Devam+tekrar aynı hedef satırhashleri/arşiv manifesti; [kesinti kanıtı][w4-kills] |
 | Kaynak ve arşiv bütünlüğü |499 kaynak tablo eski 06.12 hashleriyle ve yeni önce/sonra aynı; 6 arşivdosyasındaSHA1/SHA256/size, metadata ve 3 ayrıarşivde 11 dosya/171.614 byte/izinler doğrulandı |
-| Başarısız ilk denemeler |Devre dışıassignsubmission.comments ve numeric(10, 5)sıfır penaltyint 64 okuması; 0 ürün yazımıyla [ilk][w 4-attempt 1]/[ikinci][w 4-attempt 2] kayıtları korunur. Eksik davranış sessiz etkinleştirilmedi, decimal 0 doğrudan decimal olarak doğrulandı |
+| Başarısız ilk denemeler |Devre dışıassignsubmission.comments ve numeric(10, 5)sıfır penaltyint 64 okuması; 0 ürün yazımıyla [ilk][w4-attempt1]/[ikinci][w4-attempt2] kayıtları korunur. Eksik davranış sessiz etkinleştirilmedi, decimal 0 doğrudan decimal olarak doğrulandı |
 
 Gerçek kaynak sayıları:
 
@@ -816,40 +816,60 @@ Gerçek kaynak sayıları:
 | Teslim |14|10|4 özgün new|
 | Teslim kuralı |5|5|—|
 | Ödev notu |5|5|—|
-| Not kategorisi/kalemi/öğrenci notu |3/7/24|3/7/24|D09 metadata ayrıca korunur|
+| Not kategorisi |3|3|D09 ek metadata 3 kayıtta ayrıca korunur|
+| Not kalemi |7|7|D09 ek metadata 7 kayıtta; kaynak puan sınırları canlıda da korunur|
+| Öğrenci notu |24|24|D09 ek metadata 24 kayıtta; raw/final puanlar canlıda da korunur|
 | Dosya/dizin metadata |9|0|6 fiziksel dosya+3 dizin metadata; 5 benzersiz içerik|
 
 **71 kaynak satırı=58 ürün+4 new+9 dosya/dizin satırı.** D09’un 199 metadata/config kaydı örtüşen bir koruma kümesidir; 4 bildirim ayarı buna dahildir, grandtotal’a ayrıca eklenmez. AUTH/CRS62 korunmuşIDeşleme/2 sistemrolü ve lost-info raporları ayrı görünür kalır; başka sahibin §4 kanıtları değiştirilmez. Kaynak ASG submission_files 0 olduğu için canlı file_entry/blob 0 doğru sonuçtur; 6 farklı alan dosya teslim diye yeniden etiketlenmedi. Sentetik FILE aktarım/AV/EICAR testleri bu gerçek 0’ın yerine geçirilmez.
 
 ### 5.5 YZ kaydı
 
-**Model ve sürüm: ** Codex, GPT-6 tabanlı; kesin alt sürüm görünür değil.
+**Model ve sürüm:** Codex, GPT-6 tabanlı; kesin alt sürüm görünür değil.
 
-**Adımlar/bağlam: ** WBS-1/2, 40 eşleme/13 karar/19 fixture, ortak runner/AUTH/CRS/FILE, kullanıcının ilettiği Zehra/Sinem yazılı onayı, #149 GRD/IAssignmentQuery, önceki gerçek kaynak ve test kanıtları.
+**Adımlar/bağlam:** WBS-1/2, 40 eşleme/13 karar/19 fixture, ortak runner/AUTH/CRS/FILE, kullanıcının ilettiği Zehra/Sinem yazılı onayı, #149 GRD/IAssignmentQuery, önceki gerçek kaynak ve test kanıtları.
 
-**Yapılan iş: ** Onaylı arşiv+CLI/backfill entegrasyonu, kayıpsız metadata/içerik/puan sınırı koruması, gerçek snapshot’ta import/tekrar/iki process-kill/regresyon ve bu nihai rapor. Ekipkodları yeni main’den korundu; arşiv kişisel içerikleri Git’e konmadı.
+**Yapılan iş:** Onaylı arşiv+CLI/backfill entegrasyonu, kayıpsız metadata/içerik/puan sınırı koruması, gerçek snapshot’ta import/tekrar/iki process-kill/regresyon ve bu nihai rapor. Ekipkodları yeni main’den korundu; arşiv kişisel içerikleri Git’e konmadı.
 
-**Düzeltmeler: ** Kapalıcomments/wordlimit ayarının açık allowlist’i; gerçek numeric(10, 5)0 penalty için integer yerine decimal okuma; gizli/koşullu etkinlik ve desteklenmeyen gradingpolitikalarında güvenli durma. İlk iki gerçek başarısız deneme korundu. ÖncekiPG53300/CS0103/Sonar takip kayıtları tarihsel kalır; üretim pooling/kalite eşiği değişmedi.
+**Düzeltmeler:** Kapalıcomments/wordlimit ayarının açık allowlist’i; gerçek numeric(10, 5)0 penalty için integer yerine decimal okuma; gizli/koşullu etkinlik ve desteklenmeyen gradingpolitikalarında güvenli durma. İlk iki gerçek başarısız deneme korundu. ÖncekiPG53300/CS0103/Sonar takip kayıtları tarihsel kalır; üretim pooling/kalite eşiği değişmedi.
 
-**Harcanan süre: ** İnsan: **Ölçülmedi**; aktif YZ: **Ölçülmedi**. Araç/test/CI sürelerinden süre türetilmedi, K17/COCOMO değiştirilmedi.
+**Harcanan süre:** İnsan: **Ölçülmedi**; aktif YZ:**Ölçülmedi**. Araç/test/CI sürelerinden süre türetilmedi, K17/COCOMO değiştirilmedi.
 
-**İnsan incelemesi/karar: ** Yazılı ekip kararı kullanıcı tarafından iletilmiştir; GitHub review uydurulmaz. Kullanıcı CI sonrası normal merge yetkisi verdi; teknik kabul gerçek kanıtla, merge CI ile izlenir.
+**İnsan incelemesi/karar:** Yazılı ekip kararı kullanıcı tarafından iletilmiştir; GitHub review uydurulmaz. Kullanıcı CI sonrası normal merge yetkisi verdi; teknik kabul gerçek kanıtla, merge CI ile izlenir.
 
-**Kanıt: ** [Kohort/kaynak özetleri][w 4-tests], [gerçek rapor][w 4-live], [kesinti][w 4-kills], [ayrıntılıprotokol][w 4-archive-report], [kendiYZkaydı](asg-wbs3/YZ-KAYDI.md).
+**Kanıt:** [Kohort/kaynak özetleri][w4-tests], [gerçek rapor][w4-live], [kesinti][w4-kills], [ayrıntılıprotokol][w4-archive-report], [kendiYZkaydı](asg-wbs3/YZ-KAYDI.md).
 
 ### 5.6 Sınırlılıklar ve kaybolan bilgi
 
-| Karar | Uygulanan kayıpsız arşiv | Açık davranış sınırı |
-| --- | --- | --- |
-|D03|4 boş new özgün durum/tüm kaynak alanlarıyla arşivlendi|Canlıya sahte draft/içerik/dosya üretilmedi; arşiv satırı canlıteslim değildir|
-|D09|4 ödev bildirim ayarı ve toplam 199 metadata/config kaynak değerleriyle arşivlendi|Bildirim, feedback eklentisi ve kaynak ağırlık/ayar davranışı yeni sistemde uygulanmış sayılmaz|
-|D13|stamps/resource/draft 6 dosya+3 dizin metadata; MoodleSHA1 ve tam metadata + içerik korundu|Bunlar canlımod_assign/submission değildir, uygulamadan sunulmaz; operatör kontrollü arşivdir|
+**Madde bazında bilgi durumu (08.12.2026).** Aşağıdaki sayılar #105’in [gerçek aktarım makbuzundan][w4-live], [arşiv bütünlük makbuzundan][w4-private-integrity] ve aynı onaylı arşivin `d03.json`, `d09.json`, `d13.json` kayıtlarından okunmuştur. Yeni aktarım veya işlevsel test çalıştırılmamıştır. “Canlı modelde/işlevde karşılık yok” ile “veri kayboldu” farklı durumlardır: kaynak değer özel arşivde korunuyorsa veri kaybı sayılmaz.
+
+| Madde / bilgi | Doğrulanmış sayı | Canlı hedef / arşivde korunan bilgi | Davranışsal karşılık ve kabul sınırı | Arşivlenmeden kaybolan veri |
+| --- | --- | --- | --- | --- |
+| Aktarılan çekirdek kayıtlar | **58 satır:** 4 ödev, 10 içerikli teslim, 5 kural, 5 ödev notu, 3 kategori, 7 kalem, 24 öğrenci notu | Canlı hedefte aynı ID/ilişki ve doğrulanan değerlerle mevcut; kaynak sayıları §5.4’te | Aktarım, arşivde tutulan ek işlevleri yeni sistemde etkinleştirmez | **0 satır** (doğrulanan §5 kapsamı) |
+| D03 — boş `new` teslimler | **4 kayıt**; kaynak teslim 14 = canlı 10 + arşiv 4 | Özgün `new` durumu ve tam kaynak alanları `d03.json` içinde; sahte içerik/draft yok | Canlı modelde içeriksiz `new` teslim karşılığı yok; kayıt canlı teslim yapılmadı | **0 kayıt**; dördü arşivde |
+| D09 — öğrenci bildirim ayarı (`assign`) | **4 ödev ayarı**, dördünde kaynak değer 1 | Tüm kaynak ödev kaydı/ayar değeri `d09.json` içinde; ödevin kendisi canlıda | Öğrenci bildirimi gönderme davranışı uygulanmadı; ayar verisi kaybolmadı | **0 ayar** |
+| D09 — modül metadata’sı (`modules`) | **23 kayıt** | `cron`, `search`, `visible`, `lastcron` ve kaynak kaydı arşivde | Bu 23 kayıt, 23 modülün bütün işlevlerinin taşındığı anlamına gelmez | **0 metadata kaydı** |
+| D09 — bölüm ek metadata’sı (`course_sections`) | **15 kayıt** | Kaynak ad/özet/biçim/görünürlük/sıra/zaman bilgileri arşivde; canlı bölüm öncülleri §4 kapsamındadır | Arşiv sayısı bölüm aktarımının başarısız olduğu veya her alanın canlıda eksik olduğu anlamına gelmez | **0 metadata kaydı** |
+| D09 — ders-etkinlik ek ayarları (`course_modules`) | **5 kayıt** | Kaynak etkinlik/bölüm ilişkisi ve ek ayarları arşivde; 4 ödevin aidiyeti canlıda ayrıca doğrulandı | Kaynak completion/görünüm/indirme vb. ayarlarının birebir çalışması iddia edilmez | **0 metadata kaydı** |
+| D09 — bağlam metadata’sı (`context`) | **81 kayıt** | Kaynak `path`, `depth`, `locked` ve bağlam satırı arşivde; kaynak aidiyet kontrolleri yapılmıştır | Tüm Moodle bağlam/yetki modelinin yeniden kurulduğu iddia edilmez; 81 bir hata veya yetki testi sayısı değildir | **0 metadata kaydı** |
+| D09 — eklenti yapılandırması (`assign_plugin_config`) | **28 kayıt:** 8 wordlimit/wordlimitenabled, 4 submission-comments, 16 feedback yapılandırması | Yedi yapılandırma türünün her birinden 4 kaynak satır; bu 28 satırın değerleri 0, özgün değerler arşivde | Wordlimit/comments/feedback işlevi geliştirildi sayılmaz. Bu 28 satır, 28 etkin davranış kaybı değildir | **0 yapılandırma kaydı** |
+| D09 — kategori ek metadata’sı (`grade_categories`) | **3 kayıt** | Kaynak yol/derinlik/zaman ve aggregation/visibility ek ayarları arşivde; 3 kategori canlıda | Bütün kaynak aggregation seçeneklerinin davranışsal eşdeğerliği iddia edilmez | **0 metadata kaydı** |
+| D09 — kalem ek metadata’sı (`grade_items`) | **7 kayıt**; bunların **4**’ünde `aggregationcoef2` sıfırdan farklı | Kaynak ağırlık/gösterim/pass/çarpan/zaman vb. ek metadata arşivde; 7 kalemin min/max sınırı canlıda aynı (6×0–100, 1×0–200) | Kaynak ağırlık/ayar davranışı aynı şekilde yeniden hesaplanmış sayılmaz; 4 ağırlık kaydı 7’nin alt kümesidir | **0 metadata kaydı** |
+| D09 — öğrenci notu ek metadata’sı (`grade_grades`) | **24 kayıt** | Kaynak aggregation-status/ağırlık/raw-sınır/format/değiştiren vb. ek metadata arşivde; 24 raw/final puan canlıda korunur | Kaynak not hesaplama geçmişi ve tüm ek ayarlar canlı davranış eşdeğerliği olarak kabul edilmez | **0 metadata kaydı** |
+| D09 — dosya ek metadata’sı (`files`) | **9 kayıt** | `pathnamehash` ve tam kaynak dosya satırı arşivde; aynı 9 satır D13’te de belgelenir | D13’e ayrıca eklenen 9 yeni dosya değildir; örtüşen metadata korumasıdır | **0 metadata kaydı** |
+| D13 — `assignfeedback_editpdf/stamps` | **4 dosya + 1 dizin metadata satırı** | Özgün metadata ve 4 fiziksel dosyanın içeriği özel arşivde | Canlı teslim alanına çevrilmedi; editpdf/stamps özelliği eklenmedi | **0 dosya / 0 metadata satırı** |
+| D13 — `mod_resource/content` | **1 dosya + 1 dizin metadata satırı** | Özgün metadata ve fiziksel içerik özel arşivde | Bu dosya canlı ASG teslimi olarak yeniden etiketlenmedi | **0 dosya / 0 metadata satırı** |
+| D13 — `user/draft` | **1 dosya + 1 dizin metadata satırı** | Özgün metadata ve fiziksel içerik özel arşivde | Kaynak taslak alanı yeni sistemde canlı taslak olarak oluşturulmadı | **0 dosya / 0 metadata satırı** |
+
+**Sayıların kapsamı ve mutabakatı:** D09 satırları **4+23+15+5+81+28+3+7+24+ 9 = 199 metadata/config kaydıdır**; alan sayısı değildir. Bildirim 4 ve sıfırdan farklı ağırlık 4 ilgili üst kümelerin içindedir. D13 **6 fiziksel dosya + 3 dizin metadata = 9 kaynak dosya satırıdır**; aynı 9 satır D09 `files` sayımında da bulunur ve tekrar toplanmaz. Altı dosyanın metadata’sı ayrı ayrı korunmuş, aynı içerik paylaşımı nedeniyle **5 benzersiz blob** saklanmıştır; bu tekilleştirme dosya kaybı değildir. Her fiziksel dosyada Moodle SHA-1, SHA-256 ve boyut eşleşmesi doğrulanmıştır.
+
+**Gerçek veri kaybı:** Doğrulanan **§5’in 71 çekirdek kaynak satırı, 199 ek metadata/config kaydı ve 6 fiziksel dosyası içinde arşivlenmeden kaybolduğu tespit edilen kayıt/dosya sayısı 0’dır**. 71 = 58 canlı + 4 arşivlenmiş new + 9 arşivlenmiş dosya/dizin satırı; 199 örtüşen metadata kümesi bu toplama eklenmez. Bu sonuç, tüm 499 Moodle tablosunun yeni sisteme taşındığı veya AUTH/CRS’nin §4.6’da raporladığı profil/parola/rol vb. kayıpların 0 olduğu anlamına gelmez. §4’ün sahibi ve gerçek kayıp tablosu değiştirilmemiştir. Arşivlenen bilgi veri kaybı; davranışsal karşılık eksikliği de kayıt/dosya kaybı olarak etiketlenmemiştir.
 
 Bu durum Zehra’nın konum/biçim/sayı/D13 SHA1 ve raporlama koşullarını ve Sinem’in veri kaybı olmadan arşivleme onayını uygular. ASG/FILE dönüşüm kayıtlarında da “yeni sistemde karşılığı olmayan veri arşivlendi” ile aktif davranış desteği ayrılmıştır.
 
 Bilinmeyen alanlar, dolu desteklenmeyen feedbackpayload’ı, etkin yorum eklentisi, gizli/koşullu etkinlik, temsil edilemeyen kategori/puan dönüşümü, gerçek rich text/gömülü dosya/grup/çoklu deneme/ölçek vb. genel olarak desteklenmiş değildir; güvenli engel korunur. Arşivlemeye konu kaynak değerler silinmedi/kısaltılmadı/yeniden hesaplanmadı. İç kurtarma journal’ı onaylı özel arşivin yerine kullanılmadı.
 
-**Kabulün sınırı: ** Bu özgün izole Moodle snapshot’ının onaylı arşivle birlikte aktarımı ve kesinti/tekrar kabulü sağlandı. Kurum üretim cutover/dağıtımı bu görev değildir; arşivlenen davranışlar ürün özelliğine dönüşmedi. Önceki başarısız kaynak/test kayıtları ve özel DB/filedir/hedef/arşiv kopyaları korunur. #142 T-FILE-02/12 Zehra’nın kullanıcı tarafından iletilen yazılı kesin kabulüyle bilinçli tasarım farkıdır. K17 Ölçülmedi kayıtları kabul edildi. K8 tarayıcı 50 VU ölçülemedi/donanım sınırlılığı olarak kapatıldı; geçerli 5 VU sonuçları ve K10 DB RAM başarısızlığı korunur.
+**Kabulün sınırı:** Bu özgün izole Moodle snapshot’ının onaylı arşivle birlikte aktarımı ve kesinti/tekrar kabulü sağlandı. Kurum üretim cutover/dağıtımı bu görev değildir; arşivlenen davranışlar ürün özelliğine dönüşmedi. Önceki başarısız kaynak/test kayıtları ve özel DB/filedir/hedef/arşiv kopyaları korunur. #142 T-FILE-02/12 Zehra’nın kullanıcı tarafından iletilen yazılı kesin kabulüyle bilinçli tasarım farkıdır. K17 Ölçülmedi kayıtları kabul edildi. K8 tarayıcı 50 VU ölçülemedi/donanım sınırlılığı olarak kapatıldı; geçerli 5 VU sonuçları ve K10 DB RAM başarısızlığı korunur.
 
 [w4-archive-report]: ../ortam/testler/asg-grd/aktarim-gercek/APPROVED-ARCHIVE.md
 [w4-map]: ../ortam/testler/asg-grd/aktarim-gercek/mapping-bridge.json

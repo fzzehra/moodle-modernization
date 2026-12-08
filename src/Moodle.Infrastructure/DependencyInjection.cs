@@ -122,7 +122,7 @@ public static class DependencyInjection
         // demekti. Diğer Fake/gerçek çiftleriyle (ICurrentUser, IAccessPolicy, IFileService) aynı desene
         // getirildi: üretimde ADV'nin gerçek servisi bağlanana kadar PLAN açıkça başarısız olur.
         // ADV 1 (Sinem): üretimde gerçek ADV servisleri; geliştirme sahteleri açıkken sahte veri (sessiz düşüş yok).
-        services.AddScoped<IPrerequisiteQuery>(sp => useDevelopmentFakes(sp) ? new FakePrerequisiteQuery()
+        services.AddScoped<IPrerequisiteQuery>(sp => useDevelopmentFakes(sp) ? new FakePrerequisiteQuery(sp.GetRequiredService<FakeAdvisingState>())
             : ActivatorUtilities.CreateInstance<Moodle.Infrastructure.Advising.AdvPrerequisiteQuery>(sp));
         services.AddScoped<ICapacityQuery>(sp => useDevelopmentFakes(sp) ? new FakeCapacityQuery()
             : ActivatorUtilities.CreateInstance<Moodle.Infrastructure.Advising.AdvCapacityQuery>(sp));
@@ -140,6 +140,9 @@ public static class DependencyInjection
         // ADV 1 yönetimi (Sinem): kontenjan ve danışman onayı ayarı; aynı ADV kilidi (K1). Sahtesi yok: API, AUTH yer
         // tutucularıyla açılmaz (AdvAuthorization).
         services.AddScoped<ICourseAdvisingSettingsService, Moodle.Infrastructure.Advising.AdvCourseAdvisingSettingsService>();
+        services.AddScoped<ICompletionManagementService>(sp => useDevelopmentFakes(sp)
+            ? ActivatorUtilities.CreateInstance<FakeCompletionManagementService>(sp)
+            : ActivatorUtilities.CreateInstance<Moodle.Infrastructure.Advising.AdvCompletionManagementService>(sp));
         services.AddSingleton<FakeAdvisingState>();
         // Gerçek CRS komutu; geliştirme sahteleri açıkken sahte ADV servisleriyle aynı bellek içi durumu paylaşan sahte.
         services.AddScoped<ICourseEnrolmentCommand>(sp => useDevelopmentFakes(sp)

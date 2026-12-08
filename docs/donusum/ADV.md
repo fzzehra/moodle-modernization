@@ -150,7 +150,7 @@ Ekip kararıyla CRS kayıt tablosuna `EnrolledBy` ve `EnrolledAt` eklendi (#85).
 
 ### Yolu
 
-Ekip kararıyla tamamlama ADV'de ayrı tabloda tutulur ve Moodle verisi aktarımla taşınır; aktarım boş veritabanına, Moodle kimlikleri korunarak yapılır. Adım ortak aktarım CLI'ına bağlandı (#118, #128). Öğretmen veya yöneticinin tamamlama işaretlemesi (`adv.completion.manage`, #123 ile `CapabilityRules`'ta tanımlı) için servis ve uç yazılmadı.
+Ekip kararıyla tamamlama ADV'de ayrı tabloda tutulur ve Moodle verisi aktarımla taşınır; aktarım boş veritabanına, Moodle kimlikleri korunarak yapılır. Adım ortak aktarım CLI'ına bağlandı (#118, #128). Öğretmen veya yöneticinin tamamlama işaretlemesi (`adv.completion.manage`, #123 ile `CapabilityRules`'ta tanımlı) için [servis altyapısı](../../src/Moodle.Infrastructure/Advising/AdvCompletionManagementService.cs) eklendi. Ders bağlamında yetki kontrolü yapılır. Yazımlar K1 → yaşam döngüsü kilidini alır ve dersin silinme durumunu tekrar okur. MoodleImport kayıtları listelenebilir ve yönetim yazımına kapalıdır. GET/PUT/DELETE uçları tamamlandı. Aktarılmış kayda yazım `409 adv_completion_imported` verir. Hedefin AUTH kaydı doğrulanır; etkin ders kaydı aranmaz. Sürüm alanı yoktur, kilit altında en son geçerli yazım kalır. Commit sonrası uygulama günlüğü işlem türünü, yapanı, işlem zamanını ve hedefi kaydeder. [Ortak sözleşme](../ADV-Ortak-Sozlesmeler-v3.md#ders-tamamlama-yönetimi-adv-1)
 
 ### Yenide
 
@@ -178,7 +178,7 @@ K4 ile ADV yetenekleri `CapabilityRules`'a eklendi (İrem, #123). WBS-2 ve sözl
 
 | Gereksinim | Test | Kanıt türü ve sonuç |
 | --- | --- | --- |
-| ADV-BR-04 (ADV 1 tarafı) | T-ADV-E03 (Moodle, tarihsel); `AdvCourseSettingsTests` (7; ör. `Endpoints_require_a_session_and_adv_capacity_manage_in_the_course_context`, `Concurrent_updates_with_the_same_version_have_exactly_one_winner`, `Update_waits_for_a_running_capacity_gate_and_the_next_gate_reads_the_new_limit`) | **Yeni koşu:** geçti. `adv.request.create`, `adv.prerequisite.manage` ve `adv.completion.manage` `CapabilityRules`'ta tanımlı ama ADV servislerinde **uygulanmıyor** (talep servisi oturumu olan her kullanıcıya açık; yönetim uçları yok). **WBS-5 bekliyor.** |
+| ADV-BR-04 (ADV 1 tarafı) | T-ADV-E03 (Moodle, tarihsel); `AdvCourseSettingsTests` (7; ör. `Endpoints_require_a_session_and_adv_capacity_manage_in_the_course_context`, `Concurrent_updates_with_the_same_version_have_exactly_one_winner`, `Update_waits_for_a_running_capacity_gate_and_the_next_gate_reads_the_new_limit`) | **Yeni koşu:** geçti. `adv.completion.manage` tamamlama servis altyapısında uygulanır (bkz. §5). Talep ve ön şart yönetiminin durumları kendi kayıtlarında izlenir. **WBS-5 bekliyor.** |
 
 ## 7. Danışman ataması sorgusu (`IAdvisorAssignmentQuery`; K4)
 
@@ -284,7 +284,7 @@ Moodle'da karşılığı olmadığı için WBS-5 karşılaştırması yapılmad�
 | Kayıt anahtarı, kohort kısıtı (self-enrolment) | Taşınmadı; ADV'nin kapsamında değil. |
 | Ön şart tanımlama (ADV-FR-01) | **Yapılmadı.** Servis, API ve sayfa yok; döngüsel ön şart ve yol adları ekip kararını bekliyor. |
 | Öğrenci kayıt talebi API'si ve sayfası | **Yapılmadı.** `IEnrolmentRequestService` yalnız servis düzeyinde var; uçtan uca kabul (T-ADV-01–03, 06) bunu bekliyor. |
-| Tamamlanan dersin elle işaretlenmesi | **Yapılmadı.** `adv.completion.manage` tanımlı, servis ve uç yok. Sözleşme 08.12.2026'da kararlaştırıldı ([WBS-2 §3.3.2][wbs2-adv]): `GET`/`PUT`/`DELETE /courses/{id}/completions...`; `MoodleImport` kaydı `409 adv_completion_imported`; `Version` yok, lifecycle kilidiyle son yazım kalır (bilinçli sınır); etkin Student kaydı şartı aranmaz. |
+| Tamamlanan dersin elle işaretlenmesi | **Yapıldı.** Sözleşme 08.12.2026'da kararlaştırıldı ([WBS-2 §3.3.2][wbs2-adv]). GET/PUT/DELETE uçları ders bağlamında `adv.completion.manage` kullanır. `MoodleImport` kaydı `409 adv_completion_imported` ile korunur. `Version` yok, K1 → yaşam döngüsü kilidiyle son geçerli yazım kalır. Etkin Student kaydı aranmaz. Arayüz bu kapsamın dışında. |
 | K4 `adv.request.create` | `CapabilityRules`'ta kural var (#123), talep servisi uygulamıyor; "öğrenci" tanımı ekip kararı. |
 | Ders silmede bağlı tamamlama ölçütlerinin kaldırılması (`clear_criteria()`) | Başka bir dersin ön şartı olan ders silinemez (`409 course_required_as_prerequisite`); bilinçli fark (§8). |
 | Ders silmede kayıt ve tamamlama verisinin silinmesi | Talepler silinmez, `CourseDeletedAt` ile işaretlenir; Pending → `CourseDeleted`. Ön şart, kontenjan ve tamamlama satırları silinir (§8). |

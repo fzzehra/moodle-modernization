@@ -1108,7 +1108,7 @@ Yollar `/api/v1` önekini ve §3.4.2'deki hata biçimini kullanır (`401/403/404
 | DELETE | `/courses/{courseId}/prerequisites/{ruleId}?version=N` | — | `204` veya `409 version_conflict` | `adv.prerequisite.manage` |
 | POST | `/students/{studentId}/advisor` | `advisorUserId` | `200` güncel atama | Yönetici |
 | POST | `/courses/{courseId}/enrollment-requests` | — (öğrenci kimliği oturumdan alınır) | `201` talep (`pending`/`autoApproved`) veya `422` (sağlanmayan zorunlu ön şart) | Öğrenci (K4: hedef derste henüz rolü olmayan, yönetici olmayan herkes — bkz. `CapabilityRules.AdvRequestCreate`) |
-| GET | `/courses/{courseId}/completions` | — | `200` tamamlama listesi (`studentUserId, completedAt, source`) | `adv.completion.manage` (ders bağlamından bağımsız: site yöneticisi veya öğretmen) |
+| GET | `/courses/{courseId}/completions` | — | `200` tamamlama listesi (`studentUserId, courseId, completedAt, source`) | `adv.completion.manage` (ders bağlamında: site yöneticisi veya ilgili dersin öğretmeni) |
 | PUT | `/courses/{courseId}/completions/{studentUserId}` | `completedAt` | `200` güncel kayıt veya `409 adv_completion_imported` (`source=MoodleImport` kaydı değiştirilemez) | `adv.completion.manage` |
 | DELETE | `/courses/{courseId}/completions/{studentUserId}` | — | `204` veya `409 adv_completion_imported` | `adv.completion.manage` |
 
@@ -1128,7 +1128,7 @@ Yollar `/api/v1` önekini ve §3.4.2'deki hata biçimini kullanır (`401/403/404
 | `POST`/`GET`/`PUT`/`DELETE /courses/{id}/prerequisites...` | ADV-FR-01 | Sözleşme kararlaştırıldı (08.12.2026); servis/fake/API tamamlandı, PR bekliyor |
 | `POST /courses/{id}/enrollment-requests` | ADV-FR-02, 03, 06 | Henüz yazılmadı |
 | `POST /students/{id}/advisor` | ADV-FR-04 (danışman ataması önkoşulu) | Henüz yazılmadı |
-| `GET`/`PUT`/`DELETE /courses/{id}/completions...` | Tamamlanan dersin elle işaretlenmesi (ADV-FR-01/02'nin tamamlama verisi) | Sözleşme kararlaştırıldı (08.12.2026), henüz yazılmadı |
+| `GET`/`PUT`/`DELETE /courses/{id}/completions...` | Tamamlanan dersin elle işaretlenmesi (ADV-FR-01/02'nin tamamlama verisi) | Sözleşme kararlaştırıldı (08.12.2026) ve servis/uçlar uygulandı |
 | ~~`GET /eligible-courses`~~ | ADV-FR-07 | PLAN'a taşındı (`GET /students/me/plan`) |
 
 #### 3.3.4 Açık noktalar
@@ -1136,7 +1136,7 @@ Yollar `/api/v1` önekini ve §3.4.2'deki hata biçimini kullanır (`401/403/404
 - ~~CRS'nin kayıt API'si henüz yazılmadı~~ — çözüldü: onay kararı CRS'nin `ICourseEnrolmentCommand`'ını senkron çağırır (ADV kendi `user_enrolments` yazmaz).
 - ~~Kontenjan bilgisinin ADV'ye CRS'den nasıl geleceği~~ — çözüldü: `advising-settings`teki `maxActiveStudents` ADV'nin kendi verisi; etkin öğrenci sayımı K2 kararına göre (yalnızca etkin kayıtlar).
 - Ön şart kuralı tanımlama (`prerequisites`) sözleşmesi kararlaştırıldı ve servis/fake/API düzeyinde tamamlandı (yukarıdaki sözleşme kararına bakınız); PR henüz açılmadı. Öğrenciye danışman atama (`/advisor`) ve öğrencinin kendi kayıt talebini oluşturma (`POST enrollment-requests`) uçları hâlâ yazılmadı — K4'ün ilgili yeteneği (`adv.request.create`) `CapabilityRules`'ta hazır, ucun kendisi bekliyor.
-- Tamamlama yönetimi uçları (`completions`) için sözleşme kararlaştırıldı (yukarı bakınız) ama servis/uç henüz yazılmadı; `adv.completion.manage` yetkisi `CapabilityRules`'ta zaten tanımlı (08.12.2026 doğrulandı).
+- Tamamlama yönetimi uçları (`completions`) için sözleşme kararlaştırıldı (yukarı bakınız) ve servis/uçlar uygulandı; `adv.completion.manage` yetkisi `CapabilityRules`'ta zaten tanımlı (08.12.2026 doğrulandı).
 - Danışmana "yeni talep var" bildirimi ilk sürüm kapsamı dışıdır (bkz. WBS-1 §4.3.8).
 
 ### 3.4 Ödev ve teslim (Aslı Ceren)

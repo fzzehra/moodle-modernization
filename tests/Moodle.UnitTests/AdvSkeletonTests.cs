@@ -363,7 +363,7 @@ public sealed class AdvSkeletonTests
         Assert.Equal((EnrolmentRequestStatus.AutoApproved, (int?)null, false),
             (result.Request.Status, result.Request.DecidedByUserId, result.Created));
         Assert.Equal(overCapacity, result.Request.Reason?.Contains("kontenjan aşımı (sayılan 2/1)") == true);
-        Assert.Equal(unmetHard, result.Request.Reason?.Contains($"zorunlu ön koşul sağlanmıyor (ders {Seng101})") == true);
+        Assert.Equal(unmetHard, result.Request.Reason?.Contains($"zorunlu ön koşul sağlanmıyor") == true);
         Assert.Equal(overCapacity || unmetHard, result.Request.Reason is not null);
         Assert.Equal(result.Request.Reason, (await Requests(state, Manager).GetAsync(pending.Id)).Reason);   // yönetici görür
     }

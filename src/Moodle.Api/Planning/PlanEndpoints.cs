@@ -22,10 +22,11 @@ public static class PlanEndpoints
         var api = endpoints.MapGroup("/api/v1").WithTags("PLAN");
 
         // PLAN-FR-01–04, PLAN-NFR-01: öğrencinin kendi planı; kimlik yalnızca oturumdan alınır (GRD-FR-02 deseni).
+        // Kendi planını gören öğrenci için çağıran da aynı kişidir (callerId == studentId).
         api.MapGet("/students/me/plan", async (PlanAuthorization auth, PlanRecommendationService plan, CancellationToken ct) =>
         {
             var studentId = auth.RequireSessionUserId();
-            return TypedResults.Ok(await plan.BuildPlanAsync(studentId, ct));
+            return TypedResults.Ok(await plan.BuildPlanAsync(studentId, callerId: studentId, ct));
         });
 
         // ADV-FR-07: reddedilen bir ders için alternatif öneri, PLAN'ın kendi önerilen listesinden.
@@ -33,15 +34,16 @@ public static class PlanEndpoints
             PlanAuthorization auth, PlanRecommendationService plan, CancellationToken ct) =>
         {
             var studentId = auth.RequireSessionUserId();
-            return TypedResults.Ok(await plan.SuggestAlternativesAsync(studentId, rejectedCourseId, ct));
+            return TypedResults.Ok(await plan.SuggestAlternativesAsync(studentId, callerId: studentId, rejectedCourseId, ct));
         });
 
-        // PLAN-FR-05: danışman/yönetici salt okunur görünüm.
+        // PLAN-FR-05: danışman/yönetici salt okunur görünüm. Gizli ders görünürlüğü çağıranın (danışman/
+        // yönetici) yetkisine göre değerlendirilir, hedef öğrencinin değil (bkz. PlanRecommendationService).
         api.MapGet("/students/{studentId:int}/plan", async (int studentId, PlanAuthorization auth,
             PlanRecommendationService plan, CancellationToken ct) =>
         {
-            await auth.RequireCanViewAsync(studentId, ct);
-            return TypedResults.Ok(await plan.BuildPlanAsync(studentId, ct));
+            var callerId = await auth.RequireCanViewAsync(studentId, ct);
+            return TypedResults.Ok(await plan.BuildPlanAsync(studentId, callerId, ct));
         });
 
         return endpoints;

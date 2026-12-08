@@ -17,7 +17,7 @@ public static class FileEndpoints
 {
     public static IEndpointRouteBuilder MapFileEndpoints(this IEndpointRouteBuilder endpoints)
     {
-        var api = endpoints.MapGroup("/api/v1").WithTags("FILE");
+        var api = endpoints.MapGroup("/api/v1").WithTags("FILE").AddEndpointFilter<CookieWriteProtection>();
 
         // FILE-FR-02: taslaktaki dosyalar hedef alana taşınır.
         api.MapPost("/file-areas/{contextId:int}/{component}/{area}/{itemId:long}/commit",

@@ -3,6 +3,7 @@ using System.Text.Json;
 using Bunit;
 using Microsoft.Extensions.DependencyInjection;
 using Moodle.Web.Adv;
+using Moodle.Web.Auth;
 using Moodle.Web.Pages;
 using static Moodle.UnitTests.GrdWebTestSupport;
 
@@ -12,32 +13,49 @@ public sealed class AdvManagementUiTests
 {
     private const string Completions = "/api/v1/courses/7/completions";
     private const string Settings = "/api/v1/courses/7/advising-settings";
+    private const string Permissions = "/api/v1/auth/permissions?courseId=7&capabilities=adv.prerequisite.manage";
 
     private static BunitContext Context(Func<GrdWebRequest, HttpResponseMessage> respond, out GrdWebHandler handler)
     {
         var context = new BunitContext();
         handler = new GrdWebHandler((request, _) => Task.FromResult(respond(request)));
         context.Services.AddSingleton(new AdvApiClient(new HttpClient(handler) { BaseAddress = new("http://localhost/") }));
+        context.Services.AddSingleton(new AuthApiClient(new HttpClient(handler) { BaseAddress = new("http://localhost/") }));
         return context;
     }
 
     private static HttpResponseMessage Failure(HttpStatusCode status, string code) =>
         Json(new { error = new { code } }, status);
 
+    // prerequisites: "granted" yetki verilir, "missing" yetki listede yok, "failed" yetki sorgusu başarısız (500).
     [Theory]
-    [InlineData(true)]
-    [InlineData(false)]
-    public async Task Course_links_require_independent_successful_management_checks(bool allowCompletions)
+    [InlineData(true, false, "missing")]
+    [InlineData(false, true, "missing")]
+    [InlineData(false, false, "granted")]
+    [InlineData(false, true, "failed")]
+    [InlineData(true, true, "granted")]
+    public async Task Course_links_require_independent_successful_management_checks(bool allowCompletions, bool allowSettings, string prerequisites)
     {
-        await using var context = Context(request =>
-            (request.PathAndQuery == Completions) == allowCompletions
-                ? Json(allowCompletions ? (object)Array.Empty<AdvCompletion>() : new AdvCourseSettings(7, null, false, 0))
-                : Failure(HttpStatusCode.Forbidden, "forbidden"), out var handler);
+        await using var context = Context(request => request.PathAndQuery switch
+        {
+            Completions when allowCompletions => Json(Array.Empty<AdvCompletion>()),
+            Settings when allowSettings => Json(new AdvCourseSettings(7, null, false, 0)),
+            Permissions when prerequisites == "granted" => Json(new AuthPermissions(7, ["adv.prerequisite.manage"])),
+            Permissions when prerequisites == "missing" => Json(new AuthPermissions(7, [])),
+            Permissions => Failure(HttpStatusCode.InternalServerError, "internal_error"),
+            _ => Failure(HttpStatusCode.Forbidden, "forbidden")
+        }, out var handler);
         var page = context.Render<AdvManagementLinks>(p => p.Add(x => x.CourseId, 7));
-        page.WaitForAssertion(() => Assert.Equal(
-            allowCompletions ? "courses/7/manage-completions" : "courses/7/manage-advising-settings",
-            Assert.Single(page.FindAll("a")).GetAttribute("href")));
-        Assert.Equal(2, handler.Requests.Count);
+        // Ön koşul bağlantısı yalnız adv.prerequisite.manage yetkisine bağlıdır; danışmanlık ayarları denetiminden bağımsızdır.
+        string[] expected =
+        [
+            .. allowCompletions ? ["courses/7/manage-completions"] : Array.Empty<string>(),
+            .. allowSettings ? ["courses/7/manage-advising-settings"] : Array.Empty<string>(),
+            .. prerequisites == "granted" ? ["courses/7/manage-prerequisites"] : Array.Empty<string>(),
+        ];
+        page.WaitForAssertion(() => Assert.Equal(expected, page.FindAll("a").Select(a => a.GetAttribute("href"))));
+        Assert.Equal(3, handler.Requests.Count);
+        Assert.All(handler.Requests, r => Assert.Equal("GET", r.Method));
     }
 
     [Theory]

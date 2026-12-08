@@ -3,6 +3,10 @@ const routes = [
     { method: "GET", pattern: /^courses\/\d+\/(?:completions|advising-settings)$/, query: /^$/ },
     { method: "PUT", pattern: /^courses\/\d+\/(?:completions\/\d+|advising-settings)$/, query: /^$/ },
     { method: "DELETE", pattern: /^courses\/\d+\/completions\/\d+$/, query: /^$/ },
+    { method: "GET", pattern: /^courses\/\d+\/prerequisites$/, query: /^$/ },
+    { method: "POST", pattern: /^courses\/\d+\/prerequisites$/, query: /^$/ },
+    { method: "PUT", pattern: /^courses\/\d+\/prerequisites\/\d+$/, query: /^$/ },
+    { method: "DELETE", pattern: /^courses\/\d+\/prerequisites\/\d+$/, query: /^\?version=\d+$/ },
     { method: "GET", pattern: /^enrollment-requests$/, query: /^\?status=pending$/ },
     { method: "POST", pattern: /^enrollment-requests\/\d+\/decision$/, query: /^$/ }
 ];

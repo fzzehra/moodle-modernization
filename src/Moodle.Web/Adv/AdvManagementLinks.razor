@@ -1,4 +1,6 @@
+@using Moodle.Web.Auth
 @inject AdvApiClient Api
+@inject AuthApiClient Auth
 @implements IDisposable
 
 @if (_completions)
@@ -9,12 +11,19 @@
 {
     <a href="@($"courses/{CourseId}/manage-advising-settings")">Danışmanlık ayarlarını yönet</a>
 }
+@if (_prerequisites)
+{
+    @* Ön koşul listesi (GET) dersi görebilen herkese açıktır, yönetim yetkisini göstermez. Bağlantı, mevcut
+       AUTH permissions ucuyla doğrudan adv.prerequisite.manage yetkisine bağlıdır; yazımları sunucu ayrıca denetler. *@
+    <a href="@($"courses/{CourseId}/manage-prerequisites")">Ön koşulları yönet</a>
+}
 
 @code {
     [Parameter] public int CourseId { get; set; }
     private readonly CancellationTokenSource _lifetime = new();
     private bool _completions;
     private bool _settings;
+    private bool _prerequisites;
     private bool _disposed;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -23,12 +32,14 @@
         var token = _lifetime.Token;
         var completions = IsAllowedAsync(() => Api.CompletionsAsync(CourseId, token));
         var settings = IsAllowedAsync(() => Api.SettingsAsync(CourseId, token));
+        var prerequisites = CanManagePrerequisitesAsync(token);
         try
         {
-            await Task.WhenAll(completions, settings);
+            await Task.WhenAll(completions, settings, prerequisites);
             if (_disposed) return;
             _completions = await completions;
             _settings = await settings;
+            _prerequisites = await prerequisites;
             StateHasChanged();
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
@@ -38,6 +49,13 @@
     {
         try { await probe(); return true; }
         catch (AdvApiException) { return false; }
+    }
+
+    /// <summary>Yetki sorgusu başarısız olursa (oturum, bağlantı, geçersiz yanıt) bağlantı gösterilmez.</summary>
+    private async Task<bool> CanManagePrerequisitesAsync(CancellationToken token)
+    {
+        try { return await Auth.HasCapabilityAsync(CourseId, AdvPrerequisiteMessages.ManageCapability, token); }
+        catch (AuthApiException) { return false; }
     }
 
     public void Dispose()

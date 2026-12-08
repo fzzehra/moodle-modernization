@@ -1,0 +1,261 @@
+@page "/courses/{CourseId:int}/manage-prerequisites"
+@rendermode InteractiveServer
+@using Moodle.Web.Adv
+@using Moodle.Web.Auth
+@using Moodle.Web.Crs
+@inherits AdvManagementPage
+@inject CrsApiClient Courses
+@inject AuthApiClient Auth
+
+@* YZ destekli (Claude Code). ADV 1 (Sinem) ön koşul yönetimi (ADV-FR-01, ADV-FR-03; sözleşme §8 K9/K9b).
+   Düzen ve akış #165 yönetim sayfalarını izler (AdvManagementPage, crs-* sınıfları, satır içi silme onayı).
+   Yetki, kendine ön koşul, tekrar, döngü, gerekli ders görünürlüğü ve sürüm kuralları sunucudadır; sayfa bunları
+   yeniden üretmez, yalnızca sunucunun koduna göre ileti gösterir. Listede çağıranın göremediği gerekli derse ait
+   kural yoktur (K9b, sunucu süzer). Yazımlar adv-api.js üzerinden antiforgery belirteciyle gider. *@
+<PageTitle>Ders ön koşulları · Moodle</PageTitle>
+<nav class="crs-breadcrumb" aria-label="Ders gezinme"><a href="@($"courses/{CourseId}")">Ders detayı</a><span>/ Ön koşullar</span></nav>
+<div class="crs-heading"><h1>Ders ön koşulları</h1>
+    @if (_rows is not null)
+    {
+        <button type="button" class="crs-primary" disabled="@Busy" @onclick="StartNew">Ön koşul ekle</button>
+    }
+</div>
+<noscript><p>Ön koşul yönetimi için JavaScript'i etkinleştirin.</p></noscript>
+
+@if (Busy) { <p role="status" class="crs-notice">İşlem sürüyor…</p> }
+@if (Error is not null)
+{
+    <div role="alert" class="crs-notice crs-error" data-error-code="@Error.Code"><p>@AdvPrerequisiteMessages.For(Error)</p>
+        <button type="button" disabled="@Busy" @onclick="ReloadAsync">Güncel listeyi yükle</button>
+    </div>
+}
+@if (Success is not null) { <p role="status" class="crs-notice crs-success">@Success</p> }
+@if (_rows is { Count: 0 }) { <p class="crs-panel">Bu derse tanımlı ön koşul yok.</p> }
+@if (_rows is { Count: > 0 })
+{
+    <div class="crs-table-wrap"><table>
+        <caption>Ders ön koşulları</caption>
+        <thead><tr><th scope="col">Gerekli ders</th><th scope="col">Tür</th><th scope="col">Not</th><th scope="col">İşlemler</th></tr></thead>
+        <tbody>
+            @foreach (var row in _rows)
+            {
+                <tr @key="row.Id" data-rule-id="@row.Id">
+                    <th scope="row">@CourseLabel(row.RequiredCourseId)<span class="crs-secondary">Ders #@row.RequiredCourseId</span></th>
+                    <td>@AdvPrerequisiteMessages.KindName(row.Kind)</td>
+                    <td>@(row.Note ?? "—")</td>
+                    <td>
+                        <div class="crs-actions">
+                            <button type="button" disabled="@Busy" @onclick="() => Edit(row)">Düzenle</button>
+                            <button type="button" class="crs-danger" disabled="@Busy" @onclick="() => AskDelete(row)">Sil</button>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table></div>
+}
+@if (_editing)
+{
+    <section class="crs-panel" aria-label="Ön koşul formu">
+        <h2>@(_ruleId is null ? "Ön koşul ekle" : "Ön koşulu düzenle")</h2>
+        @if (_server is { } server)
+        {
+            <p class="crs-muted" data-server-version="@server.Version">Sunucudaki güncel hâl: @CourseLabel(server.RequiredCourseId) (Ders #@server.RequiredCourseId),
+                @AdvPrerequisiteMessages.KindName(server.Kind)@(server.Note is null ? "" : $", not: {server.Note}"). Değerleriniz korunuyor; kaydetmek güncel sürümün üzerine yazar.</p>
+        }
+        <label for="adv-prereq-required">Gerekli dersin kimliği</label>
+        <input id="adv-prereq-required" type="number" min="1" @bind="_required" disabled="@Busy" />
+        <label for="adv-prereq-kind">Tür</label>
+        <select id="adv-prereq-kind" @bind="_kind" disabled="@Busy">
+            <option value="@AdvPrerequisiteMessages.Hard">@AdvPrerequisiteMessages.KindName(AdvPrerequisiteMessages.Hard): sağlanmazsa kayıt engellenir</option>
+            <option value="@AdvPrerequisiteMessages.Soft">@AdvPrerequisiteMessages.KindName(AdvPrerequisiteMessages.Soft): sağlanmazsa yalnızca uyarı</option>
+        </select>
+        <label for="adv-prereq-note">Not (isteğe bağlı)</label>
+        <textarea id="adv-prereq-note" rows="2" maxlength="@AdvPrerequisiteMessages.NoteMaxLength" disabled="@Busy"
+                  value="@_note" @onchange="e => _note = e.Value?.ToString()"></textarea>
+        @if (_validation is not null) { <p role="alert" class="crs-error">@_validation</p> }
+        <div class="crs-actions">
+            <button type="button" class="crs-primary" disabled="@(Busy || _needsNewVersion)" @onclick="SaveAsync">Kaydet</button>
+            <button type="button" disabled="@Busy" @onclick="CancelEditor">Vazgeç</button>
+        </div>
+    </section>
+}
+@if (_delete is { } doomed)
+{
+    <section class="crs-panel" aria-label="Silme onayı">
+        <p>@CourseLabel(doomed.RequiredCourseId) (Ders #@doomed.RequiredCourseId) ön koşulu silinsin mi?</p>
+        <div class="crs-actions">
+            <button type="button" class="crs-danger" disabled="@Busy" @onclick="() => DeleteAsync(doomed)">Silmeyi onayla</button>
+            <button type="button" disabled="@Busy" @onclick="CancelDelete">Vazgeç</button>
+        </div>
+    </section>
+}
+
+@code {
+    private readonly Dictionary<int, string?> _names = new();
+    private List<AdvPrerequisiteRule>? _rows;
+    private bool _editing;
+    private int? _ruleId;
+    private int? _required;
+    private int _kind = AdvPrerequisiteMessages.Hard;
+    private string? _note;
+    private long _version;
+    private bool _needsNewVersion;
+    private AdvPrerequisiteRule? _server;
+    private AdvPrerequisiteRule? _delete;
+    private string? _validation;
+
+    private string CourseLabel(int courseId) => _names.GetValueOrDefault(courseId) ?? $"Ders #{courseId}";
+
+    protected override void Clear()
+    {
+        _rows = null;
+        _names.Clear();
+        _delete = null;
+        CancelEditor();
+    }
+
+    protected override async Task LoadAsync(int course, CancellationToken token)
+    {
+        // GET listesi dersi görebilen herkese açıktır, yönetim yetkisini göstermez. Erişim, mevcut AUTH permissions ucuyla
+        // doğrudan adv.prerequisite.manage yetkisine bağlıdır; yetki doğrulanmadan liste istenmez. Yazımları sunucu denetler.
+        await RequireManageAsync(course, token);
+        var rows = await Api.PrerequisitesAsync(course, token);
+        if (token.IsCancellationRequested || CourseId != course) return;
+        _rows = rows.OrderBy(r => r.Id).ToList();
+        _delete = null;
+        RefreshEditor();
+        await LoadNamesAsync(_rows.Select(r => r.RequiredCourseId), token);
+    }
+
+    /// <summary>Yetki yoksa ya da sorgu başarısızsa denetimler temizlenir ve sayfa yalnızca iletiyi gösterir.</summary>
+    private async Task RequireManageAsync(int course, CancellationToken token)
+    {
+        bool allowed;
+        try { allowed = await Auth.HasCapabilityAsync(course, AdvPrerequisiteMessages.ManageCapability, token); }
+        catch (AuthApiException ex)
+        {
+            if (CourseId == course) Clear();
+            throw AdvPrerequisiteMessages.AccessCheckFailed(ex);
+        }
+        if (allowed) return;
+        if (CourseId == course) Clear();
+        throw AdvPrerequisiteMessages.Denied();
+    }
+
+    /// <summary>Sürüm çakışmasından sonra yeniden yüklemede taslak korunur, sürüm güncellenir; kural silinmişse form kapanır.</summary>
+    private void RefreshEditor()
+    {
+        if (!_editing || _ruleId is not { } id || _rows is null) return;
+        var current = _rows.FirstOrDefault(r => r.Id == id);
+        if (current is null)
+        {
+            CancelEditor();
+            Success = "Düzenlediğiniz ön koşul artık yok; liste güncellendi.";
+            return;
+        }
+        if (_needsNewVersion || current.Version != _version) _server = current;
+        _version = current.Version;
+        _needsNewVersion = false;
+    }
+
+    /// <summary>Ders adları mevcut CRS ucundan okunur; okunamazsa (403/404/bağlantı) "Ders #id" gösterilir.</summary>
+    private async Task LoadNamesAsync(IEnumerable<int> courseIds, CancellationToken token)
+    {
+        var missing = courseIds.Distinct().Where(id => !_names.ContainsKey(id)).ToArray();
+        var lookups = missing.Select(async id =>
+        {
+            try { return (id, (string?)(await Courses.CourseAsync(id, token)).FullName); }
+            catch (CrsApiException) { return (id, (string?)null); }
+        });
+        foreach (var (id, name) in await Task.WhenAll(lookups))
+            if (!token.IsCancellationRequested) _names[id] = name;
+    }
+
+    private void StartNew()
+    {
+        _delete = null;
+        _validation = null;
+        _ruleId = null;
+        _required = null;
+        _kind = AdvPrerequisiteMessages.Hard;
+        _note = null;
+        _version = 0;
+        _needsNewVersion = false;
+        _server = null;
+        _editing = true;
+    }
+
+    private void Edit(AdvPrerequisiteRule row)
+    {
+        StartNew();
+        _ruleId = row.Id;
+        _required = row.RequiredCourseId;
+        _kind = row.Kind;
+        _note = row.Note;
+        _version = row.Version;
+    }
+
+    private void CancelEditor()
+    {
+        _editing = false;
+        _needsNewVersion = false;
+        _server = null;
+        _validation = null;
+    }
+
+    private void AskDelete(AdvPrerequisiteRule row)
+    {
+        CancelEditor();
+        _delete = row;
+    }
+
+    private void CancelDelete() => _delete = null;
+
+    private Task SaveAsync()
+    {
+        _validation = null;
+        if (_rows is null || !_editing || Busy || _needsNewVersion) return Task.CompletedTask;
+        // Yalnızca biçim denetimi; kendine ön koşul, tekrar, döngü ve görünürlük sunucudadır.
+        if (_required is not > 0)
+        {
+            _validation = "Gerekli ders için pozitif bir ders kimliği girin.";
+            return Task.CompletedTask;
+        }
+        var required = _required.Value;
+        var kind = _kind;
+        var note = string.IsNullOrWhiteSpace(_note) ? null : _note;
+        var ruleId = _ruleId;
+        var version = _version;
+        return RunAsync(async (course, token) =>
+        {
+            try
+            {
+                var saved = ruleId is { } id
+                    ? await Api.UpdatePrerequisiteAsync(course, id, new AdvPrerequisiteUpdate(required, kind, note, version), token)
+                    : await Api.CreatePrerequisiteAsync(course, new AdvPrerequisiteCreate(required, kind, note), token);
+                if (token.IsCancellationRequested || CourseId != course || _rows is null) return;
+                _rows.RemoveAll(r => r.Id == saved.Id);
+                _rows.Add(saved);
+                _rows.Sort((a, b) => a.Id.CompareTo(b.Id));
+                CancelEditor();
+                await LoadNamesAsync([saved.RequiredCourseId], token);
+                Success = ruleId is null ? "Ön koşul eklendi." : "Ön koşul güncellendi.";
+            }
+            catch (AdvApiException ex) when (ex.Code == "version_conflict" && CourseId == course)
+            {
+                _needsNewVersion = true;
+                throw;
+            }
+        });
+    }
+
+    private Task DeleteAsync(AdvPrerequisiteRule row) => RunAsync(async (course, token) =>
+    {
+        await Api.DeletePrerequisiteAsync(course, row.Id, row.Version, token);
+        if (token.IsCancellationRequested || CourseId != course) return;
+        _rows?.RemoveAll(r => r.Id == row.Id);
+        CancelDelete();
+        Success = "Ön koşul silindi.";
+    });
+}

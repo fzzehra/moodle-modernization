@@ -1103,8 +1103,8 @@ Yollar `/api/v1` önekini ve §3.4.2'deki hata biçimini kullanır (`401/403/404
 | Metot | Yol | İstek | Yanıt | Hangi rol çağırabilir |
 | --- | --- | --- | --- | --- |
 | POST | `/courses/{courseId}/prerequisites` | `requiredCourseId, kind, note` | `201` ön şart kuralı veya `422 adv_prerequisite_self`/`409 adv_prerequisite_duplicate`/`409 adv_prerequisite_cycle` | Dersi yönetebilen öğretmen veya yönetici (`adv.prerequisite.manage`) |
-| GET | `/courses/{courseId}/prerequisites` | — | `200` kural listesi | Dersi görebilen herkes (`course.view`/`course.viewhidden` ile aynı kural) |
-| PUT | `/courses/{courseId}/prerequisites/{ruleId}` | `requiredCourseId, kind, note, version` | `200` güncel kural veya yukarıdaki `422`/`409` kodları | `adv.prerequisite.manage` |
+| GET | `/courses/{courseId}/prerequisites` | — | `200` kural listesi; `requiredCourseId`'si çağırana görünmeyen kurallar listeden tamamen çıkarılır (GRD §3.5.1'deki "politika kalemi gizliyorsa satır da yanıttan çıkarılır" ile aynı ilke) | Dersi görebilen herkes (`course.view`/`course.viewhidden` ile aynı kural) |
+| PUT | `/courses/{courseId}/prerequisites/{ruleId}` | `requiredCourseId, kind, note, version` | `200` güncel kural veya yukarıdaki `422`/`409` kodları; `requiredCourseId` depodaki değerden farklıysa self/duplicate/cycle/existence/visibility yeniden doğrulanır, aynıysa atlanır | `adv.prerequisite.manage` |
 | DELETE | `/courses/{courseId}/prerequisites/{ruleId}?version=N` | — | `204` veya `409 version_conflict` | `adv.prerequisite.manage` |
 | POST | `/students/{studentId}/advisor` | `advisorUserId` | `200` güncel atama | Yönetici |
 | POST | `/courses/{courseId}/enrollment-requests` | — (öğrenci kimliği oturumdan alınır) | `201` talep (`pending`/`autoApproved`) veya `422` (sağlanmayan zorunlu ön şart) | Öğrenci (K4: hedef derste henüz rolü olmayan, yönetici olmayan herkes — bkz. `CapabilityRules.AdvRequestCreate`) |

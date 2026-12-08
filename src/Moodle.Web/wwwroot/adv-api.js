@@ -1,6 +1,8 @@
-// ADV 2 tarayıcı taşıması (grd-api.js ve file-api.js deseni). Yalnızca aynı kaynaktaki iki danışman ucuna istek atar;
-// kullanıcının gerçek oturumu (same-origin çerez) kullanılır. Karar (POST) antiforgery belirteci ister.
+// ADV browser transport. Uses the same-origin session and an antiforgery token for writes.
 const routes = [
+    { method: "GET", pattern: /^courses\/\d+\/(?:completions|advising-settings)$/, query: /^$/ },
+    { method: "PUT", pattern: /^courses\/\d+\/(?:completions\/\d+|advising-settings)$/, query: /^$/ },
+    { method: "DELETE", pattern: /^courses\/\d+\/completions\/\d+$/, query: /^$/ },
     { method: "GET", pattern: /^enrollment-requests$/, query: /^\?status=pending$/ },
     { method: "POST", pattern: /^enrollment-requests\/\d+\/decision$/, query: /^$/ }
 ];

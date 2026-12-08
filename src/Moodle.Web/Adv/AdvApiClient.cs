@@ -12,7 +12,7 @@ public sealed class AdvApiException(HttpStatusCode status, string code, string m
 }
 
 /// <summary>ADV 2 danışman uçlarını çağırır (GrdApiClient deseni). Hata gövdeleri anlaşılır Türkçe mesaja çevrilir.</summary>
-public sealed class AdvApiClient(HttpClient http) : IDisposable
+public sealed partial class AdvApiClient(HttpClient http) : IDisposable
 {
     /// <summary>Oturumdaki danışmanın bekleyen talepleri (ADV-FR-04). Danışman kimliği gönderilmez.</summary>
     public Task<List<AdvPendingRequest>> PendingAsync(CancellationToken ct = default) =>
@@ -33,7 +33,9 @@ public sealed class AdvApiClient(HttpClient http) : IDisposable
         using (response)
         {
             if (!response.IsSuccessStatusCode)
-                throw await ToExceptionAsync(response, ct);
+                throw await ToExceptionAsync(response, path.StartsWith("courses/", StringComparison.Ordinal), ct);
+            if (response.StatusCode == HttpStatusCode.NoContent && method == HttpMethod.Delete)
+                return default!;
             try
             {
                 return await response.Content.ReadFromJsonAsync<T>(cancellationToken: ct) ?? throw InvalidResponse();
@@ -42,7 +44,7 @@ public sealed class AdvApiClient(HttpClient http) : IDisposable
         }
     }
 
-    private static async Task<AdvApiException> ToExceptionAsync(HttpResponseMessage response, CancellationToken ct)
+    private static async Task<AdvApiException> ToExceptionAsync(HttpResponseMessage response, bool management, CancellationToken ct)
     {
         string? code = null;
         string? message = null;
@@ -58,7 +60,7 @@ public sealed class AdvApiClient(HttpClient http) : IDisposable
         }
         catch (JsonException) { }
 
-        return new AdvApiException(response.StatusCode, code ?? "request_failed", Friendly(response.StatusCode, code, message));
+        return new AdvApiException(response.StatusCode, code ?? "request_failed", management ? ManagementMessage(response.StatusCode, code, message) : Friendly(response.StatusCode, code, message));
     }
 
     /// <summary>

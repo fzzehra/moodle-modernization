@@ -1,0 +1,107 @@
+@page "/courses/{CourseId:int}/manage-advising-settings"
+@rendermode InteractiveServer
+@using Moodle.Web.Adv
+@inherits AdvManagementPage
+
+<PageTitle>Ders danışmanlık ayarları · Moodle</PageTitle>
+<nav class="crs-breadcrumb" aria-label="Ders gezinme"><a href="@($"courses/{CourseId}")">Ders detayı</a><span>/ Danışmanlık ayarları</span></nav>
+<div class="crs-heading"><h1>Ders danışmanlık ayarları</h1></div>
+@if (Busy) { <p role="status" class="crs-notice">İşlem sürüyor…</p> }
+@if (Error is not null)
+{
+    <div role="alert" class="crs-notice crs-error" data-error-code="@Error.Code"><p>@Error.Message</p>
+        <button type="button" disabled="@Busy" @onclick="ReloadAsync">Güncel ayarları yükle</button>
+    </div>
+}
+@if (Success is not null) { <p role="status" class="crs-notice crs-success">@Success</p> }
+@if (_current is { } current)
+{
+    @if (_showComparison)
+    {
+        <section class="crs-panel" aria-label="Sunucudaki güncel ayarlar">
+            <h2>Sunucudaki güncel ayarlar</h2>
+            <p>Kontenjan: @(current.MaxActiveStudents?.ToString() ?? "Sınırsız")</p>
+            <p>Danışman onayı: @(current.RequiresAdvisorApproval ? "Gerekli" : "Gerekli değil")</p>
+        </section>
+    }
+    <section class="crs-panel" aria-label="Danışmanlık ayarları formu">
+        <div><label><input id="adv-unlimited" type="checkbox" @bind="_unlimited" disabled="@Busy" /> Sınırsız kontenjan</label></div>
+        <label for="adv-capacity">Maksimum öğrenci kontenjanı</label>
+        <input id="adv-capacity" type="number" min="1" @bind="_capacity" disabled="@(Busy || _unlimited)" />
+        <div><label><input id="adv-approval" type="checkbox" @bind="_approval" disabled="@Busy" /> Danışman onayı gerekli</label></div>
+        @if (_validation is not null) { <p role="alert" class="crs-error">@_validation</p> }
+        <button type="button" class="crs-primary" disabled="@(Busy || _needsNewVersion)" @onclick="SaveAsync">Kaydet</button>
+        @if (_showComparison)
+        {
+            <button type="button" disabled="@Busy" @onclick="UseCurrent">Sunucudaki ayarları forma al</button>
+        }
+    </section>
+}
+
+@code {
+    private AdvCourseSettings? _current;
+    private bool _unlimited;
+    private int? _capacity;
+    private bool _approval;
+    private bool _needsNewVersion;
+    private bool _showComparison;
+    private string? _validation;
+
+    protected override void Clear()
+    {
+        _current = null;
+        _needsNewVersion = false;
+        _showComparison = false;
+        _validation = null;
+    }
+
+    protected override async Task LoadAsync(int course, CancellationToken token)
+    {
+        var current = await Api.SettingsAsync(course, token);
+        if (token.IsCancellationRequested || CourseId != course) return;
+        var preserveDraft = _current is not null;
+        _current = current;
+        _needsNewVersion = false;
+        _showComparison = preserveDraft;
+        if (!preserveDraft) UseCurrent();
+    }
+
+    private void UseCurrent()
+    {
+        if (_current is not { } current) return;
+        _capacity = current.MaxActiveStudents;
+        _unlimited = _capacity is null;
+        _approval = current.RequiresAdvisorApproval;
+        _showComparison = false;
+        _validation = null;
+    }
+
+    private Task SaveAsync()
+    {
+        if (_current is not { } current || Busy || _needsNewVersion) return Task.CompletedTask;
+        _validation = null;
+        if (!_unlimited && _capacity is not > 0)
+        {
+            _validation = "Sınırlı kontenjan için en az 1 girin.";
+            return Task.CompletedTask;
+        }
+        var update = new AdvSettingsUpdate(_unlimited ? null : _capacity, _approval, current.Version);
+        return RunAsync(async (course, token) =>
+        {
+            try
+            {
+                var saved = await Api.SaveSettingsAsync(course, update, token);
+                if (token.IsCancellationRequested || CourseId != course) return;
+                _current = saved;
+                UseCurrent();
+                Success = "Danışmanlık ayarları kaydedildi.";
+            }
+            catch (AdvApiException ex) when (ex.Code == "version_conflict" && CourseId == course)
+            {
+                _needsNewVersion = true;
+                _showComparison = false;
+                throw;
+            }
+        });
+    }
+}

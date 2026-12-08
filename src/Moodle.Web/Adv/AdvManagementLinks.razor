@@ -1,0 +1,49 @@
+@inject AdvApiClient Api
+@implements IDisposable
+
+@if (_completions)
+{
+    <a href="@($"courses/{CourseId}/manage-completions")">Ders tamamlamalarını yönet</a>
+}
+@if (_settings)
+{
+    <a href="@($"courses/{CourseId}/manage-advising-settings")">Danışmanlık ayarlarını yönet</a>
+}
+
+@code {
+    [Parameter] public int CourseId { get; set; }
+    private readonly CancellationTokenSource _lifetime = new();
+    private bool _completions;
+    private bool _settings;
+    private bool _disposed;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        var token = _lifetime.Token;
+        var completions = IsAllowedAsync(() => Api.CompletionsAsync(CourseId, token));
+        var settings = IsAllowedAsync(() => Api.SettingsAsync(CourseId, token));
+        try
+        {
+            await Task.WhenAll(completions, settings);
+            if (_disposed) return;
+            _completions = await completions;
+            _settings = await settings;
+            StateHasChanged();
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested) { }
+    }
+
+    private static async Task<bool> IsAllowedAsync(Func<Task> probe)
+    {
+        try { await probe(); return true; }
+        catch (AdvApiException) { return false; }
+    }
+
+    public void Dispose()
+    {
+        _disposed = true;
+        _lifetime.Cancel();
+        _lifetime.Dispose();
+    }
+}

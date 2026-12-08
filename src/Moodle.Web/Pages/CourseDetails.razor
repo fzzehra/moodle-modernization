@@ -28,6 +28,7 @@
         <a href="@($"/courses/{CourseId}/files")">Ders dosyaları</a>
         <a href="@($"/courses/{CourseId}/gradebook")">Not defteri</a>
         <a href="@($"/courses/{CourseId}/my-grades")">Notlarım</a>
+        <Moodle.Web.Adv.AdvManagementLinks @key="CourseId" CourseId="CourseId" />
     </section>
     @if (_editor is not null)
     {

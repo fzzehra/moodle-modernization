@@ -1,0 +1,171 @@
+@page "/courses/{CourseId:int}/manage-completions"
+@rendermode InteractiveServer
+@using Moodle.Web.Adv
+@inherits AdvManagementPage
+
+<PageTitle>Ders tamamlamaları · Moodle</PageTitle>
+<nav class="crs-breadcrumb" aria-label="Ders gezinme"><a href="@($"courses/{CourseId}")">Ders detayı</a><span>/ Tamamlamalar</span></nav>
+<div class="crs-heading"><h1>Ders tamamlamaları</h1>
+    @if (_rows is not null)
+    {
+        <button type="button" class="crs-primary" disabled="@Busy" @onclick="StartNew">Tamamlama ekle</button>
+    }
+</div>
+
+@if (Busy) { <p role="status" class="crs-notice">İşlem sürüyor…</p> }
+@if (Error is not null)
+{
+    <div role="alert" class="crs-notice crs-error"><p>@Error.Message</p>
+        <button type="button" disabled="@Busy" @onclick="ReloadAsync">Listeyi yenile</button>
+    </div>
+}
+@if (Success is not null) { <p role="status" class="crs-notice crs-success">@Success</p> }
+@if (_rows is { Count: 0 }) { <p class="crs-panel">Tamamlama kaydı yok.</p> }
+@if (_rows is { Count: > 0 })
+{
+    <div class="crs-table-wrap"><table>
+        <caption>Ders tamamlama kayıtları</caption>
+        <thead><tr><th scope="col">Öğrenci kimliği</th><th scope="col">Tamamlanma zamanı (UTC)</th><th scope="col">Kaynak</th><th scope="col">İşlemler</th></tr></thead>
+        <tbody>
+            @foreach (var row in _rows)
+            {
+                <tr @key="row.StudentUserId" data-student-id="@row.StudentUserId">
+                    <th scope="row">@row.StudentUserId</th>
+                    <td><time datetime="@row.CompletedAt.UtcDateTime.ToString("O")">@AdvCompletionUtc.Format(row.CompletedAt).Replace('T', ' ')</time></td>
+                    <td>@(row.IsManual ? "Elle girildi (Manual)" : "Moodle aktarımı (MoodleImport)")</td>
+                    <td>
+                        @if (row.IsManual)
+                        {
+                            <div class="crs-actions">
+                                <button type="button" disabled="@Busy" @onclick="() => Edit(row)">Düzenle</button>
+                                <button type="button" class="crs-danger" disabled="@Busy" @onclick="() => AskDelete(row)">Sil</button>
+                            </div>
+                        }
+                        else { <span>Salt okunur</span> }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table></div>
+}
+@if (_editing)
+{
+    <section class="crs-panel" aria-label="Tamamlama formu">
+        <h2>@(_existing ? "Tamamlamayı düzenle" : "Tamamlama ekle")</h2>
+        <label for="adv-student">Öğrenci kullanıcı kimliği</label>
+        <input id="adv-student" type="number" min="1" @bind="_student" disabled="@(Busy || _existing)" />
+        <label for="adv-completed-at">Tamamlanma zamanı (UTC)</label>
+        <p id="adv-utc-format" class="crs-muted">Biçim: 2026-12-08T14:30. Saniye ve kesir isteğe bağlıdır.</p>
+        <input id="adv-completed-at" type="text" aria-describedby="adv-utc-format" value="@_timestamp"
+               @onchange="e => _timestamp = e.Value?.ToString()" disabled="@Busy" />
+        @if (_validation is not null) { <p role="alert" class="crs-error">@_validation</p> }
+        <div class="crs-actions">
+            <button type="button" class="crs-primary" disabled="@Busy" @onclick="SaveAsync">Kaydet</button>
+            <button type="button" disabled="@Busy" @onclick="CancelEditor">Vazgeç</button>
+        </div>
+    </section>
+}
+@if (_delete is { } studentId)
+{
+    <section class="crs-panel" aria-label="Silme onayı">
+        <p>@studentId numaralı öğrencinin tamamlama kaydı silinsin mi?</p>
+        <div class="crs-actions">
+            <button type="button" class="crs-danger" disabled="@Busy" @onclick="() => DeleteAsync(studentId)">Silmeyi onayla</button>
+            <button type="button" disabled="@Busy" @onclick="CancelDelete">Vazgeç</button>
+        </div>
+    </section>
+}
+
+@code {
+    private List<AdvCompletion>? _rows;
+    private bool _editing;
+    private bool _existing;
+    private int? _student;
+    private string? _timestamp;
+    private int? _delete;
+    private string? _validation;
+
+    protected override void Clear()
+    {
+        _rows = null;
+        _delete = null;
+        CancelEditor();
+    }
+
+    protected override async Task LoadAsync(int course, CancellationToken token)
+    {
+        var rows = await Api.CompletionsAsync(course, token);
+        if (!token.IsCancellationRequested && CourseId == course) _rows = rows;
+    }
+
+    private void StartNew()
+    {
+        _student = null;
+        _timestamp = null;
+        _delete = null;
+        _validation = null;
+        _existing = false;
+        _editing = true;
+    }
+
+    private void Edit(AdvCompletion row)
+    {
+        if (!row.IsManual) return;
+        StartNew();
+        _existing = true;
+        _student = row.StudentUserId;
+        _timestamp = AdvCompletionUtc.Format(row.CompletedAt);
+    }
+
+    private void CancelEditor()
+    {
+        _editing = false;
+        _validation = null;
+    }
+
+    private void AskDelete(AdvCompletion row)
+    {
+        if (!row.IsManual) return;
+        CancelEditor();
+        _delete = row.StudentUserId;
+    }
+
+    private void CancelDelete() => _delete = null;
+
+    private Task SaveAsync()
+    {
+        _validation = null;
+        if (_rows is null || !_editing || Busy) return Task.CompletedTask;
+        if (_student is not > 0 || !AdvCompletionUtc.TryParse(_timestamp, out var time))
+        {
+            _validation = "Pozitif öğrenci kimliği ve UTC tamamlanma zamanı girin.";
+            return Task.CompletedTask;
+        }
+
+        var student = _student.Value;
+        if (!_existing && _rows.Any(row => row.StudentUserId == student))
+        {
+            _validation = "Bu öğrenci listede zaten var. Elle girilmiş kayıtları satırdan düzenleyebilirsiniz.";
+            return Task.CompletedTask;
+        }
+        return RunAsync(async (course, token) =>
+        {
+            var saved = await Api.SaveCompletionAsync(course, student, time, token);
+            if (token.IsCancellationRequested || CourseId != course || _rows is null) return;
+            _rows.RemoveAll(row => row.StudentUserId == student);
+            _rows.Add(saved);
+            _rows.Sort((a, b) => a.StudentUserId.CompareTo(b.StudentUserId));
+            CancelEditor();
+            Success = "Tamamlama kaydedildi.";
+        });
+    }
+
+    private Task DeleteAsync(int student) => RunAsync(async (course, token) =>
+    {
+        await Api.DeleteCompletionAsync(course, student, token);
+        if (token.IsCancellationRequested || CourseId != course) return;
+        _rows?.RemoveAll(row => row.StudentUserId == student);
+        CancelDelete();
+        Success = "Tamamlama silindi.";
+    });
+}

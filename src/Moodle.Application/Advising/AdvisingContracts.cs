@@ -9,7 +9,10 @@ public sealed record EnrolmentRequestInfo(
     int Id, int CourseId, int StudentUserId, EnrolmentRequestStatus Status, bool RequiresAdvisorApproval,
     int? DecidedByUserId, DateTimeOffset? DecidedAt, string? Reason, DateTimeOffset CreatedAt, long Version);
 
-public sealed record EnrolmentRequestResult(EnrolmentRequestInfo Request, IReadOnlyList<PrerequisiteRuleInfo> SoftWarnings);
+/// <param name="Created">Bu çağrı yeni bir talep satırı oluşturduysa true (HTTP 201); var olan kendi talebi tamamlanıp
+/// döndürüldüyse false (HTTP 200).</param>
+public sealed record EnrolmentRequestResult(
+    EnrolmentRequestInfo Request, IReadOnlyList<PrerequisiteRuleInfo> SoftWarnings, bool Created = true);
 
 public sealed record EnrolmentEligibility(
     int CourseId,
@@ -46,4 +49,7 @@ public static class AdvErrorCodes
     public const string ReasonRequired = "adv_reason_required";
     /// <summary>409 (K7): danışman onayı anında zorunlu ön şart artık sağlanmıyor; talep Pending kalır.</summary>
     public const string PrerequisiteNoLongerMet = "adv_prerequisite_no_longer_met";
+    /// <summary>409: var olan talebin dersi silinmiş ya da silinmekte (U-8, kilit altında okunur); talep değişmez, ADV temizliği
+    /// onu CourseDeleted yapar. ADV 2 kararı ve ADV 1 yarım kalan onay/K4 kurtarması aynı kodu verir.</summary>
+    public const string CourseDeleted = "adv_course_deleted";
 }

@@ -20,16 +20,31 @@ public sealed record AdvisingSettingsRequest(
 /// <summary>ADV uçlarının kimlik ve yetki kontrolü (CRS ile aynı kural: AUTH yer tutucuları ADV'yi açamaz).</summary>
 public sealed class AdvAuthorization(ICurrentUser user, IAccessPolicy policy)
 {
-    public async Task RequireAsync(string capability, ContextRef context, CancellationToken ct)
+    /// <summary>Oturum sahibinin kimliği. AUTH yer tutucusu 503, oturumsuz 401.</summary>
+    public int RequireSession()
     {
         if (user is FakeCurrentUser or UnavailableIdentity || policy is FakeAccessPolicy or UnavailableIdentity)
             throw new AppException("auth_not_ready",
                 "ADV API için gerçek AUTH kimlik ve yetki servisleri henüz bağlı değil.", 503);
         if (!user.IsAuthenticated || user.UserId is not > 0)
             throw new AppException("not_authenticated", "Oturum açmanız gerekiyor.", 401);
-        if (!await policy.HasCapabilityAsync(user.UserId.Value, capability, context, ct))
-            throw new AppException("forbidden", "Bu işlem için yetkiniz yok.", 403);
+        return user.UserId.Value;
     }
+
+    /// <summary>Oturum (<see cref="RequireSession"/>) ve ardından yetenek; yetenek yoksa 403.</summary>
+    public async Task RequireAsync(string capability, ContextRef context, CancellationToken ct)
+    {
+        var userId = RequireSession();
+        if (!await policy.HasCapabilityAsync(userId, capability, context, ct))
+            throw Forbidden();
+    }
+
+    /// <summary>Tek tip 403 (<c>forbidden</c>).</summary>
+    public static AppException Forbidden() => new("forbidden", "Bu işlem için yetkiniz yok.", 403);
+
+    /// <summary>Yeteneği sorar, hata fırlatmaz. Çağıran önce <see cref="RequireSession"/> çağırmış olmalıdır.</summary>
+    public Task<bool> HasAsync(int userId, string capability, ContextRef context, CancellationToken ct) =>
+        policy.HasCapabilityAsync(userId, capability, context, ct);
 }
 
 /// <summary>

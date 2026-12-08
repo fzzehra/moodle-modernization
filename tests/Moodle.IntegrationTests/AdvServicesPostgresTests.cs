@@ -426,6 +426,266 @@ public sealed class AdvServicesPostgresTests(CrsPostgresFixture fixture) : IClas
         }
     }
 
+    // ------------------------------------------------------------- K4 ile yarım kalan otomatik onay kurtarması (§5.5)
+
+    private async Task<int> PendingAsync(int courseId, int userId, bool approval = false)
+    {
+        var request = new EnrolmentRequest
+        {
+            CourseId = courseId, StudentUserId = userId, Status = EnrolmentRequestStatus.Pending, RequiresAdvisorApproval = approval,
+            CreatedAt = DateTimeOffset.UtcNow, Version = 1,
+        };
+        await AdvAsync(a => a.EnrolmentRequests.Add(request));
+        return request.Id;
+    }
+
+    private async Task<(EnrolmentRequestStatus Status, long Version)> RequestStateAsync(int requestId)
+    {
+        await using var adv = fixture.CreateAdvContext();
+        var row = await adv.EnrolmentRequests.AsNoTracking().SingleAsync(r => r.Id == requestId);
+        return (row.Status, row.Version);
+    }
+
+    private async Task<int> EnrolmentCountAsync(int courseId)
+    {
+        await using var crs = fixture.CreateContext();
+        return await crs.Enrolments.CountAsync(e => e.CourseId == courseId);
+    }
+
+    /// <summary>Bir oturum crs_enrolments satır kilidini (FOR SHARE) bekleyene ya da <paramref name="task"/> bitene kadar döner.</summary>
+    private async Task WaitForEnrolmentRowLockWaiterAsync(Task task)
+    {
+        await using var db = fixture.CreateContext();
+        await using var admin = new Npgsql.NpgsqlConnection(db.Database.GetConnectionString());
+        await admin.OpenAsync();
+        await using var query = new Npgsql.NpgsqlCommand("""
+            SELECT EXISTS (
+                SELECT 1 FROM pg_stat_activity
+                WHERE wait_event_type = 'Lock' AND query LIKE '%crs_enrolments%FOR SHARE%'
+            )
+            """, admin);
+        using var timeout = new CancellationTokenSource(NoDeadlock);
+        while (!task.IsCompleted && !(bool)(await query.ExecuteScalarAsync(timeout.Token))!)
+            await Task.Delay(TimeSpan.FromMilliseconds(25), timeout.Token);
+    }
+
+    [Fact]
+    public async Task Recovery_completes_the_own_half_finished_request_without_new_rows_or_crs_writes()
+    {
+        var course = await CourseAsync();
+        var student = NextUser();
+        var id = await PendingAsync(course, student);
+        await EnrolAsync(course, student);
+
+        await using (var s = Open(NextUser()))
+            Assert.Null(await s.Service.CompleteOwnHalfFinishedAsync(course));     // başka kullanıcı: kendi talebi yok
+        Assert.Equal((EnrolmentRequestStatus.Pending, 1L), await RequestStateAsync(id));
+
+        await using (var s = Open(student))
+        {
+            var result = await s.Service.CompleteOwnHalfFinishedAsync(course);
+            Assert.NotNull(result);
+            Assert.False(result.Created);
+            Assert.Equal((id, EnrolmentRequestStatus.AutoApproved, (int?)null), (result.Request.Id, result.Request.Status, result.Request.DecidedByUserId));
+        }
+        Assert.Equal((EnrolmentRequestStatus.AutoApproved, 2L), await RequestStateAsync(id));
+        await using (var adv = fixture.CreateAdvContext())
+            Assert.Equal(1, await adv.EnrolmentRequests.CountAsync(r => r.CourseId == course));
+        Assert.Equal(1, await EnrolmentCountAsync(course));
+
+        await using (var s = Open(student))
+            Assert.Null(await s.Service.CompleteOwnHalfFinishedAsync(course));     // tamamlanacak talep kalmadı
+        await using (var s = Open(null))
+            await Fails(() => s.Service.CompleteOwnHalfFinishedAsync(course), 401, "not_authenticated");
+    }
+
+    [Theory]
+    [InlineData("manager")]
+    [InlineData("approval")]
+    [InlineData("suspended")]
+    [InlineData("expired")]
+    [InlineData("teacher")]
+    public async Task Recovery_refuses_site_managers_approval_requests_and_inactive_enrolments(string scenario)
+    {
+        var course = await CourseAsync();
+        var user = NextUser();
+        var id = await PendingAsync(course, user, approval: scenario == "approval");
+        await EnrolAsync(course, user, role: scenario == "teacher" ? "Teacher" : "Student", suspended: scenario == "suspended",
+            endsAt: scenario == "expired" ? DateTimeOffset.UtcNow.AddDays(-1) : null);
+
+        await using (var s = Open(user, managers: scenario == "manager" ? [user] : null))
+            Assert.Null(await s.Service.CompleteOwnHalfFinishedAsync(course));
+        Assert.Equal((EnrolmentRequestStatus.Pending, 1L), await RequestStateAsync(id));
+        Assert.Equal(1, await EnrolmentCountAsync(course));
+    }
+
+    [Theory]
+    [InlineData(1)]   // silme işi kuyrukta
+    [InlineData(2)]   // silme sürüyor
+    [InlineData(0)]   // ders satırı silinmiş
+    public async Task Half_finished_completion_and_recovery_return_course_deleted_409_for_deleted_or_deleting_courses(int deletionState)
+    {
+        var course = await CourseAsync();
+        var student = NextUser();
+        var id = await PendingAsync(course, student);
+        await EnrolAsync(course, student);
+        await using (var crs = fixture.CreateContext())
+        {
+            if (deletionState == 0)
+            {
+                await crs.Database.ExecuteSqlAsync($"""DELETE FROM crs_enrolments WHERE "CourseId" = {course}""");
+                await crs.Database.ExecuteSqlAsync($"""DELETE FROM crs_courses WHERE "Id" = {course}""");
+            }
+            else
+                await crs.Database.ExecuteSqlAsync($"""
+                    INSERT INTO crs_course_deletion_jobs ("Id", "CourseId", "State") VALUES ({Guid.NewGuid()}, {course}, {deletionState})
+                    """);
+        }
+
+        // Var olan talebin dersi kilit altında silinmiş ya da silinmekte: ADV 2 kararıyla aynı 409, talep değişmez.
+        await using (var s = Open(student))
+            await Fails(() => s.Service.CompleteOwnHalfFinishedAsync(course), 409, AdvErrorCodes.CourseDeleted);
+        Assert.Equal((EnrolmentRequestStatus.Pending, 1L), await RequestStateAsync(id));
+
+        // SubmitAsync'in yarım kalan dalı da aynı kilitli yolu kullanır. Ders satırı silinmişse (0) ders baştaki okumada
+        // bulunamaz: diğer 404 davranışı değişmedi.
+        await using (var s = Open(student))
+        {
+            if (deletionState == 0)
+                await Fails(() => s.Service.SubmitAsync(course), 404, "not_found");
+            else
+                await Fails(() => s.Service.SubmitAsync(course), 409, AdvErrorCodes.CourseDeleted);
+        }
+        Assert.Equal((EnrolmentRequestStatus.Pending, 1L), await RequestStateAsync(id));
+    }
+
+    [Theory]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    [InlineData(true, true)]
+    public async Task Recovery_reevaluates_capacity_and_prerequisites_under_lock_and_records_violations_without_blocking(
+        bool overCapacity, bool unmetHard)
+    {
+        int basics = await CourseAsync("Programlamaya Giriş"), course = await CourseAsync(max: overCapacity ? 1 : null);
+        if (unmetHard)
+            await AdvAsync(a => a.PrerequisiteRules.Add(new PrerequisiteRule { CourseId = course, RequiredCourseId = basics, Kind = PrerequisiteKind.Hard, Version = 1 }));
+        int student = NextUser(), manager = NextUser();
+        var id = await PendingAsync(course, student);
+        await EnrolAsync(course, student);
+        if (overCapacity)
+            await EnrolAsync(course, NextUser());   // öğretmenin elle kaydı (K3) sınırı aşmış: öğrenciyle 2/1
+
+        await using (var s = Open(student))
+        {
+            var result = await s.Service.CompleteOwnHalfFinishedAsync(course);
+            Assert.NotNull(result);
+            Assert.Equal((EnrolmentRequestStatus.AutoApproved, (int?)null), (result.Request.Status, result.Request.DecidedByUserId));
+            Assert.Equal(overCapacity, result.Request.Reason!.Contains("kontenjan aşımı (sayılan 2/1)"));   // öğrenci bir kez sayıldı
+            Assert.Equal(unmetHard, result.Request.Reason.Contains("zorunlu ön koşul sağlanmıyor (Programlamaya Giriş)"));
+        }
+        Assert.Equal((EnrolmentRequestStatus.AutoApproved, 2L), await RequestStateAsync(id));
+        Assert.Equal(overCapacity ? 2 : 1, await EnrolmentCountAsync(course));                    // CRS'ye yazılmadı
+
+        // İhlal kaydı yönetici tarafından görülebilir (talep detayı).
+        await using (var s = Open(manager, managers: [manager]))
+            Assert.Contains("Kilit altında tespit edilen ihlal", (await s.Service.GetAsync(id)).Reason);
+
+        // Normal akış gevşemedi: aynı derse yeni öğrencinin talebi yine reddedilir, talep ve kayıt oluşmaz.
+        var newcomer = NextUser();
+        await using (var s = Open(newcomer))
+        {
+            if (unmetHard)
+                await Fails(() => s.Service.SubmitAsync(course), 422, AdvErrorCodes.PrerequisiteNotMet);
+            else
+                await Fails(() => s.Service.SubmitAsync(course), 409, AdvErrorCodes.CourseFull);
+            Assert.Empty(await s.Service.ListMineAsync());
+        }
+        Assert.Equal(overCapacity ? 2 : 1, await EnrolmentCountAsync(course));
+    }
+
+    [Fact]
+    public async Task Recovery_without_violations_records_no_reason()
+    {
+        var course = await CourseAsync(max: 1);
+        var student = NextUser();
+        var id = await PendingAsync(course, student);
+        await EnrolAsync(course, student);   // öğrenci tek sayılan: 1/1 aşım değil
+
+        await using (var s = Open(student))
+            Assert.Null((await s.Service.CompleteOwnHalfFinishedAsync(course))!.Request.Reason);
+        Assert.Equal((EnrolmentRequestStatus.AutoApproved, 2L), await RequestStateAsync(id));
+    }
+
+    [Fact]
+    public async Task Concurrent_recoveries_complete_the_request_once_and_both_return_it()
+    {
+        var course = await CourseAsync();
+        var student = NextUser();
+        var id = await PendingAsync(course, student);
+        await EnrolAsync(course, student);
+        Task<EnrolmentRequestResult?>? concurrent = null;
+        await using var second = Open(student);
+
+        // İlk kurtarma talep satırını kilitledi (K1'den önce); ikinci kurtarma talep kilidinde bekler, ilki commit edince
+        // güncel durumu okur ve aynı talebi yeniden yazmadan döndürür.
+        await using (var first = Open(student, beforeLock: async () =>
+                     {
+                         concurrent = second.Service.CompleteOwnHalfFinishedAsync(course);
+                         await WaitForRequestRowLockWaiterAsync(concurrent);
+                     }))
+        {
+            var a = await first.Service.CompleteOwnHalfFinishedAsync(course).WaitAsync(NoDeadlock);
+            var b = await concurrent!.WaitAsync(NoDeadlock);
+            Assert.NotNull(a);
+            Assert.NotNull(b);
+            Assert.Equal((id, id), (a.Request.Id, b.Request.Id));
+            Assert.All(new[] { a, b }, r => Assert.Equal((EnrolmentRequestStatus.AutoApproved, false), (r.Request.Status, r.Created)));
+        }
+        Assert.Equal((EnrolmentRequestStatus.AutoApproved, 2L), await RequestStateAsync(id));   // tek güncelleme
+    }
+
+    [Fact]
+    public async Task Suspension_committed_after_the_k4_check_but_before_the_lock_prevents_recovery()
+    {
+        var course = await CourseAsync();
+        var student = NextUser();
+        var id = await PendingAsync(course, student);
+        var enrolment = await EnrolAsync(course, student);
+
+        // K4 ve ilk okuma kayıt etkinken geçti; kontenjandan sayılmayan askıya alma K1 almaz ve kilitlerden önce commit eder.
+        await using (var s = Open(student, beforeLock: async () =>
+                     {
+                         await using var crs = fixture.CreateContext();
+                         await new CrsService(crs).UpdateEnrolmentAsync(enrolment, suspended: true, "Student");
+                     }))
+            Assert.Null(await s.Service.CompleteOwnHalfFinishedAsync(course));
+        Assert.Equal((EnrolmentRequestStatus.Pending, 1L), await RequestStateAsync(id));
+    }
+
+    [Fact]
+    public async Task Recovery_waits_for_an_uncommitted_crs_change_on_the_enrolment_row_and_rechecks_after_it()
+    {
+        var course = await CourseAsync();
+        var student = NextUser();
+        var id = await PendingAsync(course, student);
+        var enrolment = await EnrolAsync(course, student);
+
+        // Eşzamanlı CRS yazımı (askıya alma) kayıt satırını kilitledi ama henüz commit etmedi. Kurtarma K1'i alır, kayıt
+        // satırının FOR SHARE kilidinde bekler; yazım commit edince satırı yeniden okur ve tamamlamaz.
+        await using var writer = fixture.CreateContext();
+        await using var tx = await writer.Database.BeginTransactionAsync();
+        await writer.Database.ExecuteSqlAsync($"""UPDATE crs_enrolments SET "Suspended" = true WHERE "Id" = {enrolment}""");
+
+        await using var s = Open(student);
+        var recovery = s.Service.CompleteOwnHalfFinishedAsync(course);
+        await WaitForEnrolmentRowLockWaiterAsync(recovery);
+        Assert.False(recovery.IsCompleted);
+        await tx.CommitAsync();
+
+        Assert.Null(await recovery.WaitAsync(NoDeadlock));
+        Assert.Equal((EnrolmentRequestStatus.Pending, 1L), await RequestStateAsync(id));
+    }
+
     private static async Task<(EnrolmentRequestResult? Result, AppException? Error)> Capture(Func<Task<EnrolmentRequestResult>> action)
     {
         try { return (await action(), null); }

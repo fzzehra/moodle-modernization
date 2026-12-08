@@ -256,7 +256,10 @@ public sealed record EnrolmentRequestInfo(
     int Id, int CourseId, int StudentUserId, EnrolmentRequestStatus Status, bool RequiresAdvisorApproval,
     int? DecidedByUserId, DateTimeOffset? DecidedAt, string? Reason, DateTimeOffset CreatedAt, long Version);
 
-public sealed record EnrolmentRequestResult(EnrolmentRequestInfo Request, IReadOnlyList<PrerequisiteRuleInfo> SoftWarnings);
+// Created: bu çağrı yeni talep satırı oluşturduysa true (HTTP 201 + Location); var olan kendi talebi tamamlanıp
+// döndürüldüyse false (HTTP 200). Varsayılan true olduğu için mevcut çağıranlar değişmez (ADV 1 öğrenci API'si, 07.12.2026).
+public sealed record EnrolmentRequestResult(
+    EnrolmentRequestInfo Request, IReadOnlyList<PrerequisiteRuleInfo> SoftWarnings, bool Created = true);
 
 public sealed record EnrolmentEligibility(
     int CourseId,
@@ -285,6 +288,7 @@ public static class AdvErrorCodes
     public const string RequestNotPending = "adv_request_not_pending";   // 409
     public const string ReasonRequired = "adv_reason_required";          // 422
     public const string PrerequisiteNoLongerMet = "adv_prerequisite_no_longer_met"; // 409 (K7), talep Pending kalır
+    public const string CourseDeleted = "adv_course_deleted";          // 409 (U-8): var olan talebin dersi silinmiş/silinmekte, talep değişmez; ADV 2 kararı ve ADV 1 yarım kalan onay/kurtarma
 }
 ```
 
@@ -307,9 +311,21 @@ public interface IEnrolmentRequestService
     /// komut çağrılır (K1, §6): Enrolled veya AlreadyActiveStudent → AutoApproved; CapacityReached veya
     /// ConflictingEnrolment → satır silinir ve 409 döner.
     /// Yarım kalmış kendi Pending talebi varsa ve öğrenci etkin Student olarak kayıtlıysa, talep AutoApproved
-    /// olarak tamamlanıp döner.
+    /// olarak tamamlanıp döner (Created = false; kurtarmayla aynı kilitli yol, ders siliniyorsa 409 adv_course_deleted).
     /// </summary>
     Task<EnrolmentRequestResult> SubmitAsync(int courseId, CancellationToken ct = default);
+
+    /// <summary>
+    /// Yalnızca yarım kalmış otomatik onayı kurtarır; yeni talep oluşturmaz, CRS'ye yazmaz. HTTP katmanı bunu
+    /// adv.request.create (K4) reddedildiğinde çağırır. Tamamlanan kayıt oturum sahibinin bu dersteki, danışman onayı
+    /// gerektirmeyen Pending talebidir; etkin Student kaydı kilit altında yeniden doğrulanır (§6). Kurtarma yeni bir
+    /// kayıt/onay kararı değildir: kontenjan ve zorunlu ön koşul kilit altında yeniden değerlendirilir, ihlal tamamlamayı
+    /// engellemez ve talebin Reason alanına yazılır. Dönüş: tamamlanan (ya da eşzamanlı çağrının tamamladığı) talep,
+    /// Created = false. Kurtarılacak talep yoksa, çağıran site yöneticisiyse ya da kayıt artık etkin Student değilse null
+    /// (hiçbir şey yazılmaz). Oturum yoksa 401; ders kilit altında silinmiş ya da siliniyorsa 409 adv_course_deleted ve
+    /// talep değişmez.
+    /// </summary>
+    Task<EnrolmentRequestResult?> CompleteOwnHalfFinishedAsync(int courseId, CancellationToken ct = default);
 
     Task<IReadOnlyList<EnrolmentRequestInfo>> ListMineAsync(CancellationToken ct = default);
 
@@ -317,6 +333,18 @@ public interface IEnrolmentRequestService
     Task<EnrolmentRequestInfo> GetAsync(int requestId, CancellationToken ct = default);
 }
 ```
+
+**403 ile 409 farkı (servis ve HTTP katmanı).** Servisin kontrol sırasında 403 yoktur: oturumu olan herkes kendi adına talep verebilir, iş kuralı ihlalleri `409`/`422` döner. 403, HTTP katmanındaki K4 denetimidir (`adv.request.create`, ders bağlamı): derste **etkin** rolü olan ya da site yöneticisi olan kullanıcı servise ulaşmadan `403 forbidden` alır. Bu yüzden etkin Student `403` görür (servis `409 adv_already_enrolled` verirdi). İstisna eşzamanlı gönderimdir: K4 öğrencinin etkin rolü yokken geçer ve servis okumasından önce aynı öğrencinin başka bir gönderimi otomatik onayla commit edilirse servis öğrenciyi etkin Student, bekleyen talebi yok bulur ve `409 adv_already_enrolled` döner; yazım yapılmaz. Bu sonuç doğrudur; öğrenci gerçekten kayıtlıdır. Askıda, süresi dolmuş ya da ileri tarihli kaydı olan kullanıcının etkin rolü yoktur, K4'ten geçer ve servis `409 adv_enrolment_conflict` döner. İki katman aynı durumu farklı kodla bildirebilir; istemci önce 403'ü (yetki), sonra servis kodlarını yorumlar.
+
+**K4 ile yarım kalan otomatik onay.** Yarım kalan onayda CRS kaydı yapılmış olduğu için öğrenci etkin Student'tır ve K4 `SubmitAsync`'e izin vermez. K4 kuralı değiştirilmez. HTTP katmanı K4 reddettiğinde `CompleteOwnHalfFinishedAsync`'i çağırır: sonuç varsa `200` ve tamamlanan talep, `null` ise `403 forbidden` korunur. Yönetici, başka kullanıcı, danışman onayı gerektiren ya da etkin olmayan kayıtla bu yol kapalıdır.
+
+| Durum | HTTP |
+| --- | --- |
+| Yeni talep oluşturuldu (`Created = true`) | `201` + `Location: /api/v1/enrollment-requests/{id}` |
+| Var olan kendi talebi tamamlanıp döndü (`Created = false`; K4 izinli `SubmitAsync` ya da K4 sonrası kurtarma) | `200`, `Location` yok |
+| K4 reddetti, kurtarma koşulu yok | `403 forbidden` |
+| Yarım kalan onay ya da kurtarmada ders silinmiş/silinmekte (kilit altında) | `409 adv_course_deleted`, talep değişmez |
+| Kurtarmada kontenjan/ön koşul ihlali (etkin Student doğrulandı) | `200`; ihlal talebin `reason` alanında (§6) |
 
 ### 5.6 `src/Moodle.Application/Advising/IAdvisorDecisionService.cs`
 
@@ -392,7 +420,7 @@ public interface IAdvisorAssignmentQuery
 |---|---|---|
 | Danışman onayı (ADV 2) | talep `FOR UPDATE` → yetki/sürüm/durum → kapı (ADV kilidi → yaşam döngüsü) → K7 ön şart yeniden değerlendirme → sınır okunur | komut (`AllowOverCapacity = false`); talep güncellenir, commit (`CancellationToken.None`) |
 | Otomatik onay (ADV 1) | (1. tx) ADV kilidi → yaşam döngüsü → ders ve bekleyen talep yeniden okunur → Pending satırı commit edilir; (2. tx) talep `FOR UPDATE` → kapı (ADV kilidi → yaşam döngüsü) → talep yeniden okunur → sınır okunur | komut; talep AutoApproved ya da satır silinir, commit (`CancellationToken.None`) |
-| Yarım kalan otomatik onay (ADV 1) | talep `FOR UPDATE` → kapı → ders ve talep yeniden okunur | komut yok; talep AutoApproved, commit |
+| Yarım kalan otomatik onay ve K4 kurtarması (ADV 1) | talep `FOR UPDATE` → kapı (ADV kilidi → yaşam döngüsü) → ders ve talep yeniden okunur → CRS kayıt satırı `FOR SHARE` → etkin Student doğrulanır → kontenjan ve zorunlu ön koşul yeniden değerlendirilir (engellemez) | komut yok; talep AutoApproved (ihlal varsa `Reason`'a yazılır), commit; CRS satır kilidi ADV commit'inden sonra bırakılır |
 | Yetkili manuel Student kaydı (K3) | kapı (ADV kilidi → yaşam döngüsü) → sınır okunur | komut (`AllowOverCapacity = true`); aşım komutta uyarı olarak loglanır |
 | Kontenjan / onay ayarı değiştirme | ADV kilidi → yaşam döngüsü → ders yeniden okunur → `CourseCapacity` güncellenir | commit |
 
@@ -437,20 +465,48 @@ ADV işleme kaydı (`adv_course_deletion_receipts`) ve temizlik tek ADV transact
 | Kontenjan / onay ayarı | K1 → yaşam döngüsü | ders yoksa ya da silme işi varsa `404`, sonra sürüm |
 | Yeni talep (1. tx) | K1 → yaşam döngüsü | ders `404`; mevcut Pending `409 request_pending`; sonra Pending eklenir ve commit edilir |
 | Otomatik onay (2. tx), CRS elle Student kaydı/güncellemesi | otomatik onayda talep `FOR UPDATE`, ardından `IStudentCapacityGate`: K1 → yaşam döngüsü → CRS ders satırı | Kapı doğrulama yapmaz; CRS komutu ders satırı ve silme işini (`404`), CRS elle kayıt kendi kurallarını kilit altında uygular |
-| Yarım kalan otomatik onay | talep `FOR UPDATE` → kapı | CRS komutu çağrılmadığı için ders kapı içinde yeniden okunur (`404`); talep tamamlanmaz |
+| Yarım kalan otomatik onay (`SubmitAsync` ve K4 sonrası `CompleteOwnHalfFinishedAsync`) | talep `FOR UPDATE` → kapı (K1 → yaşam döngüsü) → CRS kayıt satırı `FOR SHARE` (CRS transaction'ı, ADV commit'inden sonra bırakılır) | CRS komutu çağrılmadığı için ders kapı içinde yeniden okunur (`409 adv_course_deleted`, talep değişmez); talep yeniden okunur (eşzamanlı çağrı tamamladıysa o döner); öğrencinin etkin Student kaydı satır kilidi altında doğrulanır, değilse talep tamamlanmaz |
 | Başarısız otomatik onay temizliği | kilit yok, yalnız kendi `Pending` satırı | `CourseDeleted` olmuş satır silinmez |
 
 Ön koşul yönetimi ve tamamlama yazım servisi henüz yoktur; geldiklerinde yukarıdaki sırayı (grafik → K1 → yaşam döngüsü) izler.
+
+**Etkin Student doğrulaması ve eşzamanlı CRS yazımları.** Kontenjandan sayılan CRS Student yazımları ve ders silme önce K1'i alır; bunlar kurtarma K1'i tutarken bekler. Sonucu sayılmayan CRS güncellemeleri (askıya alma, rol değişikliği, geçmiş bitiş tarihi) ve kayıt silme K1 almaz. Yalnız K1 altında yapılan bir okuma bu yazımlara karşı korumasızdır: doğrulamadan hemen sonra commit edilen bir askıya alma, askıdaki öğrencinin talebini `AutoApproved` yapabilirdi. Bu yüzden kurtarma, yaşam döngüsü kilidinden sonra CRS kayıt satırını `FOR SHARE` ile kilitler ve satırı kilit altında okur. Kilitsiz yazım satırı ADV commit'ine kadar bekler; kilitten önce commit edilmiş yazım okumada görünür. Bu yazımlar kilit tutmadan satırı güncellediği, sayılan yazımlar ve silme satıra K1'den sonra ulaştığı için kilitlenme döngüsü oluşmaz.
 
 **Açık risk: tamamlama aktarımı (ekip kararı bekliyor).** Tek mevcut tamamlama yazarı WBS-4 aktarım adımıdır (`adv.completed_courses`, `CourseCompletionsStep`). Adım tabloyu `SHARE ROW EXCLUSIVE` kipinde kilitler, ama yaşam döngüsü protokolüne katılmaz ve dersin yeni sistemde hâlâ var olduğunu kilit altında doğrulamaz. Bu yüzden:
 - Canlı bir ders silmesiyle eşzamanlı çalışırsa ya da silinmiş bir derse ait eşlemeyi (`crs.courses`) kullanırsa, silinen derse tamamlama kaydı bırakabilir. Ders silme temizliği o olay için işleme kaydını yazdığından bu kaydı sonradan silmez; kayıt yetim kalır (yabancı anahtar yoktur).
 - Adımı protokole katmak tablo kilidini ders başına K1 ve yaşam döngüsü kilitlerinden sonraya taşımayı gerektirir. Çok derste bu, işlem başına kilit tablosunu (`max_locks_per_transaction`) aşabilir.
 - Seçenekler: (a) aktarımı geçişten önce, ders silme kapalıyken çalıştırmak; (b) adımı kilit altında ders doğrulamasıyla protokole katmak; (c) aktarım sonrası, olmayan derslere ait tamamlamaları temizleyen bir uzlaştırma. Karar verilene kadar adım değiştirilmez ve canlı silmeyle eşzamanlı çalıştırılmamalıdır.
 
-**ADV 2 silinmiş ders kontrolü (Fatma Zehra yapacak).** `AdvAdvisorDecisionService` talep `FOR UPDATE` → kapı sırasıyla yaşam döngüsü kilidini kendiliğinden alır; süren bir silmeyi bekler. `CourseDeleted` olmuş talepler `Pending` olmadığından zaten `409 adv_request_not_pending` alır. Kalan açık:
-- Onay dalı dersi komut (ders satırı ve silme işi, `404`) ve K7 ön şart değerlendirmesi (`CourseNotFound` → `404`) üzerinden doğrular.
-- Ret dalı komut çağırmaz ve dersi kilit altında yeniden okumaz. Silme commit edildikten sonra, ADV temizliği çalışmadan önce verilen bir ret, silinen dersin talebini `Rejected` yapabilir.
-- Yapılacak: kapı geri çağrısının başında `AdvCourseLifecycleLock.IsCourseAvailableAsync` ile ders okunur; ders yoksa ya da bekleyen/süren silme işi varsa `404 Ders bulunamadı.` verilir ve talep `Pending` kalır. Bu kontrol iki dalı birden kapsar. Sınıf açıklamasındaki "Silinmiş ders kontrolü Sinem'in U-8 PR'ı ile eklenecek" notu bu kontrolle güncellenir.
+**Normal onay ile kurtarma arasındaki ayrım (ekip kararı, 08.12.2026; Fatma Zehra onayladı).**
+
+| | Normal onay (yeni kayıt) | Kurtarma (yarım kalan otomatik onay, K4 sonrası) |
+| --- | --- | --- |
+| Ne yapar | Kayıt kararı verir; CRS komutu yeni Student kaydı yazar | Yeni karar değildir; ADV talebini CRS'de zaten var olan etkin Student kaydıyla uyumlu hale getirir. CRS'ye yazmaz |
+| Yollar | ADV 1 yeni talep ve otomatik onay, ADV 2 danışman onayı | `SubmitAsync`'in yarım kalan dalı ve `CompleteOwnHalfFinishedAsync` |
+| Kontenjan | Kilit altında; doluysa `409 adv_course_full`, kayıt yazılmaz | Kilit altında yeniden değerlendirilir. Etkin Student zaten sayıldığı için öğrenci bir kez sayılır (aşım: öğrenci dahil sayılan > sınır). Aşım tamamlamayı engellemez |
+| Zorunlu ön koşul | ADV 1: talep öncesi `422 adv_prerequisite_not_met`; ADV 2: K7 kilit altında, `409 adv_prerequisite_no_longer_met` | Kilit altında yeniden değerlendirilir; sağlanmaması tamamlamayı engellemez |
+| İhlal kaydı | İhlal işlemi durdurur | Talebin `Reason` alanına yazılır (`AdvRecoveryReason`); yeni tablo/sütun yok. Talep detayında (`GET /enrollment-requests/{id}`) site yöneticisi, öğrencinin danışmanı ve talep sahibi görür |
+| Ön şart | Yetki ve iş kuralları | CRS'de etkin Student kaydı satır kilidi altında doğrulanmalı; doğrulanamazsa talep AutoApproved yapılmaz (normal akış ve K4 geçerli) |
+| Durum | ADV 1 `AutoApproved`, ADV 2 `Approved` (karar veren dolu) | `AutoApproved`, karar veren boş (mevcut anlam korunur) |
+| Silinmiş/silinmekte ders | ADV 2 `409 adv_course_deleted`; ADV 1 yeni talep ve otomatik onay `404` | `409 adv_course_deleted`, talep değişmez |
+
+Normal akıştaki kontenjan ve ön koşul kuralları gevşetilmedi.
+
+**ADV 2 silinmiş ders kontrolü (Fatma Zehra; main'de, #146).** `AdvAdvisorDecisionService` talep `FOR UPDATE` → kapı sırasıyla yaşam döngüsü kilidini kendiliğinden alır; süren bir silmeyi bekler. `CourseDeleted` olmuş talepler `Pending` olmadığından `409 adv_request_not_pending` alır.
+- Kapı geri çağrısının başında, onay ve ret dallanmasından önce ders `AdvCourseLifecycleLock.IsCourseAvailableAsync` ile kilit altında yeniden okunur. Ders yoksa ya da bekleyen/süren silme işi varsa `409 adv_course_deleted` döner ve talep `Pending` kalır; ADV temizliği onu sonra `CourseDeleted` yapar. Kontrol iki dalı birden kapsar.
+- Onay dalındaki K7 ön şart değerlendirmesi `CourseNotFound` verirse de `409 adv_course_deleted` döner (talep yalnız var olan derse açılır; ders sonradan silinmiştir).
+- Ortak kod `AdvErrorCodes.CourseDeleted`'tır (§5.4). ADV 2'deki `AdvAdvisorDecisionService.CourseDeleted` sabiti aynı değeri taşır; eşitliği birim testiyle denetlenir.
+
+**ADV 1 yazım yollarında silinmiş ders (ekip kararı, 08.12.2026).**
+
+| Yol | Durum | Yanıt |
+| --- | --- | --- |
+| `SubmitAsync` başı (`ICourseDirectory`, görünürlük, kontenjan anlık görüntüsü) | Ders başlangıçta yok ya da gizli | `404`: talep ilişkisi yok; gizli dersin varlığı açılmaz |
+| Yeni talep (1. tx) kilit altında | Ders ilk okumadan sonra silindi ya da silme işi var | `404`, satır eklenmez |
+| Otomatik onay (2. tx), CRS komutu | Pending commit edildikten sonra ders silindi ya da siliniyor | Komut `404`; temizlik kendi `Pending` satırını siler |
+| Yarım kalan otomatik onay ve K4 kurtarması kilit altında | Var olan `Pending` talebin dersi siliniyor ya da silindi | `409 adv_course_deleted`, talep `Pending` kalır (ADV 2 ile aynı) |
+
+Silme commit edildikten sonra öğrencinin CRS kaydı da silindiği için K4 izin verir ve istek `SubmitAsync`'in başında `404` alır; `409` silme sürerken (iş durumu 1/2) ya da kilit beklenirken commit edilen silmede görülür.
 
 ## 7. Aktarım eşlemesi (WBS-4)
 

@@ -20,14 +20,16 @@ public sealed class PlanAuthorization(ICurrentUser user, IAccessPolicy policy, I
         return user.UserId!.Value;
     }
 
-    /// <summary>PLAN-NFR-01/FR-05: çağıran, hedef öğrencinin kendisi, danışmanı veya site yöneticisi değilse 403.</summary>
-    public async Task RequireCanViewAsync(int studentId, CancellationToken ct)
+    /// <summary>PLAN-NFR-01/FR-05: çağıran, hedef öğrencinin kendisi, danışmanı veya site yöneticisi değilse 403.
+    /// Çağıranın kimliğini döner — gizli ders görünürlüğü (<see cref="PlanRecommendationService"/>) buna göre
+    /// değerlendirilir, hedef öğrenciye göre değil.</summary>
+    public async Task<int> RequireCanViewAsync(int studentId, CancellationToken ct)
     {
         RequireIdentity();
         var callerId = user.UserId!.Value;
-        if (callerId == studentId) return;
-        if (await policy.HasCapabilityAsync(callerId, CapabilityRules.PlanViewAll, ContextRef.Site, ct)) return;
-        if (await advisors.FindActiveAdvisorIdAsync(studentId, ct) == callerId) return;
+        if (callerId == studentId) return callerId;
+        if (await policy.HasCapabilityAsync(callerId, CapabilityRules.PlanViewAll, ContextRef.Site, ct)) return callerId;
+        if (await advisors.FindActiveAdvisorIdAsync(studentId, ct) == callerId) return callerId;
         throw new AppException("forbidden", "Bu öğrencinin planını görüntüleme yetkiniz yok.", 403);
     }
 

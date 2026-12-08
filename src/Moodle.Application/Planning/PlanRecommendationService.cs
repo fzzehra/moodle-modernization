@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using Moodle.Application.Abstractions;
+using Moodle.Application.Auth;
 
 namespace Moodle.Application.Planning;
 
@@ -34,9 +35,15 @@ public sealed record PlanResult(
 /// ders için anlamsızdır ve PLAN-FR-01/02/03'ün hiçbiri bunu açıkça ele almadığından en güvenli okuma budur.
 /// </summary>
 public sealed class PlanRecommendationService(
-    ICourseCatalogQuery catalog, IPrerequisiteQuery prerequisites, ICapacityQuery capacity)
+    ICourseCatalogQuery catalog, IPrerequisiteQuery prerequisites, ICapacityQuery capacity, IAccessPolicy policy)
 {
-    public async Task<PlanResult> BuildPlanAsync(int studentId, CancellationToken ct = default)
+    /// <param name="studentId">Planı hesaplanan öğrenci (tamamlama/uygunluk bu kimlikle değerlendirilir).</param>
+    /// <param name="callerId">İsteği yapan kişi — kendi planını görüntüleyen öğrenci ya da PLAN-FR-05'teki
+    /// danışman/yönetici. Gizli ders görünürlüğü <paramref name="studentId"/>'ye değil **buna** göre
+    /// değerlendirilir (ortak CRS deseni: <c>course.Visible || course.viewhidden</c>, bkz. CrsEndpoints.cs
+    /// `/courses` listesi) — danışman kendi öğretmeni olduğu gizli bir dersi görebilmeli, öğrencinin kendisi
+    /// göremese bile; bu yüzden çağıranın yetkisi esastır, planı hesaplanan öğrencinin değil.</param>
+    public async Task<PlanResult> BuildPlanAsync(int studentId, int callerId, CancellationToken ct = default)
     {
         var courses = await catalog.ListAllAsync(ct);
         var coursesById = courses.ToDictionary(c => c.Id);
@@ -49,20 +56,22 @@ public sealed class PlanRecommendationService(
         foreach (var course in courses)
         {
             if (completed.Contains(course.Id)) continue;
-            // Varlık sızdırılmaz: gizli bir ders, öğrencinin kendi planında (danışman salt okunur görünümü
-            // dahil) hiç görünmez — bu, ADV'nin öğretmen tarafı ön şart listesinde aynı ilkeyle (K9b,
-            // docs/ADV-Ortak-Sozlesmeler-v3.md) satırı tamamen çıkarmasıyla aynı yaklaşımdır.
-            if (!course.Visible) continue;
+            // Varlık sızdırılmaz (K9b ile aynı ilke): gizli bir ders, çağıran onu göremiyorsa planda hiç
+            // görünmez — tam omisyon, ADV'nin öğretmen tarafı ön şart listesindeki yaklaşımla aynı.
+            if (!await IsVisibleToCallerAsync(course, callerId, ct)) continue;
 
             // ADV'nin EvaluateAsync'i uygunluk kararını verir (docs/ADV-Ortak-Sozlesmeler-v3.md §5.1);
             // PLAN burada ön şart kurallarını kendisi yorumlamaz.
             var evaluation = await prerequisites.EvaluateAsync(studentId, course.Id, ct);
             if (!evaluation.HardSatisfied)
             {
-                blocked.Add(new PlannedCourse(course.Id, course.ShortName, course.FullName, PlanStatus.Blocked,
-                    evaluation.UnmetHard.Select(r => DescribeUnmet(
+                var reasons = new List<string>();
+                foreach (var r in evaluation.UnmetHard)
+                    reasons.Add(await DescribeUnmetAsync(
                         "Zorunlu ön şart sağlanmadı: ders #{0} tamamlanmamış.",
-                        "Zorunlu ön şart sağlanmadı: erişiminiz olmayan bir ders tamamlanmamış.", r, coursesById)).ToList()));
+                        "Zorunlu ön şart sağlanmadı: erişiminiz olmayan bir ders tamamlanmamış.",
+                        r, coursesById, callerId, ct));
+                blocked.Add(new PlannedCourse(course.Id, course.ShortName, course.FullName, PlanStatus.Blocked, reasons));
                 continue;
             }
 
@@ -76,10 +85,13 @@ public sealed class PlanRecommendationService(
 
             if (evaluation.UnmetSoft.Count > 0)
             {
-                softWarnings.Add(new PlannedCourse(course.Id, course.ShortName, course.FullName, PlanStatus.SoftWarning,
-                    evaluation.UnmetSoft.Select(r => DescribeUnmet(
+                var reasons = new List<string>();
+                foreach (var r in evaluation.UnmetSoft)
+                    reasons.Add(await DescribeUnmetAsync(
                         "Önerilir: ders #{0} önce tamamlanmış olmalı.",
-                        "Önerilir: erişiminiz olmayan bir ders önce tamamlanmış olmalı.", r, coursesById)).ToList()));
+                        "Önerilir: erişiminiz olmayan bir ders önce tamamlanmış olmalı.",
+                        r, coursesById, callerId, ct));
+                softWarnings.Add(new PlannedCourse(course.Id, course.ShortName, course.FullName, PlanStatus.SoftWarning, reasons));
                 continue;
             }
 
@@ -90,12 +102,19 @@ public sealed class PlanRecommendationService(
         return new PlanResult(recommended, softWarnings, blocked);
     }
 
-    /// <summary>Gerekli ders öğrenciye görünürse kimliğiyle, görünmezse (gizli) kimlik vermeden anılır —
-    /// zorunlu/yumuşak kısıt etkisi korunur, yalnızca erişilemeyen dersin kimliği sızdırılmaz (bkz. K9b,
-    /// docs/ADV-Ortak-Sozlesmeler-v3.md: ADV'nin öğrenci tarafındaki aynı sızıntının maskeleme çözümü).</summary>
-    private static string DescribeUnmet(
-        string visibleTemplate, string maskedMessage, PrerequisiteRuleInfo rule, IReadOnlyDictionary<int, CourseInfo> coursesById) =>
-        coursesById.TryGetValue(rule.RequiredCourseId, out var required) && required.Visible
+    /// <summary>CRS'nin `/courses` listesindeki görünürlük süzgeciyle aynıdır (<c>CrsEndpoints.cs</c>):
+    /// ders açıkça görünürse ya da çağıranın o derste <c>course.viewhidden</c> yetkisi varsa (site yöneticisi
+    /// ya da o dersin öğretmeni) görünür sayılır.</summary>
+    private async Task<bool> IsVisibleToCallerAsync(CourseInfo course, int callerId, CancellationToken ct) =>
+        course.Visible || await policy.HasCapabilityAsync(callerId, "course.viewhidden", ContextRef.ForCourse(course.Id), ct);
+
+    /// <summary>Gerekli ders çağırana görünürse kimliğiyle, görünmezse (gizli ve çağıranın erişimi yok)
+    /// kimlik vermeden anılır — zorunlu/yumuşak kısıt etkisi korunur, yalnızca erişilemeyen dersin kimliği
+    /// sızdırılmaz (K9b, docs/ADV-Ortak-Sozlesmeler-v3.md: ADV'nin öğrenci tarafındaki aynı sızıntının
+    /// maskeleme çözümüyle aynı ilke, ortak görünürlük projeksiyonu).</summary>
+    private async Task<string> DescribeUnmetAsync(string visibleTemplate, string maskedMessage, PrerequisiteRuleInfo rule,
+        IReadOnlyDictionary<int, CourseInfo> coursesById, int callerId, CancellationToken ct) =>
+        coursesById.TryGetValue(rule.RequiredCourseId, out var required) && await IsVisibleToCallerAsync(required, callerId, ct)
             ? string.Format(visibleTemplate, rule.RequiredCourseId)
             : maskedMessage;
 
@@ -106,9 +125,9 @@ public sealed class PlanRecommendationService(
     /// paylaşır (WBS-1 §5.4/§4.3.9 ADV-FR-07 notu), ayrı bir öneri mantığı icat etmez.
     /// </summary>
     public async Task<IReadOnlyList<PlannedCourse>> SuggestAlternativesAsync(
-        int studentId, int rejectedCourseId, CancellationToken ct = default)
+        int studentId, int callerId, int rejectedCourseId, CancellationToken ct = default)
     {
-        var plan = await BuildPlanAsync(studentId, ct);
+        var plan = await BuildPlanAsync(studentId, callerId, ct);
         return plan.Recommended.Where(c => c.CourseId != rejectedCourseId).ToList();
     }
 }

@@ -70,6 +70,8 @@ test("upload posts FormData with the file and extra fields, without a manual Con
 for (const [path, method] of [
     ["/app/api/v1/file-areas/7/course/files/0/files", "GET"],
     ["/app/api/v1/file-areas/7/course/files/0/commit", "POST"],
+    ["/app/api/v1/file-areas/7/course/files/0/trash", "GET"],
+    ["/app/api/v1/files/9/restore", "POST"],
     ["/app/api/v1/files/9", "GET"],
     ["/app/api/v1/files/9", "DELETE"],
     ["/app/api/v1/users/me/quota", "GET"],
@@ -99,6 +101,9 @@ for (const [path, method] of [
     ["/app/api/v1/files/9", "PUT"],
     ["/app/api/v1/files/9/content", "GET"],
     ["/app/api/v1/files/x", "GET"],
+    ["/app/api/v1/files/9/restore", "GET"],
+    ["/app/api/v1/files/x/restore", "POST"],
+    ["/app/api/v1/file-areas/7/course/files/0/trash", "DELETE"],
     ["/app/api/v1/admin/file-settings", "DELETE"],
     ["/app/api/v1/admin/users", "GET"],
     ["/app/api/v1/file-areas/7/course/files/0/../../../auth/login", "POST"],

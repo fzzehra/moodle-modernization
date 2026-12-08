@@ -43,6 +43,15 @@ public sealed class FileApiClient(HttpClient http) : IDisposable
     public Task<FileQuota> QuotaAsync(CancellationToken ct = default) =>
         SendAsync<FileQuota>(HttpMethod.Get, "users/me/quota", null, ct);
 
+    // ---- Çöp kutusu ve geri yükleme (WBS-4 §6; WBS-2 §3.6.4) ----
+
+    public async Task<IReadOnlyList<TrashedFileItem>> TrashAsync(FileAreaRef area, CancellationToken ct = default) =>
+        (await SendAsync<TrashListResponse>(HttpMethod.Get, $"{area.Path}/trash", null, ct)).Files;
+
+    /// <summary>Kaydı çöpten geri alır; <paramref name="newName"/> verilirse dosya o adla (aynı uzantı) geri gelir.</summary>
+    public Task<FileItem> RestoreAsync(long fileId, string? newName = null, CancellationToken ct = default) =>
+        SendAsync<FileItem>(HttpMethod.Post, $"files/{fileId}/restore", JsonContent.Create(new { name = newName }), ct);
+
     // ---- Yükleme: taslak → kalıcı alan (FILE-FR-01, 02; FILE-BR-05) ----
 
     public Task<FileDraftInfo> CreateDraftAsync(CancellationToken ct = default) =>
@@ -152,6 +161,10 @@ public sealed class FileApiClient(HttpClient http) : IDisposable
             "Temizlik zaten çalışıyor. Bitmesini bekleyip yeniden deneyin.",
         (HttpStatusCode.Conflict, "name_conflict") =>
             "Bu adla bir dosya zaten var. Dosyayı yeniden adlandırıp yeniden deneyin.",
+        (HttpStatusCode.Conflict, "file_name_conflict") =>
+            "Bu adla etkin bir dosya var. Yeni bir ad (aynı uzantı) girip yeniden geri alın.",
+        (HttpStatusCode.Gone, "restore_expired") =>
+            "Geri alma süresi dolmuş. Bu dosya temizlikte kalıcı olarak silinecek.",
         (HttpStatusCode.Conflict, _) =>
             "İşlem mevcut kayıtlarla çakışıyor. Sayfayı yenileyip yeniden deneyin.",
         (HttpStatusCode.RequestEntityTooLarge, _) =>
@@ -161,6 +174,8 @@ public sealed class FileApiClient(HttpClient http) : IDisposable
         (HttpStatusCode.UnprocessableEntity, _) when !string.IsNullOrWhiteSpace(message) => message,
         (HttpStatusCode.UnprocessableEntity, _) =>
             "Girilen değer geçersiz. Alanları kontrol edip yeniden deneyin.",
+        (HttpStatusCode.BadRequest, "invalid_name") =>
+            "Yeni ad geçersiz. Dosya adı kurallarına uyan ve uzantısı değişmeyen bir ad girin.",
         (HttpStatusCode.BadRequest, _) =>
             "İstek geçersiz. Sayfayı yenileyip yeniden deneyin.",
         _ => "İşlem tamamlanamadı. Lütfen daha sonra yeniden deneyin."

@@ -122,6 +122,7 @@ public static class DependencyInjection
         // demekti. Diğer Fake/gerçek çiftleriyle (ICurrentUser, IAccessPolicy, IFileService) aynı desene
         // getirildi: üretimde ADV'nin gerçek servisi bağlanana kadar PLAN açıkça başarısız olur.
         // ADV 1 (Sinem): üretimde gerçek ADV servisleri; geliştirme sahteleri açıkken sahte veri (sessiz düşüş yok).
+        services.AddScoped<PrerequisiteVisibility>();
         services.AddScoped<IPrerequisiteQuery>(sp => useDevelopmentFakes(sp)
             ? new FakePrerequisiteQuery(sp.GetRequiredService<FakePrerequisiteState>(), sp.GetRequiredService<FakeAdvisingState>())
             : ActivatorUtilities.CreateInstance<Moodle.Infrastructure.Advising.AdvPrerequisiteQuery>(sp));

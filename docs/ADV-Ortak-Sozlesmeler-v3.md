@@ -346,6 +346,8 @@ public interface IEnrolmentRequestService
 | Yarım kalan onay ya da kurtarmada ders silinmiş/silinmekte (kilit altında) | `409 adv_course_deleted`, talep değişmez |
 | Kurtarmada kontenjan/ön koşul ihlali (etkin Student doğrulandı) | `200`; ihlal talebin `reason` alanında (§6) |
 
+**ADV 1 ön koşul görünürlüğü (K9b).** `EvaluateAsync` tam kural kümelerini ve `HardSatisfied` sonucunu üretir. API, çağıranın görebildiği gerekli derslerin kurallarını `unmetHard`, `unmetSoft` ve `softWarnings` dizilerine alır. Gizli ders yetkisi gerekli dersin kendi bağlamında `course.viewhidden` ile denetlenir. Eligibility içindeki `prerequisites` nesnesi `hasHiddenHardPrerequisite`, `hasHiddenSoftPrerequisite` ve `hiddenPrerequisiteMessage` alanlarını taşır. Talep ve kurtarma yanıtında `hasHiddenSoftPrerequisite` ve `hiddenPrerequisiteMessage` üst düzeydedir. Dizi uzunlukları görünür kayıt sayısıdır. Toplam karşılanmamış kural sayıları API'de ayrı alan olarak verilmez. `hardSatisfied` ve `canSubmit` tam değerlendirmeye dayanır. Gizli zorunlu ön koşul engellemeyi sürdürür (`422 adv_prerequisite_not_met`), gizli önerilen ön koşul uyarı üretir.
+
 ### 5.6 `src/Moodle.Application/Advising/IAdvisorDecisionService.cs`
 
 ```csharp
@@ -504,7 +506,7 @@ Başarılı Manual ekleme, güncelleme ve silme, commit sonrasında mevcut yapı
 | Yollar | ADV 1 yeni talep ve otomatik onay, ADV 2 danışman onayı | `SubmitAsync`'in yarım kalan dalı ve `CompleteOwnHalfFinishedAsync` |
 | Kontenjan | Kilit altında; doluysa `409 adv_course_full`, kayıt yazılmaz | Kilit altında yeniden değerlendirilir. Etkin Student zaten sayıldığı için öğrenci bir kez sayılır (aşım: öğrenci dahil sayılan > sınır). Aşım tamamlamayı engellemez |
 | Zorunlu ön koşul | ADV 1: talep öncesi `422 adv_prerequisite_not_met`; ADV 2: K7 kilit altında, `409 adv_prerequisite_no_longer_met` | Kilit altında yeniden değerlendirilir; sağlanmaması tamamlamayı engellemez |
-| İhlal kaydı | İhlal işlemi durdurur | Talebin `Reason` alanına yazılır (`AdvRecoveryReason`); yeni tablo/sütun yok. Talep detayında (`GET /enrollment-requests/{id}`) site yöneticisi, öğrencinin danışmanı ve talep sahibi görür |
+| İhlal kaydı | İhlal işlemi durdurur | Talebin `Reason` alanına yazılır (`AdvRecoveryReason`). Otomatik not yalnız genel zorunlu ön koşul ihlalini ve varsa kontenjan sayılarını içerir. Ön koşulun kimliği, adı, notu ve görünürlüğü kaydedilmez. Eski otomatik notlar okunurken genelleştirilir. Manuel karar gerekçeleri ve mevcut veritabanı kayıtları korunur. Talep detayında (`GET /enrollment-requests/{id}`) site yöneticisi, öğrencinin danışmanı ve talep sahibi görür |
 | Ön şart | Yetki ve iş kuralları | CRS'de etkin Student kaydı satır kilidi altında doğrulanmalı; doğrulanamazsa talep AutoApproved yapılmaz (normal akış ve K4 geçerli) |
 | Durum | ADV 1 `AutoApproved`, ADV 2 `Approved` (karar veren dolu) | `AutoApproved`, karar veren boş (mevcut anlam korunur) |
 | Silinmiş/silinmekte ders | ADV 2 `409 adv_course_deleted`; ADV 1 yeni talep ve otomatik onay `404` | `409 adv_course_deleted`, talep değişmez |

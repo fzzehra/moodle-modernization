@@ -273,6 +273,8 @@ Tam paketler: birim 657/657; entegrasyon 593 başarılı, 0 başarısız, 1 atla
 - Etkin Student doğrulanamazsa talep `AutoApproved` yapılmaz; normal akış ve K4 geçerlidir. Normal akışta (yeni talep, otomatik onay, ADV 2 onayı) kontenjan ve ön koşul kuralları değişmedi.
 - `SubmitAsync`'in yarım kalan dalı da aynı kilitli yolu kullanır. Kayıt kilit altında artık etkin değilse `409 adv_enrolment_conflict` döner.
 
+**Ön koşul görünürlüğü (ADV 1).** Eligibility, talep oluşturma ve kurtarma yanıtları gerekli dersin görünürlüğüne göre süzülür. Dizi uzunlukları görünür kuralları sayar. Gizli zorunlu kural engellemeye, gizli önerilen kural uyarı üretmeye devam eder. Tam değerlendirme `hardSatisfied` ve `canSubmit` hesaplarında korunur. Otomatik kurtarma gerekçesi genel ihlali ve varsa kontenjan sayılarını bildirir. Eski otomatik notlar okunurken genelleştirilir. Geçmiş kayıtlar ve manuel gerekçeler korunur. [ADV ortak sözleşmesi §5.5 ve §6](ADV-Ortak-Sozlesmeler-v3.md)
+
 **Testler:** birim: `AdvStudentApiTests` (uygunluk görünümü, oturum ve yetenek sırası, AUTH yer tutucusunda `503`, tek tip `403`, ADV 1–ADV 2 ortak `adv_course_deleted` kodu) ve `AdvSkeletonTests` sahte servis durumları (`Created` ayrımı; kurtarmanın yalnız kendi, onay gerektirmeyen, etkin Student talebinde çalışması; yetkisiz ve etkin olmayan durumlarda yazımsızlık; kontenjan, ön koşul ve birlikte ihlal kaydı; silinmiş derste `409`; normal akışta `422`/`409`). Entegrasyon, PostgreSQL: `AdvStudentApiTests`, `AdvServicesPostgresTests`, `AdvLifecycleWritePathsTests`. Kapsam:
 - Dört uçta `401`.
 - `adv.request.create`'in ders bağlamında sorulması ve reddin talep bırakmaması.

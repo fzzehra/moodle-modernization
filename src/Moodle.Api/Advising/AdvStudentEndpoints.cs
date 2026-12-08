@@ -12,7 +12,7 @@ namespace Moodle.Api.Advising;
 /// </summary>
 public sealed record AdvEligibilityView(
     int CourseId,
-    PrerequisiteEvaluation Prerequisites,
+    AdvPrerequisiteView Prerequisites,
     CourseCapacityInfo Capacity,
     bool RequiresAdvisorApproval,
     bool AlreadyActiveStudent,
@@ -21,9 +21,42 @@ public sealed record AdvEligibilityView(
     bool RequestCreateAllowed,
     bool CanSubmit)
 {
-    public static AdvEligibilityView From(EnrolmentEligibility e, bool requestCreateAllowed) => new(
-        e.CourseId, e.Prerequisites, e.Capacity, e.RequiresAdvisorApproval, e.AlreadyActiveStudent,
-        e.HasConflictingEnrolment, e.PendingRequest, requestCreateAllowed, requestCreateAllowed && e.CanSubmit);
+    public static AdvEligibilityView From(EnrolmentEligibility e, bool requestCreateAllowed,
+        PrerequisiteDisclosure hard, PrerequisiteDisclosure soft) => new(
+        e.CourseId, AdvPrerequisiteView.From(e.Prerequisites, hard, soft), e.Capacity, e.RequiresAdvisorApproval,
+        e.AlreadyActiveStudent, e.HasConflictingEnrolment, e.PendingRequest, requestCreateAllowed,
+        requestCreateAllowed && e.CanSubmit);
+}
+
+public sealed record AdvPrerequisiteView(
+    int StudentUserId,
+    int CourseId,
+    PrerequisiteEvaluationStatus Status,
+    IReadOnlyList<PrerequisiteRuleInfo> UnmetHard,
+    IReadOnlyList<PrerequisiteRuleInfo> UnmetSoft,
+    bool HardSatisfied,
+    bool HasHiddenHardPrerequisite,
+    bool HasHiddenSoftPrerequisite,
+    string? HiddenPrerequisiteMessage)
+{
+    public static AdvPrerequisiteView From(PrerequisiteEvaluation evaluation,
+        PrerequisiteDisclosure hard, PrerequisiteDisclosure soft) => new(
+        evaluation.StudentUserId, evaluation.CourseId, evaluation.Status,
+        hard.Visible.Select(item => item.Rule).ToArray(), soft.Visible.Select(item => item.Rule).ToArray(),
+        evaluation.HardSatisfied, hard.HasHidden, soft.HasHidden,
+        hard.HasHidden || soft.HasHidden ? PrerequisiteVisibility.HiddenMessage : null);
+}
+
+public sealed record AdvSubmissionView(
+    EnrolmentRequestInfo Request,
+    IReadOnlyList<PrerequisiteRuleInfo> SoftWarnings,
+    bool Created,
+    bool HasHiddenSoftPrerequisite,
+    string? HiddenPrerequisiteMessage)
+{
+    public static AdvSubmissionView From(EnrolmentRequestResult result, PrerequisiteDisclosure soft) => new(
+        result.Request, soft.Visible.Select(item => item.Rule).ToArray(), result.Created, soft.HasHidden,
+        soft.HasHidden ? PrerequisiteVisibility.HiddenMessage : null);
 }
 
 /// <summary>
@@ -50,17 +83,19 @@ public static class AdvStudentEndpoints
         var api = endpoints.MapGroup("/api/v1").WithTags("ADV");
 
         api.MapGet(EligibilityRoute, async (int courseId, HttpRequest http, AdvAuthorization auth,
-            IEnrolmentRequestService requests, CancellationToken ct) =>
+            IEnrolmentRequestService requests, PrerequisiteVisibility visibility, CancellationToken ct) =>
         {
             var userId = auth.RequireSession();
             RejectStudentSelection(http);
             var eligibility = await requests.GetEligibilityAsync(courseId, ct);   // 404: bilinmeyen ya da gizli ders
             var allowed = await auth.HasAsync(userId, CapabilityRules.AdvRequestCreate, ContextRef.ForCourse(courseId), ct);
-            return TypedResults.Ok(AdvEligibilityView.From(eligibility, allowed));
+            var hard = await visibility.ProjectAsync(userId, eligibility.Prerequisites.UnmetHard, ct);
+            var soft = await visibility.ProjectAsync(userId, eligibility.Prerequisites.UnmetSoft, ct);
+            return TypedResults.Ok(AdvEligibilityView.From(eligibility, allowed, hard, soft));
         });
 
         api.MapPost(SubmitRoute, async (int courseId, HttpRequest http, AdvAuthorization auth,
-            IEnrolmentRequestService requests, CancellationToken ct) =>
+            IEnrolmentRequestService requests, PrerequisiteVisibility visibility, CancellationToken ct) =>
         {
             var userId = auth.RequireSession();
             RejectStudentSelection(http);
@@ -69,9 +104,10 @@ public static class AdvStudentEndpoints
             if (await auth.HasAsync(userId, CapabilityRules.AdvRequestCreate, ContextRef.ForCourse(courseId), ct))
             {
                 var result = await requests.SubmitAsync(courseId, ct);
+                var view = AdvSubmissionView.From(result, await visibility.ProjectAsync(userId, result.SoftWarnings, ct));
                 return result.Created
-                    ? (IResult)TypedResults.Created($"/api/v1/enrollment-requests/{result.Request.Id}", result)
-                    : TypedResults.Ok(result);
+                    ? (IResult)TypedResults.Created($"/api/v1/enrollment-requests/{result.Request.Id}", view)
+                    : TypedResults.Ok(view);
             }
             // K4 reddetti. Tek istisna yarım kalan otomatik onaydır: CRS kaydı yapılmış (öğrenci artık etkin Student, bu
             // yüzden K4 reddeder) ama talep güncellenememiştir. Servis yalnızca oturum sahibinin danışman onayı gerektirmeyen
@@ -79,7 +115,8 @@ public static class AdvStudentEndpoints
             // Koşullar sağlanmazsa (yönetici, başka rol, askıdaki kayıt, onay gerektiren talep, talep yok) 403 korunur.
             var recovered = await requests.CompleteOwnHalfFinishedAsync(courseId, ct)
                 ?? throw AdvAuthorization.Forbidden();
-            return TypedResults.Ok(recovered);
+            var soft = await visibility.ProjectAsync(userId, recovered.SoftWarnings, ct);
+            return TypedResults.Ok(AdvSubmissionView.From(recovered, soft));
         }).AddEndpointFilter<CookieWriteProtection>();
 
         api.MapGet(MineRoute, async (HttpRequest http, AdvAuthorization auth, IEnrolmentRequestService requests,

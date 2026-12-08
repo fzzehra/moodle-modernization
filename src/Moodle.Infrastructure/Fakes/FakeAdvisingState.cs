@@ -1,3 +1,4 @@
+using Moodle.Application.Abstractions;
 using Moodle.Application.Advising;
 using Moodle.Domain.Advising;
 
@@ -35,6 +36,11 @@ public sealed class FakeAdvisingState
 
     private readonly List<Enrolment> _enrolments = [];
     private readonly List<EnrolmentRequest> _requests = [];
+    internal Dictionary<(int CourseId, int StudentUserId), CompletedCourseInfo> Completions { get; } = new()
+    {
+        [(1, 6)] = new(6, 1, DateTimeOffset.UtcNow.AddMonths(-6), CompletionSource.Manual)
+    };
+
     private int _nextEnrolmentId = 1;
     private int _nextRequestId = 1;
 

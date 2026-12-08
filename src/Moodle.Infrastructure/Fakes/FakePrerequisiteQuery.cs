@@ -9,7 +9,7 @@ namespace Moodle.Infrastructure.Fakes;
 /// tamamlama verisi. Sinem/Fatma Zehra gerçek ADV'yi (WBS-4) bağlayınca bu sınıf ve DI kaydı kaldırılır.
 /// Sözleşme: docs/ADV-Ortak-Sozlesmeler-v3.md §5.1 (Sinem).
 /// </summary>
-public sealed class FakePrerequisiteQuery : IPrerequisiteQuery
+public sealed class FakePrerequisiteQuery(FakeAdvisingState? state = null) : IPrerequisiteQuery
 {
     private static readonly IReadOnlyList<PrerequisiteRuleInfo> Rules =
     [
@@ -18,13 +18,7 @@ public sealed class FakePrerequisiteQuery : IPrerequisiteQuery
         new PrerequisiteRuleInfo(3, CourseId: 3, RequiredCourseId: 1, PrerequisiteKind.Soft, null, Version: 1), // CENG301 <- SENG101 (önerilir)
     ];
 
-    // ogrenci1 (kullanıcı kimliği 6, bkz. SeedDataset.UserId): SENG101'i tamamladı. Diğer örnek öğrenciler
-    // henüz hiçbir dersi tamamlamadı.
-    private static readonly IReadOnlyDictionary<int, IReadOnlyList<CompletedCourseInfo>> Completed =
-        new Dictionary<int, IReadOnlyList<CompletedCourseInfo>>
-        {
-            [6] = [new CompletedCourseInfo(6, 1, DateTimeOffset.UtcNow.AddMonths(-6), CompletionSource.Manual)],
-        };
+    private readonly FakeAdvisingState _state = state ?? new();
 
     public Task<IReadOnlyList<PrerequisiteRuleInfo>> ListRulesAsync(int courseId, CancellationToken ct = default) =>
         Task.FromResult<IReadOnlyList<PrerequisiteRuleInfo>>(Rules.Where(r => r.CourseId == courseId).ToList());
@@ -35,7 +29,9 @@ public sealed class FakePrerequisiteQuery : IPrerequisiteQuery
     public Task<IReadOnlyList<CompletedCourseInfo>> ListCompletedCoursesAsync(int studentUserId, CancellationToken ct = default)
     {
         RequireStudent(studentUserId);
-        return Task.FromResult(Completed.TryGetValue(studentUserId, out var list) ? list : (IReadOnlyList<CompletedCourseInfo>)[]);
+        lock (_state.EnrolmentGate)
+            return Task.FromResult<IReadOnlyList<CompletedCourseInfo>>(_state.Completions.Values
+                .Where(row => row.StudentUserId == studentUserId).OrderBy(row => row.CourseId).ToArray());
     }
 
     // Sözleşme §5.1: studentUserId ≤ 0 ise AppException.Validation("invalid_user", ...). EvaluateAsync de buradan geçer.

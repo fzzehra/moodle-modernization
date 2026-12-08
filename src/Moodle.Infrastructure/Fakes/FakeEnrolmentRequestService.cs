@@ -72,8 +72,7 @@ public sealed class FakeEnrolmentRequestService(
                 throw AppException.Conflict(AdvErrorCodes.RequestPending, "Bu ders için bekleyen bir talebiniz var.");
             if (!evaluation.HardSatisfied)
                 throw AppException.Validation(AdvErrorCodes.PrerequisiteNotMet,
-                    // Sahte: ders adları yoktur; gerçek servis sağlanmayan dersleri adıyla sayar.
-                    "Zorunlu ön şart sağlanmadı: " + string.Join(", ", evaluation.UnmetHard.Select(r => $"ders {r.RequiredCourseId}")) + ".");
+                    PrerequisiteVisibility.HiddenMessage);
             if (snapshot.IsFull)
                 throw AppException.Conflict(AdvErrorCodes.CourseFull, "Dersin kontenjanı dolu.");
 
@@ -192,8 +191,7 @@ public sealed class FakeEnrolmentRequestService(
     private EnrolmentRequest Reconcile(EnrolmentRequest pending, PrerequisiteEvaluation evaluation, int? max, DateTimeOffset now)
     {
         var counted = state.CountActiveStudents(pending.CourseId, now);   // etkin Student olarak öğrenci dahil
-        var reason = AdvRecoveryReason.Format(counted, max,
-            evaluation.HardSatisfied ? [] : evaluation.UnmetHard.Select(r => $"ders {r.RequiredCourseId}").ToList());
+        var reason = AdvRecoveryReason.Format(counted, max, evaluation.UnmetHard.Count > 0);
         Complete(pending, now);
         pending.Reason = reason;
         return pending;

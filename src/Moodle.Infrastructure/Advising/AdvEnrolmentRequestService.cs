@@ -30,6 +30,8 @@ public sealed class AdvEnrolmentRequestService(
     IStudentCapacityGate gate,
     ICourseEnrolmentCommand command) : IEnrolmentRequestService
 {
+    private readonly PrerequisiteVisibility _visibility = new(courses, policy);
+
     private const string ConflictMessage =
         "Bu derste askıda, süresi dolmuş, henüz başlamamış ya da başka rolde bir kaydınız var.";
 
@@ -66,8 +68,14 @@ public sealed class AdvEnrolmentRequestService(
         if (pending is not null)
             throw AppException.Conflict(AdvErrorCodes.RequestPending, "Bu ders için bekleyen bir talebiniz var.");
         if (!evaluation.HardSatisfied)
-            throw AppException.Validation(AdvErrorCodes.PrerequisiteNotMet,
-                "Zorunlu ön şart sağlanmadı: " + string.Join(", ", await NamesAsync(evaluation.UnmetHard, ct)) + ".");
+        {
+            var disclosure = await _visibility.ProjectAsync(userId, evaluation.UnmetHard, ct);
+            var message = disclosure.Visible.Count == 0 ? "" :
+                "Zorunlu ön şart sağlanmadı: " + string.Join(", ", disclosure.Visible.Select(rule => rule.Course.FullName)) + ".";
+            if (disclosure.HasHidden)
+                message = string.IsNullOrEmpty(message) ? PrerequisiteVisibility.HiddenMessage : message + " " + PrerequisiteVisibility.HiddenMessage;
+            throw AppException.Validation(AdvErrorCodes.PrerequisiteNotMet, message);
+        }
         if (snapshot.IsFull)
             throw AppException.Conflict(AdvErrorCodes.CourseFull, "Dersin kontenjanı dolu.");
 
@@ -283,8 +291,7 @@ public sealed class AdvEnrolmentRequestService(
                     throw AppException.Conflict(AdvErrorCodes.CourseDeleted, "Ders silinmiş ya da silinmekte; talep beklemede kaldı.");
                 var others = await CrsCourseEnrolmentCommand.CountCapacityStudentsAsync(
                     crs, pending.CourseId, now, pending.StudentUserId, ct);
-                var reason = AdvRecoveryReason.Format(others + 1, max,
-                    evaluation.HardSatisfied ? [] : await NamesAsync(evaluation.UnmetHard, ct));
+                var reason = AdvRecoveryReason.Format(others + 1, max, evaluation.UnmetHard.Count > 0);
 
                 Complete(pending);
                 pending.Reason = reason;
@@ -343,14 +350,6 @@ public sealed class AdvEnrolmentRequestService(
         await adv.CourseCapacities.AsNoTracking().Where(c => c.CourseId == courseId)
             .Select(c => c.RequiresAdvisorApproval).SingleOrDefaultAsync(ct);
 
-    private async Task<IReadOnlyList<string>> NamesAsync(IEnumerable<PrerequisiteRuleInfo> rules, CancellationToken ct)
-    {
-        var names = new List<string>();
-        foreach (var rule in rules)
-            names.Add((await courses.FindAsync(rule.RequiredCourseId, ct))?.FullName ?? $"ders {rule.RequiredCourseId}");
-        return names;
-    }
-
     /// <summary>Talep sahibi, öğrencinin etkin danışmanı (ADV ataması, K4) veya site yöneticisi.</summary>
     private async Task<bool> CanSeeAsync(int userId, int studentUserId, CancellationToken ct) =>
         userId == studentUserId
@@ -363,5 +362,5 @@ public sealed class AdvEnrolmentRequestService(
 
     private static EnrolmentRequestInfo ToInfo(EnrolmentRequest r) => new(
         r.Id, r.CourseId, r.StudentUserId, r.Status, r.RequiresAdvisorApproval,
-        r.DecidedByUserId, r.DecidedAt, r.Reason, r.CreatedAt, r.Version);
+        r.DecidedByUserId, r.DecidedAt, AdvRecoveryReason.ForRead(r.Status, r.Reason), r.CreatedAt, r.Version);
 }

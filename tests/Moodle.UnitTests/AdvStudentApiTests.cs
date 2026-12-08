@@ -26,14 +26,21 @@ public sealed class AdvStudentApiTests
         RequiresAdvisorApproval: false, active, conflicting,
         pending ? new EnrolmentRequestInfo(1, Course, 7, EnrolmentRequestStatus.Pending, true, null, null, null, DateTimeOffset.UnixEpoch, 1) : null);
 
+    private static AdvEligibilityView View(EnrolmentEligibility e, bool requestCreateAllowed)
+    {
+        var hard = new PrerequisiteDisclosure(e.Prerequisites.UnmetHard.Select(rule =>
+            new VisiblePrerequisite(rule, new CourseInfo(rule.RequiredCourseId, 1, "Basics", "B", true, null, null))).ToArray(), false);
+        return AdvEligibilityView.From(e, requestCreateAllowed, hard, new PrerequisiteDisclosure([], false));
+    }
+
     [Fact]
     public void Eligibility_view_can_submit_only_when_adv_rules_and_k4_capability_both_allow()
     {
-        var open = AdvEligibilityView.From(Eligibility(), requestCreateAllowed: true);
+        var open = View(Eligibility(), requestCreateAllowed: true);
         Assert.True(open.CanSubmit);
         Assert.True(open.RequestCreateAllowed);
 
-        var denied = AdvEligibilityView.From(Eligibility(), requestCreateAllowed: false);
+        var denied = View(Eligibility(), requestCreateAllowed: false);
         Assert.False(denied.CanSubmit);                    // ör. site yöneticisi ya da derste rolü olan kullanıcı
         Assert.False(denied.RequestCreateAllowed);
     }
@@ -48,13 +55,13 @@ public sealed class AdvStudentApiTests
         bool hardSatisfied, bool full, bool active, bool conflicting, bool pending)
     {
         var eligibility = Eligibility(hardSatisfied, full, active, conflicting, pending);
-        var view = AdvEligibilityView.From(eligibility, requestCreateAllowed: true);
+        var view = View(eligibility, requestCreateAllowed: true);
 
         Assert.False(eligibility.CanSubmit);
         Assert.False(view.CanSubmit);
-        Assert.Equal((eligibility.CourseId, eligibility.Prerequisites, eligibility.Capacity, eligibility.AlreadyActiveStudent,
+        Assert.Equal((eligibility.CourseId, eligibility.Prerequisites.HardSatisfied, eligibility.Capacity, eligibility.AlreadyActiveStudent,
                 eligibility.HasConflictingEnrolment, eligibility.PendingRequest),
-            (view.CourseId, view.Prerequisites, view.Capacity, view.AlreadyActiveStudent, view.HasConflictingEnrolment, view.PendingRequest));
+            (view.CourseId, view.Prerequisites.HardSatisfied, view.Capacity, view.AlreadyActiveStudent, view.HasConflictingEnrolment, view.PendingRequest));
     }
 
     // ------------------------------------------------------------- AdvAuthorization

@@ -581,7 +581,9 @@ public sealed class AdvServicesPostgresTests(CrsPostgresFixture fixture) : IClas
             Assert.NotNull(result);
             Assert.Equal((EnrolmentRequestStatus.AutoApproved, (int?)null), (result.Request.Status, result.Request.DecidedByUserId));
             Assert.Equal(overCapacity, result.Request.Reason!.Contains("kontenjan aşımı (sayılan 2/1)"));   // öğrenci bir kez sayıldı
-            Assert.Equal(unmetHard, result.Request.Reason.Contains("zorunlu ön koşul sağlanmıyor (Programlamaya Giriş)"));
+            Assert.Equal(unmetHard, result.Request.Reason.Contains("zorunlu ön koşul sağlanmıyor"));
+            Assert.DoesNotContain("Programlamaya Giriş", result.Request.Reason);
+            Assert.DoesNotContain("görüntüleme yetkiniz olmayan", result.Request.Reason);
         }
         Assert.Equal((EnrolmentRequestStatus.AutoApproved, 2L), await RequestStateAsync(id));
         Assert.Equal(overCapacity ? 2 : 1, await EnrolmentCountAsync(course));                    // CRS'ye yazılmadı

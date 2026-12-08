@@ -1,0 +1,60 @@
+@page "/my-enrollment-requests"
+@rendermode InteractiveServer
+@using Moodle.Web.Adv
+@inherits AdvStudentPageBase
+
+@* YZ destekli (Claude Code). ADV 1 (Sinem): oturum sahibinin kendi kayıt talepleri (GET enrollment-requests/mine).
+   Öğrenci kimliği gönderilmez; liste sunucuda oturumdan süzülür. En yeni talep üstte gösterilir. *@
+<PageTitle>Kayıt taleplerim · Moodle</PageTitle>
+<div class="crs-heading"><div><h1>Kayıt taleplerim</h1><p>Derslere verdiğiniz kayıt talepleri ve durumları. Yeni talep için ders sayfasındaki "Kayıt uygunluğu ve talep" bağlantısını kullanın.</p></div>
+    <button type="button" disabled="@Busy" @onclick="RefreshAsync">Listeyi yenile</button>
+</div>
+<noscript><p>Kayıt talepleri için JavaScript'i etkinleştirin.</p></noscript>
+
+@if (Loading)
+{
+    <p role="status" class="crs-notice">Talepler yükleniyor…</p>
+}
+@if (Error is not null)
+{
+    <section class="crs-notice crs-error" role="alert" data-error-code="@Error.Code">
+        <h2>@(Error.Code == "auth_not_ready" ? "Kayıt talepleri henüz kullanılamıyor" : "Talepler yüklenemedi")</h2>
+        <p>@Error.Message</p>
+        <button type="button" disabled="@Busy" @onclick="RefreshAsync">Yeniden dene</button>
+    </section>
+}
+
+@if (HasData && _requests is { Count: 0 })
+{
+    <p class="crs-panel">Henüz kayıt talebiniz yok. Bir derse talep oluşturmak için <a href="courses">Dersler</a> sayfasından dersi açın.</p>
+}
+else if (HasData && _requests is not null)
+{
+    <div class="crs-table-wrap"><table>
+        <caption>@_requests.Count kayıt talebi</caption>
+        <thead><tr><th scope="col">Ders</th><th scope="col">Durum</th><th scope="col">Talep zamanı</th><th scope="col">Karar zamanı</th><th scope="col">Ayrıntı</th></tr></thead>
+        <tbody>
+            @foreach (var request in _requests)
+            {
+                <tr @key="request.Id" data-request-id="@request.Id">
+                    <th scope="row">@CourseLabel(request.CourseId)</th>
+                    <td data-testid="status">@AdvRequestStatus.Label(request)</td>
+                    <td>@Time(request.CreatedAt)</td>
+                    <td>@(request.DecidedAt is { } decided ? Time(decided) : "—")</td>
+                    <td><a href="@($"my-enrollment-requests/{request.Id}")">Talep #@request.Id ayrıntısı</a></td>
+                </tr>
+            }
+        </tbody>
+    </table></div>
+}
+
+@code {
+    private List<AdvStudentRequest>? _requests;
+
+    protected override async Task LoadAsync() =>
+        _requests = (await Api.MineAsync(Token)).OrderByDescending(r => r.CreatedAt).ThenByDescending(r => r.Id).ToList();
+
+    protected override IEnumerable<int> CourseIds() => _requests?.Select(r => r.CourseId) ?? [];
+
+    internal static string Time(DateTimeOffset value) => value.ToLocalTime().ToString("dd.MM.yyyy HH:mm");
+}

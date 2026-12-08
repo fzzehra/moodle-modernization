@@ -1,0 +1,78 @@
+@page "/my-enrollment-requests/{RequestId:int}"
+@rendermode InteractiveServer
+@using Moodle.Web.Adv
+@inherits AdvStudentPageBase
+
+@* YZ destekli (Claude Code). ADV 1 (Sinem): kayıt talebi ayrıntısı (GET enrollment-requests/{id}).
+   Sunucu talebi yalnızca sahibine, öğrencinin etkin danışmanına ve site yöneticisine gösterir; diğerleri 404 alır.
+   "reason" ret gerekçesi, onay notu ya da yarım kalan talebin kurtarma notu olabilir; olduğu gibi gösterilir. *@
+<PageTitle>Kayıt talebi · Moodle</PageTitle>
+<nav class="crs-breadcrumb" aria-label="Talep gezinme"><a href="my-enrollment-requests">Kayıt taleplerim</a><span>/ Talep #@RequestId</span></nav>
+<div class="crs-heading"><div><h1>Kayıt talebi</h1><p data-testid="course-label">@(_request is null ? $"Talep #{RequestId}" : CourseLabel(_request.CourseId))</p></div></div>
+<noscript><p>Kayıt talepleri için JavaScript'i etkinleştirin.</p></noscript>
+
+@if (Loading)
+{
+    <p role="status" class="crs-notice">Talep yükleniyor…</p>
+}
+@if (Error is not null)
+{
+    <section class="crs-notice crs-error" role="alert" data-error-code="@Error.Code">
+        <h2>@(Error.Code == "auth_not_ready" ? "Kayıt talepleri henüz kullanılamıyor" : "Talep yüklenemedi")</h2>
+        <p>@Error.Message</p>
+        <button type="button" disabled="@Busy" @onclick="RefreshAsync">Yeniden dene</button>
+    </section>
+}
+
+@if (HasData && _request is { } r)
+{
+    <section class="crs-panel" aria-label="Talep bilgileri">
+        <h2>Talep #@r.Id</h2>
+        <dl class="crs-details">
+            <dt>Ders</dt><dd><a href="@($"courses/{r.CourseId}/enrollment")">@CourseLabel(r.CourseId)</a></dd>
+            <dt>Durum</dt><dd data-testid="status">@AdvRequestStatus.Label(r)</dd>
+            <dt>Danışman onayı</dt><dd>@(r.RequiresAdvisorApproval ? "Gerekli" : "Gerekmiyor")</dd>
+            <dt>Talep zamanı</dt><dd>@MyEnrollmentRequests.Time(r.CreatedAt)</dd>
+            <dt>Karar zamanı</dt><dd>@(r.DecidedAt is { } decided ? MyEnrollmentRequests.Time(decided) : "Henüz karar verilmedi")</dd>
+            <dt>Karar veren</dt><dd data-testid="decided-by">@DecidedBy(r)</dd>
+            <dt>@ReasonLabel(r)</dt><dd data-testid="reason">@(string.IsNullOrWhiteSpace(r.Reason) ? "Belirtilmedi" : r.Reason)</dd>
+        </dl>
+    </section>
+}
+
+@code {
+    [Parameter] public int RequestId { get; set; }
+    private int? _requestedId;
+    private AdvStudentRequest? _request;
+
+    protected override void OnParametersSet()
+    {
+        if (_requestedId == RequestId) return;
+        _requestedId = RequestId;
+        _request = null;
+        RequestLoad();
+    }
+
+    protected override async Task LoadAsync()
+    {
+        var request = await Api.RequestAsync(RequestId, Token);
+        _request = request.Id == RequestId ? request : throw new AdvApiException(0, "invalid_response",
+            "Sunucudan beklenen yanıt alınamadı. Lütfen yeniden deneyin.");
+    }
+
+    protected override IEnumerable<int> CourseIds() => _request is null ? [] : [_request.CourseId];
+
+    internal static string DecidedBy(AdvStudentRequest request) => request switch
+    {
+        { DecidedByUserId: { } user } => $"Kullanıcı #{user}",
+        { Status: AdvRequestStatus.AutoApproved } => "Sistem (otomatik onay)",
+        { Status: AdvRequestStatus.CourseDeleted } => "Sistem (ders silindi)",
+        _ => "Henüz karar verilmedi"
+    };
+
+    private static string ReasonLabel(AdvStudentRequest request) => request.Status switch
+    {
+        AdvRequestStatus.Rejected => "Ret gerekçesi",
+        _ => "Not"
+    };
+}

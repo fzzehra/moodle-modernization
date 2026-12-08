@@ -1,0 +1,228 @@
+@page "/courses/{CourseId:int}/enrollment"
+@rendermode InteractiveServer
+@using Moodle.Web.Adv
+@inherits AdvStudentPageBase
+
+@* YZ destekli (Claude Code). ADV 1 (Sinem): öğrencinin bir derse kayıt uygunluğu ve kayıt talebi oluşturma.
+   Uygunluk kararı sunucudadır: düğme yalnızca canSubmit (ADV kuralları + K4) true ise açılır; POST yine tüm kuralları
+   kilit altında yeniden denetler. Öğrenci kimliği gönderilmez. 201 yeni talep, 200 yarım kalan kendi talebinin tamamlanması. *@
+<PageTitle>Derse kayıt · Moodle</PageTitle>
+<nav class="crs-breadcrumb" aria-label="Kayıt gezinme">
+    <a href="courses">Dersler</a><span>/</span><a href="@($"courses/{CourseId}")">@CourseLabel(CourseId)</a><span>/ Derse kayıt</span>
+</nav>
+<div class="crs-heading"><div><h1>Derse kayıt</h1><p data-testid="course-label">@CourseLabel(CourseId)</p></div>
+    <a href="my-enrollment-requests">Kayıt taleplerim</a>
+</div>
+<noscript><p>Kayıt işlemleri için JavaScript'i etkinleştirin.</p></noscript>
+
+@if (Loading)
+{
+    <p role="status" class="crs-notice">Kayıt uygunluğu yükleniyor…</p>
+}
+@if (Error is not null)
+{
+    <section class="crs-notice crs-error" role="alert" data-error-code="@Error.Code">
+        <h2>@(Error.Code == "auth_not_ready" ? "Kayıt talepleri henüz kullanılamıyor" : "İşlem tamamlanamadı")</h2>
+        <p>@Error.Message</p>
+        <button type="button" disabled="@Busy" @onclick="RetryAsync">Yeniden dene</button>
+    </section>
+}
+@if (!string.IsNullOrEmpty(Success))
+{
+    <section role="status" class="crs-notice crs-success" data-testid="submit-result">
+        <p>@Success</p>
+        @if (_result is not null)
+        {
+            @if (_result.SoftWarnings.Count > 0)
+            {
+                <p>Önerilen ama henüz tamamlamadığınız dersler:</p>
+                <ul>@foreach (var rule in _result.SoftWarnings) { <li>@CourseLabel(rule.RequiredCourseId)@Note(rule)</li> }</ul>
+            }
+            @if (_result.HasHiddenSoftPrerequisite)
+            {
+                <p data-testid="submit-hidden-prerequisite">@AdvHiddenPrerequisite.Message(_result.HiddenPrerequisiteMessage)</p>
+            }
+            <a href="@($"my-enrollment-requests/{_result.Request.Id}")">Talep ayrıntısı</a>
+        }
+    </section>
+}
+
+@if (HasData && _eligibility is { } e)
+{
+    <section class="crs-panel" aria-labelledby="adv-eligibility-title">
+        <h2 id="adv-eligibility-title">Uygunluk</h2>
+        <dl class="crs-details">
+            <dt>Zorunlu ön şartlar</dt>
+            <dd data-testid="hard-prerequisites">
+                @* Karar HardSatisfied'dadır; görünür liste boş olsa da gizli bir zorunlu ön şart sağlanmamış olabilir. *@
+                @if (e.Prerequisites.HardSatisfied)
+                {
+                    <span>Sağlanıyor</span>
+                }
+                else
+                {
+                    <span>Sağlanmıyor.</span>
+                    @if (e.Prerequisites.UnmetHard.Count > 0)
+                    {
+                        <span>Önce şu dersleri tamamlamanız gerekiyor:</span>
+                        <ul>@foreach (var rule in e.Prerequisites.UnmetHard) { <li>@CourseLabel(rule.RequiredCourseId)@Note(rule)</li> }</ul>
+                    }
+                    @if (e.Prerequisites.HasHiddenHardPrerequisite)
+                    {
+                        <span data-testid="hidden-hard">@(e.Prerequisites.UnmetHard.Count > 0 ? "Ayrıca görüntüleme yetkiniz olmayan bir zorunlu ön şart var." : "Görüntüleme yetkiniz olmayan bir zorunlu ön şart var.")</span>
+                    }
+                }
+            </dd>
+            <dt>Önerilen ön şartlar</dt>
+            <dd data-testid="soft-prerequisites">
+                @if (e.Prerequisites.UnmetSoft.Count == 0 && !e.Prerequisites.HasHiddenSoftPrerequisite)
+                {
+                    <span>Eksik önerilen ders yok</span>
+                }
+                else
+                {
+                    <span>Talebi engellemez.</span>
+                    @if (e.Prerequisites.UnmetSoft.Count > 0)
+                    {
+                        <span>Önerilen dersler:</span>
+                        <ul>@foreach (var rule in e.Prerequisites.UnmetSoft) { <li>@CourseLabel(rule.RequiredCourseId)@Note(rule)</li> }</ul>
+                    }
+                    @if (e.Prerequisites.HasHiddenSoftPrerequisite)
+                    {
+                        <span data-testid="hidden-soft">@(e.Prerequisites.UnmetSoft.Count > 0 ? "Ayrıca görüntüleme yetkiniz olmayan önerilen bir ders var." : "Görüntüleme yetkiniz olmayan önerilen bir ders var.")</span>
+                    }
+                }
+            </dd>
+            <dt>Kontenjan</dt>
+            <dd data-testid="capacity">@CapacityText(e.Capacity)</dd>
+            <dt>Danışman onayı</dt>
+            <dd>@(e.RequiresAdvisorApproval ? "Gerekli: talebiniz danışmanınızın onayına gönderilir" : "Gerekmiyor: koşullar sağlanırsa kaydınız hemen yapılır")</dd>
+            <dt>Kayıt durumu</dt>
+            <dd data-testid="enrolment-state">@EnrolmentText(e)</dd>
+        </dl>
+        @if (e.Prerequisites.HasHiddenPrerequisite)
+        {
+            <p class="crs-notice" role="note" data-testid="hidden-prerequisite">@AdvHiddenPrerequisite.Message(e.Prerequisites.HiddenPrerequisiteMessage)</p>
+        }
+    </section>
+
+    <section class="crs-panel" aria-labelledby="adv-submit-title">
+        <h2 id="adv-submit-title">Kayıt talebi</h2>
+        @if (e.CanSubmit)
+        {
+            <p>Koşulları sağlıyorsunuz. @(e.RequiresAdvisorApproval ? "Talebiniz oluşturulunca danışmanınızın onayını bekler." : "Talebiniz oluşturulunca derse kaydınız yapılır.")</p>
+            <div class="crs-actions">
+                <button type="button" class="crs-primary" disabled="@(!CanAct || _refreshing)" @onclick="SubmitAsync">Kayıt talebi oluştur</button>
+            </div>
+        }
+        else if (e.HasHalfFinishedRequest)
+        {
+            <p>Bu ders için önceki talebiniz yarım kalmış. Tamamlamayı yeniden deneyebilirsiniz; sunucu kaydınızı doğrulayıp talebi kapatır.</p>
+            <div class="crs-actions">
+                <button type="button" class="crs-primary" disabled="@(!CanAct || _refreshing)" @onclick="SubmitAsync">Yarım kalan talebi tamamla</button>
+            </div>
+        }
+        else
+        {
+            <p>Şu anda bu derse kayıt talebi oluşturamazsınız:</p>
+            <ul data-testid="blocking-reasons">@foreach (var reason in BlockingReasons(e)) { <li>@reason</li> }</ul>
+        }
+        @if (e.PendingRequest is { } pending)
+        {
+            <p><a href="@($"my-enrollment-requests/{pending.Id}")">Bekleyen talebinizi görüntüleyin</a></p>
+        }
+    </section>
+}
+
+@code {
+    [Parameter] public int CourseId { get; set; }
+    private int? _requestedId;
+    private AdvEligibility? _eligibility;
+    private AdvSubmitResult? _result;
+    private bool _refreshing;
+
+    protected override void OnParametersSet()
+    {
+        if (_requestedId == CourseId) return;
+        _requestedId = CourseId;
+        _eligibility = null;
+        _result = null;
+        RequestLoad();
+    }
+
+    protected override async Task LoadAsync() => _eligibility = await Api.EligibilityAsync(CourseId, Token);
+
+    protected override IEnumerable<int> CourseIds() =>
+        new[] { CourseId }
+            .Concat(_eligibility?.Prerequisites.UnmetHard.Select(r => r.RequiredCourseId) ?? [])
+            .Concat(_eligibility?.Prerequisites.UnmetSoft.Select(r => r.RequiredCourseId) ?? [])
+            .Concat(_result?.SoftWarnings.Select(r => r.RequiredCourseId) ?? []);
+
+    private Task RetryAsync()
+    {
+        _result = null;
+        return RefreshAsync();
+    }
+
+    private async Task SubmitAsync()
+    {
+        if (!CanAct || _refreshing) return;
+        var id = CourseId;
+        _result = null;
+        var done = await ExecuteAsync(async () =>
+        {
+            _result = await Api.SubmitAsync(id, Token);
+            Success = SubmitMessage(_result);
+        });
+        // Talep oluştu ya da sunucu bir iş kuralıyla (409/422) reddetti: uygunluk değişmiş olabilir. Sonuç ya da hata
+        // mesajı korunarak uygunluk sessizce yenilenir; yenileme başarısız olursa "Yeniden dene" tam yükleme yapar.
+        if (done || Error?.Status is System.Net.HttpStatusCode.Conflict or System.Net.HttpStatusCode.UnprocessableEntity)
+            await RefreshEligibilityQuietlyAsync(id);
+    }
+
+    private async Task RefreshEligibilityQuietlyAsync(int id)
+    {
+        _refreshing = true;
+        try { _eligibility = await Api.EligibilityAsync(id, Token); }
+        catch (AdvApiException) { }
+        catch (OperationCanceledException) { return; }
+        finally { _refreshing = false; }
+        if (id == CourseId) await ResolveNamesAsync();
+    }
+
+    internal static string SubmitMessage(AdvSubmitResult result) => (result.Created, result.Request.Status) switch
+    {
+        (true, AdvRequestStatus.AutoApproved) => "Kaydınız yapıldı; derse öğrenci olarak eklendiniz.",
+        (true, AdvRequestStatus.Pending) => "Talebiniz oluşturuldu ve danışmanınızın onayına gönderildi.",
+        (false, AdvRequestStatus.AutoApproved) => "Yarım kalan talebiniz tamamlandı; derse kaydınız doğrulandı.",
+        _ => $"Talebiniz kaydedildi. Durum: {AdvRequestStatus.Label(result.Request)}."
+    };
+
+    internal static string CapacityText(AdvCapacity capacity) => capacity switch
+    {
+        { MaxActiveStudents: null } => $"Sınırsız ({capacity.ActiveStudents} kayıtlı öğrenci)",
+        { IsFull: true } => $"Dolu ({capacity.ActiveStudents}/{capacity.MaxActiveStudents})",
+        _ => $"{capacity.Remaining} yer boş ({capacity.ActiveStudents}/{capacity.MaxActiveStudents})"
+    };
+
+    private static string EnrolmentText(AdvEligibility e) => e switch
+    {
+        { AlreadyActiveStudent: true } => "Bu derse öğrenci olarak kayıtlısınız",
+        { HasConflictingEnrolment: true } => "Bu derste askıda, süresi dolmuş, henüz başlamamış ya da başka rolde bir kaydınız var",
+        { PendingRequest: { } p } => $"Talebiniz var: {AdvRequestStatus.Label(p)}",
+        _ => "Kaydınız ya da bekleyen talebiniz yok"
+    };
+
+    internal static IEnumerable<string> BlockingReasons(AdvEligibility e)
+    {
+        if (e.AlreadyActiveStudent) yield return "Bu derse zaten kayıtlısınız.";
+        if (e.HasConflictingEnrolment) yield return "Bu derste mevcut bir kaydınız var (askıda, süresi dolmuş, henüz başlamamış ya da başka rolde). Ders yöneticinize başvurun.";
+        if (e.PendingRequest is not null) yield return "Bu ders için bekleyen bir talebiniz var.";
+        if (!e.Prerequisites.HardSatisfied) yield return "Zorunlu ön şartları henüz sağlamıyorsunuz.";
+        if (e.Capacity.IsFull) yield return "Dersin kontenjanı dolu.";
+        if (!e.RequestCreateAllowed && !e.AlreadyActiveStudent && !e.HasConflictingEnrolment)
+            yield return "Derste bir rolünüz var ya da site yöneticisisiniz; bu hesapla kayıt talebi oluşturulamaz.";
+    }
+
+    private static string Note(AdvPrerequisiteRule rule) => string.IsNullOrWhiteSpace(rule.Note) ? "" : $" — {rule.Note}";
+}

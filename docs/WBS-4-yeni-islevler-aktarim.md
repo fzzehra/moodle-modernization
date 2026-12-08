@@ -43,11 +43,11 @@ ADV veri modeli, beş ortak arayüz ve sahte gerçeklemeleri; ADV-FR-01, 02, 03,
 | Kimlik | Sınıf | Öncelik | Bu bölümdeki durum |
 | --- | --- | --- | --- |
 | ADV-BR-01 | K | M | **Kısmen.** CRS tarafı yapıldı: kayıt satırında kaydı yapan ve kayıt zamanı tutuluyor. Otomatik onayda talep, karar zamanıyla `AutoApproved` olarak kaydedilir (§1.9). Danışman kararının bilgisi (karar veren, gerekçe) ADV 2'dedir. ADV-BR-01 karşılanmış sayılmaz. |
-| ADV-FR-01 | Y | — | Başlanmadı: ön şart tanımlama servisi, API'si ve sayfası yok. |
+| ADV-FR-01 | Y | — | **Kısmen.** Ön şart yönetim servisi, geliştirme sahtesi ve API uçları hazır (§1.14); sözleşme ekipçe onaylandı (K9, K9b, 08.12.2026). Sayfa yok. |
 | ADV-FR-02, 03, 06 | Y/K | — | **Kısmen.** Servisler ve PostgreSQL testleri hazır (§1.8, §1.9). API ve sayfa yok. |
 | ADV-BR-02 | K | — | **Kısmen.** CRS kaydı benzersiz. Aynı derste ikinci bekleyen talep `409 adv_request_pending` ile reddediliyor, eşzamanlı gönderimde de (§1.9). |
 | ADV-BR-03 | K | — | **Kısmen.** Kontenjan kontrolü K1 kilidi altında (§1.8, §1.9). Kontenjan yönetimi servisi ve API'si var (§1.11). Sayfa yok. |
-| ADV-BR-04 | K | — | **Kısmen.** Talebi yalnız sahibi, atanmış danışmanı ve site yöneticisi görüyor (§1.9). `adv.request.create` kuralı ekip kararı bekliyor. `adv.capacity.manage` ayar uçlarında ders bağlamında uygulanıyor (§1.11). `adv.prerequisite.manage` uçları yok. Danışman kararı yetkisi ADV 2'dedir. |
+| ADV-BR-04 | K | — | **Kısmen.** Talebi yalnız sahibi, atanmış danışmanı ve site yöneticisi görüyor (§1.9). `adv.request.create` kuralı ekip kararı bekliyor. `adv.capacity.manage` ayar uçlarında ders bağlamında uygulanıyor (§1.11). `adv.prerequisite.manage` ön şart yazım uçlarında ders bağlamında uygulanıyor (§1.14). Danışman kararı yetkisi ADV 2'dedir. |
 
 Ekip kararı (§0, ADV-BR-01): CRS kayıt tablosuna `EnrolledBy` ve `EnrolledAt` eklenir. Aktarımda bu alanlar `user_enrolments.modifierid` ve `timecreated` ile doldurulur, eski kayıtlarda boş olabilir. Mevcut elle kayıt ucunun da bu alanları doldurması Sinem'in önerisidir (U-10) ve ekip cevabı bekliyor.
 
@@ -300,6 +300,154 @@ K4 testleri gerçek `CapabilityRules` kuralını CRS rolüyle uygulayan bir test
 - **`status` sayı olarak döner** (`Pending = 1` … `CourseDeleted = 5`); ADV 2 uçları da aynı.
 
 **YZ kaydı:** Model ve sürüm: Claude Code (Claude Opus 5.5). Kullanılan adımlar: sözleşme, WBS-2 yetki kuralları ve mevcut servislerin incelenmesi, hedef dilde kod üretme, birim ve PostgreSQL API testleri, güncel main ile birleştirme ve regresyon koşusu, belge güncelleme. İnsan kararları: kapsam dört uçla sınırlandı (sayfa yok); ADV 2 koduna ve U-8 dalına dokunulmadı; yarım kalan onay çözümü önce öneri olarak sunuldu, Sinem'in onayıyla dar kapsamlı olarak uygulandı (K4 kuralı, geçici yollar ve `status` biçimi değişmedi). Kurtarmada kontenjan/ön koşul değerlendirmesinin kurtarmanın amacıyla çeliştiği uygulamadan önce bildirildi; Fatma Zehra'nın kararıyla ihlal engellemeyen, `Reason`'a kaydedilen biçimde uygulandı. Silinmiş derste `409` hizalaması ekip kararıyla yalnız yarım kalan onay ve kurtarma yoluna uygulandı. İnsan incelemesi: henüz yapılmadı. Harcanan süre: ölçülmedi.
+
+### 1.14 Ön şart yönetimi (08.12.2026)
+
+**Kapsam:** Ders-arası ön şart kurallarını listeleme, oluşturma, güncelleme ve silme (ADV-FR-01; Hard/Soft türleri ADV-FR-03 için korunur). Bu adımda yok: ders tamamlama yönetimi (ayrı adım, main'de) ve sayfalar. Öğrenci kayıt talebi API'si §1.13'tedir; bu adım ona dokunmaz.
+
+| Katman | Dosya |
+| --- | --- |
+| Sözleşme | `src/Moodle.Application/Advising/IPrerequisiteManagementService.cs` (yeni; `PrerequisiteRuleCreate`, `PrerequisiteRuleUpdate`), `PrerequisiteRuleValidation.cs` (yeni; ortak girdi kuralları), `AdvisingContracts.cs` (`AdvErrorCodes`'a üç kod) |
+| Servis | `src/Moodle.Infrastructure/Advising/AdvPrerequisiteManagementService.cs`, `AdvPrerequisiteGraphLock.cs` (yeni) |
+| Sahte | `src/Moodle.Infrastructure/Fakes/FakePrerequisiteManagementService.cs`, `FakePrerequisiteState.cs` (yeni); `FakePrerequisiteQuery.cs` kuralları bu ortak durumdan okur. DI kaydı `DependencyInjection.cs` (`useDevelopmentFakes` açıkken sahte) |
+| API | `src/Moodle.Api/Advising/AdvPrerequisiteEndpoints.cs` (yeni); `Program.cs`'e tek eşleme satırı |
+
+**API:** Dört uç da WBS-2 §3.3.2'de ve ADV ortak sözleşmesi §8 K9'da tanımlıdır. `PUT` ve `DELETE` önce Sinem'in geçici kararıydı; İrem 08.12.2026'da ekip kararı olarak sözleşmeye işledi.
+
+| Metot | Yol | Gövde | Yanıt |
+| --- | --- | --- | --- |
+| GET | `/api/v1/courses/{courseId}/prerequisites` | — | `200` dersin kuralları, kimliğe göre artan (`PrerequisiteRuleInfo`: `id, courseId, requiredCourseId, kind, note, version`) |
+| POST | `/api/v1/courses/{courseId}/prerequisites` | `{requiredCourseId, kind, note?}` | `201`, `Location` başlığı ve kural (sürüm 1) |
+| PUT | `/api/v1/courses/{courseId}/prerequisites/{ruleId}` | `{requiredCourseId, kind, note, version}` (dördü de zorunlu, tam güncelleme; gerekli ders değiştirilebilir, `note: null` notu siler) | `200` kural (sürüm + 1) |
+| DELETE | `/api/v1/courses/{courseId}/prerequisites/{ruleId}?version=N` | — | `204`; `version` yoksa `400` |
+
+`kind` sayısal gönderilir ve döner (`1` Hard, `2` Soft). Bu, mevcut ADV yanıtlarındaki enum biçimiyle ve `PrerequisiteRuleInfo` sözleşmesiyle aynıdır; K9 sayısal biçimi onayladı. Bilinmeyen ya da eksik zorunlu alan `400`'dür.
+
+**Yetki (K4):** Yazımlar `adv.prerequisite.manage` yeteneğini ders bağlamında ister. Bu yetenek site yöneticisinde ve dersin herhangi bir öğretmenindedir. Listeleme WBS-2'deki "dersi görebilen herkes" kuralını CRS'nin `GET /courses/{id}` ucuyla aynı biçimde uygular: `course.view`, ders gizliyse ayrıca `course.viewhidden` (K9 onayladı).
+
+**Gerekli ders görünürlüğü (K9):** Gerekli ders (`requiredCourseId`) için aynı kural servis içinde uygulanır. Gerekli ders yoksa, silinmekteyse ya da gizli olup çağıranın o dersin bağlamında `course.viewhidden` yetkisi yoksa yanıt aynıdır: `404 course_not_found`, aynı ileti. Kontrol tekrar ve döngü kontrollerinden önce yapılır, böylece görünmeyen derse ait mevcut kural ya da grafik bilgisi de `409` ile sızmaz. Görünür gerekli ders için ek yetki sorulmaz. Oturumsuz çağıran gizli dersi göremez. Güncellemede gerekli ders değişmiyorsa yeniden denetlenmez (K9b). Gerçek servis ve geliştirme sahtesi aynı yardımcıyı (`PrerequisiteRuleValidation.CanSeeRequiredCourseAsync`) kullanır.
+
+**Listeleme ve güncelleme (K9b, 08.12.2026):**
+- `GET` listesinde çağıranın göremediği gerekli derse ait kural, GRD §3.5.1'deki satır atma ilkesiyle **tamamen** çıkarılır; kimliği, notu ve gerekli ders kimliği yanıtta yer almaz. Süzme yalnızca yanıttadır, kural silinmez. Görünür gerekli ders için ek yetki sorulmaz.
+- `PUT`'ta `requiredCourseId` depodaki değerle aynıysa kendine ön şart, tekrar, döngü, varlık ve görünürlük kontrolleri yeniden çalışmaz; yalnızca tür, not ve sürüm güncellenir. Sahte servis bu durumda görünürlüğü hiç sormaz. AUTH yer tutucularıyla API açılmaz (`503 auth_not_ready`, `AdvAuthorization`). Bu yüzden geliştirme sahtesi yalnızca servis düzeyinde kullanılabilir.
+
+**Hata kodları:**
+
+| Durum | Kod |
+| --- | --- |
+| Ders ya da kural yok, ders silinmekte, kural başka derse ait | `404 not_found` |
+| Gerekli ders yok, silinmekte ya da çağırana görünmüyor | `404 course_not_found` |
+| Geçersiz tür, 1000 karakterden uzun not, negatif sürüm, geçersiz (≤ 0) gerekli ders kimliği | `422 validation_failed` |
+| Ders kendisine ön şart (`courseId = requiredCourseId`) | `422 adv_prerequisite_self` |
+| Aynı (ders, gerekli ders) kuralı zaten var | `409 adv_prerequisite_duplicate` |
+| Kural doğrudan ya da dolaylı döngü oluşturur | `409 adv_prerequisite_cycle` |
+| Sürüm eskimiş | `409 version_conflict` |
+
+Üç `adv_prerequisite_*` kodu ve `course_not_found` K9 ile onaylandı ve `AdvErrorCodes`'tadır. Dersin kendisi için `404 not_found` değişmedi (K9 yalnızca gerekli dersi kapsıyor).
+
+Kontrol sırası: oluşturmada `401` → `403` → `422` (girdi, kendine ön şart) → kilitler → `404` ders → `404 course_not_found` gerekli ders → `409` tekrar → `409` döngü. Güncellemede kilitlerden sonra `404` ders → `404` kural → `409` sürüm → `404 course_not_found` gerekli ders → `409` tekrar → `409` döngü. Gerekli ders değişmiyorsa tekrar ve döngü aranmaz. Silmede `404` ders → `404` kural → `409` sürüm.
+
+**Kilit ve döngü kontrolü (sözleşme §6, U-8):** Her yazım tek ADV transaction'ında şu sırayla kilit alır:
+1. Ön şart grafiği kilidi: `pg_advisory_xact_lock(0x41445647, 0)` (ADVG, `AdvPrerequisiteGraphLock`).
+2. İlgili derslerin K1 kilitleri, artan kimlik sırasıyla.
+3. Aynı derslerin yaşam döngüsü kilitleri, artan kimlik sırasıyla. 2. ve 3. adım `AdvCourseLifecycleLock.AcquireForWriteAsync` ile tek çağrıda yapılır.
+
+Kilitlenen ders kümesi:
+- Oluşturmada dersin kendisi ve gerekli ders.
+- Güncellemede dersin kendisi, eski gerekli ders ve yeni gerekli ders. Eski uç, grafik kilidi altında okunan kuraldan alınır.
+- Silmede dersin kendisi ve gerekli ders.
+
+Kilitlerden sonra:
+- Derslerin varlığı CRS'den yeniden okunur. Ölçüt CRS komutuyla aynıdır: ders satırı var ve bekleyen ya da süren silme işi yok.
+- Kural ve sürüm yeniden okunur.
+- Döngü kontrolü güncel grafikte özyinelemeli bir sorguyla yapılır: gerekli dersten (güncellenen kuralın eski kenarı hariç) derse ulaşılabiliyorsa yazım reddedilir. Hard ve Soft kurallar birlikte sayılır.
+
+Grafik kilidi bütün ön şart yazımlarını sıraya koyar. Bu yüzden farklı ders çiftlerine yazan iki işlem aynı anda döngü oluşturamaz. Ders silme ve silme temizliği grafik kilidini almaz; yalnızca kenar kaldırdıkları için döngü oluşturamazlar. Hiçbir yol elindeki kilitle daha erken bir katmanı beklemediği için K1, K6 ve U-8 sıraları korunur. Silmeyle yarışta sonuç şudur:
+- Silme önce kilitleri alırsa: bekleyen yazım silinen gerekli derste `404 course_not_found`, silinen derste `404` alır.
+- Yazım önce commit ederse: silme kuralı görür ve `409 course_required_as_prerequisite` verir.
+
+**Testler (08.12.2026, `cde8d3e` tabanı ve commit edilmemiş değişiklikler):**
+
+`AdvPrerequisiteManagementTests` (PostgreSQL), 20/20. Kapsam:
+- **API ve yetki:** `401` ve `403`; yazım yetkisinin `adv.prerequisite.manage` adıyla ve ders bağlamında sorulması; gizli derste listeleme için `course.viewhidden`; reddedilen yazımın iz bırakmaması.
+- **CRUD ve girdi:**
+  - oluşturma, `Location` başlığı, listeleme, tam güncelleme, sürüm artışı;
+  - `PUT` ve `DELETE` için eski sürümde `409`; `version` eksik `400`; silme `204`;
+  - kendine ön şart, geçersiz tür ve uzun not `422`; bilinmeyen gerekli ders `404 course_not_found`; bilinmeyen ders `404`;
+  - eksik ya da bilinmeyen alan `400`; başka dersin kuralına bu dersin yolundan erişimde `404`.
+- **Gerekli ders görünürlüğü (K9), varlık sızıntısı:**
+  - gizli gerekli derse `course.viewhidden` yetkisi olmayan öğretmen için gizli ders, silinmekte olan ders, gizli derse ait tekrar ve döngü denemeleri ile `PUT` ile gizli derse taşıma, bilinmeyen dersle bayt bayt aynı `404 course_not_found` gövdesini alır; kurallar değişmez;
+  - yetki gizli dersin bağlamında sorulur; görünür gerekli derste sorulmaz;
+  - gizli dersi görebilen çağıran gerçek sonucu alır (`409` döngü, `201`); servis düzeyinde de aynı;
+  - K9b listeleme: görünmeyen gerekli derse ait kural yanıtta hiç geçmez (kimlik, not, gerekli ders), diğer kurallar tam döner; yetki yalnızca gizli dersin bağlamında sorulur; yönetici bütün kuralları görür; veritabanındaki kurallar değişmez;
+  - K9b güncelleme: gerekli ders aynı kalınca görünürlük sorulmadan tür ve not değişir; gerekli ders değişince kontroller yeniden çalışır.
+- **Tekrar ve döngü:**
+  - oluşturmada ve güncellemede tekrar `409`;
+  - doğrudan ve dolaylı döngü `409` (Soft kural da döngüye sayılır); elmas yapı geçerli;
+  - döngü kapatan güncelleme reddedilir; döngü oluşturmayan taşıma kabul edilir.
+- **Eşzamanlılık:**
+  - birlikte döngü oluşturacak iki eşzamanlı yazım (beş tur): her turda tek kazanan, diğeri `adv_prerequisite_cycle`;
+  - aynı sürümle 6 eşzamanlı güncellemede tek kazanan.
+- **Kilit sırası:** ilgisiz dersler de grafik kilidini bekler; yazım en yüksek kimlikli dersin K1 kilidini bekler; ön şart ve kontenjan ayarı yazımları karışık eşzamanlı çalışınca kilitlenme olmaz.
+- **U-8 ders silme:**
+  - silme kilitleri tutulurken gerekli ders silinirse yazım `404 course_not_found` alır ve kural kalmaz;
+  - silme grafik kilidini beklemez;
+  - commit edilmiş kural gerekli dersin silinmesini `409` ile engeller; kural silinince ders silinebilir;
+  - kilit beklenirken silinen derste güncelleme ve silme `404` alır;
+  - silme işi bekleyen ders yok sayılır.
+
+`AdvPrerequisiteManagementUnitTests`:
+- girdi kuralları ve not sütun uzunluğu eşitliği;
+- grafik kilidi anahtarının K1 ve yaşam döngüsü anahtarlarından farklı olması;
+- sahte servisin döngü, tekrar, sürüm ve kontrol sırası kurallarını gerçek servisle aynı uygulaması;
+- sahte sorgunun sahte yazımları görmesi;
+- sahte serviste gizli gerekli dersin bilinmeyen dersle aynı yanıtı (kod, durum, ileti) alması; döngü ve tekrar bilgisinin sızmaması; görünür derste ek yetki sorulmaması; oturumsuz çağıranın gizli dersi görmemesi;
+- sahte serviste K9b listeleme süzmesi ve gerekli ders aynı kalınca görünürlüğün sorulmaması;
+- görünürlük yardımcısının CRS kuralını izlemesi;
+- üretimde gerçek, geliştirme sahteleri açıkken sahte servisin çözülmesi.
+
+Ek koşular:
+- Birim: ADV, PLAN, yetenek ve mimari testleri 167/167.
+- Entegrasyon: ADV kontenjan, yaşam döngüsü, silme koruması, silme temizliği, ADV PostgreSQL ve hata gövdesi testleri 54 testtir. İlk koşuda 1 test zaman aşımıyla başarısız oldu (`AdvCourseDeletedExtensionTests.Cleanup_retries_without_waiting_on_a_legacy_k1_owner`, `TaskCanceledException`). Bu sınıf tek başına üç kez yeniden çalıştırıldı, üçünde de 5/5 geçti; testin değiştirilen kodla ilgisi yok.
+- Tam paketler (08.12.2026, `486ca58` tabanı ve commit edilmemiş değişiklikler):
+  - Birim 758/758.
+  - Entegrasyon 708 başarılı, 1 başarısız, 1 atlanan (ClamAV, `CLAMAV_TEST_HOST` yok).
+  - Başarısız test `GrdItemBackfillTests.Item_created_by_a_grade_entry_during_the_lock_wait_is_not_counted_as_created`. Test, backfill'in kilitte beklediğini doğrulamadan 500 ms sonra kalemi ekliyor. Yük altında backfill taramaya geç ulaşınca kalemi önceden var görüyor; bu bir test zamanlama yarışı.
+  - `Cleanup_retries_without_waiting_on_a_legacy_k1_owner` bu koşuda geçti.
+  - İki test tek başına üç kez yeniden çalıştırıldı, hepsinde geçti. İkisi de ön şart yönetimiyle ilgisizdir ve değiştirilmedi.
+- K9 görünürlük kontrolünden sonra (08.12.2026, `2f41678` tabanı ve commit edilmemiş değişiklikler):
+  - Hedefli: birim ön şart testleri 23/23, `AdvPrerequisiteManagementTests` 18/18.
+  - Tam birim paketi 760/760.
+  - Tam entegrasyon paketi **geçerli bir sonuç vermedi:** 554 başarılı, 245 başarısız, 2 atlanan (ClamAV). Başarısızların tamamı test fikstürü kurulurken Docker istemcisinin konteyner oluşturma isteğindeki zaman aşımıdır (`TaskCanceledException`, `Docker.DotNet ContainerOperations.CreateContainerAsync`); hiçbir test kendi doğrulamasına ulaşamadı. Koşu sırasında aynı Docker'da başka test oturumları da çalışıyordu. `AdvPrerequisiteManagementTests` bu koşuda başarısızlar arasında değil.
+  - Tam entegrasyon paketi, Docker kaynak çakışması olmadan, testler sırayla çalıştırılarak yeniden koşulacak; o koşu yapılmadan tam paket sonucu geçti sayılmaz.
+- K9b ve güncel main ile birleştirmeden sonra (08.12.2026, `e5270aa` tabanı ve commit edilmemiş değişiklikler; Docker'da başka koşu yokken):
+  - Hedefli: birim ön şart testleri 30/30, `AdvPrerequisiteManagementTests` 20/20.
+  - Tam birim paketi 788/788.
+  - Tam entegrasyon paketi: 821 başarılı, 22 başarısız, 2 atlanan (ClamAV).
+  - 21 başarısız test `AsgMigrationTests`'tedir ve ön şart yönetimiyle ilgisizdir. Bu worktree'de `core.autocrlf=true` olduğu için Moodle dosya deposu fikstürleri (`ortam/testler/asg-grd/aktarim-hazirlik/filedir/...`) CRLF'ye çevrilmiş ve depodaki boyuttan 1 bayt büyük (ör. 26/25 bayt); aktarım bu yüzden `D12` boyut uyuşmazlığı veriyor. Kod ve fikstür değiştirilmedi; ASG aktarımının sahibine bildirildi.
+  - 1 başarısız test `CrsNfr04CachePostgresTests.CRS_NFR_04_Active_queries_change_at_start_and_end_without_any_write_or_new_event`: 3 saniyelik başlangıç/bitiş penceresine dayanan zamanlama testi; tek başına üç kez koşuldu, üçünde de geçti. Değiştirilmedi.
+- #165 sonrası güncel main ile birleştirme (08.12.2026, `456fedc` tabanı ve commit edilmemiş değişiklikler):
+  - Build 0 uyarı, 0 hata. Hedefli: birim ön şart testleri 30/30, `AdvPrerequisiteManagementTests` 20/20.
+  - Yalnızca test çıktı dizinindeki ASG fikstür kopyaları (`bin/.../MigrationFixtures`) Git'teki orijinal baytlarla eşitlendi; kaynak fikstürler ve Git ayarları değişmedi. `AsgMigrationTests` 88/88 geçti, 1 atlandı (ClamAV). Önceki 21 hata bu yüzden ortamdan kaynaklanıyordu.
+
+**Ekip kararları (K9 ve K9b, 08.12.2026, İrem sözleşmeye işledi):** `PUT`/`DELETE` yolları ve `?version=`; üç `adv_prerequisite_*` kodu; sayısal `kind`; listelemede `course.view`/`course.viewhidden`; gerekli ders görünürlüğü ve bulunamayan/görünmeyen için aynı `course_not_found`. ADV ortak sözleşmesi §6 bu uygulamaya göre güncellendi (kilit sırası, silme yarışı, görünürlük kontrolü, ADV yazım yolları tablosu).
+
+**Açık noktalar:**
+- `course_not_found` için HTTP durumu sözleşmede yazılı değildi; `404` seçildi ve Sinem 08.12.2026'da onayladı.
+- Listeleme: K9b ile kapandı; görünmeyen gerekli derse ait kural listeden tamamen çıkarılıyor.
+- Gerekli dersi değiştirmeyen güncelleme: K9b ile kapandı; kontroller yeniden çalışmıyor (mevcut davranış onaylandı).
+- Ders tamamlama yönetimi ve sayfalar bu adımın kapsamı dışında.
+
+**YZ kaydı:**
+- Model ve sürüm: Claude Code (Claude Opus 5.5).
+- Kullanılan adımlar:
+  - WBS-1, WBS-2, WBS-4, ADV ortak sözleşmeleri, izlenebilirlik ve mevcut ADV servislerinin incelenmesi;
+  - hedef dilde kod üretme;
+  - PostgreSQL eşzamanlılık ve silme yarışı testleri;
+  - belge güncelleme.
+- İnsan kararları: Sinem, `PUT`/`DELETE` için geçici yolları ve yeni `adv_prerequisite_*` kodlarını onayladı; ekip bunları K9 ile onayladı ve gerekli ders görünürlük kontrolünü ekledi; K9b listeleme süzmesini ve `PUT` davranışını netleştirdi (İrem, 08.12.2026). `404 course_not_found` durumunu Sinem onayladı. Döngü engelleme görev tanımıyla istendi.
+- İnsan incelemesi: henüz yapılmadı.
+- Harcanan süre: ölçülmedi.
 
 ## 2. ADV 2: Danışman onay akışı (Fatma Zehra)
 

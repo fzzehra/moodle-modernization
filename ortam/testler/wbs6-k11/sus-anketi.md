@@ -27,7 +27,7 @@ Standart SUS puanlama formülü:
 
 - **Tek numaralı sorular (1, 3, 5, 7, 9):** katkı = (verilen puan − 1)
 - **Çift numaralı sorular (2, 4, 6, 8, 10):** katkı = (5 − verilen puan)
-- **Toplam** = 5 maddenin katkılarının toplamı × 4 → bu bir katılımcının bir sistem için SUS puanıdır (**0-100 arası**).
+- **Toplam** = 10 maddenin katkılarının toplamı × 2,5 → bu bir katılımcının bir sistem için SUS puanıdır (**0-100 arası**).
 
 Örnek: biri 4,2,5,2,4,2,5,2,4,2 puan verdiyse: tek maddeler (4-1)+(5-1)+(4-1)+(5-1)+(4-1)=3+4+3+4+3=17; çift maddeler (5-2)+(5-2)+(5-2)+(5-2)+(5-2)=3×5=15; toplam (17+15)×2,5=80.
 

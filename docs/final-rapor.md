@@ -11,8 +11,8 @@
 | [1. Özet, giriş, kapsam](#1-özet-giriş-kapsam) | 2–3 | Taslak var |
 | [2. Eski sistem ve hedef mimari](#2-eski-sistem-ve-hedef-mimari) | 4–5 | Taslak var |
 | [3. Modül modül dönüşüm](#3-modül-modül-dönüşüm) | 10–12 | Taslak var; GRD'de Bekliyor |
-| [4. Yeni işlevler: ADV, PLAN, veri aktarımı](#4-yeni-işlevler-adv-plan-veri-aktarımı) | 3–4 | Kısmi taslak; PLAN ve aktarım Bekliyor |
-| [5. Karşılaştırmalı test ve kalite](#5-karşılaştırmalı-test-ve-kalite) | 4–5 | Taslak var; K6, K8, K11, K12, K16, K17 Bekliyor |
+| [4. Yeni işlevler: ADV, PLAN, veri aktarımı](#4-yeni-işlevler-adv-plan-veri-aktarımı) | 3–4 | Kısmi taslak; aktarım Bekliyor |
+| [5. Karşılaştırmalı test ve kalite](#5-karşılaştırmalı-test-ve-kalite) | 4–5 | Taslak var; K6, K8, K11, K16, K17 Bekliyor |
 | [6. YZ ile geliştirme süreci ve COCOMO karşılaştırması](#6-yz-ile-geliştirme-süreci-ve-cocomo-karşılaştırması) | 2–3 | Kısmi taslak; K17 Bekliyor |
 | [7. Sınırlılıklar, sonuç, öğrenilenler](#7-sınırlılıklar-sonuç-öğrenilenler) | 2 | Yalnız amaç; en son yazılır |
 | [Ekler](#ekler) | Ayrı | Bağlantılar hazır |
@@ -106,7 +106,7 @@
 
 **Taslak.** PLAN, öğrencinin ön şartlarını sağladığı dersleri gerekçeleriyle listeler (PLAN-FR-01, 04), yumuşak kısıt ve dolu kontenjanı etiketler (PLAN-FR-02, 03), danışmana salt okunur görünüm verir (PLAN-FR-05) ve reddedilen derse alternatif önerir (ADV-FR-07). ADV'nin `IPrerequisiteQuery` sözleşmesini kullanır ([WBS-4 §3.1](WBS-4-yeni-islevler-aktarim.md#31-kapsam-ve-gereksinimler)).
 
-- **Bekliyor (sahip: İrem, PLAN dönüşüm belgesi).** `docs/donusum/` altında PLAN kaydı `main`'de yok.
+- **Çözüldü (İrem, 08.12.2026).** [docs/donusum/PLAN.md](donusum/PLAN.md) `main`'de; Eskide/Yolu/Yenide/Kanıt şablonuyla yazıldı.
 
 ### 4.3 Veri aktarımı (WBS-4)
 
@@ -125,10 +125,11 @@
 
 **Kaynaklar:** [WBS-5 §1 (yöntem)](WBS-5-karsilastirmali-test.md#1-yöntem), [WBS-5 §9 (K1–K3)](WBS-5-karsilastirmali-test.md#9-özet-k1k3-fatma-zehra), [WBS-6 §1–5](WBS-6-kalite-olcumu.md), [WBS-6 §6.1 (özet tablo)](WBS-6-kalite-olcumu.md#61-k1k18-özet-tablosu), [WBS-6 §6.2–6.4](WBS-6-kalite-olcumu.md#62-i̇yileşmeler), [wbs6-guvenlik-hazirlik](wbs6-guvenlik-hazirlik.md).
 
-**Taslak.** WBS-6 §6.1'in 07.12.2026 ara sürümüne göre 18 ölçütün 12'si karara bağlandı: 9'u karşılandı (K2, K3, K4, K5, K7, K9, K14, K15, K18), 3'ü karşılanmadı (K1 %91,7; K10 RAM; K13 tekrar %3,3 > %3). K6 ve K8 kısmi, K11, K12, K16, K17 bekliyor. Rapordaki tablo WBS-6 §6.1'in son sürümünden kopyalanacak; ölçüm revizyonları farklı olduğu için sonuçlar güncel `main`'e atfedilmeyecek.
+**Taslak.** WBS-6 §6.1'in 08.12.2026 güncellemesine göre 18 ölçütün 13'ü karara bağlandı: 10'u karşılandı (K2, K3, K4, K5, K7, K9, K12, K14, K15, K18), 3'ü karşılanmadı (K1 %91,7; K10 RAM; K13 tekrar %3,3 > %3). K6 ve K8 kısmi, K11, K16, K17 bekliyor. Rapordaki tablo WBS-6 §6.1'in son sürümünden kopyalanacak; ölçüm revizyonları farklı olduğu için sonuçlar güncel `main`'e atfedilmeyecek.
 
 - **Bekliyor (sahip: Sinem, K6 son ölçümü ve esas kapsam kararı).**
-- **Bekliyor (sahip: İrem, K11 kullanım kolaylığı ve K12 erişilebilirlik).**
+- **Çözüldü (İrem, 08.12.2026, K12 erişilebilirlik).** axe-core otomatik denetimi karşılandı ([NOT](../ortam/testler/wbs6-k11-k12/NOT.md)).
+- **Bekliyor (sahip: İrem, K11 kullanım kolaylığı).** Görev listesi/protokol/SUS anketi hazır ([protokol](../ortam/testler/wbs6-k11/protokol.md)); en az 5 gerçek katılımcıyla ekip uygulayacak.
 - **Bekliyor (sahip: Aslı Ceren, K8 tarayıcı 50 VU kararı).** WBS-6 §6.1'de "kısmi, kararı açık".
 - **Bekliyor (sahip: Fatma Zehra, K16 ve K17).** K17, Aslı Ceren'in eforlarına bağlı (Bölüm 6).
 

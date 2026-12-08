@@ -1,0 +1,121 @@
+{
+ "ortam": {
+  "zaman_utc": "2026-12-08T11:01:44+00:00",
+  "moodle": {
+   "url": "http://localhost:8000",
+   "revizyon": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+   "debug": {
+    "m_config": "debug=0 debugdisplay=0",
+    "config_php": "$CFG->debug = (E_ALL); // DEBUG_DEVELOPER | $CFG->debugdisplay = 1;",
+    "geçerli": "config.php"
+   }
+  },
+  "yeni": {
+   "url": "http://localhost:8080",
+   "depo_head": "61618ece72a3b210f6c054d199312693f4c0f10f",
+   "çalışma_ağacı": "temiz",
+   "imaj": "sha256:0403d661395bb8fe36b380bdc63e519b0cfa308a50dcc3f1e630ec405d34cdda",
+   "imaj_oluşturulma": "2026-12-08T10:58:01.439126999Z",
+   "imaj_kaynağı": "imaj bu koşuda HEAD'den derlendi (beyan)"
+  }
+ },
+ "senaryolar": [
+  {
+   "kimlik": "T-GRD-03",
+   "gereksinim": "GRD-FR-03",
+   "sınıf": "K",
+   "başlangıç": "Ortak örnek veri; SENG101'de `ogretmen1` düzenleyici öğretmen, `asistan1` öğretmen, `ogrenci1`–`ogrenci10` öğrenci. `ogretmen1` not defterini açar.",
+   "beklenen": "Dersin not kalemleri ve izinli öğrenci satırları görünür; öğretmen ve asistan öğrenci satırı olarak listelenmez.",
+   "moodle": [
+    {
+     "senaryo": "T-GRD-03",
+     "sistem": "moodle",
+     "tür": "okuma",
+     "kullanıcı": "ogretmen1",
+     "işlem": "GET /grade/report/grader/index.php?id=2",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/grade/report/grader/index.php?id=2",
+     "mesaj": "10 öğrenci satırı; öğrenci dışı satır: yok; SENG101 Ödev 1 var",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "öğrenci_numaraları": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ],
+      "öğrenci_dışı": [],
+      "beklenen_öğrenci_sayısı": 10,
+      "ödev1": true
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-08T11:01:26+00:00"
+    }
+   ],
+   "yeni": [
+    {
+     "senaryo": "T-GRD-03",
+     "sistem": "yeni",
+     "tür": "okuma",
+     "kullanıcı": "ogretmen1",
+     "işlem": "GET /api/v1/courses/1/gradebook?limit=4 (3 sayfa) + GET …/enrolments",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/api/v1/courses/1/gradebook",
+     "mesaj": "10 satır, 10 etkin öğrenci kaydı; öğrenci dışı satır: yok; kalemler: yok",
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "satırlar": [
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ],
+      "etkin_öğrenciler": [
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ],
+      "öğrenci_dışı": [],
+      "kalemler": [],
+      "yinelenen": false
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-08T11:01:42+00:00"
+    }
+   ],
+   "notlar": [],
+   "durum": "Fark",
+   "açıklama": "Kalem farkı: öğrenci kapsamı uyumlu (yalnızca etkin öğrenciler, öğretmen ve asistan yok), ancak yeni sistem not defterinde ders kalemi yok; Moodle Ödev 1 kalemini gösterdi.",
+   "beklenen_durum": "Aynı"
+  }
+ ]
+}

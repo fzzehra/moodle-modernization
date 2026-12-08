@@ -9,3 +9,13 @@ P-Fatma-1,A,yeni,T2,evet,10,2,
 P-Fatma-1,A,yeni,T3,evet,12,2,
 P-Fatma-1,A,yeni,T4,evet,15,2,
 P-Fatma-1,A,yeni,T5,evet,5,1,"hiçbir şeyi aramadı, her şey açıkça ortadaydı"
+Kisi1,A,eski,T1,evet,46,3,"kullanıcı adı ve parola alanı belirgin, sorun yok; süre ilk ekran görüntüsünü beklemesini içeriyor"
+Kisi1,A,eski,T2,evet,35,4,"panoda ders kartları birkaç saniye iskelet olarak kaldı; bekleyip arama kutusuna yazdı ama kartlar o sırada yüklenince 'Expand to explore' tanıtım penceresi açıldı (yazı boşa gitti); pencereyi kapattı, ilk tıklama son adımı oldu"
+Kisi1,A,eski,T3,evet,12,3,"ilk tıklamayı 'Activate edit mode' tanıtım penceresi engelledi; 'Skip tour' sonrası doğru açıldı"
+Kisi1,A,eski,T4,evet,11,2,"dersten 'Grades' sekmesine geçti, grader report notlarla doğru açıldı"
+Kisi1,A,eski,T5,evet,15,1,
+Kisi1,A,yeni,T1,evet,11,3,"'Find students easily' tanıtım penceresi kullanıcı menüsü tıklamasını engelledi; ikinci denemede menü ve çıkış, giriş sayfasına döndü"
+Kisi1,A,yeni,T2,evet,8,4,"giriş alanı küçük ve düşük kontrastlıydı ama yine de tek denemede girildi"
+Kisi1,A,yeni,T3,evet,9,2,"üst menüde Dersler > Programlamaya Giriş; ders oluştur ile ödev bağlantısı yakın, tereddüt etti"
+Kisi1,A,yeni,T4,kısmen,20,7,"ödev sayfasından not defterine döndü ama 'bu derste henüz not kalemi bulunmuyor' çıktı (bu ortamda GRD örnek verisi yoktu); eskideki not tablosu görünmedi — ortam/veri eksikliği, arayüz kafa karışıklığı değil"
+Kisi1,A,yeni,T5,evet,4,1,"üst menüden çıkış yaptı, giriş sayfasına değil ana sayfaya yönlendirildi (protokol ölçütüyle tam örtüşmüyor)"

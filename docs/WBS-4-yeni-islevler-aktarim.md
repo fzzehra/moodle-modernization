@@ -177,7 +177,27 @@ Değişmiş tamamlama tarihi güncellenir. Aynı kaynakla ikinci koşuda yeni sa
 | İlk aktarım | 1 tamamlama eklendi, 2 satır atlandı (tamamlanmamış kayıt ve eşlemesi olmayan kullanıcı). Kimlik, kullanıcı/ders eşlemeleri, UTC tarih ve `MoodleImport` kaynağı doğrulandı. | [Markdown](../ortam/testler/aktarim/evidence/adv-course-completions/first/report.md) · [JSON](../ortam/testler/aktarim/evidence/adv-course-completions/first/report.json) |
 | Tekrar | 0 ekleme, 0 güncelleme, 3 atlama. Hedefte tek tamamlama kaydı kaldı. | [Markdown](../ortam/testler/aktarim/evidence/adv-course-completions/second/report.md) · [JSON](../ortam/testler/aktarim/evidence/adv-course-completions/second/report.json) |
 
-Gerçek Moodle verisiyle aktarım ve üretime geçiş bu doğrulamanın dışında kaldı.
+**Gerçek Moodle kurulumuyla koşu (07.12.2026, main `d734aee`; ayrıntı §4.4).** Kaynak izole bir Moodle 5.3.1 kurulumudur (`cfe123f2`, `moodle-docker`, PostgreSQL 17). İçindeki veri ekip örnek verisi senaryosundan ([`ortam/ornek-veri.feature`](../ortam/ornek-veri.feature)) gelir. Hedef boş PostgreSQL 17'dir; şema migration'larla kuruldu. Ortak CLI tüm kayıtlı adımlarla üç kez koşuldu; üçü de çıkış kodu 0 ile bitti.
+
+| Koşu | `adv.completed_courses` sonucu (kaynak / eklenen / güncellenen / atlanan / hata) | Kanıt |
+| --- | --- | --- |
+| Deneme | Succeeded, 0 / 0 / 0 / 0 / 0 | [Markdown](../ortam/testler/wbs4-auth-crs-gercek/dry-report.md) |
+| İlk aktarım | Succeeded, 0 / 0 / 0 / 0 / 0 | [Markdown](../ortam/testler/wbs4-auth-crs-gercek/ilk-report.md) |
+| Tekrar | Succeeded, 0 / 0 / 0 / 0 / 0 | [Markdown](../ortam/testler/wbs4-auth-crs-gercek/tekrar-report.md) |
+
+**Kanıtın kapsamı ve sınırları:**
+- **Kaynakta tamamlama kaydı yok.** 07.12 koşusunun kaynağında `m_course_completions` boştur; örnek veri senaryosu tamamlama ölçütü ya da kaydı oluşturmaz. Koşu yalnız adımın boş kaynakta hatasız çalıştığını ve hedefe bir şey yazmadığını gösterir. Dolu veride eşleme, tarih dönüşümü ya da kimlik koruma bu koşuyla doğrulanmış sayılmaz.
+- **Özgün Moodle verisi.** Özgün Moodle volume'ünün 06.12.2026 soğuk kopyasında ASG/GRD doğrulamasının tablo envanteri `m_course_completions` ve tamamlama ölçütü tablolarını 0 satır olarak kaydetti ([envanter](../ortam/testler/asg-grd/aktarim-gercek/evidence/live-moodle-20261206.json)). O koşularda `adv.completed_courses` adımı çalıştırılmadı.
+- **Bağımsız sayım yapılmadı.** 07.12 koşusunun bağımsız sayım betikleri (`kaynak-ozet.sql`, `hedef.sql`) tamamlama tablolarını kapsamaz; buradaki 0 değerleri adımın kendi raporundan gelir. Canlı Moodle veritabanında bağımsız bir tamamlama sayımı yapılmadı. Diğer adımlardaki alan karşılaştırması da tamamlama için yapılmadı.
+- **Dolu veriyle aktarım yalnız sentetik test verisiyle doğrulandı:** yukarıdaki 06.12 CLI koşusu (3 kaynak satırı) ve `CourseCompletionsMigrationTests`.
+- **U-8 riski açık, ekip kararı bekliyor** ([sözleşme §6](ADV-Ortak-Sozlesmeler-v3.md)). Adım ders silmenin yaşam döngüsü protokolüne katılmaz ve dersin hedefte hâlâ var olduğunu kilit altında doğrulamaz. Canlı ders silmesiyle eşzamanlı çalışırsa ya da silinmiş bir dersin eşlemesini kullanırsa yetim tamamlama kaydı bırakabilir. Karar verilene kadar adım değiştirilmez ve ders silmeyle eşzamanlı çalıştırılmamalıdır.
+- **Nihai kabul yapılmadı.** Gerekenler:
+  - U-8 için ekip kararı.
+  - Kabul kaynağı olarak hangi Moodle kopyasının kullanılacağının kararı.
+  - Dolu veride (sentetik olmayan) bir koşu, ya da boş kaynağın kabul kanıtı sayılması için ekip kararı.
+  - Tamamlama tabloları için bağımsız kaynak ve hedef sayımı ile alan karşılaştırması.
+  - Aktarımdan sonra, hedefte olmayan derse ya da kullanıcıya ait tamamlama kalmadığının kontrolü.
+  - Üretime geçiş bu kapsamın dışındadır.
 
 ### 1.11 Kontenjan ve danışman onayı ayarı yönetimi (06.12.2026)
 

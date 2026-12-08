@@ -166,7 +166,13 @@ Ekip kararıyla tamamlama ADV'de ayrı tabloda tutulur ve Moodle verisi aktarım
 
 ### Kanıt
 
-`CourseCompletionsMigrationTests.Runner_imports_using_mapped_references_and_preserves_ids_across_retries` — **Yeni koşu:** geçti. **Tarihsel (06.12.2026, main `428a126`):** CLI ile geçici PostgreSQL veritabanlarında örnek veriyle deneme / ilk aktarım / tekrar koşuları ([deneme][e-dry], [ilk][e-first], [tekrar][e-second]). Gerçek Moodle verisiyle aktarım **yapılmadı**.
+`CourseCompletionsMigrationTests.Runner_imports_using_mapped_references_and_preserves_ids_across_retries` — **Yeni koşu:** geçti. **Tarihsel (06.12.2026, main `428a126`):** CLI ile geçici PostgreSQL veritabanlarında örnek veriyle deneme / ilk aktarım / tekrar koşuları ([deneme][e-dry], [ilk][e-first], [tekrar][e-second]).
+
+- **Gerçek Moodle kurulumuyla koşu (tarihsel, 07.12.2026, main `d734aee`):** izole Moodle 5.3.1 ve ekip örnek verisi senaryosu üzerinde deneme, ilk aktarım ve tekrar koşularının üçü de başarılı. Üçünde de `adv.completed_courses` 0 kaynak, 0 eklenen, 0 güncellenen ([ilk koşu raporu](../../ortam/testler/wbs4-auth-crs-gercek/ilk-report.md), [WBS-4 §1.10](../WBS-4-yeni-islevler-aktarim.md)).
+- **Kaynakta tamamlama kaydı yoktu.** Bu koşu yalnız boş kaynak yolunu doğrular. Özgün Moodle volume'ünün 06.12 soğuk kopyasının tablo envanterinde de `m_course_completions` 0 satırdır; o koşularda ADV adımı çalıştırılmadı.
+- **Bağımsız sayım yapılmadı.** Canlı Moodle veritabanında bağımsız bir tamamlama sayımı yapılmadı. 07.12 bağımsız sayım betikleri tamamlama tablolarını kapsamaz; 0 değerleri adım raporundan gelir.
+- **Dolu veri:** yalnız sentetik test verisiyle doğrulandı.
+- **Durum:** nihai kabul **yapılmadı**; U-8 kararı bekliyor (Kapsam sınırları).
 
 ## 6. Kontenjan ve danışman onayı ayarı yönetimi (ADV-BR-04, ADV 1 tarafı)
 
@@ -305,7 +311,7 @@ Moodle'da karşılığı olmadığı için WBS-5 karşılaştırması yapılmad�
 | Elle kayıt ucunun `EnrolledBy/EnrolledAt` yazması (U-10) | Uygulanmış öneri; ekip cevabı bekliyor. |
 | `/advising-settings` yolları | Geçici tasarım kararı; ekip onayı bekliyor. |
 | Danışman ataması yönetimi | Atama yazan servis, API veya aktarım yok. |
-| Moodle tamamlama verisinin gerçek aktarımı | Yalnız örnek veriyle doğrulandı. |
+| Moodle tamamlama verisinin gerçek aktarımı | **Nihai kabul yapılmadı.** 07.12.2026'da gerçek Moodle kurulumuyla (izole, ekip örnek verisi) koşu 0/0/0 ile başarılı oldu; kaynakta tamamlama kaydı yoktu. Özgün volume'ün 06.12 soğuk kopyasında da tablo boş; orada ADV adımı çalıştırılmadı. Canlı veritabanında bağımsız sayım yapılmadı. Dolu veriyle aktarım yalnız sentetik test verisiyle doğrulandı. Nihai kabul için U-8 kararı, kaynak kopyası kararı ve bağımsız mutabakat gerekir (§5). |
 
 ## YZ kullanımı ve doğrulanabilir insan katkısı
 

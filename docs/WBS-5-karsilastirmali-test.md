@@ -257,7 +257,7 @@ Yeni işlev; kabul kriterleri [WBS-1 §5](WBS-1-analiz.md) bölümündedir. Gird
 | PLAN-FR-04 | Her ders satırında en az bir gerekçe metni vardır. | Tüm yukarıdaki senaryolar | **Yeni koşu:** yukarıdaki dört testin tamamı `Reasons`'ın boş olmadığını ayrıca denetler | Geçti (yeni işlev) |
 | PLAN-FR-05 | Danışman giriş yaptığında kendi öğrencisinin planını görebilir. | `danisman1` (5) → `ogrenci1`'in (6) planı | **Yeni koşu:** birim testi `PlanAuthorizationTests.Assigned_advisor_can_view_their_students_plan`; canlı doğrulama: 200 döndü, atanmadığı öğrenci (#8) için 403 | Geçti (yeni işlev) |
 | PLAN-NFR-01 | Yetkisiz istek reddedilir. | `ogrenci2` → `ogrenci1`'in planı; anonim istek | **Yeni koşu:** `PlanAuthorizationTests.Unrelated_user_is_rejected_with_403`, `Anonymous_caller_is_rejected_with_401`; canlı doğrulama: 403 | Geçti (yeni işlev) |
-| ADV-FR-07 | Reddedilen ders için en az bir alternatif ders önerisi listelenir. | `ogrenci1` için CENG301 reddi senaryosu | **Yeni koşu:** `PlanRecommendationServiceTests.SuggestAlternatives_returns_recommended_courses_other_than_the_rejected_one`; canlı doğrulama: `alternatives/3` → SENG201 döndü | Geçti (yeni işlev) |
+| ADV-FR-07 | Reddedilen talebin ayrıntısında en az bir görünür alternatif ders önerisi listelenir. | Öğrencinin kendi reddedilmiş talebi, görünür alternatif ve yetkisiz gizli ders. | PLAN geliştirme ve API kanıtı: `alternatives/3` → SENG201. Ret gerekçesinin altında öneri gösterimi bileşen testiyle doğrulandı. [T-ADV-07 tarayıcı senaryosu](donusum/ADV.md#reddedilen-talepte-alternatif-ders-önerileri-adv-fr-07). | Gerçek tarayıcı kabulü bekliyor. |
 
 ## 9. Özet: K1–K3 (Fatma Zehra)
 

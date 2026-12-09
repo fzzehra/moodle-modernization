@@ -18,6 +18,10 @@ public sealed class PlanApiClient(HttpClient http) : IDisposable
     public Task<PlanResult> MyPlanAsync(CancellationToken ct = default) =>
         SendAsync<PlanResult>("students/me/plan", ct);
 
+    /// <summary>Reddedilen ders için oturum sahibinin alternatifleri (ADV-FR-07).</summary>
+    public Task<List<PlannedCourse>> MyAlternativesAsync(int rejectedCourseId, CancellationToken ct = default) =>
+        SendAsync<List<PlannedCourse>>($"students/me/plan/alternatives/{rejectedCourseId}", ct);
+
     /// <summary>Danışman/yönetici salt okunur görünüm (PLAN-FR-05).</summary>
     public Task<PlanResult> PlanForAsync(int studentId, CancellationToken ct = default) =>
         SendAsync<PlanResult>($"students/{studentId}/plan", ct);

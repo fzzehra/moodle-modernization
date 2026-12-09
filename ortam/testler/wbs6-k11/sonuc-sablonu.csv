@@ -19,3 +19,13 @@ Kisi1,A,yeni,T2,evet,8,4,"giriş alanı küçük ve düşük kontrastlıydı ama
 Kisi1,A,yeni,T3,evet,9,2,"üst menüde Dersler > Programlamaya Giriş; ders oluştur ile ödev bağlantısı yakın, tereddüt etti"
 Kisi1,A,yeni,T4,kısmen,20,7,"ödev sayfasından not defterine döndü ama 'bu derste henüz not kalemi bulunmuyor' çıktı (bu ortamda GRD örnek verisi yoktu); eskideki not tablosu görünmedi — ortam/veri eksikliği, arayüz kafa karışıklığı değil"
 Kisi1,A,yeni,T5,evet,4,1,"üst menüden çıkış yaptı, giriş sayfasına değil ana sayfaya yönlendirildi (protokol ölçütüyle tam örtüşmüyor)"
+P-Seray-1,A,eski,T1,evet,5.40,3,
+P-Seray-1,A,eski,T2,evet,7.43,1,
+P-Seray-1,A,eski,T3,evet,3.01,1,
+P-Seray-1,A,eski,T4,belirsiz,10.17,1,"tamamlandı mı belirsiz (Seray'a sorulacak); ekranda yalnızca bir .txt dosyası çıktı"
+P-Seray-1,A,eski,T5,evet,6.72,2,
+P-Seray-1,A,yeni,T1,evet,5.90,2,
+P-Seray-1,A,yeni,T2,evet,3.16,2,
+P-Seray-1,A,yeni,T3,evet,2.36,2,
+P-Seray-1,A,yeni,T4,belirsiz,4.39,2,"tamamlandı mı belirsiz (Seray'a sorulacak)"
+P-Seray-1,A,yeni,T5,evet,2.01,1,

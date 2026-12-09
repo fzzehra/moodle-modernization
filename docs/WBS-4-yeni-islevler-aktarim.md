@@ -36,18 +36,18 @@ Her bölüm aşağıdaki alt başlıkları kullanır:
 
 ADV veri modeli, beş ortak arayüz ve sahte gerçeklemeleri; ADV-FR-01, 02, 03, 06; ADV-BR-01–04; "tamamlanan dersler" tablosu ve `course_completions` aktarım adımı; CRS `EnrolledBy`/`EnrolledAt` ve `ICourseEnrolmentCommand`; ön şart tanımlama ve öğrenci kayıt talebi sayfaları.
 
-**Durum (06.12.2026).** CRS `EnrolledBy`/`EnrolledAt` geliştirmesi yapıldı. K1–K7 kararlarıyla uyumlu ADV iskeleti de hazır ([ADV ortak sözleşmeleri](ADV-Ortak-Sozlesmeler-v3.md) §3, §6, §8); ayrıntı §1.7'de. İskelet şunları içerir: beş varlık, enum'lar, DTO'lar, beş arayüz, yalnızca geliştirme/test sahteleri, `AdvDbContext`, `InitialAdv` migration'ı ve K1 kilit yardımcısı. Gerçek CRS `ICourseEnrolmentCommand` ve K1 protokolü yapıldı (§1.8). ADV 1 gerçek servisleri (`IPrerequisiteQuery`, `ICapacityQuery`, `IEnrolmentRequestService`, `IAdvisorAssignmentQuery`) de yapıldı (§1.9). `course_completions` aktarım adımı ortak CLI'a bağlandı ve geçici PostgreSQL veritabanlarında örnek veriyle uçtan uca doğrulandı (§1.10). Gerçek Moodle verisiyle aktarım bekliyor. Kontenjan ve danışman onayı ayarı yönetimi servisi ve API'si yapıldı (§1.11, `adv.capacity.manage`). K2 güncellemesiyle ileri tarihli Student kayıtları da kontenjandan sayılıyor (§1.12). Henüz yapılmayanlar: öğrenci kayıt talebi API'si, ön şart yönetimi (ADV-FR-01, `adv.prerequisite.manage`), ADV sayfaları. Ders tamamlama yönetimi gerçek ve geliştirme/test servisleri ile GET/PUT/DELETE uçlarında tamamlandı. Kararlar, yetki, U-8 ve denetim kaydının sınırları [ADV ortak sözleşmesinin ders tamamlama yönetimi bölümündedir](ADV-Ortak-Sozlesmeler-v3.md#ders-tamamlama-yönetimi-adv-1). Yönetim uçlarına ilişkin önceki karar kaydı §1.11’dedir.
+**Güncel durum.** CRS kayıt denetim alanları ve ADV 1 servisleri main’dedir (§1.7–1.9). Gerçek Moodle aktarımında kaynak tamamlama sayısı 0, dolu aktarımın kanıtı sentetiktir (§1.10). Yönetim servisleri ve arayüzleri §1.11, §1.14 ve §1.16’da, öğrenci talep API’si ve arayüzü §1.13 ve §1.15’tedir. #184 ret ayrıntısına PLAN alternatiflerini ekledi. Yeni sistem kabul kanıtları [#183 üçüncü koşu](../ortam/testler/adv-kabul/2026-12-09-kosu3/report.md) ve [#185 T-ADV-07 raporu](../ortam/testler/adv-kabul/2026-12-09-t07/report.md) bağlantılarındadır. ADV 1 K sınıfı Moodle karşılaştırması #186 ile tamamlandı. T-ADV-06 ve T-ADV-BR01 **Aynı**, T-ADV-06-TF **Fark**, T-ADV-BR02 ve T-ADV-BR04 **Kısmen**. [#186 karşılaştırma raporu](../ortam/testler/karsilastirma/evidence/t-adv-k/RAPOR.md)
 
 ### 1.1 Kapsam ve gereksinimler
 
 | Kimlik | Sınıf | Öncelik | Bu bölümdeki durum |
 | --- | --- | --- | --- |
-| ADV-BR-01 | K | M | **Kısmen.** CRS tarafı yapıldı: kayıt satırında kaydı yapan ve kayıt zamanı tutuluyor. Otomatik onayda talep, karar zamanıyla `AutoApproved` olarak kaydedilir (§1.9). Danışman kararının bilgisi (karar veren, gerekçe) ADV 2'dedir. ADV-BR-01 karşılanmış sayılmaz. |
-| ADV-FR-01 | Y | — | **Kısmen.** Ön şart yönetim servisi, geliştirme sahtesi ve API uçları hazır (§1.14); sözleşme ekipçe onaylandı (K9, K9b, 08.12.2026). Yönetim sayfası geliştirildi (§1.16); kabul bekliyor. |
-| ADV-FR-02, 03, 06 | Y/K | — | **Kısmen.** Servisler ve PostgreSQL testleri hazır (§1.8, §1.9). API ve sayfa yok. |
-| ADV-BR-02 | K | — | **Kısmen.** CRS kaydı benzersiz. Aynı derste ikinci bekleyen talep `409 adv_request_pending` ile reddediliyor, eşzamanlı gönderimde de (§1.9). |
-| ADV-BR-03 | K | — | **Kısmen.** Kontenjan kontrolü K1 kilidi altında (§1.8, §1.9). Kontenjan yönetimi servisi ve API'si var (§1.11). Sayfa yok. |
-| ADV-BR-04 | K | — | **Kısmen.** Talebi yalnız sahibi, atanmış danışmanı ve site yöneticisi görüyor (§1.9). `adv.request.create` kuralı ekip kararı bekliyor. `adv.capacity.manage` ayar uçlarında ders bağlamında uygulanıyor (§1.11). `adv.prerequisite.manage` ön şart yazım uçlarında ders bağlamında uygulanıyor (§1.14). Danışman kararı yetkisi ADV 2'dedir. |
+| ADV-BR-01 | K | M | CRS tarafı yapıldı: kayıt satırında kaydı yapan ve kayıt zamanı tutuluyor. Otomatik onayda talep, karar zamanıyla `AutoApproved` olarak kaydedilir (§1.9). Kendi kayıt ve elle kayıt için T-ADV-BR01 Aynı. Danışman karar bilgisi ADV-FR-05 altında izlenir. [#186 karşılaştırma raporu](../ortam/testler/karsilastirma/evidence/t-adv-k/RAPOR.md) |
+| ADV-FR-01 | Y | M | Servis ve API (§1.14) ile yönetim sayfası (#175, §1.16) main’de. T-ADV-01 geçti. [#183 üçüncü koşu](../ortam/testler/adv-kabul/2026-12-09-kosu3/report.md) |
+| ADV-FR-02, 03, 06 | Y/Y/K | M/S/M | Servis, API (#158) ve öğrenci sayfası (#178) main’de. T-ADV-02, 03 ve 06 yeni sistemde geçti. FR-06 karşılaştırmasında standart dolu ders senaryosu Aynı, kontenjan sayımı fark senaryosu Fark. [#186 karşılaştırma raporu](../ortam/testler/karsilastirma/evidence/t-adv-k/RAPOR.md) [#183 üçüncü koşu](../ortam/testler/adv-kabul/2026-12-09-kosu3/report.md) |
+| ADV-BR-02 | K | — | CRS kaydı benzersiz. Aynı derste ikinci bekleyen talep `409 adv_request_pending` ile reddediliyor, eşzamanlı gönderimde de (§1.9). T-ADV-BR02 Kısmen. [#186 karşılaştırma raporu](../ortam/testler/karsilastirma/evidence/t-adv-k/RAPOR.md) |
+| ADV-BR-03 | K | — | Kontenjan kontrolü K1 kilidi altında (§1.8, §1.9). Kontenjan yönetimi servisi ve API'si var (§1.11). Yönetim arayüzü #165 ile main’de. T-ADV-06 Aynı, T-ADV-06-TF bilinçli Fark. [#186 karşılaştırma raporu](../ortam/testler/karsilastirma/evidence/t-adv-k/RAPOR.md) |
+| ADV-BR-04 | K | — | Talebi yalnız sahibi, atanmış danışmanı ve site yöneticisi görüyor (§1.9). `adv.request.create` öğrenci talep ucunda ders bağlamında uygulanıyor (#158). `adv.capacity.manage` ayar uçlarında ders bağlamında uygulanıyor (§1.11). `adv.prerequisite.manage` ön şart yazım uçlarında ders bağlamında uygulanıyor (§1.14). Danışman kararı yetkisi ADV 2’dedir (§2). T-ADV-BR04 Kısmen. [#186 karşılaştırma raporu](../ortam/testler/karsilastirma/evidence/t-adv-k/RAPOR.md) |
 
 Ekip kararı (§0, ADV-BR-01): CRS kayıt tablosuna `EnrolledBy` ve `EnrolledAt` eklenir. Aktarımda bu alanlar `user_enrolments.modifierid` ve `timecreated` ile doldurulur, eski kayıtlarda boş olabilir. Mevcut elle kayıt ucunun da bu alanları doldurması Sinem'in önerisidir (U-10) ve ekip cevabı bekliyor.
 
@@ -306,7 +306,7 @@ Tam paketler: birim 657/657; entegrasyon 593 başarılı, 0 başarısız, 1 atla
 
 **YZ kaydı:** Model ve sürüm: Claude Code (Claude Opus 5.5). Kullanılan adımlar: K2 etki analizi, hedef dilde kod üretme, PostgreSQL regresyon testleri, sözleşme ve belge güncelleme. İnsan kararları: K2 değişikliği ekip kararıdır; kapsam K2 sayımıyla sınırlandı (U-8 ve diğer ADV yönetim görevleri hariç). İnsan incelemesi: henüz yapılmadı. Harcanan süre: ölçülmedi.
 
-### 1.13 Öğrenci kayıt talebi API'si (07–08.12.2026; geliştirme; sözleşme kararları onaylandı, kabul bekliyor)
+### 1.13 Öğrenci kayıt talebi API'si (07–08.12.2026; #158 ile main’de)
 
 **Kapsam:** `IEnrolmentRequestService` için dört HTTP ucu ve K4 ile yarım kalan otomatik onay çakışması için dar kapsamlı kurtarma. İş kuralları serviste kalır; uçlar yalnızca oturum, K4 yeteneği ve öğrenci kapsamını uygular. Sözleşmeye bir yöntem (`CompleteOwnHalfFinishedAsync`), `EnrolmentRequestResult.Created` alanı ve ortak `AdvErrorCodes.CourseDeleted` kodu eklendi (§5.4, §5.5; varsayılan değer mevcut çağıranları değiştirmez). Dört sözleşme kararı (kurtarma yöntemi ve `Created`, `409 adv_course_deleted` hizalaması, geçici yollar, sayısal `status`) Fatma Zehra tarafından onaylandı (08.12.2026). Veri modeli, K4 kuralı ve `status` biçimi değişmedi. Bu adımda yok: öğrenci sayfası (§1.15), ön şart yönetimi, ders tamamlama yönetimi. Kod `sinem/adv1-student-api` dalında geliştirildi; #158 ile main'e alındı.
 
@@ -514,9 +514,9 @@ Ek koşular:
 - İnsan incelemesi: henüz yapılmadı.
 - Harcanan süre: ölçülmedi.
 
-### 1.15 Öğrenci kayıt arayüzü (08.12.2026; geliştirme; kabul bekliyor)
+### 1.15 Öğrenci kayıt arayüzü (08.12.2026; #178 ile main’de)
 
-**Kapsam:** §1.13'teki dört öğrenci ucunun (#158 ile main'de) Blazor sayfaları: kayıt uygunluğu, kayıt talebi oluşturma, kendi taleplerini listeleme ve talep ayrıntısı. Sözleşme, API, DTO ve iş kuralı değişmedi; uygunluk ve talep kararı sunucudadır, arayüz yalnız gösterir. ADV 2 danışman ekranı (`AdvApiClient`, `adv-api.js`), ön koşul yönetimi ve PLAN dosyaları değiştirilmedi. Kod `sinem/adv1-student-ui` dalında (main `6f4fbde` üzerinde; #165 yönetim arayüzü, #167/#169 PLAN, #168 ön şart yönetimi, #171 gizli ön koşul maskelemesi, #173 ve #175 ön şart yönetimi arayüzüyle birleştirildi), commit edilmedi.
+**Kapsam:** §1.13'teki dört öğrenci ucunun (#158 ile main'de) Blazor sayfaları: kayıt uygunluğu, kayıt talebi oluşturma, kendi taleplerini listeleme ve talep ayrıntısı. Sözleşme, API, DTO ve iş kuralı değişmedi; uygunluk ve talep kararı sunucudadır, arayüz yalnız gösterir. ADV 2 danışman ekranı (`AdvApiClient`, `adv-api.js`), ön koşul yönetimi ve PLAN dosyaları değiştirilmedi. Öğrenci arayüzü #178 ile main’e alındı.
 
 | Katman | Dosya |
 | --- | --- |
@@ -557,11 +557,12 @@ Ek koşular:
 - Main `6f4fbde` ile birleştirmeden sonra aynı koşuda `AdvStudentApiTests` (backend, maskeleme testleri dahil) ve tüm Blazor barındırma testleriyle birlikte 46/46. Tam birim paketi 900/900 (#175 `AdvPrerequisiteUiTests` dahil); node `tests/web/*.test.mjs` 74/74. Tam entegrasyon paketi bu adımda çalıştırılmadı (ayrıca koşulacak).
 - #175 ile aynı ad alanında birebir aynı `AdvPrerequisiteRule` kaydı geldiği için öğrenci modelindeki kopya kaldırıldı; öğrenci sayfaları ortak kaydı kullanır. #175 dosyaları değiştirilmedi.
 - Sınır: bu doğrulama tarayıcı ve JS taşıması içermez; sayfa çizimi aynı modellerle bUnit'te sınandı, taşıma node testlerinde. Gerçek tarayıcı kabulü (nihai kabul) yapılmadı.
-- Uçtan uca öğrenci kabulü (gerçek tarayıcıda T-ADV-02, 03, 06) ve WBS-5 karşılaştırması yapılmadı.
+- T-ADV-02, 03 ve 06 gerçek tarayıcıda geçti. ADV-FR-06 için #186 karşılaştırması tamamlandı. [#186 karşılaştırma raporu](../ortam/testler/karsilastirma/evidence/t-adv-k/RAPOR.md) [#183 üçüncü koşu](../ortam/testler/adv-kabul/2026-12-09-kosu3/report.md)
+- Reddedilen talepte PLAN önerileri #184 ile eklendi. T-ADV-07 gerçek tarayıcıda geçti. [#185 T-ADV-07 raporu](../ortam/testler/adv-kabul/2026-12-09-t07/report.md)
 
 **YZ kaydı:** Model ve sürüm: Claude Code (Claude Opus 5.5). Kullanılan adımlar: mevcut Web mimarisinin (ADV 2 danışman ekranı, CRS ve GRD istemcileri, `GrdCourseHeading`) ve öğrenci uçlarının incelenmesi, plan önerisi, hedef dilde kod ve test üretme, build ve hedefli test koşusu, belge güncelleme. İnsan kararları (Sinem, 08.12.2026): ayrı öğrenci istemcisi ve JS taşıması; `AddAdvStudentWeb()` kaydı; giriş noktaları NavMenu ve `CourseDetails.razor` (PLAN dosyalarına dokunulmadı); ders adları yalnız mevcut CRS API'sinden, alınamazsa "Ders #id"; yeni API/DTO yok; kabul testleri başarılı işaretlenmez. Gizli ön şart maskelemesi (göstergeler ve genel mesaj, toplam sayı yok) ekip onayıyla kesinleşti; arayüz backend dalına dokunmadan bu sözleşmeye göre güncellendi. Gerçek backend ile ortak doğrulama #171 main'e alındıktan sonra yapıldı (09.12.2026); nihai kabul testleri iki arayüz PR'ından sonraya bırakıldı. İnsan incelemesi: henüz yapılmadı. Harcanan süre: ölçülmedi.
 
-### 1.16 Ön şart yönetimi arayüzü (08.12.2026; geliştirme; kabul bekliyor)
+### 1.16 Ön şart yönetimi arayüzü (08.12.2026; #175 ile main’de)
 
 **Kapsam:** §1.14'teki ön şart API'si için Blazor yönetim sayfası. API sözleşmesi, K9/K9b davranışları, CSRF ve arka uç yetkisi değişmedi. #165 yönetim arayüzü mimarisi izlendi (`AdvManagementPage`, `AdvApiClient`, `adv-api.js` rota listesi, `AdvManagementLinks`).
 
@@ -587,7 +588,7 @@ Ek koşular:
 
 **Açık noktalar:**
 - Öğrenci yanıtlarında gizli ön şart bilgisinin maskelenmesi bu bölümün kapsamı dışındadır; #171 ile main'e alındı (§1.13, "Ön koşul görünürlüğü"). Yönetim listesi zaten K9b ile süzülür.
-- T-ADV-01 işlevsel kabulü yapılmadı.
+- T-ADV-01 işlevsel kabulü gerçek tarayıcıda geçti. [#183 üçüncü koşu](../ortam/testler/adv-kabul/2026-12-09-kosu3/report.md)
 
 **YZ kaydı:**
 - Model ve sürüm: Claude Code (Claude Opus 5.5).
@@ -599,6 +600,8 @@ Ek koşular:
 ## 2. ADV 2: Danışman onay akışı (Fatma Zehra)
 
 ADV-FR-04, 05, ADV-NFR-01: danışman rolü, onay/red, karar kaydı (karar veren, zaman, gerekçe), yetkisiz kişinin karar verememesi; onayda kontenjanın `FOR UPDATE` ile yeniden kontrolü; onaylanan talebin `ICourseEnrolmentCommand` ile CRS'ye kaydı; danışmanın bekleyen talepler ve onay/red sayfası. ADV 1 iskeletine bağlıdır.
+
+T-ADV-04, 05 ve 08 için geliştirme kanıtı [ADV 2 test kaydında](donusum/ADV.md#adv-2-danışman-onay-akışı). #185 hazırlığındaki yönetici reddi T-ADV-05’in karar alanları için ek kanıttır. Bağımsız ADV 2 tarayıcı kabulü bekliyor. [#185 T-ADV-07 raporu](../ortam/testler/adv-kabul/2026-12-09-t07/report.md)
 
 ### 2.1 Kapsam ve gereksinimler
 
@@ -669,7 +672,7 @@ PLAN-FR-01–05, PLAN-NFR-01; ADV-FR-07 (PLAN ile ortak kısıt sözlüğü); ö
 | PLAN-FR-04 | Y | M | Her önerilen/engellenen ders için en az bir gerekçe. |
 | PLAN-FR-05 | Y | C | Danışman/yönetici salt okunur görünüm. |
 | PLAN-NFR-01 | Y | M | Başka öğrencinin plan verisine yetkisiz erişimin reddi. |
-| ADV-FR-07 | Y | C | Reddedilen derse alternatif öneri (PLAN'ın kendi önerilen listesinden). |
+| ADV-FR-07 | Y | C | PLAN alternatifleri #184 ile reddedilen talebin ayrıntısında gösterilir. T-ADV-07 gerçek tarayıcıda geçti. [#185 T-ADV-07 raporu](../ortam/testler/adv-kabul/2026-12-09-t07/report.md) |
 
 Moodle parola doğrulayıcı ayrı bir gereksinim kimliğine bağlı değildir; ekip kararı tablosundaki "Parolalar" satırının uygulamasıdır (bu bölümün girişi).
 

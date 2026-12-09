@@ -1,7 +1,7 @@
-# WBS-6 K11 kullanılabilirlik testi — ara sonuç (3/≥5 katılımcı)
+# WBS-6 K11 kullanılabilirlik testi — ara sonuç (4–5/≥5 katılımcı)
 
 - **Ölçüt (WBS-1 §6):** K11 kullanım kolaylığı. Eşik: tamamlama ≥ %90; süre ve tıklama ≤ eski; SUS ≥ 68.
-- **Durum: KARARA BAĞLANMADI.** Protokol en az 5 katılımcı istiyor ([protokol.md](protokol.md)); şu ana kadar **3** katılımcı sonuç gönderdi: P-Fatma-1, Kisi1, P-Seray-1. **Üçü de A grubu** (önce eski sonra yeni) — hiç B grubu (önce yeni sonra eski) katılımcı yok. Protokolün sıra dengelemesi (`protokol.md` §2) bu yüzden şu an sağlanmıyor; B grubundan en az bir katılımcı gelmeden "pratik etkisinden arındırılmış" bir sonuç yazılamaz. Aşağıdaki sayılar ön izlenim niteliğindedir.
+- **Durum: KARARA BAĞLANMADI.** Protokol en az 5 katılımcı istiyor ([protokol.md](protokol.md)). Şu ana kadar: P-Fatma-1 (A), Kisi1 (A), P-Seray-1 (A), ve Ceren'in B grubunda yaptığı iki oturum (P-Ceren-1, P-Ceren-2). **P-Ceren-1/2'nin aynı kişinin iki ayrı koşusu mu yoksa iki farklı kişi mi olduğu netleşmedi** — bu, toplam katılımcı sayısının 4 mü 5 mi olduğunu belirliyor (bkz. Sonraki adım). Aşağıdaki sayılar ön izlenim niteliğindedir.
 
 ## P-Fatma-1 sonuçları (08.12.2026)
 
@@ -48,17 +48,40 @@
 - **Süre/tıklama (diğer 4 görev):** Yeni sistem T1 hariç her görevde daha hızlı (T2: 3,16<7,43; T3: 2,36<3,01; T5: 2,01<6,72); T1'de yeni biraz daha yavaş (5,90>5,40) ama tıklama azalmış (2<3). Genel yön yine yeni lehine.
 - **SUS:** Eski **70**, Yeni **85** (ikisi de hesaplayıp doğruladım, Seray'ın gönderdiği toplamlarla birebir örtüşüyor). Eski bu kez eşiğin (68) hafifçe üzerinde — Fatma'nın "kötü" eski deneyiminden farklı, katılımcılar arası değişkenlik gösteriyor.
 
+## P-Ceren-1 ve P-Ceren-2 sonuçları (B grubu, 09.12.2026)
+
+| Görev | Eski: tamamlandı / süre / tıklama | Yeni: tamamlandı / süre / tıklama |
+| --- | --- | --- |
+| **P-Ceren-1** | | |
+| T1 Giriş | evet / 11,35 sn / 3 | evet / 10,94 sn / 3 |
+| T2 SENG101'i bul | evet / 5,93 sn / 2 | evet / 13,28 sn / 2 |
+| T3 Ödev 1'i aç | evet / 0,60 sn / 1 | evet / 9,33 sn / 2 |
+| T4 Not defteri | evet / 18,37 sn / 3 | evet / 9,37 sn / 2 |
+| T5 Çıkış | evet / 7,97 sn / 2 | **kısmen** / 0,35 sn / 1 ("oturum kapandı; giriş sayfası yerine ana sayfa açıldı") |
+| **P-Ceren-2** | | |
+| T1 Giriş | evet / 10,74 sn / 3 ("girişte session timed out bildirimi") | evet / 6,50 sn / 3 |
+| T2 SENG101'i bul | evet / 5,88 sn / 2 | evet / 7,19 sn / 2 |
+| T3 Ödev 1'i aç | evet / 1,01 sn / 1 | evet / 4,78 sn / 2 |
+| T4 Not defteri | evet / 30,69 sn / 4 | evet / 17,41 sn / 2 |
+| T5 Çıkış | evet / 5,95 sn / 2 | **kısmen** / 0,38 sn / 1 ("oturum kapandı; giriş sayfası yerine ana sayfa açıldı") |
+
+- **Bu ilk B grubu verisi** (önce yeni, sonra eski) — kritik bir eksikti, artık karşılanıyor (katılımcı sayısına bağlı).
+- **T5'te her iki oturumda da yeni sistemde "kısmen"**: çıkış yapılıyor ama protokolün beklediği gibi giriş sayfasına değil ana sayfaya yönlendiriliyor. Bu, **Kisi1'in notunda da aynen görülen bir desenle tutarlı** ("üst menüden çıkış yaptı, giriş sayfasına değil ana sayfaya yönlendirildi") — iki ayrı katılımcıda tekrarlanması bunun tesadüf değil, yeni sistemin çıkış sonrası yönlendirme davranışının gerçekten protokol ölçütüyle tam örtüşmediğini düşündürüyor.
+- **SUS:** Eski **65**, Yeni **67,5** — iki oturumda da birebir aynı puanlar verilmiş. Aynı kişinin art arda iki koşusuysa (ilk cevaplarını hatırlayıp tekrarlamış olabilir) makul; iki farklı kişiyse istatistiksel olarak çok sıra dışı olurdu — **netleşmesi gerekiyor** (bkz. Sonraki adım).
+- Eski SUS (65) eşiğin (68) hafifçe altında, yeni SUS (67,5) de eşiğin hafifçe altında — bu ikisi diğer üç katılımcıdan farklı olarak yeni sistemi de eşiğin altında puanlıyor; genel ortalamayı aşağı çekecek.
+
 ## Kanıt
 
 [sonuc-sablonu.csv](sonuc-sablonu.csv) · [sus-sonuc-sablonu.csv](sus-sonuc-sablonu.csv)
 
 ## Sonraki adım
 
-**En kritik eksik: B grubu.** Üç katılımcının üçü de A grubu (önce eski sonra yeni) oldu; en az bir, tercihen iki katılımcının B grubunda (önce yeni sonra eski) olması protokol gereği. En az 2 katılımcı daha gerekiyor (biri kesinlikle B grubunda olacak şekilde). Ayrıca:
+**Netleştirilmesi gereken en önemli nokta: P-Ceren-1 ve P-Ceren-2 aynı kişi mi, iki farklı kişi mi?** SUS puanlarının iki oturumda da harfiyen aynı olması bunu sormayı gerektiriyor — cevaba göre toplam katılımcı sayısı 4 (aynı kişiyse, tek katılımcı sayılır) ya da 5 (iki farklı kişiyse) olur. Ayrıca:
 - Kisi1'in SUS anketi hâlâ bekleniyor.
 - P-Seray-1'in T4 tamamlama durumu (iki sistemde de) netleştirilmeli.
+- Yeni sistemin T5'te giriş yerine ana sayfaya yönlendirmesi — bu bilinçli bir tasarım mı, yoksa düzeltilmesi gereken bir fark mı, ekip karar vermeli (WBS-6/izlenebilirlik'e not düşülebilir).
 
-Tüm katılımcılar toplanınca:
+Katılımcı sayısı ve belirsizlikler netleşince:
 - Tamamlama oranı (katılımcı × görev bazında) hesaplanacak.
 - Görev başına ortalama/medyan süre ve tıklama, eski/yeni ayrı hesaplanacak.
 - Katılımcılar arası ortalama SUS (eski, yeni ayrı) hesaplanacak ve ≥68 eşiğiyle karşılaştırılacak.

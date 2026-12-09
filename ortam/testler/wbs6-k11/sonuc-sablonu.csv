@@ -29,3 +29,23 @@ P-Seray-1,A,yeni,T2,evet,3.16,2,
 P-Seray-1,A,yeni,T3,evet,2.36,2,
 P-Seray-1,A,yeni,T4,belirsiz,4.39,2,"tamamlandı mı belirsiz (Seray'a sorulacak)"
 P-Seray-1,A,yeni,T5,evet,2.01,1,
+P-Ceren-1,B,yeni,T1,evet,10.941,3,
+P-Ceren-1,B,yeni,T2,evet,13.277,2,
+P-Ceren-1,B,yeni,T3,evet,9.325,2,
+P-Ceren-1,B,yeni,T4,evet,9.366,2,"öğrenci adları yerine kimlikler gösteriliyor"
+P-Ceren-1,B,yeni,T5,kısmen,0.350,1,"oturum kapandı; giriş sayfası yerine ana sayfa açıldı"
+P-Ceren-1,B,eski,T1,evet,11.347,3,"Expand to explore tanıtımı açıldı"
+P-Ceren-1,B,eski,T2,evet,5.926,2,"Got it ile tanıtım kapatıldı"
+P-Ceren-1,B,eski,T3,evet,0.597,1,
+P-Ceren-1,B,eski,T4,evet,18.369,3,"Find students easily turu kapatıldı"
+P-Ceren-1,B,eski,T5,evet,7.972,2,
+P-Ceren-2,B,yeni,T1,evet,6.496,3,
+P-Ceren-2,B,yeni,T2,evet,7.193,2,
+P-Ceren-2,B,yeni,T3,evet,4.779,2,
+P-Ceren-2,B,yeni,T4,evet,17.410,2,"öğrenci adları yerine kimlikler gösteriliyor"
+P-Ceren-2,B,yeni,T5,kısmen,0.381,1,"oturum kapandı; giriş sayfası yerine ana sayfa açıldı"
+P-Ceren-2,B,eski,T1,evet,10.737,3,"girişte session timed out bildirimi vardı"
+P-Ceren-2,B,eski,T2,evet,5.880,2,"Got it ile tanıtım kapatıldı"
+P-Ceren-2,B,eski,T3,evet,1.013,1,
+P-Ceren-2,B,eski,T4,evet,30.690,4,"Activate edit mode ve Find students easily turları kapatıldı"
+P-Ceren-2,B,eski,T5,evet,5.954,2,

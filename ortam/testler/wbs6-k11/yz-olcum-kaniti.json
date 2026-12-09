@@ -1,0 +1,404 @@
+{
+  "engine": "Playwright 1.56.1 / Chromium",
+  "timeoutSeconds": 120,
+  "order": [
+    "yeni",
+    "eski"
+  ],
+  "measurements": [
+    {
+      "participant": "AI01",
+      "group": "B",
+      "system": "yeni",
+      "evaluation": "YZ",
+      "tasks": [
+        {
+          "id": "AI01",
+          "system": "yeni",
+          "task": "T1",
+          "clicks": 3,
+          "actions": [
+            "Kullanıcı adı alanı",
+            "Parola alanı",
+            "Giriş düğmesi"
+          ],
+          "note": "",
+          "startedUtc": "2026-12-09T09:16:10.468Z",
+          "success": true,
+          "seconds": 0.83,
+          "path": "/"
+        },
+        {
+          "id": "AI01",
+          "system": "yeni",
+          "task": "T2",
+          "clicks": 2,
+          "actions": [
+            "Dersler",
+            "Programlamaya Giriş"
+          ],
+          "note": "",
+          "startedUtc": "2026-12-09T09:16:11.299Z",
+          "success": true,
+          "seconds": 1.185,
+          "path": "/courses/2"
+        },
+        {
+          "id": "AI01",
+          "system": "yeni",
+          "task": "T3",
+          "clicks": 2,
+          "actions": [
+            "Ödevler",
+            "Ödev 1"
+          ],
+          "note": "",
+          "startedUtc": "2026-12-09T09:16:12.484Z",
+          "success": true,
+          "seconds": 0.399,
+          "path": "/assignments/1"
+        },
+        {
+          "id": "AI01",
+          "system": "yeni",
+          "task": "T4",
+          "clicks": 2,
+          "actions": [
+            "Tarayıcı geçmişinde geri (Playwright, tıklama yok)",
+            "Derse dön",
+            "Not defteri"
+          ],
+          "note": "",
+          "startedUtc": "2026-12-09T09:16:12.883Z",
+          "success": true,
+          "seconds": 0.66,
+          "path": "/courses/2/gradebook"
+        },
+        {
+          "id": "AI01",
+          "system": "yeni",
+          "task": "T5",
+          "clicks": 2,
+          "actions": [
+            "Çıkış yap",
+            "Giriş yap bağlantısı"
+          ],
+          "note": "Çıkış anonim ana sayfaya döndü; giriş ekranı için ek bağlantı kullanıldı.",
+          "startedUtc": "2026-12-09T09:16:13.544Z",
+          "success": true,
+          "seconds": 0.527,
+          "path": "/login"
+        }
+      ],
+      "sus": {
+        "answers": [
+          4,
+          2,
+          4,
+          1,
+          4,
+          2,
+          4,
+          2,
+          4,
+          2
+        ],
+        "score": 77.5
+      }
+    },
+    {
+      "participant": "AI01",
+      "group": "B",
+      "system": "eski",
+      "evaluation": "YZ",
+      "tasks": [
+        {
+          "id": "AI01",
+          "system": "eski",
+          "task": "T1",
+          "clicks": 3,
+          "actions": [
+            "Kullanıcı adı alanı",
+            "Parola alanı",
+            "Giriş düğmesi"
+          ],
+          "note": "",
+          "startedUtc": "2026-12-09T10:01:09.411Z",
+          "success": true,
+          "seconds": 2.646,
+          "path": "/my/"
+        },
+        {
+          "id": "AI01",
+          "system": "eski",
+          "task": "T2",
+          "clicks": 1,
+          "actions": [
+            "Programlamaya Giriş"
+          ],
+          "note": "",
+          "startedUtc": "2026-12-09T10:01:12.059Z",
+          "success": true,
+          "seconds": 3.271,
+          "path": "/course/view.php"
+        },
+        {
+          "id": "AI01",
+          "system": "eski",
+          "task": "T3",
+          "clicks": 1,
+          "actions": [
+            "Ödev 1"
+          ],
+          "note": "",
+          "startedUtc": "2026-12-09T10:01:15.330Z",
+          "success": true,
+          "seconds": 1,
+          "path": "/mod/assign/view.php"
+        },
+        {
+          "id": "AI01",
+          "system": "eski",
+          "task": "T4",
+          "clicks": 2,
+          "actions": [
+            "Ders bağlantısı",
+            "Notlar"
+          ],
+          "note": "Not defterine ulaşmak için ödevden ders sayfasına dönüldü.",
+          "startedUtc": "2026-12-09T10:01:16.331Z",
+          "success": true,
+          "seconds": 2.196,
+          "path": "/grade/report/grader/index.php"
+        },
+        {
+          "id": "AI01",
+          "system": "eski",
+          "task": "T5",
+          "clicks": 2,
+          "actions": [
+            "Kullanıcı menüsü",
+            "Çıkış yap"
+          ],
+          "note": "",
+          "startedUtc": "2026-12-09T10:01:18.527Z",
+          "success": true,
+          "seconds": 0.756,
+          "path": "/login/index.php"
+        }
+      ],
+      "sus": {
+        "answers": [
+          3,
+          3,
+          4,
+          2,
+          3,
+          3,
+          3,
+          2,
+          4,
+          2
+        ],
+        "score": 62.5
+      }
+    },
+    {
+      "participant": "AI02",
+      "group": "B",
+      "system": "yeni",
+      "evaluation": "YZ",
+      "tasks": [
+        {
+          "id": "AI02",
+          "system": "yeni",
+          "task": "T1",
+          "clicks": 3,
+          "actions": [
+            "Kullanıcı adı alanı",
+            "Parola alanı",
+            "Giriş düğmesi"
+          ],
+          "note": "",
+          "startedUtc": "2026-12-09T09:20:43.363Z",
+          "success": true,
+          "seconds": 1.327,
+          "path": "/"
+        },
+        {
+          "id": "AI02",
+          "system": "yeni",
+          "task": "T2",
+          "clicks": 2,
+          "actions": [
+            "Dersler",
+            "Programlamaya Giriş"
+          ],
+          "note": "",
+          "startedUtc": "2026-12-09T09:20:44.692Z",
+          "success": true,
+          "seconds": 6.057,
+          "path": "/courses/2"
+        },
+        {
+          "id": "AI02",
+          "system": "yeni",
+          "task": "T3",
+          "clicks": 2,
+          "actions": [
+            "Ödevler",
+            "Ödev 1"
+          ],
+          "note": "",
+          "startedUtc": "2026-12-09T09:20:50.749Z",
+          "success": true,
+          "seconds": 1.249,
+          "path": "/assignments/1"
+        },
+        {
+          "id": "AI02",
+          "system": "yeni",
+          "task": "T4",
+          "clicks": 2,
+          "actions": [
+            "Tarayıcı geçmişinde geri (Playwright, tıklama yok)",
+            "Derse dön",
+            "Not defteri"
+          ],
+          "note": "",
+          "startedUtc": "2026-12-09T09:20:51.999Z",
+          "success": true,
+          "seconds": 1.424,
+          "path": "/courses/2/gradebook"
+        },
+        {
+          "id": "AI02",
+          "system": "yeni",
+          "task": "T5",
+          "clicks": 2,
+          "actions": [
+            "Çıkış yap",
+            "Giriş yap bağlantısı"
+          ],
+          "note": "Çıkış anonim ana sayfaya döndü; giriş ekranı için ek bağlantı kullanıldı.",
+          "startedUtc": "2026-12-09T09:20:53.423Z",
+          "success": true,
+          "seconds": 2.966,
+          "path": "/login"
+        }
+      ],
+      "sus": {
+        "answers": [
+          4,
+          2,
+          4,
+          1,
+          4,
+          2,
+          4,
+          2,
+          4,
+          1
+        ],
+        "score": 80
+      }
+    },
+    {
+      "participant": "AI02",
+      "group": "B",
+      "system": "eski",
+      "evaluation": "YZ",
+      "tasks": [
+        {
+          "id": "AI02",
+          "system": "eski",
+          "task": "T1",
+          "clicks": 3,
+          "actions": [
+            "Kullanıcı adı alanı",
+            "Parola alanı",
+            "Giriş düğmesi"
+          ],
+          "note": "",
+          "startedUtc": "2026-12-09T10:04:58.537Z",
+          "success": true,
+          "seconds": 4.084,
+          "path": "/my/"
+        },
+        {
+          "id": "AI02",
+          "system": "eski",
+          "task": "T2",
+          "clicks": 1,
+          "actions": [
+            "Programlamaya Giriş"
+          ],
+          "note": "",
+          "startedUtc": "2026-12-09T10:05:02.623Z",
+          "success": true,
+          "seconds": 4.771,
+          "path": "/course/view.php"
+        },
+        {
+          "id": "AI02",
+          "system": "eski",
+          "task": "T3",
+          "clicks": 1,
+          "actions": [
+            "Ödev 1"
+          ],
+          "note": "",
+          "startedUtc": "2026-12-09T10:05:07.395Z",
+          "success": true,
+          "seconds": 1.281,
+          "path": "/mod/assign/view.php"
+        },
+        {
+          "id": "AI02",
+          "system": "eski",
+          "task": "T4",
+          "clicks": 2,
+          "actions": [
+            "Ders bağlantısı",
+            "Notlar"
+          ],
+          "note": "Not defterine ulaşmak için ödevden ders sayfasına dönüldü.",
+          "startedUtc": "2026-12-09T10:05:08.676Z",
+          "success": true,
+          "seconds": 1.892,
+          "path": "/grade/report/grader/index.php"
+        },
+        {
+          "id": "AI02",
+          "system": "eski",
+          "task": "T5",
+          "clicks": 2,
+          "actions": [
+            "Kullanıcı menüsü",
+            "Çıkış yap"
+          ],
+          "note": "",
+          "startedUtc": "2026-12-09T10:05:10.569Z",
+          "success": true,
+          "seconds": 1.182,
+          "path": "/login/index.php"
+        }
+      ],
+      "sus": {
+        "answers": [
+          3,
+          3,
+          4,
+          2,
+          3,
+          2,
+          3,
+          2,
+          4,
+          2
+        ],
+        "score": 65
+      }
+    }
+  ]
+}

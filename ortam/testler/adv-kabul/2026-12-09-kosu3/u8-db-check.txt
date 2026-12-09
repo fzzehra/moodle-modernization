@@ -1,0 +1,54 @@
+# U-8 temizlik doğrulaması: 3. koşu sonrası (2026-12-09T12:02:53Z)
+# Koşu öncesi taban: max(crs_courses.Id)=15 (ASG artığı), receipts=20 (max CourseId=24), max(request.Id)=3
+# decided = DecidedAt dolu (2. koşu ile aynı tanım); AutoApproved talepte DecidedByUserId sistem kararı olduğu için boş
+ Id | name
+----+------
+(0 rows)
+
+ CourseId
+----------
+       25
+       26
+       27
+       28
+       29
+       30
+       31
+       32
+       33
+       34
+       35
+       36
+       37
+       38
+       39
+(15 rows)
+
+ rules_left
+------------
+          0
+(1 row)
+
+ capacities_left
+-----------------
+               0
+(1 row)
+
+ completions_left_for_test_courses
+-----------------------------------
+                                 0
+(1 row)
+
+ Id | CourseId | Status | course_deleted_marked | decided | decided_by_system
+----+----------+--------+-----------------------+---------+-------------------
+  1 |        8 |      4 | t                     | t       | t
+  2 |       12 |      4 | t                     | t       | t
+  3 |       19 |      4 | t                     | t       | t
+  4 |       31 |      4 | t                     | t       | t
+  5 |       35 |      4 | t                     | t       | t
+(5 rows)
+
+ e2e_users_left
+----------------
+              0
+(1 row)

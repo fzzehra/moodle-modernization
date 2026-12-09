@@ -1,0 +1,44 @@
+== adv-acceptance-Gizli-ön-ko-45fa9-ers-kimliği-ve-adı-görünmez
+  15.6s +  1.6s Wait for event "response"
+  17.2s +  3.6s Expect "toBeVisible"
+  21.3s +  1.5s GET "/api/v1/courses/11/prerequisites"
+  24.3s +  8.4s GET "/api/v1/courses/11/prerequisites"
+  30.7s + 17.3s After Hooks
+  48.1s + 19.2s Fixture "browser"
+  48.0s + 19.3s Worker Cleanup
+  32.8s  UNFINISHED DELETE "/api/v1/courses/11/prerequisites/4?version=1"
+== adv-acceptance-T-ADV-01-AD-f65d2-ci-uygunluk-ekranında-görür
+   0.7s + 13.5s Launch browser
+   0.4s + 13.7s Fixture "browser"
+   0.0s + 14.1s Before Hooks
+  14.6s +  1.6s Create page
+  16.4s + 26.6s Navigate to "/login"
+  16.3s + 27.2s Wait for event "websocket"
+  44.1s + 42.3s After Hooks
+  43.6s  UNFINISHED Wait for event "framesent"
+== adv-acceptance-T-ADV-02-AD-993f9-yıcıda-düğme-kapalı-API-422
+   3.2s + 19.6s Launch browser
+   0.7s + 22.0s Fixture "browser"
+   0.0s + 22.8s Before Hooks
+  24.0s +  3.5s Navigate to "/login"
+  23.9s +  3.9s Wait for event "websocket"
+  27.8s +  1.9s Wait for event "framesent"
+  30.6s +  4.2s Expect "toHaveURL"
+  42.4s +  3.3s POST "/api/v1/courses/5/prerequisites"
+  45.7s +  3.8s Wait for event "response"
+  52.8s +  3.7s After Hooks
+== adv-acceptance-T-ADV-03-AD-cfa92-rısına-rağmen-kayıt-yapılır
+   0.5s +  4.3s Launch browser
+   0.2s +  4.6s Fixture "browser"
+   0.0s +  4.8s Before Hooks
+   5.1s +  1.8s Create page
+   7.1s +  2.7s Navigate to "/login"
+   7.1s +  3.0s Wait for event "websocket"
+  11.8s +  2.4s Expect "toHaveURL"
+  15.1s +  2.8s Navigate to "/login"
+  15.1s +  3.4s Wait for event "websocket"
+  22.4s +  1.7s Expect "toHaveURL"
+  29.7s +  1.7s Wait for event "response"
+  32.1s +  3.4s Wait for event "response"
+  34.8s +  8.7s After Hooks
+  37.0s  UNFINISHED DELETE "/api/v1/courses/8/prerequisites/2?version=1"

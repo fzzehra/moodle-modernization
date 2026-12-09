@@ -1,0 +1,416 @@
+Unable to find image 'mcr.microsoft.com/dotnet/sdk:10.0' locally
+10.0: Pulling from dotnet/sdk
+d201034a54c9: Already exists
+399dbc812a13: Already exists
+2238e23a2ca9: Already exists
+72f2add8a826: Already exists
+ecde3b802e71: Already exists
+a453e84ede70: Already exists
+317db7eedcf9: Already exists
+229e7894310f: Already exists
+b39f0908d4bd: Already exists
+eeffe05404af: Already exists
+b8433e5ee466: Already exists
+Digest: sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50bcd
+Status: Downloaded newer image for mcr.microsoft.com/dotnet/sdk:10.0
+  Determining projects to restore...
+  Restored /tmp/work/src/Moodle.Domain/Moodle.Domain.csproj (in 237 ms).
+  Restored /tmp/work/src/Moodle.Application/Moodle.Application.csproj (in 7.58 sec).
+  Restored /tmp/work/tests/Moodle.E2eFixtures/Moodle.E2eFixtures.csproj (in 15.68 sec).
+  Restored /tmp/work/src/Moodle.Infrastructure/Moodle.Infrastructure.csproj (in 43.09 sec).
+  Moodle.Domain -> /results/fixture/Moodle.Domain.dll
+  Moodle.Application -> /results/fixture/Moodle.Application.dll
+  Moodle.Infrastructure -> /results/fixture/Moodle.Infrastructure.dll
+  Moodle.E2eFixtures -> /results/fixture/Moodle.E2eFixtures.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:02:10.09
+Unable to find image 'mcr.microsoft.com/playwright:v1.56.1-noble' locally
+v1.56.1-noble: Pulling from playwright
+cf57d2112d89: Pulling fs layer
+e1de47aaed0a: Pulling fs layer
+495d3111de8d: Pulling fs layer
+e1de47aaed0a: Waiting
+495d3111de8d: Waiting
+44acc34a5cf7: Pulling fs layer
+44acc34a5cf7: Waiting
+cf57d2112d89: Verifying Checksum
+cf57d2112d89: Download complete
+cf57d2112d89: Pull complete
+e1de47aaed0a: Verifying Checksum
+e1de47aaed0a: Download complete
+495d3111de8d: Verifying Checksum
+495d3111de8d: Download complete
+e1de47aaed0a: Pull complete
+495d3111de8d: Pull complete
+44acc34a5cf7: Download complete
+44acc34a5cf7: Pull complete
+Digest: sha256:f1e7e01021efd65dd1a2c56064be399f3e4de00fd021ac561325f2bfbb2b837a
+Status: Downloaded newer image for mcr.microsoft.com/playwright:v1.56.1-noble
+
+Running 31 tests using 1 worker
+
+  ✘   1 specs/adv-acceptance.spec.mjs:147:1 › T-ADV-01 (ADV-FR-01): öğretmen ön koşulu arayüzden tanımlar, öğrenci uygunluk ekranında görür (36.7s)
+  ✘   2 specs/adv-acceptance.spec.mjs:187:1 › T-ADV-02 (ADV-FR-02): zorunlu ön koşul sağlanmadan talep engellenir; tarayıcıda düğme kapalı, API 422 (31.5s)
+  ✘   3 specs/adv-acceptance.spec.mjs:215:1 › T-ADV-03 (ADV-FR-03): yumuşak ön koşul uyarısına rağmen kayıt yapılır (32.4s)
+  ✓   4 specs/adv-acceptance.spec.mjs:255:1 › T-ADV-06 (ADV-FR-06): kontenjan doluyken talep engellenir; tarayıcıda düğme kapalı, API 409 (25.3s)
+  ✘   5 specs/adv-acceptance.spec.mjs:280:1 › Gizli ön koşul maskelemesi: tarayıcıda ve ağ yanıtlarında gizli ders kimliği ve adı görünmez (33.8s)
+  ✓   6 specs/asg-file.spec.mjs:62:1 › Gerçek AUTH girişi ve gerçek ders bağlamında ASG listesi (9.0s)
+  ✓   7 specs/asg-file.spec.mjs:68:1 › Gerçek bölüm aidiyeti ve yetkisiz oluşturma reddedilir (20.9s)
+  ✓   8 specs/asg-file.spec.mjs:84:1 › Gerçek FILE ve ClamAV: temiz dosya, benzersiz ad, geçersiz tür ve EICAR (23.4s)
+  ✘   9 specs/asg-file.spec.mjs:95:1 › Başka öğrencinin taslağına erişim reddedilir (20.9s)
+  ✘  10 specs/asg-file.spec.mjs:101:36 › Tam senaryo A: AUTH/CRS/ASG/FILE/GRD (39.0s)
+  ✘  11 specs/asg-file.spec.mjs:101:36 › Tam senaryo B: AUTH/CRS/ASG/FILE/GRD (42.7s)
+  ✘  12 specs/asg-file.spec.mjs:138:1 › Ortak FILE yöneticisi: öğretmen yükler, kaydeder, öğrenci indirir, öğretmen siler (20.0s)
+  ✘  13 specs/asg-file.spec.mjs:175:1 › FILE çöp kutusu: öğretmen sildiği dosyayı geri alır, öğrenci geri alamaz (47.5s)
+  ✓  14 specs/asg-file.spec.mjs:216:1 › Gerçek öğrenci dosya yönetici ayarlarını okuyamaz veya değiştiremez (10.6s)
+  ✓  15 specs/asg-file.spec.mjs:225:1 › İzole gerçek SiteAdmin dosya ayarlarını kaydeder ve temizliği çalıştırır (7.8s)
+  -  16 specs/asg-layout.spec.mjs:53:3 › after list 375
+  -  17 specs/asg-layout.spec.mjs:53:3 › after create 375
+  -  18 specs/asg-layout.spec.mjs:53:3 › after assignment 375
+  -  19 specs/asg-layout.spec.mjs:53:3 › after submissions 375
+  -  20 specs/asg-layout.spec.mjs:53:3 › after detail 375
+  -  21 specs/asg-layout.spec.mjs:53:3 › after student-list 375
+  -  22 specs/asg-layout.spec.mjs:53:3 › after student-assignment 375
+  -  23 specs/asg-layout.spec.mjs:53:3 › after submit 375
+  -  24 specs/asg-layout.spec.mjs:53:3 › after list 1280
+  -  25 specs/asg-layout.spec.mjs:53:3 › after create 1280
+  -  26 specs/asg-layout.spec.mjs:53:3 › after assignment 1280
+  -  27 specs/asg-layout.spec.mjs:53:3 › after submissions 1280
+  -  28 specs/asg-layout.spec.mjs:53:3 › after detail 1280
+  -  29 specs/asg-layout.spec.mjs:53:3 › after student-list 1280
+  -  30 specs/asg-layout.spec.mjs:53:3 › after student-assignment 1280
+  -  31 specs/asg-layout.spec.mjs:53:3 › after submit 1280
+
+
+  1) specs/adv-acceptance.spec.mjs:147:1 › T-ADV-01 (ADV-FR-01): öğretmen ön koşulu arayüzden tanımlar, öğrenci uygunluk ekranında görür
+
+    Test timeout of 30000ms exceeded.
+
+    Fixture "trace recording" timeout of 30000ms exceeded during teardown.
+
+    Error: browserContext.close: Target page, context or browser has been closed
+
+      110 |       if (category) await admin.page.request.delete(`/api/v1/categories/${category.id}`, { headers: admin.headers });
+      111 |     }
+    > 112 |     for (const c of contexts) await c.close();
+          |                               ^
+      113 |     throw error;
+      114 |   }
+      115 | }
+        at advData (/work/tests/e2e/specs/adv-acceptance.spec.mjs:112:31)
+        at /work/tests/e2e/specs/adv-acceptance.spec.mjs:148:16
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../coverage/playwright/artifacts/adv-acceptance-T-ADV-01-AD-f65d2-ci-uygunluk-ekranında-görür/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../coverage/playwright/artifacts/adv-acceptance-T-ADV-01-AD-f65d2-ci-uygunluk-ekranında-görür/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) specs/adv-acceptance.spec.mjs:187:1 › T-ADV-02 (ADV-FR-02): zorunlu ön koşul sağlanmadan talep engellenir; tarayıcıda düğme kapalı, API 422
+
+    Test timeout of 30000ms exceeded.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../coverage/playwright/artifacts/adv-acceptance-T-ADV-02-AD-993f9-yıcıda-düğme-kapalı-API-422/test-failed-3.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../coverage/playwright/artifacts/adv-acceptance-T-ADV-02-AD-993f9-yıcıda-düğme-kapalı-API-422/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../coverage/playwright/artifacts/adv-acceptance-T-ADV-02-AD-993f9-yıcıda-düğme-kapalı-API-422/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../coverage/playwright/artifacts/adv-acceptance-T-ADV-02-AD-993f9-yıcıda-düğme-kapalı-API-422/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../coverage/playwright/artifacts/adv-acceptance-T-ADV-02-AD-993f9-yıcıda-düğme-kapalı-API-422/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) specs/adv-acceptance.spec.mjs:215:1 › T-ADV-03 (ADV-FR-03): yumuşak ön koşul uyarısına rağmen kayıt yapılır
+
+    Test timeout of 30000ms exceeded.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../coverage/playwright/artifacts/adv-acceptance-T-ADV-03-AD-cfa92-rısına-rağmen-kayıt-yapılır/test-failed-3.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../coverage/playwright/artifacts/adv-acceptance-T-ADV-03-AD-cfa92-rısına-rağmen-kayıt-yapılır/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../coverage/playwright/artifacts/adv-acceptance-T-ADV-03-AD-cfa92-rısına-rağmen-kayıt-yapılır/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../coverage/playwright/artifacts/adv-acceptance-T-ADV-03-AD-cfa92-rısına-rağmen-kayıt-yapılır/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../coverage/playwright/artifacts/adv-acceptance-T-ADV-03-AD-cfa92-rısına-rağmen-kayıt-yapılır/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) specs/adv-acceptance.spec.mjs:280:1 › Gizli ön koşul maskelemesi: tarayıcıda ve ağ yanıtlarında gizli ders kimliği ve adı görünmez
+
+    Test timeout of 30000ms exceeded.
+
+    Error: apiRequestContext.delete: Test ended.
+
+      100 |           }
+      101 |           for (const id of [...courses].reverse()) expect((await api.delete(`/api/v1/courses/${id}`, { headers: admin.headers })).status()).toBe(204);
+    > 102 |           expect((await api.delete(`/api/v1/categories/${category.id}`, { headers: admin.headers })).status()).toBe(204);
+          |                                   ^
+      103 |           if (afterDelete) await afterDelete();
+      104 |         } finally { for (const c of contexts) await c.close(); }
+      105 |       }
+        at Object.cleanup (/work/tests/e2e/specs/adv-acceptance.spec.mjs:102:35)
+        at /work/tests/e2e/specs/adv-acceptance.spec.mjs:341:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../coverage/playwright/artifacts/adv-acceptance-Gizli-ön-ko-45fa9-ers-kimliği-ve-adı-görünmez/test-failed-3.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../coverage/playwright/artifacts/adv-acceptance-Gizli-ön-ko-45fa9-ers-kimliği-ve-adı-görünmez/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../coverage/playwright/artifacts/adv-acceptance-Gizli-ön-ko-45fa9-ers-kimliği-ve-adı-görünmez/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../coverage/playwright/artifacts/adv-acceptance-Gizli-ön-ko-45fa9-ers-kimliği-ve-adı-görünmez/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../coverage/playwright/artifacts/adv-acceptance-Gizli-ön-ko-45fa9-ers-kimliği-ve-adı-görünmez/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../coverage/playwright/artifacts/adv-acceptance-Gizli-ön-ko-45fa9-ers-kimliği-ve-adı-görünmez/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) specs/asg-file.spec.mjs:95:1 › Başka öğrencinin taslağına erişim reddedilir ───────────────────
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/$/
+    Received string:  "http://modern:8080/login"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        6 × unexpected value "http://modern:8080/login"
+
+
+       9 |   await page.getByLabel('Parola',{exact:true}).fill(password); // shared synthetic or isolated random fixture
+      10 |   await page.getByRole('button',{name:'Giriş yap',exact:true}).click();
+    > 11 |   await expect(page).toHaveURL(/\/$/);
+         |                      ^
+      12 |   const response=await page.request.get('/api/v1/antiforgery');
+      13 |   expect(response.ok()).toBeTruthy();
+      14 |   return {'X-CSRF-TOKEN':(await response.json()).token};
+        at login (/work/tests/e2e/specs/asg-file.spec.mjs:11:22)
+        at /work/tests/e2e/specs/asg-file.spec.mjs:96:17
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../coverage/playwright/artifacts/asg-file-Başka-öğrencinin-taslağına-erişim-reddedilir/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../coverage/playwright/artifacts/asg-file-Başka-öğrencinin-taslağına-erişim-reddedilir/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../coverage/playwright/artifacts/asg-file-Başka-öğrencinin-taslağına-erişim-reddedilir/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../coverage/playwright/artifacts/asg-file-Başka-öğrencinin-taslağına-erişim-reddedilir/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) specs/asg-file.spec.mjs:101:36 › Tam senaryo A: AUTH/CRS/ASG/FILE/GRD ─────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: browserContext.close: Target page, context or browser has been closed
+
+      133 |     expect(grade.ok()).toBeTruthy();
+      134 |     const report=await learner.request.get('/api/v1/courses/'+courseId+'/my-grades');expect(report.ok()).toBeTruthy();expect(await report.text()).toContain('85');
+    > 135 |   } finally {await context.close();await data.cleanup(assignment?.id);}
+          |              ^
+      136 | });
+      137 |
+      138 | test('Ortak FILE yöneticisi: öğretmen yükler, kaydeder, öğrenci indirir, öğretmen siler', async({page,browser})=>{
+        at /work/tests/e2e/specs/asg-file.spec.mjs:135:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../coverage/playwright/artifacts/asg-file-Tam-senaryo-A-AUTH-CRS-ASG-FILE-GRD/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../coverage/playwright/artifacts/asg-file-Tam-senaryo-A-AUTH-CRS-ASG-FILE-GRD/test-failed-3.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../coverage/playwright/artifacts/asg-file-Tam-senaryo-A-AUTH-CRS-ASG-FILE-GRD/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../coverage/playwright/artifacts/asg-file-Tam-senaryo-A-AUTH-CRS-ASG-FILE-GRD/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../coverage/playwright/artifacts/asg-file-Tam-senaryo-A-AUTH-CRS-ASG-FILE-GRD/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../coverage/playwright/artifacts/asg-file-Tam-senaryo-A-AUTH-CRS-ASG-FILE-GRD/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) specs/asg-file.spec.mjs:101:36 › Tam senaryo B: AUTH/CRS/ASG/FILE/GRD ─────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: apiRequestContext.delete: Request context disposed.
+    Call log:
+      - → DELETE http://modern:8080/api/v1/categories/10
+        - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.7390.37 Safari/537.36
+        - accept: */*
+        - accept-encoding: gzip,deflate,br
+        - X-CSRF-TOKEN: <gizlendi>
+        - cookie: .AspNetCore.Antiforgery.PSkRqIMHn5Y=<gizlendi>; .AspNetCore.Identity.Application=<gizlendi>
+
+
+      51 |           for(const id of courses) expect((await admin.request.delete('/api/v1/courses/'+id,{headers:adminHeaders})).status()).toBe(204);
+      52 |           if(assignmentId) await expect.poll(async()=>(await admin.request.get('/api/v1/assignments/'+assignmentId)).status(),{timeout:30000}).toBe(404);
+    > 53 |           expect((await admin.request.delete('/api/v1/categories/'+category.id,{headers:adminHeaders})).status()).toBe(204);
+         |                                             ^
+      54 |         } finally {await adminContext.close();}
+      55 |       }};
+      56 |   } catch(error) {
+        at Object.cleanup (/work/tests/e2e/specs/asg-file.spec.mjs:53:45)
+        at /work/tests/e2e/specs/asg-file.spec.mjs:135:36
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../coverage/playwright/artifacts/asg-file-Tam-senaryo-B-AUTH-CRS-ASG-FILE-GRD/test-failed-3.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../coverage/playwright/artifacts/asg-file-Tam-senaryo-B-AUTH-CRS-ASG-FILE-GRD/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../coverage/playwright/artifacts/asg-file-Tam-senaryo-B-AUTH-CRS-ASG-FILE-GRD/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../coverage/playwright/artifacts/asg-file-Tam-senaryo-B-AUTH-CRS-ASG-FILE-GRD/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../coverage/playwright/artifacts/asg-file-Tam-senaryo-B-AUTH-CRS-ASG-FILE-GRD/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../coverage/playwright/artifacts/asg-file-Tam-senaryo-B-AUTH-CRS-ASG-FILE-GRD/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) specs/asg-file.spec.mjs:138:1 › Ortak FILE yöneticisi: öğretmen yükler, kaydeder, öğrenci indirir, öğretmen siler
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('file-manager').getByTestId('draft')
+    Expected substring: "shared-936c8258-b6a2-4c24-9560-39413075923d.txt"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('file-manager').getByTestId('draft')
+
+
+      146 |   await manager.locator('input[type=file]').setInputFiles({name,mimeType:'application/octet-stream',buffer:bytes});
+      147 |   await manager.getByTestId('upload').click();
+    > 148 |   await expect(manager.getByTestId('draft')).toContainText(name);
+          |                                              ^
+      149 |   await expect(manager.getByTestId('upload-unavailable')).toHaveCount(0);
+      150 |   await manager.getByTestId('commit').click();
+      151 |   const row=manager.locator('tr').filter({hasText:name});
+        at /work/tests/e2e/specs/asg-file.spec.mjs:148:46
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../coverage/playwright/artifacts/asg-file-Ortak-FILE-yöneti-43bc1-enci-indirir-öğretmen-siler/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../coverage/playwright/artifacts/asg-file-Ortak-FILE-yöneti-43bc1-enci-indirir-öğretmen-siler/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../coverage/playwright/artifacts/asg-file-Ortak-FILE-yöneti-43bc1-enci-indirir-öğretmen-siler/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../coverage/playwright/artifacts/asg-file-Ortak-FILE-yöneti-43bc1-enci-indirir-öğretmen-siler/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) specs/asg-file.spec.mjs:175:1 › FILE çöp kutusu: öğretmen sildiği dosyayı geri alır, öğrenci geri alamaz
+
+    Test timeout of 30000ms exceeded.
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('file-manager').locator('tr').filter({ hasText: 'trash-95efbfeb-7dcc-47c6-a23d-5a4b23b5f7e7.txt' })
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" with timeout 5000ms
+      - waiting for getByTestId('file-manager').locator('tr').filter({ hasText: 'trash-95efbfeb-7dcc-47c6-a23d-5a4b23b5f7e7.txt' })
+        6 × locator resolved to 1 element
+          - unexpected value "1"
+
+
+      189 |   await row.getByTestId('delete').click();
+      190 |   await page.getByRole('button',{name:'Evet, sil',exact:true}).click();
+    > 191 |   await expect(row).toHaveCount(0);
+          |                     ^
+      192 |
+      193 |   const context=await browser.newContext({baseURL:process.env.E2E_BASE_URL||'http://localhost:8080'});
+      194 |   try {
+        at /work/tests/e2e/specs/asg-file.spec.mjs:191:21
+
+    Error Context: ../../coverage/playwright/artifacts/asg-file-FILE-çöp-kutusu-ö-170a9-ri-alır-öğrenci-geri-alamaz/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../coverage/playwright/artifacts/asg-file-FILE-çöp-kutusu-ö-170a9-ri-alır-öğrenci-geri-alamaz/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../coverage/playwright/artifacts/asg-file-FILE-çöp-kutusu-ö-170a9-ri-alır-öğrenci-geri-alamaz/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9 failed
+    specs/adv-acceptance.spec.mjs:147:1 › T-ADV-01 (ADV-FR-01): öğretmen ön koşulu arayüzden tanımlar, öğrenci uygunluk ekranında görür
+    specs/adv-acceptance.spec.mjs:187:1 › T-ADV-02 (ADV-FR-02): zorunlu ön koşul sağlanmadan talep engellenir; tarayıcıda düğme kapalı, API 422
+    specs/adv-acceptance.spec.mjs:215:1 › T-ADV-03 (ADV-FR-03): yumuşak ön koşul uyarısına rağmen kayıt yapılır
+    specs/adv-acceptance.spec.mjs:280:1 › Gizli ön koşul maskelemesi: tarayıcıda ve ağ yanıtlarında gizli ders kimliği ve adı görünmez
+    specs/asg-file.spec.mjs:95:1 › Başka öğrencinin taslağına erişim reddedilir ────────────────────
+    specs/asg-file.spec.mjs:101:36 › Tam senaryo A: AUTH/CRS/ASG/FILE/GRD ──────────────────────────
+    specs/asg-file.spec.mjs:101:36 › Tam senaryo B: AUTH/CRS/ASG/FILE/GRD ──────────────────────────
+    specs/asg-file.spec.mjs:138:1 › Ortak FILE yöneticisi: öğretmen yükler, kaydeder, öğrenci indirir, öğretmen siler
+    specs/asg-file.spec.mjs:175:1 › FILE çöp kutusu: öğretmen sildiği dosyayı geri alır, öğrenci geri alamaz
+  16 skipped
+  6 passed (23.9m)
+
+To open last HTML report run:
+
+  npx playwright show-report ../../coverage/playwright/report
+
+npm notice
+npm notice New major version of npm available! 10.9.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

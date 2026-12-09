@@ -1,0 +1,45 @@
+# U-8 temizlik doğrulaması: 2. koşu sonrası (2026-12-09T11:19:59Z)
+# Koşu öncesi taban: max(crs_courses.Id)=15, receipts=12, max(request.Id)=2
+ Id | name
+----+------
+(0 rows)
+
+ CourseId
+----------
+       16
+       17
+       18
+       19
+       20
+       21
+       22
+       23
+       24
+(9 rows)
+
+ rules_left
+------------
+          0
+(1 row)
+
+ capacities_left
+-----------------
+               0
+(1 row)
+
+ completions_left_for_test_courses
+-----------------------------------
+                                 0
+(1 row)
+
+ Id | CourseId | Status | course_deleted_marked | decided
+----+----------+--------+-----------------------+---------
+  1 |        8 |      4 | t                     | t
+  2 |       12 |      4 | t                     | t
+  3 |       19 |      4 | t                     | t
+(3 rows)
+
+ e2e_users_left
+----------------
+              0
+(1 row)

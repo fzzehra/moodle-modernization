@@ -1,0 +1,62 @@
+  Determining projects to restore...
+  Restored /tmp/work/src/Moodle.Domain/Moodle.Domain.csproj (in 350 ms).
+  Restored /tmp/work/src/Moodle.Application/Moodle.Application.csproj (in 6.08 sec).
+  Restored /tmp/work/tests/Moodle.E2eFixtures/Moodle.E2eFixtures.csproj (in 18.13 sec).
+  Restored /tmp/work/src/Moodle.Infrastructure/Moodle.Infrastructure.csproj (in 57.06 sec).
+  Moodle.Domain -> /results/fixture/Moodle.Domain.dll
+  Moodle.Application -> /results/fixture/Moodle.Application.dll
+  Moodle.Infrastructure -> /results/fixture/Moodle.Infrastructure.dll
+  Moodle.E2eFixtures -> /results/fixture/Moodle.E2eFixtures.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:02:09.55
+
+Running 31 tests using 1 worker
+
+  ✓   1 specs/adv-acceptance.spec.mjs:152:1 › T-ADV-01 (ADV-FR-01): öğretmen ön koşulu arayüzden tanımlar, öğrenci uygunluk ekranında görür (19.7s)
+  ✓   2 specs/adv-acceptance.spec.mjs:192:1 › T-ADV-02 (ADV-FR-02): zorunlu ön koşul sağlanmadan talep engellenir; tarayıcıda düğme kapalı, API 422 (9.5s)
+  ✓   3 specs/adv-acceptance.spec.mjs:220:1 › T-ADV-03 (ADV-FR-03): yumuşak ön koşul uyarısına rağmen kayıt yapılır (8.4s)
+  ✓   4 specs/adv-acceptance.spec.mjs:260:1 › T-ADV-06 (ADV-FR-06): kontenjan doluyken talep engellenir; tarayıcıda düğme kapalı, API 409 (8.8s)
+  ✓   5 specs/adv-acceptance.spec.mjs:285:1 › Gizli ön koşul maskelemesi: tarayıcıda ve ağ yanıtlarında gizli ders kimliği ve adı görünmez (11.5s)
+  ✓   6 specs/asg-file.spec.mjs:62:1 › Gerçek AUTH girişi ve gerçek ders bağlamında ASG listesi (4.3s)
+  ✓   7 specs/asg-file.spec.mjs:68:1 › Gerçek bölüm aidiyeti ve yetkisiz oluşturma reddedilir (10.8s)
+  ✓   8 specs/asg-file.spec.mjs:84:1 › Gerçek FILE ve ClamAV: temiz dosya, benzersiz ad, geçersiz tür ve EICAR (5.5s)
+  ✓   9 specs/asg-file.spec.mjs:95:1 › Başka öğrencinin taslağına erişim reddedilir (3.6s)
+  ✓  10 specs/asg-file.spec.mjs:101:36 › Tam senaryo A: AUTH/CRS/ASG/FILE/GRD (16.3s)
+  ✓  11 specs/asg-file.spec.mjs:101:36 › Tam senaryo B: AUTH/CRS/ASG/FILE/GRD (18.0s)
+  ✓  12 specs/asg-file.spec.mjs:138:1 › Ortak FILE yöneticisi: öğretmen yükler, kaydeder, öğrenci indirir, öğretmen siler (10.8s)
+  ✓  13 specs/asg-file.spec.mjs:175:1 › FILE çöp kutusu: öğretmen sildiği dosyayı geri alır, öğrenci geri alamaz (11.7s)
+  ✓  14 specs/asg-file.spec.mjs:216:1 › Gerçek öğrenci dosya yönetici ayarlarını okuyamaz veya değiştiremez (2.5s)
+  ✓  15 specs/asg-file.spec.mjs:225:1 › İzole gerçek SiteAdmin dosya ayarlarını kaydeder ve temizliği çalıştırır (3.6s)
+  -  16 specs/asg-layout.spec.mjs:53:3 › after list 375
+  -  17 specs/asg-layout.spec.mjs:53:3 › after create 375
+  -  18 specs/asg-layout.spec.mjs:53:3 › after assignment 375
+  -  19 specs/asg-layout.spec.mjs:53:3 › after submissions 375
+  -  20 specs/asg-layout.spec.mjs:53:3 › after detail 375
+  -  21 specs/asg-layout.spec.mjs:53:3 › after student-list 375
+  -  22 specs/asg-layout.spec.mjs:53:3 › after student-assignment 375
+  -  23 specs/asg-layout.spec.mjs:53:3 › after submit 375
+  -  24 specs/asg-layout.spec.mjs:53:3 › after list 1280
+  -  25 specs/asg-layout.spec.mjs:53:3 › after create 1280
+  -  26 specs/asg-layout.spec.mjs:53:3 › after assignment 1280
+  -  27 specs/asg-layout.spec.mjs:53:3 › after submissions 1280
+  -  28 specs/asg-layout.spec.mjs:53:3 › after detail 1280
+  -  29 specs/asg-layout.spec.mjs:53:3 › after student-list 1280
+  -  30 specs/asg-layout.spec.mjs:53:3 › after student-assignment 1280
+  -  31 specs/asg-layout.spec.mjs:53:3 › after submit 1280
+
+  16 skipped
+  15 passed (3.4m)
+
+To open last HTML report run:
+
+  npx playwright show-report ../../coverage/playwright/report
+
+npm notice
+npm notice New major version of npm available! 10.9.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

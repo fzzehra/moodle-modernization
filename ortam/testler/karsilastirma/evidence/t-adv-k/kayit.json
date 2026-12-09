@@ -1,0 +1,2007 @@
+{
+ "ortam": {
+  "zaman_utc": "2026-12-09T19:29:39+00:00",
+  "moodle": {
+   "url": "http://localhost:8191",
+   "revizyon": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+   "debug": {
+    "m_config": "debug=0 debugdisplay=0",
+    "config_php": "$CFG->debug = (E_ALL); // DEBUG_DEVELOPER | $CFG->debugdisplay = 1; | $CFG->debug = 0; | $CFG->debugdisplay = 0;",
+    "geçerli": "config.php"
+   }
+  },
+  "yeni": {
+   "url": "http://localhost:8192",
+   "depo_head": "af2fd89afe08fd21bda474daa1e28d13cfb0e7ba",
+   "çalışma_ağacı": "kirli",
+   "imaj": "sha256:6b9800c6e0c510365a19237165d5b38f3d53f480debc2fefbfc7bce1c28bd55c",
+   "imaj_oluşturulma": "2026-12-09T12:20:49.522712709Z",
+   "imaj_kaynağı": "imaj bu koşuda HEAD'den derlendi (beyan)"
+  }
+ },
+ "senaryolar": [
+  {
+   "kimlik": "T-ADV-06",
+   "gereksinim": "ADV-FR-06, ADV-BR-03",
+   "sınıf": "K",
+   "başlangıç": "İzole Moodle kopyası ve yeni sistem; `TADV06` geçici dersinde kontenjan 1 (Moodle self-enrolment `customint3`, yeni sistem `maxActiveStudents`), derste başka öğrenci yok. `ogrenci7` kendi kaydını yapar (Moodle self-enrolment, yeni sistemde kayıt talebi), sonra `ogrenci6` dener; ders sonra silinir.",
+   "beklenen": "`ogrenci7` kaydolur; `ogrenci6`'nın kaydı reddedilir ve kayıt oluşmaz; `ogrenci7`'nin kaydı değişmez.",
+   "moodle": [
+    {
+     "senaryo": "T-ADV-06",
+     "sistem": "moodle",
+     "tür": "hazırlık",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TADV06 oluşturuldu",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "id": 30,
+      "kategori": "SENG",
+      "tam_ad": "T-ADV-06 Kontenjan Dersi",
+      "kısa_ad": "TADV06"
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:12:50+00:00"
+    },
+    {
+     "senaryo": "T-ADV-06",
+     "sistem": "moodle",
+     "tür": "hazırlık",
+     "kullanıcı": "yonetici1",
+     "işlem": "self-enrolment etkin, kontenjan (customint3) 1",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "id": 87,
+      "etkin": true,
+      "kontenjan": 1
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:13:03+00:00"
+    },
+    {
+     "senaryo": "T-ADV-06",
+     "sistem": "moodle",
+     "tür": "kabul",
+     "kullanıcı": "ogrenci7",
+     "işlem": "GET /enrol/index.php?action=enrol (kontenjan 1, boş)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/course/view.php?id=30",
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": [],
+     "sonra": [
+      {
+       "kayıt": 69,
+       "yöntem": "self",
+       "durum": "etkin",
+       "kaydeden": "ogrenci7",
+       "zaman_epoch": 1796843603
+      }
+     ],
+     "değişmedi": false,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:13:28+00:00"
+    },
+    {
+     "senaryo": "T-ADV-06",
+     "sistem": "moodle",
+     "tür": "ret",
+     "kullanıcı": "ogrenci6",
+     "işlem": "GET /enrol/index.php?action=enrol (kontenjan dolu)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/enrol/index.php?id=30&action=enrol&sesskey=***",
+     "mesaj": "T-ADV-06 Kontenjan Dersi; Self enrolment as 'Student'; Maximum number of users allowed to self-enrol was already reached.; T-ADV-06 Kontenjan Dersi; Self enrolment as 'Student'; Maximum number of users allowed to self-enrol was already reached.",
+     "hata_kodu": null,
+     "önce": {
+      "ogrenci6": [],
+      "ogrenci7": [
+       {
+        "kayıt": 69,
+        "yöntem": "self",
+        "durum": "etkin",
+        "kaydeden": "ogrenci7",
+        "zaman_epoch": 1796843603
+       }
+      ]
+     },
+     "sonra": {
+      "ogrenci6": [],
+      "ogrenci7": [
+       {
+        "kayıt": 69,
+        "yöntem": "self",
+        "durum": "etkin",
+        "kaydeden": "ogrenci7",
+        "zaman_epoch": 1796843603
+       }
+      ],
+      "düğme_vardı": false
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:13:52+00:00"
+    },
+    {
+     "senaryo": "T-ADV-06",
+     "sistem": "moodle",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TADV06 silindi",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "m_course": 0,
+      "m_enrol": 0,
+      "m_user_enrolments": 0,
+      "m_context": 0
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:14:08+00:00"
+    }
+   ],
+   "yeni": [
+    {
+     "senaryo": "T-ADV-06",
+     "sistem": "yeni",
+     "tür": "hazırlık",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TADV06 oluşturuldu",
+     "http": 201,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "id": 21,
+      "categoryId": 2,
+      "fullName": "T-ADV-06 Kontenjan Dersi",
+      "shortName": "TADV06",
+      "idNumber": null,
+      "visible": true,
+      "startDate": null,
+      "endDate": null
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:14:34+00:00"
+    },
+    {
+     "senaryo": "T-ADV-06",
+     "sistem": "yeni",
+     "tür": "hazırlık",
+     "kullanıcı": "yonetici1",
+     "işlem": "PUT advising-settings (maxActiveStudents 1)",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "courseId": 21,
+      "maxActiveStudents": 1,
+      "requiresAdvisorApproval": false,
+      "version": 1
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:14:45+00:00"
+    },
+    {
+     "senaryo": "T-ADV-06",
+     "sistem": "yeni",
+     "tür": "kabul",
+     "kullanıcı": "ogrenci7",
+     "işlem": "POST /api/v1/courses/21/enrollment-requests (kontenjan 1, boş)",
+     "http": 201,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": [],
+     "sonra": {
+      "kayıt": [
+       {
+        "kayıt": 60,
+        "rol": "Student",
+        "durum": "etkin",
+        "kaydeden": "ogrenci7",
+        "zaman_epoch": 1796843697
+       }
+      ],
+      "talep_durumu": 4,
+      "canSubmit": true
+     },
+     "değişmedi": false,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:14:58+00:00"
+    },
+    {
+     "senaryo": "T-ADV-06",
+     "sistem": "yeni",
+     "tür": "ret",
+     "kullanıcı": "ogrenci6",
+     "işlem": "POST /api/v1/courses/21/enrollment-requests (kontenjan dolu)",
+     "http": 409,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": "Dersin kontenjanı dolu.",
+     "hata_kodu": "adv_course_full",
+     "önce": {
+      "ogrenci6": [],
+      "ogrenci7": [
+       {
+        "kayıt": 60,
+        "rol": "Student",
+        "durum": "etkin",
+        "kaydeden": "ogrenci7",
+        "zaman_epoch": 1796843697
+       }
+      ]
+     },
+     "sonra": {
+      "ogrenci6": [],
+      "ogrenci6_talepleri": [],
+      "ogrenci7": [
+       {
+        "kayıt": 60,
+        "rol": "Student",
+        "durum": "etkin",
+        "kaydeden": "ogrenci7",
+        "zaman_epoch": 1796843697
+       }
+      ],
+      "canSubmit": false,
+      "kontenjan": {
+       "courseId": 21,
+       "maxActiveStudents": 1,
+       "activeStudents": 1,
+       "isFull": true,
+       "remaining": 0
+      }
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:15:13+00:00"
+    },
+    {
+     "senaryo": "T-ADV-06",
+     "sistem": "yeni",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TADV06 silindi",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "crs_courses": 0,
+      "crs_enrolments": 0,
+      "crs_sections": 0
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:15:22+00:00"
+    },
+    {
+     "senaryo": "T-ADV-06",
+     "sistem": "yeni",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "TADV06 sonrası ADV satırları (bilgi)",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "adv_course_capacities": 1,
+      "adv_enrolment_requests": 1
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:15:23+00:00"
+    }
+   ],
+   "notlar": [],
+   "durum": "Aynı",
+   "açıklama": "İki sistemde de ilk öğrenci kaydoldu, kontenjan dolunca ikincisi reddedildi, ilk kayıt değişmedi.",
+   "beklenen_durum": "Aynı"
+  },
+  {
+   "kimlik": "T-ADV-06-TF",
+   "gereksinim": "ADV-FR-06, ADV-BR-03 (tasarım farkı)",
+   "sınıf": "K",
+   "başlangıç": "İzole Moodle kopyası ve yeni sistem; `TADV06T` geçici dersinde kontenjan 1 ve `ogrenci8` yönetici tarafından elle öğrenci olarak kayıtlı. `ogrenci7` kendi kaydını yapar (Moodle self-enrolment, yeni sistemde kayıt talebi); ders sonra silinir.",
+   "beklenen": "Bilinçli farkın ölçümü: Moodle elle kaydı self kontenjanına saymaz (kayıt kabul edilir, T-ADV-E01 ek bulgusu); yeni sistem dersteki bütün öğrencileri sayar (talep reddedilir).",
+   "moodle": [
+    {
+     "senaryo": "T-ADV-06-TF",
+     "sistem": "moodle",
+     "tür": "hazırlık",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TADV06T oluşturuldu",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "id": 31,
+      "kategori": "SENG",
+      "tam_ad": "T-ADV-06 Tasarım Farkı Dersi",
+      "kısa_ad": "TADV06T"
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:15:45+00:00"
+    },
+    {
+     "senaryo": "T-ADV-06-TF",
+     "sistem": "moodle",
+     "tür": "hazırlık",
+     "kullanıcı": "yonetici1",
+     "işlem": "kontenjan 1; ogrenci8 elle öğrenci kaydı",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "ogrenci8": [
+       {
+        "kayıt": 70,
+        "yöntem": "manual",
+        "durum": "etkin",
+        "kaydeden": "yonetici1",
+        "zaman_epoch": 1796843760
+       }
+      ],
+      "self_örneği": {
+       "id": 90,
+       "etkin": true,
+       "kontenjan": 1
+      }
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:16:01+00:00"
+    },
+    {
+     "senaryo": "T-ADV-06-TF",
+     "sistem": "moodle",
+     "tür": "fark",
+     "kullanıcı": "ogrenci7",
+     "işlem": "kontenjan 1, bir elle kayıtlı öğrenci varken öğrencinin kendi kaydı",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": "/course/view.php?id=31",
+     "mesaj": "You are enrolled in the course. Dismiss this notification",
+     "hata_kodu": null,
+     "önce": [],
+     "sonra": {
+      "sonuç": "kabul (kayıt oluştu)",
+      "ogrenci7": [
+       {
+        "kayıt": 71,
+        "yöntem": "self",
+        "durum": "etkin",
+        "kaydeden": "ogrenci7",
+        "zaman_epoch": 1796843775
+       }
+      ],
+      "düğme_vardı": true
+     },
+     "değişmedi": false,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:16:18+00:00"
+    },
+    {
+     "senaryo": "T-ADV-06-TF",
+     "sistem": "moodle",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TADV06T silindi",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "m_course": 0,
+      "m_enrol": 0,
+      "m_user_enrolments": 0,
+      "m_context": 0
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:16:31+00:00"
+    }
+   ],
+   "yeni": [
+    {
+     "senaryo": "T-ADV-06-TF",
+     "sistem": "yeni",
+     "tür": "hazırlık",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TADV06T oluşturuldu",
+     "http": 201,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "id": 22,
+      "categoryId": 2,
+      "fullName": "T-ADV-06 Tasarım Farkı Dersi",
+      "shortName": "TADV06T",
+      "idNumber": null,
+      "visible": true,
+      "startDate": null,
+      "endDate": null
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:16:48+00:00"
+    },
+    {
+     "senaryo": "T-ADV-06-TF",
+     "sistem": "yeni",
+     "tür": "hazırlık",
+     "kullanıcı": "yonetici1",
+     "işlem": "kontenjan 1; ogrenci8 elle öğrenci kaydı",
+     "http": 201,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "ogrenci8": [
+       {
+        "kayıt": 61,
+        "rol": "Student",
+        "durum": "etkin",
+        "kaydeden": "yonetici1",
+        "zaman_epoch": 1796843815
+       }
+      ]
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:16:55+00:00"
+    },
+    {
+     "senaryo": "T-ADV-06-TF",
+     "sistem": "yeni",
+     "tür": "fark",
+     "kullanıcı": "ogrenci7",
+     "işlem": "kontenjan 1, bir elle kayıtlı öğrenci varken öğrencinin kendi kaydı",
+     "http": 409,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": "Dersin kontenjanı dolu.",
+     "hata_kodu": "adv_course_full",
+     "önce": [],
+     "sonra": {
+      "sonuç": "ret (kayıt oluşmadı)",
+      "ogrenci7": [],
+      "canSubmit": false,
+      "kontenjan": {
+       "courseId": 22,
+       "maxActiveStudents": 1,
+       "activeStudents": 1,
+       "isFull": true,
+       "remaining": 0
+      }
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:17:05+00:00"
+    },
+    {
+     "senaryo": "T-ADV-06-TF",
+     "sistem": "yeni",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TADV06T silindi",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "crs_courses": 0,
+      "crs_enrolments": 0,
+      "crs_sections": 0
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:17:13+00:00"
+    },
+    {
+     "senaryo": "T-ADV-06-TF",
+     "sistem": "yeni",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "TADV06T sonrası ADV satırları (bilgi)",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "adv_course_capacities": 1,
+      "adv_enrolment_requests": 0
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:17:44+00:00"
+    }
+   ],
+   "notlar": [],
+   "durum": "Fark",
+   "açıklama": "Bilinçli tasarım farkı: Moodle kabul (kayıt oluştu) (self kontenjanı yalnızca kendi örneğini sayar, elle kayıt sayılmaz), yeni sistem ret (kayıt oluşmadı) (kontenjan dersteki bütün Student kayıtlarını sayar, K2).",
+   "beklenen_durum": "Aynı"
+  },
+  {
+   "kimlik": "T-ADV-BR01",
+   "gereksinim": "ADV-BR-01",
+   "sınıf": "K",
+   "başlangıç": "İzole Moodle kopyası ve yeni sistem; `TADVB1` geçici dersi. `ogrenci7` kendi kaydını yapar (Moodle self-enrolment, yeni sistemde kayıt talebi); `yonetici1` `ogrenci6`'yı elle öğrenci olarak kaydeder; ders sonra silinir.",
+   "beklenen": "Her kayıtta kaydeden (Moodle `modifierid`, yeni `EnrolledBy`) işlemi yapan kullanıcıdır, kayıtlı kullanıcıdan ayrı tutulur; kayıt zamanı (Moodle `timecreated`, yeni `EnrolledAt`) işlem anındadır.",
+   "moodle": [
+    {
+     "senaryo": "T-ADV-BR01",
+     "sistem": "moodle",
+     "tür": "hazırlık",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TADVB1 oluşturuldu",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "id": 32,
+      "kategori": "SENG",
+      "tam_ad": "T-ADV-BR01 Kayıt İzi Dersi",
+      "kısa_ad": "TADVB1"
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:18:27+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR01",
+     "sistem": "moodle",
+     "tür": "kabul",
+     "kullanıcı": "ogrenci7",
+     "işlem": "kendi kaydı (self-enrolment): modifierid, timecreated",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "kayıt": [
+       {
+        "kayıt": 72,
+        "yöntem": "self",
+        "durum": "etkin",
+        "kaydeden": "ogrenci7",
+        "zaman_epoch": 1796843929
+       }
+      ],
+      "pencere_epoch": [
+       1796843916,
+       1796843931
+      ]
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:18:52+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR01",
+     "sistem": "moodle",
+     "tür": "kabul",
+     "kullanıcı": "yonetici1",
+     "işlem": "elle kayıt (ogrenci6): modifierid, timecreated",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "kayıt": [
+       {
+        "kayıt": 73,
+        "yöntem": "manual",
+        "durum": "etkin",
+        "kaydeden": "yonetici1",
+        "zaman_epoch": 1796843938
+       }
+      ],
+      "pencere_epoch": [
+       1796843932,
+       1796843938
+      ]
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:18:58+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR01",
+     "sistem": "moodle",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TADVB1 silindi",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "m_course": 0,
+      "m_enrol": 0,
+      "m_user_enrolments": 0,
+      "m_context": 0
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:19:10+00:00"
+    }
+   ],
+   "yeni": [
+    {
+     "senaryo": "T-ADV-BR01",
+     "sistem": "yeni",
+     "tür": "hazırlık",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TADVB1 oluşturuldu",
+     "http": 201,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "id": 23,
+      "categoryId": 2,
+      "fullName": "T-ADV-BR01 Kayıt İzi Dersi",
+      "shortName": "TADVB1",
+      "idNumber": null,
+      "visible": true,
+      "startDate": null,
+      "endDate": null
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:19:23+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR01",
+     "sistem": "yeni",
+     "tür": "kabul",
+     "kullanıcı": "ogrenci7",
+     "işlem": "kendi kaydı (kayıt talebi, otomatik onay): EnrolledBy, EnrolledAt",
+     "http": 201,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "kayıt": [
+       {
+        "kayıt": 62,
+        "rol": "Student",
+        "durum": "etkin",
+        "kaydeden": "ogrenci7",
+        "zaman_epoch": 1796843972
+       }
+      ],
+      "talep_durumu": 4,
+      "pencere_epoch": [
+       1796843963,
+       1796843971
+      ]
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:19:32+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR01",
+     "sistem": "yeni",
+     "tür": "kabul",
+     "kullanıcı": "yonetici1",
+     "işlem": "elle kayıt (ogrenci6): EnrolledBy, EnrolledAt",
+     "http": 201,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "kayıt": [
+       {
+        "kayıt": 63,
+        "rol": "Student",
+        "durum": "etkin",
+        "kaydeden": "yonetici1",
+        "zaman_epoch": 1796843975
+       }
+      ],
+      "pencere_epoch": [
+       1796843972,
+       1796843974
+      ]
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:19:35+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR01",
+     "sistem": "yeni",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TADVB1 silindi",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "crs_courses": 0,
+      "crs_enrolments": 0,
+      "crs_sections": 0
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:19:43+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR01",
+     "sistem": "yeni",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "TADVB1 sonrası ADV satırları (bilgi)",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "adv_course_capacities": 0,
+      "adv_enrolment_requests": 1
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:19:43+00:00"
+    }
+   ],
+   "notlar": [],
+   "durum": "Aynı",
+   "açıklama": "İki sistemde de kaydeden ve kayıt zamanı ayrı alanlarda, işlemi yapan kullanıcı ve işlem anıyla yazıldı.",
+   "beklenen_durum": "Aynı"
+  },
+  {
+   "kimlik": "T-ADV-BR02",
+   "gereksinim": "ADV-BR-02",
+   "sınıf": "K",
+   "başlangıç": "İzole Moodle kopyası ve yeni sistem; `TADVB2` geçici dersi. (1) `ogrenci7` kendi kaydını yapar ve aynı yolla tekrar dener; (2) `yonetici1` `ogrenci6`'yı elle kaydeder ve aynı yöntemle tekrar dener; (3, tasarım farkı) `yonetici1` kendi kaydı olan `ogrenci7`'yi elle de kaydetmeye çalışır; ders sonra silinir.",
+   "beklenen": "1. ve 2. adımda ilk kayıt yapılır, ikinci deneme yeni kayıt oluşturmaz (kullanıcı derste tek kayıtla kalır). 3. adım bilinçli farkın ölçümüdür: Moodle benzersizliği kayıt yöntemi örneği başına, yeni sistem ders başına uygular.",
+   "moodle": [
+    {
+     "senaryo": "T-ADV-BR02",
+     "sistem": "moodle",
+     "tür": "hazırlık",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TADVB2 oluşturuldu",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "id": 33,
+      "kategori": "SENG",
+      "tam_ad": "T-ADV-BR02 Tek Kayıt Dersi",
+      "kısa_ad": "TADVB2"
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:20:02+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR02",
+     "sistem": "moodle",
+     "tür": "kabul",
+     "kullanıcı": "ogrenci7",
+     "işlem": "1. kendi kaydı (self-enrolment)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": [
+      {
+       "kayıt": 74,
+       "yöntem": "self",
+       "durum": "etkin",
+       "kaydeden": "ogrenci7",
+       "zaman_epoch": 1796844024
+      }
+     ],
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:20:35+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR02",
+     "sistem": "moodle",
+     "tür": "ret",
+     "kullanıcı": "ogrenci7",
+     "işlem": "1. aynı yolla ikinci kendi kaydı",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/course/view.php?id=33",
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": [
+      [
+       74,
+       "self"
+      ]
+     ],
+     "sonra": {
+      "kayıtlar": [
+       [
+        74,
+        "self"
+       ]
+      ],
+      "düğme_vardı": false
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:20:56+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR02",
+     "sistem": "moodle",
+     "tür": "kabul",
+     "kullanıcı": "yonetici1",
+     "işlem": "2. elle kayıt (ogrenci6)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": [
+      {
+       "kayıt": 75,
+       "yöntem": "manual",
+       "durum": "etkin",
+       "kaydeden": "yonetici1",
+       "zaman_epoch": 1796844088
+      }
+     ],
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:21:32+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR02",
+     "sistem": "moodle",
+     "tür": "ret",
+     "kullanıcı": "yonetici1",
+     "işlem": "2. aynı yöntemle ikinci elle kayıt (ogrenci6)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/enrol/manual/manage.php?enrolid=94",
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": [
+      [
+       75,
+       "manual"
+      ]
+     ],
+     "sonra": [
+      [
+       75,
+       "manual"
+      ]
+     ],
+     "değişmedi": true,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:21:40+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR02",
+     "sistem": "moodle",
+     "tür": "fark",
+     "kullanıcı": "yonetici1",
+     "işlem": "kendi kaydı olan öğrencinin yönetici tarafından elle de kaydedilmesi",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": "2 kayıt satırı (self, manual)",
+     "hata_kodu": null,
+     "önce": [
+      {
+       "kayıt": 74,
+       "yöntem": "self",
+       "durum": "etkin",
+       "kaydeden": "ogrenci7",
+       "zaman_epoch": 1796844024
+      }
+     ],
+     "sonra": {
+      "sonuç": "ikinci kayıt oluştu",
+      "kayıtlar": [
+       {
+        "kayıt": 74,
+        "yöntem": "self",
+        "durum": "etkin",
+        "kaydeden": "ogrenci7",
+        "zaman_epoch": 1796844024
+       },
+       {
+        "kayıt": 76,
+        "yöntem": "manual",
+        "durum": "etkin",
+        "kaydeden": "yonetici1",
+        "zaman_epoch": 1796844107
+       }
+      ],
+      "roller": [
+       "student"
+      ]
+     },
+     "değişmedi": false,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:21:49+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR02",
+     "sistem": "moodle",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TADVB2 silindi",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "m_course": 0,
+      "m_enrol": 0,
+      "m_user_enrolments": 0,
+      "m_context": 0
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:22:15+00:00"
+    }
+   ],
+   "yeni": [
+    {
+     "senaryo": "T-ADV-BR02",
+     "sistem": "yeni",
+     "tür": "hazırlık",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TADVB2 oluşturuldu",
+     "http": 201,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "id": 24,
+      "categoryId": 2,
+      "fullName": "T-ADV-BR02 Tek Kayıt Dersi",
+      "shortName": "TADVB2",
+      "idNumber": null,
+      "visible": true,
+      "startDate": null,
+      "endDate": null
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:22:37+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR02",
+     "sistem": "yeni",
+     "tür": "kabul",
+     "kullanıcı": "ogrenci7",
+     "işlem": "1. kendi kaydı (kayıt talebi, otomatik onay)",
+     "http": 201,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": [
+      {
+       "kayıt": 64,
+       "rol": "Student",
+       "durum": "etkin",
+       "kaydeden": "ogrenci7",
+       "zaman_epoch": 1796844166
+      }
+     ],
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:22:46+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR02",
+     "sistem": "yeni",
+     "tür": "ret",
+     "kullanıcı": "ogrenci7",
+     "işlem": "1. aynı yolla ikinci kayıt talebi",
+     "http": 403,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": "Bu işlem için yetkiniz yok.",
+     "hata_kodu": "forbidden",
+     "önce": {
+      "kayıtlar": [
+       [
+        64,
+        "Student"
+       ]
+      ],
+      "talepler": [
+       {
+        "talep": 11,
+        "durum": 4
+       }
+      ]
+     },
+     "sonra": {
+      "kayıtlar": [
+       [
+        64,
+        "Student"
+       ]
+      ],
+      "talepler": [
+       {
+        "talep": 11,
+        "durum": 4
+       }
+      ],
+      "canSubmit": false
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:22:56+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR02",
+     "sistem": "yeni",
+     "tür": "kabul",
+     "kullanıcı": "yonetici1",
+     "işlem": "2. elle kayıt (ogrenci6)",
+     "http": 201,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": [
+      {
+       "kayıt": 65,
+       "rol": "Student",
+       "durum": "etkin",
+       "kaydeden": "yonetici1",
+       "zaman_epoch": 1796844179
+      }
+     ],
+     "değişmedi": null,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:22:59+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR02",
+     "sistem": "yeni",
+     "tür": "ret",
+     "kullanıcı": "yonetici1",
+     "işlem": "2. aynı yöntemle ikinci elle kayıt (ogrenci6)",
+     "http": 409,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": "Kullanıcı zaten kayıtlı.",
+     "hata_kodu": "enrolment_conflict",
+     "önce": [
+      [
+       65,
+       "Student"
+      ]
+     ],
+     "sonra": [
+      [
+       65,
+       "Student"
+      ]
+     ],
+     "değişmedi": true,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:23:02+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR02",
+     "sistem": "yeni",
+     "tür": "fark",
+     "kullanıcı": "yonetici1",
+     "işlem": "kendi kaydı olan öğrencinin yönetici tarafından elle de kaydedilmesi",
+     "http": 409,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": "Kullanıcı zaten kayıtlı.",
+     "hata_kodu": "enrolment_conflict",
+     "önce": [
+      {
+       "kayıt": 64,
+       "rol": "Student",
+       "durum": "etkin",
+       "kaydeden": "ogrenci7",
+       "zaman_epoch": 1796844166
+      }
+     ],
+     "sonra": {
+      "sonuç": "ikinci kayıt oluşmadı",
+      "kayıtlar": [
+       {
+        "kayıt": 64,
+        "rol": "Student",
+        "durum": "etkin",
+        "kaydeden": "ogrenci7",
+        "zaman_epoch": 1796844166
+       }
+      ]
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:23:05+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR02",
+     "sistem": "yeni",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TADVB2 silindi",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "crs_courses": 0,
+      "crs_enrolments": 0,
+      "crs_sections": 0
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:23:13+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR02",
+     "sistem": "yeni",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "TADVB2 sonrası ADV satırları (bilgi)",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "adv_course_capacities": 0,
+      "adv_enrolment_requests": 1
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:23:13+00:00"
+    }
+   ],
+   "notlar": [],
+   "durum": "Kısmen",
+   "açıklama": "Aynı yol ve aynı yöntemle yapılan ikinci denemeler iki sistemde de yeni kayıt oluşturmadı. Bilinçli tasarım farkı (Moodle benzersizliği kayıt yöntemi örneği başına, yeni sistem ders başına uygular; WBS-4 §0 tek kayıt yöntemi): kendi kaydı olan öğrencinin yönetici tarafından elle de kaydedilmesi: Moodle ikinci kayıt oluştu, yeni ikinci kayıt oluşmadı.",
+   "beklenen_durum": "Aynı"
+  },
+  {
+   "kimlik": "T-ADV-BR04",
+   "gereksinim": "ADV-BR-04",
+   "sınıf": "K",
+   "başlangıç": "İzole Moodle kopyası ve yeni sistem; `TADVB4A` (`ogretmen1` düzenleme yetkili öğretmen, `ogretmen2` düzenleme yetkisiz öğretmen, `ogrenci7` öğrenci) ve `TADVB4B` (`ogretmen2` düzenleme yetkili öğretmen) geçici dersleri. Altı kullanıcı–ders çifti aynı elle kayıt isteğini gönderir; ayrıca `ogretmen2` A dersinde kontenjanı değiştirmeye çalışır (tasarım farkı); dersler sonra silinir.",
+   "beklenen": "Elle kaydı yalnızca o derste düzenleme yetkili öğretmen yapabilir: A'da `ogretmen1`, B'de `ogretmen2` kabul; A'da `ogretmen2`, `ogrenci7`, `danisman1` ve B'de `ogretmen1` ret, veri değişmez.",
+   "moodle": [
+    {
+     "senaryo": "T-ADV-BR04",
+     "sistem": "moodle",
+     "tür": "hazırlık",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TADVB4A oluşturuldu",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "id": 34,
+      "kategori": "SENG",
+      "tam_ad": "T-ADV-BR04 Bağlam Dersi A",
+      "kısa_ad": "TADVB4A"
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:23:32+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR04",
+     "sistem": "moodle",
+     "tür": "hazırlık",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TADVB4B oluşturuldu",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "id": 35,
+      "kategori": "SENG",
+      "tam_ad": "T-ADV-BR04 Bağlam Dersi B",
+      "kısa_ad": "TADVB4B"
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:23:50+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR04",
+     "sistem": "moodle",
+     "tür": "hazırlık",
+     "kullanıcı": "yonetici1",
+     "işlem": "roller atandı",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "A": {
+       "ogretmen1": [
+        "editingteacher"
+       ],
+       "ogretmen2": [
+        "teacher"
+       ],
+       "ogrenci7": [
+        "student"
+       ]
+      },
+      "B": {
+       "ogretmen1": [],
+       "ogretmen2": [
+        "editingteacher"
+       ],
+       "ogrenci7": []
+      }
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:24:30+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR04",
+     "sistem": "moodle",
+     "tür": "kabul",
+     "kullanıcı": "ogretmen1",
+     "işlem": "A dersinde düzenleme yetkili öğretmen: POST /enrol/manual/manage.php (ogrenci6)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/enrol/manual/manage.php?enrolid=97",
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": [],
+     "sonra": [
+      {
+       "kayıt": 81,
+       "yöntem": "manual",
+       "durum": "etkin",
+       "kaydeden": "ogretmen1",
+       "zaman_epoch": 1796844288
+      }
+     ],
+     "değişmedi": false,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:24:58+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR04",
+     "sistem": "moodle",
+     "tür": "ret",
+     "kullanıcı": "ogretmen2",
+     "işlem": "A dersinde düzenleme yetkisiz öğretmen: POST /enrol/manual/manage.php (ogrenci8)",
+     "http": 404,
+     "yönlendirme": null,
+     "son_http": 404,
+     "son_url": "/enrol/manual/manage.php?enrolid=97",
+     "mesaj": "Sorry, but you do not currently have permissions to do that (Enrol users).",
+     "hata_kodu": null,
+     "önce": [],
+     "sonra": [],
+     "değişmedi": true,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:25:43+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR04",
+     "sistem": "moodle",
+     "tür": "ret",
+     "kullanıcı": "ogrenci7",
+     "işlem": "A dersinde öğrenci: POST /enrol/manual/manage.php (ogrenci8)",
+     "http": 404,
+     "yönlendirme": null,
+     "son_http": 404,
+     "son_url": "/enrol/manual/manage.php?enrolid=97",
+     "mesaj": "Sorry, but you do not currently have permissions to do that (Enrol users).",
+     "hata_kodu": null,
+     "önce": [],
+     "sonra": [],
+     "değişmedi": true,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:26:02+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR04",
+     "sistem": "moodle",
+     "tür": "ret",
+     "kullanıcı": "danisman1",
+     "işlem": "A dersinde rolü olmayan danışman: POST /enrol/manual/manage.php (ogrenci8)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/enrol/index.php?id=34",
+     "mesaj": "başlık: TADVB4A | moodlelab",
+     "hata_kodu": null,
+     "önce": [],
+     "sonra": [],
+     "değişmedi": true,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:26:19+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR04",
+     "sistem": "moodle",
+     "tür": "ret",
+     "kullanıcı": "ogretmen1",
+     "işlem": "B dersinde rolü olmayan, A'da düzenleme yetkili öğretmen: POST /enrol/manual/manage.php (ogrenci6)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/enrol/index.php?id=35",
+     "mesaj": "başlık: TADVB4B | moodlelab",
+     "hata_kodu": null,
+     "önce": [],
+     "sonra": [],
+     "değişmedi": true,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:26:37+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR04",
+     "sistem": "moodle",
+     "tür": "kabul",
+     "kullanıcı": "ogretmen2",
+     "işlem": "B dersinde düzenleme yetkili, A'da yetkisiz öğretmen: POST /enrol/manual/manage.php (ogrenci8)",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": 200,
+     "son_url": "/enrol/manual/manage.php?enrolid=100",
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": [],
+     "sonra": [
+      {
+       "kayıt": 82,
+       "yöntem": "manual",
+       "durum": "etkin",
+       "kaydeden": "ogretmen2",
+       "zaman_epoch": 1796844412
+      }
+     ],
+     "değişmedi": false,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:26:52+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR04",
+     "sistem": "moodle",
+     "tür": "fark",
+     "kullanıcı": "ogretmen2",
+     "işlem": "A dersinde düzenleme yetkisiz öğretmenin (ogretmen2) kontenjanı değiştirmesi",
+     "http": 404,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": "/enrol/editinstance.php?type=self&courseid=34&id=99",
+     "mesaj": "You don't have permission to access this page.",
+     "hata_kodu": null,
+     "önce": {
+      "id": 99,
+      "etkin": true,
+      "kontenjan": 5
+     },
+     "sonra": {
+      "sonuç": "ret (kontenjan değişmedi)",
+      "örnek": {
+       "id": 99,
+       "etkin": true,
+       "kontenjan": 5
+      }
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:27:07+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR04",
+     "sistem": "moodle",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TADVB4B silindi",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "m_course": 0,
+      "m_enrol": 0,
+      "m_user_enrolments": 0,
+      "m_context": 0
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:27:22+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR04",
+     "sistem": "moodle",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TADVB4A silindi",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "m_course": 0,
+      "m_enrol": 0,
+      "m_user_enrolments": 0,
+      "m_context": 0
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:27:31+00:00"
+    }
+   ],
+   "yeni": [
+    {
+     "senaryo": "T-ADV-BR04",
+     "sistem": "yeni",
+     "tür": "hazırlık",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TADVB4A oluşturuldu",
+     "http": 201,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "id": 25,
+      "categoryId": 2,
+      "fullName": "T-ADV-BR04 Bağlam Dersi A",
+      "shortName": "TADVB4A",
+      "idNumber": null,
+      "visible": true,
+      "startDate": null,
+      "endDate": null
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:27:44+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR04",
+     "sistem": "yeni",
+     "tür": "hazırlık",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TADVB4B oluşturuldu",
+     "http": 201,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "id": 26,
+      "categoryId": 2,
+      "fullName": "T-ADV-BR04 Bağlam Dersi B",
+      "shortName": "TADVB4B",
+      "idNumber": null,
+      "visible": true,
+      "startDate": null,
+      "endDate": null
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:28:01+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR04",
+     "sistem": "yeni",
+     "tür": "hazırlık",
+     "kullanıcı": "yonetici1",
+     "işlem": "roller atandı",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "A": {
+       "ogretmen1": [
+        "EditingTeacher"
+       ],
+       "ogretmen2": [
+        "Teacher"
+       ],
+       "ogrenci7": [
+        "Student"
+       ]
+      },
+      "B": {
+       "ogretmen1": [],
+       "ogretmen2": [
+        "EditingTeacher"
+       ],
+       "ogrenci7": []
+      }
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:28:21+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR04",
+     "sistem": "yeni",
+     "tür": "kabul",
+     "kullanıcı": "ogretmen1",
+     "işlem": "A dersinde düzenleme yetkili öğretmen: POST /api/v1/courses/25/enrolments (ogrenci6)",
+     "http": 201,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": [],
+     "sonra": [
+      {
+       "kayıt": 70,
+       "rol": "Student",
+       "durum": "etkin",
+       "kaydeden": "ogretmen1",
+       "zaman_epoch": 1796844511
+      }
+     ],
+     "değişmedi": false,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:28:35+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR04",
+     "sistem": "yeni",
+     "tür": "ret",
+     "kullanıcı": "ogretmen2",
+     "işlem": "A dersinde düzenleme yetkisiz öğretmen: POST /api/v1/courses/25/enrolments (ogrenci8)",
+     "http": 403,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": "Bu işlem için yetkiniz yok.",
+     "hata_kodu": "forbidden",
+     "önce": [],
+     "sonra": [],
+     "değişmedi": true,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:28:43+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR04",
+     "sistem": "yeni",
+     "tür": "ret",
+     "kullanıcı": "ogrenci7",
+     "işlem": "A dersinde öğrenci: POST /api/v1/courses/25/enrolments (ogrenci8)",
+     "http": 403,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": "Bu işlem için yetkiniz yok.",
+     "hata_kodu": "forbidden",
+     "önce": [],
+     "sonra": [],
+     "değişmedi": true,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:28:50+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR04",
+     "sistem": "yeni",
+     "tür": "ret",
+     "kullanıcı": "danisman1",
+     "işlem": "A dersinde rolü olmayan danışman: POST /api/v1/courses/25/enrolments (ogrenci8)",
+     "http": 403,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": "Bu işlem için yetkiniz yok.",
+     "hata_kodu": "forbidden",
+     "önce": [],
+     "sonra": [],
+     "değişmedi": true,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:28:57+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR04",
+     "sistem": "yeni",
+     "tür": "ret",
+     "kullanıcı": "ogretmen1",
+     "işlem": "B dersinde rolü olmayan, A'da düzenleme yetkili öğretmen: POST /api/v1/courses/26/enrolments (ogrenci6)",
+     "http": 403,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": "Bu işlem için yetkiniz yok.",
+     "hata_kodu": "forbidden",
+     "önce": [],
+     "sonra": [],
+     "değişmedi": true,
+     "korunan_içerik_döndü": false,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:29:04+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR04",
+     "sistem": "yeni",
+     "tür": "kabul",
+     "kullanıcı": "ogretmen2",
+     "işlem": "B dersinde düzenleme yetkili, A'da yetkisiz öğretmen: POST /api/v1/courses/26/enrolments (ogrenci8)",
+     "http": 201,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": [],
+     "sonra": [
+      {
+       "kayıt": 71,
+       "rol": "Student",
+       "durum": "etkin",
+       "kaydeden": "ogretmen2",
+       "zaman_epoch": 1796844552
+      }
+     ],
+     "değişmedi": false,
+     "korunan_içerik_döndü": true,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:29:12+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR04",
+     "sistem": "yeni",
+     "tür": "fark",
+     "kullanıcı": "ogretmen2",
+     "işlem": "A dersinde düzenleme yetkisiz öğretmenin (ogretmen2) kontenjanı değiştirmesi",
+     "http": 200,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": {
+      "courseId": 25,
+      "maxActiveStudents": 5,
+      "requiresAdvisorApproval": false,
+      "version": 1
+     },
+     "sonra": {
+      "sonuç": "kabul (kontenjan değişti)",
+      "ayar": {
+       "courseId": 25,
+       "maxActiveStudents": 9,
+       "requiresAdvisorApproval": false,
+       "version": 2
+      }
+     },
+     "değişmedi": false,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:29:22+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR04",
+     "sistem": "yeni",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TADVB4B silindi",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "crs_courses": 0,
+      "crs_enrolments": 0,
+      "crs_sections": 0
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:29:29+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR04",
+     "sistem": "yeni",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "TADVB4B sonrası ADV satırları (bilgi)",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "adv_course_capacities": 0,
+      "adv_enrolment_requests": 0
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:29:30+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR04",
+     "sistem": "yeni",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "geçici ders TADVB4A silindi",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "crs_courses": 0,
+      "crs_enrolments": 0,
+      "crs_sections": 0
+     },
+     "değişmedi": true,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:29:37+00:00"
+    },
+    {
+     "senaryo": "T-ADV-BR04",
+     "sistem": "yeni",
+     "tür": "geri alma",
+     "kullanıcı": "yonetici1",
+     "işlem": "TADVB4A sonrası ADV satırları (bilgi)",
+     "http": null,
+     "yönlendirme": null,
+     "son_http": null,
+     "son_url": null,
+     "mesaj": null,
+     "hata_kodu": null,
+     "önce": null,
+     "sonra": {
+      "adv_course_capacities": 1,
+      "adv_enrolment_requests": 0
+     },
+     "değişmedi": null,
+     "korunan_içerik_döndü": null,
+     "yığın_izi": null,
+     "zaman_utc": "2026-12-09T19:29:38+00:00"
+    }
+   ],
+   "notlar": [],
+   "durum": "Kısmen",
+   "açıklama": "İki sistemde de elle kayıt kararı ders bağlamındaki role göre aynı verildi: aynı öğretmen bir derste kabul, diğerinde ret aldı; reddedilen isteklerde veri değişmedi. Bilinçli tasarım farkı (kontenjan ayarı yetkisi: Moodle `enrol/self:config` (düzenleme yetkili öğretmen ve yönetici), yeni sistem `adv.capacity.manage` (dersin her öğretmeni ve yönetici, K4)): A dersinde düzenleme yetkisiz öğretmenin (ogretmen2) kontenjanı değiştirmesi: Moodle ret (kontenjan değişmedi), yeni kabul (kontenjan değişti).",
+   "beklenen_durum": "Aynı"
+  }
+ ]
+}

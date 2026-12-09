@@ -1,0 +1,11 @@
+ Id |       ShortName        | Visible
+----+------------------------+---------
+ 40 | E2E-T07-RED-a64a549a   | t
+ 41 | E2E-T07-ALT-86d91166   | t
+ 42 | E2E-T07-GIZLI-1c3a997d | f
+(3 rows)
+
+ Id | CourseId | Status |                          Reason                           | decided | decided_by_user | course_deleted
+----+----------+--------+-----------------------------------------------------------+---------+-----------------+----------------
+  6 |       40 |      3 | E2E T-ADV-07: danışman bu dönem için kaydı uygun görmedi. | t       | t               | f
+(1 row)

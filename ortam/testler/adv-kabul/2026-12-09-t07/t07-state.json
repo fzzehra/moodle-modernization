@@ -1,0 +1,33 @@
+{
+  "categoryId": 24,
+  "courses": [
+    {
+      "id": 40,
+      "shortName": "E2E-T07-RED-a64a549a",
+      "fullName": "E2E T-ADV-07 RED a64a549a",
+      "visible": true
+    },
+    {
+      "id": 41,
+      "shortName": "E2E-T07-ALT-86d91166",
+      "fullName": "E2E T-ADV-07 ALT 86d91166",
+      "visible": true
+    },
+    {
+      "id": 42,
+      "shortName": "E2E-T07-GIZLI-1c3a997d",
+      "fullName": "E2E T-ADV-07 GIZLI 1c3a997d",
+      "visible": false
+    }
+  ],
+  "learnerId": 262235340,
+  "requestId": 6,
+  "rejectedCourseId": 40,
+  "visibleShortName": "E2E-T07-ALT-86d91166",
+  "hiddenShortName": "E2E-T07-GIZLI-1c3a997d",
+  "reason": "E2E T-ADV-07: danışman bu dönem için kaydı uygun görmedi.",
+  "decisionStatus": 3,
+  "apiAlternativeCount": 5,
+  "prepared": true,
+  "cleaned": true
+}

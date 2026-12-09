@@ -1,0 +1,47 @@
+== fixture build ve kullanıcılar ==
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:02:25.49
+== hazırlık ==
+npm notice
+npm notice New major version of npm available! 10.9.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+Running 1 test using 1 worker
+
+  ✓  1 t07/t07-prep.spec.mjs:10:1 › T-ADV-07 hazırlık: gerekçeli reddedilmiş talep, görünür alternatif, gizli ders (12.2s)
+
+  1 passed (19.7s)
+== T-ADV-07 (specs/adv-alternatives.spec.mjs, değiştirilmeden) ==
+npm notice
+npm notice New major version of npm available! 10.9.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+Running 1 test using 1 worker
+
+  ✓  1 specs/adv-alternatives.spec.mjs:13:1 › T-ADV-07 shows a visible alternative below the rejection reason (9.4s)
+
+  1 passed (20.8s)
+spec exit=0
+== veritabanı: talep ve dersler (temizlik öncesi) ==
+== temizlik ==
+npm notice
+npm notice New major version of npm available! 10.9.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+Running 1 test using 1 worker
+
+  ✓  1 t07/t07-cleanup.spec.mjs:6:1 › T-ADV-07 temizlik (10.4s)
+
+  1 passed (16.2s)
+== fixture kullanıcıları siliniyor ==
+run-t07 exit=0

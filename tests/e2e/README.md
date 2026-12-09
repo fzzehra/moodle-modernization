@@ -7,7 +7,7 @@ ClamAV sağlıklı olmalıdır. Canlı/ortak veritabanında fixture veya mainten
 tests/Moodle.E2eFixtures yalnız test yürütücüsüdür; uygulama endpoint'i değildir.
 E2E_AUTH_CONNECTION ile izole veritabanı bağlantısını verin; bağlantıyı konsola yazmayın.
 Rastgele kullanıcı adı, pozitif kullanıcı kimliği ve parola ile gerçek Identity üzerinden
-SiteAdmin, öğretmen ve öğrenci kullanıcıları oluşturulur. Öğretmen/öğrenci rollerini
+SiteAdmin, öğretmen ve iki öğrenci (learner, learner2) kullanıcısı oluşturulur. Öğretmen/öğrenci rollerini
 testler gerçek CRS kayıt API'siyle ilgili derse atar. Üretim seed/şifresi değişmez.
 
     dotnet build tests/Moodle.E2eFixtures -c Release -o coverage/e2e-fixture-bin
@@ -19,7 +19,8 @@ salt okunur mount kullanılır. Kaynak ağacı salt okunur tutulabilir; çıktı
 
 ## Temizleme (başarıda da hatada da)
 Shell finally/trap içinde AYNI yürütücüyü AYNI fixture dosyasıyla yeniden çağırın.
-Dosya varsa fixture'daki üç kullanıcı Identity ile silinir; ardından dosya kaldırılır.
+Dosya varsa fixture'daki dört kullanıcı Identity ile silinir; ardından dosya kaldırılır. learner2
+alanları olmayan eski fixture dosyaları da okunur ve yalnız içindeki üç kullanıcı silinir.
 Dosyayı bu çağrıdan önce silmeyin. Yeni bir kullanıcı/parola oluşturmak için önce
 önceki koşunun temizliği tamamlanmalıdır. Parola ve bağlantı dosyaları Git'e eklenmez.
 
@@ -38,3 +39,16 @@ derlemeyi geçici konteyner dizininde yapar, gerçek Identity fixture'ını olu�
 trap ile siler. Docker ağı E2E_DOCKER_NETWORK ile değiştirilebilir; varsayılan asg-v2_default.
 Uygulama Compose'da önceden güncel sürümle çalışmalıdır. JavaScript bağımlılıkları
 tests/e2e altında kurulu olmalıdır. Bağlantı dizesini komut geçmişine yazmayın.
+
+## ADV 1 nihai kabul senaryoları
+specs/adv-acceptance.spec.mjs T-ADV-01, T-ADV-02, T-ADV-03, T-ADV-06 ve gizli ön koşul maskelemesini
+aynı izole fixture ile koşar. T-ADV-06 kontenjanı fixture'ın ikinci öğrencisiyle (learner2Id)
+doldurur; öğretmen hesabı Student olarak kullanılmaz. Her test kendi kategori ve
+derslerini oluşturur. Temizlik U-8 sözleşmesine göre önce ön koşul kurallarını, sonra dersleri ters sırayla siler
+(başka dersin ön koşulu olan ders 409 course_required_as_prerequisite verir). Kayıt talepleri tarihsel kayıttır,
+silinmez; T-ADV-03 ders silindikten sonra otomatik onaylı talebin durumunun ve kararının değişmediğini doğrular. Danışman onayı kapalıdır; ADV-FR-07 ve ADV 2 kapsam dışıdır.
+canSubmit=false durumunda tarayıcıda etkin talep düğmesi olmadığı, 422/409 ise API düzeyinde doğrulanır.
+Maskeleme testi gizli dersin kimliğini ve adını tarayıcıdaki uygunluk/talep ağ yanıtlarında ve sayfada arar.
+Ön koşul yönetimi ve öğrenci kayıt arayüzleri main'e alınmadan nihai kabul koşusu yapılmaz.
+
+    E2E_ADMIN_FIXTURE=/absolute/path/coverage/e2e-admin.json npx playwright test specs/adv-acceptance.spec.mjs

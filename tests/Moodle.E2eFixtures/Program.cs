@@ -22,8 +22,10 @@ if (File.Exists(path))
 {
     var fixture = JsonSerializer.Deserialize<Credentials>(await File.ReadAllTextAsync(path))!;
     if (!fixture.username.StartsWith("e2e-admin-", StringComparison.Ordinal)) throw new InvalidOperationException("Not an E2E fixture");
-    foreach (var username in new[] { fixture.username, fixture.teacherUsername, fixture.learnerUsername })
+    // learner2Username eski fixture dosyalarında yoktur (null); yalnızca varsa silinir.
+    foreach (var username in new[] { fixture.username, fixture.teacherUsername, fixture.learnerUsername, fixture.learner2Username })
     {
+        if (username is null) continue;
         var user = await users.FindByNameAsync(username);
         if (user is not null) Check(await users.DeleteAsync(user));
     }
@@ -42,11 +44,12 @@ try
     Check(await users.AddToRoleAsync(admin, "SiteAdmin"));
     var teacher = await CreateParticipant(name + "-teacher", password);
     var learner = await CreateParticipant(name + "-learner", password);
-    await File.WriteAllTextAsync(path, JsonSerializer.Serialize(new Credentials(name, password, teacher.UserName!, teacher.Id, learner.UserName!, learner.Id)));
+    var learner2 = await CreateParticipant(name + "-learner2", password);
+    await File.WriteAllTextAsync(path, JsonSerializer.Serialize(new Credentials(name, password, teacher.UserName!, teacher.Id, learner.UserName!, learner.Id, learner2.UserName!, learner2.Id)));
 }
 catch
 {
-    foreach (var username in new[] { name + "-teacher", name + "-learner", name })
+    foreach (var username in new[] { name + "-teacher", name + "-learner", name + "-learner2", name })
     {
         var partial = await users.FindByNameAsync(username);
         if (partial is not null) Check(await users.DeleteAsync(partial));
@@ -68,5 +71,7 @@ static void Check(IdentityResult result)
 
 namespace Moodle.E2eFixtures
 {
-record Credentials(string username, string password, string teacherUsername, int teacherId, string learnerUsername, int learnerId);
+// learner2 alanları sonradan eklendi; eski fixture dosyalarında yoksa varsayılan (null) kalır.
+record Credentials(string username, string password, string teacherUsername, int teacherId, string learnerUsername, int learnerId,
+    string? learner2Username = null, int? learner2Id = null);
 }

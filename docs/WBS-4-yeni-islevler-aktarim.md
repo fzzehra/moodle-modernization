@@ -190,14 +190,57 @@ Değişmiş tamamlama tarihi güncellenir. Aynı kaynakla ikinci koşuda yeni sa
 - **Özgün Moodle verisi.** Özgün Moodle volume'ünün 06.12.2026 soğuk kopyasında ASG/GRD doğrulamasının tablo envanteri `m_course_completions` ve tamamlama ölçütü tablolarını 0 satır olarak kaydetti ([envanter](../ortam/testler/asg-grd/aktarim-gercek/evidence/live-moodle-20261206.json)). O koşularda `adv.completed_courses` adımı çalıştırılmadı.
 - **Bağımsız sayım yapılmadı.** 07.12 koşusunun bağımsız sayım betikleri (`kaynak-ozet.sql`, `hedef.sql`) tamamlama tablolarını kapsamaz; buradaki 0 değerleri adımın kendi raporundan gelir. Canlı Moodle veritabanında bağımsız bir tamamlama sayımı yapılmadı. Diğer adımlardaki alan karşılaştırması da tamamlama için yapılmadı.
 - **Dolu veriyle aktarım yalnız sentetik test verisiyle doğrulandı:** yukarıdaki 06.12 CLI koşusu (3 kaynak satırı) ve `CourseCompletionsMigrationTests`.
-- **U-8 riski açık, ekip kararı bekliyor** ([sözleşme §6](ADV-Ortak-Sozlesmeler-v3.md)). Adım ders silmenin yaşam döngüsü protokolüne katılmaz ve dersin hedefte hâlâ var olduğunu kilit altında doğrulamaz. Canlı ders silmesiyle eşzamanlı çalışırsa ya da silinmiş bir dersin eşlemesini kullanırsa yetim tamamlama kaydı bırakabilir. Karar verilene kadar adım değiştirilmez ve ders silmeyle eşzamanlı çalıştırılmamalıdır.
+- **U-8 ekip kararı onaylandı.** İrem, Zehra ve Seray [operasyonel prosedürü ve aktarım sonrası salt okunur kontrolü](#u-8-aktarım-sonrası-doğrulama) onayladı. Aktarım kodu ders silmenin yaşam döngüsü protokolüne katılmaz. [ADV sözleşmesi §6](ADV-Ortak-Sozlesmeler-v3.md)
 - **Nihai kabul yapılmadı.** Gerekenler:
-  - U-8 için ekip kararı.
+  - Nihai kabul hedefinde U-8 operasyonel prosedürünün uygulanması.
   - Kabul kaynağı olarak hangi Moodle kopyasının kullanılacağının kararı.
   - Dolu veride (sentetik olmayan) bir koşu, ya da boş kaynağın kabul kanıtı sayılması için ekip kararı.
   - Tamamlama tabloları için bağımsız kaynak ve hedef sayımı ile alan karşılaştırması.
   - Aktarımdan sonra, hedefte olmayan derse ya da kullanıcıya ait tamamlama kalmadığının kontrolü.
   - Üretime geçiş bu kapsamın dışındadır.
+
+#### U-8 aktarım sonrası doğrulama
+
+1. Tamamlama aktarımını üretime geçişten önce, ders silme kapalıyken çalıştır. Senkron silme, kuyruğa alma ve arka plan silme yollarını kapalı tut. Daha önce başlamış silmelerin ve ilgili `course.deleted` temizliğinin tamamlandığını doğrula.
+2. Aktarım başarıyla tamamlandıktan sonra, silme işlemleri hâlâ kapalıyken aşağıdaki sorguyu CRS ve ADV tablolarını içeren **hedef PostgreSQL veritabanında** çalıştır. Salt okunur erişim kullan. Bu kontroller operasyonel prosedürdür. Aktarım kodu bunları zorlamaz ve ders yaşam döngüsü kilidi almaz.
+
+```sql
+BEGIN TRANSACTION READ ONLY;
+
+WITH completion_check AS (
+    SELECT
+        ac."Id" AS completion_id,
+        ac."CourseId" AS course_id,
+        ac."StudentUserId" AS student_user_id,
+        ac."Source" AS completion_source,
+        c."Id" IS NULL AS missing_crs_course,
+        EXISTS (
+            SELECT 1
+            FROM public.adv_enrolment_requests AS r
+            WHERE r."CourseId" = ac."CourseId"
+              AND r."CourseDeletedAt" IS NOT NULL
+        ) AS has_course_deletion_history
+    FROM public.adv_completed_courses AS ac
+    LEFT JOIN public.crs_courses AS c ON c."Id" = ac."CourseId"
+)
+SELECT
+    completion_id,
+    course_id,
+    student_user_id,
+    completion_source,
+    missing_crs_course AS is_problem,
+    has_course_deletion_history
+FROM completion_check
+WHERE missing_crs_course OR has_course_deletion_history
+ORDER BY is_problem DESC, course_id, completion_id;
+
+COMMIT;
+```
+
+3. **Beklenen sonuç sıfır `is_problem = true` satırıdır.** CRS karşılığı olmayan her tamamlama, silme geçmişi bulunmasa da sorundur. `has_course_deletion_history` ders düzeyinde bağlam verir ve aynı öğrenciye ait bir talep gerektirmez. CRS karşılığı bulunan tamamlamanın yanında işaretli geçmiş talep olması yalnız inceleme bağlamıdır. Tarihsel talepler korunur ve tek başlarına yetim tamamlama sayılmaz. `EXISTS` birden çok talep olsa da tamamlamayı çoğaltmaz.
+4. Sorunlu satır varsa üretime geçişi durdur ve silmeyi kapalı tut. Kimlikleri, kaynak eşlemesini ve olay temizliği durumunu ekiple incele. Bu sorgu veriyi değiştirmez. Kontrol sonucu ve ekip kararı geçiş kaydına işlenir.
+
+**Sorgu doğrulaması (09.12.2026).** PostgreSQL 17.12 üzerindeki tam şemalı izole `moodle_k11` kopyasında sorgu salt okunur çalıştı ve 0 satır döndürdü. Kopyada 3 CRS dersi, 0 tamamlama ve `CourseDeletedAt` işaretli 0 talep vardı. [Aktarım raporundaki doğrulama kaydı](../ortam/testler/wbs4-auth-crs-gercek/ilk-report.md#u-8-salt-okunur-hedef-kontrolü-09122026)
 
 ### 1.11 Kontenjan ve danışman onayı ayarı yönetimi (06.12.2026)
 

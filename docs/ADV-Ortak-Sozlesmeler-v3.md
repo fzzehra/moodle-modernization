@@ -493,10 +493,11 @@ ADV işleme kaydı (`adv_course_deletion_receipts`) ve temizlik tek ADV transact
 
 Başarılı Manual ekleme, güncelleme ve silme, commit sonrasında mevcut yapılandırılmış uygulama günlüğüne işlem türü, yapan kullanıcı, UTC işlem zamanı, ders ve öğrenci kimlikleriyle kaydedilir. `CompletedAt` tamamlanma anıdır. Günlük, işlemle atomik ve kalıcı bir denetim tablosu değildir; saklama kullanılan günlük sağlayıcısına bağlıdır.
 
-**Açık risk: tamamlama aktarımı (ekip kararı bekliyor).** Çevrimdışı tamamlama yazarı WBS-4 aktarım adımıdır (`adv.completed_courses`, `CourseCompletionsStep`). Adım tabloyu `SHARE ROW EXCLUSIVE` kipinde kilitler, ama yaşam döngüsü protokolüne katılmaz ve dersin yeni sistemde hâlâ var olduğunu kilit altında doğrulamaz. Bu yüzden:
+**Tamamlama aktarımı riski ve onaylanan işletim prosedürü.** Çevrimdışı tamamlama yazarı WBS-4 aktarım adımıdır (`adv.completed_courses`, `CourseCompletionsStep`). Adım tabloyu `SHARE ROW EXCLUSIVE` kipinde kilitler, ama yaşam döngüsü protokolüne katılmaz ve dersin yeni sistemde hâlâ var olduğunu kilit altında doğrulamaz. Bu yüzden:
 - Canlı bir ders silmesiyle eşzamanlı çalışırsa ya da silinmiş bir derse ait eşlemeyi (`crs.courses`) kullanırsa, silinen derse tamamlama kaydı bırakabilir. Ders silme temizliği o olay için işleme kaydını yazdığından bu kaydı sonradan silmez; kayıt yetim kalır (yabancı anahtar yoktur).
 - Adımı protokole katmak tablo kilidini ders başına K1 ve yaşam döngüsü kilitlerinden sonraya taşımayı gerektirir. Çok derste bu, işlem başına kilit tablosunu (`max_locks_per_transaction`) aşabilir.
-- Seçenekler: (a) aktarımı geçişten önce, ders silme kapalıyken çalıştırmak; (b) adımı kilit altında ders doğrulamasıyla protokole katmak; (c) aktarım sonrası, olmayan derslere ait tamamlamaları temizleyen bir uzlaştırma. Karar verilene kadar adım değiştirilmez ve canlı silmeyle eşzamanlı çalıştırılmamalıdır.
+- **Operasyonel prosedür (İrem, Zehra ve Seray onayladı).** Tamamlama aktarımı üretime geçişten önce, ders silme işlemleri kapalıyken yapılır. Senkron silme, silme kuyruğuna alma ve arka plan silme çalışamaz durumda tutulur. Önceden başlamış silmelerin ve ilgili olay temizliğinin tamamlandığı doğrulanır. Aktarım bitince silme yeniden açılmadan önce [salt okunur hedef kontrolü](WBS-4-yeni-islevler-aktarim.md#u-8-aktarım-sonrası-doğrulama) çalıştırılır. Beklenen sonuç sıfır sorunlu tamamlama kaydıdır.
+- Bu önlem işletimin uyguladığı bir prosedürdür. `CourseCompletionsStep` ve uygulama prosedürü kodla zorlamaz ve bu prosedür bir yaşam döngüsü kilidi sağlamaz.
 
 **Normal onay ile kurtarma arasındaki ayrım (ekip kararı, 08.12.2026; Fatma Zehra onayladı).**
 

@@ -1,7 +1,9 @@
 using System.Net;
+using System.Security.Claims;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Bunit;
+using Bunit.TestDoubles;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.Extensions.DependencyInjection;
 using Moodle.Api.Advising;
@@ -11,6 +13,7 @@ using Moodle.Domain.Advising;
 using Moodle.Web.Adv;
 using Moodle.Web.Crs;
 using Moodle.Web.Pages;
+using Moodle.Web.Plan;
 using static Moodle.UnitTests.GrdWebTestSupport;
 
 namespace Moodle.UnitTests;
@@ -25,6 +28,7 @@ public sealed class AdvStudentUiTests
     private const string SubmitPath = "/api/v1/courses/7/enrollment-requests";
     private const string MinePath = "/api/v1/enrollment-requests/mine";
     private const string DetailPath = "/api/v1/enrollment-requests/11";
+    private const string AlternativesPath = "/api/v1/students/me/plan/alternatives/7";
     private static readonly DateTimeOffset Created = new(2026, 12, 7, 9, 0, 0, TimeSpan.Zero);
 
     private const string HiddenMessage = "Bu ders için görüntüleme yetkiniz olmayan bir ön koşul var, danışmanınıza başvurun.";
@@ -58,9 +62,18 @@ public sealed class AdvStudentUiTests
         _ => Error(HttpStatusCode.Forbidden, "forbidden")
     };
 
-    private static BunitContext Context(GrdWebHandler adv, GrdWebHandler? crs = null)
+    private static BunitContext Context(GrdWebHandler adv, GrdWebHandler? crs = null,
+        GrdWebHandler? plan = null, int? userId = null)
     {
         var context = new BunitContext();
+        var auth = context.AddAuthorization();
+        if (userId is { } id)
+        {
+            auth.SetAuthorized("öğrenci");
+            auth.SetClaims(new Claim(ClaimTypes.NameIdentifier, id.ToString()));
+        }
+        if (plan is not null)
+            context.Services.AddSingleton(new PlanApiClient(new HttpClient(plan) { BaseAddress = new("http://localhost/") }));
         context.Services.AddSingleton(new AdvStudentApiClient(new HttpClient(adv) { BaseAddress = new("http://localhost/") }));
         context.Services.AddSingleton(new CrsApiClient(new HttpClient(crs ?? Handler(CrsNames)) { BaseAddress = new("http://localhost/") }));
         return context;
@@ -582,6 +595,74 @@ public sealed class AdvStudentUiTests
         page.WaitForAssertion(() => Assert.Equal("Yazılım Mühendisliği (YM101)", page.Find("[data-testid='course-label']").TextContent));
         Assert.Contains(page.FindAll("a"), a => a.GetAttribute("href") == "courses/7/enrollment");
         Assert.Equal(DetailPath, Assert.Single(handler.Requests).PathAndQuery);
+    }
+
+    [Fact]
+    public async Task ADV_FR_07_owner_sees_alternatives_below_the_rejection_reason()
+    {
+        using var adv = Handler(_ => Json(Request(status: AdvRequestStatus.Rejected, reason: "Kontenjan dolu")));
+        using var plan = Handler(_ => Json(new[]
+        {
+            new Moodle.Application.Planning.PlannedCourse(8, "SENG201", "Veri Yapıları",
+                Moodle.Application.Planning.PlanStatus.Recommended, ["Ön şartlar sağlandı."])
+        }));
+        await using var context = Context(adv, plan: plan, userId: 42);
+        var page = context.Render<EnrollmentRequestDetail>(p => p.Add(x => x.RequestId, 11));
+
+        page.WaitForAssertion(() =>
+        {
+            var panel = page.Find("section[aria-label='Alternatif ders önerileri']");
+            Assert.Contains("SENG201", panel.TextContent);
+            Assert.Contains("Veri Yapıları", panel.TextContent);
+            Assert.Contains("Ön şartlar sağlandı.", panel.TextContent);
+            Assert.True(page.Markup.IndexOf("Kontenjan dolu", StringComparison.Ordinal)
+                < page.Markup.IndexOf("Alternatif ders önerileri", StringComparison.Ordinal));
+        });
+        Assert.Equal(new GrdWebRequest("GET", AlternativesPath, null), Assert.Single(plan.Requests));
+    }
+
+    [Theory]
+    [InlineData(AdvRequestStatus.Pending, 42)]
+    [InlineData(AdvRequestStatus.Approved, 42)]
+    [InlineData(AdvRequestStatus.AutoApproved, 42)]
+    [InlineData(AdvRequestStatus.CourseDeleted, 42)]
+    [InlineData(AdvRequestStatus.Rejected, 99)]
+    [InlineData(AdvRequestStatus.Rejected, null)]
+    public async Task ADV_FR_07_does_not_request_alternatives_unless_viewer_owns_a_rejected_request(int status, int? userId)
+    {
+        using var adv = Handler(_ => Json(Request(status: status)));
+        using var plan = Handler(_ => throw new InvalidOperationException("Unexpected PLAN request"));
+        await using var context = Context(adv, plan: plan, userId: userId);
+        var page = context.Render<EnrollmentRequestDetail>(p => p.Add(x => x.RequestId, 11));
+
+        page.WaitForAssertion(() => Assert.NotEmpty(page.Find("[data-testid='status']").TextContent));
+        Assert.Empty(page.FindAll("section[aria-label='Alternatif ders önerileri']"));
+        Assert.Empty(plan.Requests);
+    }
+
+    [Fact]
+    public async Task ADV_FR_07_loading_error_and_empty_states_leave_the_rejection_reason_available()
+    {
+        using var adv = Handler(_ => Json(Request(status: AdvRequestStatus.Rejected, reason: "Kontenjan dolu")));
+        var pending = new TaskCompletionSource<HttpResponseMessage>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var calls = 0;
+        using var plan = new GrdWebHandler((_, ct) => ++calls == 1
+            ? pending.Task.WaitAsync(ct)
+            : Task.FromResult(Json(Array.Empty<PlannedCourse>())));
+        await using var context = Context(adv, plan: plan, userId: 42);
+        var page = context.Render<EnrollmentRequestDetail>(p => p.Add(x => x.RequestId, 11));
+
+        page.WaitForAssertion(() => Assert.Contains("Alternatif dersler yükleniyor", page.Find("[role='status']").TextContent));
+        Assert.Equal("Kontenjan dolu", page.Find("[data-testid='reason']").TextContent);
+        pending.SetResult(Error(HttpStatusCode.Forbidden, "forbidden", "Private server detail"));
+        page.WaitForAssertion(() => Assert.Contains("Alternatif dersler yüklenemedi", page.Find("[role='alert']").TextContent));
+        Assert.DoesNotContain("Private server detail", page.Markup);
+        page.Find("[role='alert'] button").Click();
+
+        page.WaitForAssertion(() => Assert.Contains("Şu anda alternatif ders önerisi yok.", page.Markup));
+        Assert.Empty(page.FindAll(".plan-row"));
+        Assert.Equal("Kontenjan dolu", page.Find("[data-testid='reason']").TextContent);
+        Assert.Equal(2, plan.Requests.Count);
     }
 
     [Fact]

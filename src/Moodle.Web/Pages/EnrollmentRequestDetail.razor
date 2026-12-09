@@ -1,6 +1,9 @@
 @page "/my-enrollment-requests/{RequestId:int}"
 @rendermode InteractiveServer
+@using System.Security.Claims
+@using Microsoft.AspNetCore.Components.Authorization
 @using Moodle.Web.Adv
+@using Moodle.Web.Plan
 @inherits AdvStudentPageBase
 
 @* YZ destekli (Claude Code). ADV 1 (Sinem): kayıt talebi ayrıntısı (GET enrollment-requests/{id}).
@@ -37,6 +40,15 @@
             <dt>Karar veren</dt><dd data-testid="decided-by">@DecidedBy(r)</dd>
             <dt>@ReasonLabel(r)</dt><dd data-testid="reason">@(string.IsNullOrWhiteSpace(r.Reason) ? "Belirtilmedi" : r.Reason)</dd>
         </dl>
+        @if (r.Status == AdvRequestStatus.Rejected)
+        {
+            <AuthorizeView Context="session">
+                @if (int.TryParse(session.User.FindFirstValue(ClaimTypes.NameIdentifier), out var userId) && userId == r.StudentUserId)
+                {
+                    <EnrollmentAlternatives @key="(r.Id, r.CourseId)" CourseId="r.CourseId" />
+                }
+            </AuthorizeView>
+        }
     </section>
 }
 

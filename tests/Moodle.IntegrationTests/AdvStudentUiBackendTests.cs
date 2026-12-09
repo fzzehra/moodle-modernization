@@ -11,6 +11,7 @@ using Moodle.Domain.Advising;
 using Moodle.Domain.Courses;
 using Moodle.Web.Adv;
 using Moodle.Web.Crs;
+using Moodle.Web.Plan;
 
 namespace Moodle.IntegrationTests;
 
@@ -98,6 +99,22 @@ public sealed class AdvStudentUiBackendTests(CrsApiFixture fixture) : IClassFixt
     {
         await using var adv = fixture.Database.CreateAdvContext();
         return (await adv.EnrolmentRequests.AsNoTracking().SingleAsync(r => r.Id == requestId)).Status;
+    }
+
+    [Fact]
+    public async Task ADV_FR_07_real_plan_alternatives_include_a_visible_course_but_never_the_hidden_or_rejected_course()
+    {
+        var rejected = await CourseAsync("Reddedilen ders");
+        var alternative = await CourseAsync("Görünür alternatif");
+        var hidden = await CourseAsync("Gizli alternatif", visible: false);
+        using var factory = Factory(NextUser());
+        using var client = new PlanApiClient(factory.CreateClient());
+
+        var result = await client.MyAlternativesAsync(rejected);
+
+        Assert.Contains(result, c => c.CourseId == alternative && c.FullName == "Görünür alternatif"
+            && c.Status == PlanStatus.Recommended);
+        Assert.DoesNotContain(result, c => c.CourseId == rejected || c.CourseId == hidden || c.FullName == "Gizli alternatif");
     }
 
     [Fact]

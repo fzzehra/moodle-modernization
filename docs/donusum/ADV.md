@@ -138,6 +138,16 @@ Sözleşme §5.5 kontrol sırasını ve §6 protokolünü belirledi. Kararlar:
 | Yarım kalan onayın kurtarılması | `AdvServicesPostgresTests`, `AdvSkeletonTests`, `AdvLifecycleWritePathsTests` | **Geliştirme testi, commit edilmemiş dal:** geçti (yetkisiz/yönetici/onay gerektiren/etkin olmayan kayıtta yazım yok; silinmiş ya da silinmekte olan derste `409 adv_course_deleted`; kontenjan, ön koşul ve birlikte ihlalde tamamlanma ve `Reason` kaydı; normal akışta `422`/`409`; eşzamanlı kurtarmada tek güncelleme; eşzamanlı CRS askıya alması). |
 | Otomatik onay ve dayanıklılık | `Half_finished_auto_approval_is_completed_and_failed_command_leaves_no_blocking_row`, `Auto_approval_completed_meanwhile_by_a_concurrent_submission_returns_it_without_error`, `Submit_checks_session_and_course_visibility_first`, `K4_Request_is_visible_to_owner_assigned_advisor_and_site_manager_only` | **Yeni koşu:** geçti. Ayrı gereksinim kimliği yok (sözleşme §5.5, §6). |
 
+### Reddedilen talepte alternatif ders önerileri (ADV-FR-07)
+
+Öğrencinin kendi `Rejected` talebinin ayrıntısında ret gerekçesinin altında PLAN alternatifleri gösterilir. [Talep ayrıntısı](../../src/Moodle.Web/Pages/EnrollmentRequestDetail.razor) oturum kimliğini talep sahibiyle karşılaştırır. Danışman veya yönetici başka bir öğrencinin talep ayrıntısını açtığında öneri çağrısı yapılmaz. [Öneri bölümü](../../src/Moodle.Web/Plan/EnrollmentAlternatives.razor) yükleniyor, boş sonuç ve yeniden denenebilir hata durumlarını gösterir. Ret gerekçesi öneri çağrısından bağımsız görünür kalır.
+
+[PlanApiClient](../../src/Moodle.Web/Plan/PlanApiClient.cs) mevcut `GET /api/v1/students/me/plan/alternatives/{rejectedCourseId}` ucunu çağırır. Öğrenci kimliği URL'ye eklenmez. Öneriler PLAN'ın oturum sahibine uyguladığı görünürlük ve uygunluk kontrollerinden geçer. Arayüz sunucunun döndürdüğü ders kodu, adı ve gerekçeleri gösterir.
+
+**Geliştirme kanıtı.** ADV öğrenci arayüzü ve PLAN hedefli birim testleri 83/83, ADV barındırma ve PostgreSQL entegrasyonu 10/10, PLAN ve ADV öğrenci taşıması testleri 6/6 geçti. Bileşen testinde görünür alternatif ret gerekçesinin altında gösterildi. Gerçek PLAN ucu ile yapılan entegrasyon testinde görünür alternatif döndü, gizli ders ve reddedilen ders listede yer almadı.
+
+**T-ADV-07 gerçek tarayıcı kabulü bekliyor.** [Playwright senaryosu](../../tests/e2e/specs/adv-alternatives.spec.mjs) için ayrı kabul ortamında bir öğrenciye ait gerekçeli reddedilmiş talep, koşulları karşılayan görünür bir alternatif ve öğrencinin görme yetkisi bulunmayan bir gizli alternatif hazırlanır. `E2E_BASE_URL` ve `ADV_ALTERNATIVES_` önekli öğrenci, parola, talep kimliği, reddedilen ders kimliği ve iki dersin kısa adı senaryoya ortam değişkenleriyle verilir. Test öğrenci hesabıyla oturum açar, Kayıt taleplerim üzerinden talebi açar, ret durumunu ve gerekçesini doğrular. Gerekçenin altında görünür alternatifi bekler ve gizli alternatifin bulunmadığını kontrol eder. `tests/e2e` dizininde `npx playwright test specs/adv-alternatives.spec.mjs` ile çalıştırılır.
+
 ## 4. Kaydı yapan ve kayıt zamanı (ADV-BR-01, ADV 1 tarafı)
 
 ### Eskide

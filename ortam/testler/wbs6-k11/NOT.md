@@ -1,7 +1,7 @@
-# WBS-6 K11 kullanılabilirlik testi — ara sonuç (4–5/≥5 katılımcı)
+# WBS-6 K11 kullanılabilirlik testi — ara sonuç (4/≥5 katılımcı)
 
 - **Ölçüt (WBS-1 §6):** K11 kullanım kolaylığı. Eşik: tamamlama ≥ %90; süre ve tıklama ≤ eski; SUS ≥ 68.
-- **Durum: KARARA BAĞLANMADI.** Protokol en az 5 katılımcı istiyor ([protokol.md](protokol.md)). Şu ana kadar: P-Fatma-1 (A), Kisi1 (A), P-Seray-1 (A), ve Ceren'in B grubunda yaptığı iki oturum (P-Ceren-1, P-Ceren-2). **P-Ceren-1/2'nin aynı kişinin iki ayrı koşusu mu yoksa iki farklı kişi mi olduğu netleşmedi** — bu, toplam katılımcı sayısının 4 mü 5 mi olduğunu belirliyor (bkz. Sonraki adım). Aşağıdaki sayılar ön izlenim niteliğindedir.
+- **Durum: KARARA BAĞLANMADI.** Protokol en az 5 katılımcı istiyor ([protokol.md](protokol.md)). Şu ana kadar **4 farklı gerçek katılımcı**: P-Fatma-1 (A), Kisi1 (A), P-Seray-1 (A), Ceren (B — protokolü iki kez uyguladı, kayıtları `P-Ceren-1`/`P-Ceren-2` olarak ayrı tutuldu ama **tek katılımcı** olarak sayılıyor, netleştirildi 09.12.2026). **En az 1 katılımcı daha gerekiyor.** Aşağıdaki sayılar ön izlenim niteliğindedir.
 
 ## P-Fatma-1 sonuçları (08.12.2026)
 
@@ -65,10 +65,10 @@
 | T4 Not defteri | evet / 30,69 sn / 4 | evet / 17,41 sn / 2 |
 | T5 Çıkış | evet / 5,95 sn / 2 | **kısmen** / 0,38 sn / 1 ("oturum kapandı; giriş sayfası yerine ana sayfa açıldı") |
 
-- **Bu ilk B grubu verisi** (önce yeni, sonra eski) — kritik bir eksikti, artık karşılanıyor (katılımcı sayısına bağlı).
-- **T5'te her iki oturumda da yeni sistemde "kısmen"**: çıkış yapılıyor ama protokolün beklediği gibi giriş sayfasına değil ana sayfaya yönlendiriliyor. Bu, **Kisi1'in notunda da aynen görülen bir desenle tutarlı** ("üst menüden çıkış yaptı, giriş sayfasına değil ana sayfaya yönlendirildi") — iki ayrı katılımcıda tekrarlanması bunun tesadüf değil, yeni sistemin çıkış sonrası yönlendirme davranışının gerçekten protokol ölçütüyle tam örtüşmediğini düşündürüyor.
-- **SUS:** Eski **65**, Yeni **67,5** — iki oturumda da birebir aynı puanlar verilmiş. Aynı kişinin art arda iki koşusuysa (ilk cevaplarını hatırlayıp tekrarlamış olabilir) makul; iki farklı kişiyse istatistiksel olarak çok sıra dışı olurdu — **netleşmesi gerekiyor** (bkz. Sonraki adım).
-- Eski SUS (65) eşiğin (68) hafifçe altında, yeni SUS (67,5) de eşiğin hafifçe altında — bu ikisi diğer üç katılımcıdan farklı olarak yeni sistemi de eşiğin altında puanlıyor; genel ortalamayı aşağı çekecek.
+- **Bu ilk B grubu verisi** (önce yeni, sonra eski) — kritik bir eksikti, artık karşılanıyor.
+- **Netleştirildi (09.12.2026):** P-Ceren-1 ve P-Ceren-2, **aynı kişinin (Ceren) iki ayrı koşusu** — iki farklı katılımcı değil. Toplam katılımcı sayısına **tek** (1) olarak giriyor; iki oturumun verisi ayrı tutulur (ileride tamamlama/süre/tıklama ortalamalarına ayrı veri noktası olarak katkı sağlayabilir ama "katılımcı" sayımında bir kez sayılır). SUS puanlarının iki oturumda da birebir aynı çıkması (aynı kişinin ardışık iki koşusunda ilk cevaplarını hatırlayıp tekrarlamış olması) bu açıklamayla tutarlı.
+- **T5'te her iki oturumda da yeni sistemde "kısmen"**: çıkış yapılıyor ama protokolün beklediği gibi giriş sayfasına değil ana sayfaya yönlendiriliyor. Bu, **Kisi1'in notunda da aynen görülen bir desenle tutarlı** ("üst menüden çıkış yaptı, giriş sayfasına değil ana sayfaya yönlendirildi") — iki ayrı katılımcıda (Ceren ve Kisi1) tekrarlanması bunun tesadüf değil, yeni sistemin çıkış sonrası yönlendirme davranışının gerçekten protokol ölçütüyle tam örtüşmediğini düşündürüyor.
+- **SUS:** Eski **65**, Yeni **67,5**. Eski SUS (65) eşiğin (68) hafifçe altında, yeni SUS (67,5) de eşiğin hafifçe altında — Ceren diğer üç katılımcıdan farklı olarak yeni sistemi de eşiğin altında puanlıyor; genel ortalamayı aşağı çekecek.
 
 ## Kanıt
 
@@ -76,12 +76,12 @@
 
 ## Sonraki adım
 
-**Netleştirilmesi gereken en önemli nokta: P-Ceren-1 ve P-Ceren-2 aynı kişi mi, iki farklı kişi mi?** SUS puanlarının iki oturumda da harfiyen aynı olması bunu sormayı gerektiriyor — cevaba göre toplam katılımcı sayısı 4 (aynı kişiyse, tek katılımcı sayılır) ya da 5 (iki farklı kişiyse) olur. Ayrıca:
+**En az 1 katılımcı daha gerekiyor** (toplam 4'ten 5'e). Ayrıca:
 - Kisi1'in SUS anketi hâlâ bekleniyor.
 - P-Seray-1'in T4 tamamlama durumu (iki sistemde de) netleştirilmeli.
-- Yeni sistemin T5'te giriş yerine ana sayfaya yönlendirmesi — bu bilinçli bir tasarım mı, yoksa düzeltilmesi gereken bir fark mı, ekip karar vermeli (WBS-6/izlenebilirlik'e not düşülebilir).
+- Yeni sistemin T5'te giriş yerine ana sayfaya yönlendirmesi (iki katılımcıda tekrarlandı) — bu bilinçli bir tasarım mı, yoksa düzeltilmesi gereken bir fark mı, ekip karar vermeli (WBS-6/izlenebilirlik'e not düşülebilir).
 
-Katılımcı sayısı ve belirsizlikler netleşince:
+Tüm katılımcılar ve belirsizlikler netleşince:
 - Tamamlama oranı (katılımcı × görev bazında) hesaplanacak.
 - Görev başına ortalama/medyan süre ve tıklama, eski/yeni ayrı hesaplanacak.
 - Katılımcılar arası ortalama SUS (eski, yeni ayrı) hesaplanacak ve ≥68 eşiğiyle karşılaştırılacak.

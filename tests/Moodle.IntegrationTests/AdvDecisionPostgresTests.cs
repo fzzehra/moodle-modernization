@@ -74,15 +74,15 @@ public sealed class AdvDecisionPostgresTests(CrsPostgresFixture fixture) : IClas
     }
 
     private Scope Open(int? user, int[]? managers = null, Func<ICourseEnrolmentCommand, ICourseEnrolmentCommand>? wrap = null,
-        Func<IAdvisorAssignmentQuery, IAdvisorAssignmentQuery>? wrapAdvisors = null)
+        Func<IAdvisorAssignmentQuery, IAdvisorAssignmentQuery>? wrapAdvisors = null, TimeProvider? clock = null)
     {
         var adv = fixture.CreateAdvContext();
         var crs = fixture.CreateContext();
-        ICourseEnrolmentCommand command = new CrsCourseEnrolmentCommand(crs);
+        ICourseEnrolmentCommand command = new CrsCourseEnrolmentCommand(crs, clock: clock);
         IAdvisorAssignmentQuery advisors = new AdvAdvisorAssignmentQuery(adv);
         var service = new AdvAdvisorDecisionService(new TestUser(user), new TestPolicy(managers ?? []), adv, crs,
             wrapAdvisors is null ? advisors : wrapAdvisors(advisors), new AdvPrerequisiteQuery(adv, crs), new AdvStudentCapacityGate(adv, crs),
-            wrap is null ? command : wrap(command), TimeProvider.System);
+            wrap is null ? command : wrap(command), clock ?? TimeProvider.System);
         return new Scope { Adv = adv, Crs = crs, Service = service };
     }
 
@@ -255,6 +255,31 @@ public sealed class AdvDecisionPostgresTests(CrsPostgresFixture fixture) : IClas
         var enrolment = await EnrolmentAsync(course, student);
         Assert.NotNull(enrolment);
         Assert.Equal(("Student", (int?)advisor), (enrolment.Role, enrolment.EnrolledBy)); // ADV-BR-01: kaydı yapan danışman
+    }
+
+    /// <summary>U-10: sabit sunucu saati; mikrosaniye altı kısım veritabanı hassasiyetine kırpılmalıdır.</summary>
+    private sealed class FixedClock(DateTimeOffset now) : TimeProvider
+    {
+        public override DateTimeOffset GetUtcNow() => now;
+    }
+
+    private static readonly DateTimeOffset ClockNow = new DateTimeOffset(2026, 3, 4, 5, 6, 7, TimeSpan.Zero).AddTicks(1_234_567);
+    private static readonly DateTimeOffset ClockNowAtDatabasePrecision = new DateTimeOffset(2026, 3, 4, 5, 6, 7, TimeSpan.Zero).AddTicks(1_234_560);
+
+    [Fact]
+    public async Task ADV_BR_01_approval_records_the_deciding_advisor_and_EnrolledAt_from_the_same_TimeProvider_as_DecidedAt()
+    {
+        int advisor = NextUser(), student = NextUser(), course = await CourseAsync(max: 5);
+        await AssignAsync(advisor, student);
+        var id = await RequestAsync(course, student);
+
+        await using var s = Open(advisor, clock: new FixedClock(ClockNow));
+        var result = await s.Service.DecideAsync(id, Approve());
+
+        Assert.Equal((EnrolmentRequestStatus.Approved, ClockNowAtDatabasePrecision), (result.Status, result.DecidedAt!.Value));
+        var enrolment = await EnrolmentAsync(course, student);
+        Assert.NotNull(enrolment);
+        Assert.Equal((advisor, ClockNowAtDatabasePrecision), (enrolment.EnrolledBy!.Value, enrolment.EnrolledAt!.Value));
     }
 
     [Fact]

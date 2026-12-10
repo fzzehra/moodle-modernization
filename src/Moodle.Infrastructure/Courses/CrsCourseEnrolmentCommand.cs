@@ -13,11 +13,13 @@ namespace Moodle.Infrastructure.Courses;
 /// mevcut CRS ders kilidi alınır; (1) mevcut kayıt, (2) kontenjandan sayılan Student kayıtlarının sayımı (K2), (3) ekleme ve EnrolledBy/EnrolledAt.
 /// ADV kontenjan kilidini almaz ve ADV'yi çağırmaz: o kilit çağıranın ADV bağlantısındadır (K1).
 /// </summary>
-public sealed class CrsCourseEnrolmentCommand(CrsDbContext db, ILogger<CrsCourseEnrolmentCommand>? logger = null)
+public sealed class CrsCourseEnrolmentCommand(CrsDbContext db, ILogger<CrsCourseEnrolmentCommand>? logger = null,
+    TimeProvider? clock = null)
     : ICourseEnrolmentCommand
 {
     internal const string StudentRole = "Student";
     private readonly ILogger _logger = logger ?? NullLogger<CrsCourseEnrolmentCommand>.Instance;
+    private readonly TimeProvider _clock = clock ?? TimeProvider.System;
 
     public async Task<StudentEnrolmentResult> EnrolStudentAsync(StudentEnrolmentCommand command, CancellationToken ct = default)
     {
@@ -58,7 +60,7 @@ public sealed class CrsCourseEnrolmentCommand(CrsDbContext db, ILogger<CrsCourse
                 var enrolment = new CourseEnrolment
                 {
                     CourseId = command.CourseId, UserId = command.StudentUserId, Role = StudentRole,
-                    EnrolledBy = command.EnrolledByUserId, EnrolledAt = CrsService.UtcNowAtDatabasePrecision(),
+                    EnrolledBy = command.EnrolledByUserId, EnrolledAt = CrsService.UtcNowAtDatabasePrecision(_clock),
                 };
                 db.Enrolments.Add(enrolment);
                 await db.SaveChangesAsync(ct);

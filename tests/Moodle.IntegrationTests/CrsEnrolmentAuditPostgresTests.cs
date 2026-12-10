@@ -1,8 +1,11 @@
 using System.Net;
 using System.Net.Http.Json;
+using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Moodle.Domain.Courses;
 using Moodle.Infrastructure.Courses;
 using Npgsql;
@@ -70,6 +73,36 @@ public sealed class CrsEnrolmentAuditPostgresTests(CrsApiFixture fixture) : ICla
             Assert.Equal(77, listed.EnrolledBy);
             Assert.Equal(created.EnrolledAt, listed.EnrolledAt);
         }
+    }
+
+    /// <summary>U-10: sabit sunucu saati; mikrosaniye altı kısım veritabanı hassasiyetine kırpılmalıdır.</summary>
+    private sealed class FixedClock(DateTimeOffset now) : TimeProvider
+    {
+        public override DateTimeOffset GetUtcNow() => now;
+    }
+
+    private static readonly DateTimeOffset ClockNow = new DateTimeOffset(2026, 3, 4, 5, 6, 7, TimeSpan.Zero).AddTicks(1_234_567);
+    private static readonly DateTimeOffset ClockNowAtDatabasePrecision = new DateTimeOffset(2026, 3, 4, 5, 6, 7, TimeSpan.Zero).AddTicks(1_234_560);
+
+    [Fact]
+    public async Task ADV_BR_01_Manual_enrolment_takes_EnrolledAt_from_the_registered_TimeProvider_at_database_precision()
+    {
+        using var factory = fixture.CreateFactory(userId: 78).WithWebHostBuilder(builder => builder.ConfigureTestServices(services =>
+        {
+            services.RemoveAll<TimeProvider>();
+            services.AddSingleton<TimeProvider>(new FixedClock(ClockNow));
+        }));
+        using var client = factory.CreateClient();
+        var category = await CreateCategoryAsync(client);
+        var course = await CreateCourseAsync(client, category.Id);
+
+        var response = await client.PostAsJsonAsync($"/api/v1/courses/{course.Id}/enrolments", new { userId = 511, role = "Student" });
+
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        var created = (await response.Content.ReadFromJsonAsync<CourseEnrolment>())!;
+        Assert.Equal((78, ClockNowAtDatabasePrecision), (created.EnrolledBy, created.EnrolledAt));
+        var stored = await StoredAsync(created.Id);
+        Assert.Equal((78, ClockNowAtDatabasePrecision), (stored.EnrolledBy, stored.EnrolledAt));
     }
 
     [Fact]

@@ -440,6 +440,36 @@ public sealed class AdvStudentApiTests(CrsApiFixture fixture) : IClassFixture<Cr
         Assert.False(await db.Enrolments.AnyAsync(e => e.CourseId == course && e.UserId == user));
     }
 
+    /// <summary>U-10: sabit sunucu saati; mikrosaniye altı kısım veritabanı hassasiyetine kırpılmalıdır.</summary>
+    private sealed class FixedClock(DateTimeOffset now) : TimeProvider
+    {
+        public override DateTimeOffset GetUtcNow() => now;
+    }
+
+    private static readonly DateTimeOffset ClockNow = new DateTimeOffset(2026, 3, 4, 5, 6, 7, TimeSpan.Zero).AddTicks(1_234_567);
+    private static readonly DateTimeOffset ClockNowAtDatabasePrecision = new DateTimeOffset(2026, 3, 4, 5, 6, 7, TimeSpan.Zero).AddTicks(1_234_560);
+
+    [Fact]
+    public async Task Auto_approval_records_the_student_and_EnrolledAt_from_the_registered_TimeProvider()
+    {
+        var course = await CourseAsync();
+        var user = NextUser();
+        using var factory = Factory(user).WithWebHostBuilder(builder => builder.ConfigureTestServices(services =>
+        {
+            services.RemoveAll<TimeProvider>();
+            services.AddSingleton<TimeProvider>(new FixedClock(ClockNow));
+        }));
+        using var client = factory.CreateClient();
+
+        var id = (await JsonAsync(await client.PostAsync(Submit(course), null), HttpStatusCode.Created))
+            .GetProperty("request").GetProperty("id").GetInt32();
+
+        Assert.Equal((EnrolmentRequestStatus.AutoApproved, 2L), await StateAsync(id));
+        await using var db = fixture.Database.CreateContext();
+        var enrolment = await db.Enrolments.AsNoTracking().SingleAsync(e => e.CourseId == course && e.UserId == user);
+        Assert.Equal((user, ClockNowAtDatabasePrecision), (enrolment.EnrolledBy!.Value, enrolment.EnrolledAt!.Value));
+    }
+
     // ------------------------------------------------------------- K4 ile yarım kalan otomatik onay (200 / 403)
 
     private async Task<int> PendingAsync(int courseId, int userId, bool approval = false)

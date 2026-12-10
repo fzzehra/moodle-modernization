@@ -1,7 +1,7 @@
-# WBS-6 K11 kullanılabilirlik testi — ara sonuç (4/≥5 katılımcı)
+# WBS-6 K11 kullanılabilirlik testi — ara sonuç (6/≥5 katılımcı)
 
 - **Ölçüt (WBS-1 §6):** K11 kullanım kolaylığı. Eşik: tamamlama ≥ %90; süre ve tıklama ≤ eski; SUS ≥ 68.
-- **Durum: KARARA BAĞLANMADI.** Protokol en az 5 katılımcı istiyor ([protokol.md](protokol.md)). Şu ana kadar **4 farklı gerçek katılımcı**: P-Fatma-1 (A), Kisi1 (A), P-Seray-1 (A), Ceren (B — protokolü iki kez uyguladı, kayıtları `P-Ceren-1`/`P-Ceren-2` olarak ayrı tutuldu ama **tek katılımcı** olarak sayılıyor, netleştirildi 09.12.2026). **En az 1 katılımcı daha gerekiyor.** Aşağıdaki sayılar ön izlenim niteliğindedir.
+- **Durum: KARARA BAĞLANMADI.** Protokol en az 5 katılımcı istiyor ([protokol.md](protokol.md)). Şu ana kadar **6 farklı gerçek katılımcı**: P-Fatma-1 (A), Kisi1 (A), P-Seray-1 (A), Ceren (B — protokolü iki kez uyguladı, kayıtları `P-Ceren-1`/`P-Ceren-2` olarak ayrı tutuldu ama **tek katılımcı** olarak sayılıyor, netleştirildi 09.12.2026), Sinem-01 (B) ve Sinem-02 (B) (10.12.2026). Katılımcı sayısı eşiği karşılandı (A 3, B 3); açık noktalar ([Sonraki adım](#sonraki-adım)) kapanmadan karar verilmez. Aşağıdaki sayılar ön izlenim niteliğindedir.
 
 ## P-Fatma-1 sonuçları (08.12.2026)
 
@@ -70,16 +70,45 @@
 - **T5'te her iki oturumda da yeni sistemde "kısmen"**: çıkış yapılıyor ama protokolün beklediği gibi giriş sayfasına değil ana sayfaya yönlendiriliyor. Bu, **Kisi1'in notunda da aynen görülen bir desenle tutarlı** ("üst menüden çıkış yaptı, giriş sayfasına değil ana sayfaya yönlendirildi") — iki ayrı katılımcıda (Ceren ve Kisi1) tekrarlanması bunun tesadüf değil, yeni sistemin çıkış sonrası yönlendirme davranışının gerçekten protokol ölçütüyle tam örtüşmediğini düşündürüyor.
 - **SUS:** Eski **65**, Yeni **67,5**. Eski SUS (65) eşiğin (68) hafifçe altında, yeni SUS (67,5) de eşiğin hafifçe altında — Ceren diğer üç katılımcıdan farklı olarak yeni sistemi de eşiğin altında puanlıyor; genel ortalamayı aşağı çekecek.
 
+## Sinem-01 ve Sinem-02 sonuçları (B grubu, 10.12.2026)
+
+İki insan katılımcı (Sinem-01: Sinem, Sinem-02: ikinci katılımcı) görevleri tarayıcıda kendisi yaptı. Süre ve tıklamalar [ölçüm aracıyla](olcum-araci/README.md) otomatik kaydedildi (F8 ile F9/F10 arası, 120 sn sınır). Ham kayıtlar ve doğrulamalar [olcum-kaniti.json](olcum-kaniti.json)'dadır.
+
+| Görev | Eski: tamamlandı / süre / tıklama | Yeni: tamamlandı / süre / tıklama |
+| --- | --- | --- |
+| **Sinem-01** | | |
+| T1 Giriş | evet / 12,006 sn / 3 | evet / 41,586 sn / 5 |
+| T2 SENG101'i bul | evet / 10,841 sn / 1 | evet / 13,959 sn / 2 |
+| T3 Ödev 1'i aç | evet / 8,581 sn / 1 | evet / 17,834 sn / 4 |
+| T4 Not defteri | **hayır** / 23,512 sn / 3 (kaynak dosyası açıldı) | evet / 17,168 sn / 2 |
+| T5 Çıkış | evet / 6,409 sn / 2 | **kısmen** / 7,166 sn / 1 |
+| **Sinem-02** | | |
+| T1 Giriş | evet / 11,961 sn / 3 | evet / 11,399 sn / 4 |
+| T2 SENG101'i bul | evet / 8,511 sn / 2 | evet / 6,930 sn / 3 |
+| T3 Ödev 1'i aç | evet / 5,591 sn / 1 | evet / 5,192 sn / 2 |
+| T4 Not defteri | **hayır** / 11,522 sn / 1 (ödev değerlendirme ekranı açıldı) | evet / 9,844 sn / 3 |
+| T5 Çıkış | evet / 11,212 sn / 3 (tarayıcı geri 1 tıklama sayıldı) | **kısmen** / 3,521 sn / 1 |
+
+- **Ortam:** Eski sistem `localhost:8000` (moodle-docker). Yeni sistem, protokoldeki `localhost:8080` yerine **`localhost:8190`** (K11 ortamı, uygulama `b730d67`). Neden: 8080 ortamında SENG101'de "Ödev 1" yok (ödevler Vize, Final, Proje); bu haliyle T3 yeni sistemde yapılamazdı. 8190'daki veri eski Moodle ile eşleşiyor (SENG101 Ödev 1/2, `ogretmen1` düzenleme yetkili öğretmen). Diğer katılımcıların hangi yeni sistem ortamını kullandığı kayıtlı değil; ortamlar arası karşılaştırmada bu dikkate alınmalı.
+- **Hesap ve geçerli oturumlar:** İki katılımcı ilk denemede yeni sistemde yanlışlıkla öğrenci hesabıyla (`ogrenci1`) giriş yaptı. Bu iki oturum değerlendirme dışında bırakıldı (Sinem-01: T1–T2'den sonra kesildi; Sinem-02: T1–T5 tamamlandı). Tablodaki dört oturumun `ogretmen1` ile yapıldığı iki sistemin sunucu oturum kayıtlarıyla doğrulandı.
+- **Öğrenme etkisi:** Geçerli yeni sistem oturumları, aynı sistemde aynı görevlerle yapılmış bir öğrenci hesabı denemesinden sonra geldi. Sinem-02 beş görevin tamamını öğrenci hesabıyla bir kez yapmıştı; Sinem-01 T1–T2'yi yapmıştı. Bu yüzden yeni sistem süre ve tıklamaları bu iki katılımcıda büyük olasılıkla iyimserdir. Grup B sırası (önce yeni, sonra eski) fiilen yeni → yeni → eski olduğundan, eski sistem oturumu da iki geçişten sonra geldi. Sıralama dengesine bu iki katılımcının katkısı zayıflamıştır.
+- **Doğrulama düzeltmeleri (kolaylaştırıcı F9 basmıştı):** Ham süre, tıklama ve zaman damgaları değiştirilmedi; yalnızca tamamlanma değeri başarı ölçütüne göre belirlendi.
+  - Eski T4, iki katılımcıda **hayır**. Sinem-01 ders sayfasından "SENG101 Ders Notları" dosyasını açtı. Sinem-02 ödevin "Grade" bağlantısıyla ödev değerlendirme ekranına (`action=grader`) gitti. Olay günlüklerine göre ikisinde de ders not defteri (`grade/report`) açılmadı.
+  - Yeni T5, iki katılımcıda **kısmen**. Oturum kapandı (sunucuda çıkış kaydı var) ama giriş sayfası yerine ana sayfa açıldı. Bu, P-Ceren-1/2 ile aynı kural ve aynı desen.
+- **SUS:**
+  - Sinem-01: yeni **70**, eski **57,5**. İkisi de ham oturum kaydında yok, **sonradan aktarılan katılımcı beyanı** olarak girildi. Yeni sistem oturumu SUS terminale girilmeden kapatıldı (cevaplar 3 2 3 2 3 1 4 2 4 2). Eski sistem cevaplarının (2 3 3 2 3 2 3 2 3 2) katılımcıya göre test sırasında terminale girildiği belirtildi, ama ham kayıtta bulunmuyor.
+  - Sinem-02: yeni **55**, eski **50**. İkisi de oturum sonunda terminale girildi ve "e" ile onaylandı. Eski sistemdeki on cevabın hepsi 3 (tamamen nötr) ve değerlendirme dışı öğrenci oturumundaki cevaplarla aynı; bu tek başına geçersizlik nedeni sayılmadı.
+
 ## Kanıt
 
-[sonuc-sablonu.csv](sonuc-sablonu.csv) · [sus-sonuc-sablonu.csv](sus-sonuc-sablonu.csv)
+[sonuc-sablonu.csv](sonuc-sablonu.csv) · [sus-sonuc-sablonu.csv](sus-sonuc-sablonu.csv) · [olcum-kaniti.json](olcum-kaniti.json) (Sinem-01/Sinem-02 ham ölçüm ve doğrulama kaydı) · [ölçüm aracı](olcum-araci/README.md)
 
 ## Sonraki adım
 
-**En az 1 katılımcı daha gerekiyor** (toplam 4'ten 5'e). Ayrıca:
+Katılımcı sayısı eşiği karşılandı (6 katılımcı; A 3, B 3). Karar öncesi kapanması gerekenler:
 - Kisi1'in SUS anketi hâlâ bekleniyor.
 - P-Seray-1'in T4 tamamlama durumu (iki sistemde de) netleştirilmeli.
-- Yeni sistemin T5'te giriş yerine ana sayfaya yönlendirmesi (iki katılımcıda tekrarlandı) — bu bilinçli bir tasarım mı, yoksa düzeltilmesi gereken bir fark mı, ekip karar vermeli (WBS-6/izlenebilirlik'e not düşülebilir).
+- Yeni sistemin T5'te giriş yerine ana sayfaya yönlendirmesi (Kisi1, Ceren, Sinem-01 ve Sinem-02'de tekrarlandı) — bu bilinçli bir tasarım mı, yoksa düzeltilmesi gereken bir fark mı, ekip karar vermeli (WBS-6/izlenebilirlik'e not düşülebilir).
 
 Tüm katılımcılar ve belirsizlikler netleşince:
 - Tamamlama oranı (katılımcı × görev bazında) hesaplanacak.

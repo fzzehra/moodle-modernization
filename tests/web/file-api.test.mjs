@@ -143,3 +143,18 @@ for (const body of ['{}', '{"token":""}', '{"token":42}']) {
         assert.equal(calls, 1);
     });
 }
+
+test("restore and delete send the antiforgery token (CookieWriteProtection, ekip kararı 10.12)", async () => {
+    for (const [path, method] of [["/app/api/v1/files/5/restore", "POST"], ["/app/api/v1/files/5", "DELETE"]]) {
+        let sent;
+        globalThis.fetch = async (url, options) => {
+            if (url.pathname === "/app/api/v1/antiforgery") return { status: 200, text: async () => '{"token":"csrf-test"}' };
+            sent = { url, options };
+            return { status: method === "POST" ? 200 : 204, text: async () => (method === "POST" ? "{}" : "") };
+        };
+        await send(path, method, method === "POST" ? '{"name":"a.txt"}' : null);
+        assert.equal(sent.url.pathname, path);
+        assert.equal(sent.options.method, method);
+        assert.equal(sent.options.headers["X-CSRF-TOKEN"], "csrf-test");
+    }
+});

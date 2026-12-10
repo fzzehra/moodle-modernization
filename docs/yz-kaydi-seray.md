@@ -156,3 +156,13 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: yok (inceleme bekliyor).
 **Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ~0,2 saat (oturum süresi, 08.12.2026 19:25–19:40 UTC, tahmin)
 **Kanıt:** `seray/file-cop-kutusu-arayuz` (commit bekliyor). JS 63/63 yerelde geçti. `e2e` işi yerelde koşulamadı (bulutta ClamAV imza sunucusu 403); ilk sonucu PR'ın CI koşusu verecek.
+
+## 15. FILE silme/geri alma uçlarında CSRF korumasının testle güvenceye alınması
+
+**Model ve sürüm:** Claude Opus 5.5 (Claude Code, bulut oturumu)
+**Kullanılan adım(lar):** Kod inceleme, birim testi ve JS testi yazma, mutasyonla doğrulama
+**Verilen bağlam:** Ekip kararı (10.12.2026): `DELETE /files/{id}` ve `POST /files/{id}/restore` `CookieWriteProtection` kapsamında olmalı; `CookieWriteProtection.cs`, `FileEndpoints.cs`, `FileTrashEndpoints.cs`, `file-api.js`
+**Yapılan iş:** İnceleme sonucunda iki ucun süzgece İrem'in `8c85773` commit'iyle (main'de) zaten alındığı ve `file-api.js`'in tüm FILE yazmalarında `X-CSRF-TOKEN` gönderdiği görüldü; kod değişikliği gerekmedi. Sunucu tarafında bunu doğrulayan test yoktu. `FileCsrfProtectionTests` eklendi (iki uç × jetonsuz istek işleyiciye ulaşmadan `400 invalid_csrf`, geçerli jetonla işleyiciye ulaşır); `file-api.test.mjs`'e restore/delete jeton testi eklendi.
+**Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: yok (inceleme bekliyor).
+**Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ~0,2 saat (oturum süresi, 10.12.2026 12:21–12:40 UTC, tahmin)
+**Kanıt:** Yeni birim testleri 4/4, JS `file-api.test.mjs` 37/37. Süzgeç `FileTrashEndpoints`'ten kaldırılınca restore testleri kırılıyor (mutasyon kontrolü).

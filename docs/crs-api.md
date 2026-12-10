@@ -161,9 +161,20 @@ doğrulanmaz. Kayıttaki `role`, gerçek AUTH'ta o dersteki yetkileri belirler.
   sözleşmenin ekip kararıyla değiştirilmesini gerektirir.
 - **Ders silme ve diğer modüller (CRS-FR-05, NFR-02):** CRS kendi kayıtlarını aynı
   transaction'da siler ve `course.deleted` olayını kayıtlı `ICrsEventExtension`
-  uzantılarına iletir (`CrsEventDispatchWorker`, PR #47). ASG, GRD ve FILE için henüz
-  üretim uzantısı yoktur; bu modüllerin ders verileri silmeden sonra kalır (dersin
-  varlığını denetledikleri için erişilemez). Temizlik ilgili modüllerin işidir.
+  uzantılarına iletir (`CrsEventDispatchWorker`, PR #47). ASG, GRD, FILE ve ADV üretim
+  uzantıları `DependencyInjection.cs`'te kayıtlıdır (ASG/GRD #51, ADV #140):
+  `GrdCourseDeletedExtension` önce çalışır ve ödev notlarını, not kalemlerini ve
+  kategorileri siler; `AsgCourseDeletedExtension` ödevleri, teslimleri ve teslim
+  kurallarını siler ve `mod_assign` dosya kayıtlarını çöpe taşır;
+  `FileCourseDeletedExtension` dersin genel `course` dosyalarını çöpe taşır;
+  `AdvCourseDeletedExtension` dersin ön şart kurallarını, kontenjan satırını ve
+  tamamlama kayıtlarını siler. Kayıt talepleri karar geçmişini korumak için silinmez:
+  olay zamanı `CourseDeletedAt` olarak yazılır, karar verilmiş talepler durumlarını
+  korur, bekleyen (`Pending`) talepler `CourseDeleted` durumuyla kapatılır ([ADV.md §8
+  (U-8)](donusum/ADV.md#8-ders-silindiğinde-adv-verisi-u-8)). Uzantılar commit
+  sonrasında çalıştığından modüller arası temizlik zaman içinde tamamlanır; fiziksel
+  dosya içeriği saklama süresi sonunda temizlik göreviyle silinir. Uygulama ve test
+  kanıtı için izlenebilirlik matrisindeki CRS-FR-05 satırına bakınız.
 - `EnrolAsync` üzerindeki YZ taslağı açıklaması korunmuştur.
 
 ## Doğrulama

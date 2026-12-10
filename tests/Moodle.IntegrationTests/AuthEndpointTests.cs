@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -41,6 +42,25 @@ public sealed class AuthEndpointTests(AuthPostgresFixture fixture) : IClassFixtu
         Assert.Equal(HttpStatusCode.NoContent, (await client.PostAsync("/api/v1/auth/logout", null)).StatusCode);
         var afterLogout = (await (await client.GetAsync("/api/v1/auth/session")).Content.ReadFromJsonAsync<SessionResponse>())!;
         Assert.False(afterLogout.Authenticated);
+    }
+
+    // K11 kullanılabilirlik testinde bulundu (4 katılımcıda tekrarlanan tek fark): NavMenu'deki
+    // "Çıkış yap" bağlantısının gittiği düz GET /logout ucu, oturumu kapattıktan sonra anonim ana
+    // sayfaya değil giriş sayfasına yönlendirmeli.
+    [Fact]
+    public async Task Page_logout_redirects_to_the_login_page()
+    {
+        var factory = fixture.CreateFactory();
+        var username = Unique("ogrenci");
+        await AuthPostgresFixture.SeedUserAsync(factory, username, "parola1234");
+        using var client = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+
+        Assert.Equal(HttpStatusCode.OK,
+            (await client.PostAsJsonAsync("/api/v1/auth/login", new { username, password = "parola1234" })).StatusCode);
+
+        var response = await client.GetAsync("/logout");
+        Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
+        Assert.Equal("/login", response.Headers.Location?.OriginalString);
     }
 
     // T-AUTH-05, AUTH-FR-05, NFR-01/02: yanlış parola ve var olmayan kullanıcı aynı genel mesajı alır.

@@ -1,5 +1,7 @@
 # K11 B grubu sonuçları
 
+Ölçüm sorumlusu: Sinem Sarıçiçek
+
 AI01 ve AI02, önce yeni sistemde (`:8190`), ardından eski Moodle’da (`:8000`) `ogretmen1` hesabıyla giriş yaptı. Dört sistem oturumunda da giriş başarılı oldu.
 
 ## Görev sonuçları
@@ -42,4 +44,4 @@ AI01 ve AI02, önce yeni sistemde (`:8190`), ardından eski Moodle’da (`:8000`
 | AI02 | yeni | 4 · 2 · 4 · 1 · 4 · 2 · 4 · 2 · 4 · 1 | 80 |
 | AI02 | eski | 3 · 3 · 4 · 2 · 3 · 2 · 3 · 2 · 4 · 2 | 65 |
 
-[Görev CSV](sonuc-sablonu.csv) · [SUS CSV](sus-sonuc-sablonu.csv) · [Ham ölçüm kanıtı](yz-olcum-kaniti.json)
+[Görev CSV](sonuc-sablonu.csv) · [SUS CSV](sus-sonuc-sablonu.csv) · [Ham ölçüm kanıtı](olcum-kaniti.json)

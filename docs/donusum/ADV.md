@@ -158,17 +158,17 @@ Sözleşme §5.5 kontrol sırasını ve §6 protokolünü belirledi. Kararlar:
 
 ### Yolu
 
-Ekip kararıyla CRS kayıt tablosuna `EnrolledBy` ve `EnrolledAt` eklendi (#85). Değerler yalnız kayıt oluşturulurken yazılır, güncellemeler değiştirmez; istemci bu alanları gönderemez. Eski kayıtlar ve örnek veri için bilgi uydurulmadı, `null` kalır. Elle kayıt ucunun da alanları doldurması Sinem'in önerisidir (U-10), ekip cevabı bekler. ADV yolunda `CrsCourseEnrolmentCommand` aynı alanları yazar (#117). Aktarımdaki `modifierid → EnrolledBy` eşlemesi Seray'ın işidir (#127).
+Ekip kararıyla CRS kayıt tablosuna `EnrolledBy` ve `EnrolledAt` eklendi (#85). Değerler yalnız kayıt oluşturulurken yazılır, güncellemeler değiştirmez; istemci bu alanları gönderemez. Eski kayıtlar ve örnek veri için bilgi uydurulmadı, `null` kalır. **U-10 ekip kararı (10.12.2026):** `EnrolledBy` elle kayıtta oturumdaki kullanıcı, danışman onayında kararı veren danışman, otomatik onayda öğrencinin kendisidir; `EnrolledAt` sunucu saatidir (`TimeProvider`). Karar üç kayıt yolunda da uygulanır. `EnrolledBy` kurala zaten uyuyordu. `EnrolledAt` #196 ile üç yolda da kayıtlı `TimeProvider`'dan okunur ve veritabanı hassasiyetine (mikrosaniye) kırpılır (`CrsService.UtcNowAtDatabasePrecision`). ADV yolunda `CrsCourseEnrolmentCommand` aynı alanları yazar (#117). Aktarımdaki `modifierid → EnrolledBy` eşlemesi Seray'ın işidir (#127).
 
 ### Yenide
 
-`crs_enrolments.EnrolledBy` (`integer`, FK yok) ve `EnrolledAt` (`timestamptz`), nullable ve varsayılansız (migration `20261205134752_CrsEnrolmentAudit`). Elle kayıtta oturum kullanıcısı ve sunucu zamanı, ADV otomatik onayında talebi veren öğrenci ve sunucu zamanı yazılır. Danışman kararının bilgisi (karar veren, gerekçe) ADV 2'dedir.
+`crs_enrolments.EnrolledBy` (`integer`, FK yok) ve `EnrolledAt` (`timestamptz`), nullable ve varsayılansız (migration `20261205134752_CrsEnrolmentAudit`). Elle kayıtta oturum kullanıcısı, ADV danışman onayında kararı veren danışman, ADV otomatik onayında talebi veren öğrenci yazılır. Kayıt zamanı üç yolda da `TimeProvider`'dan okunan sunucu zamanıdır (U-10, #196). Danışman kararının bilgisi (karar veren, gerekçe) ADV 2'dedir.
 
 ### Kanıt
 
 | Gereksinim | Test | Kanıt türü ve sonuç |
 | --- | --- | --- |
-| ADV-BR-01 (ADV 1 tarafı) | `CrsEnrolmentAuditPostgresTests` (6), `CrsEnrolmentAuditTests` (birim), `CrsCourseEnrolmentCommandPostgresTests.Command_enrols_with_audit_counts_only_active_students_and_retries_idempotently`, otomatik onay testi | **Yeni koşu:** geçti. Danışman karar kaydı ADV-FR-05 altında izlenir. T-ADV-BR01 **Aynı**. Öğrencinin kendi kaydında ve yöneticinin elle kaydında, iki sistem de işlemi yapan kullanıcıyı ve kayıt anını (±5 sn) yazdı. [#186 karşılaştırma raporu](../../ortam/testler/karsilastirma/evidence/t-adv-k/RAPOR.md) |
+| ADV-BR-01 (ADV 1 tarafı) | `CrsEnrolmentAuditPostgresTests` (6), `CrsEnrolmentAuditTests` (birim), `CrsCourseEnrolmentCommandPostgresTests.Command_enrols_with_audit_counts_only_active_students_and_retries_idempotently`, otomatik onay testi; U-10 `TimeProvider` regresyonları (#196, sahte saatle): `CrsEnrolmentAuditPostgresTests.ADV_BR_01_Manual_enrolment_takes_EnrolledAt_from_the_registered_TimeProvider_at_database_precision`, `AdvStudentApiTests.Auto_approval_records_the_student_and_EnrolledAt_from_the_registered_TimeProvider`, `AdvDecisionPostgresTests.ADV_BR_01_approval_records_the_deciding_advisor_and_EnrolledAt_from_the_same_TimeProvider_as_DecidedAt` | **Yeni koşu:** geçti. #196 dalında (ağacı main `85e227f` ile aynı) sahte saat regresyonları 3/3; düzeltme geri alınınca iki API testi gerçek saati yazdığı için başarısız oldu, danışman testi derlenmedi. Aynı dalda ADV ve CRS entegrasyon 401/401, birim 383/383 (10.12.2026). Merge sonrası main `85e227f`: CI #378 ve SonarCloud #225 başarılı (birim 912/912; entegrasyon 863 başarılı, 2 atlanan, 0 başarısız). Danışman karar kaydı ADV-FR-05 altında izlenir. T-ADV-BR01 **Aynı**. Öğrencinin kendi kaydında ve yöneticinin elle kaydında, iki sistem de işlemi yapan kullanıcıyı ve kayıt anını (±5 sn) yazdı. [#186 karşılaştırma raporu](../../ortam/testler/karsilastirma/evidence/t-adv-k/RAPOR.md) |
 
 ## 5. Ders tamamlama verisi ve aktarımı
 
@@ -204,7 +204,7 @@ Moodle'da kayıt ve yetki kontrolleri bağlam ve yetenek üzerinden `has_capabil
 
 ### Yolu
 
-K4 ile ADV yetenekleri `CapabilityRules`'a eklendi (İrem, #123). WBS-2 ve sözleşmeler kontenjan yönetimi için yol tanımlamadığından `/advising-settings` yolları **geçici tasarım kararıdır** ve ekip onayını bekler ([WBS-4 §1.11](../WBS-4-yeni-islevler-aktarim.md), #125). Ayar yazımı K1 kilidini alır ve dersin varlığını kilit altında yeniden doğrular (silme işi bekleyen ders `404`).
+K4 ile ADV yetenekleri `CapabilityRules`'a eklendi (İrem, #123). WBS-2 ve sözleşmeler kontenjan yönetimi için yol tanımlamadığından `/advising-settings` yolları önce geçici tasarım kararı olarak eklendi ([WBS-4 §1.11](../WBS-4-yeni-islevler-aktarim.md), #125); ekip 10.12.2026'da yolları mevcut haliyle kabul etti. Ayar yazımı K1 kilidini alır ve dersin varlığını kilit altında yeniden doğrular (silme işi bekleyen ders `404`).
 
 ### Yenide
 
@@ -328,10 +328,10 @@ ADV-FR-04, ADV-FR-05 ve ADV-NFR-01 için T-ADV-04, 05 ve 08 geliştirme kanıtla
 | Tamamlama aktarımı ile ders silme eşzamanlılığı (U-8) | İrem, Zehra ve Seray’ın onayıyla tamamlama aktarımı üretime geçişten önce, ders silme kapalıyken yapılır. Bu operasyonel prosedür kod tarafından zorlanmaz. PostgreSQL 17.12 üzerindeki izole `moodle_k11` kopyasında salt okunur sorgu 0 yetim tamamlama döndürdü. Kopyada tamamlama kaydı 0 olduğundan dolu veri davranışı bu koşunun kapsamı dışındadır. [Aktarım raporu](../../ortam/testler/wbs4-auth-crs-gercek/ilk-report.md#u-8-salt-okunur-hedef-kontrolü-09122026) |
 | ADV 2 ret dalında silinmiş ders kontrolü (U-8) | Görev 15’te ret yolu yaşam döngüsü kilidi altında dersi yeniden doğrular. Silme commit edilirse `409 adv_course_deleted` döner ve talep Pending kalır. Bekleyen silme işi de kararı engeller. [PostgreSQL testleri](../../tests/Moodle.IntegrationTests/AdvDecisionPostgresTests.cs) |
 | `modifierid` → `EnrolledBy` | Moodle son değiştireni tutabilir; yeni sistem ilk kaydı yapanı tutar. Sonradan güncellenmiş Moodle kayıtlarında aktarılan değer farklı anlam taşır (aktarım kayıp bilgi raporu). |
-| Elle kayıt ucunun `EnrolledBy/EnrolledAt` yazması (U-10) | Uygulanmış öneri; ekip cevabı bekliyor. |
-| `/advising-settings` yolları | Geçici tasarım kararı; ekip onayı bekliyor. |
+| `EnrolledBy/EnrolledAt` yazımı (U-10) | Ekip kararı (10.12.2026). `EnrolledBy` elle kayıtta oturumdaki kullanıcı, danışman onayında kararı veren danışman, otomatik onayda öğrencinin kendisidir; kod uyar. Aktarımda önceki kararlar korunur: `modifierid` 0 → `null`, `modifierid` son düzenleyeni gösterebilir (yukarıdaki satır). `EnrolledAt` üç yolda da `TimeProvider`'dan okunur (#196). Karar üç kayıt senaryosunda uygulandı (§4). |
+| `/advising-settings` yolları | Ekip kararıyla mevcut haliyle kabul edildi (10.12.2026, #125). |
 | Danışman ataması yönetimi | Atama yazan servis, API veya aktarım yok. |
-| Moodle tamamlama verisinin gerçek aktarımı | **Nihai kabul yapılmadı.** 07.12.2026'da gerçek Moodle kurulumuyla (izole, ekip örnek verisi) koşu 0/0/0 ile başarılı oldu; kaynakta tamamlama kaydı yoktu. Özgün volume'ün 06.12 soğuk kopyasında da tablo boş; orada ADV adımı çalıştırılmadı. Canlı veritabanında bağımsız sayım yapılmadı. Dolu veriyle aktarım yalnız sentetik test verisiyle doğrulandı. Nihai kabul için U-8 kararı, kaynak kopyası kararı ve bağımsız mutabakat gerekir (§5). |
+| Moodle tamamlama verisinin gerçek aktarımı | **Nihai kabul yapılmadı.** 07.12.2026'da gerçek Moodle kurulumuyla (izole, ekip örnek verisi) koşu 0/0/0 ile başarılı oldu; kaynakta tamamlama kaydı yoktu. Özgün volume'ün 06.12 soğuk kopyasında da tablo boş; orada ADV adımı çalıştırılmadı. Canlı veritabanında bağımsız sayım yapılmadı. Dolu veriyle aktarım yalnız sentetik test verisiyle doğrulandı. U-8 prosedürü onaylandı (yukarıdaki U-8 satırı). Nihai kabul için kaynak kopyası kararı ve bağımsız mutabakat gerekir (§5). |
 
 ## YZ kullanımı ve doğrulanabilir insan katkısı
 

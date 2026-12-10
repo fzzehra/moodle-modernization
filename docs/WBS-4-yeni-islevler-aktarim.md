@@ -49,7 +49,7 @@ ADV veri modeli, beş ortak arayüz ve sahte gerçeklemeleri; ADV-FR-01, 02, 03,
 | ADV-BR-03 | K | — | Kontenjan kontrolü K1 kilidi altında (§1.8, §1.9). Kontenjan yönetimi servisi ve API'si var (§1.11). Yönetim arayüzü #165 ile main’de. T-ADV-06 Aynı, T-ADV-06-TF bilinçli Fark. [#186 karşılaştırma raporu](../ortam/testler/karsilastirma/evidence/t-adv-k/RAPOR.md) |
 | ADV-BR-04 | K | — | Talebi yalnız sahibi, atanmış danışmanı ve site yöneticisi görüyor (§1.9). `adv.request.create` öğrenci talep ucunda ders bağlamında uygulanıyor (#158). `adv.capacity.manage` ayar uçlarında ders bağlamında uygulanıyor (§1.11). `adv.prerequisite.manage` ön şart yazım uçlarında ders bağlamında uygulanıyor (§1.14). Danışman kararı yetkisi ADV 2’dedir (§2). T-ADV-BR04 Kısmen. [#186 karşılaştırma raporu](../ortam/testler/karsilastirma/evidence/t-adv-k/RAPOR.md) |
 
-Ekip kararı (§0, ADV-BR-01): CRS kayıt tablosuna `EnrolledBy` ve `EnrolledAt` eklenir. Aktarımda bu alanlar `user_enrolments.modifierid` ve `timecreated` ile doldurulur, eski kayıtlarda boş olabilir. Mevcut elle kayıt ucunun da bu alanları doldurması Sinem'in önerisidir (U-10) ve ekip cevabı bekliyor.
+Ekip kararı (§0, ADV-BR-01): CRS kayıt tablosuna `EnrolledBy` ve `EnrolledAt` eklenir. Aktarımda bu alanlar `user_enrolments.modifierid` ve `timecreated` ile doldurulur, eski kayıtlarda boş olabilir. Mevcut elle kayıt ucunun da bu alanları doldurması Sinem'in önerisidir (U-10) ve ekip cevabı bekliyor. **Güncelleme (10.12.2026):** ekip U-10'u karara bağladı; karar üç kayıt yolunda uygulandı; `EnrolledAt` #196 ile `TimeProvider`'dan okunur. Kapsam ve kanıt [ADV.md §4](donusum/ADV.md#4-kaydı-yapan-ve-kayıt-zamanı-adv-br-01-adv-1-tarafı) bölümündedir.
 
 ### 1.2 Tasarım
 
@@ -96,7 +96,7 @@ Bağımsız WBS-5 karşılaştırması yapılmadı. Aktarılmış veriyle doğru
 
 - **ADV-BR-01 tamamlanmadı.** Karar bilgisini taşıyan ADV kayıt talebi ve onaylanan talebi kaydeden `ICourseEnrolmentCommand` yok. Komut gerçeklemesi aynı alanları ayrıca yazmalıdır.
 - **`modifierid` son düzenleyeni gösterebilir.** Moodle `user_enrolments.modifierid` alanını kayıt oluşturulurken yazar (`public/lib/enrollib.php:2145-2147`), ancak `update_user_enrol()` her güncellemede üzerine yazar (`public/lib/enrollib.php:2261-2262`). Yeni sistemde `EnrolledBy` yalnız ilk kaydı yapanı tutar. Ekip kararındaki `modifierid → EnrolledBy` eşlemesi değiştirilmedi. Bu yüzden sonradan güncellenmiş Moodle kayıtlarında aktarılan değer, ilk kaydı yapanı değil son değiştireni gösterir. Moodle satırında ilk kaydı yapanı ayrıca tutan bir alan yok. `timecreated → EnrolledAt` eşlemesinde bu sorun yok. Bu fark aktarımın kaybolan veya değişen bilgi raporunda belirtilmeli (Seray, §4.6). [ADV ortak sözleşmeleri §7](ADV-Ortak-Sozlesmeler-v3.md)
-- **U-10 açık.** Elle kayıt ucunun da alanları doldurması ekip kararı değil, uygulanmış bir öneridir.
+- **U-10 açık.** Elle kayıt ucunun da alanları doldurması ekip kararı değil, uygulanmış bir öneridir. **Güncelleme (10.12.2026):** ekip kararıyla kapandı; karar üç kayıt yolunda uygulandı, `EnrolledAt` `TimeProvider` kullanır (#196, [ADV.md §4](donusum/ADV.md#4-kaydı-yapan-ve-kayıt-zamanı-adv-br-01-adv-1-tarafı)).
 - Örnek veri kayıtları ve migration öncesi satırlar `null` döner. Arayüzde bu alanlar gösterilmiyor.
 
 ### 1.7 ADV iskeleti ve veritabanı altyapısı (06.12.2026)
@@ -254,7 +254,7 @@ COMMIT;
 | Servis | `src/Moodle.Infrastructure/Advising/AdvCourseAdvisingSettingsService.cs`; DI kaydı `DependencyInjection.cs` |
 | API | `src/Moodle.Api/Advising/AdvEndpoints.cs` (`AdvAuthorization`, `AdvisingSettingsRequest`); `Program.cs` |
 
-**API (geçici tasarım kararı):** WBS-2 §3.3.2 ve ADV ortak sözleşmeleri kontenjan yönetimi için yol tanımlamıyor. Aşağıdaki yollar geçici tasarım kararıdır ve ekip onayını bekler. Biçim mevcut sözleşmelere uyar: `/api/v1` öneki, `/courses/{courseId}/…` kaynak yolu, WBS-2 §3.6.4 hata gövdesi, GRD'deki gibi ilk kayıtta `version: 0` ve bilinmeyen alanda `400`.
+**API (geçici tasarım kararı):** WBS-2 §3.3.2 ve ADV ortak sözleşmeleri kontenjan yönetimi için yol tanımlamıyor. Aşağıdaki yollar geçici tasarım kararıdır ve ekip onayını bekler. **Güncelleme (10.12.2026):** ekip yolları mevcut haliyle kabul etti. Biçim mevcut sözleşmelere uyar: `/api/v1` öneki, `/courses/{courseId}/…` kaynak yolu, WBS-2 §3.6.4 hata gövdesi, GRD'deki gibi ilk kayıtta `version: 0` ve bilinmeyen alanda `400`.
 
 | Metot | Yol | Gövde | Yanıt |
 | --- | --- | --- | --- |

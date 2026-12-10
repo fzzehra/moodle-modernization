@@ -1,10 +1,12 @@
 using System.Collections.Concurrent;
+using System.Data.Common;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Moodle.Application.Abstractions;
@@ -708,6 +710,76 @@ public sealed class AdvStudentApiTests(CrsApiFixture fixture) : IClassFixture<Cr
         // Servis kontrol sırası: etkin Student ve bekleyen talep yok → 409 adv_already_enrolled (uygulama davranışı).
         await AssertErrorAsync(response, HttpStatusCode.Conflict, AdvErrorCodes.AlreadyEnrolled);
         Assert.Equal((EnrolmentRequestStatus.AutoApproved, 2L), await StateAsync(id));
+        Assert.Equal(1, await RequestCountAsync(course));
+        Assert.Equal(1, await EnrolmentCountAsync(course));
+    }
+
+    /// <summary>
+    /// Yeni talep yazımından önce, K1 ve U-8 kilitleri alındıktan sonraki ilk danışma kilidi çağrısını bekletir. Eşzamanlı
+    /// gönderimde ön kontrolleri (kayıt yok, Pending yok) geçmiş bir isteğin, başka bir gönderimin otomatik onayı commit
+    /// edilene kadar kilit öncesinde kalmasını deterministik kurar.
+    /// </summary>
+    private sealed class PauseFirstAdvisoryLock : DbCommandInterceptor
+    {
+        private int _seen;
+        public TaskCompletionSource Reached { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        public TaskCompletionSource Release { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        private async Task PauseAsync(DbCommand command)
+        {
+            if (command.CommandText.Contains("pg_advisory_xact_lock", StringComparison.Ordinal) && Interlocked.Increment(ref _seen) == 1)
+            {
+                Reached.TrySetResult();
+                await Release.Task;
+            }
+        }
+
+        public override async ValueTask<InterceptionResult<int>> NonQueryExecutingAsync(
+            DbCommand command, CommandEventData eventData, InterceptionResult<int> result, CancellationToken cancellationToken = default)
+        {
+            await PauseAsync(command);
+            return result;
+        }
+
+        public override async ValueTask<InterceptionResult<DbDataReader>> ReaderExecutingAsync(
+            DbCommand command, CommandEventData eventData, InterceptionResult<DbDataReader> result, CancellationToken cancellationToken = default)
+        {
+            await PauseAsync(command);
+            return result;
+        }
+    }
+
+    [Fact]
+    public async Task Submission_that_passed_prechecks_before_a_concurrent_auto_approval_committed_is_409_and_writes_no_second_row()
+    {
+        var course = await CourseAsync();
+        var student = NextUser();
+        var pause = new PauseFirstAdvisoryLock();
+        using var pausedFactory = Factory(student).WithWebHostBuilder(builder => builder.ConfigureTestServices(services =>
+            services.ConfigureDbContext<Moodle.Infrastructure.Advising.AdvDbContext>(options => options.AddInterceptors(pause))));
+        using var factory = Factory(student);
+        using var pausedClient = pausedFactory.CreateClient();
+        using var client = factory.CreateClient();
+
+        // Bekletilen gönderim K4'ü ve servis ön kontrollerini geçti, yeni talep yazımının kilidinde duruyor.
+        var paused = pausedClient.PostAsync(Submit(course), null);
+        await pause.Reached.Task.WaitAsync(TimeSpan.FromSeconds(30));
+        HttpResponseMessage response;
+        try
+        {
+            // Diğer gönderim Pending satırını yazar, otomatik onaylar ve CRS kaydını commit eder.
+            var first = await client.PostAsync(Submit(course), null);
+            var id = (await JsonAsync(first, HttpStatusCode.Created)).GetProperty("request").GetProperty("id").GetInt32();
+            Assert.Equal((EnrolmentRequestStatus.AutoApproved, 2L), await StateAsync(id));
+        }
+        finally
+        {
+            pause.Release.TrySetResult();
+            response = await paused;
+        }
+
+        // Kilit altında etkin Student kaydı görülür: ikinci satır ve ikinci 201 yok.
+        await AssertErrorAsync(response, HttpStatusCode.Conflict, AdvErrorCodes.AlreadyEnrolled);
         Assert.Equal(1, await RequestCountAsync(course));
         Assert.Equal(1, await EnrolmentCountAsync(course));
     }

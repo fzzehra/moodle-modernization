@@ -126,7 +126,9 @@ public sealed class AdvEnrolmentRequestService(
     }
 
     /// <summary>
-    /// Yeni talep (§6, 1. tx): K1 → U-8 ders yaşam döngüsü kilidi; ders ve bekleyen talep kilit altında yeniden okunur.
+    /// Yeni talep (§6, 1. tx): K1 → U-8 ders yaşam döngüsü kilidi; ders, bekleyen talep ve CRS kaydı kilit altında yeniden
+    /// okunur. Ön kontrollerden sonra eşzamanlı bir otomatik onay K1 altında kaydı commit edip talebini kapatmış olabilir;
+    /// kayıt yeniden okunmazsa ikinci bir talep satırı yazılırdı. Okuma CRS transaction'ı dışındadır (READ COMMITTED).
     /// Commit edilmiş bir silmeden sonra silinen derse Pending satırı bırakılmaz; silmeden önce commit edilen satırı ise
     /// ADV temizliği görür (temizlik K1'i beklemez, doluysa sonraki turda yeniden dener).
     /// </summary>
@@ -138,6 +140,11 @@ public sealed class AdvEnrolmentRequestService(
             throw AppException.NotFound("Ders bulunamadı.");
         if (await FindPendingAsync(courseId, userId, ct) is not null)
             throw AppException.Conflict(AdvErrorCodes.RequestPending, "Bu ders için bekleyen bir talebiniz var.");
+        var existing = await FindEnrolmentAsync(courseId, userId, ct);
+        if (existing is not null && CrsCourseEnrolmentCommand.IsActiveStudent(existing, DateTimeOffset.UtcNow))
+            throw AppException.Conflict(AdvErrorCodes.AlreadyEnrolled, "Bu derse zaten kayıtlısınız.");
+        if (existing is not null)
+            throw AppException.Conflict(AdvErrorCodes.EnrolmentConflict, ConflictMessage);
 
         var request = new EnrolmentRequest
         {

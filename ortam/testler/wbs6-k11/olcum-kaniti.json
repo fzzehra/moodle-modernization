@@ -1,404 +1,558 @@
 {
-  "engine": "Playwright 1.56.1 / Chromium",
+  "tool": {
+    "name": "wbs6-k11-olcum-araci",
+    "version": "1.0.0",
+    "scriptSha256": "06630c804ff1f3753bf496e640c03ff55d5d56b4bdcaa5cec3f313cf810bf5cc",
+    "playwright": "1.56.1",
+    "browser": "Chromium 141.0.7390.37",
+    "source": "olcum-araci/olc.mjs"
+  },
   "timeoutSeconds": 120,
-  "order": [
-    "yeni",
-    "eski"
-  ],
+  "method": {
+    "evaluation": "İnsan",
+    "description": "Görevleri iki insan katılımcı tarayıcıda kendisi yaptı; süre ve tıklamalar ölçüm aracıyla otomatik kaydedildi (protokol.md, olcum-araci/README.md).",
+    "timeRule": "F8 (görev metni okunduktan sonra) ile F9/F10 arası; 120 sn sınır.",
+    "clickRule": "İşaretçi (pointerdown) + Tab ile girilip yazılan metin alanı başına 1 + tarayıcı geri/ileri başına 1.",
+    "completionRule": "Başarı ölçütü ham olay günlüğü ve sunucu oturum kayıtlarıyla doğrulandı; kolaylaştırıcı kararından farklı sonuçlar verification alanında gerekçelidir."
+  },
+  "environment": {
+    "eski": "http://localhost:8000 (moodle-docker, Moodle cfe123f2)",
+    "yeni": "http://localhost:8190 (moodle-k11-b730d67, uygulama b730d67)",
+    "deviation": "Protokol yeni sistem için 8080 öngörür; 8080 ortamında SENG101 \"Ödev 1\" bulunmadığı için veri eski Moodle ile eşleşen 8190 K11 ortamı kullanıldı."
+  },
+  "rawSessionDirectory": "%USERPROFILE%\\moodle-lab-k11\\oturumlar",
   "measurements": [
     {
-      "participant": "AI01",
+      "participant": "Sinem-01",
       "group": "B",
       "system": "yeni",
-      "evaluation": "YZ",
+      "orderPosition": 1,
+      "url": "http://localhost:8190",
+      "account": "ogretmen1",
+      "accountVerification": "8190 auth_security_events: 10:55:12.756Z LoginSucceeded ogretmen1; 10:58:46.081Z LoggedOut ogretmen1",
+      "rawSession": {
+        "file": "Sinem-01_yeni_2026-12-10T10-54-41-577Z.json",
+        "sha256": "818a8893fd6406d55a6946b9674da5892b781b2ca2d635e0cedb5c6cd4863c64",
+        "eventLog": "Sinem-01_yeni_2026-12-10T10-54-41-577Z.jsonl",
+        "eventLogSha256": "651038f8fb95e765a261b1201ca7c19f6c6df4b6911d5cb60add3c961be6a08d"
+      },
+      "sessionStartedUtc": "2026-12-10T10:54:47.635Z",
+      "sessionEndedUtc": "2026-12-10T10:59:51.822Z",
       "tasks": [
         {
-          "id": "AI01",
-          "system": "yeni",
           "task": "T1",
-          "clicks": 3,
-          "actions": [
-            "Kullanıcı adı alanı",
-            "Parola alanı",
-            "Giriş düğmesi"
-          ],
-          "note": "",
-          "startedUtc": "2026-12-09T09:16:10.468Z",
-          "success": true,
-          "seconds": 0.83,
-          "path": "/"
+          "startedUtc": "2026-12-10T10:54:57.766Z",
+          "endedUtc": "2026-12-10T10:55:39.353Z",
+          "seconds": 41.586,
+          "clicks": 5,
+          "clickBreakdown": {
+            "pointer": 5,
+            "keyboardField": 0,
+            "backForward": 0
+          },
+          "startPath": "/",
+          "endPath": "/",
+          "warnings": [],
+          "facilitatorDecision": "F9 (tamamlandı)",
+          "completed": "evet",
+          "verification": null,
+          "facilitatorNote": ""
         },
         {
-          "id": "AI01",
-          "system": "yeni",
           "task": "T2",
+          "startedUtc": "2026-12-10T10:56:09.109Z",
+          "endedUtc": "2026-12-10T10:56:23.068Z",
+          "seconds": 13.959,
           "clicks": 2,
-          "actions": [
-            "Dersler",
-            "Programlamaya Giriş"
-          ],
-          "note": "",
-          "startedUtc": "2026-12-09T09:16:11.299Z",
-          "success": true,
-          "seconds": 1.185,
-          "path": "/courses/2"
+          "clickBreakdown": {
+            "pointer": 2,
+            "keyboardField": 0,
+            "backForward": 0
+          },
+          "startPath": "/",
+          "endPath": "/courses/2",
+          "warnings": [],
+          "facilitatorDecision": "F9 (tamamlandı)",
+          "completed": "evet",
+          "verification": null,
+          "facilitatorNote": ""
         },
         {
-          "id": "AI01",
-          "system": "yeni",
           "task": "T3",
-          "clicks": 2,
-          "actions": [
-            "Ödevler",
-            "Ödev 1"
-          ],
-          "note": "",
-          "startedUtc": "2026-12-09T09:16:12.484Z",
-          "success": true,
-          "seconds": 0.399,
-          "path": "/assignments/1"
+          "startedUtc": "2026-12-10T10:56:55.508Z",
+          "endedUtc": "2026-12-10T10:57:13.343Z",
+          "seconds": 17.834,
+          "clicks": 4,
+          "clickBreakdown": {
+            "pointer": 4,
+            "keyboardField": 0,
+            "backForward": 0
+          },
+          "startPath": "/courses/2",
+          "endPath": "/assignments/1",
+          "warnings": [],
+          "facilitatorDecision": "F9 (tamamlandı)",
+          "completed": "evet",
+          "verification": null,
+          "facilitatorNote": ""
         },
         {
-          "id": "AI01",
-          "system": "yeni",
           "task": "T4",
+          "startedUtc": "2026-12-10T10:57:44.146Z",
+          "endedUtc": "2026-12-10T10:58:01.315Z",
+          "seconds": 17.168,
           "clicks": 2,
-          "actions": [
-            "Tarayıcı geçmişinde geri (Playwright, tıklama yok)",
-            "Derse dön",
-            "Not defteri"
-          ],
-          "note": "",
-          "startedUtc": "2026-12-09T09:16:12.883Z",
-          "success": true,
-          "seconds": 0.66,
-          "path": "/courses/2/gradebook"
+          "clickBreakdown": {
+            "pointer": 2,
+            "keyboardField": 0,
+            "backForward": 0
+          },
+          "startPath": "/assignments/1",
+          "endPath": "/courses/2/gradebook",
+          "warnings": [],
+          "facilitatorDecision": "F9 (tamamlandı)",
+          "completed": "evet",
+          "verification": null,
+          "facilitatorNote": ""
         },
         {
-          "id": "AI01",
-          "system": "yeni",
           "task": "T5",
-          "clicks": 2,
-          "actions": [
-            "Çıkış yap",
-            "Giriş yap bağlantısı"
-          ],
-          "note": "Çıkış anonim ana sayfaya döndü; giriş ekranı için ek bağlantı kullanıldı.",
-          "startedUtc": "2026-12-09T09:16:13.544Z",
-          "success": true,
-          "seconds": 0.527,
-          "path": "/login"
+          "startedUtc": "2026-12-10T10:58:41.557Z",
+          "endedUtc": "2026-12-10T10:58:48.724Z",
+          "seconds": 7.166,
+          "clicks": 1,
+          "clickBreakdown": {
+            "pointer": 1,
+            "keyboardField": 0,
+            "backForward": 0
+          },
+          "startPath": "/courses/2/gradebook",
+          "endPath": "/",
+          "warnings": [],
+          "facilitatorDecision": "F9 (tamamlandı)",
+          "completed": "kısmen",
+          "verification": "Kolaylaştırıcı F9 bastı; oturum kapandı (sunucuda LoggedOut) ama giriş sayfası yerine ana sayfa (/) açıldı. P-Ceren-1/2 ile aynı kural.",
+          "facilitatorNote": ""
         }
       ],
       "sus": {
         "answers": [
-          4,
+          3,
           2,
-          4,
+          3,
+          2,
+          3,
           1,
           4,
           2,
           4,
-          2,
-          4,
           2
         ],
-        "score": 77.5
+        "score": 70.0,
+        "source": "Sonradan girildi: oturum SUS girilmeden kapatıldı; cevapları katılımcı sonradan verdi (10.12.2026)."
       }
     },
     {
-      "participant": "AI01",
+      "participant": "Sinem-01",
       "group": "B",
       "system": "eski",
-      "evaluation": "YZ",
+      "orderPosition": 2,
+      "url": "http://localhost:8000",
+      "account": "ogretmen1",
+      "accountVerification": "8000 logstore: 11:02:23Z user_loggedin ogretmen1; 11:06:19Z user_loggedout ogretmen1",
+      "rawSession": {
+        "file": "Sinem-01_eski_2026-12-10T11-01-34-982Z.json",
+        "sha256": "6b9a2d898c8275556441f6f3f36e81de0b759249749108082256471aabf502fb",
+        "eventLog": "Sinem-01_eski_2026-12-10T11-01-34-982Z.jsonl",
+        "eventLogSha256": "7c5cb39f2a311eae1a732e7adf405d820883038d695f1471ffe1329e0eac9691"
+      },
+      "sessionStartedUtc": "2026-12-10T11:01:36.096Z",
+      "sessionEndedUtc": "2026-12-10T11:08:24.863Z",
       "tasks": [
         {
-          "id": "AI01",
-          "system": "eski",
           "task": "T1",
+          "startedUtc": "2026-12-10T11:02:16.730Z",
+          "endedUtc": "2026-12-10T11:02:28.736Z",
+          "seconds": 12.006,
           "clicks": 3,
-          "actions": [
-            "Kullanıcı adı alanı",
-            "Parola alanı",
-            "Giriş düğmesi"
-          ],
-          "note": "",
-          "startedUtc": "2026-12-09T10:01:09.411Z",
-          "success": true,
-          "seconds": 2.646,
-          "path": "/my/"
+          "clickBreakdown": {
+            "pointer": 3,
+            "keyboardField": 0,
+            "backForward": 0
+          },
+          "startPath": "/login/index.php",
+          "endPath": "/my/",
+          "warnings": [],
+          "facilitatorDecision": "F9 (tamamlandı)",
+          "completed": "evet",
+          "verification": null,
+          "facilitatorNote": ""
         },
         {
-          "id": "AI01",
-          "system": "eski",
           "task": "T2",
+          "startedUtc": "2026-12-10T11:03:31.574Z",
+          "endedUtc": "2026-12-10T11:03:42.415Z",
+          "seconds": 10.841,
           "clicks": 1,
-          "actions": [
-            "Programlamaya Giriş"
-          ],
-          "note": "",
-          "startedUtc": "2026-12-09T10:01:12.059Z",
-          "success": true,
-          "seconds": 3.271,
-          "path": "/course/view.php"
+          "clickBreakdown": {
+            "pointer": 1,
+            "keyboardField": 0,
+            "backForward": 0
+          },
+          "startPath": "/my/",
+          "endPath": "/course/view.php?id=2",
+          "warnings": [],
+          "facilitatorDecision": "F9 (tamamlandı)",
+          "completed": "evet",
+          "verification": null,
+          "facilitatorNote": ""
         },
         {
-          "id": "AI01",
-          "system": "eski",
           "task": "T3",
+          "startedUtc": "2026-12-10T11:04:04.426Z",
+          "endedUtc": "2026-12-10T11:04:13.007Z",
+          "seconds": 8.581,
           "clicks": 1,
-          "actions": [
-            "Ödev 1"
-          ],
-          "note": "",
-          "startedUtc": "2026-12-09T10:01:15.330Z",
-          "success": true,
-          "seconds": 1,
-          "path": "/mod/assign/view.php"
+          "clickBreakdown": {
+            "pointer": 1,
+            "keyboardField": 0,
+            "backForward": 0
+          },
+          "startPath": "/course/view.php?id=2",
+          "endPath": "/mod/assign/view.php?id=1",
+          "warnings": [],
+          "facilitatorDecision": "F9 (tamamlandı)",
+          "completed": "evet",
+          "verification": null,
+          "facilitatorNote": ""
         },
         {
-          "id": "AI01",
-          "system": "eski",
           "task": "T4",
-          "clicks": 2,
-          "actions": [
-            "Ders bağlantısı",
-            "Notlar"
-          ],
-          "note": "Not defterine ulaşmak için ödevden ders sayfasına dönüldü.",
-          "startedUtc": "2026-12-09T10:01:16.331Z",
-          "success": true,
-          "seconds": 2.196,
-          "path": "/grade/report/grader/index.php"
+          "startedUtc": "2026-12-10T11:04:46.720Z",
+          "endedUtc": "2026-12-10T11:05:10.232Z",
+          "seconds": 23.512,
+          "clicks": 3,
+          "clickBreakdown": {
+            "pointer": 3,
+            "keyboardField": 0,
+            "backForward": 0
+          },
+          "startPath": "/mod/assign/view.php?id=1",
+          "endPath": "/pluginfile.php/41/mod_resource/content/0/resource1.txt",
+          "warnings": [],
+          "facilitatorDecision": "F9 (tamamlandı)",
+          "completed": "hayır",
+          "verification": "Kolaylaştırıcı F9 bastı; olay günlüğüne göre panodan derse geçildi ve \"SENG101 Ders Notları\" dosyası (resource1.txt) açıldı, not defteri sayfası açılmadı. Başarı ölçütü karşılanmadı.",
+          "facilitatorNote": "Yanlışlıkla kaynak dosyası açıldı. Not defterine ulaşılamadı"
         },
         {
-          "id": "AI01",
-          "system": "eski",
           "task": "T5",
+          "startedUtc": "2026-12-10T11:06:15.183Z",
+          "endedUtc": "2026-12-10T11:06:21.593Z",
+          "seconds": 6.409,
           "clicks": 2,
-          "actions": [
-            "Kullanıcı menüsü",
-            "Çıkış yap"
-          ],
-          "note": "",
-          "startedUtc": "2026-12-09T10:01:18.527Z",
-          "success": true,
-          "seconds": 0.756,
-          "path": "/login/index.php"
+          "clickBreakdown": {
+            "pointer": 2,
+            "keyboardField": 0,
+            "backForward": 0
+          },
+          "startPath": "/course/view.php?id=2",
+          "endPath": "/login/index.php",
+          "warnings": [],
+          "facilitatorDecision": "F9 (tamamlandı)",
+          "completed": "evet",
+          "verification": null,
+          "facilitatorNote": ""
         }
       ],
       "sus": {
         "answers": [
-          3,
-          3,
-          4,
           2,
           3,
           3,
+          2,
           3,
           2,
-          4,
+          3,
+          2,
+          3,
           2
         ],
-        "score": 62.5
+        "score": 57.5,
+        "source": "Sonradan aktarılan katılımcı beyanı: katılımcıya göre manuel test sırasında terminale girildi, ancak ham oturum kaydında SUS yok (oturum SUS kaydedilmeden \"tamamlandi\" durumuyla kapandı). Değerler katılımcı beyanından aktarıldı (10.12.2026)."
       }
     },
     {
-      "participant": "AI02",
+      "participant": "Sinem-02",
       "group": "B",
       "system": "yeni",
-      "evaluation": "YZ",
+      "orderPosition": 1,
+      "url": "http://localhost:8190",
+      "account": "ogretmen1",
+      "accountVerification": "8190 auth_security_events: 11:13:30.446Z LoginSucceeded ogretmen1; 11:14:24.699Z LoggedOut ogretmen1",
+      "rawSession": {
+        "file": "Sinem-02_yeni_2026-12-10T11-13-14-193Z.json",
+        "sha256": "78ad2b7a273a1c2aee5d2216fb0497181bfb8b57d891baf29a043d5c5e6942bd",
+        "eventLog": "Sinem-02_yeni_2026-12-10T11-13-14-193Z.jsonl",
+        "eventLogSha256": "58fc35f35e677301ef5755fe5e6fb129f6b2caccc26dce4e20283552d79eda53"
+      },
+      "sessionStartedUtc": "2026-12-10T11:13:15.257Z",
+      "sessionEndedUtc": "2026-12-10T11:14:55.223Z",
       "tasks": [
         {
-          "id": "AI02",
-          "system": "yeni",
           "task": "T1",
-          "clicks": 3,
-          "actions": [
-            "Kullanıcı adı alanı",
-            "Parola alanı",
-            "Giriş düğmesi"
-          ],
-          "note": "",
-          "startedUtc": "2026-12-09T09:20:43.363Z",
-          "success": true,
-          "seconds": 1.327,
-          "path": "/"
+          "startedUtc": "2026-12-10T11:13:20.347Z",
+          "endedUtc": "2026-12-10T11:13:31.746Z",
+          "seconds": 11.399,
+          "clicks": 4,
+          "clickBreakdown": {
+            "pointer": 4,
+            "keyboardField": 0,
+            "backForward": 0
+          },
+          "startPath": "/",
+          "endPath": "/",
+          "warnings": [],
+          "facilitatorDecision": "F9 (tamamlandı)",
+          "completed": "evet",
+          "verification": null,
+          "facilitatorNote": ""
         },
         {
-          "id": "AI02",
-          "system": "yeni",
           "task": "T2",
-          "clicks": 2,
-          "actions": [
-            "Dersler",
-            "Programlamaya Giriş"
-          ],
-          "note": "",
-          "startedUtc": "2026-12-09T09:20:44.692Z",
-          "success": true,
-          "seconds": 6.057,
-          "path": "/courses/2"
+          "startedUtc": "2026-12-10T11:13:39.171Z",
+          "endedUtc": "2026-12-10T11:13:46.101Z",
+          "seconds": 6.93,
+          "clicks": 3,
+          "clickBreakdown": {
+            "pointer": 3,
+            "keyboardField": 0,
+            "backForward": 0
+          },
+          "startPath": "/",
+          "endPath": "/courses/2",
+          "warnings": [],
+          "facilitatorDecision": "F9 (tamamlandı)",
+          "completed": "evet",
+          "verification": null,
+          "facilitatorNote": ""
         },
         {
-          "id": "AI02",
-          "system": "yeni",
           "task": "T3",
+          "startedUtc": "2026-12-10T11:13:54.233Z",
+          "endedUtc": "2026-12-10T11:13:59.425Z",
+          "seconds": 5.192,
           "clicks": 2,
-          "actions": [
-            "Ödevler",
-            "Ödev 1"
-          ],
-          "note": "",
-          "startedUtc": "2026-12-09T09:20:50.749Z",
-          "success": true,
-          "seconds": 1.249,
-          "path": "/assignments/1"
+          "clickBreakdown": {
+            "pointer": 2,
+            "keyboardField": 0,
+            "backForward": 0
+          },
+          "startPath": "/courses/2",
+          "endPath": "/assignments/1",
+          "warnings": [],
+          "facilitatorDecision": "F9 (tamamlandı)",
+          "completed": "evet",
+          "verification": null,
+          "facilitatorNote": ""
         },
         {
-          "id": "AI02",
-          "system": "yeni",
           "task": "T4",
-          "clicks": 2,
-          "actions": [
-            "Tarayıcı geçmişinde geri (Playwright, tıklama yok)",
-            "Derse dön",
-            "Not defteri"
-          ],
-          "note": "",
-          "startedUtc": "2026-12-09T09:20:51.999Z",
-          "success": true,
-          "seconds": 1.424,
-          "path": "/courses/2/gradebook"
+          "startedUtc": "2026-12-10T11:14:07.816Z",
+          "endedUtc": "2026-12-10T11:14:17.660Z",
+          "seconds": 9.844,
+          "clicks": 3,
+          "clickBreakdown": {
+            "pointer": 3,
+            "keyboardField": 0,
+            "backForward": 0
+          },
+          "startPath": "/assignments/1",
+          "endPath": "/courses/2/gradebook",
+          "warnings": [],
+          "facilitatorDecision": "F9 (tamamlandı)",
+          "completed": "evet",
+          "verification": null,
+          "facilitatorNote": ""
         },
         {
-          "id": "AI02",
-          "system": "yeni",
           "task": "T5",
-          "clicks": 2,
-          "actions": [
-            "Çıkış yap",
-            "Giriş yap bağlantısı"
-          ],
-          "note": "Çıkış anonim ana sayfaya döndü; giriş ekranı için ek bağlantı kullanıldı.",
-          "startedUtc": "2026-12-09T09:20:53.423Z",
-          "success": true,
-          "seconds": 2.966,
-          "path": "/login"
+          "startedUtc": "2026-12-10T11:14:22.978Z",
+          "endedUtc": "2026-12-10T11:14:26.499Z",
+          "seconds": 3.521,
+          "clicks": 1,
+          "clickBreakdown": {
+            "pointer": 1,
+            "keyboardField": 0,
+            "backForward": 0
+          },
+          "startPath": "/courses/2/gradebook",
+          "endPath": "/",
+          "warnings": [],
+          "facilitatorDecision": "F9 (tamamlandı)",
+          "completed": "kısmen",
+          "verification": "Kolaylaştırıcı F9 bastı; oturum kapandı (sunucuda LoggedOut) ama giriş sayfası yerine ana sayfa (/) açıldı. P-Ceren-1/2 ile aynı kural.",
+          "facilitatorNote": ""
         }
       ],
       "sus": {
         "answers": [
+          3,
           4,
-          2,
+          3,
+          3,
           4,
-          1,
+          3,
           4,
-          2,
+          3,
           4,
-          2,
-          4,
-          1
+          3
         ],
-        "score": 80
+        "score": 55,
+        "source": "Oturum sonunda ölçüm aracına girildi."
       }
     },
     {
-      "participant": "AI02",
+      "participant": "Sinem-02",
       "group": "B",
       "system": "eski",
-      "evaluation": "YZ",
+      "orderPosition": 2,
+      "url": "http://localhost:8000",
+      "account": "ogretmen1",
+      "accountVerification": "8000 logstore: 11:15:52Z user_loggedin ogretmen1; 11:17:04Z user_loggedout ogretmen1",
+      "rawSession": {
+        "file": "Sinem-02_eski_2026-12-10T11-15-35-269Z.json",
+        "sha256": "035a8d8793c1010ba1bfabce8cde6fe5248e0c1fd1d1066610e7617934b48a96",
+        "eventLog": "Sinem-02_eski_2026-12-10T11-15-35-269Z.jsonl",
+        "eventLogSha256": "ac83a9e4ab81f755c1f3f559c9e5eca4595ca220d1e2a8984cd5401ef5114a04"
+      },
+      "sessionStartedUtc": "2026-12-10T11:15:35.881Z",
+      "sessionEndedUtc": "2026-12-10T11:17:18.196Z",
       "tasks": [
         {
-          "id": "AI02",
-          "system": "eski",
           "task": "T1",
+          "startedUtc": "2026-12-10T11:15:43.835Z",
+          "endedUtc": "2026-12-10T11:15:55.796Z",
+          "seconds": 11.961,
           "clicks": 3,
-          "actions": [
-            "Kullanıcı adı alanı",
-            "Parola alanı",
-            "Giriş düğmesi"
-          ],
-          "note": "",
-          "startedUtc": "2026-12-09T10:04:58.537Z",
-          "success": true,
-          "seconds": 4.084,
-          "path": "/my/"
+          "clickBreakdown": {
+            "pointer": 3,
+            "keyboardField": 0,
+            "backForward": 0
+          },
+          "startPath": "/login/index.php",
+          "endPath": "/my/",
+          "warnings": [],
+          "facilitatorDecision": "F9 (tamamlandı)",
+          "completed": "evet",
+          "verification": null,
+          "facilitatorNote": ""
         },
         {
-          "id": "AI02",
-          "system": "eski",
           "task": "T2",
-          "clicks": 1,
-          "actions": [
-            "Programlamaya Giriş"
-          ],
-          "note": "",
-          "startedUtc": "2026-12-09T10:05:02.623Z",
-          "success": true,
-          "seconds": 4.771,
-          "path": "/course/view.php"
+          "startedUtc": "2026-12-10T11:16:04.900Z",
+          "endedUtc": "2026-12-10T11:16:13.411Z",
+          "seconds": 8.511,
+          "clicks": 2,
+          "clickBreakdown": {
+            "pointer": 2,
+            "keyboardField": 0,
+            "backForward": 0
+          },
+          "startPath": "/my/",
+          "endPath": "/course/view.php?id=2",
+          "warnings": [],
+          "facilitatorDecision": "F9 (tamamlandı)",
+          "completed": "evet",
+          "verification": null,
+          "facilitatorNote": ""
         },
         {
-          "id": "AI02",
-          "system": "eski",
           "task": "T3",
+          "startedUtc": "2026-12-10T11:16:23.348Z",
+          "endedUtc": "2026-12-10T11:16:28.939Z",
+          "seconds": 5.591,
           "clicks": 1,
-          "actions": [
-            "Ödev 1"
-          ],
-          "note": "",
-          "startedUtc": "2026-12-09T10:05:07.395Z",
-          "success": true,
-          "seconds": 1.281,
-          "path": "/mod/assign/view.php"
+          "clickBreakdown": {
+            "pointer": 1,
+            "keyboardField": 0,
+            "backForward": 0
+          },
+          "startPath": "/course/view.php?id=2",
+          "endPath": "/mod/assign/view.php?id=1",
+          "warnings": [],
+          "facilitatorDecision": "F9 (tamamlandı)",
+          "completed": "evet",
+          "verification": null,
+          "facilitatorNote": ""
         },
         {
-          "id": "AI02",
-          "system": "eski",
           "task": "T4",
-          "clicks": 2,
-          "actions": [
-            "Ders bağlantısı",
-            "Notlar"
-          ],
-          "note": "Not defterine ulaşmak için ödevden ders sayfasına dönüldü.",
-          "startedUtc": "2026-12-09T10:05:08.676Z",
-          "success": true,
-          "seconds": 1.892,
-          "path": "/grade/report/grader/index.php"
+          "startedUtc": "2026-12-10T11:16:39.024Z",
+          "endedUtc": "2026-12-10T11:16:50.547Z",
+          "seconds": 11.522,
+          "clicks": 1,
+          "clickBreakdown": {
+            "pointer": 1,
+            "keyboardField": 0,
+            "backForward": 0
+          },
+          "startPath": "/mod/assign/view.php?id=1",
+          "endPath": "/mod/assign/view.php?id=1&action=grader&userid=8",
+          "warnings": [],
+          "facilitatorDecision": "F9 (tamamlandı)",
+          "completed": "hayır",
+          "verification": "Kolaylaştırıcı F9 bastı; olay günlüğüne göre ödevdeki \"Grade\" bağlantısıyla ödev değerlendirme ekranı (mod/assign action=grader) açıldı, ders not defteri (grade/report) açılmadı. Başarı ölçütü karşılanmadı.",
+          "facilitatorNote": ""
         },
         {
-          "id": "AI02",
-          "system": "eski",
           "task": "T5",
-          "clicks": 2,
-          "actions": [
-            "Kullanıcı menüsü",
-            "Çıkış yap"
-          ],
-          "note": "",
-          "startedUtc": "2026-12-09T10:05:10.569Z",
-          "success": true,
-          "seconds": 1.182,
-          "path": "/login/index.php"
+          "startedUtc": "2026-12-10T11:16:55.192Z",
+          "endedUtc": "2026-12-10T11:17:06.405Z",
+          "seconds": 11.212,
+          "clicks": 3,
+          "clickBreakdown": {
+            "pointer": 2,
+            "keyboardField": 0,
+            "backForward": 1
+          },
+          "startPath": "/mod/assign/view.php?id=1&action=grader&userid=8",
+          "endPath": "/login/index.php",
+          "warnings": [],
+          "facilitatorDecision": "F9 (tamamlandı)",
+          "completed": "evet",
+          "verification": null,
+          "facilitatorNote": ""
         }
       ],
       "sus": {
         "answers": [
           3,
           3,
-          4,
-          2,
           3,
-          2,
           3,
-          2,
-          4,
-          2
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
         ],
-        "score": 65
+        "score": 50,
+        "source": "Oturum sonunda ölçüm aracına girildi ve terminalde \"e\" ile onaylandı (araç yalnızca onaylanan yanıtları kaydeder). Önceki, değerlendirme dışı oturumdaki yanıtlarla aynı olması geçersizlik nedeni sayılmadı."
       }
+    }
+  ],
+  "excludedSessions": [
+    {
+      "file": "Sinem-01_yeni_2026-12-10T10-42-05-734Z.json",
+      "sha256": "7346d8052935329be1c061b403e5d99bfc2e3be424a7506ae1804c8584aad5b4",
+      "reason": "Öğrenci hesabıyla yapıldı (8190 auth_security_events: 10:50:28.297Z LoginSucceeded ogrenci1); ayrıca T2 sonrası yarıda kesildi."
+    },
+    {
+      "file": "Sinem-02_yeni_2026-12-10T11-09-13-509Z.json",
+      "sha256": "ca7faf85894dc8b03456cff022fd7aea264f17bac325959278ecb6e270fb8da3",
+      "reason": "Öğrenci hesabıyla yapıldı (8190 auth_security_events: 11:09:51.782Z ve 11:09:57.169Z LoginFailed, 11:10:03.964Z LoginSucceeded, 11:11:45.150Z LoggedOut; hepsi ogrenci1)."
     }
   ]
 }

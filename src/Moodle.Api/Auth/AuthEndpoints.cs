@@ -23,11 +23,13 @@ public static class AuthEndpoints
     public static IEndpointRouteBuilder MapAuthEndpoints(this IEndpointRouteBuilder endpoints)
     {
         // Sayfa gezintisi için düz uç (JSON değil): NavMenu'deki "Çıkış yap" bağlantısı, Blazor
-        // etkileşimliliği gerektirmeden normal bir HTTP isteğiyle oturumu kapatır.
+        // etkileşimliliği gerektirmeden normal bir HTTP isteğiyle oturumu kapatır. Giriş sayfasına
+        // yönlendirir (K11 kullanılabilirlik testinde bulundu: anonim ana sayfaya dönmek protokolün
+        // "giriş sayfasına dönülür" ölçütüyle örtüşmüyordu, 4 katılımcıda tekrarlanan tek fark).
         endpoints.MapGet("/logout", async (ICurrentUser user, AuthService auth, CancellationToken ct) =>
         {
             await auth.LogoutAsync(user.UserId, ct);
-            return Results.LocalRedirect("/");
+            return Results.LocalRedirect("/login");
         });
 
         var api = endpoints.MapGroup("/api/v1/auth").WithTags("AUTH");

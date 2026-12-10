@@ -12,11 +12,12 @@ namespace Moodle.Infrastructure.Courses;
 
 // gate/logger: K1/K3 (docs/ADV-Ortak-Sozlesmeler-v3.md §6). gate null ise (ADV'siz birim testleri) yalnızca CRS ders kilidi alınır.
 public sealed class CrsService(CrsDbContext db, IStudentCapacityGate? gate = null, ILogger<CrsService>? logger = null,
-    ICourseDeletionGuard? deletionGuard = null)
+    ICourseDeletionGuard? deletionGuard = null, TimeProvider? clock = null)
     : ICourseDirectory, ICourseCatalogQuery, IEnrolmentQuery, IAssignmentLearnerQuery
 {
     private readonly CrsQueryCache cache = new();
     private readonly ILogger log = logger ?? NullLogger<CrsService>.Instance;
+    private readonly TimeProvider time = clock ?? TimeProvider.System;
 
     private bool BypassCache => db.Database.CurrentTransaction is not null ||
         System.Transactions.Transaction.Current is not null ||
@@ -319,7 +320,7 @@ public sealed class CrsService(CrsDbContext db, IStudentCapacityGate? gate = nul
                 throw new CrsConflictException("enrolment_conflict", "Kullanıcı zaten kayıtlı.");
 
             enrolment.EnrolledBy = enrolledByUserId;
-            enrolment.EnrolledAt = UtcNowAtDatabasePrecision();
+            enrolment.EnrolledAt = UtcNowAtDatabasePrecision(time);
             await LogIfOverCapacityAsync(enrolment, wasCounted: false, max, ct);
             db.Enrolments.Add(enrolment);
             await db.SaveChangesAsync(ct);
@@ -351,9 +352,10 @@ public sealed class CrsService(CrsDbContext db, IStudentCapacityGate? gate = nul
     }
 
     // PostgreSQL timestamptz mikrosaniye saklar; yanıttaki değer veritabanındakiyle aynı olsun diye kırpılır.
-    internal static DateTimeOffset UtcNowAtDatabasePrecision()
+    // U-10: kayıt zamanı sunucu saatidir ve TimeProvider üzerinden okunur.
+    internal static DateTimeOffset UtcNowAtDatabasePrecision(TimeProvider clock)
     {
-        var now = DateTimeOffset.UtcNow;
+        var now = clock.GetUtcNow();
         return now.AddTicks(-(now.Ticks % 10));
     }
 

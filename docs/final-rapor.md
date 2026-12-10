@@ -129,7 +129,7 @@
 
 - **Bekliyor (sahip: Sinem, K6 son ölçümü ve esas kapsam kararı).**
 - **Çözüldü (İrem, 08.12.2026, K12 erişilebilirlik).** axe-core otomatik denetimi karşılandı ([NOT](../ortam/testler/wbs6-k11-k12/NOT.md)).
-- **Çözüldü (İrem, 11.12.2026, K11 kullanım kolaylığı).** 6 gerçek katılımcıyla ölçüldü, **karşılanmadı** (tamamlama %85,3 < %90; süre/tıklama ve SUS 75,0 ≥ 68 karşılandı) — eksiklik tek bir davranış farkından (çıkış sonrası yönlendirme) kaynaklanıyor. [NOT](../ortam/testler/wbs6-k11/NOT.md).
+- **Çözüldü (İrem, 11.12.2026, K11 kullanım kolaylığı).** 6 gerçek katılımcıyla ölçüldü, **karşılandı**. Ölçüm anında tamamlama %85,3 < %90 eşiğini karşılamıyordu (süre/tıklama ve SUS 75,0 ≥ 68 zaten karşılanmıştı); eksikliğin tek nedeni (çıkış sonrası giriş yerine ana sayfaya yönlendirme) düzeltildi, tamamlama %97,1'e çıktı. [NOT](../ortam/testler/wbs6-k11/NOT.md).
 - **Bekliyor (sahip: Aslı Ceren, K8 tarayıcı 50 VU kararı).** WBS-6 §6.1'de "kısmi, kararı açık".
 - **Bekliyor (sahip: Fatma Zehra, K16 ve K17).** K17, Aslı Ceren'in eforlarına bağlı (Bölüm 6).
 

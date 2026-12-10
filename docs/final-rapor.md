@@ -12,7 +12,7 @@
 | [2. Eski sistem ve hedef mimari](#2-eski-sistem-ve-hedef-mimari) | 4–5 | Taslak var |
 | [3. Modül modül dönüşüm](#3-modül-modül-dönüşüm) | 10–12 | Taslak var; GRD'de Bekliyor |
 | [4. Yeni işlevler: ADV, PLAN, veri aktarımı](#4-yeni-işlevler-adv-plan-veri-aktarımı) | 3–4 | Kısmi taslak; aktarım Bekliyor |
-| [5. Karşılaştırmalı test ve kalite](#5-karşılaştırmalı-test-ve-kalite) | 4–5 | Taslak var; K6, K8, K11, K16, K17 Bekliyor |
+| [5. Karşılaştırmalı test ve kalite](#5-karşılaştırmalı-test-ve-kalite) | 4–5 | Taslak var; K6, K8, K16, K17 Bekliyor (K11 kapandı) |
 | [6. YZ ile geliştirme süreci ve COCOMO karşılaştırması](#6-yz-ile-geliştirme-süreci-ve-cocomo-karşılaştırması) | 2–3 | Kısmi taslak; K17 Bekliyor |
 | [7. Sınırlılıklar, sonuç, öğrenilenler](#7-sınırlılıklar-sonuç-öğrenilenler) | 2 | Yalnız amaç; en son yazılır |
 | [Ekler](#ekler) | Ayrı | Bağlantılar hazır |
@@ -129,7 +129,7 @@
 
 - **Bekliyor (sahip: Sinem, K6 son ölçümü ve esas kapsam kararı).**
 - **Çözüldü (İrem, 08.12.2026, K12 erişilebilirlik).** axe-core otomatik denetimi karşılandı ([NOT](../ortam/testler/wbs6-k11-k12/NOT.md)).
-- **Bekliyor (sahip: İrem, K11 kullanım kolaylığı).** Görev listesi/protokol/SUS anketi hazır ([protokol](../ortam/testler/wbs6-k11/protokol.md)); en az 5 gerçek katılımcıyla ekip uygulayacak.
+- **Çözüldü (İrem, 11.12.2026, K11 kullanım kolaylığı).** 6 gerçek katılımcıyla ölçüldü, **karşılanmadı** (tamamlama %85,3 < %90; süre/tıklama ve SUS 75,0 ≥ 68 karşılandı) — eksiklik tek bir davranış farkından (çıkış sonrası yönlendirme) kaynaklanıyor. [NOT](../ortam/testler/wbs6-k11/NOT.md).
 - **Bekliyor (sahip: Aslı Ceren, K8 tarayıcı 50 VU kararı).** WBS-6 §6.1'de "kısmi, kararı açık".
 - **Bekliyor (sahip: Fatma Zehra, K16 ve K17).** K17, Aslı Ceren'in eforlarına bağlı (Bölüm 6).
 

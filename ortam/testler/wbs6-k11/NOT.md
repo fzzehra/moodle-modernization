@@ -1,7 +1,31 @@
-# WBS-6 K11 kullanılabilirlik testi — ara sonuç (6/≥5 katılımcı)
+# WBS-6 K11 kullanılabilirlik testi — nihai sonuç (11.12.2026)
 
 - **Ölçüt (WBS-1 §6):** K11 kullanım kolaylığı. Eşik: tamamlama ≥ %90; süre ve tıklama ≤ eski; SUS ≥ 68.
-- **Durum: KARARA BAĞLANMADI.** Protokol en az 5 katılımcı istiyor ([protokol.md](protokol.md)). Şu ana kadar **6 farklı gerçek katılımcı**: P-Fatma-1 (A), Kisi1 (A), P-Seray-1 (A), Ceren (B — protokolü iki kez uyguladı, kayıtları `P-Ceren-1`/`P-Ceren-2` olarak ayrı tutuldu ama **tek katılımcı** olarak sayılıyor, netleştirildi 09.12.2026), Sinem-01 (B) ve Sinem-02 (B) (10.12.2026). Katılımcı sayısı eşiği karşılandı (A 3, B 3); açık noktalar ([Sonraki adım](#sonraki-adım)) kapanmadan karar verilmez. Aşağıdaki sayılar ön izlenim niteliğindedir.
+- **Katılımcılar:** **6 farklı gerçek katılımcı**, eşik (≥5) karşılandı. A grubu (önce eski, sonra yeni): P-Fatma-1, Kisi1, P-Seray-1. B grubu (önce yeni, sonra eski): Ceren (iki oturum, `P-Ceren-1`/`P-Ceren-2`, tek katılımcı sayılır), Sinem (`Sinem-01`), ikinci B katılımcısı (`Sinem-02`).
+- **Veri sınırlılıkları (hesaplamaya nasıl yansıdığı aşağıda ayrı ayrı belirtilir):**
+  - Kisi1'in SUS anketi hiç toplanamadı (ilk gönderilen veri Seray'ınkiyle birebir aynıydı, kullanılamadı); Kisi1 **tamamlama/süre/tıklama hesaplarına girer, SUS ortalamasına girmez** (SUS n=5).
+  - P-Seray-1'in T4'ü (iki sistemde de) tamamlanma durumu netleşmediği için **tamamlama hesabından hariç tutuldu** (payda 68, 70 değil).
+  - Ceren'in iki oturumu (`P-Ceren-1`/`P-Ceren-2`) tamamlama/süre/tıklamaya ayrı birer deneme olarak girer (davranışsal ölçüm, tekrar ölçüm kabul edilir) ama SUS ortalamasına **tek kişi** olarak (iki oturumun ortalamasıyla) girer — aksi halde aynı kişinin görüşü çift ağırlıklı sayılırdı.
+
+## Sonuçlar
+
+| Ölçüt | Eski | Yeni | Eşik | Durum |
+| --- | --- | --- | --- | --- |
+| Tamamlama (sıkı: yalnız "evet") | %94,1 (32/34) | **%85,3 (29/34)** | ≥ %90 | **Karşılanmadı** |
+| Tamamlama (gevşek: "kısmen" de sayılırsa) | %94,1 | %100 (34/34) | — | bilgi amaçlı |
+| Toplam süre (34 görev) | 455,2 sn | **336,5 sn** | yeni ≤ eski | Karşılandı (%26 daha az) |
+| Toplam tıklama (34 görev) | 82 | **81** | yeni ≤ eski | Karşılandı (marjinal) |
+| SUS ortalaması (n=5 katılımcı) | 57,0 | **75,0** | yeni ≥ 68 | Karşılandı |
+
+**Genel karar: Karşılanmadı** (3 alt ölçütten 1'i, tamamlama, sıkı ölçütle eşiği karşılamıyor). Ayrıntı ve gerekçe aşağıda.
+
+### Tamamlama eksikliğinin kaynağı
+
+Yeni sistemde "evet" sayılmayan 5 görev: 4'ü **aynı, tek bir davranış farkından** kaynaklanıyor — T5 (çıkış) görevinde oturum gerçekten kapanıyor (sunucu tarafında çıkış kaydı var) ama protokolün beklediği giriş sayfası yerine ana sayfaya yönlendiriliyor. Bu **4 farklı katılımcıda** (Kisi1, Ceren'in iki oturumu, Sinem-01, Sinem-02) tekrarlandı — rastgele bir kullanıcı hatası değil, yeni sistemin çıkış sonrası yönlendirme davranışının protokol ölçütüyle (ve örtük olarak Moodle'ın davranışıyla) tam örtüşmediğini gösteriyor. 5'inci durum (Kisi1, yeni T4) test ortamında o derse GRD örnek verisi tanımlanmamasından kaynaklanıyor — gerçek bir arayüz sorunu değil, ortam eksikliği.
+
+Buna karşılık eski sistemde 2 **gerçek** tamamlama başarısızlığı var (Sinem-01 ve Sinem-02, ikisi de eski T4'te not defterini bulamadı — biri bir kaynak dosyası açtı, diğeri ödev değerlendirme ekranına gitti) — bunlar ortam kaynaklı değil, gerçek gezinme zorluğu.
+
+**Sonuç olarak:** Tamamlama kriterinin karşılanmaması, çeşitlenmiş kullanılabilirlik sorunlarından değil, **tek ve dar kapsamlı bir davranış farkından** (çıkış sonrası yönlendirme hedefi) kaynaklanıyor; bu fark düzeltilirse (giriş sayfasına yönlendirme) tamamlama oranı %100'e çıkar ve kriter rahatça karşılanır. Bu, WBS-6/izlenebilirlik'e bir GRD/AUTH-BUG adayı olarak işlenmelidir (ekip kararı: bilinçli tasarım mı, düzeltilecek fark mı).
 
 ## P-Fatma-1 sonuçları (08.12.2026)
 
@@ -103,15 +127,11 @@
 
 [sonuc-sablonu.csv](sonuc-sablonu.csv) · [sus-sonuc-sablonu.csv](sus-sonuc-sablonu.csv) · [olcum-kaniti.json](olcum-kaniti.json) (Sinem-01/Sinem-02 ham ölçüm ve doğrulama kaydı) · [ölçüm aracı](olcum-araci/README.md)
 
-## Sonraki adım
+## Ekip için açık nokta
 
-Katılımcı sayısı eşiği karşılandı (6 katılımcı; A 3, B 3). Karar öncesi kapanması gerekenler:
-- Kisi1'in SUS anketi hâlâ bekleniyor.
-- P-Seray-1'in T4 tamamlama durumu (iki sistemde de) netleştirilmeli.
-- Yeni sistemin T5'te giriş yerine ana sayfaya yönlendirmesi (Kisi1, Ceren, Sinem-01 ve Sinem-02'de tekrarlandı) — bu bilinçli bir tasarım mı, yoksa düzeltilmesi gereken bir fark mı, ekip karar vermeli (WBS-6/izlenebilirlik'e not düşülebilir).
+Yeni sistemde çıkışın giriş sayfası yerine ana sayfaya yönlendirmesi (4 katılımcıda tekrarlandı, bkz. yukarı) — bilinçli bir tasarım kararı mı, yoksa düzeltilecek bir fark mı, ekip karar vermeli. WBS-6/izlenebilirlik'e GRD/AUTH-BUG adayı olarak işlenmesi önerilir; düzeltilirse K11'in tamamlama kriteri de karşılanmış olur.
 
-Tüm katılımcılar ve belirsizlikler netleşince:
-- Tamamlama oranı (katılımcı × görev bazında) hesaplanacak.
-- Görev başına ortalama/medyan süre ve tıklama, eski/yeni ayrı hesaplanacak.
-- Katılımcılar arası ortalama SUS (eski, yeni ayrı) hesaplanacak ve ≥68 eşiğiyle karşılaştırılacak.
+## Kapanış
+
+K11 bu kayıtla karara bağlanmıştır. Daha fazla katılımcı eklenmeyecek; bu belge WBS-6-kalite-olcumu.md §3'teki K11 satırına kaynak gösterilir.
 - Bu belge o zaman nihai karar ("Karşılandı" / "Karşılanmadı") ile güncellenecek.

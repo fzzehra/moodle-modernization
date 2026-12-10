@@ -1,0 +1,11 @@
+katilimci_id,sira_grubu,sistem,gorev,tamamlandi,sure_sn,tiklama,not
+P-Seray-1,A,eski,T1,evet,5.40,3,
+P-Seray-1,A,eski,T2,evet,7.43,1,
+P-Seray-1,A,eski,T3,evet,3.01,1,
+P-Seray-1,A,eski,T4,,10.17,1,"tamamlandi Seray'a soruldu; ekranda yalnızca bir .txt dosyası çıktı"
+P-Seray-1,A,eski,T5,evet,6.72,2,
+P-Seray-1,A,yeni,T1,evet,5.90,2,
+P-Seray-1,A,yeni,T2,evet,3.16,2,
+P-Seray-1,A,yeni,T3,evet,2.36,2,
+P-Seray-1,A,yeni,T4,,4.39,2,tamamlandi Seray'a soruldu
+P-Seray-1,A,yeni,T5,evet,2.01,1,

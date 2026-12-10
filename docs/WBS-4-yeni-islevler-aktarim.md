@@ -737,7 +737,7 @@ Migration/tablo yok (PLAN'ın kendi kalıcı durumu yok). PR'lar bu dalda: `irem
 
 Aktarım aracının iskeleti ve `IMigrationStep` arayüzü; kullanıcılar, roller, kategoriler, dersler, kayıtlar (id'ler korunur, en yetkili rol, `EnrolledBy`/`EnrolledAt`); tekrar çalıştırılabilirlik, sayı karşılaştırma raporu ve kaybolan bilgi raporu. Regresyon paketi: Playwright ve JS testlerinin CI'a eklenmesi.
 
-**Durum (06.12.2026, main `565aa5a`).** Aktarım aracı (PR #121) ve AUTH/CRS adımları (PR #122) main'de. Sayı ve kaybolan bilgi raporunu araç her koşuda üretir. **07.12.2026'da gerçek Moodle 5.3.1 kurulumunda (ekip örnek verisi) deneme, ilk ve tekrar koşusu yapıldı**; sayılar Moodle'da ve hedefte bağımsız sorgularla karşılaştırıldı, fark yok (§4.4). `EnrolledBy ← modifierid` eşlemesi ilk sürümde eksikti, PR #127 ile eklendi (§4.6). Regresyon paketi (Playwright ve JS testlerinin CI'a eklenmesi) 08.12.2026'da yazıldı, CI'daki ilk koşusu bekleniyor (§4.1).
+**Durum (06.12.2026, main `565aa5a`).** Aktarım aracı (PR #121) ve AUTH/CRS adımları (PR #122) main'de. Sayı ve kaybolan bilgi raporunu araç her koşuda üretir. **07.12.2026'da gerçek Moodle 5.3.1 kurulumunda (ekip örnek verisi) deneme, ilk ve tekrar koşusu yapıldı**; sayılar Moodle'da ve hedefte bağımsız sorgularla karşılaştırıldı, fark yok (§4.4). `EnrolledBy ← modifierid` eşlemesi ilk sürümde eksikti, PR #127 ile eklendi (§4.6). Regresyon paketi (Playwright ve JS testlerinin CI'a eklenmesi) PR #166 ile main'de; main CI'ında `js-tests` ve `e2e` işleri başarılı (10.12.2026 kontrolü, §4.1).
 
 ### 4.1 Kapsam ve gereksinimler
 
@@ -755,7 +755,7 @@ Aktarımın WBS-1'de ayrı gereksinim kimliği yoktur. Dayanak: [WBS-2](WBS-2-ta
 | Tekrar çalıştırılabilirlik (ikinci koşuda ekleme/güncelleme yok, parola ezilmez) | Yapıldı; test verisiyle ve gerçek Moodle'da (tekrar koşusu 0 ekleme/0 güncelleme) | §4.4 |
 | Sayı karşılaştırma raporu | Yapıldı: araç raporu + Moodle ve hedefte bağımsız sayım ve alan karşılaştırması, gerçek Moodle (örnek veri) üzerinde; bağımsız sorgular araca gömülü değil, ayrı SQL dosyası | §4.4 |
 | Kaybolan bilgi raporu | Yapıldı: araç raporu gerçek Moodle'da üretildi; maddelerin etkilediği satırlar Moodle'da sayıldı | §4.6 |
-| Regresyon paketi (Playwright, JS → CI) | Yapıldı, CI'da ilk koşu bekliyor (08.12.2026): `ci.yml`'a `js-tests` (`node --test tests/web/*.test.mjs`, yerelde 63/63) ve `e2e` (izole Compose: PostgreSQL 17 + ClamAV + örnek veri, `tests/e2e/run-isolated.sh`, Playwright raporu artifact) işleri eklendi; yeni çöp kutusu senaryosu eklendi. Bulutta ClamAV imza sunucusu engelli olduğu için e2e yerelde koşulamadı | `seray/file-cop-kutusu-arayuz` |
+| Regresyon paketi (Playwright, JS → CI) | Yapıldı (PR #166). 10.12.2026 kontrolü: main CI'ında `js-tests` ve `e2e` başarılı, ör. CI #372 `11b6c45` ([koşu](https://github.com/fzzehra/moodle-modernization/actions/runs/48548927956)). İlk yazım (08.12.2026): `ci.yml`'a `js-tests` (`node --test tests/web/*.test.mjs`, yerelde 63/63) ve `e2e` (izole Compose: PostgreSQL 17 + ClamAV + örnek veri, `tests/e2e/run-isolated.sh`, Playwright raporu artifact) işleri eklendi; yeni çöp kutusu senaryosu eklendi. Bulutta ClamAV imza sunucusu engelli olduğu için e2e yerelde koşulamadı, ilk sonuç CI'dan geldi | PR #166, `.github/workflows/ci.yml` |
 
 ### 4.2 Tasarım
 
@@ -877,7 +877,7 @@ Rapordaki "Kaybolan bilgi" listesi bu sayımlarla tutarlı: sayısı 0 olan madd
 
 **`modifierid → EnrolledBy` farkı.** Ekip kararı (§0, ADV-BR-01) ve [ADV ortak sözleşmeleri §7](ADV-Ortak-Sozlesmeler-v3.md#7-aktarım-eşlemesi-wbs-4) `EnrolledBy`'ın `modifierid`'den (`0 → null`) doldurulmasını ister.
 
-1. **Uygulama (düzeltildi).** PR #122'deki ilk sürüm `modifierid`'yi okumuyor ve `EnrolledBy = null` yazıyordu. `seray/wbs4-enrolledby` dalında `CrsEnrolmentsStep` `modifierid`'yi `auth.users` eşlemesinden geçirir; `0` ise veya kullanıcı aktarılmamışsa (ör. guest) `null` bırakır ve sayılarını kaybolan bilgiye yazar. Eski sürümle aktarılmış satırlarda yeniden koşu boş `EnrolledBy`/`EnrolledAt`'i doldurur, dolu değeri ezmez.
+1. **Uygulama (düzeltildi).** PR #122'deki ilk sürüm `modifierid`'yi okumuyor ve `EnrolledBy = null` yazıyordu. PR #127 ile (main'de, `fd142c7`) `CrsEnrolmentsStep` `modifierid`'yi `auth.users` eşlemesinden geçirir; `0` ise veya kullanıcı aktarılmamışsa (ör. guest) `null` bırakır ve sayılarını kaybolan bilgiye yazar. Eski sürümle aktarılmış satırlarda yeniden koşu boş `EnrolledBy`/`EnrolledAt`'i doldurur, dolu değeri ezmez.
 2. **Anlam farkı kalır** (Sinem, §1.6). Moodle `modifierid`'yi kayıt oluşturulurken yazar ama `update_user_enrol()` her güncellemede üzerine yazar ([`enrollib.php:2145-2147`, `2261-2262`](https://github.com/moodle/moodle/blob/cfe123f26fc7071981fe949cb16cd5a08a8234f1/public/lib/enrollib.php#L2145)). Yeni sistemde `EnrolledBy` yalnız ilk kaydı yapanı tutar. Bu yüzden sonradan güncellenmiş Moodle kayıtlarında aktarılan değer ilk kaydı yapanı değil son değiştireni gösterebilir. Moodle satırında ilk kaydı yapanı ayrıca tutan alan yok. Araç `timemodified > timecreated` olan kayıtları sayar ve bu uyarıyla rapora yazar. `timecreated → EnrolledAt` eşlemesinde bu sorun yok.
 
 **Testler (06.12.2026, bulut, PostgreSQL 17 Testcontainers):** `AuthCrsMigrationTests` ilk koşuda `modifierid` → `EnrolledBy` (`0 → null`), `timecreated` → `EnrolledAt` ve iki kaybolan bilgi maddesini doğrular; yeni test `EnrolledBy_bos_olan_eski_aktarim_kaydi_yeniden_kosuda_doldurulur_dolu_deger_ezilmez`. Aktarım entegrasyon testleri 4/4, aktarım birim testleri 10/10 başarılı.
@@ -890,7 +890,7 @@ Rapordaki "Kaybolan bilgi" listesi bu sayımlarla tutarlı: sayısı 0 olan madd
 - `enrol.customint3` → `CourseCapacity` kontenjan eşlemesi bu adımlarda yok (ekip kararı değil, Sinem'in önerisi; ADV sözleşmeleri U-9).
 - Yalnız `$6$` biçimi tanınıyor; İrem'in notuna göre (§3.6) gerçek aktarımda tüm özetlerin biçimi kontrol edilmeli. Araç `$6$` dışı sayısını kaybolan bilgiye yazar.
 - `crs.enrolments` yeniden koşuda `EnrolledAt`'i karşılaştırmıyor ve güncellemiyor; Moodle'da `timecreated` değişmediği için pratik etkisi beklenmez (tahmin).
-- Regresyon paketi (Playwright, JS testleri CI'da) başlanmadı.
+- Regresyon paketi CI'da koşuyor (§4.1); Playwright senaryoları örnek veriye bağlıdır, aktarılmış veriyle uçtan uca koşu yapılmadı.
 
 ## 5. Veri aktarımı 2 (Aslı Ceren)
 
@@ -1066,19 +1066,21 @@ Veritabanı değişikliği yok (mevcut `DeletedAt`, `OrphanedAt` ve `DeletedAt I
 | `FileTrashEndpointTests` | Entegrasyon, PostgreSQL (7) | R1–R3, R5–R8, R9; eşzamanlı iki geri yüklemeden yalnız biri `200` |
 | `FileTrashBlazorTests` | bUnit (17) | Liste ve süreler, boş çöp, eski adla geri alma, önerilen adla yeni adla geri alma, 409/410/422, yetkisiz 404 (düğmeler gizlenir), başkası geri aldıysa 404, yükleme hataları, sayfa ve bağlantı, hata mesajları |
 | `FileBlazorHostingTests` | Entegrasyon (gerçek host) | `/courses/1/files/trash` mevcut kabukla açılır; anonim çöp listesi ve geri alma `401` |
-| `tests/web/file-api.test.mjs` | JS | Çöp listesi (`GET`) ve geri alma (`POST`) izinli; başka yöntemler reddedilir |
+| `tests/web/file-api.test.mjs` | JS | Çöp listesi (`GET`) ve geri alma (`POST`) izinli; başka yöntemler reddedilir; restore/delete `X-CSRF-TOKEN` gönderir |
+| `FileCsrfProtectionTests` | Birim (4) | Restore ve delete: jetonsuz istek işleyiciye ulaşmadan `400 invalid_csrf`, geçerli jetonla ulaşır (PR #192) |
+| `asg-file.spec.mjs` çöp kutusu senaryosu | Playwright (CI `e2e`) | Öğretmen siler, öğrenci geri alamaz, öğretmen çöp sayfasından geri alır, dosya listede görünür |
 
 Koşu (06.12.2026, `565aa5a` tabanı + bu değişiklik, bulut): birim 657/657; entegrasyon FILE + hata gövdesi + duman filtresi 130 başarılı, 1 atlanan (ClamAV, `CLAMAV_TEST_HOST` yok). Tam entegrasyon paketi bu oturumda koşulmadı.
 
-Arayüz koşusu (08.12.2026, `e5270aa` tabanı + arayüz değişikliği, bulut): birim 790/790, `FileBlazorHostingTests` 5/5, JS `file-api.test.mjs` 36/36. Playwright senaryosu yazılmadı.
+Arayüz koşusu (08.12.2026, `e5270aa` tabanı + arayüz değişikliği, bulut): birim 790/790, `FileBlazorHostingTests` 5/5, JS `file-api.test.mjs` 36/36. Playwright çöp kutusu senaryosu (`tests/e2e/specs/asg-file.spec.mjs`, "FILE çöp kutusu: öğretmen sildiği dosyayı geri alır, öğrenci geri alamaz") aynı PR'da eklendi; yerelde koşulamadı, main CI'ının `e2e` işinde başarılı (10.12.2026 kontrolü, §4.1).
 
 ### 6.5 YZ kaydı
 
-Model ve sürüm: Claude Opus 5.5 (Claude Code, bulut oturumu). Kullanılan adımlar: mevcut FILE kodu ve WBS-2 §3.6.4 tasarımının incelenmesi, kod üretimi, test yazımı ve koşusu, belge güncelleme. Düzeltmeler: ilk taslakta süresi dolmuş kayıt `404` dönüyordu; WBS-2'deki `410 restore_expired` ile uyumlu hale getirildi. Testler ilk koşuda geçti. İnsan incelemesi: henüz yapılmadı. Ayrıntı: [yz-kaydi-seray.md §8](yz-kaydi-seray.md). Arayüz (08.12.2026): [yz-kaydi-seray.md §13](yz-kaydi-seray.md).
+Model ve sürüm: Claude Opus 5.5 (Claude Code, bulut oturumu). Kullanılan adımlar: mevcut FILE kodu ve WBS-2 §3.6.4 tasarımının incelenmesi, kod üretimi, test yazımı ve koşusu, belge güncelleme. Düzeltmeler: ilk taslakta süresi dolmuş kayıt `404` dönüyordu; WBS-2'deki `410 restore_expired` ile uyumlu hale getirildi. Testler ilk koşuda geçti. API PR #126, arayüz PR #166 ile main'e birleşti. Ayrıntı: [yz-kaydi-seray.md §8](yz-kaydi-seray.md). Arayüz (08.12.2026): [yz-kaydi-seray.md §13](yz-kaydi-seray.md). CSRF testleri (10.12.2026): [yz-kaydi-seray.md §15](yz-kaydi-seray.md).
 
 ### 6.6 Sınırlılıklar
 
-- Arayüz yalnızca ders dosyaları için var (`/courses/{id}/files/trash`); ödev ve kullanıcı alanlarının çöp sayfası yok (`FileTrash` bileşeni alan parametresiyle yeniden kullanılabilir). Playwright uçtan uca senaryosu yok.
+- Arayüz yalnızca ders dosyaları için var (`/courses/{id}/files/trash`); ödev ve kullanıcı alanlarının çöp sayfası yok (`FileTrash` bileşeni alan parametresiyle yeniden kullanılabilir). Playwright senaryosu yalnız ders dosyaları için var.
 - ~~`DELETE /files/{id}` gibi `POST /files/{id}/restore` de `CookieWriteProtection` (antiforgery) süzgecinde değil; yalnızca taslak uçları süzgeçli.~~ **Düzeltildi (08.12.2026, İrem).** Bu bir tasarım kararı değil, eksik kalan bir uygulamaydı: `FileEndpoints.cs` (commit, delete), `FileTrashEndpoints.cs` (restore) ve `FileAdminEndpoints.cs` (ayarlar, bakım) grupları `CookieWriteProtection`'ı almıyordu; ASG/CRS/ADV'nin tamamı zaten alıyordu. Üçü de artık alıyor (`DraftEndpoints.cs` ile aynı desen). `file-api.js`'deki belirteç ekleme mantığı yalnızca `file-drafts` yoluna özeldi; artık `adv-api.js` ile aynı şekilde her GET-olmayan istekte çalışıyor (aksi halde sunucu artık tüm bu uçlarda `400 invalid_csrf` döneceğinden tarayıcıdaki gerçek commit/delete/restore/admin çağrıları kırılırdı). `SameSite=Lax` (`DependencyInjection.cs`) zaten POST/DELETE'te çerezi cross-site göndermeyerek ek bir koruma katmanıdır; antiforgery süzgeci bunun üstüne, uygulamanın geri kalanıyla tutarlı bir ikinci katmandır.
 - Ders dosyaları (`component=course`) için ayrı entegrasyon testi yazılmadı; yetki aynı `CourseFilePolicy.CanWriteAsync` üzerinden gider. Ders silinince kayıtlar `FileCourseDeletedExtension` ile kaldırıldığından geri yüklenemez.
 - Klasör kaydı (`"."`) geri yüklenir ama klasörün içindekiler tek tek geri yüklenmelidir; toplu geri yükleme yok.

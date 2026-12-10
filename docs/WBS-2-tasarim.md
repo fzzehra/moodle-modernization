@@ -1125,8 +1125,8 @@ Yollar `/api/v1` önekini ve §3.4.2'deki hata biçimini kullanır (`401/403/404
 | `GET`/`PUT /courses/{id}/advising-settings` | ADV-FR-06 (kontenjan), K5 (danışman onayı ayarı) | Uygulandı |
 | `GET /enrollment-requests?status=pending` | ADV-FR-04 | Uygulandı |
 | `POST /enrollment-requests/{id}/decision` | ADV-FR-04, 05 | Uygulandı |
-| `POST`/`GET`/`PUT`/`DELETE /courses/{id}/prerequisites...` | ADV-FR-01 | Sözleşme kararlaştırıldı (08.12.2026); servis/fake/API tamamlandı, PR bekliyor |
-| `POST /courses/{id}/enrollment-requests` | ADV-FR-02, 03, 06 | Henüz yazılmadı |
+| `POST`/`GET`/`PUT`/`DELETE /courses/{id}/prerequisites...` | ADV-FR-01 | Sözleşme kararlaştırıldı (08.12.2026); servis ve API #168, yönetim arayüzü #175 ile main'de |
+| `POST /courses/{id}/enrollment-requests` | ADV-FR-02, 03, 06 | Uygulandı: API #158, öğrenci arayüzü #178 |
 | `POST /students/{id}/advisor` | ADV-FR-04 (danışman ataması önkoşulu) | Henüz yazılmadı |
 | `GET`/`PUT`/`DELETE /courses/{id}/completions...` | Tamamlanan dersin elle işaretlenmesi (ADV-FR-01/02'nin tamamlama verisi) | Sözleşme kararlaştırıldı (08.12.2026) ve servis/uçlar uygulandı |
 | ~~`GET /eligible-courses`~~ | ADV-FR-07 | PLAN'a taşındı (`GET /students/me/plan`) |
@@ -1135,7 +1135,7 @@ Yollar `/api/v1` önekini ve §3.4.2'deki hata biçimini kullanır (`401/403/404
 
 - ~~CRS'nin kayıt API'si henüz yazılmadı~~ — çözüldü: onay kararı CRS'nin `ICourseEnrolmentCommand`'ını senkron çağırır (ADV kendi `user_enrolments` yazmaz).
 - ~~Kontenjan bilgisinin ADV'ye CRS'den nasıl geleceği~~ — çözüldü: `advising-settings`teki `maxActiveStudents` ADV'nin kendi verisi; etkin öğrenci sayımı K2 kararına göre (yalnızca etkin kayıtlar).
-- Ön şart kuralı tanımlama (`prerequisites`) sözleşmesi kararlaştırıldı ve servis/fake/API düzeyinde tamamlandı (yukarıdaki sözleşme kararına bakınız); PR henüz açılmadı. Öğrenciye danışman atama (`/advisor`) ve öğrencinin kendi kayıt talebini oluşturma (`POST enrollment-requests`) uçları hâlâ yazılmadı — K4'ün ilgili yeteneği (`adv.request.create`) `CapabilityRules`'ta hazır, ucun kendisi bekliyor.
+- Ön şart kuralı tanımlama (`prerequisites`) sözleşmesi kararlaştırıldı (yukarıdaki sözleşme kararına bakınız); servis ve API #168, yönetim arayüzü #175 ile main'de. Öğrencinin kendi kayıt talebini oluşturma ucu (`POST enrollment-requests`) #158 ile, öğrenci arayüzü #178 ile main'de; K4 yeteneği `adv.request.create` bu uçta uygulanır. Öğrenciye danışman atama (`/advisor`) ucu hâlâ yazılmadı.
 - Tamamlama yönetimi uçları (`completions`) için sözleşme kararlaştırıldı (yukarı bakınız) ve servis/uçlar uygulandı; `adv.completion.manage` yetkisi `CapabilityRules`'ta zaten tanımlı (08.12.2026 doğrulandı).
 - Danışmana "yeni talep var" bildirimi ilk sürüm kapsamı dışıdır (bkz. WBS-1 §4.3.8).
 

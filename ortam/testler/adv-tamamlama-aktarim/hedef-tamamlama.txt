@@ -1,0 +1,16 @@
+SET
+             olcu             |              deger
+------------------------------+----------------------------------
+ adv_completed_courses_toplam | 3
+ source_moodleimport          | 3
+ kullanici_eslesmesiz         | 0
+ ders_eslesmesiz              | 0
+ icerik_md5                   | 786ab53c6db8ec7e35181549843a2398
+(5 rows)
+
+ Id | StudentUserId | UserName | CourseId | ShortName |   epoch    |    tamamlandi_utc    | Source
+----+---------------+----------+----------+-----------+------------+----------------------+--------
+  1 |             8 | ogrenci1 |        2 | SENG101   | 1796934820 | 2026-12-10T20:33:40Z |      2
+  2 |             9 | ogrenci2 |        2 | SENG101   | 1796934821 | 2026-12-10T20:33:41Z |      2
+  3 |            10 | ogrenci3 |        3 | SENG201   | 1796934822 | 2026-12-10T20:33:42Z |      2
+(3 rows)

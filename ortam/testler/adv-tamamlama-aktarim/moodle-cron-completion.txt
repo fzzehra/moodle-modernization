@@ -1,0 +1,13 @@
+Execute scheduled task: Calculate regular completion data (core\task\completion_regular_task)
+... started 20:33:50. Current memory use 14.2 MB.
+Aggregating completions
+Aggregating completions for user 8 in course 2
+Marking complete
+Aggregating completions for user 9 in course 2
+Marking complete
+Aggregating completions for user 10 in course 3
+Marking complete
+... used 157 dbqueries
+... used 0.45223212242126 seconds
+... used 44.6 MB peak memory
+Scheduled task complete: Calculate regular completion data (core\task\completion_regular_task)

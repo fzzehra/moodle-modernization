@@ -198,6 +198,7 @@ Değişmiş tamamlama tarihi güncellenir. Aynı kaynakla ikinci koşuda yeni sa
   - Tamamlama tabloları için bağımsız kaynak ve hedef sayımı ile alan karşılaştırması.
   - Aktarımdan sonra, hedefte olmayan derse ya da kullanıcıya ait tamamlama kalmadığının kontrolü.
   - Üretime geçiş bu kapsamın dışındadır.
+- **Güncelleme (10.12.2026, kontrollü yerel Moodle verisi):** ekip kararı doğrultusunda izole Moodle kopyasında öğretmen arayüzünden 3 gerçek tamamlama kaydı oluşturuldu ve ortak CLI ile boş hedefe aktarıldı. Bağımsız kaynak ve hedef sayımı, alan karşılaştırması (öğrenci-ders çifti, tamamlama zamanı, kimlik) ve eşlemesiz kayıt kontrolü bu kontrollü veride yapıldı; sonuç aynı, hata yok ([kanıt](../ortam/testler/adv-tamamlama-aktarim/NOT.md), [ADV.md §5](donusum/ADV.md#5-ders-tamamlama-verisi-ve-aktarımı)). Bu, üretim verisi üzerindeki kabul değildir. Açık kalanlar: kabul kaynağı olarak kullanılacak Moodle kopyasının kararı, nihai hedefte U-8 prosedürü ve o veride bağımsız mutabakat.
 
 #### U-8 aktarım sonrası doğrulama
 

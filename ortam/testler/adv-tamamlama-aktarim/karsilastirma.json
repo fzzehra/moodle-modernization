@@ -1,0 +1,22 @@
+{
+  "kaynak_tamamlanmis": 3,
+  "hedef": 3,
+  "yalniz_kaynakta": [],
+  "yalniz_hedefte": [],
+  "farkli": [],
+  "cift_esit": [
+    [
+      "ogrenci1",
+      "SENG101"
+    ],
+    [
+      "ogrenci2",
+      "SENG101"
+    ],
+    [
+      "ogrenci3",
+      "SENG201"
+    ]
+  ],
+  "sonuc": "AYNI"
+}

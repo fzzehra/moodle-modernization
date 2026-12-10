@@ -192,7 +192,47 @@ Bu tablo ön tahmindir; COCOMO hesabı raporda herkes için aynı kurallarla top
 **Yapılan iş:** `FileTrash` bileşeni ve `/courses/{id}/files/trash` sayfası (listeleme, geri alma, ad çakışmasında yeni ad), istemci ve JS izin listesi, 17 bUnit testi
 **Yapılan düzeltmeler:** Bir test erişilemeyen `internal` metodu çağırıyordu, istemci üzerinden yeniden yazıldı. İnsan düzeltmesi: yok.
 **Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ~0,3 saat (oturum süresi)
-**Kanıt:** `seray/file-cop-kutusu-arayuz` (commit bekliyor); ayrıntı [yz-kaydi-seray.md §13](yz-kaydi-seray.md)
+**Kanıt:** PR #166 (main'de, birleştirme `9ef60b0`); ayrıntı [yz-kaydi-seray.md §13](yz-kaydi-seray.md)
+
+#### YZ kaydı (Seray, `LocalDiskFileStore` eşzamanlı yazım düzeltmesi)
+
+**Model ve sürüm:** Claude Opus 5.5 (Claude Code)
+**Kullanılan adım(lar):** Hata teşhisi, kod düzeltmesi, test yazımı
+**Verilen bağlam:** `LocalDiskFileStore`, `LocalDiskFileStoreTests`, PR #35 kodu
+**Yapılan iş:** Aynı içerik eşzamanlı yazıldığında birden çok çağrının "yeni" sonucu alabilmesi düzeltildi: "var mı + taşı" adımı özetin ilk baytına göre şeritlenmiş 64 kilitle sıraya alındı. Kilit süreç içidir; süreçler arası koruma İrem'in PR #74'ündeki `pg_advisory_xact_lock` ile sağlanır.
+**Yapılan düzeltmeler:** İnsan düzeltmesi: yok.
+**Harcanan süre:** Ölçülmedi.
+**Kanıt:** PR #39 (main'de, birleştirme `1424b04`); ayrıntı [yz-kaydi-seray.md §7](yz-kaydi-seray.md)
+
+#### YZ kaydı (Seray, örnek veri yükleyicisinde ClamAV bekleme)
+
+**Model ve sürüm:** Claude Opus 5.5 (Claude Code)
+**Kullanılan adım(lar):** Hata teşhisi, kod üretimi, test yazımı
+**Verilen bağlam:** İrem ve Sinem'in hata bildirimi, `FilesSeedContributor`, `CourseFilesSeedContributor`, Compose dosyası
+**Yapılan iş:** `SeedScannerWait`: ClamAV hazır değilken FILE tohumlayıcıları `Seed:ScannerWaitSeconds` boyunca yeniden dener, süre dolunca dosya tohumlamasını uyarıyla atlar; uygulama çökmeden açılır. `FilesSeedScannerWaitTests` (4).
+**Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: yok.
+**Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ölçülmedi (tahmin ~0,3 saat)
+**Kanıt:** PR #96 (main'de, birleştirme `dff5292`); ayrıntı [yz-kaydi-seray.md §16](yz-kaydi-seray.md)
+
+#### YZ kaydı (Seray, FILE bağlantı dizesinde gömülü parola, S2068)
+
+**Model ve sürüm:** Claude Opus 5.5 (Claude Code)
+**Kullanılan adım(lar):** Kod düzeltme, birim testi yazımı
+**Verilen bağlam:** WBS-6 K6 bulgusu (SonarCloud S2068), ADV/AUTH'taki aynı düzeltmeler
+**Yapılan iş:** `FilesDatabaseConfiguration`'daki `Password=moodle` yedek bağlantı dizesi kaldırıldı; ortam değişkeni yoksa değer içermeyen hata verilir. `FilesDatabaseConfigurationTests` (13).
+**Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: yok.
+**Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ~0,1 saat (oturum süresi)
+**Kanıt:** PR #145 (main'de, birleştirme `20c32a2`); ayrıntı [yz-kaydi-seray.md §11](yz-kaydi-seray.md)
+
+#### YZ kaydı (Seray, FILE silme/geri alma uçlarında CSRF testleri)
+
+**Model ve sürüm:** Claude Opus 5.5 (Claude Code)
+**Kullanılan adım(lar):** Kod inceleme, birim ve JS testi yazımı, mutasyonla doğrulama
+**Verilen bağlam:** Ekip kararı (10.12.2026), `CookieWriteProtection`, `FileEndpoints`, `FileTrashEndpoints`, `file-api.js`
+**Yapılan iş:** Süzgecin iki uçta İrem'in değişikliğiyle zaten olduğu doğrulandı, kod değişmedi. `FileCsrfProtectionTests` (4) ve `file-api.test.mjs`'e jeton testi eklendi; süzgeç kaldırılınca testler kırılıyor.
+**Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: yok.
+**Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ~0,2 saat (oturum süresi, tahmin)
+**Kanıt:** Commit `4447d33`, PR #192 ile main'de (birleştirme `e64eb48`); ayrıntı [yz-kaydi-seray.md §15](yz-kaydi-seray.md)
 
 ### 2.2 Dosya kaydetme, indirme, silme ve kota (İrem)
 

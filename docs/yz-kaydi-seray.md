@@ -93,9 +93,9 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Kullanılan adım(lar):** Kod üretimi (servis, uçlar, saf kurallar), test yazımı ve koşusu, belge güncelleme (WBS-4 §6, WBS-2 §3.6.4–3.6.6)
 **Verilen bağlam:** WBS-2 §3.6.4 API tablosu (`restore`, `410 restore_expired`), `FileService`, `FileMaintenanceService`, `FileRetentionRules`, `FilesApiFixture`
 **Yapılan iş:** `IFileTrashService`, `FileTrashRules`, `FileTrashService`, `FileTrashEndpoints` (`GET .../trash`, `POST /files/{id}/restore`); 13 birim, 7 PostgreSQL entegrasyon testi
-**Yapılan düzeltmeler:** İlk taslakta süresi dolmuş kayıt `404` dönüyordu, WBS-2'deki `410 restore_expired` ile uyumlu hale getirildi. Testler ilk koşuda geçti. İnsan düzeltmesi: yok (inceleme bekliyor).
+**Yapılan düzeltmeler:** İlk taslakta süresi dolmuş kayıt `404` dönüyordu, WBS-2'deki `410 restore_expired` ile uyumlu hale getirildi. Testler ilk koşuda geçti. İnsan düzeltmesi: yok (PR main'e birleşti).
 **Harcanan süre:** İnsan: ~0,1 saat (tahmin) · YZ ile çalışma: ~0,5 saat (oturum süresi, tahmin)
-**Kanıt:** `seray/file-restore-cop-kutusu` (commit bekliyor), `tests/Moodle.IntegrationTests/FileTrashEndpointTests.cs`, `tests/Moodle.UnitTests/FileTrashRulesTests.cs`
+**Kanıt:** PR #126 (main'de, birleştirme `428a126`), `tests/Moodle.IntegrationTests/FileTrashEndpointTests.cs`, `tests/Moodle.UnitTests/FileTrashRulesTests.cs`
 
 ## 9. WBS-5 §3 T-CRS-01–07 ve WBS-6 §4 K5/K15 ölçümü
 
@@ -105,7 +105,7 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Yapılan iş:** `senaryolar/_crs.py` ve `t_crs_01`–`t_crs_07` (her biri geçici ders oluşturur ve siler), 7 birim testi; bulutta izole Moodle 5.3.1 kurulumu ve örnek veri; yeni sistemin HEAD'den derlenip çalıştırılması; T-CRS koşusu (7/7 Aynı); `dotnet test` ile kapsam (K5) ve cloc ile kod büyüklüğü (K15); WBS-5 §3 ve WBS-6 §4 yazımı
 **Yapılan düzeltmeler:** İlk koşuda ders silme onay karması yanlış yerde arandı ve güncelleme formunda olmayan düğme (`saveandreturn`) kullanıldı; ikisi düzeltilip yeniden koşuldu. Mükerrer kısa ad mesajı boş okunuyordu; `alan_hatasi` eklendi. İnsan düzeltmesi: yok.
 **Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ~0,5 saat (oturum süresi, 06.12.2026 17:03–17:30 UTC)
-**Kanıt:** `seray/wbs5-wbs6-olcumler` (commit bekliyor), `ortam/testler/karsilastirma/evidence/t-crs-01-07/`, `ortam/testler/wbs6-k5/`, `ortam/testler/wbs6-k15/`. T-CRS `565aa5a`'da koşuldu; K5 ve K15 `fd142c7`'de (PR #126, #127 dahil) yeniden ölçüldü.
+**Kanıt:** PR #130 (main'de, birleştirme `12ad697`), `ortam/testler/karsilastirma/evidence/t-crs-01-07/`, `ortam/testler/wbs6-k5/`, `ortam/testler/wbs6-k15/`. T-CRS `565aa5a`'da koşuldu; K5 ve K15 `fd142c7`'de (PR #126, #127 dahil) yeniden ölçüldü.
 
 ## 10. WBS-6 §4 K13/K14 SonarCloud sonuçlarının yazılması
 
@@ -113,9 +113,9 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Kullanılan adım(lar):** Ölçüm sonuçlarının okunması ve yorumlanması, belge yazımı
 **Verilen bağlam:** WBS-6 §4, `quality/README.md` (resmî ölçüm koşulları), `quality/scripts/scope.py`, GitHub Actions'taki SonarCloud koşu sayfaları (#98 yeni, #3 eski), Seray'ın indirdiği iki rapor artifact'ı
 **Yapılan iş:** Analizlerin main'de koştuğu ve resmî ölçüm sayıldığı doğrulandı; K13 (derece, tekrar, S3776) ve K14 (`convention`) değerleri artifact'lardan okunup WBS-6 §4, §4.1 ve özet tablosuna yazıldı; kanıt dosyaları `ortam/testler/wbs6-k13-k14/` altına kopyalandı. Analiz yeniden koşulmadı.
-**Yapılan düzeltmeler:** S3776 eşik kaydı boş döndüğü için "0 aşım" karmaşıklık kanıtı sayılmadı. İnsan düzeltmesi: yok (inceleme bekliyor).
+**Yapılan düzeltmeler:** S3776 eşik kaydı boş döndüğü için "0 aşım" karmaşıklık kanıtı sayılmadı. İnsan düzeltmesi: yok (PR main'e birleşti).
 **Harcanan süre:** İnsan: ~0,1 saat (artifact indirme) · YZ ile çalışma: ~0,3 saat (oturum süresi, 07.12.2026 11:40–12:00 UTC, tahmin)
-**Kanıt:** `seray/wbs6-k13-k14` (commit bekliyor), `ortam/testler/wbs6-k13-k14/NOT.md`
+**Kanıt:** PR #136 (main'de, birleştirme `f8e016d`), `ortam/testler/wbs6-k13-k14/NOT.md`
 
 ## 11. FILE bağlantı dizesinde gömülü parolanın kaldırılması (SonarCloud S2068)
 
@@ -123,9 +123,9 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Kullanılan adım(lar):** Kod düzeltme, birim testi yazımı, test koşusu
 **Verilen bağlam:** WBS-6 K6 bulgusu (`ortam/testler/wbs6-k6/NOT.md`, `FilesDatabaseConfiguration.cs` S2068), ADV/CRS düzeltmeleri (PR #114, #116) ve AUTH'taki aynı düzeltme (PR #143)
 **Yapılan iş:** `FilesDatabaseConfiguration` içindeki `Password=moodle` yedek bağlantı dizesi kaldırıldı; ADV/AUTH deseni uygulandı (`FILES_CONNECTION_STRING`, sonra `ConnectionStrings__Default`; ikisi de yoksa değer içermeyen hata). EF tasarım zamanı fabrikası katı kaldı, DI kaydı `FilesDatabaseConfiguration.Configure` ile bağlantı açılana kadar hata vermiyor (`UnconfiguredConnectionInterceptor`). `FilesDatabaseConfigurationTests` (13 test) eklendi. GRD (Zehra) ve AUTH'a (İrem) dokunulmadı.
-**Yapılan düzeltmeler:** YZ çıktısında düzeltme gerekmedi. İnsan düzeltmesi: yok (inceleme bekliyor).
+**Yapılan düzeltmeler:** YZ çıktısında düzeltme gerekmedi. İnsan düzeltmesi: yok (PR main'e birleşti).
 **Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ~0,1 saat (oturum süresi, 07.12.2026 19:29–19:35 UTC)
-**Kanıt:** `seray/file-s2068-fix` (commit bekliyor). Birim testleri 721/721, FILE ile ilgili entegrasyon testleri 146 geçti, 1 atlandı (önceden var olan atlama). Sinem'in K6 yeniden ölçümü bekleniyor.
+**Kanıt:** PR #145 (main'de, birleştirme `20c32a2`). Birim testleri 721/721, FILE ile ilgili entegrasyon testleri 146 geçti, 1 atlandı (önceden var olan atlama). Sinem'in K6 yeniden ölçümünde FILE `S2068` açık bulgu listesinde yok ([WBS-6 §1.1](WBS-6-kalite-olcumu.md)).
 
 ## 12. WBS-4 §4 AUTH/CRS aktarımının gerçek Moodle verisiyle koşusu
 
@@ -133,9 +133,9 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Kullanılan adım(lar):** Test ortamı kurma, aktarım aracını koşma, bağımsız sayım sorguları yazma, belge güncelleme
 **Verilen bağlam:** WBS-4 §4 ("ölçülmedi" yerleri), aktarım aracı (PR #121, #122, #127), `ortam/ornek-veri.feature`, Moodle 5.3.1 şeması
 **Yapılan iş:** Bulutta izole Moodle 5.3.1 (moodle-docker, PostgreSQL 17) kuruldu, ekip örnek verisi yüklendi. Boş hedefe aktarım deneme, ilk ve tekrar olarak koşuldu (üçü başarılı). Moodle ve hedefte bağımsız sayım, alan karşılaştırması (62 kimlik korunmuş) ve kaybolan bilgi maddelerinin satır sayıları çıkarıldı; WBS-4 §4.1, §4.4 ve §4.6 dolduruldu. Kod değişmedi.
-**Yapılan düzeltmeler:** Bir sayım sorgusunda GROUP BY hatası düzeltildi. İnsan düzeltmesi: yok (inceleme bekliyor).
+**Yapılan düzeltmeler:** Bir sayım sorgusunda GROUP BY hatası düzeltildi. İnsan düzeltmesi: yok (PR main'e birleşti).
 **Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ~0,4 saat (oturum süresi, 07.12.2026 20:09–20:35 UTC)
-**Kanıt:** `ortam/testler/wbs4-auth-crs-gercek/` (commit bekliyor).
+**Kanıt:** PR #152 (main'de, birleştirme `d4d687e`), `ortam/testler/wbs4-auth-crs-gercek/`.
 
 ## 13. FILE çöp kutusu ve geri alma arayüzü (Blazor)
 
@@ -143,9 +143,9 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Kullanılan adım(lar):** Mevcut FILE sayfalarının (CourseFiles, AdminFileSettings, FileManager) ve çöp uçlarının (PR #126) incelenmesi, hedef dilde kod üretme, bUnit/JS test yazımı, test koşusu, belge güncelleme
 **Verilen bağlam:** WBS-4 §6, `FileTrashEndpoints`, `IFileTrashService`, `FilePageBase`/`FileNotice` deseni, `FileBlazorTests`, `file-api.js`
 **Yapılan iş:** `FileTrash` bileşeni (liste, silinme ve kalıcı silinme zamanı, "Geri al"; ad çakışmasında sunucunun önerdiği adla "Yeni adla geri al"), `/courses/{id}/files/trash` sayfası, ders dosyaları sayfasına bağlantı, `FileApiClient.TrashAsync/RestoreAsync` ve 409 `file_name_conflict`, 410 `restore_expired`, 400 `invalid_name` Türkçe mesajları; `file-api.js` izin listesine iki uç. `FileTrashBlazorTests` (17), hosting ve JS testleri genişletildi. API'ye dokunulmadı.
-**Yapılan düzeltmeler:** `FileApiClient.Friendly` `internal` olduğu için ilk test taslağı derlenmezdi; mesaj testi istemci üzerinden yazıldı. Diğer testler ilk koşuda geçti. İnsan düzeltmesi: yok (inceleme bekliyor).
+**Yapılan düzeltmeler:** `FileApiClient.Friendly` `internal` olduğu için ilk test taslağı derlenmezdi; mesaj testi istemci üzerinden yazıldı. Diğer testler ilk koşuda geçti. İnsan düzeltmesi: yok (PR main'e birleşti).
 **Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ~0,3 saat (oturum süresi, 08.12.2026 19:08–19:25 UTC)
-**Kanıt:** `seray/file-cop-kutusu-arayuz` (commit bekliyor). Birim 790/790, `FileBlazorHostingTests` 5/5, JS 36/36.
+**Kanıt:** PR #166 (main'de, birleştirme `9ef60b0`). Birim 790/790, `FileBlazorHostingTests` 5/5, JS 36/36.
 
 ## 14. WBS-4 §4 regresyon paketi: JS ve Playwright testlerinin CI'a eklenmesi
 
@@ -153,9 +153,9 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Kullanılan adım(lar):** Mevcut CI, Compose ve `tests/e2e` çalıştırıcısının incelenmesi, CI yapılandırması yazma, uçtan uca test senaryosu yazma
 **Verilen bağlam:** `.github/workflows/ci.yml`, `docker/docker-compose*.yml`, `tests/e2e/README.md`, `run-isolated.sh`, `asg-file.spec.mjs`, WBS-4 §4
 **Yapılan iş:** `ci.yml`'a `js-tests` ve `e2e` işleri eklendi (izole Compose kurulumu, sağlık bekleme, gerçek Identity fixture'ı, Playwright, rapor artifact'ı, her durumda ortamı kaldırma). `asg-file.spec.mjs`'e çöp kutusu senaryosu eklendi (öğretmen siler, öğrenci geri alamaz `404`, öğretmen çöp sayfasından geri alır, dosya listede yeniden görünür).
-**Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: yok (inceleme bekliyor).
+**Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: yok (PR main'e birleşti).
 **Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ~0,2 saat (oturum süresi, 08.12.2026 19:25–19:40 UTC, tahmin)
-**Kanıt:** `seray/file-cop-kutusu-arayuz` (commit bekliyor). JS 63/63 yerelde geçti. `e2e` işi yerelde koşulamadı (bulutta ClamAV imza sunucusu 403); ilk sonucu PR'ın CI koşusu verecek.
+**Kanıt:** PR #166 (main'de, birleştirme `9ef60b0`). JS 63/63 yerelde geçti. `e2e` işi yerelde koşulamadı (bulutta ClamAV imza sunucusu 403). 10.12.2026 kontrolü: main'deki CI koşularında `js-tests` ve `e2e` işleri başarılı; son örnek CI #372, `11b6c45`, [koşu 48548927956](https://github.com/fzzehra/moodle-modernization/actions/runs/48548927956) (`e2e` 2 dk 23 sn). Ayrıntılı test sayıları için koşu günlüğü GitHub oturumu ister, buraya yazılmadı.
 
 ## 15. FILE silme/geri alma uçlarında CSRF korumasının testle güvenceye alınması
 
@@ -163,6 +163,26 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Kullanılan adım(lar):** Kod inceleme, birim testi ve JS testi yazma, mutasyonla doğrulama
 **Verilen bağlam:** Ekip kararı (10.12.2026): `DELETE /files/{id}` ve `POST /files/{id}/restore` `CookieWriteProtection` kapsamında olmalı; `CookieWriteProtection.cs`, `FileEndpoints.cs`, `FileTrashEndpoints.cs`, `file-api.js`
 **Yapılan iş:** İnceleme sonucunda iki ucun süzgece İrem'in `8c85773` commit'iyle (main'de) zaten alındığı ve `file-api.js`'in tüm FILE yazmalarında `X-CSRF-TOKEN` gönderdiği görüldü; kod değişikliği gerekmedi. Sunucu tarafında bunu doğrulayan test yoktu. `FileCsrfProtectionTests` eklendi (iki uç × jetonsuz istek işleyiciye ulaşmadan `400 invalid_csrf`, geçerli jetonla işleyiciye ulaşır); `file-api.test.mjs`'e restore/delete jeton testi eklendi.
-**Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: yok (inceleme bekliyor).
+**Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: yok (PR main'e birleşti).
 **Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ~0,2 saat (oturum süresi, 10.12.2026 12:21–12:40 UTC, tahmin)
-**Kanıt:** Yeni birim testleri 4/4, JS `file-api.test.mjs` 37/37. Süzgeç `FileTrashEndpoints`'ten kaldırılınca restore testleri kırılıyor (mutasyon kontrolü).
+**Kanıt:** Commit `4447d33`, PR #192 ile main'de (birleştirme `e64eb48`). Yeni birim testleri 4/4, JS `file-api.test.mjs` 37/37. Süzgeç `FileTrashEndpoints`'ten kaldırılınca restore testleri kırılıyor (mutasyon kontrolü).
+
+## 16. Örnek veri yükleyicisinin ClamAV hazır olmadan çökmemesi (PR #96)
+
+**Model ve sürüm:** Claude Opus 5.5 (Claude Code, bulut oturumu)
+**Kullanılan adım(lar):** Hata teşhisi, hedef dilde kod üretme, birim testi yazma ve koşusu
+**Verilen bağlam:** İrem ve Sinem'in bildirimi (örnek veri açıkken uygulama ClamAV hazır olmadan başlarsa çöküyor), `FilesSeedContributor`, `CourseFilesSeedContributor`, `docker/docker-compose.yml`
+**Yapılan iş:** `SeedScannerWait`: FILE tohumlayıcıları `scanner_unavailable` alınca `Seed:ScannerWaitSeconds` (kod varsayılanı 60, Compose'ta 180 sn) boyunca 5 sn arayla yeniden dener; süre dolunca dosya tohumlamasını uyarıyla atlar, uygulama açılır (commit yok, alan silinmez). `FilesSeedScannerWaitTests` (4).
+**Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: yok (PR main'e birleşti).
+**Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ölçülmedi (tahmin ~0,3 saat; 05.12.2026 oturumu)
+**Kanıt:** PR #96 (main'de, birleştirme `dff5292`, commit `bed758f`). `FilesSeedScannerWaitTests` 4/4, `FilesSeedTests` ve `CourseFileEndpointTests` geçti (05.12.2026). Etkisi: [WBS-6 §5.2](WBS-6-kalite-olcumu.md) K18 notu.
+
+## 17. Son durum kontrolü ve belge güncellemesi (10.12.2026)
+
+**Model ve sürüm:** Claude Opus 5.5 (Claude Code, bulut oturumu)
+**Kullanılan adım(lar):** Main'in (`11b6c45`) Seray'a düşen WBS-3–7 işleriyle karşılaştırılması, CI sonucunun okunması, belge güncelleme
+**Verilen bağlam:** Bu dosya, WBS-3 §2.1, WBS-4 §4 ve §6, `docs/donusum/FILE.md`, GitHub Actions CI koşuları
+**Yapılan iş:** Birleşmiş işlerde kalan "commit bekliyor" kanıtları PR numaralarıyla değiştirildi; eksik YZ kaydı (§16, PR #96) eklendi; WBS-3 §2.1'e PR #39, #145, #96 ve CSRF testlerinin YZ kayıtları eklendi; WBS-4 §4 ve §6'daki regresyon paketi ve Playwright durumları CI sonucuna göre güncellendi; `FILE.md`'ye çöp kutusu arayüzü ve CSRF testleri eklendi; izlenebilirlik FILE tablosuna dosya geri alma satırı eklendi; §11'deki K6 notu WBS-6 §1.1'e göre güncellendi. Kod değişikliği yok.
+**Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: inceleme bekliyor.
+**Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ~0,4 saat (oturum süresi, 10.12.2026, tahmin)
+**Kanıt:** Bu değişikliğin PR'ı (Seray açacak).

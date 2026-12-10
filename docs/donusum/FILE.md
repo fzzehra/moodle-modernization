@@ -84,7 +84,7 @@ FILE-FR-02, 03, 04; FILE-BR-11, 12; FILE-NFR-01. `FileEndpointTests` (Kaynak tes
 
 ### Yolu
 
-İrem silmeyi yumuşak silme olarak yazdı (PR #29): kayıt `DeletedAt` ile çöpe düşer, son kayıt silinince içerik `OrphanedAt` ile işaretlenir. Fatma Zehra temizlik görevini ve BUG-02/03/04 düzeltmelerini yazdı (PR #40). İrem silme yolunu içerik özeti kilidine bağladı (PR #74). Seray `course.deleted` olayında dersin dosyalarını çöpe taşıyan uzantıyı yazdı (PR #50); kalıcı silme temizlik görevinde kalır. Seray çöp kutusu ve geri alma uçlarını yazdı (PR #126, WBS-4 §6): Moodle'da kullanıcının çöpteki dosyayı geri alacağı yol yoktu, WBS-2 §3.6.4'teki `restore` ve `410 restore_expired` tasarımına göre eklendi.
+İrem silmeyi yumuşak silme olarak yazdı (PR #29): kayıt `DeletedAt` ile çöpe düşer, son kayıt silinince içerik `OrphanedAt` ile işaretlenir. Fatma Zehra temizlik görevini ve BUG-02/03/04 düzeltmelerini yazdı (PR #40). İrem silme yolunu içerik özeti kilidine bağladı (PR #74). Seray `course.deleted` olayında dersin dosyalarını çöpe taşıyan uzantıyı yazdı (PR #50); kalıcı silme temizlik görevinde kalır. Seray çöp kutusu ve geri alma uçlarını yazdı (PR #126, WBS-4 §6): Moodle'da kullanıcının çöpteki dosyayı geri alacağı yol yoktu, WBS-2 §3.6.4'teki `restore` ve `410 restore_expired` tasarımına göre eklendi. Seray çöp kutusu sayfasını (`/courses/{id}/files/trash`, PR #166) ve iki ucun CSRF korumasını doğrulayan testleri (PR #192) ekledi.
 
 ### Yenide
 
@@ -92,7 +92,7 @@ FILE-FR-02, 03, 04; FILE-BR-11, 12; FILE-NFR-01. `FileEndpointTests` (Kaynak tes
 
 ### Kanıt
 
-FILE-FR-05, 12; FILE-BR-04, 05, 13, 14; FILE-BUG-02, 03, 04; CRS-FR-05. `FileMaintenanceTests`, `FileRetentionRulesTests`, `FileDeleteBlobLockTests`, `FileCourseDeletedTests`, `FileCourseCleanupTransactionTests`, `FileTrashRulesTests` (13), `FileTrashEndpointTests` (7) (Kaynak testi; geri alma testlerinin 06.12.2026 koşusu WBS-4 §6.4'te, Tarihsel). Geri alma için WBS-5 karşılaştırması yok (Moodle'da karşılığı yok). **WBS-5:** T-FILE-06, 07 Aynı; T-FILE-08 **Düzeldi** (Moodle 5 günlük ama yeni kullanılmış taslağı sildi, yeni sistem korudu). T-FILE-07'nin "Aynı" kararı paylaşılan içerik içindir; çöp saklama süresi farkı ayrıca açıktır.
+FILE-FR-05, 12; FILE-BR-04, 05, 13, 14; FILE-BUG-02, 03, 04; CRS-FR-05. `FileMaintenanceTests`, `FileRetentionRulesTests`, `FileDeleteBlobLockTests`, `FileCourseDeletedTests`, `FileCourseCleanupTransactionTests`, `FileTrashRulesTests` (13), `FileTrashEndpointTests` (7), `FileTrashBlazorTests` (17), `FileCsrfProtectionTests` (4), Playwright çöp kutusu senaryosu (CI `e2e`) (Kaynak testi; geri alma testlerinin 06.12.2026 koşusu WBS-4 §6.4'te, Tarihsel). Geri alma için WBS-5 karşılaştırması yok (Moodle'da karşılığı yok). **WBS-5:** T-FILE-06, 07 Aynı; T-FILE-08 **Düzeldi** (Moodle 5 günlük ama yeni kullanılmış taslağı sildi, yeni sistem korudu). T-FILE-07'nin "Aynı" kararı paylaşılan içerik içindir; çöp saklama süresi farkı ayrıca açıktır.
 
 ## 5. Kullanıcı kotası
 

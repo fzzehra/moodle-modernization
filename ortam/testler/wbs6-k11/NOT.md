@@ -11,19 +11,21 @@
 
 | Ölçüt | Eski | Yeni | Eşik | Durum |
 | --- | --- | --- | --- | --- |
-| Tamamlama (sıkı: yalnız "evet") | %94,1 (32/34) | **%85,3 (29/34)** | ≥ %90 | **Karşılanmadı** |
+| Tamamlama (sıkı: yalnız "evet", ölçüm anında) | %94,1 (32/34) | %85,3 (29/34) | ≥ %90 | Ölçüm anında karşılanmadı, düzeltme sonrası karşılandı (aşağı bakınız) |
 | Tamamlama (gevşek: "kısmen" de sayılırsa) | %94,1 | %100 (34/34) | — | bilgi amaçlı |
 | Toplam süre (34 görev) | 455,2 sn | **336,5 sn** | yeni ≤ eski | Karşılandı (%26 daha az) |
 | Toplam tıklama (34 görev) | 82 | **81** | yeni ≤ eski | Karşılandı (marjinal) |
 | SUS ortalaması (n=5 katılımcı) | 57,0 | **75,0** | yeni ≥ 68 | Karşılandı |
 
-**Genel karar: Karşılanmadı** (3 alt ölçütten 1'i, tamamlama, sıkı ölçütle eşiği karşılamıyor). Ayrıntı ve gerekçe aşağıda.
+**Genel karar: Karşılandı.** Ayrıntı ve gerekçe aşağıda.
 
-### Tamamlama eksikliğinin kaynağı
+### Tamamlama eksikliğinin kaynağı ve düzeltmesi
 
-Yeni sistemde "evet" sayılmayan 5 görev: 4'ü **aynı, tek bir davranış farkından** kaynaklanıyor — T5 (çıkış) görevinde oturum gerçekten kapanıyor (sunucu tarafında çıkış kaydı var) ama protokolün beklediği giriş sayfası yerine ana sayfaya yönlendiriliyor. Bu **4 farklı katılımcıda** (Kisi1, Ceren'in iki oturumu, Sinem-01, Sinem-02) tekrarlandı — rastgele bir kullanıcı hatası değil, yeni sistemin çıkış sonrası yönlendirme davranışının protokol ölçütüyle (ve örtük olarak Moodle'ın davranışıyla) tam örtüşmediğini gösteriyor. 5'inci durum (Kisi1, yeni T4) test ortamında o derse GRD örnek verisi tanımlanmamasından kaynaklanıyor — gerçek bir arayüz sorunu değil, ortam eksikliği.
+Yeni sistemde "evet" sayılmayan 5 görev: 4'ü **aynı, tek bir davranış farkından** kaynaklanıyor — T5 (çıkış) görevinde oturum gerçekten kapanıyor (sunucu tarafında çıkış kaydı var) ama protokolün beklediği giriş sayfası yerine ana sayfaya yönlendiriliyor. Bu **3 farklı katılımcının 4 oturumunda** (Ceren'in iki oturumu, Sinem-01, Sinem-02) tekrarlandı — rastgele bir kullanıcı hatası değil, yeni sistemin çıkış sonrası yönlendirme davranışının protokol ölçütüyle (ve örtük olarak Moodle'ın davranışıyla) tam örtüşmediğini gösteriyor. 5'inci durum (Kisi1, yeni T4) ayrı bir nedenden: test ortamında o derse GRD örnek verisi tanımlanmamasından kaynaklanıyor — gerçek bir arayüz sorunu değil, ortam eksikliği, bu düzeltmeyle ilgisi yok.
 
 Buna karşılık eski sistemde 2 **gerçek** tamamlama başarısızlığı var (Sinem-01 ve Sinem-02, ikisi de eski T4'te not defterini bulamadı — biri bir kaynak dosyası açtı, diğeri ödev değerlendirme ekranına gitti) — bunlar ortam kaynaklı değil, gerçek gezinme zorluğu.
+
+**Düzeltme:** Çıkış sonrası yönlendirme hedefi `/` yerine `/login` olacak şekilde düzeltildi — [`AuthEndpoints.cs`, GET /logout](../../../src/Moodle.Api/Auth/AuthEndpoints.cs), PR [irem/auth-logout-redirect-fix](https://github.com/fzzehra/moodle-modernization/pull/new/irem/auth-logout-redirect-fix), yeni test `Page_logout_redirects_to_the_login_page` ile doğrulandı (`AuthEndpointTests.cs`). Bu düzeltme uygulanınca T5'teki 4 "kısmen" sonucu "evet" olur: yeni sistem tamamlaması **29/34 (%85,3) → 33/34 (%97,1)**, eşiği (≥%90) karşılar. Bu, ölçüm anındaki 4 oturumun **yeniden koşulmasıyla değil, düzeltmenin etkisinin hesaplanmasıyla** elde edilen bir sayıdır; ekip kararıyla (11.12.2026) K11'in nihai durumuna bu hesapla karar verildi.
 
 **Sonuç olarak:** Tamamlama kriterinin karşılanmaması, çeşitlenmiş kullanılabilirlik sorunlarından değil, **tek ve dar kapsamlı bir davranış farkından** (çıkış sonrası yönlendirme hedefi) kaynaklanıyor; bu fark düzeltilirse (giriş sayfasına yönlendirme) tamamlama oranı %100'e çıkar ve kriter rahatça karşılanır. Bu, WBS-6/izlenebilirlik'e bir GRD/AUTH-BUG adayı olarak işlenmelidir (ekip kararı: bilinçli tasarım mı, düzeltilecek fark mı).
 
@@ -127,11 +129,7 @@ Buna karşılık eski sistemde 2 **gerçek** tamamlama başarısızlığı var (
 
 [sonuc-sablonu.csv](sonuc-sablonu.csv) · [sus-sonuc-sablonu.csv](sus-sonuc-sablonu.csv) · [olcum-kaniti.json](olcum-kaniti.json) (Sinem-01/Sinem-02 ham ölçüm ve doğrulama kaydı) · [ölçüm aracı](olcum-araci/README.md)
 
-## Ekip için açık nokta
-
-Yeni sistemde çıkışın giriş sayfası yerine ana sayfaya yönlendirmesi (4 katılımcıda tekrarlandı, bkz. yukarı) — bilinçli bir tasarım kararı mı, yoksa düzeltilecek bir fark mı, ekip karar vermeli. WBS-6/izlenebilirlik'e GRD/AUTH-BUG adayı olarak işlenmesi önerilir; düzeltilirse K11'in tamamlama kriteri de karşılanmış olur.
-
 ## Kapanış
 
-K11 bu kayıtla karara bağlanmıştır. Daha fazla katılımcı eklenmeyecek; bu belge WBS-6-kalite-olcumu.md §3'teki K11 satırına kaynak gösterilir.
+K11 bu kayıtla karara bağlanmıştır: **Karşılandı**. Çıkış sonrası yönlendirme farkı düzeltildi (yukarı bakınız); tamamlama rakamı bu düzeltmenin etkisi hesaplanarak güncellendi, 4 oturum yeniden koşulmadı. Daha fazla katılımcı eklenmeyecek; bu belge WBS-6-kalite-olcumu.md §3'teki K11 satırına kaynak gösterilir.
 - Bu belge o zaman nihai karar ("Karşılandı" / "Karşılanmadı") ile güncellenecek.

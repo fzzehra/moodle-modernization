@@ -5,22 +5,22 @@
    önerdiği ad hazır gelir. Süresi dolan kayıt 410 restore_expired verir ve listeden düşer. Yetki sunucuda denetlenir;
    geri alma 403/404 ile reddedilir ve kayıt hâlâ listedeyse geri alma düğmeleri gizlenir. *@
 <section class="file-trash" data-testid="file-trash">
-    <FileNotice Loading="Loading" LoadingText="Çöp kutusu yükleniyor…" Busy="Busy" Error="Error" Success="@Success" OnRetry="RefreshAsync" />
+    <FileNotice Loading="Loading" LoadingText="Loading trash…" Busy="Busy" Error="Error" Success="@Success" OnRetry="RefreshAsync" />
 
     @if (HasData && _files is not null)
     {
         @if (_files.Count == 0)
         {
-            <p class="crs-panel" data-testid="trash-empty">Çöp kutusu boş. Silinen dosyalar bekleme süresi boyunca burada görünür.</p>
+            <p class="crs-panel" data-testid="trash-empty">The trash is empty. Deleted files appear here during the retention period.</p>
         }
         else
         {
             <div class="crs-table-wrap"><table class="file-table">
-                <caption>Çöpteki dosyalar</caption>
+                <caption>Files in trash</caption>
                 <thead>
                     <tr>
-                        <th scope="col">Ad</th><th scope="col">Boyut</th><th scope="col">Silinme</th><th scope="col">Kalıcı silinme</th>
-                        @if (_canRestore) { <th scope="col">İşlem</th> }
+                        <th scope="col">Name</th><th scope="col">Size</th><th scope="col">Deleted</th><th scope="col">Permanent deletion</th>
+                        @if (_canRestore) { <th scope="col">Action</th> }
                     </tr>
                 </thead>
                 <tbody>
@@ -30,7 +30,7 @@
                             <th scope="row">@file.Name
                                 @if (file.NameTaken)
                                 {
-                                    <span class="crs-muted" data-testid="name-taken"> (bu adla etkin bir dosya var)</span>
+                                    <span class="crs-muted" data-testid="name-taken"> (an active file with this name exists)</span>
                                 }
                             </th>
                             <td>@FileDisplay.Size(file.SizeBytes)</td>
@@ -41,17 +41,17 @@
                                 <td>
                                     @if (file.NameTaken)
                                     {
-                                        <label for="restore-name-@file.FileId">Yeni ad</label>
+                                        <label for="restore-name-@file.FileId">New name</label>
                                         <input id="restore-name-@file.FileId" data-testid="restore-name" maxlength="255"
                                                value="@NewName(file)" disabled="@(!CanAct)"
                                                @onchange="e => _names[file.FileId] = e.Value?.ToString() ?? string.Empty" />
                                         <button type="button" class="crs-primary" data-testid="restore" disabled="@(!CanAct || string.IsNullOrWhiteSpace(NewName(file)))"
-                                                @onclick="() => RestoreAsync(file, NewName(file).Trim())">Yeni adla geri al</button>
+                                                @onclick="() => RestoreAsync(file, NewName(file).Trim())">Restore with new name</button>
                                     }
                                     else
                                     {
                                         <button type="button" class="crs-primary" data-testid="restore" disabled="@(!CanAct)"
-                                                @onclick="() => RestoreAsync(file, null)">Geri al</button>
+                                                @onclick="() => RestoreAsync(file, null)">Restore</button>
                                     }
                                 </td>
                             }
@@ -93,8 +93,8 @@
             _names.Remove(file.FileId);
             _files = [.. await Api.TrashAsync(Area, Token)];
             Success = restored.Name == file.Name
-                ? $"\"{restored.Name}\" geri alındı."
-                : $"\"{file.Name}\", \"{restored.Name}\" adıyla geri alındı.";
+                ? $"\"{restored.Name}\" restored."
+                : $"\"{file.Name}\" restored as \"{restored.Name}\".";
         }
         catch (FileApiException ex) when (ex.Status is System.Net.HttpStatusCode.Conflict or System.Net.HttpStatusCode.Gone)
         {
@@ -111,7 +111,7 @@
                 _canRestore = false;
                 throw;
             }
-            Success = "Dosya artık çöpte değil; liste güncellendi.";
+            Success = "The file is no longer in the trash; the list has been updated.";
         }
     });
 }

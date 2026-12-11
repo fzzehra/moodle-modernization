@@ -153,18 +153,18 @@ public sealed class AdvStudentUiTests
 
     [Theory]
     [InlineData(HttpStatusCode.ServiceUnavailable, "auth_not_ready", "AUTH")]
-    [InlineData(HttpStatusCode.Unauthorized, "not_authenticated", "oturum açmanız")]
-    [InlineData(HttpStatusCode.Forbidden, "forbidden", "rolünüz")]
-    [InlineData(HttpStatusCode.NotFound, "not_found", "bulunamadı")]
-    [InlineData(HttpStatusCode.Conflict, "adv_already_enrolled", "zaten kayıtlısınız")]
-    [InlineData(HttpStatusCode.Conflict, "adv_request_pending", "bekleyen bir talebiniz")]
-    [InlineData(HttpStatusCode.Conflict, "adv_course_full", "kontenjanı dolu")]
-    [InlineData(HttpStatusCode.Conflict, "adv_enrolment_conflict", "askıda")]
-    [InlineData(HttpStatusCode.Conflict, "adv_course_deleted", "silinmiş")]
-    [InlineData(HttpStatusCode.Conflict, "invalid_csrf", "çakışıyor")]
-    [InlineData(HttpStatusCode.BadRequest, "student_selection_not_allowed", "geçersiz")]
-    [InlineData(HttpStatusCode.UnprocessableEntity, "other", "geçersiz")]
-    [InlineData(HttpStatusCode.InternalServerError, "internal", "tamamlanamadı")]
+    [InlineData(HttpStatusCode.Unauthorized, "not_authenticated", "need to log in")]
+    [InlineData(HttpStatusCode.Forbidden, "forbidden", "have a role")]
+    [InlineData(HttpStatusCode.NotFound, "not_found", "not found")]
+    [InlineData(HttpStatusCode.Conflict, "adv_already_enrolled", "already enrolled")]
+    [InlineData(HttpStatusCode.Conflict, "adv_request_pending", "have a pending request")]
+    [InlineData(HttpStatusCode.Conflict, "adv_course_full", "course is full")]
+    [InlineData(HttpStatusCode.Conflict, "adv_enrolment_conflict", "suspended")]
+    [InlineData(HttpStatusCode.Conflict, "adv_course_deleted", "has been or is being deleted")]
+    [InlineData(HttpStatusCode.Conflict, "invalid_csrf", "conflicts with existing records")]
+    [InlineData(HttpStatusCode.BadRequest, "student_selection_not_allowed", "Invalid request")]
+    [InlineData(HttpStatusCode.UnprocessableEntity, "other", "Invalid request")]
+    [InlineData(HttpStatusCode.InternalServerError, "internal", "could not be completed")]
     public void ADV_FR_02_errors_become_student_messages_without_leaking_server_text(HttpStatusCode status, string code, string text)
     {
         var message = AdvStudentApiClient.Friendly(status, code, "Password=private detail");
@@ -176,17 +176,17 @@ public sealed class AdvStudentUiTests
     public void ADV_FR_02_unmet_prerequisite_message_from_the_server_names_the_missing_courses()
     {
         Assert.Equal("Eksik: PRG101", AdvStudentApiClient.Friendly(HttpStatusCode.UnprocessableEntity, "adv_prerequisite_not_met", "Eksik: PRG101"));
-        Assert.Contains("ön şart", AdvStudentApiClient.Friendly(HttpStatusCode.UnprocessableEntity, "adv_prerequisite_not_met", null));
+        Assert.Contains("required prerequisites", AdvStudentApiClient.Friendly(HttpStatusCode.UnprocessableEntity, "adv_prerequisite_not_met", null));
     }
 
     [Theory]
-    [InlineData(AdvRequestStatus.Pending, true, "Danışman onayı bekliyor")]
-    [InlineData(AdvRequestStatus.Pending, false, "Kayıt tamamlanmayı bekliyor")]
-    [InlineData(AdvRequestStatus.Approved, true, "Onaylandı")]
-    [InlineData(AdvRequestStatus.Rejected, true, "Reddedildi")]
-    [InlineData(AdvRequestStatus.AutoApproved, false, "Otomatik onaylandı")]
-    [InlineData(AdvRequestStatus.CourseDeleted, true, "Ders silindi")]
-    [InlineData(99, true, "Bilinmeyen durum")]
+    [InlineData(AdvRequestStatus.Pending, true, "Waiting for advisor approval")]
+    [InlineData(AdvRequestStatus.Pending, false, "Waiting for enrolment to complete")]
+    [InlineData(AdvRequestStatus.Approved, true, "Approved")]
+    [InlineData(AdvRequestStatus.Rejected, true, "Rejected")]
+    [InlineData(AdvRequestStatus.AutoApproved, false, "Approved automatically")]
+    [InlineData(AdvRequestStatus.CourseDeleted, true, "Course deleted")]
+    [InlineData(99, true, "Unknown status")]
     public void ADV_FR_05_numeric_status_has_a_turkish_label(int status, bool advisor, string label) =>
         Assert.Equal(label, AdvRequestStatus.Label(Request(status: status, advisor: advisor)));
 
@@ -203,17 +203,17 @@ public sealed class AdvStudentUiTests
         var page = context.Render<EnrollmentEligibility>(p => p.Add(x => x.CourseId, 7));
 
         page.WaitForAssertion(() => Assert.Contains("Yazılım Mühendisliği (YM101)", page.Find("[data-testid='course-label']").TextContent));
-        Assert.Contains("Sağlanıyor", page.Find("[data-testid='hard-prerequisites']").TextContent);
-        Assert.Equal("6 yer boş (4/10)", page.Find("[data-testid='capacity']").TextContent);
-        Assert.Contains("Gerekmiyor", page.Markup);
+        Assert.Contains("Met", page.Find("[data-testid='hard-prerequisites']").TextContent);
+        Assert.Equal("Places left: 6 (4/10)", page.Find("[data-testid='capacity']").TextContent);
+        Assert.Contains("Not required", page.Markup);
 
         submitted = true;
-        await page.FindAll("button").Single(b => b.TextContent == "Kayıt talebi oluştur").ClickAsync(new MouseEventArgs());
+        await page.FindAll("button").Single(b => b.TextContent == "Create enrolment request").ClickAsync(new MouseEventArgs());
 
-        page.WaitForAssertion(() => Assert.Contains("Kaydınız yapıldı", page.Find("[data-testid='submit-result']").TextContent));
+        page.WaitForAssertion(() => Assert.Contains("You are enrolled;", page.Find("[data-testid='submit-result']").TextContent));
         Assert.Contains("my-enrollment-requests/11", page.Find("[data-testid='submit-result'] a").GetAttribute("href"));
-        page.WaitForAssertion(() => Assert.Contains("öğrenci olarak kayıtlısınız", page.Find("[data-testid='enrolment-state']").TextContent));
-        Assert.DoesNotContain(page.FindAll("button"), b => b.TextContent == "Kayıt talebi oluştur");
+        page.WaitForAssertion(() => Assert.Contains("You are enrolled in this course as a student", page.Find("[data-testid='enrolment-state']").TextContent));
+        Assert.DoesNotContain(page.FindAll("button"), b => b.TextContent == "Create enrolment request");
         var post = Assert.Single(handler.Requests, r => r.Method == "POST");
         Assert.Equal((SubmitPath, (string?)null), (post.PathAndQuery, post.Body));
         Assert.Equal(2, handler.Requests.Count(r => r.PathAndQuery == EligibilityPath));
@@ -229,10 +229,10 @@ public sealed class AdvStudentUiTests
         var page = context.Render<EnrollmentEligibility>(p => p.Add(x => x.CourseId, 7));
 
         page.WaitForAssertion(() => Assert.Contains("Programlamaya Giriş (PRG101) — önerilir", page.Find("[data-testid='soft-prerequisites']").TextContent));
-        Assert.Contains("danışmanınızın onayını bekler", page.Markup);
-        await page.FindAll("button").Single(b => b.TextContent == "Kayıt talebi oluştur").ClickAsync(new MouseEventArgs());
+        Assert.Contains("waits for your advisor's approval", page.Markup);
+        await page.FindAll("button").Single(b => b.TextContent == "Create enrolment request").ClickAsync(new MouseEventArgs());
 
-        page.WaitForAssertion(() => Assert.Contains("danışmanınızın onayına gönderildi", page.Find("[data-testid='submit-result']").TextContent));
+        page.WaitForAssertion(() => Assert.Contains("sent to your advisor for approval", page.Find("[data-testid='submit-result']").TextContent));
         Assert.Contains("Programlamaya Giriş (PRG101)", page.Find("[data-testid='submit-result']").TextContent);
     }
 
@@ -245,10 +245,10 @@ public sealed class AdvStudentUiTests
         var page = context.Render<EnrollmentEligibility>(p => p.Add(x => x.CourseId, 7));
 
         page.WaitForAssertion(() => Assert.Contains("Programlamaya Giriş (PRG101)", page.Find("[data-testid='hard-prerequisites']").TextContent));
-        Assert.Equal("Dolu (10/10)", page.Find("[data-testid='capacity']").TextContent);
+        Assert.Equal("Full (10/10)", page.Find("[data-testid='capacity']").TextContent);
         var reasons = page.Find("[data-testid='blocking-reasons']").TextContent;
-        Assert.Contains("Zorunlu ön şartları", reasons);
-        Assert.Contains("kontenjanı dolu", reasons);
+        Assert.Contains("required prerequisites", reasons);
+        Assert.Contains("course is full", reasons);
         Assert.Empty(page.FindAll("button.crs-primary"));
         Assert.DoesNotContain(handler.Requests, r => r.Method == "POST");
     }
@@ -260,7 +260,7 @@ public sealed class AdvStudentUiTests
         await using var context = Context(handler);
         var page = context.Render<EnrollmentEligibility>(p => p.Add(x => x.CourseId, 7));
 
-        page.WaitForAssertion(() => Assert.Contains("site yöneticisisiniz", page.Find("[data-testid='blocking-reasons']").TextContent));
+        page.WaitForAssertion(() => Assert.Contains("are a site administrator", page.Find("[data-testid='blocking-reasons']").TextContent));
         Assert.Empty(page.FindAll("button.crs-primary"));
     }
 
@@ -276,12 +276,12 @@ public sealed class AdvStudentUiTests
         await using var context = Context(handler);
         var page = context.Render<EnrollmentEligibility>(p => p.Add(x => x.CourseId, 7));
 
-        page.WaitForAssertion(() => page.FindAll("button").Single(b => b.TextContent == "Yarım kalan talebi tamamla"));
+        page.WaitForAssertion(() => page.FindAll("button").Single(b => b.TextContent == "Complete unfinished request"));
         Assert.Contains("my-enrollment-requests/11", page.Markup);
         done = true;
-        await page.FindAll("button").Single(b => b.TextContent == "Yarım kalan talebi tamamla").ClickAsync(new MouseEventArgs());
+        await page.FindAll("button").Single(b => b.TextContent == "Complete unfinished request").ClickAsync(new MouseEventArgs());
 
-        page.WaitForAssertion(() => Assert.Contains("Yarım kalan talebiniz tamamlandı", page.Find("[data-testid='submit-result']").TextContent));
+        page.WaitForAssertion(() => Assert.Contains("Your unfinished request was completed", page.Find("[data-testid='submit-result']").TextContent));
         Assert.Equal(SubmitPath, Assert.Single(handler.Requests, r => r.Method == "POST").PathAndQuery);
     }
 
@@ -295,7 +295,7 @@ public sealed class AdvStudentUiTests
         await using var context = Context(handler);
         var page = context.Render<EnrollmentEligibility>(p => p.Add(x => x.CourseId, 7));
 
-        page.WaitForAssertion(() => Assert.Contains("bekleyen bir talebiniz", page.Find("[data-testid='blocking-reasons']").TextContent));
+        page.WaitForAssertion(() => Assert.Contains("have a pending request", page.Find("[data-testid='blocking-reasons']").TextContent));
         Assert.Empty(page.FindAll("button.crs-primary"));
         Assert.Contains(page.FindAll("a"), a => a.GetAttribute("href") == "my-enrollment-requests/11");
     }
@@ -307,18 +307,18 @@ public sealed class AdvStudentUiTests
         await using var context = Context(handler);
         var page = context.Render<EnrollmentEligibility>(p => p.Add(x => x.CourseId, 7));
 
-        page.WaitForAssertion(() => Assert.Contains("Danışman onayı bekliyor", page.Find("[data-testid='enrolment-state']").TextContent));
-        Assert.Contains("bekleyen bir talebiniz", page.Find("[data-testid='blocking-reasons']").TextContent);
+        page.WaitForAssertion(() => Assert.Contains("Waiting for advisor approval", page.Find("[data-testid='enrolment-state']").TextContent));
+        Assert.Contains("have a pending request", page.Find("[data-testid='blocking-reasons']").TextContent);
         Assert.Empty(page.FindAll("button.crs-primary"));
         Assert.Contains(page.FindAll("a"), a => a.GetAttribute("href") == "my-enrollment-requests/11");
     }
 
     [Theory]
-    [InlineData(HttpStatusCode.Conflict, "adv_course_full", "kontenjanı dolu")]
-    [InlineData(HttpStatusCode.Conflict, "adv_request_pending", "bekleyen bir talebiniz")]
-    [InlineData(HttpStatusCode.Conflict, "adv_already_enrolled", "zaten kayıtlısınız")]
-    [InlineData(HttpStatusCode.Conflict, "adv_enrolment_conflict", "askıda")]
-    [InlineData(HttpStatusCode.Conflict, "adv_course_deleted", "silinmiş")]
+    [InlineData(HttpStatusCode.Conflict, "adv_course_full", "course is full")]
+    [InlineData(HttpStatusCode.Conflict, "adv_request_pending", "have a pending request")]
+    [InlineData(HttpStatusCode.Conflict, "adv_already_enrolled", "already enrolled")]
+    [InlineData(HttpStatusCode.Conflict, "adv_enrolment_conflict", "suspended")]
+    [InlineData(HttpStatusCode.Conflict, "adv_course_deleted", "has been or is being deleted")]
     [InlineData(HttpStatusCode.UnprocessableEntity, "adv_prerequisite_not_met", "Eksik ön şart: PRG101")]
     public async Task ADV_FR_02_rule_rejection_on_submit_keeps_the_message_and_refreshes_eligibility(
         HttpStatusCode status, string code, string text)
@@ -329,12 +329,12 @@ public sealed class AdvStudentUiTests
             : Json(rejected ? Eligibility(canSubmit: false, full: true) : Eligibility()));
         await using var context = Context(handler);
         var page = context.Render<EnrollmentEligibility>(p => p.Add(x => x.CourseId, 7));
-        page.WaitForAssertion(() => page.FindAll("button").Single(b => b.TextContent == "Kayıt talebi oluştur"));
+        page.WaitForAssertion(() => page.FindAll("button").Single(b => b.TextContent == "Create enrolment request"));
 
         rejected = true;
-        await page.FindAll("button").Single(b => b.TextContent == "Kayıt talebi oluştur").ClickAsync(new MouseEventArgs());
+        await page.FindAll("button").Single(b => b.TextContent == "Create enrolment request").ClickAsync(new MouseEventArgs());
 
-        page.WaitForAssertion(() => Assert.Contains("Dolu (10/10)", page.Find("[data-testid='capacity']").TextContent));
+        page.WaitForAssertion(() => Assert.Contains("Full (10/10)", page.Find("[data-testid='capacity']").TextContent));
         var alert = page.Find("[role='alert']");
         Assert.Equal(code, alert.GetAttribute("data-error-code"));
         Assert.Contains(text, alert.TextContent);
@@ -348,18 +348,18 @@ public sealed class AdvStudentUiTests
         using var handler = Handler(r => r.Method == "POST" ? Error(HttpStatusCode.Forbidden, "forbidden") : Json(Eligibility()));
         await using var context = Context(handler);
         var page = context.Render<EnrollmentEligibility>(p => p.Add(x => x.CourseId, 7));
-        page.WaitForAssertion(() => page.FindAll("button").Single(b => b.TextContent == "Kayıt talebi oluştur"));
+        page.WaitForAssertion(() => page.FindAll("button").Single(b => b.TextContent == "Create enrolment request"));
 
-        await page.FindAll("button").Single(b => b.TextContent == "Kayıt talebi oluştur").ClickAsync(new MouseEventArgs());
+        await page.FindAll("button").Single(b => b.TextContent == "Create enrolment request").ClickAsync(new MouseEventArgs());
 
-        page.WaitForAssertion(() => Assert.Contains("rolünüz", page.Find("[role='alert']").TextContent));
+        page.WaitForAssertion(() => Assert.Contains("have a role", page.Find("[role='alert']").TextContent));
         Assert.NotNull(page.Find("[data-testid='capacity']"));
         Assert.Single(handler.Requests, r => r.PathAndQuery == EligibilityPath);
     }
 
     [Theory]
-    [InlineData(HttpStatusCode.NotFound, "not_found", "bulunamadı")]
-    [InlineData(HttpStatusCode.Unauthorized, "not_authenticated", "oturum açmanız")]
+    [InlineData(HttpStatusCode.NotFound, "not_found", "not found")]
+    [InlineData(HttpStatusCode.Unauthorized, "not_authenticated", "need to log in")]
     [InlineData(HttpStatusCode.ServiceUnavailable, "auth_not_ready", "AUTH")]
     public async Task ADV_FR_02_eligibility_errors_are_shown_without_data(HttpStatusCode status, string code, string text)
     {
@@ -380,8 +380,8 @@ public sealed class AdvStudentUiTests
         await using var context = Context(handler, Handler(_ => Error(HttpStatusCode.Forbidden, "forbidden")));
         var page = context.Render<EnrollmentEligibility>(p => p.Add(x => x.CourseId, 7));
 
-        page.WaitForAssertion(() => Assert.Contains("Ders #3", page.Find("[data-testid='hard-prerequisites']").TextContent));
-        Assert.Equal("Ders #7", page.Find("[data-testid='course-label']").TextContent);
+        page.WaitForAssertion(() => Assert.Contains("Course #3", page.Find("[data-testid='hard-prerequisites']").TextContent));
+        Assert.Equal("Course #7", page.Find("[data-testid='course-label']").TextContent);
         Assert.Empty(page.FindAll("[role='alert']"));
     }
 
@@ -422,11 +422,11 @@ public sealed class AdvStudentUiTests
 
         page.WaitForAssertion(() => Assert.Contains("Programlamaya Giriş (PRG101)", page.Find("[data-testid='hard-prerequisites']").TextContent));
         var hard = page.Find("[data-testid='hard-prerequisites']").TextContent;
-        Assert.Contains("Sağlanmıyor", hard);
-        Assert.Contains("Ayrıca görüntüleme yetkiniz olmayan bir zorunlu ön şart var", hard);
+        Assert.Contains("Not met", hard);
+        Assert.Contains("There is also a required prerequisite you do not have permission to view", hard);
         Assert.Equal(HiddenMessage, page.Find("[data-testid='hidden-prerequisite']").TextContent);
         Assert.Single(page.FindAll("[data-testid='hard-prerequisites'] li"));
-        Assert.Contains("Zorunlu ön şartları", page.Find("[data-testid='blocking-reasons']").TextContent);
+        Assert.Contains("required prerequisites", page.Find("[data-testid='blocking-reasons']").TextContent);
         Assert.Empty(page.FindAll("button.crs-primary"));
     }
 
@@ -437,14 +437,14 @@ public sealed class AdvStudentUiTests
         await using var context = Context(handler);
         var page = context.Render<EnrollmentEligibility>(p => p.Add(x => x.CourseId, 7));
 
-        page.WaitForAssertion(() => Assert.Contains("Sağlanmıyor", page.Find("[data-testid='hard-prerequisites']").TextContent));
+        page.WaitForAssertion(() => Assert.Contains("Not met", page.Find("[data-testid='hard-prerequisites']").TextContent));
         var hard = page.Find("[data-testid='hard-prerequisites']").TextContent;
-        Assert.DoesNotContain("Sağlanıyor", hard);
-        Assert.Contains("Görüntüleme yetkiniz olmayan bir zorunlu ön şart var", hard);
+        Assert.DoesNotContain("Met", hard);
+        Assert.Contains("There is a required prerequisite you do not have permission to view", hard);
         Assert.Empty(page.FindAll("[data-testid='hard-prerequisites'] li"));
         Assert.Equal(HiddenMessage, page.Find("[data-testid='hidden-prerequisite']").TextContent);
         Assert.Empty(page.FindAll("button.crs-primary"));
-        Assert.DoesNotContain("Ders #", page.Find("[data-testid='hard-prerequisites']").TextContent);
+        Assert.DoesNotContain("Course #", page.Find("[data-testid='hard-prerequisites']").TextContent);
     }
 
     [Fact]
@@ -457,7 +457,7 @@ public sealed class AdvStudentUiTests
         await using var context = Context(handler);
         var page = context.Render<EnrollmentEligibility>(p => p.Add(x => x.CourseId, 7));
 
-        page.WaitForAssertion(() => Assert.Contains("Sağlanmıyor", page.Find("[data-testid='hard-prerequisites']").TextContent));
+        page.WaitForAssertion(() => Assert.Contains("Not met", page.Find("[data-testid='hard-prerequisites']").TextContent));
         Assert.Empty(page.FindAll("[data-testid='hidden-prerequisite']"));
         Assert.Empty(page.FindAll("button.crs-primary"));
     }
@@ -474,14 +474,14 @@ public sealed class AdvStudentUiTests
 
         page.WaitForAssertion(() => Assert.Contains("Programlamaya Giriş (PRG101)", page.Find("[data-testid='soft-prerequisites']").TextContent));
         var soft = page.Find("[data-testid='soft-prerequisites']").TextContent;
-        Assert.Contains("Talebi engellemez", soft);
-        Assert.Contains("Ayrıca görüntüleme yetkiniz olmayan önerilen bir ders var", soft);
-        Assert.Contains("Sağlanıyor", page.Find("[data-testid='hard-prerequisites']").TextContent);
+        Assert.Contains("Does not block the request", soft);
+        Assert.Contains("There is also a recommended course you do not have permission to view", soft);
+        Assert.Contains("Met", page.Find("[data-testid='hard-prerequisites']").TextContent);
         Assert.Equal(HiddenMessage, page.Find("[data-testid='hidden-prerequisite']").TextContent);
 
-        await page.FindAll("button").Single(b => b.TextContent == "Kayıt talebi oluştur").ClickAsync(new MouseEventArgs());
+        await page.FindAll("button").Single(b => b.TextContent == "Create enrolment request").ClickAsync(new MouseEventArgs());
 
-        page.WaitForAssertion(() => Assert.Contains("Kaydınız yapıldı", page.Find("[data-testid='submit-result']").TextContent));
+        page.WaitForAssertion(() => Assert.Contains("You are enrolled;", page.Find("[data-testid='submit-result']").TextContent));
         Assert.Contains("Programlamaya Giriş (PRG101)", page.Find("[data-testid='submit-result']").TextContent);
         Assert.Equal(HiddenMessage, page.Find("[data-testid='submit-hidden-prerequisite']").TextContent);
     }
@@ -493,8 +493,8 @@ public sealed class AdvStudentUiTests
         await using var context = Context(handler);
         var page = context.Render<EnrollmentEligibility>(p => p.Add(x => x.CourseId, 7));
 
-        page.WaitForAssertion(() => Assert.Contains("Görüntüleme yetkiniz olmayan önerilen bir ders var", page.Find("[data-testid='soft-prerequisites']").TextContent));
-        Assert.DoesNotContain("Eksik önerilen ders yok", page.Markup);
+        page.WaitForAssertion(() => Assert.Contains("There is a recommended course you do not have permission to view", page.Find("[data-testid='soft-prerequisites']").TextContent));
+        Assert.DoesNotContain("No recommended course is missing", page.Markup);
         // Gösterge var ama sunucu metni yoksa yedek genel uyarı gösterilir.
         Assert.Equal(AdvHiddenPrerequisite.FallbackMessage, page.Find("[data-testid='hidden-prerequisite']").TextContent);
         Assert.Single(page.FindAll("button.crs-primary"));
@@ -511,12 +511,12 @@ public sealed class AdvStudentUiTests
         var page = context.Render<EnrollmentEligibility>(p => p.Add(x => x.CourseId, 7));
 
         // Gizli zorunlu ön şart kurtarmayı engellemez (kurtarma yeni karar değildir); düğme yine gösterilir.
-        page.WaitForAssertion(() => page.FindAll("button").Single(b => b.TextContent == "Yarım kalan talebi tamamla"));
-        await page.FindAll("button").Single(b => b.TextContent == "Yarım kalan talebi tamamla").ClickAsync(new MouseEventArgs());
+        page.WaitForAssertion(() => page.FindAll("button").Single(b => b.TextContent == "Complete unfinished request"));
+        await page.FindAll("button").Single(b => b.TextContent == "Complete unfinished request").ClickAsync(new MouseEventArgs());
 
-        page.WaitForAssertion(() => Assert.Contains("Yarım kalan talebiniz tamamlandı", page.Find("[data-testid='submit-result']").TextContent));
+        page.WaitForAssertion(() => Assert.Contains("Your unfinished request was completed", page.Find("[data-testid='submit-result']").TextContent));
         Assert.Equal(HiddenMessage, page.Find("[data-testid='submit-hidden-prerequisite']").TextContent);
-        Assert.DoesNotContain("Önerilen ama", page.Find("[data-testid='submit-result']").TextContent);
+        Assert.DoesNotContain("Recommended courses you have not", page.Find("[data-testid='submit-result']").TextContent);
     }
 
     [Fact]
@@ -527,10 +527,10 @@ public sealed class AdvStudentUiTests
             : Json(Eligibility(soft: [Rule(3, 2)])));
         await using var context = Context(handler);
         var page = context.Render<EnrollmentEligibility>(p => p.Add(x => x.CourseId, 7));
-        page.WaitForAssertion(() => page.FindAll("button").Single(b => b.TextContent == "Kayıt talebi oluştur"));
+        page.WaitForAssertion(() => page.FindAll("button").Single(b => b.TextContent == "Create enrolment request"));
         Assert.Empty(page.FindAll("[data-testid='hidden-prerequisite'], [data-testid='hidden-hard'], [data-testid='hidden-soft']"));
 
-        await page.FindAll("button").Single(b => b.TextContent == "Kayıt talebi oluştur").ClickAsync(new MouseEventArgs());
+        await page.FindAll("button").Single(b => b.TextContent == "Create enrolment request").ClickAsync(new MouseEventArgs());
         page.WaitForAssertion(() => page.Find("[data-testid='submit-result']"));
         Assert.Empty(page.FindAll("[data-testid='submit-hidden-prerequisite']"));
     }
@@ -553,10 +553,10 @@ public sealed class AdvStudentUiTests
         page.WaitForAssertion(() => Assert.Contains("Programlamaya Giriş", page.Markup));
         var rows = page.FindAll("tbody tr");
         Assert.Equal(["13", "12", "11"], rows.Select(r => r.GetAttribute("data-request-id")));
-        Assert.Equal(["Otomatik onaylandı", "Danışman onayı bekliyor", "Reddedildi"], rows.Select(r => r.QuerySelector("[data-testid='status']")!.TextContent));
+        Assert.Equal(["Approved automatically", "Waiting for advisor approval", "Rejected"], rows.Select(r => r.QuerySelector("[data-testid='status']")!.TextContent));
         Assert.Contains("Yazılım Mühendisliği (YM101)", rows[0].TextContent);
         Assert.Equal("my-enrollment-requests/12", rows[1].QuerySelector("a")!.GetAttribute("href"));
-        Assert.Equal("3 kayıt talebi", page.Find("caption").TextContent);
+        Assert.Equal("Enrolment requests: 3", page.Find("caption").TextContent);
         Assert.Equal(MinePath, Assert.Single(handler.Requests).PathAndQuery);
         Assert.Equal(2, crsCalls.Requests.Count); // her ders bir kez sorulur
     }
@@ -568,7 +568,7 @@ public sealed class AdvStudentUiTests
         await using (var context = Context(empty))
         {
             var page = context.Render<MyEnrollmentRequests>();
-            page.WaitForAssertion(() => Assert.Contains("Henüz kayıt talebiniz yok", page.Markup));
+            page.WaitForAssertion(() => Assert.Contains("You have no enrolment requests yet", page.Markup));
             Assert.Empty(page.FindAll("table"));
         }
 
@@ -576,7 +576,7 @@ public sealed class AdvStudentUiTests
         await using (var context = Context(failing))
         {
             var page = context.Render<MyEnrollmentRequests>();
-            page.WaitForAssertion(() => Assert.Contains("oturum açmanız", page.Find("[role='alert']").TextContent));
+            page.WaitForAssertion(() => Assert.Contains("need to log in", page.Find("[role='alert']").TextContent));
             Assert.Empty(page.FindAll("table"));
         }
     }
@@ -588,10 +588,10 @@ public sealed class AdvStudentUiTests
         await using var context = Context(handler);
         var page = context.Render<EnrollmentRequestDetail>(p => p.Add(x => x.RequestId, 11));
 
-        page.WaitForAssertion(() => Assert.Equal("Reddedildi", page.Find("[data-testid='status']").TextContent));
+        page.WaitForAssertion(() => Assert.Equal("Rejected", page.Find("[data-testid='status']").TextContent));
         Assert.Equal("Ön şart eksik", page.Find("[data-testid='reason']").TextContent);
-        Assert.Equal("Kullanıcı #5", page.Find("[data-testid='decided-by']").TextContent);
-        Assert.Contains("Ret gerekçesi", page.Markup);
+        Assert.Equal("User #5", page.Find("[data-testid='decided-by']").TextContent);
+        Assert.Contains("Rejection reason", page.Markup);
         page.WaitForAssertion(() => Assert.Equal("Yazılım Mühendisliği (YM101)", page.Find("[data-testid='course-label']").TextContent));
         Assert.Contains(page.FindAll("a"), a => a.GetAttribute("href") == "courses/7/enrollment");
         Assert.Equal(DetailPath, Assert.Single(handler.Requests).PathAndQuery);
@@ -611,12 +611,12 @@ public sealed class AdvStudentUiTests
 
         page.WaitForAssertion(() =>
         {
-            var panel = page.Find("section[aria-label='Alternatif ders önerileri']");
+            var panel = page.Find("section[aria-label='Alternative course suggestions']");
             Assert.Contains("SENG201", panel.TextContent);
             Assert.Contains("Veri Yapıları", panel.TextContent);
             Assert.Contains("Ön şartlar sağlandı.", panel.TextContent);
             Assert.True(page.Markup.IndexOf("Kontenjan dolu", StringComparison.Ordinal)
-                < page.Markup.IndexOf("Alternatif ders önerileri", StringComparison.Ordinal));
+                < page.Markup.IndexOf("Alternative course suggestions", StringComparison.Ordinal));
         });
         Assert.Equal(new GrdWebRequest("GET", AlternativesPath, null), Assert.Single(plan.Requests));
     }
@@ -636,7 +636,7 @@ public sealed class AdvStudentUiTests
         var page = context.Render<EnrollmentRequestDetail>(p => p.Add(x => x.RequestId, 11));
 
         page.WaitForAssertion(() => Assert.NotEmpty(page.Find("[data-testid='status']").TextContent));
-        Assert.Empty(page.FindAll("section[aria-label='Alternatif ders önerileri']"));
+        Assert.Empty(page.FindAll("section[aria-label='Alternative course suggestions']"));
         Assert.Empty(plan.Requests);
     }
 
@@ -652,14 +652,14 @@ public sealed class AdvStudentUiTests
         await using var context = Context(adv, plan: plan, userId: 42);
         var page = context.Render<EnrollmentRequestDetail>(p => p.Add(x => x.RequestId, 11));
 
-        page.WaitForAssertion(() => Assert.Contains("Alternatif dersler yükleniyor", page.Find("[role='status']").TextContent));
+        page.WaitForAssertion(() => Assert.Contains("Loading alternative courses", page.Find("[role='status']").TextContent));
         Assert.Equal("Kontenjan dolu", page.Find("[data-testid='reason']").TextContent);
         pending.SetResult(Error(HttpStatusCode.Forbidden, "forbidden", "Private server detail"));
-        page.WaitForAssertion(() => Assert.Contains("Alternatif dersler yüklenemedi", page.Find("[role='alert']").TextContent));
+        page.WaitForAssertion(() => Assert.Contains("Alternative courses could not be loaded", page.Find("[role='alert']").TextContent));
         Assert.DoesNotContain("Private server detail", page.Markup);
         page.Find("[role='alert'] button").Click();
 
-        page.WaitForAssertion(() => Assert.Contains("Şu anda alternatif ders önerisi yok.", page.Markup));
+        page.WaitForAssertion(() => Assert.Contains("There are no alternative course suggestions right now.", page.Markup));
         Assert.Empty(page.FindAll(".plan-row"));
         Assert.Equal("Kontenjan dolu", page.Find("[data-testid='reason']").TextContent);
         Assert.Equal(2, plan.Requests.Count);
@@ -673,8 +673,8 @@ public sealed class AdvStudentUiTests
         await using var context = Context(handler);
         var page = context.Render<EnrollmentRequestDetail>(p => p.Add(x => x.RequestId, 11));
 
-        page.WaitForAssertion(() => Assert.Equal("Otomatik onaylandı", page.Find("[data-testid='status']").TextContent));
-        Assert.Equal("Sistem (otomatik onay)", page.Find("[data-testid='decided-by']").TextContent);
+        page.WaitForAssertion(() => Assert.Equal("Approved automatically", page.Find("[data-testid='status']").TextContent));
+        Assert.Equal("System (automatic approval)", page.Find("[data-testid='decided-by']").TextContent);
         Assert.Equal("Kurtarma: kontenjan aşıldı (11/10).", page.Find("[data-testid='reason']").TextContent);
     }
 
@@ -685,9 +685,9 @@ public sealed class AdvStudentUiTests
         await using var context = Context(handler);
         var page = context.Render<EnrollmentRequestDetail>(p => p.Add(x => x.RequestId, 99));
 
-        page.WaitForAssertion(() => Assert.Contains("bulunamadı", page.Find("[role='alert']").TextContent));
+        page.WaitForAssertion(() => Assert.Contains("not found", page.Find("[role='alert']").TextContent));
         Assert.Empty(page.FindAll("[data-testid='status']"));
-        Assert.Equal("Talep #99", page.Find("[data-testid='course-label']").TextContent);
+        Assert.Equal("Request #99", page.Find("[data-testid='course-label']").TextContent);
     }
 
     [Fact]

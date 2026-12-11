@@ -2,39 +2,39 @@
 @rendermode InteractiveServer
 @inherits CrsPageBase
 
-<PageTitle>Ders detayı · Moodle</PageTitle>
-<nav class="crs-breadcrumb" aria-label="Ders gezinme"><a href="courses">Dersler</a><span>/ Ders detayı</span></nav>
-<div class="crs-heading"><h1>Ders detayı</h1>
-    <button type="button" disabled="@(!CanAct)" @onclick="Edit">Dersi düzenle</button>
+<PageTitle>Course details · Moodle</PageTitle>
+<nav class="crs-breadcrumb" aria-label="Course navigation"><a href="courses">Courses</a><span>/ Course details</span></nav>
+<div class="crs-heading"><h1>Course details</h1>
+    <button type="button" disabled="@(!CanAct)" @onclick="Edit">Edit course</button>
 </div>
 <CrsNotice Loading="Loading" Busy="Busy" Error="Error" Success="@Success" OnRetry="RefreshAsync" />
-<noscript><p>Ders işlemleri için JavaScript'i etkinleştirin.</p></noscript>
+<noscript><p>Enable JavaScript to work with courses.</p></noscript>
 
 @if (HasData && _course is not null)
 {
-    <section class="crs-panel" aria-label="Ders bilgileri">
+    <section class="crs-panel" aria-label="Course information">
         <h2>@_course.FullName</h2>
         <dl class="crs-details">
-            <dt>Kısa ad</dt><dd>@_course.ShortName</dd>
-            <dt>Kategori</dt><dd>@(_categories.FirstOrDefault(x => x.Id == _course.CategoryId)?.Name ?? $"Kategori #{_course.CategoryId}")</dd>
-            <dt>Kimlik numarası</dt><dd>@(_course.IdNumber ?? "Belirtilmedi")</dd>
-            <dt>Görünürlük</dt><dd>@(_course.Visible ? "Görünür" : "Gizli")</dd>
-            <dt>Başlangıç</dt><dd>@CrsDisplay.Date(_course.StartDate)</dd>
-            <dt>Bitiş</dt><dd>@CrsDisplay.Date(_course.EndDate)</dd>
+            <dt>Short name</dt><dd>@_course.ShortName</dd>
+            <dt>Category</dt><dd>@(_categories.FirstOrDefault(x => x.Id == _course.CategoryId)?.Name ?? $"Category #{_course.CategoryId}")</dd>
+            <dt>ID number</dt><dd>@(_course.IdNumber ?? "Not set")</dd>
+            <dt>Visibility</dt><dd>@(_course.Visible ? "Visible" : "Hidden")</dd>
+            <dt>Start date</dt><dd>@CrsDisplay.Date(_course.StartDate)</dd>
+            <dt>End date</dt><dd>@CrsDisplay.Date(_course.EndDate)</dd>
         </dl>
-        <a href="@($"courses/{CourseId}/participants")">Katılımcıları yönet</a>
-        <a href="@($"/courses/{CourseId}/assignments")">Ödevler</a>
+        <a href="@($"courses/{CourseId}/participants")">Manage participants</a>
+        <a href="@($"/courses/{CourseId}/assignments")">Assignments</a>
         @* FILE ve GRD sayfaları kendi yetki denetimini yapar; bağlantılar yalnızca gezinme sağlar. *@
-        <a href="@($"/courses/{CourseId}/files")">Ders dosyaları</a>
-        <a href="@($"/courses/{CourseId}/gradebook")">Not defteri</a>
-        <a href="@($"/courses/{CourseId}/my-grades")">Notlarım</a>
+        <a href="@($"/courses/{CourseId}/files")">Course files</a>
+        <a href="@($"/courses/{CourseId}/gradebook")">Gradebook</a>
+        <a href="@($"/courses/{CourseId}/my-grades")">My grades</a>
         <Moodle.Web.Adv.AdvManagementLinks @key="CourseId" CourseId="CourseId" />
         @* ADV 1: uygunluk ve talep kararını sunucu verir; bağlantı yalnızca gezinme sağlar. *@
-        <a href="@($"/courses/{CourseId}/enrollment")">Kayıt uygunluğu ve talep</a>
+        <a href="@($"/courses/{CourseId}/enrollment")">Enrolment eligibility and request</a>
     </section>
     @if (_editor is not null)
     {
-        <CourseEditor @key="_editor" Model="_editor" Categories="_categories" Title="Dersi düzenle" Disabled="@(!CanAct)" OnSave="SaveAsync" OnCancel="CancelEdit" />
+        <CourseEditor @key="_editor" Model="_editor" Categories="_categories" Title="Edit course" Disabled="@(!CanAct)" OnSave="SaveAsync" OnCancel="CancelEdit" />
     }
 }
 
@@ -73,7 +73,7 @@
         {
             _course = await Api.UpdateCourseAsync(id, model.ToRequest(), Token);
             _editor = null;
-            Success = "Ders bilgileri güncellendi.";
+            Success = "Course information updated.";
         });
     }
 }

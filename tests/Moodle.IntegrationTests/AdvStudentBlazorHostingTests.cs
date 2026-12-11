@@ -10,9 +10,9 @@ namespace Moodle.IntegrationTests;
 public sealed class AdvStudentBlazorHostingTests(GrdUnavailableAuthFactory factory) : IClassFixture<GrdUnavailableAuthFactory>
 {
     [Theory]
-    [InlineData("/courses/1/enrollment", "Derse kayıt", "Kayıt uygunluğu y")]
-    [InlineData("/my-enrollment-requests", "Kayıt taleplerim", "Talepler y")]
-    [InlineData("/my-enrollment-requests/1", "Kayıt talebi", "Talep y")]
+    [InlineData("/courses/1/enrollment", "Course enrolment", "Loading enrolment eli")]
+    [InlineData("/my-enrollment-requests", "My enrolment requests", "Loading re")]
+    [InlineData("/my-enrollment-requests/1", "Enrolment request", "Loading req")]
     public async Task ADV_student_pages_use_the_existing_shell_and_prerender_loading(string path, string heading, string loading)
     {
         using var client = factory.CreateClient();
@@ -21,7 +21,7 @@ public sealed class AdvStudentBlazorHostingTests(GrdUnavailableAuthFactory facto
         var html = await response.Content.ReadAsStringAsync();
         Assert.Contains($"<h1>{heading}</h1>", html);
         Assert.Contains("app-shell", html);
-        Assert.Contains("Kayıt taleplerim</a>", html); // NavMenu bağlantısı
+        Assert.Contains("My enrolment requests</a>", html); // NavMenu bağlantısı
         Assert.Contains("blazor.web", html);
         Assert.Contains(loading, html); // API yüklemesi etkileşimli render'dan sonra başlar.
         Assert.DoesNotContain("<form", html);
@@ -42,6 +42,6 @@ public sealed class AdvStudentBlazorHostingTests(GrdUnavailableAuthFactory facto
         var error = await Assert.ThrowsAsync<AdvApiException>(() => client.MineAsync());
         Assert.Equal(HttpStatusCode.Unauthorized, error.Status);
         Assert.Equal("not_authenticated", error.Code);
-        Assert.Contains("oturum açmanız gerekiyor", error.Message);
+        Assert.Contains("need to log in", error.Message);
     }
 }

@@ -3,14 +3,14 @@
     <p id="crs-confirm-description">@Description</p>
     <div class="crs-actions">
         <button type="button" class="crs-danger" disabled="@Busy" @onclick="OnConfirm">@ConfirmLabel</button>
-        <button type="button" disabled="@Busy" @onclick="OnCancel">Vazgeç</button>
+        <button type="button" disabled="@Busy" @onclick="OnCancel">Cancel</button>
     </div>
 </section>
 
 @code {
-    [Parameter] public string Title { get; set; } = "İşlemi onayla";
+    [Parameter] public string Title { get; set; } = "Confirm action";
     [Parameter] public string Description { get; set; } = "";
-    [Parameter] public string ConfirmLabel { get; set; } = "Sil";
+    [Parameter] public string ConfirmLabel { get; set; } = "Delete";
     [Parameter] public bool Busy { get; set; }
     [Parameter] public EventCallback OnConfirm { get; set; }
     [Parameter] public EventCallback OnCancel { get; set; }

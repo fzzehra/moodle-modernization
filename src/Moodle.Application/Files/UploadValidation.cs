@@ -16,7 +16,7 @@ public static class UploadValidation
         if (string.IsNullOrWhiteSpace(name) || name.Length > 255 || name is "." or ".."
             || name.EndsWith('.') || name.EndsWith(' ') || name.Any(c => char.IsControl(c) || "/\\:*?<>|".Contains(c))
             || path != "/")
-            throw new AppException("invalid_name", "Dosya adı geçersiz; en fazla 255 karakter ve düz dosya adı kullanın.", 400);
+            throw new AppException("invalid_name", "Invalid file name; use a plain file name of at most 255 characters.", 400);
     }
     public static string UniqueName(string name, ISet<string> existing)
     {
@@ -41,5 +41,5 @@ public static class UploadValidation
             _ => throw TypeError()
         };
     }
-    public static AppException TypeError() => new("type_not_allowed", "Dosya uzantısı veya içeriği izin verilen türlerle eşleşmiyor.", 415);
+    public static AppException TypeError() => new("type_not_allowed", "The file extension or content does not match the allowed types.", 415);
 }

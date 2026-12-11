@@ -64,7 +64,7 @@ public sealed class AuthService(
     public async Task<bool> ChangePasswordAsync(int userId, string currentPassword, string newPassword, CancellationToken ct = default)
     {
         var user = await userManager.FindByIdAsync(userId.ToString())
-            ?? throw new KeyNotFoundException("Kullanıcı bulunamadı.");
+            ?? throw new KeyNotFoundException("User not found.");
 
         var result = await userManager.ChangePasswordAsync(user, currentPassword, newPassword);
         if (!result.Succeeded) return false;

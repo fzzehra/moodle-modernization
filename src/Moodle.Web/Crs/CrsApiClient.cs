@@ -52,7 +52,7 @@ public sealed class CrsApiClient(HttpClient http) : IDisposable
         HttpResponseMessage response;
         try { response = await http.SendAsync(request, ct); }
         catch (Exception ex) when (ex is HttpRequestException or JSException || ex is OperationCanceledException && !ct.IsCancellationRequested)
-        { throw new CrsApiException(0, "connection_failed", "Sunucuya ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin."); }
+        { throw new CrsApiException(0, "connection_failed", "Could not reach the server. Check your connection and try again."); }
         if (response.IsSuccessStatusCode) return response;
 
         using (response)
@@ -73,18 +73,18 @@ public sealed class CrsApiClient(HttpClient http) : IDisposable
             var friendly = (response.StatusCode, code) switch
             {
                 (HttpStatusCode.ServiceUnavailable, "auth_not_ready") =>
-                    "Ders ve kayıt işlemleri şu anda kullanılamıyor. Kimlik ve yetkilendirme sistemi (AUTH) henüz hazır değil. Hazır olduğunda bu ekrandan işlem yapabilirsiniz.",
-                (HttpStatusCode.Unauthorized, _) => "Bu işlem için oturum açmanız gerekiyor. Oturum açıp yeniden deneyin.",
-                (HttpStatusCode.Forbidden, _) => "Bu işlem için yetkiniz yok.",
-                (HttpStatusCode.NotFound, _) => "İstenen ders veya kayıt bulunamadı. Ders listesine dönebilirsiniz.",
+                    "Course and enrolment actions are currently unavailable. The authentication and authorization system (AUTH) is not ready yet. You can use this page once it is ready.",
+                (HttpStatusCode.Unauthorized, _) => "You need to log in to do this. Log in and try again.",
+                (HttpStatusCode.Forbidden, _) => "You do not have permission to do this.",
+                (HttpStatusCode.NotFound, _) => "The requested course or enrolment was not found. You can go back to the course list.",
                 (HttpStatusCode.Conflict or HttpStatusCode.UnprocessableEntity, _) when !string.IsNullOrWhiteSpace(message) => message,
-                (HttpStatusCode.BadRequest, _) => "Gönderilen bilgiler geçersiz. Alanları kontrol edip yeniden deneyin.",
-                _ => "İşlem tamamlanamadı. Lütfen daha sonra yeniden deneyin."
+                (HttpStatusCode.BadRequest, _) => "The submitted data is invalid. Check the fields and try again.",
+                _ => "The action could not be completed. Please try again later."
             };
             throw new CrsApiException(response.StatusCode, code ?? "request_failed", friendly);
         }
     }
 
-    private static CrsApiException InvalidResponse() => new(0, "invalid_response", "Sunucudan beklenen yanıt alınamadı. Lütfen yeniden deneyin.");
+    private static CrsApiException InvalidResponse() => new(0, "invalid_response", "The server did not return the expected response. Please try again.");
     public void Dispose() => http.Dispose();
 }

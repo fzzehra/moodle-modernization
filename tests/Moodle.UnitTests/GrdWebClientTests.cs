@@ -61,16 +61,16 @@ public sealed class GrdWebClientTests
     }
 
     [Theory]
-    [InlineData(401, "not_authenticated", "oturum açmanız gerekiyor")]
-    [InlineData(403, "forbidden", "yetkiniz yok")]
-    [InlineData(404, "not_found", "bulunamadı")]
-    [InlineData(409, "grade_locked", "Bu not defterde korunuyor")]
-    [InlineData(409, "grade_overridden", "Bu not defterde korunuyor")]
-    [InlineData(409, "version_conflict", "başka biri değiştirdi")]
-    [InlineData(409, "conflict", "çakışıyor")]
-    [InlineData(400, "learner_selection_not_allowed", "İstek geçersiz")]
+    [InlineData(401, "not_authenticated", "need to log in")]
+    [InlineData(403, "forbidden", "do not have permission")]
+    [InlineData(404, "not_found", "not found")]
+    [InlineData(409, "grade_locked", "This grade is protected in the gradebook")]
+    [InlineData(409, "grade_overridden", "This grade is protected in the gradebook")]
+    [InlineData(409, "version_conflict", "Someone else changed")]
+    [InlineData(409, "conflict", "conflicts with existing records")]
+    [InlineData(400, "learner_selection_not_allowed", "Invalid request")]
     [InlineData(503, "auth_not_ready", "AUTH")]
-    [InlineData(500, "internal_error", "daha sonra")]
+    [InlineData(500, "internal_error", "try again later")]
     public async Task GRD_errors_are_translated_without_showing_internal_messages(int status, string code, string expected)
     {
         using var handler = Handler(_ => Error((HttpStatusCode)status, code));
@@ -98,7 +98,7 @@ public sealed class GrdWebClientTests
         using var handler = Handler(_ => new(HttpStatusCode.UnprocessableEntity) { Content = new StringContent("{}", Encoding.UTF8, "application/json") });
         using var client = Client(handler);
         var error = await Assert.ThrowsAsync<GrdApiException>(() => client.SaveGradeAsync(10, 3, 0, new(101m, null, 0)));
-        Assert.Contains("geçersiz", error.Message);
+        Assert.Contains("invalid", error.Message);
         Assert.Equal("request_failed", error.Code);
     }
 
@@ -137,8 +137,8 @@ public sealed class GrdWebClientTests
     [InlineData(null, "—")]
     [InlineData(0d, "0")]
     [InlineData(85d, "85")]
-    [InlineData(85.5, "85,5")]
-    [InlineData(12.34567, "12,34567")]
+    [InlineData(85.5, "85.5")]
+    [InlineData(12.34567, "12.34567")]
     public void GRD_FR_02_scores_are_shown_with_dash_for_empty_and_Turkish_decimals(double? score, string expected) =>
         Assert.Equal(expected, GrdDisplay.Score((decimal?)score));
 }

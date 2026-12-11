@@ -172,7 +172,7 @@ public sealed class CrsBackgroundDeletionPostgresTests(CrsPostgresFixture fixtur
         var failed = (await new CrsCourseDeletionJobs(observer).FindAsync(job.Id))!;
         Assert.Equal("Failed", failed.State);
         Assert.Equal("course_not_found", failed.ErrorCode);
-        Assert.Equal("Silinecek ders bulunamadı.", failed.ErrorMessage);
+        Assert.Equal("The course to delete was not found.", failed.ErrorMessage);
         Assert.Equal(1, failed.Attempts);
         Assert.Single(await EventsAsync(observer, course.Id), x => x == "course.deleted"); // Only the sync delete.
     }

@@ -37,11 +37,11 @@ public sealed class GrdBlazorTests
     {
         var errors = new (int Status, string Code, string Text)[]
         {
-            (401, "not_authenticated", "oturum açmanız gerekiyor"),
-            (403, "forbidden", "yetkiniz yok"),
-            (404, "not_found", "bulunamadı"),
+            (401, "not_authenticated", "need to log in"),
+            (403, "forbidden", "do not have permission"),
+            (404, "not_found", "not found"),
             (503, "auth_not_ready", "AUTH"),
-            (500, "internal_error", "daha sonra"),
+            (500, "internal_error", "try again later"),
         };
         foreach (var page in new[] { typeof(GradeEditor), typeof(MyGrades), typeof(Gradebook) })
             foreach (var (status, code, text) in errors)
@@ -59,13 +59,13 @@ public sealed class GrdBlazorTests
         await using var context = Context(handler);
         var page = RenderPage(context, pageType);
 
-        page.WaitForAssertion(() => Assert.Contains("Not bilgileri yükleniyor", page.Markup));
+        page.WaitForAssertion(() => Assert.Contains("Loading grades", page.Markup));
         Assert.Empty(page.FindAll("table"));
         Assert.Empty(page.FindAll("form"));
 
         page.WaitForAssertion(() => Assert.Single(handler.Requests));
         pending.SetResult(Default(Assert.Single(handler.Requests)));
-        page.WaitForAssertion(() => Assert.DoesNotContain("Not bilgileri yükleniyor", page.Markup));
+        page.WaitForAssertion(() => Assert.DoesNotContain("Loading grades", page.Markup));
     }
 
     [Theory]
@@ -82,7 +82,7 @@ public sealed class GrdBlazorTests
         Assert.Empty(page.FindAll("table"));
         Assert.Empty(page.FindAll("form"));
         if (code == "auth_not_ready")
-            Assert.Contains("Not işlemleri henüz kullanılamıyor", page.Find("[role=alert] h2").TextContent);
+            Assert.Contains("Grade actions are not available yet", page.Find("[role=alert] h2").TextContent);
 
         // Yeniden deneme yalnızca aynı okuma isteğini tekrarlar.
         await page.Find("[role=alert] button").ClickAsync(new MouseEventArgs());
@@ -101,8 +101,8 @@ public sealed class GrdBlazorTests
 
         page.WaitForAssertion(() => Assert.Equal("85", page.Find("[data-testid=current-score]").TextContent));
         Assert.Equal("0–100", page.Find("[data-testid=score-range]").TextContent);
-        Assert.Contains("18.11.2026 09:30 UTC", page.Markup);
-        Assert.Contains("Ödev #10 · Öğrenci #3 · Deneme 0", page.Markup);
+        Assert.Contains("11/18/2026 9:30 AM UTC", page.Markup);
+        Assert.Contains("Assignment #10 · Student #3 · Attempt 0", page.Markup);
         Assert.Equal("85", page.Find("#grade-score").GetAttribute("value"));
         Assert.Equal("İyi çalışma", page.Find("#grade-feedback").GetAttribute("value"));
         Assert.Equal("any", page.Find("#grade-score").GetAttribute("step"));
@@ -118,7 +118,7 @@ public sealed class GrdBlazorTests
         await using var context = Context(handler);
         var page = RenderPage(context, typeof(GradeEditor));
 
-        page.WaitForAssertion(() => Assert.Equal("Henüz notlandırılmadı", page.Find("[data-testid=current-score]").TextContent));
+        page.WaitForAssertion(() => Assert.Equal("Not graded yet", page.Find("[data-testid=current-score]").TextContent));
         page.Find("#grade-score").Change("70");
         await page.Find("form").SubmitAsync(EventArgs.Empty);
 
@@ -142,8 +142,8 @@ public sealed class GrdBlazorTests
         page.Find("#grade-feedback").Change("Daha iyi");
         await page.Find("form").SubmitAsync(EventArgs.Empty);
 
-        page.WaitForAssertion(() => Assert.Contains("Puan kaydedildi ve deftere aktarıldı.", page.Find(".crs-success").TextContent));
-        Assert.Equal("90,5", page.Find("[data-testid=current-score]").TextContent);
+        page.WaitForAssertion(() => Assert.Contains("Grade saved and transferred to the gradebook.", page.Find(".crs-success").TextContent));
+        Assert.Equal("90.5", page.Find("[data-testid=current-score]").TextContent);
         var put = Assert.Single(handler.Requests, x => x.Method == "PUT");
         Assert.Equal(GradePath, put.PathAndQuery);
         using var body = JsonDocument.Parse(put.Body!);
@@ -168,7 +168,7 @@ public sealed class GrdBlazorTests
         page.WaitForAssertion(() => Assert.NotEmpty(page.FindAll("form")));
 
         await page.Find("form").SubmitAsync(EventArgs.Empty);
-        page.WaitForAssertion(() => Assert.Contains("Defter korunuyor", page.Find(".crs-success").TextContent));
+        page.WaitForAssertion(() => Assert.Contains("The gradebook is unchanged", page.Find(".crs-success").TextContent));
     }
 
     [Fact]
@@ -193,8 +193,8 @@ public sealed class GrdBlazorTests
     }
 
     [Theory]
-    [InlineData("grade_locked", "kilitli")]
-    [InlineData("grade_overridden", "elle değiştirildiği")]
+    [InlineData("grade_locked", "it is locked")]
+    [InlineData("grade_overridden", "has been overridden")]
     public async Task GRD_BR_01_protected_gradebook_value_shows_a_protected_message(string code, string reason)
     {
         using var handler = Handler(request => request.Method == "PUT"
@@ -207,8 +207,8 @@ public sealed class GrdBlazorTests
         page.Find("#grade-score").Change("60");
         await page.Find("form").SubmitAsync(EventArgs.Empty);
 
-        page.WaitForAssertion(() => Assert.Equal("Bu not defterde korunuyor", page.Find("[role=alert] h2").TextContent));
-        Assert.Contains("Bu not defterde korunuyor", page.Find("[role=alert] p").TextContent);
+        page.WaitForAssertion(() => Assert.Equal("This grade is protected in the gradebook", page.Find("[role=alert] h2").TextContent));
+        Assert.Contains("This grade is protected in the gradebook", page.Find("[role=alert] p").TextContent);
         Assert.Contains(reason, page.Find("[role=alert] p").TextContent);
         Assert.Equal("85", page.Find("[data-testid=current-score]").TextContent);
         Assert.Equal("60", page.Find("#grade-score").GetAttribute("value"));
@@ -228,9 +228,9 @@ public sealed class GrdBlazorTests
 
         page.Find("#grade-score").Change("60");
         await page.Find("form").SubmitAsync(EventArgs.Empty);
-        page.WaitForAssertion(() => Assert.Contains("başka biri değiştirdi", page.Find("[role=alert] p").TextContent));
-        Assert.Equal("Başka biri değiştirdi", page.Find("[role=alert] h2").TextContent);
-        Assert.Equal("Yenile", page.Find("[role=alert] button").TextContent);
+        page.WaitForAssertion(() => Assert.Contains("Someone else changed", page.Find("[role=alert] p").TextContent));
+        Assert.Equal("Changed by someone else", page.Find("[role=alert] h2").TextContent);
+        Assert.Equal("Refresh", page.Find("[role=alert] button").TextContent);
 
         current = new GrdGradeView(Assessment with { Score = 77m, Version = 3 }, 0m, 100m, 3);
         await page.Find("[role=alert] button").ClickAsync(new MouseEventArgs());
@@ -268,7 +268,7 @@ public sealed class GrdBlazorTests
         context.Services.GetRequiredService<NavigationManager>().NavigateTo("assignments/10/learners/3/grade?attempt=2");
         var page = RenderPage(context, typeof(GradeEditor));
 
-        page.WaitForAssertion(() => Assert.Contains("Deneme 2", page.Markup));
+        page.WaitForAssertion(() => Assert.Contains("Attempt 2", page.Markup));
         page.WaitForAssertion(() => Assert.Equal("/api/v1/assignments/10/learners/3/attempts/2/grade",
             Assert.Single(handler.Requests).PathAndQuery));
     }
@@ -299,7 +299,7 @@ public sealed class GrdBlazorTests
         using var handler = Handler(_ => Json(new GrdMyGrades(7, [])));
         await using var context = Context(handler);
         var page = RenderPage(context, typeof(MyGrades));
-        page.WaitForAssertion(() => Assert.Contains("görüntülenecek not bulunmuyor", page.Markup));
+        page.WaitForAssertion(() => Assert.Contains("no grades to show", page.Markup));
         Assert.Empty(page.FindAll("table"));
     }
 
@@ -318,8 +318,8 @@ public sealed class GrdBlazorTests
         var page = RenderPage(context, typeof(Gradebook));
 
         page.WaitForAssertion(() => Assert.Equal(3, page.FindAll("tbody tr").Count));
-        Assert.Contains("Öğrenci #3", page.Find("tr[data-learner-id='3'] th").TextContent);
-        Assert.Contains("Öğrenci adları kimlik sistemi tamamlandığında", page.Markup);
+        Assert.Contains("Student #3", page.Find("tr[data-learner-id='3'] th").TextContent);
+        Assert.Contains("Student names will be shown once the identity system", page.Markup);
 
         var headers = page.FindAll("thead th[data-item-id]");
         Assert.Equal(["1", "2"], headers.Select(x => x.GetAttribute("data-item-id")));
@@ -338,12 +338,12 @@ public sealed class GrdBlazorTests
         Assert.Equal("assignments/10/learners/4/grade?courseId=7", overriddenCell.QuerySelector("a")!.GetAttribute("href"));
         Assert.NotNull(overriddenCell.QuerySelector("[data-flag=overridden]"));
         Assert.Null(overriddenCell.QuerySelector("[data-flag=locked]"));
-        Assert.Contains("Elle değiştirilmiş", overriddenCell.TextContent);
+        Assert.Contains("Overridden", overriddenCell.TextContent);
 
         // T-GRD-06: both protection indicators and their accessible text belong to the same grade.
         var protectedCell = page.Find("tr[data-learner-id='5'] td[data-item-id='1']");
-        Assert.Equal("Kilitli", protectedCell.QuerySelector("[data-flag=locked] .grd-sr")?.TextContent);
-        Assert.Equal("Elle değiştirilmiş",
+        Assert.Equal("Locked", protectedCell.QuerySelector("[data-flag=locked] .grd-sr")?.TextContent);
+        Assert.Equal("Overridden",
             protectedCell.QuerySelector("[data-flag=overridden] .grd-sr")?.TextContent);
 
         // Manuel kalem hücresi bağlantı içermez; boş puan "—".
@@ -360,7 +360,7 @@ public sealed class GrdBlazorTests
         await using var context = Context(handler);
         var page = RenderPage(context, typeof(Gradebook));
         page.WaitForAssertion(() => Assert.Equal(2, page.FindAll("tbody tr").Count));
-        Assert.DoesNotContain(page.FindAll("button"), x => x.TextContent == "İlk sayfa");
+        Assert.DoesNotContain(page.FindAll("button"), x => x.TextContent == "First page");
 
         await page.Find("button.crs-primary").ClickAsync(new MouseEventArgs());
         page.WaitForAssertion(() => Assert.NotNull(page.Find("tr[data-learner-id='5']")));
@@ -384,7 +384,7 @@ public sealed class GrdBlazorTests
         page.WaitForAssertion(() => Assert.Equal(2, page.FindAll("tbody tr").Count));
 
         await page.Find("button.crs-primary").ClickAsync(new MouseEventArgs());
-        page.WaitForAssertion(() => Assert.Contains("daha sonra", page.Find("[role=alert]").TextContent));
+        page.WaitForAssertion(() => Assert.Contains("try again later", page.Find("[role=alert]").TextContent));
         Assert.Equal(2, page.FindAll("tbody tr").Count);
 
         // Yeniden deneme ilk sayfayı (görünen sayfayı) yeniler, başarısız imleci değil.
@@ -400,7 +400,7 @@ public sealed class GrdBlazorTests
         await using (var context = Context(noLearners))
         {
             var page = RenderPage(context, typeof(Gradebook));
-            page.WaitForAssertion(() => Assert.Contains("etkin kayıtlı öğrenci bulunmuyor", page.Markup));
+            page.WaitForAssertion(() => Assert.Contains("No students are actively enrolled", page.Markup));
             Assert.Empty(page.FindAll("table"));
         }
 
@@ -408,7 +408,7 @@ public sealed class GrdBlazorTests
         await using (var context = Context(noItems))
         {
             var page = RenderPage(context, typeof(Gradebook));
-            page.WaitForAssertion(() => Assert.Contains("henüz not kalemi bulunmuyor", page.Markup));
+            page.WaitForAssertion(() => Assert.Contains("no grade items yet", page.Markup));
             Assert.Empty(page.FindAll("table"));
         }
     }
@@ -447,7 +447,7 @@ public sealed class GrdBlazorTests
         Assert.Contains("VY201", row.TextContent);
         Assert.Equal("courses/9/my-grades", row.QuerySelector("a[href$='my-grades']")!.GetAttribute("href"));
         Assert.Equal("courses/9/gradebook", row.QuerySelector("a[href$='gradebook']")!.GetAttribute("href"));
-        Assert.Equal("Veri Yapıları: Notlarım", row.QuerySelector("a[href$='my-grades']")!.GetAttribute("aria-label"));
+        Assert.Equal("Veri Yapıları: My grades", row.QuerySelector("a[href$='my-grades']")!.GetAttribute("aria-label"));
         // Liste yalnızca CRS'den okunur; sayfa GRD verisi istemez, ders kimliği alanı da durur.
         Assert.Equal(new GrdWebRequest("GET", CoursesPath, null), Assert.Single(crs.Requests));
         Assert.Empty(handler.Requests);
@@ -455,9 +455,9 @@ public sealed class GrdBlazorTests
     }
 
     [Theory]
-    [InlineData(401, "not_authenticated", "oturum açmanız gerekiyor")]
+    [InlineData(401, "not_authenticated", "need to log in")]
     [InlineData(503, "auth_not_ready", "AUTH")]
-    [InlineData(500, "internal_error", "Ders kimliğiyle açabilir")]
+    [InlineData(500, "internal_error", "You can open a course by its ID")]
     public async Task GRD_FR_02_grades_page_explains_course_list_errors_and_keeps_the_id_field(int status, string code, string text)
     {
         using var handler = Handler();
@@ -480,7 +480,7 @@ public sealed class GrdBlazorTests
         using var crs = Handler(_ => Json(new List<CrsCourse>()));
         await using var context = Context(handler, crs);
         var page = context.Render<Grades>();
-        page.WaitForAssertion(() => Assert.Contains("Görüntüleyebileceğiniz ders bulunmuyor", page.Markup));
+        page.WaitForAssertion(() => Assert.Contains("There are no courses you can view", page.Markup));
         Assert.Empty(page.FindAll("table"));
     }
 
@@ -493,7 +493,7 @@ public sealed class GrdBlazorTests
         var page = RenderPage(context, typeof(MyGrades));
 
         page.WaitForAssertion(() => Assert.Equal("Yazılım Mühendisliği (YM101)", page.Find("[data-testid=course-label]").TextContent));
-        Assert.Equal("Notlarım", page.Find("h1").TextContent);
+        Assert.Equal("My grades", page.Find("h1").TextContent);
         Assert.Equal("courses/7", page.Find("[data-testid=course-link]").GetAttribute("href"));
         page.WaitForAssertion(() => Assert.Equal(2, page.FindAll("tbody tr").Count));
     }
@@ -508,7 +508,7 @@ public sealed class GrdBlazorTests
 
         page.WaitForAssertion(() => Assert.Equal(2, page.FindAll("tbody tr").Count));
         page.WaitForAssertion(() => Assert.Single(crs.Requests));
-        Assert.Equal("Ders #7", page.Find("[data-testid=course-label]").TextContent);
+        Assert.Equal("Course #7", page.Find("[data-testid=course-label]").TextContent);
         Assert.Empty(page.FindAll("[data-testid=course-link]"));
         Assert.Empty(page.FindAll("[role=alert]"));
     }
@@ -528,7 +528,7 @@ public sealed class GrdBlazorTests
         Assert.All(crs.Requests, x => Assert.Equal(new GrdWebRequest("GET", CoursePath, null), x));
         // Kişisel raporda düzenleme bağlantısı ve öğrenci sütunu yoktur.
         Assert.Empty(page.FindAll("a[href*='/grade']"));
-        Assert.DoesNotContain("Öğrenci #", page.Markup);
+        Assert.DoesNotContain("Student #", page.Markup);
     }
 
     [Fact]
@@ -540,7 +540,7 @@ public sealed class GrdBlazorTests
         await using var context = Context(handler);
         var page = RenderPage(context, typeof(Gradebook));
 
-        page.WaitForAssertion(() => Assert.Contains("yetkiniz yok", page.Find("[role=alert]").TextContent));
+        page.WaitForAssertion(() => Assert.Contains("do not have permission", page.Find("[role=alert]").TextContent));
         Assert.Empty(page.FindAll("table"));
         Assert.Empty(page.FindAll("a[href^='assignments/']"));
         Assert.Empty(page.FindAll("button.crs-primary"));
@@ -554,7 +554,7 @@ public sealed class GrdBlazorTests
         await using var context = Context(handler);
         var page = RenderPage(context, typeof(GradeEditor));
 
-        page.WaitForAssertion(() => Assert.Contains("yetkiniz yok", page.Find("[role=alert]").TextContent));
+        page.WaitForAssertion(() => Assert.Contains("do not have permission", page.Find("[role=alert]").TextContent));
         Assert.Empty(page.FindAll("form"));
         Assert.Empty(page.FindAll("[data-testid=current-score]"));
         Assert.DoesNotContain(handler.Requests, x => x.Method == "PUT");
@@ -572,7 +572,7 @@ public sealed class GrdBlazorTests
 
         await page.Find("button.crs-primary").ClickAsync(new MouseEventArgs());
         page.WaitForAssertion(() => Assert.NotNull(page.Find("tr[data-learner-id='5']")));
-        Assert.Equal("Not defteri", page.Find("h1").TextContent);
+        Assert.Equal("Gradebook", page.Find("h1").TextContent);
         Assert.Single(crs.Requests);
     }
 

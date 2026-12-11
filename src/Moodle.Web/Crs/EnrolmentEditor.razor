@@ -2,25 +2,25 @@
     <DataAnnotationsValidator />
     <ValidationSummary />
     <fieldset disabled="@Disabled">
-        <legend>@(Existing ? "Kaydı düzenle" : "Kullanıcı kaydet")</legend>
+        <legend>@(Existing ? "Edit enrolment" : "Enrol user")</legend>
         <div class="crs-form-grid">
             <div>
-                <label for="enrolment-user">Kullanıcı kimliği</label>
+                <label for="enrolment-user">User ID</label>
                 <InputNumber id="enrolment-user" @bind-Value="Model.UserId" disabled="@Existing" min="1" />
                 <ValidationMessage For="() => Model.UserId" />
             </div>
-            <div><label for="enrolment-role">Rol adı</label><InputText id="enrolment-role" @bind-Value="Model.Role" maxlength="50" /><ValidationMessage For="() => Model.Role" /></div>
+            <div><label for="enrolment-role">Role name</label><InputText id="enrolment-role" @bind-Value="Model.Role" maxlength="50" /><ValidationMessage For="() => Model.Role" /></div>
             @if (!Existing)
             {
-                <div><label for="enrolment-start">Başlangıç (UTC, isteğe bağlı)</label><InputDate id="enrolment-start" Type="InputDateType.DateTimeLocal" @bind-Value="Model.StartsAtUtc" /><ValidationMessage For="() => Model.StartsAtUtc" /></div>
-                <div><label for="enrolment-end">Bitiş (UTC, isteğe bağlı)</label><InputDate id="enrolment-end" Type="InputDateType.DateTimeLocal" @bind-Value="Model.EndsAtUtc" /><ValidationMessage For="() => Model.EndsAtUtc" /></div>
+                <div><label for="enrolment-start">Start date (UTC, optional)</label><InputDate id="enrolment-start" Type="InputDateType.DateTimeLocal" @bind-Value="Model.StartsAtUtc" /><ValidationMessage For="() => Model.StartsAtUtc" /></div>
+                <div><label for="enrolment-end">End date (UTC, optional)</label><InputDate id="enrolment-end" Type="InputDateType.DateTimeLocal" @bind-Value="Model.EndsAtUtc" /><ValidationMessage For="() => Model.EndsAtUtc" /></div>
             }
         </div>
-        <p class="crs-muted">Kullanıcı ve rol seçicileri henüz hazır değil. Kullanıcı kimliğini ve atanmasına yetkiniz olan rolün adını girin.</p>
-        <label class="crs-check"><InputCheckbox @bind-Value="Model.Suspended" /> Kayıt askıda</label>
+        <p class="crs-muted">User and role pickers are not ready yet. Enter the user ID and the name of a role you are allowed to assign.</p>
+        <label class="crs-check"><InputCheckbox @bind-Value="Model.Suspended" /> Enrolment suspended</label>
         <div class="crs-actions">
-            <button type="submit" class="crs-primary">Kaydet</button>
-            <button type="button" @onclick="OnCancel">Vazgeç</button>
+            <button type="submit" class="crs-primary">Save</button>
+            <button type="button" @onclick="OnCancel">Cancel</button>
         </div>
     </fieldset>
 </EditForm>

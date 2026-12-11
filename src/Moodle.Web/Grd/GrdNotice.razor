@@ -1,13 +1,13 @@
 @if (Loading)
 {
-    <p role="status" class="crs-notice">Not bilgileri yükleniyor…</p>
+    <p role="status" class="crs-notice">Loading grades…</p>
 }
 @if (Error is not null)
 {
     <section class="crs-notice crs-error" role="alert" data-error-code="@Error.Code">
         <h2>@Heading</h2>
         <p>@Error.Message</p>
-        <button type="button" disabled="@Busy" @onclick="OnRetry">@(Error.Code == "version_conflict" ? "Yenile" : "Yeniden dene")</button>
+        <button type="button" disabled="@Busy" @onclick="OnRetry">@(Error.Code == "version_conflict" ? "Refresh" : "Try again")</button>
     </section>
 }
 @if (!string.IsNullOrEmpty(Success))
@@ -24,9 +24,9 @@
 
     private string Heading => Error?.Code switch
     {
-        "auth_not_ready" => "Not işlemleri henüz kullanılamıyor",
-        "grade_locked" or "grade_overridden" => "Bu not defterde korunuyor",
-        "version_conflict" => "Başka biri değiştirdi",
-        _ => "İşlem tamamlanamadı",
+        "auth_not_ready" => "Grade actions are not available yet",
+        "grade_locked" or "grade_overridden" => "This grade is protected in the gradebook",
+        "version_conflict" => "Changed by someone else",
+        _ => "The action could not be completed",
     };
 }

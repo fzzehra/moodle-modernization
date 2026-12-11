@@ -2,9 +2,9 @@
 @using Moodle.Web.Assignments
 @inject AsgClient Api
 <section class="asg-page" aria-labelledby="asg-page-title">
-<h1 id="asg-page-title">Teslim içeriği</h1>
+<h1 id="asg-page-title">Submission content</h1>
 @if (error is not null) { <p class="crs-notice crs-error" role="alert">@error</p> }
-else if (data is null) { <p role="status">Yükleniyor…</p> }
+else if (data is null) { <p role="status">Loading…</p> }
 else { <p>@Labels.Status(data.Status)</p><pre class="asg-content">@data.Text</pre> }
 @if (files is not null) {
     <ul>@foreach(var file in files.Files) { <li><a href="@($"/api/v1/files/{file.FileId}/content?download=true")">@file.Name</a> (@file.SizeBytes bayt)</li> }</ul>
@@ -23,6 +23,6 @@ else { <p>@Labels.Status(data.Status)</p><pre class="asg-content">@data.Text</pr
             if(data.FileCount>0) files=await Api.SendAsync<AssignmentFiles>(HttpMethod.Get,$"/api/v1/file-areas/{Id}/mod_assign/submission/{SubmissionId}/files");
         }
         catch (Exception ex) when (ex is AsgClientException or HttpRequestException)
-        { error = ex is AsgClientException ? ex.Message : "Sunucuya ulaşılamadı."; }
+        { error = ex is AsgClientException ? ex.Message : "Could not reach the server."; }
     }
 }

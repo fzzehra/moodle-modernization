@@ -40,7 +40,7 @@ public sealed class ClamAvVirusScanner(ClamAvOptions options) : IVirusScanner
             throw new IOException("Unexpected scanner response.");
         }
         catch (Exception ex) when (ex is IOException or SocketException || ex is OperationCanceledException && !ct.IsCancellationRequested) {
-            throw new AppException("scanner_unavailable", "Virüs taraması tamamlanamadı; dosya kabul edilmedi.", 503);
+            throw new AppException("scanner_unavailable", "The virus scan could not be completed; the file was not accepted.", 503);
         }
     }
 }

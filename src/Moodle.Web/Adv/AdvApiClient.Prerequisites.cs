@@ -43,9 +43,9 @@ public static class AdvPrerequisiteMessages
 
     public static string KindName(int kind) => kind switch
     {
-        Hard => "Zorunlu (Hard)",
-        Soft => "Önerilen (Soft)",
-        _ => $"Bilinmeyen tür ({kind})"
+        Hard => "Required (Hard)",
+        Soft => "Recommended (Soft)",
+        _ => $"Unknown type ({kind})"
     };
 
     /// <summary>Sayfa ve bağlantı bu yetkiyi mevcut AUTH permissions ucuyla doğrudan sorgular (sunucudaki ad).</summary>
@@ -53,25 +53,25 @@ public static class AdvPrerequisiteMessages
 
     /// <summary>Yetki sorgusu başarısızsa sayfa yönetim denetimlerini göstermez; sunucu ayrıntısı yansıtılmaz.</summary>
     public static AdvApiException AccessCheckFailed(Moodle.Web.Auth.AuthApiException error) => error.Status == HttpStatusCode.Unauthorized
-        ? new(HttpStatusCode.Unauthorized, error.Code, "Oturum açmanız gerekiyor.")
-        : new(error.Status, error.Code, "Yetki bilgisi alınamadı; yönetim denetimleri gösterilmiyor. Yeniden deneyin.");
+        ? new(HttpStatusCode.Unauthorized, error.Code, "You need to log in.")
+        : new(error.Status, error.Code, "Permissions could not be loaded; management controls are not shown. Try again.");
 
     public static AdvApiException Denied() =>
-        new(HttpStatusCode.Forbidden, "forbidden", "Bu dersin ön koşullarını yönetme yetkiniz yok.");
+        new(HttpStatusCode.Forbidden, "forbidden", "You do not have permission to manage the prerequisites of this course.");
 
     public static string For(AdvApiException error) => (error.Status, error.Code) switch
     {
         (HttpStatusCode.Conflict, "adv_prerequisite_cycle") =>
-            "Bu ön koşul doğrudan ya da dolaylı bir döngü oluşturur. Başka bir ders seçin.",
+            "This prerequisite would create a direct or indirect cycle. Choose another course.",
         (HttpStatusCode.Conflict, "adv_prerequisite_duplicate") =>
-            "Bu ders zaten ön koşul olarak tanımlı. Mevcut satırı düzenleyebilirsiniz.",
-        (HttpStatusCode.UnprocessableEntity, "adv_prerequisite_self") => "Ders kendisine ön koşul olarak eklenemez.",
+            "This course is already defined as a prerequisite. You can edit the existing row.",
+        (HttpStatusCode.UnprocessableEntity, "adv_prerequisite_self") => "A course cannot be its own prerequisite.",
         (HttpStatusCode.NotFound, "course_not_found") =>
-            "Ön koşul dersi bulunamadı. Ders kimliğini kontrol edin.",
+            "The prerequisite course was not found. Check the course ID.",
         (HttpStatusCode.Conflict, "version_conflict") =>
-            "Ön koşul başka bir işlemle değişti. Girdiğiniz değerler duruyor; güncel listeyi yükleyip yeniden kaydedin.",
-        (HttpStatusCode.NotFound, _) => "Ders ya da ön koşul bulunamadı. Listeyi yenileyin.",
-        (HttpStatusCode.Forbidden, _) => "Bu dersin ön koşullarını yönetme yetkiniz yok.",
+            "The prerequisite was changed by another action. Your values are kept; load the current list and save again.",
+        (HttpStatusCode.NotFound, _) => "The course or prerequisite was not found. Refresh the list.",
+        (HttpStatusCode.Forbidden, _) => "You do not have permission to manage the prerequisites of this course.",
         _ => error.Message
     };
 }

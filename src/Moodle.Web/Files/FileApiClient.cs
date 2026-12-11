@@ -93,7 +93,7 @@ public sealed class FileApiClient(HttpClient http) : IDisposable
         catch (FileApiException ex) when (ex.Status is HttpStatusCode.NotFound or HttpStatusCode.MethodNotAllowed)
         {
             throw new FileApiException(ex.Status, UploadUnavailable,
-                "Yükleme şu an kullanılamıyor. Dosya listesi ve silme çalışmaya devam ediyor.");
+                "Upload is currently unavailable. The file list and deletion still work.");
         }
     }
 
@@ -118,7 +118,7 @@ public sealed class FileApiClient(HttpClient http) : IDisposable
         HttpResponseMessage response;
         try { response = await http.SendAsync(request, ct); }
         catch (Exception ex) when (ex is HttpRequestException or JSException || ex is OperationCanceledException && !ct.IsCancellationRequested)
-        { throw new FileApiException(0, "connection_failed", "Sunucuya ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin."); }
+        { throw new FileApiException(0, "connection_failed", "Could not reach the server. Check your connection and try again."); }
 
         if (response.IsSuccessStatusCode) return response;
         using (response) throw await ToExceptionAsync(response, ct);
@@ -150,39 +150,39 @@ public sealed class FileApiClient(HttpClient http) : IDisposable
     internal static string Friendly(HttpStatusCode status, string? code, string? message) => (status, code) switch
     {
         (HttpStatusCode.ServiceUnavailable, "auth_not_ready") =>
-            "Dosya işlemleri şu anda kullanılamıyor. Kimlik ve yetkilendirme sistemi (AUTH) henüz hazır değil. Hazır olduğunda bu ekrandan işlem yapabilirsiniz.",
+            "File actions are currently unavailable. The authentication and authorization system (AUTH) is not ready yet. You can use this page once it is ready.",
         (HttpStatusCode.Unauthorized, _) =>
-            "Dosyalar için oturum açmanız gerekiyor. Oturum açıp yeniden deneyin.",
+            "You need to log in to access files. Log in and try again.",
         (HttpStatusCode.Forbidden, _) =>
-            "Bu işlem için yetkiniz yok.",
+            "You do not have permission to do this.",
         (HttpStatusCode.NotFound, _) =>
-            "Dosya veya dosya alanı bulunamadı ya da bu işlem için yetkiniz yok.",
+            "The file or file area was not found, or you do not have permission to do this.",
         (HttpStatusCode.Conflict, "maintenance_running") =>
-            "Temizlik zaten çalışıyor. Bitmesini bekleyip yeniden deneyin.",
+            "Cleanup is already running. Wait for it to finish and try again.",
         (HttpStatusCode.Conflict, "name_conflict") =>
-            "Bu adla bir dosya zaten var. Dosyayı yeniden adlandırıp yeniden deneyin.",
+            "A file with this name already exists. Rename the file and try again.",
         (HttpStatusCode.Conflict, "file_name_conflict") =>
-            "Bu adla etkin bir dosya var. Yeni bir ad (aynı uzantı) girip yeniden geri alın.",
+            "An active file with this name exists. Enter a new name (same extension) and restore again.",
         (HttpStatusCode.Gone, "restore_expired") =>
-            "Geri alma süresi dolmuş. Bu dosya temizlikte kalıcı olarak silinecek.",
+            "The restore period has expired. This file will be permanently deleted by cleanup.",
         (HttpStatusCode.Conflict, _) =>
-            "İşlem mevcut kayıtlarla çakışıyor. Sayfayı yenileyip yeniden deneyin.",
+            "The action conflicts with existing records. Refresh the page and try again.",
         (HttpStatusCode.RequestEntityTooLarge, _) =>
-            "Dosya izin verilen boyut sınırını aşıyor. Daha küçük bir dosya seçin.",
+            "The file exceeds the allowed size limit. Choose a smaller file.",
         (HttpStatusCode.UnsupportedMediaType, _) =>
-            "Bu dosya türü bu alanda kabul edilmiyor.",
+            "This file type is not accepted here.",
         (HttpStatusCode.UnprocessableEntity, _) when !string.IsNullOrWhiteSpace(message) => message,
         (HttpStatusCode.UnprocessableEntity, _) =>
-            "Girilen değer geçersiz. Alanları kontrol edip yeniden deneyin.",
+            "The entered value is invalid. Check the fields and try again.",
         (HttpStatusCode.BadRequest, "invalid_name") =>
-            "Yeni ad geçersiz. Dosya adı kurallarına uyan ve uzantısı değişmeyen bir ad girin.",
+            "The new name is invalid. Enter a name that follows the file name rules and keeps the extension.",
         (HttpStatusCode.BadRequest, _) =>
-            "İstek geçersiz. Sayfayı yenileyip yeniden deneyin.",
-        _ => "İşlem tamamlanamadı. Lütfen daha sonra yeniden deneyin."
+            "Invalid request. Refresh the page and try again.",
+        _ => "The action could not be completed. Please try again later."
     };
 
     private static FileApiException InvalidResponse() =>
-        new(0, "invalid_response", "Sunucudan beklenen yanıt alınamadı. Lütfen yeniden deneyin.");
+        new(0, "invalid_response", "The server did not return the expected response. Please try again.");
 
     public void Dispose() => http.Dispose();
 }

@@ -7,9 +7,9 @@ namespace Moodle.IntegrationTests;
 public sealed class CrsBlazorHostingTests(CrsUnavailableAuthFactory factory) : IClassFixture<CrsUnavailableAuthFactory>
 {
     [Theory]
-    [InlineData("/courses", "Dersler")]
-    [InlineData("/courses/1", "Ders detayı")]
-    [InlineData("/courses/1/participants", "Katılımcılar")]
+    [InlineData("/courses", "Courses")]
+    [InlineData("/courses/1", "Course details")]
+    [InlineData("/courses/1/participants", "Participants")]
     public async Task Pages_use_existing_shell_and_boot_interactive_Blazor(string path, string heading)
     {
         using var client = factory.CreateClient();
@@ -18,10 +18,10 @@ public sealed class CrsBlazorHostingTests(CrsUnavailableAuthFactory factory) : I
         var html = await response.Content.ReadAsStringAsync();
         Assert.Contains($"<h1>{heading}</h1>", html);
         Assert.Contains("app-shell", html);
-        Assert.Contains("Ana sayfa", html);
-        Assert.Contains("Dersler</a>", html);
+        Assert.Contains("Home", html);
+        Assert.Contains("Courses</a>", html);
         Assert.Contains("blazor.web", html);
-        Assert.Contains("Ders bilgileri y", html); // Loading is prerendered; browser HTTP starts after hydration.
+        Assert.Contains("Loading course inf", html); // Loading is prerendered; browser HTTP starts after hydration.
         Assert.DoesNotContain("<form", html);
         var script = Regex.Match(html, "<script src=\"([^\"]*blazor[^\"]*)\"");
         Assert.True(script.Success);
@@ -40,6 +40,6 @@ public sealed class CrsBlazorHostingTests(CrsUnavailableAuthFactory factory) : I
         var error = await Assert.ThrowsAsync<CrsApiException>(() => client.CoursesAsync());
         Assert.Equal(HttpStatusCode.Unauthorized, error.Status);
         Assert.Equal("not_authenticated", error.Code);
-        Assert.Contains("oturum açmanız gerekiyor", error.Message);
+        Assert.Contains("need to log in", error.Message);
     }
 }

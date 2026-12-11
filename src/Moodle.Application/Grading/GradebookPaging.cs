@@ -16,7 +16,7 @@ public static class GradebookPaging
     {
         var value = limit ?? DefaultLimit;
         if (value is < 1 or > MaxLimit)
-            throw new ArgumentException($"Sayfa boyutu 1 ile {MaxLimit} arasında olmalıdır.");
+            throw new ArgumentException($"Page size must be between 1 and {MaxLimit}.");
         return value;
     }
 
@@ -27,7 +27,7 @@ public static class GradebookPaging
         if (string.IsNullOrEmpty(cursor))
             return null;
         if (!int.TryParse(cursor, NumberStyles.None, CultureInfo.InvariantCulture, out var after))
-            throw new ArgumentException("Geçersiz sayfa imleci.");
+            throw new ArgumentException("Invalid page cursor.");
         return after;
     }
 

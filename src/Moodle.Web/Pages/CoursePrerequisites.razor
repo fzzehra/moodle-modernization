@@ -12,41 +12,41 @@
    Yetki, kendine ön koşul, tekrar, döngü, gerekli ders görünürlüğü ve sürüm kuralları sunucudadır; sayfa bunları
    yeniden üretmez, yalnızca sunucunun koduna göre ileti gösterir. Listede çağıranın göremediği gerekli derse ait
    kural yoktur (K9b, sunucu süzer). Yazımlar adv-api.js üzerinden antiforgery belirteciyle gider. *@
-<PageTitle>Ders ön koşulları · Moodle</PageTitle>
-<nav class="crs-breadcrumb" aria-label="Ders gezinme"><a href="@($"courses/{CourseId}")">Ders detayı</a><span>/ Ön koşullar</span></nav>
-<div class="crs-heading"><h1>Ders ön koşulları</h1>
+<PageTitle>Course prerequisites · Moodle</PageTitle>
+<nav class="crs-breadcrumb" aria-label="Course navigation"><a href="@($"courses/{CourseId}")">Course details</a><span>/ Prerequisites</span></nav>
+<div class="crs-heading"><h1>Course prerequisites</h1>
     @if (_rows is not null)
     {
-        <button type="button" class="crs-primary" disabled="@Busy" @onclick="StartNew">Ön koşul ekle</button>
+        <button type="button" class="crs-primary" disabled="@Busy" @onclick="StartNew">Add prerequisite</button>
     }
 </div>
-<noscript><p>Ön koşul yönetimi için JavaScript'i etkinleştirin.</p></noscript>
+<noscript><p>Enable JavaScript to manage prerequisites.</p></noscript>
 
-@if (Busy) { <p role="status" class="crs-notice">İşlem sürüyor…</p> }
+@if (Busy) { <p role="status" class="crs-notice">Working…</p> }
 @if (Error is not null)
 {
     <div role="alert" class="crs-notice crs-error" data-error-code="@Error.Code"><p>@AdvPrerequisiteMessages.For(Error)</p>
-        <button type="button" disabled="@Busy" @onclick="ReloadAsync">Güncel listeyi yükle</button>
+        <button type="button" disabled="@Busy" @onclick="ReloadAsync">Load current list</button>
     </div>
 }
 @if (Success is not null) { <p role="status" class="crs-notice crs-success">@Success</p> }
-@if (_rows is { Count: 0 }) { <p class="crs-panel">Bu derse tanımlı ön koşul yok.</p> }
+@if (_rows is { Count: 0 }) { <p class="crs-panel">This course has no prerequisites.</p> }
 @if (_rows is { Count: > 0 })
 {
     <div class="crs-table-wrap"><table>
-        <caption>Ders ön koşulları</caption>
-        <thead><tr><th scope="col">Gerekli ders</th><th scope="col">Tür</th><th scope="col">Not</th><th scope="col">İşlemler</th></tr></thead>
+        <caption>Course prerequisites</caption>
+        <thead><tr><th scope="col">Required course</th><th scope="col">Type</th><th scope="col">Note</th><th scope="col">Actions</th></tr></thead>
         <tbody>
             @foreach (var row in _rows)
             {
                 <tr @key="row.Id" data-rule-id="@row.Id">
-                    <th scope="row">@CourseLabel(row.RequiredCourseId)<span class="crs-secondary">Ders #@row.RequiredCourseId</span></th>
+                    <th scope="row">@CourseLabel(row.RequiredCourseId)<span class="crs-secondary">Course #@row.RequiredCourseId</span></th>
                     <td>@AdvPrerequisiteMessages.KindName(row.Kind)</td>
                     <td>@(row.Note ?? "—")</td>
                     <td>
                         <div class="crs-actions">
-                            <button type="button" disabled="@Busy" @onclick="() => Edit(row)">Düzenle</button>
-                            <button type="button" class="crs-danger" disabled="@Busy" @onclick="() => AskDelete(row)">Sil</button>
+                            <button type="button" disabled="@Busy" @onclick="() => Edit(row)">Edit</button>
+                            <button type="button" class="crs-danger" disabled="@Busy" @onclick="() => AskDelete(row)">Delete</button>
                         </div>
                     </td>
                 </tr>
@@ -56,37 +56,37 @@
 }
 @if (_editing)
 {
-    <section class="crs-panel" aria-label="Ön koşul formu">
-        <h2>@(_ruleId is null ? "Ön koşul ekle" : "Ön koşulu düzenle")</h2>
+    <section class="crs-panel" aria-label="Prerequisite form">
+        <h2>@(_ruleId is null ? "Add prerequisite" : "Edit prerequisite")</h2>
         @if (_server is { } server)
         {
-            <p class="crs-muted" data-server-version="@server.Version">Sunucudaki güncel hâl: @CourseLabel(server.RequiredCourseId) (Ders #@server.RequiredCourseId),
-                @AdvPrerequisiteMessages.KindName(server.Kind)@(server.Note is null ? "" : $", not: {server.Note}"). Değerleriniz korunuyor; kaydetmek güncel sürümün üzerine yazar.</p>
+            <p class="crs-muted" data-server-version="@server.Version">Current version on the server: @CourseLabel(server.RequiredCourseId) (Course #@server.RequiredCourseId),
+                @AdvPrerequisiteMessages.KindName(server.Kind)@(server.Note is null ? "" : $", note: {server.Note}"). Your values are kept; saving overwrites the current version.</p>
         }
-        <label for="adv-prereq-required">Gerekli dersin kimliği</label>
+        <label for="adv-prereq-required">Required course ID</label>
         <input id="adv-prereq-required" type="number" min="1" @bind="_required" disabled="@Busy" />
-        <label for="adv-prereq-kind">Tür</label>
+        <label for="adv-prereq-kind">Type</label>
         <select id="adv-prereq-kind" @bind="_kind" disabled="@Busy">
-            <option value="@AdvPrerequisiteMessages.Hard">@AdvPrerequisiteMessages.KindName(AdvPrerequisiteMessages.Hard): sağlanmazsa kayıt engellenir</option>
-            <option value="@AdvPrerequisiteMessages.Soft">@AdvPrerequisiteMessages.KindName(AdvPrerequisiteMessages.Soft): sağlanmazsa yalnızca uyarı</option>
+            <option value="@AdvPrerequisiteMessages.Hard">@AdvPrerequisiteMessages.KindName(AdvPrerequisiteMessages.Hard): enrolment is blocked if not met</option>
+            <option value="@AdvPrerequisiteMessages.Soft">@AdvPrerequisiteMessages.KindName(AdvPrerequisiteMessages.Soft): only a warning if not met</option>
         </select>
-        <label for="adv-prereq-note">Not (isteğe bağlı)</label>
+        <label for="adv-prereq-note">Note (optional)</label>
         <textarea id="adv-prereq-note" rows="2" maxlength="@AdvPrerequisiteMessages.NoteMaxLength" disabled="@Busy"
                   value="@_note" @onchange="e => _note = e.Value?.ToString()"></textarea>
         @if (_validation is not null) { <p role="alert" class="crs-error">@_validation</p> }
         <div class="crs-actions">
-            <button type="button" class="crs-primary" disabled="@(Busy || _needsNewVersion)" @onclick="SaveAsync">Kaydet</button>
-            <button type="button" disabled="@Busy" @onclick="CancelEditor">Vazgeç</button>
+            <button type="button" class="crs-primary" disabled="@(Busy || _needsNewVersion)" @onclick="SaveAsync">Save</button>
+            <button type="button" disabled="@Busy" @onclick="CancelEditor">Cancel</button>
         </div>
     </section>
 }
 @if (_delete is { } doomed)
 {
-    <section class="crs-panel" aria-label="Silme onayı">
-        <p>@CourseLabel(doomed.RequiredCourseId) (Ders #@doomed.RequiredCourseId) ön koşulu silinsin mi?</p>
+    <section class="crs-panel" aria-label="Delete confirmation">
+        <p>Delete the prerequisite @CourseLabel(doomed.RequiredCourseId) (Course #@doomed.RequiredCourseId)?</p>
         <div class="crs-actions">
-            <button type="button" class="crs-danger" disabled="@Busy" @onclick="() => DeleteAsync(doomed)">Silmeyi onayla</button>
-            <button type="button" disabled="@Busy" @onclick="CancelDelete">Vazgeç</button>
+            <button type="button" class="crs-danger" disabled="@Busy" @onclick="() => DeleteAsync(doomed)">Confirm delete</button>
+            <button type="button" disabled="@Busy" @onclick="CancelDelete">Cancel</button>
         </div>
     </section>
 }
@@ -105,7 +105,7 @@
     private AdvPrerequisiteRule? _delete;
     private string? _validation;
 
-    private string CourseLabel(int courseId) => _names.GetValueOrDefault(courseId) ?? $"Ders #{courseId}";
+    private string CourseLabel(int courseId) => _names.GetValueOrDefault(courseId) ?? $"Course #{courseId}";
 
     protected override void Clear()
     {
@@ -151,7 +151,7 @@
         if (current is null)
         {
             CancelEditor();
-            Success = "Düzenlediğiniz ön koşul artık yok; liste güncellendi.";
+            Success = "The prerequisite you were editing no longer exists; the list has been updated.";
             return;
         }
         if (_needsNewVersion || current.Version != _version) _server = current;
@@ -219,7 +219,7 @@
         // Yalnızca biçim denetimi; kendine ön koşul, tekrar, döngü ve görünürlük sunucudadır.
         if (_required is not > 0)
         {
-            _validation = "Gerekli ders için pozitif bir ders kimliği girin.";
+            _validation = "Enter a positive course ID for the required course.";
             return Task.CompletedTask;
         }
         var required = _required.Value;
@@ -240,7 +240,7 @@
                 _rows.Sort((a, b) => a.Id.CompareTo(b.Id));
                 CancelEditor();
                 await LoadNamesAsync([saved.RequiredCourseId], token);
-                Success = ruleId is null ? "Ön koşul eklendi." : "Ön koşul güncellendi.";
+                Success = ruleId is null ? "Prerequisite added." : "Prerequisite updated.";
             }
             catch (AdvApiException ex) when (ex.Code == "version_conflict" && CourseId == course)
             {
@@ -256,6 +256,6 @@
         if (token.IsCancellationRequested || CourseId != course) return;
         _rows?.RemoveAll(r => r.Id == row.Id);
         CancelDelete();
-        Success = "Ön koşul silindi.";
+        Success = "Prerequisite deleted.";
     });
 }

@@ -1,23 +1,23 @@
 @using Microsoft.AspNetCore.Components.Authorization
 
-<nav class="app-nav" aria-label="Ana menü">
-    <NavLink href="/" Match="NavLinkMatch.All">Ana sayfa</NavLink>
-    <NavLink href="courses">Dersler</NavLink>
-    <NavLink href="grades">Notlar</NavLink>
-    <NavLink href="plan">Planım</NavLink>
-    <NavLink href="my-enrollment-requests">Kayıt taleplerim</NavLink>
-    <NavLink href="advising/requests">Danışman onayları</NavLink>
+<nav class="app-nav" aria-label="Main menu">
+    <NavLink href="/" Match="NavLinkMatch.All">Home</NavLink>
+    <NavLink href="courses">Courses</NavLink>
+    <NavLink href="grades">Grades</NavLink>
+    <NavLink href="plan">My plan</NavLink>
+    <NavLink href="my-enrollment-requests">My enrolment requests</NavLink>
+    <NavLink href="advising/requests">Advisor approvals</NavLink>
     @* Modüller sayfalarını ekledikçe buraya bağlantı koyar:
        CRS: Dersler · ASG: Ödevler · GRD: Notlarım · PLAN: Planım *@
-    <NavLink href="courses">Ödevler (ders seç)</NavLink>
-    <NavLink href="admin/files">Dosya ayarları</NavLink>
+    <NavLink href="courses">Assignments (choose course)</NavLink>
+    <NavLink href="admin/files">File settings</NavLink>
     <AuthorizeView>
         <Authorized>
             <span class="app-user">@context.User.Identity?.Name</span>
-            <a href="/logout">Çıkış yap</a>
+            <a href="/logout">Log out</a>
         </Authorized>
         <NotAuthorized>
-            <NavLink href="/login">Giriş yap</NavLink>
+            <NavLink href="/login">Log in</NavLink>
         </NotAuthorized>
     </AuthorizeView>
 </nav>

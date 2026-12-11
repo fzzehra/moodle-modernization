@@ -67,9 +67,9 @@ public sealed class FileSettingsModel
 
 public static class FileDisplay
 {
-    private static readonly CultureInfo Turkish = CultureInfo.GetCultureInfo("tr-TR");
+    private static readonly CultureInfo English = CultureInfo.GetCultureInfo("en-US");
 
-    /// <summary>İkili önekle okunabilir boyut: 512 B, 1,5 KB, 2 MB.</summary>
+    /// <summary>İkili önekle okunabilir boyut: 512 B, 1.5 KB, 2 MB.</summary>
     public static string Size(long bytes)
     {
         string[] units = ["B", "KB", "MB", "GB", "TB"];
@@ -80,8 +80,8 @@ public static class FileDisplay
             value /= 1024;
             unit++;
         }
-        return unit == 0 ? $"{bytes} B" : $"{value.ToString("0.#", Turkish)} {units[unit]}";
+        return unit == 0 ? $"{bytes} B" : $"{value.ToString("0.#", English)} {units[unit]}";
     }
 
-    public static string Date(DateTimeOffset value) => value.ToUniversalTime().ToString("dd.MM.yyyy HH:mm 'UTC'", Turkish);
+    public static string Date(DateTimeOffset value) => value.ToUniversalTime().ToString("M/d/yyyy h:mm tt 'UTC'", English);
 }

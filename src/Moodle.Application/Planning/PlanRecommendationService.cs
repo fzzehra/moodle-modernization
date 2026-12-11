@@ -66,8 +66,8 @@ public sealed class PlanRecommendationService(
             if (!evaluation.HardSatisfied)
             {
                 var reasons = await DescribeUnmetGroupAsync(
-                    "Zorunlu ön şart sağlanmadı: ders #{0} tamamlanmamış.",
-                    "Zorunlu ön şart sağlanmadı: erişiminiz olmayan bir ders tamamlanmamış.",
+                    "Required prerequisite not met: course #{0} is not completed.",
+                    "Required prerequisite not met: a course you cannot access is not completed.",
                     evaluation.UnmetHard, coursesById, callerId, ct);
                 blocked.Add(new PlannedCourse(course.Id, course.ShortName, course.FullName, PlanStatus.Blocked, reasons));
                 continue;
@@ -77,22 +77,22 @@ public sealed class PlanRecommendationService(
             if (capacityInfo?.IsFull == true)
             {
                 blocked.Add(new PlannedCourse(course.Id, course.ShortName, course.FullName, PlanStatus.Full,
-                    ["Kontenjan dolu."]));
+                    ["Course full."]));
                 continue;
             }
 
             if (evaluation.UnmetSoft.Count > 0)
             {
                 var reasons = await DescribeUnmetGroupAsync(
-                    "Önerilir: ders #{0} önce tamamlanmış olmalı.",
-                    "Önerilir: erişiminiz olmayan bir ders önce tamamlanmış olmalı.",
+                    "Recommended: course #{0} should be completed first.",
+                    "Recommended: a course you cannot access should be completed first.",
                     evaluation.UnmetSoft, coursesById, callerId, ct);
                 softWarnings.Add(new PlannedCourse(course.Id, course.ShortName, course.FullName, PlanStatus.SoftWarning, reasons));
                 continue;
             }
 
             recommended.Add(new PlannedCourse(course.Id, course.ShortName, course.FullName, PlanStatus.Recommended,
-                ["Tüm zorunlu ön şartlar sağlandı."]));
+                ["All required prerequisites are met."]));
         }
 
         return new PlanResult(recommended, softWarnings, blocked);

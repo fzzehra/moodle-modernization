@@ -18,7 +18,7 @@ public sealed class AdvStudentBrowserHttpHandler(IJSRuntime js) : HttpMessageHan
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
     {
         if (request.Content is not null)
-            throw new InvalidOperationException("ADV öğrenci istekleri gövde taşımaz.");
+            throw new InvalidOperationException("ADV student requests carry no body.");
         var module = await _module.Value;
         var result = await module.InvokeAsync<BrowserResponse>("send", ct, request.RequestUri!.PathAndQuery, request.Method.Method);
         return new((System.Net.HttpStatusCode)result.Status)

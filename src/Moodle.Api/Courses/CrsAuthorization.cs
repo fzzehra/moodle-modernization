@@ -12,10 +12,10 @@ public sealed class CrsAuthorization(ICurrentUser user, IAccessPolicy policy)
         // Never expose CRS through these placeholders, including in Production.
         if (user is FakeCurrentUser or UnavailableIdentity || policy is FakeAccessPolicy or UnavailableIdentity)
             throw new AppException("auth_not_ready",
-                "CRS API için gerçek AUTH kimlik ve yetki servisleri henüz bağlı değil.", 503);
+                "The real AUTH identity and permission services are not connected to the CRS API yet.", 503);
 
         if (!user.IsAuthenticated || user.UserId is not > 0)
-            throw new AppException("not_authenticated", "Oturum açmanız gerekiyor.", 401);
+            throw new AppException("not_authenticated", "You need to log in.", 401);
     }
 
     public Task<bool> CanAsync(string capability, ContextRef context, CancellationToken ct)
@@ -27,7 +27,7 @@ public sealed class CrsAuthorization(ICurrentUser user, IAccessPolicy policy)
     public async Task RequireAsync(string capability, ContextRef context, CancellationToken ct)
     {
         if (!await CanAsync(capability, context, ct))
-            throw new AppException("forbidden", "Bu işlem için yetkiniz yok.", 403);
+            throw new AppException("forbidden", "You do not have permission to do this.", 403);
     }
 
     public async Task RequireRoleAssignmentAsync(string role, int courseId, CancellationToken ct)

@@ -42,7 +42,7 @@ public sealed class GrdItemProvisioner(GrdDbContext db, ICourseDirectory courses
             if (await FindAsync(assignmentId, ct) is { } created)
                 return (RequireSameCourse(created, courseId), false);
             if (await courses.FindAsync(courseId, ct) is null)
-                throw AppException.NotFound("Ders bulunamadı.");
+                throw AppException.NotFound("Course not found.");
 
             var item = NewItem(assignmentId, courseId, title);
             db.Items.Add(item);
@@ -82,7 +82,7 @@ public sealed class GrdItemProvisioner(GrdDbContext db, ICourseDirectory courses
             return RequireSameCourse(existing, courseId);
         // Kilit altında: ders silme commit edildiyse kalem açılmaz, çağıranın ödev kaydı da geri alınır.
         if (await courses.FindAsync(courseId, ct) is null)
-            throw AppException.NotFound("Ders bulunamadı.");
+            throw AppException.NotFound("Course not found.");
 
         var item = NewItem(assignmentId, courseId, title);
         shared.Items.Add(item);
@@ -101,7 +101,7 @@ public sealed class GrdItemProvisioner(GrdDbContext db, ICourseDirectory courses
         if (!string.Equals(grd.Host, caller.Host, StringComparison.OrdinalIgnoreCase) || grd.Port != caller.Port
             || grd.Database != caller.Database || grd.Username != caller.Username)
             throw new AppException("grade_item_transaction_unavailable",
-                "Not kalemi ödevle aynı transaction'da açılamıyor: ASG ve GRD aynı veritabanını kullanmıyor.", 503);
+                "The grade item cannot be created in the same transaction as the assignment: ASG and GRD do not use the same database.", 503);
     }
 
     private static GradeItem NewItem(int assignmentId, int courseId, string title) => new()
@@ -122,17 +122,17 @@ public sealed class GrdItemProvisioner(GrdDbContext db, ICourseDirectory courses
     {
         Validate(assignmentId, courseId, title);
         if (await courses.FindAsync(courseId, ct) is null)
-            throw AppException.NotFound("Ders bulunamadı.");
+            throw AppException.NotFound("Course not found.");
     }
 
     private static void Validate(int assignmentId, int courseId, string title)
     {
         if (assignmentId <= 0)
-            throw AppException.Validation("invalid_assignment", "Geçersiz ödev.");
+            throw AppException.Validation("invalid_assignment", "Invalid assignment.");
         if (courseId <= 0)
-            throw AppException.Validation("invalid_course", "Geçersiz ders.");
+            throw AppException.Validation("invalid_course", "Invalid course.");
         if (string.IsNullOrWhiteSpace(title))
-            throw AppException.Validation("validation_failed", "Ödev adı boş olamaz.");
+            throw AppException.Validation("validation_failed", "Assignment name cannot be empty.");
     }
 
     private Task<GradeItem?> FindAsync(int assignmentId, CancellationToken ct) =>
@@ -141,5 +141,5 @@ public sealed class GrdItemProvisioner(GrdDbContext db, ICourseDirectory courses
     private static int RequireSameCourse(GradeItem item, int courseId) =>
         item.CourseId == courseId
             ? item.Id
-            : throw AppException.Conflict("grade_item_course_mismatch", "Ödevin not kalemi başka bir derse bağlı.");
+            : throw AppException.Conflict("grade_item_course_mismatch", "The grade item of the assignment belongs to another course.");
 }

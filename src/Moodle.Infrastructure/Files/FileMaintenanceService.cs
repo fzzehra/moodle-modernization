@@ -163,7 +163,7 @@ public sealed class FileMaintenanceService(
                 catch (Exception ex) when (ex is not OperationCanceledException)
                 {
                     logger.LogError(ex, "İçerik {ContentHash} veritabanından silindi ama diskten silinemedi.", hash);
-                    errors.Add($"{hash}: veritabanından silindi ama diskten silinemedi ({ex.Message}).");
+                    errors.Add($"{hash}: deleted from the database but could not be deleted from disk ({ex.Message}).");
                 }
             }
             finally

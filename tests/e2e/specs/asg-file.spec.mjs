@@ -5,9 +5,9 @@ async function login(page,user='ogrenci1',password=user) {
     .then(ws=>ws.waitForEvent('framesent',{predicate:e=>Buffer.from(e.payload).includes(Buffer.from('OnRenderCompleted'))}));
   await page.goto('/login');
   await ready;
-  await page.getByLabel('Kullanıcı adı',{exact:true}).fill(user);
-  await page.getByLabel('Parola',{exact:true}).fill(password); // shared synthetic or isolated random fixture
-  await page.getByRole('button',{name:'Giriş yap',exact:true}).click();
+  await page.getByLabel('Username',{exact:true}).fill(user);
+  await page.getByLabel('Password',{exact:true}).fill(password); // shared synthetic or isolated random fixture
+  await page.getByRole('button',{name:'Log in',exact:true}).click();
   await expect(page).toHaveURL(/\/$/);
   const response=await page.request.get('/api/v1/antiforgery');
   expect(response.ok()).toBeTruthy();
@@ -62,7 +62,7 @@ async function realCourse(page,browser) {
 test('Gerçek AUTH girişi ve gerçek ders bağlamında ASG listesi',async({page})=>{
   await login(page);const id=await course(page);
   await page.goto('/courses/'+id+'/assignments');
-  await expect(page.getByRole('heading',{name:'Ders ödevleri'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Course assignments'})).toBeVisible();
   await expect(page.getByRole('alert')).toHaveCount(0);
 });
 test('Gerçek bölüm aidiyeti ve yetkisiz oluşturma reddedilir',async({page,browser})=>{
@@ -112,16 +112,16 @@ for(const type of ['text','file']) test('Tam senaryo '+(type==='text'?'A':'B')+'
     await expect(learner.getByRole("link",{name:assignment.title,exact:true})).toBeVisible();
     expect(assignment.sectionId).toBe(data.section.id);
     await learner.goto('/assignments/'+assignment.id+'/submit');
-    if(type==='text') await learner.getByLabel('Teslim metni').fill('E2E synthetic text');
+    if(type==='text') await learner.getByLabel('Submission text').fill('E2E synthetic text');
     else {
       await learner.locator('[data-file-input]').setInputFiles({name:'work.txt',mimeType:'text/plain',buffer:Buffer.from('E2E synthetic file')});
-      await learner.getByRole('button',{name:'Dosyaları yükle ve tara'}).click();
+      await learner.getByRole('button',{name:'Upload and scan files'}).click();
       await expect(learner.locator('[data-draft-files]')).toContainText('work.txt');
     }
-    await learner.getByRole('button',{name:'Kaydet',exact:true}).click();
-    await expect(learner.getByText('Teslim kaydedildi.')).toBeVisible();
-    await learner.getByRole('checkbox').check();await learner.getByRole('button',{name:'Teslimi gönder',exact:true}).click();
-    await expect(learner.getByText('Teslim gönderildi.')).toBeVisible();
+    await learner.getByRole('button',{name:'Save',exact:true}).click();
+    await expect(learner.getByText('Submission saved.')).toBeVisible();
+    await learner.getByRole('checkbox').check();await learner.getByRole('button',{name:'Submit assignment',exact:true}).click();
+    await expect(learner.getByText('Submission sent.')).toBeVisible();
     const mine=await (await learner.request.get('/api/v1/assignments/'+assignment.id+'/my-submission')).json();
     await page.goto('/assignments/'+assignment.id+'/submissions/'+mine.submission.id);
     await expect(page.getByRole('alert')).toHaveCount(0);
@@ -166,7 +166,7 @@ test('Ortak FILE yöneticisi: öğretmen yükler, kaydeder, öğrenci indirir, �
     expect(await download.failure()).toBeNull();
     expect((await student.request.delete('/api/v1/files/'+fileId,{headers:studentHeaders})).status()).toBe(404);
     await row.getByTestId('delete').click();
-    await page.getByRole('button',{name:'Evet, sil',exact:true}).click();
+    await page.getByRole('button',{name:'Yes, delete',exact:true}).click();
     await expect(row).toHaveCount(0);
     expect((await student.request.get('/api/v1/files/'+fileId+'/content')).status()).toBe(404);
   } finally {await context.close();}
@@ -187,7 +187,7 @@ test('FILE çöp kutusu: öğretmen sildiği dosyayı geri alır, öğrenci geri
   await expect(row).toBeVisible();
   const fileId=Number(await row.getAttribute('data-file-id'));
   await row.getByTestId('delete').click();
-  await page.getByRole('button',{name:'Evet, sil',exact:true}).click();
+  await page.getByRole('button',{name:'Yes, delete',exact:true}).click();
   await expect(row).toHaveCount(0);
 
   const context=await browser.newContext({baseURL:process.env.E2E_BASE_URL||'http://localhost:8080'});
@@ -202,14 +202,14 @@ test('FILE çöp kutusu: öğretmen sildiği dosyayı geri alır, öğrenci geri
   const trashed=trash.locator('tr[data-file-id="'+fileId+'"]');
   await expect(trashed).toContainText(name,{timeout:15000});
   await trashed.getByTestId('restore').click();
-  await expect(page.getByText('"'+name+'" geri alındı.',{exact:true})).toBeVisible();
+  await expect(page.getByText('"'+name+'" restored.',{exact:true})).toBeVisible();
   await expect(trashed).toHaveCount(0);
 
   await page.goto('/courses/'+courseId+'/files');
   const restored=page.getByTestId('file-manager').locator('tr[data-file-id="'+fileId+'"]');
   await expect(restored).toContainText(name,{timeout:15000});
   await restored.getByTestId('delete').click(); // temizlik: dosya yeniden çöpe
-  await page.getByRole('button',{name:'Evet, sil',exact:true}).click();
+  await page.getByRole('button',{name:'Yes, delete',exact:true}).click();
   await expect(restored).toHaveCount(0);
 });
 
@@ -228,10 +228,10 @@ test('İzole gerçek SiteAdmin dosya ayarlarını kaydeder ve temizliği çalı�
   const admin=JSON.parse(await readFile(process.env.E2E_ADMIN_FIXTURE,'utf8'));
   await login(page,admin.username,admin.password);
   await page.goto('/admin/files');
-  await expect(page.getByRole('heading',{name:'Dosya ayarları',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'File settings',exact:true})).toBeVisible();
   await expect(page.getByTestId('save-settings')).toBeEnabled();
   await page.getByTestId('save-settings').click();
-  await expect(page.getByText('Dosya ayarları kaydedildi.',{exact:true})).toBeVisible();
+  await expect(page.getByText('File settings saved.',{exact:true})).toBeVisible();
   await page.getByTestId('run-maintenance').click();
   await expect(page.getByTestId('maintenance-no-errors')).toBeVisible();
   await expect(page.getByRole('alert')).toHaveCount(0);

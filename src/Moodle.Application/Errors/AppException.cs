@@ -9,7 +9,7 @@ public class AppException(string code, string message, int statusCode = 400) : E
     public string Code { get; } = code;
     public int StatusCode { get; } = statusCode;
 
-    public static AppException NotFound(string message = "Kaynak bulunamadı.") => new("not_found", message, 404);
+    public static AppException NotFound(string message = "Resource not found.") => new("not_found", message, 404);
     public static AppException Validation(string code, string message) => new(code, message, 422);
     public static AppException Conflict(string code, string message) => new(code, message, 409);
 }

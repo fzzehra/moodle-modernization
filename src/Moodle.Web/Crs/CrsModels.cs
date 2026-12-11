@@ -19,13 +19,13 @@ public sealed record EnrolmentUpdateRequest(
 
 public sealed class CourseEditModel : IValidatableObject
 {
-    [Range(1, int.MaxValue, ErrorMessage = "Bir kategori seçin.")]
+    [Range(1, int.MaxValue, ErrorMessage = "Select a category.")]
     public int CategoryId { get; set; }
-    [Required(ErrorMessage = "Ders adı zorunludur."), StringLength(255, ErrorMessage = "Ders adı en fazla 255 karakter olabilir.")]
+    [Required(ErrorMessage = "Course name is required."), StringLength(255, ErrorMessage = "Course name can be at most 255 characters.")]
     public string FullName { get; set; } = "";
-    [Required(ErrorMessage = "Kısa ad zorunludur."), StringLength(100, ErrorMessage = "Kısa ad en fazla 100 karakter olabilir.")]
+    [Required(ErrorMessage = "Short name is required."), StringLength(100, ErrorMessage = "Short name can be at most 100 characters.")]
     public string ShortName { get; set; } = "";
-    [StringLength(100, ErrorMessage = "Kimlik numarası en fazla 100 karakter olabilir.")]
+    [StringLength(100, ErrorMessage = "ID number can be at most 100 characters.")]
     public string? IdNumber { get; set; }
     public bool Visible { get; set; } = true;
     public DateTime? StartDateUtc { get; set; }
@@ -45,17 +45,17 @@ public sealed class CourseEditModel : IValidatableObject
     public IEnumerable<ValidationResult> Validate(ValidationContext context)
     {
         if (new[] { FullName, ShortName, IdNumber }.Any(x => x?.Any(char.IsControl) == true))
-            yield return new("Ders alanlarında kontrol karakteri kullanılamaz.");
+            yield return new("Course fields cannot contain control characters.");
         if (StartDateUtc.HasValue && EndDateUtc < StartDateUtc)
-            yield return new("Bitiş tarihi başlangıç tarihinden önce olamaz.", [nameof(EndDateUtc)]);
+            yield return new("End date cannot be before the start date.", [nameof(EndDateUtc)]);
     }
 }
 
 public sealed class EnrolmentEditModel : IValidatableObject
 {
-    [Range(1, int.MaxValue, ErrorMessage = "Geçerli bir kullanıcı kimliği girin.")]
+    [Range(1, int.MaxValue, ErrorMessage = "Enter a valid user ID.")]
     public int UserId { get; set; }
-    [Required(ErrorMessage = "Rol zorunludur."), StringLength(50, ErrorMessage = "Rol en fazla 50 karakter olabilir.")]
+    [Required(ErrorMessage = "Role is required."), StringLength(50, ErrorMessage = "Role can be at most 50 characters.")]
     public string Role { get; set; } = "Student";
     public bool Suspended { get; set; }
     public DateTime? StartsAtUtc { get; set; }
@@ -73,18 +73,18 @@ public sealed class EnrolmentEditModel : IValidatableObject
     public IEnumerable<ValidationResult> Validate(ValidationContext context)
     {
         if (Role?.Any(char.IsControl) == true)
-            yield return new("Rol adında kontrol karakteri kullanılamaz.", [nameof(Role)]);
+            yield return new("Role name cannot contain control characters.", [nameof(Role)]);
         if (StartsAtUtc.HasValue && EndsAtUtc.HasValue && EndsAtUtc <= StartsAtUtc)
-            yield return new("Kayıt bitişi başlangıçtan sonra olmalıdır.", [nameof(EndsAtUtc)]);
+            yield return new("Enrolment end date must be after the start date.", [nameof(EndsAtUtc)]);
     }
 }
 
 public static class CrsDisplay
 {
-    public static string Date(DateTimeOffset? value) => value?.ToUniversalTime().ToString("dd.MM.yyyy HH:mm 'UTC'") ?? "Belirtilmedi";
+    public static string Date(DateTimeOffset? value) => value?.ToUniversalTime().ToString("M/d/yyyy h:mm tt 'UTC'", System.Globalization.CultureInfo.GetCultureInfo("en-US")) ?? "Not set";
     internal static DateTimeOffset? Utc(DateTime? value) => value.HasValue
         ? new DateTimeOffset(DateTime.SpecifyKind(value.Value, DateTimeKind.Utc)) : null;
-    public static string Status(CrsEnrolment enrolment) => enrolment.Suspended ? "Askıda"
-        : enrolment.StartsAt > DateTimeOffset.UtcNow ? "Henüz başlamadı"
-        : enrolment.EndsAt <= DateTimeOffset.UtcNow ? "Süresi doldu" : "Aktif";
+    public static string Status(CrsEnrolment enrolment) => enrolment.Suspended ? "Suspended"
+        : enrolment.StartsAt > DateTimeOffset.UtcNow ? "Not started yet"
+        : enrolment.EndsAt <= DateTimeOffset.UtcNow ? "Expired" : "Active";
 }

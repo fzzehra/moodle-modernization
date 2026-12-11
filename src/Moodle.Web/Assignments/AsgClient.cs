@@ -12,7 +12,7 @@ public sealed class AsgClient(HttpClient client, IHttpContextAccessor context, M
         if (incoming is null || target is null || !target.IsAbsoluteUri
             || target.Scheme != incoming.Scheme
             || !string.Equals(target.Authority, incoming.Host.Value, StringComparison.OrdinalIgnoreCase))
-            throw new AsgClientException("API adresi bu uygulamanın adresiyle eşleşmiyor; istek gönderilmedi.", 503);
+            throw new AsgClientException("The API address does not match this application's address; the request was not sent.", 503);
         using var request = new HttpRequestMessage(method, path);
         if (body is not null) request.Content = JsonContent.Create(body);
         var cookie = context.HttpContext?.Request.Headers.Cookie.ToString();
@@ -23,9 +23,9 @@ public sealed class AsgClient(HttpClient client, IHttpContextAccessor context, M
         if (!response.IsSuccessStatusCode)
         {
             var error = await response.Content.ReadFromJsonAsync<ErrorBody>();
-            throw new AsgClientException(error?.Error.Message ?? "İşlem tamamlanamadı.", (int)response.StatusCode);
+            throw new AsgClientException(error?.Error.Message ?? "The action could not be completed.", (int)response.StatusCode);
         }
-        return await response.Content.ReadFromJsonAsync<T>() ?? throw new AsgClientException("Yanıt alınamadı.", 500);
+        return await response.Content.ReadFromJsonAsync<T>() ?? throw new AsgClientException("No response received.", 500);
     }
     private sealed record ErrorBody(ErrorValue Error);
     private sealed record ErrorValue(string Code, string Message);
@@ -47,7 +47,7 @@ public static class Labels
 {
     public static string Status(string status) => status switch
     {
-        "submitted" => "Gönderildi", "draft" => "Taslak", _ => "Teslim edilmedi"
+        "submitted" => "Submitted", "draft" => "Draft", _ => "Not submitted"
     };
 }
 

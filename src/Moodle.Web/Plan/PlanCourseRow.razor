@@ -26,9 +26,9 @@
 
     private string BadgeLabel => Course.Status switch
     {
-        PlanStatus.Recommended => "Önerilir",
-        PlanStatus.SoftWarning => "Önerilir, dikkat",
-        PlanStatus.Full => "Kontenjan dolu",
-        _ => "Engellendi",
+        PlanStatus.Recommended => "Recommended",
+        PlanStatus.SoftWarning => "Recommended with caution",
+        PlanStatus.Full => "Course full",
+        _ => "Blocked",
     };
 }

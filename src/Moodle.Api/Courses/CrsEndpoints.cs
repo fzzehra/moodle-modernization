@@ -63,7 +63,7 @@ public static class CrsEndpoints
             await auth.RequireAsync("category.manage", CategoryContext(categoryId), ct);
             var category = await service.FindCategoryAsync(categoryId, ct) ?? throw AppException.NotFound();
             if (request.Name is null && !request.ParentIdSpecified)
-                throw AppException.Validation("validation_failed", "En az bir kategori alanı gönderilmelidir.");
+                throw AppException.Validation("validation_failed", "At least one category field must be sent.");
             if (request.ParentIdSpecified && request.ParentId != category.ParentId)
                 await auth.RequireAsync("category.manage", ParentContext(request.ParentId), ct);
             category.Name = request.Name ?? category.Name;
@@ -114,7 +114,7 @@ public static class CrsEndpoints
             var course = await RequireCourseAsync(service, courseId, ct);
             if (request.CategoryId is null && request.FullName is null && request.ShortName is null
                 && request.Visible is null && !request.IdNumberSpecified && !request.StartDateSpecified && !request.EndDateSpecified)
-                throw AppException.Validation("validation_failed", "En az bir ders alanı gönderilmelidir.");
+                throw AppException.Validation("validation_failed", "At least one course field must be sent.");
             if (request.CategoryId.HasValue && request.CategoryId != course.CategoryId)
                 await auth.RequireAsync("course.create", CategoryContext(request.CategoryId.Value), ct);
             course.CategoryId = request.CategoryId ?? course.CategoryId;
@@ -153,7 +153,7 @@ public static class CrsEndpoints
                 || await auth.CanAsync("course.delete", ContextRef.Site, ct)
                 || job.CategoryId is int categoryId && await auth.CanAsync("course.delete", CategoryContext(categoryId), ct)))
                 // Ders silindiyse ders bağlamı yoktur: yalnızca talep sahibi veya sistem/kategori yetkilisi görebilir.
-                throw new AppException("forbidden", "Bu işlem için yetkiniz yok.", 403);
+                throw new AppException("forbidden", "You do not have permission to do this.", 403);
             return TypedResults.Ok(job);
         });
 
@@ -191,7 +191,7 @@ public static class CrsEndpoints
             await auth.RequireAsync("enrolment.update", ContextRef.ForCourse(courseId), ct);
             var enrolment = await RequireEnrolmentAsync(service, courseId, enrolmentId, ct);
             if (request.Suspended is null && request.Role is null && !request.StartsAtSpecified && !request.EndsAtSpecified)
-                throw AppException.Validation("validation_failed", "Kayıt durumu, rol veya kayıt tarihleri gönderilmelidir.");
+                throw AppException.Validation("validation_failed", "Enrolment status, role or enrolment dates must be sent.");
             if (request.Role is not null)
             {
                 CourseValidation.ValidateRole(request.Role);

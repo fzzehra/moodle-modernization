@@ -5,8 +5,8 @@
 @* GRD rapor sayfalarının ortak başlığı. h1 sayfa adıdır; ders adı alt başlıkta ve gezinme yolunda gösterilir.
    Ders adı CRS'nin mevcut HTTP ucundan (GET courses/{id}) en fazla bir kez, notlardan bağımsız alınır.
    Alınamazsa (yetki, ağ, AUTH) sessizce "Ders #id" gösterilir; not verisi ve hataları GRD ucundan gelir. *@
-<nav class="crs-breadcrumb" aria-label="Not gezinme">
-    <a href="grades">Notlar</a>
+<nav class="crs-breadcrumb" aria-label="Grade navigation">
+    <a href="grades">Grades</a>
     @if (_course is not null)
     {
         <span>/</span><a href="@($"courses/{CourseId}")" data-testid="course-link">@_course.ShortName</a>
@@ -25,7 +25,7 @@
     private CrsCourse? _course;
     private bool _disposed;
 
-    private string Label => _course is null ? $"Ders #{CourseId}" : $"{_course.FullName} ({_course.ShortName})";
+    private string Label => _course is null ? $"Course #{CourseId}" : $"{_course.FullName} ({_course.ShortName})";
 
     protected override void OnParametersSet()
     {

@@ -25,17 +25,17 @@ public static class FileTrashRules
     {
         if (requestedName is null || requestedName == originalName) return originalName;
         if (originalName == ".")
-            throw new AppException("invalid_name", "Klasör kaydı yeni adla geri yüklenemez.", 400);
+            throw new AppException("invalid_name", "A folder entry cannot be restored with a new name.", 400);
         UploadValidation.Name(requestedName, "/");
         if (!string.Equals(Path.GetExtension(requestedName), Path.GetExtension(originalName), StringComparison.OrdinalIgnoreCase))
-            throw new AppException("invalid_name", "Geri yüklenen dosyanın uzantısı değiştirilemez.", 400);
+            throw new AppException("invalid_name", "The extension of a restored file cannot be changed.", 400);
         return requestedName;
     }
 
     /// <summary>WBS-2 §3.6.4: kayıt hâlâ çöpte ama bekleme süresi dolmuş (temizlik henüz silmemiş).</summary>
     public static AppException Expired() =>
-        new("restore_expired", "Geri alma süresi dolmuş.", 410);
+        new("restore_expired", "The restore period has expired.", 410);
 
     public static AppException NameConflict(string name) =>
-        AppException.Conflict("file_name_conflict", $"\"{name}\" adında etkin bir dosya var; geri yüklemek için yeni bir ad verin.");
+        AppException.Conflict("file_name_conflict", $"An active file named \"{name}\" exists; give a new name to restore.");
 }

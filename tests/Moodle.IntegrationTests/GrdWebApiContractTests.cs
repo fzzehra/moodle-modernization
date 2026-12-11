@@ -51,7 +51,7 @@ public sealed class GrdWebApiContractTests(GrdApiFixture fixture) : IClassFixtur
             client.SaveGradeAsync(GrdApiFixture.NextAssignmentId(), 3, 0, new GradeWriteRequest(score, null, version)));
         Assert.Equal(status, error.Status);
         Assert.Equal(code, error.Code);
-        if (status == HttpStatusCode.UnprocessableEntity) Assert.Contains("0 ile 100", error.Message);
+        if (status == HttpStatusCode.UnprocessableEntity) Assert.Contains("between 0 and 100", error.Message);
     }
 
     [Fact]

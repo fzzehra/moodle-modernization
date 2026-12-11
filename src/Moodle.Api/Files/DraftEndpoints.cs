@@ -16,14 +16,14 @@ public static class DraftEndpoints
         });
         group.MapPost("/{draftId:long}/files",async(long draftId,HttpRequest request,ICurrentUser user,IFileService files,UploadLimits limits,CancellationToken ct)=>{
             var id=User(user);
-            if(!request.HasFormContentType) throw new AppException("unsupported_media_type","multipart/form-data gerekli.",415);
+            if(!request.HasFormContentType) throw new AppException("unsupported_media_type","multipart/form-data is required.",415);
             var feature=request.HttpContext.Features.Get<IHttpMaxRequestBodySizeFeature>();
             if(feature is {IsReadOnly:false}) feature.MaxRequestBodySize=limits.MaxFileBytes+1024*1024;
             IFormCollection form;
             try { form=await request.ReadFormAsync(new FormOptions{MultipartBodyLengthLimit=limits.MaxFileBytes+1024*1024},ct); }
-            catch(InvalidDataException) { throw new AppException("file_too_large","Yükleme sınırı aşıldı.",413); }
+            catch(InvalidDataException) { throw new AppException("file_too_large","Upload limit exceeded.",413); }
             if(form.Files.Count!=1 || form.Files.GetFile("file") is not {} file)
-                throw new AppException("empty_file","Tek bir dosya seçin.",400);
+                throw new AppException("empty_file","Select a single file.",400);
             await using var stream=file.OpenReadStream();
             var meta=await files.AddToDraftAsync(id,draftId,file.FileName,stream,form["path"].FirstOrDefault()??"/",
                 bool.TryParse(form["overwrite"],out var replace)&&replace,ct);
@@ -36,5 +36,5 @@ public static class DraftEndpoints
         });
     }
     private static int User(ICurrentUser user)=>user.IsAuthenticated && user.UserId is >0 ? user.UserId.Value
-        :throw new AppException("not_authenticated","Oturum açmanız gerekiyor.",401);
+        :throw new AppException("not_authenticated","You need to log in.",401);
 }

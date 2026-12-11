@@ -25,5 +25,5 @@ for(const fail of [false,true]) test('ASG upload blocks save until scan finishes
   finish();await pending;
   assert.equal(save.disabled,false);assert.equal(alreadyDisabled.disabled,true);assert.equal(button.disabled,false);assert.equal(field.value,12);assert.equal(uploads,1);
   assert.equal(list.items.length,fail?0:1);
-  assert.match(status.textContent,fail?/Tarama tamamlanamadı/:/Tarama tamamlandı/);
+  assert.match(status.textContent,fail?/Tarama tamamlanamadı/:/Scan complete/);
 });

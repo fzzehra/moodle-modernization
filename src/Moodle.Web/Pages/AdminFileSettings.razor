@@ -5,54 +5,54 @@
 
 @* Yönetici dosya ayarları ve temizlik (WBS-2 §3.6.4; FILE-FR-12; FILE-BR-04, 05, 08, 10). Yalnızca site yöneticisi;
    sınırlar sunucuda denetlenir, 422 mesajı forma döner. *@
-<PageTitle>Dosya ayarları · Moodle</PageTitle>
-<div class="crs-heading"><div><h1>Dosya ayarları</h1><p>Yalnızca site yöneticisi değiştirebilir.</p></div></div>
-<FileNotice Loading="Loading" LoadingText="Dosya ayarları yükleniyor…" Busy="Busy" Error="Error" Success="@Success" OnRetry="RefreshAsync" />
-<noscript><p>Dosya ayarları için JavaScript'i etkinleştirin.</p></noscript>
+<PageTitle>File settings · Moodle</PageTitle>
+<div class="crs-heading"><div><h1>File settings</h1><p>Only a site administrator can change these.</p></div></div>
+<FileNotice Loading="Loading" LoadingText="Loading file settings…" Busy="Busy" Error="Error" Success="@Success" OnRetry="RefreshAsync" />
+<noscript><p>Enable JavaScript to manage file settings.</p></noscript>
 
 @if (HasData && _model is not null)
 {
     <EditForm Model="_model" OnValidSubmit="SaveAsync" FormName="file-settings" class="crs-panel crs-form-grid">
         <p>
-            <label for="max-file-bytes">Dosya başına en büyük boyut (bayt)</label>
+            <label for="max-file-bytes">Maximum size per file (bytes)</label>
             <InputNumber id="max-file-bytes" @bind-Value="_model.MaxFileBytes" />
-            <span class="crs-muted">Şu an: @FileDisplay.Size(_model.MaxFileBytes)</span>
+            <span class="crs-muted">Currently: @FileDisplay.Size(_model.MaxFileBytes)</span>
         </p>
         <p>
-            <label for="user-quota-bytes">Kullanıcı kotası (bayt, 0 = sınırsız)</label>
+            <label for="user-quota-bytes">User quota (bytes, 0 = unlimited)</label>
             <InputNumber id="user-quota-bytes" @bind-Value="_model.UserQuotaBytes" />
         </p>
         <p>
-            <label for="draft-ttl-hours">Taslak süresi (saat, son etkinlikten itibaren)</label>
+            <label for="draft-ttl-hours">Draft lifetime (hours, from last activity)</label>
             <InputNumber id="draft-ttl-hours" @bind-Value="_model.DraftTtlHours" />
         </p>
         <p>
-            <label for="trash-retention-hours">Çöp bekleme süresi (saat, çöpe atıldığı andan itibaren)</label>
+            <label for="trash-retention-hours">Trash retention (hours, from the time of deletion)</label>
             <InputNumber id="trash-retention-hours" @bind-Value="_model.TrashRetentionHours" />
         </p>
         <div class="crs-actions">
-            <button type="submit" class="crs-primary" data-testid="save-settings" disabled="@(!CanAct)">Kaydet</button>
+            <button type="submit" class="crs-primary" data-testid="save-settings" disabled="@(!CanAct)">Save</button>
         </div>
     </EditForm>
 
     <section class="crs-panel" aria-labelledby="maintenance-title">
-        <h2 id="maintenance-title">Temizlik</h2>
-        <p>Süresi dolan taslakları, bekleme süresi dolan çöp kayıtlarını ve kullanılmayan içerikleri hemen siler.</p>
-        <button type="button" data-testid="run-maintenance" disabled="@(!CanAct)" @onclick="RunAsync">Temizliği şimdi çalıştır</button>
+        <h2 id="maintenance-title">Cleanup</h2>
+        <p>Immediately deletes expired drafts, trash entries past their retention period and unused content.</p>
+        <button type="button" data-testid="run-maintenance" disabled="@(!CanAct)" @onclick="RunAsync">Run cleanup now</button>
         @if (_result is not null)
         {
             <dl class="crs-details" data-testid="maintenance-result">
-                <dt>Silinen taslak</dt><dd data-testid="expired-drafts">@_result.ExpiredDrafts</dd>
-                <dt>Kalıcı silinen kayıt</dt><dd data-testid="purged-entries">@_result.PurgedEntries</dd>
-                <dt>Silinen içerik</dt><dd data-testid="purged-blobs">@_result.PurgedBlobs</dd>
+                <dt>Drafts deleted</dt><dd data-testid="expired-drafts">@_result.ExpiredDrafts</dd>
+                <dt>Entries permanently deleted</dt><dd data-testid="purged-entries">@_result.PurgedEntries</dd>
+                <dt>Contents deleted</dt><dd data-testid="purged-blobs">@_result.PurgedBlobs</dd>
             </dl>
             @if (_result.Errors.Count == 0)
             {
-                <p data-testid="maintenance-no-errors">Hata yok.</p>
+                <p data-testid="maintenance-no-errors">No errors.</p>
             }
             else
             {
-                <p>Temizlik şu hatalarla tamamlandı:</p>
+                <p>Cleanup completed with these errors:</p>
                 <ul data-testid="maintenance-errors">@foreach (var e in _result.Errors) { <li>@e</li> }</ul>
             }
         }
@@ -68,13 +68,13 @@
     private Task SaveAsync() => ExecuteAsync(async () =>
     {
         _model = FileSettingsModel.From(await Api.SaveSettingsAsync(_model!.ToDto(), Token));
-        Success = "Dosya ayarları kaydedildi.";
+        Success = "File settings saved.";
     });
 
     private Task RunAsync() => ExecuteAsync(async () =>
     {
         _result = null;
         _result = await Api.RunMaintenanceAsync(Token);
-        Success = "Temizlik tamamlandı.";
+        Success = "Cleanup completed.";
     });
 }

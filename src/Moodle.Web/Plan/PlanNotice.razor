@@ -1,13 +1,13 @@
 @if (Loading)
 {
-    <p role="status" class="crs-notice">Plan yükleniyor…</p>
+    <p role="status" class="crs-notice">Loading plan…</p>
 }
 @if (Error is not null)
 {
     <section class="crs-notice crs-error" role="alert" data-error-code="@Error.Code">
         <h2>@Heading</h2>
         <p>@Error.Message</p>
-        <button type="button" disabled="@Busy" @onclick="OnRetry">Yeniden dene</button>
+        <button type="button" disabled="@Busy" @onclick="OnRetry">Try again</button>
     </section>
 }
 
@@ -19,8 +19,8 @@
 
     private string Heading => Error?.Code switch
     {
-        "auth_not_ready" => "Plan henüz kullanılamıyor",
-        "forbidden" => "Yetkiniz yok",
-        _ => "İşlem tamamlanamadı",
+        "auth_not_ready" => "The plan is not available yet",
+        "forbidden" => "No permission",
+        _ => "The action could not be completed",
     };
 }

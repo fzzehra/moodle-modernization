@@ -86,7 +86,7 @@ public sealed class AssignmentStore(MoodleDbContext db, IServiceProvider? servic
         var fileConnection=new NpgsqlConnectionStringBuilder(configured.Database.GetConnectionString());
         var asgConnection=new NpgsqlConnectionStringBuilder(writer.Database.GetConnectionString());
         if(fileConnection.Host!=asgConnection.Host || fileConnection.Port!=asgConnection.Port || fileConnection.Database!=asgConnection.Database || fileConnection.Username!=asgConnection.Username)
-            throw new AppException("file_transaction_unavailable","ASG ve FILE aynı veritabanında olmalı.",503);
+            throw new AppException("file_transaction_unavailable","ASG and FILE must use the same database.",503);
         await writer.SaveChangesAsync(ct);
         await using var filesDb=new FilesDbContext(new DbContextOptionsBuilder<FilesDbContext>().UseNpgsql(writer.Database.GetDbConnection()).Options);
         await filesDb.Database.UseTransactionAsync(writer.Database.CurrentTransaction!.GetDbTransaction(),ct);
@@ -100,7 +100,7 @@ public sealed class AssignmentStore(MoodleDbContext db, IServiceProvider? servic
             var limits=services.GetRequiredService<UploadLimits>();
             if(candidates.Count>limits.MaxFiles || candidates.Sum(f=>f.SizeBytes)>limits.MaxAreaBytes
                 || candidates.Any(f=>f.SizeBytes>limits.MaxFileBytes || !limits.Extensions.Contains(Path.GetExtension(f.Name),StringComparer.OrdinalIgnoreCase)))
-                throw AppException.Validation("area_limit_exceeded","Ödev dosya sınırı aşıldı.");
+                throw AppException.Validation("area_limit_exceeded","Assignment file limit exceeded.");
             // Existing draft records created before scanner integration are not trusted.
             foreach(var candidate in candidates) {
                 await using var stream=await services.GetRequiredService<IFileStore>().OpenReadAsync(candidate.ContentHash,ct)
@@ -111,7 +111,7 @@ public sealed class AssignmentStore(MoodleDbContext db, IServiceProvider? servic
                 await using var scanStream=await services.GetRequiredService<IFileStore>().OpenReadAsync(candidate.ContentHash,ct)
                     ??throw AppException.NotFound();
                 if(await services.GetRequiredService<IVirusScanner>().ScanAsync(scanStream,ct)!=VirusScanResult.Clean)
-                    throw AppException.Validation("virus_detected","Dosya kabul edilmedi.");
+                    throw AppException.Validation("virus_detected","File not accepted.");
             }
             var committed=await files.CommitAsync(userId,draftId,new(submission.AssignmentId,"mod_assign","submission",submission.Id),ct:ct);
             return committed.Count;
@@ -162,7 +162,7 @@ public sealed class AssignmentStore(MoodleDbContext db, IServiceProvider? servic
             else await transaction.RollbackToSavepointAsync(savepoint, CancellationToken.None);
             if (ex is DbUpdateConcurrencyException
                 || ex is DbUpdateException { InnerException: PostgresException { SqlState: "23505" } })
-                throw AppException.Conflict("version_conflict", "Teslim değişti. Güncel sürümü yükleyin.");
+                throw AppException.Conflict("version_conflict", "The submission changed. Load the latest version.");
             throw;
         }
         finally { writer = null; }

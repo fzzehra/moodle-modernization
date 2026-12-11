@@ -21,16 +21,16 @@ public sealed class DraftUploadService(FilesDbContext db, IFileStore store, IVir
         var settings = await db.Settings.AsNoTracking().SingleAsync(ct);
         var max = Math.Min(settings.MaxFileBytes, limits.MaxFileBytes);
         if(max <= 0 || limits.MaxAreaBytes <= 0 || limits.MaxFiles <= 0)
-            throw new AppException("upload_unavailable","Yükleme yapılandırması geçersiz.",503);
+            throw new AppException("upload_unavailable","Invalid upload configuration.",503);
         // OS temporary file is a bounded quarantine buffer, not another physical content store.
         await using var temp = new FileStream(Path.Combine(Path.GetTempPath(),Path.GetRandomFileName()),
             FileMode.CreateNew,FileAccess.ReadWrite,FileShare.None,81920,FileOptions.Asynchronous|FileOptions.DeleteOnClose);
         var buffer=new byte[81920]; long size=0; int read;
         while((read=await content.ReadAsync(buffer,ct))>0) {
-            size+=read; if(size>max) throw new AppException("file_too_large","Dosya boyutu sınırı aşıldı.",413);
+            size+=read; if(size>max) throw new AppException("file_too_large","File size limit exceeded.",413);
             await temp.WriteAsync(buffer.AsMemory(0,read),ct);
         }
-        if(size==0) throw new AppException("empty_file","Boş dosya yüklenemez.",400);
+        if(size==0) throw new AppException("empty_file","An empty file cannot be uploaded.",400);
         temp.Position=0; var prefix=new byte[Math.Min(81920,size)]; await temp.ReadExactlyAsync(prefix,ct);
         var mime=UploadValidation.Type(name,prefix,limits);
         if(mime=="text/plain") {
@@ -43,7 +43,7 @@ public sealed class DraftUploadService(FilesDbContext db, IFileStore store, IVir
         }
         temp.Position=0;
         if(await scanner.ScanAsync(temp,ct)!=VirusScanResult.Clean)
-            throw AppException.Validation("virus_detected","Dosyada zararlı içerik tespit edildi.");
+            throw AppException.Validation("virus_detected","Malicious content was detected in the file.");
         temp.Position=0;
         var hashBytes=await SHA256.HashDataAsync(temp,ct);
         var hash=Convert.ToHexStringLower(hashBytes); temp.Position=0;
@@ -63,9 +63,9 @@ public sealed class DraftUploadService(FilesDbContext db, IFileStore store, IVir
             var entries=await isolated.Entries.Where(e=>e.Component=="user" && e.Area=="draft" && e.ItemId==draftId && e.DeletedAt==null).ToListAsync(ct);
             var old=overwrite ? entries.SingleOrDefault(e=>e.Path==path && e.Name==name) : null;
             if(entries.Sum(e=>e.SizeBytes)-(old?.SizeBytes??0)+size>quotaRemaining)
-                throw AppException.Validation("quota_exceeded","Kullanıcı kotası aşıldı.");
+                throw AppException.Validation("quota_exceeded","User quota exceeded.");
             if(entries.Count-(old is null?0:1)>=limits.MaxFiles || entries.Sum(e=>e.SizeBytes)-(old?.SizeBytes??0)+size>limits.MaxAreaBytes)
-                throw AppException.Validation("area_limit_exceeded","Dosya sayısı veya toplam alan sınırı aşıldı.");
+                throw AppException.Validation("area_limit_exceeded","File count or total size limit exceeded.");
             // Serialize content reuse across concurrent draft uploads before durable store mutation.
             var key=BinaryPrimitives.ReadInt64BigEndian(hashBytes);
             await isolated.Database.ExecuteSqlInterpolatedAsync($"SELECT pg_advisory_xact_lock({key})",ct);

@@ -61,7 +61,7 @@ public sealed record AdvSubmitResult(
 /// <summary>Gizli ön şart için gösterilen genel uyarı. Metin sunucudan gelir; gösterge var ama metin yoksa yedek metin kullanılır.</summary>
 public static class AdvHiddenPrerequisite
 {
-    public const string FallbackMessage = "Bu ders için görüntüleme yetkiniz olmayan bir ön koşul var, danışmanınıza başvurun.";
+    public const string FallbackMessage = "This course has a prerequisite you do not have permission to view; contact your advisor.";
 
     public static string Message(string? serverMessage) =>
         string.IsNullOrWhiteSpace(serverMessage) ? FallbackMessage : serverMessage;
@@ -78,12 +78,12 @@ public static class AdvRequestStatus
 
     public static string Label(AdvStudentRequest request) => request.Status switch
     {
-        Pending when request.RequiresAdvisorApproval => "Danışman onayı bekliyor",
-        Pending => "Kayıt tamamlanmayı bekliyor",
-        Approved => "Onaylandı",
-        Rejected => "Reddedildi",
-        AutoApproved => "Otomatik onaylandı",
-        CourseDeleted => "Ders silindi",
-        _ => "Bilinmeyen durum"
+        Pending when request.RequiresAdvisorApproval => "Waiting for advisor approval",
+        Pending => "Waiting for enrolment to complete",
+        Approved => "Approved",
+        Rejected => "Rejected",
+        AutoApproved => "Approved automatically",
+        CourseDeleted => "Course deleted",
+        _ => "Unknown status"
     };
 }

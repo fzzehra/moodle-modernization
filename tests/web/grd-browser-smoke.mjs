@@ -45,9 +45,9 @@ function command(method, params = {}) {
 const output = new URL("../../TestResults/grd-preview/", import.meta.url);
 await mkdir(output, { recursive: true });
 const pages = [
-    ["editor", "/assignments/1/learners/3/grade", "Ödev puanı"],
-    ["my-grades", "/courses/1/my-grades", "Notlarım"],
-    ["gradebook", "/courses/1/gradebook", "Not defteri"],
+    ["editor", "/assignments/1/learners/3/grade", "Assignment grade"],
+    ["my-grades", "/courses/1/my-grades", "My grades"],
+    ["gradebook", "/courses/1/gradebook", "Gradebook"],
 ];
 try {
     await command("Page.enable");
@@ -64,7 +64,7 @@ try {
                     path: location.pathname, title: document.querySelector('h1')?.textContent,
                     alert: document.querySelector('[role=alert]')?.textContent,
                     code: document.querySelector('[role=alert]')?.dataset.errorCode,
-                    loading: document.body.textContent.includes('yükleniyor'),
+                    loading: document.body.textContent.includes('Loading'),
                     forms: document.querySelectorAll('form').length,
                     tables: document.querySelectorAll('table').length,
                     nav: [...document.querySelectorAll('.app-nav a')].map(a => a.textContent),
@@ -94,7 +94,7 @@ try {
         const landingState = JSON.parse(landing.result.value);
         await writeFile(new URL(`grades-${size}.png`, output),
             Buffer.from((await command("Page.captureScreenshot", { format: "png" })).data, "base64"));
-        assert.deepEqual(landingState, { title: "Notlar", input: true, fits: true });
+        assert.deepEqual(landingState, { title: "Grades", input: true, fits: true });
         console.log(`PASS ${size} /grades: course picker visible`);
     }
     assert.ok(apiResponses.length >= 6);

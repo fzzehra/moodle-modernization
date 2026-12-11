@@ -47,12 +47,12 @@ public sealed class GradeEditModel
 
 public static class GrdDisplay
 {
-    private static readonly CultureInfo Turkish = CultureInfo.GetCultureInfo("tr-TR");
+    private static readonly CultureInfo English = CultureInfo.GetCultureInfo("en-US");
 
     /// <summary>Boş puan "—" olarak gösterilir; sıfır "0" olarak gösterilir.</summary>
-    public static string Score(decimal? value) => value?.ToString("0.#####", Turkish) ?? "—";
+    public static string Score(decimal? value) => value?.ToString("0.#####", English) ?? "—";
 
     public static string Range(decimal min, decimal max) => $"{Score(min)}–{Score(max)}";
 
-    public static string Date(DateTimeOffset value) => value.ToUniversalTime().ToString("dd.MM.yyyy HH:mm 'UTC'", Turkish);
+    public static string Date(DateTimeOffset value) => value.ToUniversalTime().ToString("M/d/yyyy h:mm tt 'UTC'", English);
 }

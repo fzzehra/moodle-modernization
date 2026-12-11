@@ -325,12 +325,12 @@ public class FileUploadV2Tests(V2Fixture fixture) : IClassFixture<V2Fixture>
             var r=await student.PostAsync(page,new FormUrlEncodedContent(new Dictionary<string,string>{["__RequestVerificationToken"]=token,["_handler"]="saveSubmission",["Form.Version"]=version.ToString(),["Form.FileDraftId"]=draftId.ToString(),["Form.Text"]=""}));
             Assert.Equal(HttpStatusCode.OK,r.StatusCode);return WebUtility.HtmlDecode(await r.Content.ReadAsStringAsync());
         }
-        html=await Save(0,draft,Token(html));Assert.Contains("Teslim kaydedildi",html);Assert.Contains("visible.txt",html);
+        html=await Save(0,draft,Token(html));Assert.Contains("Submission saved",html);Assert.Contains("visible.txt",html);
         var mine=(await student.GetFromJsonAsync<Moodle.Application.Assignments.MySubmission>($"/api/v1/assignments/{a.Id}/my-submission"))!;
         var next=await Draft(student);await Upload(student,next,"preserved.txt","pending file"u8.ToArray());
-        html=await Save(0,next,Token(html));Assert.Contains("yüklediğiniz dosya taslağı",html);Assert.Contains("preserved.txt",html);
+        html=await Save(0,next,Token(html));Assert.Contains("uploaded file draft",html);Assert.Contains("preserved.txt",html);
         Assert.Contains($"value=\"{next}\" data-draft-id",html);
-        var list=WebUtility.HtmlDecode(await teacher.GetStringAsync($"/assignments/{a.Id}/submissions"));Assert.Contains("Dosya sayısı",list);Assert.Contains($"/submissions/{mine.Submission!.Id}",list);
+        var list=WebUtility.HtmlDecode(await teacher.GetStringAsync($"/assignments/{a.Id}/submissions"));Assert.Contains(">Files</th>",list);Assert.Contains($"/submissions/{mine.Submission!.Id}",list);
         var detail=$"/assignments/{a.Id}/submissions/{mine.Submission.Id}";
         html=await teacher.GetStringAsync(detail);Assert.Contains("visible.txt",html);Assert.Contains($"/api/v1/files/{file.FileId}/content?download=true",html);
         Assert.Equal("SSR file",await teacher.GetStringAsync($"/api/v1/files/{file.FileId}/content"));

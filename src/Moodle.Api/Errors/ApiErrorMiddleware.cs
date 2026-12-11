@@ -40,7 +40,7 @@ public sealed class ApiErrorMiddleware(RequestDelegate next, ILogger<ApiErrorMid
             logger.LogError(ex, "İstek işlenirken beklenmeyen hata: {Path}",
                 context.Request.Path.ToUriComponent().ReplaceLineEndings(string.Empty));
             await WriteAsync(context, StatusCodes.Status500InternalServerError, "internal_error",
-                "Beklenmeyen bir hata oluştu.");
+                "An unexpected error occurred.");
             return;
         }
 
@@ -77,9 +77,9 @@ public sealed class ApiErrorMiddleware(RequestDelegate next, ILogger<ApiErrorMid
 
     private static string MessageFor(int status) => status switch
     {
-        401 => "Oturum açmanız gerekiyor.",
-        403 => "Bu işlem için yetkiniz yok.",
-        404 => "Kaynak bulunamadı.",
-        _ => "İstek işlenemedi.",
+        401 => "You need to log in.",
+        403 => "You do not have permission to do this.",
+        404 => "Resource not found.",
+        _ => "The request could not be processed.",
     };
 }

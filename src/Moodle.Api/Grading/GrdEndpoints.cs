@@ -72,7 +72,7 @@ public static class GrdEndpoints
     {
         if (request.Query.Count > 0 || request.ContentLength > 0 || request.Headers.TransferEncoding.Count > 0)
             throw new AppException("learner_selection_not_allowed",
-                "Kişisel not raporu yalnızca oturum sahibinin notlarını gösterir; istekte öğrenci seçilemez.", 400);
+                "The personal grade report shows only the logged-in user's grades; a student cannot be selected in the request.", 400);
     }
 
     /// <summary>

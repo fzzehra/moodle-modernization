@@ -67,7 +67,7 @@ public sealed class CrsCourseDeletionProcessor(
                 var categories = await db.Database.SqlQuery<int>($"""
                     SELECT "CategoryId" AS "Value" FROM crs_courses WHERE "Id" = {claimed.CourseId} FOR UPDATE
                     """).ToListAsync(ct);
-                if (categories.Count == 0) throw new KeyNotFoundException("Ders bulunamadı.");
+                if (categories.Count == 0) throw new KeyNotFoundException("Course not found.");
 
                 // Mevcut silme: aynı ders kilidi, NFR-03 kontrolü, cascade ve CRS olayları (trigger) korunur.
                 await service.DeleteCourseUnderGuardAsync(claimed.CourseId, ct);

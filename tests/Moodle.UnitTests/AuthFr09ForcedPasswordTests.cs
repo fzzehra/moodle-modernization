@@ -87,7 +87,7 @@ public sealed class AuthFr09ForcedPasswordTests
         using var context = Context(handler);
         context.Services.GetRequiredService<NavigationManager>().NavigateTo("change-password?required=true");
         var page = context.Render<ChangePassword>();
-        Assert.Contains("Devam etmek için parolanızı değiştirmeniz gerekiyor.", page.Find("[role=status]").TextContent);
+        Assert.Contains("You need to change your password to continue.", page.Find("[role=status]").TextContent);
 
         page.Find("#current-password").Change("eskiParola1");
         page.Find("#new-password").Change("yeniParola1");
@@ -115,7 +115,7 @@ public sealed class AuthFr09ForcedPasswordTests
         page.Find("#confirm-password").Change("baskaParola1");
         await page.Find("form").SubmitAsync(EventArgs.Empty);
 
-        Assert.Contains("Yeni parolalar eşleşmiyor.", page.Markup);
+        Assert.Contains("The new passwords do not match.", page.Markup);
         Assert.Empty(handler.Requests);
     }
 
@@ -132,7 +132,7 @@ public sealed class AuthFr09ForcedPasswordTests
         page.Find("#confirm-password").Change("yeniParola1");
         await page.Find("form").SubmitAsync(EventArgs.Empty);
 
-        page.WaitForAssertion(() => Assert.Contains("Mevcut parola hatalı.", page.Find("[role=alert]").TextContent));
+        page.WaitForAssertion(() => Assert.Contains("The current password is incorrect.", page.Find("[role=alert]").TextContent));
         var navigation = (BunitNavigationManager)context.Services.GetRequiredService<NavigationManager>();
         Assert.Empty(navigation.History);
     }

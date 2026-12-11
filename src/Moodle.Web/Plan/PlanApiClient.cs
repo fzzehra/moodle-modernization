@@ -32,7 +32,7 @@ public sealed class PlanApiClient(HttpClient http) : IDisposable
         HttpResponseMessage response;
         try { response = await http.SendAsync(request, ct); }
         catch (Exception ex) when (ex is HttpRequestException or JSException || ex is OperationCanceledException && !ct.IsCancellationRequested)
-        { throw new PlanApiException(0, "connection_failed", "Sunucuya ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin."); }
+        { throw new PlanApiException(0, "connection_failed", "Could not reach the server. Check your connection and try again."); }
 
         using (response)
         {
@@ -65,18 +65,18 @@ public sealed class PlanApiClient(HttpClient http) : IDisposable
     internal static string Friendly(HttpStatusCode status, string? code) => (status, code) switch
     {
         (HttpStatusCode.ServiceUnavailable, "auth_not_ready") =>
-            "Plan işlemleri şu anda kullanılamıyor. Kimlik ve yetkilendirme sistemi (AUTH) henüz hazır değil.",
+            "The plan is currently unavailable. The authentication and authorization system (AUTH) is not ready yet.",
         (HttpStatusCode.Unauthorized, _) =>
-            "Planı görmek için oturum açmanız gerekiyor. Oturum açıp yeniden deneyin.",
+            "You need to log in to view the plan. Log in and try again.",
         (HttpStatusCode.Forbidden, _) =>
-            "Bu öğrencinin planını görüntüleme yetkiniz yok.",
+            "You do not have permission to view this student's plan.",
         (HttpStatusCode.NotFound, _) =>
-            "İstenen öğrenci veya ders bulunamadı.",
-        _ => "İşlem tamamlanamadı. Lütfen daha sonra yeniden deneyin."
+            "The requested student or course was not found.",
+        _ => "The action could not be completed. Please try again later."
     };
 
     private static PlanApiException InvalidResponse() =>
-        new(0, "invalid_response", "Sunucudan beklenen yanıt alınamadı. Lütfen yeniden deneyin.");
+        new(0, "invalid_response", "The server did not return the expected response. Please try again.");
 
     public void Dispose() => http.Dispose();
 }

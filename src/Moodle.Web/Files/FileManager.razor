@@ -4,22 +4,22 @@
 @* Yeniden kullanılabilir dosya yöneticisi (WBS-2 §3.6.4): liste, indirme, CanWrite ise silme ve yükleme.
    Yükleme akışı: dosya seç → taslağa yükle (POST /file-drafts, /file-drafts/{id}/files) → Kaydet (commit). *@
 <section class="file-manager" data-testid="file-manager">
-    <FileNotice Loading="Loading" LoadingText="Dosyalar yükleniyor…" Busy="Busy" Error="Error" Success="@Success" OnRetry="RefreshAsync" />
+    <FileNotice Loading="Loading" LoadingText="Loading files…" Busy="Busy" Error="Error" Success="@Success" OnRetry="RefreshAsync" />
 
     @if (HasData && _files is not null)
     {
         @if (_files.Count == 0)
         {
-            <p class="crs-panel" data-testid="file-empty">Bu alanda henüz dosya yok.</p>
+            <p class="crs-panel" data-testid="file-empty">There are no files here yet.</p>
         }
         else
         {
             <div class="crs-table-wrap"><table class="file-table">
-                <caption>Dosyalar</caption>
+                <caption>Files</caption>
                 <thead>
                     <tr>
-                        <th scope="col">Ad</th><th scope="col">Boyut</th><th scope="col">Eklenme</th>
-                        @if (CanWrite) { <th scope="col">İşlem</th> }
+                        <th scope="col">Name</th><th scope="col">Size</th><th scope="col">Added</th>
+                        @if (CanWrite) { <th scope="col">Action</th> }
                     </tr>
                 </thead>
                 <tbody>
@@ -32,7 +32,7 @@
                             @if (CanWrite)
                             {
                                 <td><button type="button" class="crs-danger" data-testid="delete" disabled="@(!CanAct)"
-                                            @onclick="() => _pendingDelete = file">Sil</button></td>
+                                            @onclick="() => _pendingDelete = file">Delete</button></td>
                             }
                         </tr>
                     }
@@ -42,21 +42,21 @@
 
         @if (CanWrite && _pendingDelete is not null)
         {
-            <CrsConfirm Title="Dosya silinsin mi?" Description="@($"\"{_pendingDelete.Name}\" çöpe taşınacak.")"
-                        ConfirmLabel="Evet, sil" Busy="Busy" OnConfirm="DeleteAsync" OnCancel="() => _pendingDelete = null" />
+            <CrsConfirm Title="Delete file?" Description="@($"\"{_pendingDelete.Name}\" will be moved to the trash.")"
+                        ConfirmLabel="Yes, delete" Busy="Busy" OnConfirm="DeleteAsync" OnCancel="() => _pendingDelete = null" />
         }
 
         @if (CanWrite)
         {
             <section class="crs-panel file-upload" aria-labelledby="file-upload-title" data-testid="upload-panel">
-                <h2 id="file-upload-title">Dosya yükle</h2>
+                <h2 id="file-upload-title">Upload files</h2>
                 @if (_uploadUnavailable)
                 {
-                    <p role="status" class="crs-notice" data-testid="upload-unavailable">Yükleme şu an kullanılamıyor. Dosya listesi ve silme çalışmaya devam ediyor.</p>
+                    <p role="status" class="crs-notice" data-testid="upload-unavailable">Upload is currently unavailable. The file list and deletion still work.</p>
                 }
                 else
                 {
-                    <p><label for="file-input-@_id">Dosya seçin</label>
+                    <p><label for="file-input-@_id">Choose a file</label>
                         <InputFile id="@($"file-input-{_id}")" OnChange="OnSelected" multiple disabled="@(!CanAct)" /></p>
                     @if (_selected.Count > 0)
                     {
@@ -64,12 +64,12 @@
                     }
                     @if (_draft.Count > 0)
                     {
-                        <p>Taslakta bekleyen dosyalar (henüz kaydedilmedi):</p>
+                        <p>Files waiting in the draft (not saved yet):</p>
                         <ul data-testid="draft">@foreach (var d in _draft) { <li>@d.Name (@FileDisplay.Size(d.Size))</li> }</ul>
                     }
                     <div class="crs-actions">
-                        <button type="button" data-testid="upload" disabled="@(!CanAct || _selected.Count == 0)" @onclick="UploadAsync">Taslağa yükle</button>
-                        <button type="button" class="crs-primary" data-testid="commit" disabled="@(!CanAct || _draft.Count == 0)" @onclick="CommitAsync">Kaydet</button>
+                        <button type="button" data-testid="upload" disabled="@(!CanAct || _selected.Count == 0)" @onclick="UploadAsync">Upload to draft</button>
+                        <button type="button" class="crs-primary" data-testid="commit" disabled="@(!CanAct || _draft.Count == 0)" @onclick="CommitAsync">Save</button>
                     </div>
                 }
             </section>
@@ -121,7 +121,7 @@
             }
             var count = _selected.Count;
             _selected = [];
-            Success = $"{count} dosya taslağa yüklendi. Kalıcı olarak eklemek için Kaydet'e basın.";
+            Success = $"Files uploaded to the draft: {count}. Press Save to add them permanently.";
         }
         catch (FileApiException ex) when (ex.Code == FileApiClient.UploadUnavailable)
         {
@@ -141,7 +141,7 @@
                 _draftId = null;
                 _draft.Clear();
                 _files = [.. await Api.ListAsync(Area, ct: Token)];
-                Success = $"{saved.Count} dosya kaydedildi.";
+                Success = $"Files saved: {saved.Count}.";
             }
             catch (FileApiException ex) when (ex.IsDenied)
             {
@@ -174,7 +174,7 @@
                     denied = true;
                     throw;
                 }
-                Success = "Dosya zaten silinmiş; liste güncellendi.";
+                Success = "The file was already deleted; the list has been updated.";
             }
         });
         if (denied) await OnWriteDenied.InvokeAsync();

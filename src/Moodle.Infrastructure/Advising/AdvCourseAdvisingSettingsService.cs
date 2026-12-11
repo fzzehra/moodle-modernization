@@ -26,9 +26,9 @@ public sealed class AdvCourseAdvisingSettingsService(AdvDbContext adv, CrsDbCont
     {
         ArgumentNullException.ThrowIfNull(update);
         if (update.MaxActiveStudents is < 1)
-            throw AppException.Validation("invalid_capacity", "Kontenjan boş (sınırsız) ya da en az 1 olmalıdır.");
+            throw AppException.Validation("invalid_capacity", "Capacity must be empty (unlimited) or at least 1.");
         if (update.Version < 0)
-            throw AppException.Validation("validation_failed", "Sürüm negatif olamaz.");
+            throw AppException.Validation("validation_failed", "Version cannot be negative.");
 
         await using var transaction = await adv.Database.BeginTransactionAsync(ct);
         // K1 → U-8 yaşam döngüsü kilidi. Kilit beklenirken ders silinmiş ya da silme işine alınmış olabilir: varlık
@@ -38,7 +38,7 @@ public sealed class AdvCourseAdvisingSettingsService(AdvDbContext adv, CrsDbCont
 
         var row = await adv.CourseCapacities.SingleOrDefaultAsync(x => x.CourseId == courseId, ct);
         if ((row?.Version ?? 0) != update.Version)
-            throw AppException.Conflict("version_conflict", "Ders ayarları başka bir istekle değişti; sayfayı yenileyip yeniden deneyin.");
+            throw AppException.Conflict("version_conflict", "The course settings were changed by another request; refresh the page and try again.");
         if (row is null)
         {
             row = new CourseCapacity { CourseId = courseId, Version = 0 };
@@ -56,7 +56,7 @@ public sealed class AdvCourseAdvisingSettingsService(AdvDbContext adv, CrsDbCont
     private async Task RequireCourseAsync(int courseId, CancellationToken ct)
     {
         if (!await AdvCourseLifecycleLock.IsCourseAvailableAsync(crs, courseId, ct))
-            throw AppException.NotFound("Ders bulunamadı.");
+            throw AppException.NotFound("Course not found.");
     }
 
     private static CourseAdvisingSettings ToSettings(int courseId, CourseCapacity? row) =>

@@ -15,13 +15,13 @@ public sealed record FileSettings(long MaxFileBytes, long UserQuotaBytes, int Dr
     public void Validate()
     {
         if (MaxFileBytes <= 0)
-            throw AppException.Validation("validation_failed", "maxFileBytes sıfırdan büyük olmalıdır.");
+            throw AppException.Validation("validation_failed", "maxFileBytes must be greater than zero.");
         if (UserQuotaBytes < 0)
-            throw AppException.Validation("validation_failed", "userQuotaBytes negatif olamaz (0 = sınırsız).");
+            throw AppException.Validation("validation_failed", "userQuotaBytes cannot be negative (0 = unlimited).");
         if (DraftTtlHours is < 1 or > MaxHours)
-            throw AppException.Validation("validation_failed", $"draftTtlHours 1 ile {MaxHours} arasında olmalıdır.");
+            throw AppException.Validation("validation_failed", $"draftTtlHours must be between 1 and {MaxHours}.");
         if (TrashRetentionHours is < 0 or > MaxHours)
-            throw AppException.Validation("validation_failed", $"trashRetentionHours 0 ile {MaxHours} arasında olmalıdır.");
+            throw AppException.Validation("validation_failed", $"trashRetentionHours must be between 0 and {MaxHours}.");
     }
 }
 

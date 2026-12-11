@@ -37,7 +37,7 @@ public sealed class GrdEndpointFilter(GrdAuthorization authorization) : IEndpoin
             { SqlState: PostgresErrorCodes.UniqueViolation or PostgresErrorCodes.ForeignKeyViolation })
         {
             // Aynı öğrenci ve deneme için eşzamanlı ilk kayıtlar.
-            throw AppException.Conflict("conflict", "İşlem mevcut kayıtlarla çakışıyor.");
+            throw AppException.Conflict("conflict", "The action conflicts with existing records.");
         }
     }
 }

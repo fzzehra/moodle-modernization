@@ -61,7 +61,7 @@ public sealed class AdvPrerequisiteQuery(AdvDbContext adv, CrsDbContext crs) : I
     private static void RequireStudent(int studentUserId)
     {
         if (studentUserId <= 0)
-            throw AppException.Validation("invalid_user", "Geçersiz kullanıcı.");
+            throw AppException.Validation("invalid_user", "Invalid user.");
     }
 
     private static PrerequisiteRuleInfo ToInfo(PrerequisiteRule r) => new(r.Id, r.CourseId, r.RequiredCourseId, r.Kind, r.Note, r.Version);

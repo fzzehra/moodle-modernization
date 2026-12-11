@@ -2,29 +2,29 @@
 @using Moodle.Web.Assignments
 @inject AsgClient Api
 <section class="asg-page" aria-labelledby="asg-page-title">
-<h1 id="asg-page-title">Teslim listesi</h1>
-<nav class="crs-breadcrumb" aria-label="Teslim gezinmesi"><a href="@($"/assignments/{Id}")">Ödeve dön</a></nav>
+<h1 id="asg-page-title">Submissions</h1>
+<nav class="crs-breadcrumb" aria-label="Submission navigation"><a href="@($"/assignments/{Id}")">Back to assignment</a></nav>
 <form class="crs-toolbar" method="get">
-    <label>Durum <select name="status"><option value="" selected="@(string.IsNullOrEmpty(Status))">Tümü</option><option value="draft" selected="@(Status == "draft")">Taslak</option><option value="submitted" selected="@(Status == "submitted")">Gönderildi</option><option value="notSubmitted" selected="@(Status == "notSubmitted")">Teslim edilmedi</option></select></label>
-    <button class="crs-primary" type="submit">Filtrele</button>
+    <label>Status <select name="status"><option value="" selected="@(string.IsNullOrEmpty(Status))">All</option><option value="draft" selected="@(Status == "draft")">Draft</option><option value="submitted" selected="@(Status == "submitted")">Submitted</option><option value="notSubmitted" selected="@(Status == "notSubmitted")">Not submitted</option></select></label>
+    <button class="crs-primary" type="submit">Filter</button>
 </form>
 @if (error is not null) { <p class="crs-notice crs-error" role="alert">@error</p> }
-else if (data is null) { <p role="status">Yükleniyor…</p> }
-else if (data.Items.Length == 0) { <p>Bu görünümde öğrenci bulunamadı.</p> }
+else if (data is null) { <p role="status">Loading…</p> }
+else if (data.Items.Length == 0) { <p>No students found in this view.</p> }
 else
 {
-    <div class="crs-table-wrap asg-table-region" role="region" aria-label="Teslim tablosu" tabindex="0">
+    <div class="crs-table-wrap asg-table-region" role="region" aria-label="Submission table" tabindex="0">
     <table>
-        <caption>Öğrenci teslimleri</caption>
-        <thead><tr><th scope="col">Öğrenci kimliği</th><th scope="col">Durum</th><th scope="col">Gönderme (UTC)</th><th scope="col">Gecikme</th><th scope="col">Dosya sayısı</th><th scope="col">Teslim</th></tr></thead>
+        <caption>Student submissions</caption>
+        <thead><tr><th scope="col">Student ID</th><th scope="col">Status</th><th scope="col">Submitted (UTC)</th><th scope="col">Lateness</th><th scope="col">Files</th><th scope="col">Submission</th></tr></thead>
         <tbody>@foreach (var row in data.Items)
         {
-            <tr><td>@row.LearnerId</td><td>@Labels.Status(row.Status)</td><td>@row.SubmittedAt?.ToString("u")</td><td>@(row.IsLate ? "Geç" : "—")</td>
-            <td>@row.FileCount</td><td>@if (row.SubmissionId is int sid) { <a href="@($"/assignments/{Id}/submissions/{sid}")" aria-label="@($"{row.LearnerId} öğrencisinin teslimini aç")">Aç</a> }</td></tr>
+            <tr><td>@row.LearnerId</td><td>@Labels.Status(row.Status)</td><td>@row.SubmittedAt?.ToUniversalTime().ToString("M/d/yyyy h:mm tt 'UTC'", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</td><td>@(row.IsLate ? "Late" : "—")</td>
+            <td>@row.FileCount</td><td>@if (row.SubmissionId is int sid) { <a href="@($"/assignments/{Id}/submissions/{sid}")" aria-label="@($"Open the submission of student {row.LearnerId}")">Open</a> }</td></tr>
         }</tbody>
     </table>
     </div>
-    @if (data.NextCursor is int next) { <a href="@($"/assignments/{Id}/submissions?cursor={next}&status={Uri.EscapeDataString(Status ?? "")}")">Sonraki sayfa</a> }
+    @if (data.NextCursor is int next) { <a href="@($"/assignments/{Id}/submissions?cursor={next}&status={Uri.EscapeDataString(Status ?? "")}")">Next page</a> }
 }
 </section>
 @code {
@@ -38,6 +38,6 @@ else
         try { data = await Api.SendAsync<SubmissionPage>(HttpMethod.Get,
             $"/api/v1/assignments/{Id}/submissions?limit=50{(Cursor is null ? "" : $"&cursor={Cursor}")}{(string.IsNullOrEmpty(Status) ? "" : $"&status={Uri.EscapeDataString(Status)}")}"); }
         catch (Exception ex) when (ex is AsgClientException or HttpRequestException)
-        { error = ex is AsgClientException ? ex.Message : "Sunucuya ulaşılamadı."; }
+        { error = ex is AsgClientException ? ex.Message : "Could not reach the server."; }
     }
 }

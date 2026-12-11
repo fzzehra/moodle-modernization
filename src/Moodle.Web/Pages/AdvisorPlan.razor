@@ -4,11 +4,11 @@
 @inherits PlanPageBase
 
 @* PLAN-FR-05: danışman/yönetici salt okunur görünüm. PLAN-NFR-01 sunucuda denetlenir (PlanAuthorization). *@
-<PageTitle>Öğrenci planı · Moodle</PageTitle>
+<PageTitle>Student plan · Moodle</PageTitle>
 <HeadContent><link rel="stylesheet" href="_content/Moodle.Web/plan.css" /></HeadContent>
-<div class="crs-heading"><div><h1>Öğrenci planı</h1><p>Öğrenci #@StudentId — salt okunur.</p></div></div>
+<div class="crs-heading"><div><h1>Student plan</h1><p>Student #@StudentId — read only.</p></div></div>
 <PlanNotice Loading="Loading" Busy="Busy" Error="Error" OnRetry="RefreshAsync" />
-<noscript><p>Plan için JavaScript'i etkinleştirin.</p></noscript>
+<noscript><p>Enable JavaScript to view the plan.</p></noscript>
 
 @if (HasData)
 {

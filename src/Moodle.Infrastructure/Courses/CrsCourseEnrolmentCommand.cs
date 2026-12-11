@@ -25,11 +25,11 @@ public sealed class CrsCourseEnrolmentCommand(CrsDbContext db, ILogger<CrsCourse
     {
         ArgumentNullException.ThrowIfNull(command);
         if (command.CourseId <= 0)
-            throw AppException.Validation("invalid_course", "Geçersiz ders.");
+            throw AppException.Validation("invalid_course", "Invalid course.");
         if (command.StudentUserId <= 0 || command.EnrolledByUserId <= 0)
-            throw AppException.Validation("invalid_user", "Geçersiz kullanıcı.");
+            throw AppException.Validation("invalid_user", "Invalid user.");
         if (command.MaxActiveStudents is < 1)
-            throw AppException.Validation("invalid_capacity", "Kontenjan en az 1 olmalıdır.");
+            throw AppException.Validation("invalid_capacity", "Capacity must be at least 1.");
 
         try
         {
@@ -39,7 +39,7 @@ public sealed class CrsCourseEnrolmentCommand(CrsDbContext db, ILogger<CrsCourse
                         SELECT 1 AS "Value" FROM crs_course_deletion_jobs
                         WHERE "CourseId" = {command.CourseId} AND "State" IN (1, 2)
                         """).AnyAsync(ct))
-                    throw AppException.NotFound("Ders bulunamadı.");
+                    throw AppException.NotFound("Course not found.");
 
                 var now = DateTimeOffset.UtcNow;
                 var active = await CountCapacityStudentsAsync(db, command.CourseId, now, excludingUserId: null, ct);
@@ -71,7 +71,7 @@ public sealed class CrsCourseEnrolmentCommand(CrsDbContext db, ILogger<CrsCourse
         }
         catch (KeyNotFoundException)
         {
-            throw AppException.NotFound("Ders bulunamadı.");
+            throw AppException.NotFound("Course not found.");
         }
         finally
         {

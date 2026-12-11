@@ -3,10 +3,10 @@
 @if (Result is not null)
 {
     <section class="plan-section">
-        <h2>Önerilen dersler</h2>
+        <h2>Recommended courses</h2>
         @if (Result.Recommended.Count == 0)
         {
-            <p class="crs-muted">Şu anda önerilen ders yok.</p>
+            <p class="crs-muted">There are no recommended courses right now.</p>
         }
         else
         {
@@ -22,7 +22,7 @@
     @if (Result.SoftWarnings.Count > 0)
     {
         <section class="plan-section">
-            <h2>Dikkat ile önerilen dersler</h2>
+            <h2>Courses recommended with caution</h2>
             <ul class="plan-list">
                 @foreach (var course in Result.SoftWarnings)
                 {
@@ -35,7 +35,7 @@
     @if (Result.Blocked.Count > 0)
     {
         <section class="plan-section">
-            <h2>Engellenen dersler</h2>
+            <h2>Blocked courses</h2>
             <ul class="plan-list">
                 @foreach (var course in Result.Blocked)
                 {

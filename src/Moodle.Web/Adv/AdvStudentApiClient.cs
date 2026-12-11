@@ -35,7 +35,7 @@ public sealed class AdvStudentApiClient(HttpClient http) : IDisposable
         HttpResponseMessage response;
         try { response = await http.SendAsync(request, ct); }
         catch (Exception ex) when (ex is HttpRequestException or JSException || ex is OperationCanceledException && !ct.IsCancellationRequested)
-        { throw new AdvApiException(0, "connection_failed", "Sunucuya ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin."); }
+        { throw new AdvApiException(0, "connection_failed", "Could not reach the server. Check your connection and try again."); }
 
         using (response)
         {
@@ -75,27 +75,27 @@ public sealed class AdvStudentApiClient(HttpClient http) : IDisposable
     public static string Friendly(HttpStatusCode status, string? code, string? message) => (status, code) switch
     {
         (HttpStatusCode.ServiceUnavailable, "auth_not_ready") =>
-            "Kayıt talepleri şu anda kullanılamıyor. Kimlik ve yetkilendirme sistemi (AUTH) henüz hazır değil.",
-        (HttpStatusCode.Unauthorized, _) => "Kayıt talepleri için oturum açmanız gerekiyor. Oturum açıp yeniden deneyin.",
+            "Enrolment requests are currently unavailable. The authentication and authorization system (AUTH) is not ready yet.",
+        (HttpStatusCode.Unauthorized, _) => "You need to log in to use enrolment requests. Log in and try again.",
         (HttpStatusCode.Forbidden, _) =>
-            "Bu derse kayıt talebi oluşturamazsınız. Derste zaten bir rolünüz varsa ya da site yöneticisiyseniz talep oluşturulamaz.",
-        (HttpStatusCode.NotFound, _) => "Ders ya da talep bulunamadı. Bağlantıyı kontrol edin ya da taleplerinizi yeniden açın.",
-        (HttpStatusCode.Conflict, "adv_already_enrolled") => "Bu derse zaten kayıtlısınız; yeni talep oluşturulmadı.",
+            "You cannot request enrolment in this course. A request cannot be made if you already have a role in the course or are a site administrator.",
+        (HttpStatusCode.NotFound, _) => "The course or request was not found. Check the link or open your requests again.",
+        (HttpStatusCode.Conflict, "adv_already_enrolled") => "You are already enrolled in this course; no new request was created.",
         (HttpStatusCode.Conflict, "adv_request_pending") =>
-            "Bu ders için bekleyen bir talebiniz var. Durumunu \"Kayıt taleplerim\" sayfasından izleyebilirsiniz.",
-        (HttpStatusCode.Conflict, "adv_course_full") => "Dersin kontenjanı dolu; talep oluşturulmadı.",
+            "You have a pending request for this course. You can follow it on the \"My enrolment requests\" page.",
+        (HttpStatusCode.Conflict, "adv_course_full") => "The course is full; no request was created.",
         (HttpStatusCode.Conflict, "adv_enrolment_conflict") =>
-            "Bu derste askıda, süresi dolmuş, henüz başlamamış ya da başka rolde bir kaydınız var; talep oluşturulamaz. Ders yöneticinize başvurun.",
-        (HttpStatusCode.Conflict, "adv_course_deleted") => "Ders silinmiş ya da silinmekte; talebiniz işlenemedi.",
-        (HttpStatusCode.Conflict, _) => "İşlem mevcut kayıtlarla çakışıyor. Sayfayı yenileyip yeniden deneyin.",
+            "You have a suspended, expired, not yet started or different-role enrolment in this course; a request cannot be created. Contact your course manager.",
+        (HttpStatusCode.Conflict, "adv_course_deleted") => "The course has been or is being deleted; your request could not be processed.",
+        (HttpStatusCode.Conflict, _) => "The action conflicts with existing records. Refresh the page and try again.",
         (HttpStatusCode.UnprocessableEntity, "adv_prerequisite_not_met") when !string.IsNullOrWhiteSpace(message) => message,
-        (HttpStatusCode.UnprocessableEntity, "adv_prerequisite_not_met") => "Dersin zorunlu ön şartlarını henüz sağlamıyorsunuz.",
-        (HttpStatusCode.UnprocessableEntity or HttpStatusCode.BadRequest, _) => "İstek geçersiz. Sayfayı yenileyip yeniden deneyin.",
-        _ => "İşlem tamamlanamadı. Lütfen daha sonra yeniden deneyin."
+        (HttpStatusCode.UnprocessableEntity, "adv_prerequisite_not_met") => "You do not meet the required prerequisites of this course yet.",
+        (HttpStatusCode.UnprocessableEntity or HttpStatusCode.BadRequest, _) => "Invalid request. Refresh the page and try again.",
+        _ => "The action could not be completed. Please try again later."
     };
 
     private static AdvApiException InvalidResponse() =>
-        new(0, "invalid_response", "Sunucudan beklenen yanıt alınamadı. Lütfen yeniden deneyin.");
+        new(0, "invalid_response", "The server did not return the expected response. Please try again.");
 
     public void Dispose() => http.Dispose();
 }
@@ -122,5 +122,5 @@ public static class AdvCourseNames
     }
 
     public static string Label(IReadOnlyDictionary<int, CrsCourse> names, int courseId) =>
-        names.TryGetValue(courseId, out var course) ? $"{course.FullName} ({course.ShortName})" : $"Ders #{courseId}";
+        names.TryGetValue(courseId, out var course) ? $"{course.FullName} ({course.ShortName})" : $"Course #{courseId}";
 }

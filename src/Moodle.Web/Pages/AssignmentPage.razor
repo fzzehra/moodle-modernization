@@ -2,22 +2,22 @@
 @using Moodle.Web.Assignments
 @inject AsgClient Api
 <section class="asg-page" aria-labelledby="asg-page-title">
-<h1 id="asg-page-title">Ödev</h1>
+<h1 id="asg-page-title">Assignment</h1>
 @if (error is not null) { <p class="crs-notice crs-error" role="alert">@error</p> }
-else if (data is null) { <p role="status">Yükleniyor…</p> }
+else if (data is null) { <p role="status">Loading…</p> }
 else
 {
     <h2>@data.Assignment.Title</h2>
     <p class="asg-content">@data.Assignment.Instructions</p>
     <dl class="crs-details crs-panel">
-        <dt>Ders / Bölüm</dt><dd>@data.Assignment.CourseId / @data.Assignment.SectionId</dd>
-        <dt>Açılış (UTC)</dt><dd>@data.Assignment.OpensAt?.ToString("u")</dd>
-        <dt>Son teslim (UTC)</dt><dd>@data.Assignment.DueAt?.ToString("u")</dd>
-        <dt>Kesim (UTC)</dt><dd>@data.Assignment.CutoffAt?.ToString("u")</dd>
-        <dt>Gönderme onayı</dt><dd>@(data.Assignment.RequiresConfirmation ? "Gerekli" : "Kaydetmek doğrudan gönderir")</dd>
+        <dt>Course / Section</dt><dd>@data.Assignment.CourseId / @data.Assignment.SectionId</dd>
+        <dt>Allow submissions from (UTC)</dt><dd>@data.Assignment.OpensAt?.ToUniversalTime().ToString("M/d/yyyy h:mm tt 'UTC'", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</dd>
+        <dt>Due date (UTC)</dt><dd>@data.Assignment.DueAt?.ToUniversalTime().ToString("M/d/yyyy h:mm tt 'UTC'", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</dd>
+        <dt>Cut-off date (UTC)</dt><dd>@data.Assignment.CutoffAt?.ToUniversalTime().ToString("M/d/yyyy h:mm tt 'UTC'", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</dd>
+        <dt>Submit confirmation</dt><dd>@(data.Assignment.RequiresConfirmation ? "Required" : "Saving submits directly")</dd>
     </dl>
-    @if (data.Permissions.CanSubmit) { <p class="crs-actions"><a href="@($"/assignments/{Id}/submit")">Teslimimi aç</a></p> }
-    @if (data.Permissions.CanGrade) { <p class="crs-actions"><a href="@($"/assignments/{Id}/submissions")">Teslim listesi</a></p> }
+    @if (data.Permissions.CanSubmit) { <p class="crs-actions"><a href="@($"/assignments/{Id}/submit")">Open my submission</a></p> }
+    @if (data.Permissions.CanGrade) { <p class="crs-actions"><a href="@($"/assignments/{Id}/submissions")">Submissions</a></p> }
 }
 </section>
 @code {
@@ -28,6 +28,6 @@ else
     {
         try { data = await Api.SendAsync<AssignmentView>(HttpMethod.Get, $"/api/v1/assignments/{Id}"); }
         catch (Exception ex) when (ex is AsgClientException or HttpRequestException)
-        { error = ex is AsgClientException ? ex.Message : "Sunucuya ulaşılamadı."; }
+        { error = ex is AsgClientException ? ex.Message : "Could not reach the server."; }
     }
 }

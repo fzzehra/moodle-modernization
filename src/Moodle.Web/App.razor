@@ -5,6 +5,36 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Moodle (new)</title>
     <base href="/" />
+    <script>
+        // Tema: kayıtlı seçim, yoksa sistem tercihi; ilk boyamadan önce uygulanır.
+        (function () {
+            var root = document.documentElement, key = 'moodle-theme';
+            var media = window.matchMedia('(prefers-color-scheme: dark)');
+            var chosen = null;
+            try {
+                var saved = localStorage.getItem(key);
+                if (saved === 'light' || saved === 'dark') chosen = saved;
+            } catch (e) { }
+            function current() { return chosen || (media.matches ? 'dark' : 'light'); }
+            // Yalnız fark varsa yazar; Blazor gelişmiş gezinmesi öznitelikleri sunucu HTML'ine döndürürse geri koyar.
+            function apply() {
+                var theme = current();
+                if (root.getAttribute('data-theme') !== theme) root.setAttribute('data-theme', theme);
+                var button = document.querySelector('[data-theme-toggle]');
+                var label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+                if (button && button.getAttribute('aria-label') !== label) button.setAttribute('aria-label', label);
+            }
+            apply();
+            document.addEventListener('click', function (event) {
+                if (!event.target.closest('[data-theme-toggle]')) return;
+                chosen = current() === 'dark' ? 'light' : 'dark';
+                try { localStorage.setItem(key, chosen); } catch (e) { }
+                apply();
+            });
+            media.addEventListener('change', apply);
+            new MutationObserver(apply).observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-theme', 'aria-label'] });
+        })();
+    </script>
     <link rel="stylesheet" href="@Assets["_content/Moodle.Web/app.css"]" />
     <HeadOutlet />
 </head>

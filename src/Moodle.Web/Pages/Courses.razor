@@ -35,7 +35,7 @@
     else
     {
         <div class="crs-table-wrap"><table>
-            <caption>Course list</caption>
+            <caption class="crs-icon-list">Course list</caption>
             <thead><tr><th scope="col">Course</th><th scope="col">Category</th><th scope="col">Visibility</th><th scope="col">Actions</th></tr></thead>
             <tbody>
                 @foreach (var course in Filtered)
@@ -45,7 +45,7 @@
                         <td>@CategoryName(course.CategoryId)</td><td>@(course.Visible ? "Visible" : "Hidden")</td>
                         <td><div class="crs-actions">
                             <a href="@($"courses/{course.Id}/participants")">Participants</a>
-                            <button type="button" disabled="@(!CanAct)" aria-label="@($"Edit course {course.FullName}")" @onclick="() => Edit(course)">Edit</button>
+                            <button type="button" class="crs-edit" disabled="@(!CanAct)" aria-label="@($"Edit course {course.FullName}")" @onclick="() => Edit(course)">Edit</button>
                             <button type="button" class="crs-danger" disabled="@(!CanAct)" aria-label="@($"Delete course {course.FullName}")" @onclick="() => ConfirmDelete(course)">Delete</button>
                         </div></td>
                     </tr>

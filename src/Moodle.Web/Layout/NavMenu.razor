@@ -9,7 +9,7 @@
     <NavLink href="advising/requests">Advisor approvals</NavLink>
     @* Modüller sayfalarını ekledikçe buraya bağlantı koyar:
        CRS: Dersler · ASG: Ödevler · GRD: Notlarım · PLAN: Planım *@
-    <NavLink href="courses">Assignments (choose course)</NavLink>
+    <a href="courses">Assignments (choose course)</a>
     <NavLink href="admin/files">File settings</NavLink>
     <AuthorizeView>
         <Authorized>
@@ -17,7 +17,7 @@
             <a href="/logout">Log out</a>
         </Authorized>
         <NotAuthorized>
-            <NavLink href="/login">Log in</NavLink>
+            <NavLink href="/login" class="app-login">Log in</NavLink>
         </NotAuthorized>
     </AuthorizeView>
 </nav>

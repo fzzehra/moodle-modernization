@@ -68,7 +68,7 @@ public sealed class FileTrashService(FilesDbContext db, IFilePolicyRegistry poli
         {
             var (used, limit) = await files.GetQuotaAsync(owner, ct);
             if (limit > 0 && used + entry.SizeBytes > limit)
-                throw AppException.Validation("quota_exceeded", "Kullanıcı kotası aşıldı.");
+                throw AppException.Validation("quota_exceeded", "User quota exceeded.");
         }
 
         // İçerik: yükleme/silme/temizlikle aynı anahtar. Kayıt çöpteyken temizlik içeriği silmez (çöpteki kayıt da

@@ -39,7 +39,7 @@ public class PlanRecommendationServiceTests
         var blocked = Assert.Single(plan.Blocked);
         Assert.Equal(3, blocked.CourseId); // CENG301
         Assert.Equal(PlanStatus.Blocked, blocked.Status);
-        Assert.Contains(blocked.Reasons, r => r.Contains("Zorunlu ön şart"));
+        Assert.Contains(blocked.Reasons, r => r.Contains("Required prerequisite"));
     }
 
     // PLAN-FR-01: hiçbir ön şartı tamamlamamış öğrenci için yalnızca ön şartsız SENG101 önerilir;
@@ -151,7 +151,7 @@ public class PlanRecommendationServiceTests
         var blocked = Assert.Single(plan.Blocked, c => c.CourseId == 3); // CENG301: SENG201 (gizli) ister
         Assert.Equal(PlanStatus.Blocked, blocked.Status);
         Assert.DoesNotContain(blocked.Reasons, r => r.Contains("#2"));
-        Assert.Contains(blocked.Reasons, r => r.Contains("erişiminiz olmayan"));
+        Assert.Contains(blocked.Reasons, r => r.Contains("you cannot access"));
     }
 
     // Aynı senaryo ama çağıranın (danışman) gizli SENG201'e course.viewhidden yetkisi var: artık maskelenmez,
@@ -183,7 +183,7 @@ public class PlanRecommendationServiceTests
         var plan = await service.BuildPlanAsync(studentId: 999, callerId: 999);
 
         var blocked = Assert.Single(plan.Blocked, c => c.CourseId == 1);
-        Assert.Single(blocked.Reasons, r => r.Contains("erişiminiz olmayan")); // 2 gizli kural, 1 satır
+        Assert.Single(blocked.Reasons, r => r.Contains("you cannot access")); // 2 gizli kural, 1 satır
     }
 
     /// <summary>FakeCourseCatalogQuery'nin aynısı, verilen dersler dışında — bunlar gizlenir (Visible=false).</summary>

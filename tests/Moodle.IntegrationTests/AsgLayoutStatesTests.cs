@@ -12,7 +12,7 @@ public sealed class AsgLayoutListTests(AsgFixture fixture) : IClassFixture<AsgFi
     {
         using var teacher = fixture.Client(2);
         var empty = WebUtility.HtmlDecode(await teacher.GetStringAsync("/courses/1/assignments"));
-        Assert.Contains("Bu derste ödev yok.", empty);
+        Assert.Contains("This course has no assignments.", empty);
         Assert.DoesNotContain("role=\"alert\"", empty);
         var missing = await teacher.GetStringAsync("/courses/99/assignments");
         Assert.Contains("role=\"alert\"", missing);
@@ -27,7 +27,7 @@ public sealed class AsgLayoutListTests(AsgFixture fixture) : IClassFixture<AsgFi
         Assert.Contains("&lt;b&gt;", list);
         Assert.DoesNotContain("<b>Sentetik", list);
         Assert.Contains($"/assignments/{assignment.Id}", list);
-        Assert.DoesNotContain("Bu derste ödev yok.", WebUtility.HtmlDecode(list));
+        Assert.DoesNotContain("This course has no assignments.", WebUtility.HtmlDecode(list));
 
         var teacherView = await teacher.GetStringAsync($"/assignments/{assignment.Id}");
         var learnerView = await learner.GetStringAsync($"/assignments/{assignment.Id}");
@@ -58,8 +58,8 @@ public sealed class AsgLayoutFileTests(V2Fixture fixture) : IClassFixture<V2Fixt
         var path = $"/assignments/{assignment.Id}/submit";
         var editable = WebUtility.HtmlDecode(await learner.GetStringAsync(path));
         Assert.DoesNotContain("role=\"alert\"", editable);
-        Assert.Contains("Teslim dosyaları", editable);
-        Assert.Contains("Kayıtlı dosyalar", editable);
+        Assert.Contains("Submission files", editable);
+        Assert.Contains("Saved files", editable);
         Assert.Contains("ui-proof.txt", editable);
         Assert.Contains("saveSubmission", editable);
 
@@ -70,7 +70,7 @@ public sealed class AsgLayoutFileTests(V2Fixture fixture) : IClassFixture<V2Fixt
         var confirmed = await learner.PostAsJsonAsync(mine + "/submit", new SubmitSubmission(submission.Version));
         Assert.Equal(HttpStatusCode.OK, confirmed.StatusCode);
         var readOnly = WebUtility.HtmlDecode(await learner.GetStringAsync(path));
-        Assert.Contains("Teslim düzenlemeye kapalı", readOnly);
+        Assert.Contains("The submission can no longer be edited", readOnly);
         Assert.Contains("ui-proof.txt", readOnly);
         Assert.DoesNotContain("saveSubmission", readOnly);
     }

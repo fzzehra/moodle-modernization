@@ -52,15 +52,15 @@ internal static class CrsCourseDeletionRules
     internal static CrsCourseDeletionOutcome Classify(Exception ex, int attempts, int maxAttempts) => ex switch
     {
         CrsConflictException { Code: OperationInProgress } => new(CrsCourseDeletionJobState.Failed, OperationInProgress,
-            "Bekleyen veya devam eden yedekleme/geri yükleme işlemi bulunduğu için ders silinemedi."),
+            "The course could not be deleted because a backup/restore operation is pending or in progress."),
         CrsConflictException { Code: RequiredAsPrerequisite } => new(CrsCourseDeletionJobState.Failed, RequiredAsPrerequisite,
-            "Ders başka bir dersin ön koşulu olduğu için silinemez."),
-        CrsConflictException => new(CrsCourseDeletionJobState.Failed, Conflict, "Ders silme işlemi mevcut kayıtlarla çakıştı."),
-        KeyNotFoundException => new(CrsCourseDeletionJobState.Failed, CourseNotFound, "Silinecek ders bulunamadı."),
+            "The course cannot be deleted because it is a prerequisite of another course."),
+        CrsConflictException => new(CrsCourseDeletionJobState.Failed, Conflict, "Course deletion conflicted with existing records."),
+        KeyNotFoundException => new(CrsCourseDeletionJobState.Failed, CourseNotFound, "The course to delete was not found."),
         _ when attempts < maxAttempts => new(CrsCourseDeletionJobState.Pending, DeletionFailed,
-            "Ders silme işlemi beklenmeyen bir hata nedeniyle başarısız oldu; yeniden denenecek."),
+            "Course deletion failed due to an unexpected error; it will be retried."),
         _ => new(CrsCourseDeletionJobState.Failed, DeletionFailed,
-            "Ders silme işlemi beklenmeyen bir hata nedeniyle başarısız oldu."),
+            "Course deletion failed due to an unexpected error."),
     };
 }
 
@@ -100,7 +100,7 @@ public sealed class CrsCourseDeletionJobs(CrsDbContext db, ICourseDeletionGuard?
         {
             // Ders kilidi eşzamanlı kuyruğa almayı zaten sıralar; kısmi unique index son güvencedir.
             var existing = await FindActiveIdAsync(courseId, ct) ?? throw new InvalidOperationException(
-                "Etkin silme işi bulunamadı.", ex);
+                "No active deletion job found.", ex);
             return (await FindAsync(existing, ct))!;
         }
     }

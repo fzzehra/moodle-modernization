@@ -7,7 +7,7 @@
     <section class="crs-notice crs-error" role="alert" data-error-code="@Error.Code">
         <h2>@Heading</h2>
         <p>@Error.Message</p>
-        <button type="button" disabled="@Busy" @onclick="OnRetry">Yeniden dene</button>
+        <button type="button" disabled="@Busy" @onclick="OnRetry">Try again</button>
     </section>
 }
 @if (!string.IsNullOrEmpty(Success))
@@ -17,7 +17,7 @@
 
 @code {
     [Parameter] public bool Loading { get; set; }
-    [Parameter] public string LoadingText { get; set; } = "Dosyalar yükleniyor…";
+    [Parameter] public string LoadingText { get; set; } = "Loading files…";
     [Parameter] public bool Busy { get; set; }
     [Parameter] public FileApiException? Error { get; set; }
     [Parameter] public string? Success { get; set; }
@@ -25,9 +25,9 @@
 
     private string Heading => Error?.Code switch
     {
-        "auth_not_ready" => "Dosya işlemleri henüz kullanılamıyor",
-        "maintenance_running" => "Temizlik zaten çalışıyor",
-        "not_authenticated" => "Oturum açmanız gerekiyor",
-        _ => "İşlem tamamlanamadı",
+        "auth_not_ready" => "File actions are not available yet",
+        "maintenance_running" => "Cleanup is already running",
+        "not_authenticated" => "You need to log in",
+        _ => "The action could not be completed",
     };
 }

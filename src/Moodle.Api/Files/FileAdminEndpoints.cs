@@ -16,7 +16,7 @@ public sealed record FileSettingsRequest(
         MaxFileBytes is { } max && UserQuotaBytes is { } quota && DraftTtlHours is { } ttl && TrashRetentionHours is { } trash
             ? new FileSettings(max, quota, ttl, trash)
             : throw AppException.Validation("validation_failed",
-                "maxFileBytes, userQuotaBytes, draftTtlHours ve trashRetentionHours alanlarının hepsi gönderilmelidir.");
+                "The fields maxFileBytes, userQuotaBytes, draftTtlHours and trashRetentionHours must all be sent.");
 }
 
 public sealed record FileMaintenanceResponse(int ExpiredDrafts, int PurgedEntries, int PurgedBlobs, IReadOnlyList<string> Errors);
@@ -31,13 +31,13 @@ public sealed class FileAdminAuthorization(ICurrentUser user, IAccessPolicy poli
     {
         if (user is FakeCurrentUser or UnavailableIdentity || policy is FakeAccessPolicy or UnavailableIdentity)
             throw new AppException("auth_not_ready",
-                "Dosya yönetimi API'si için gerçek AUTH kimlik ve yetki servisleri henüz bağlı değil.", 503);
+                "The real AUTH identity and permission services are not connected to the file management API yet.", 503);
 
         if (!user.IsAuthenticated || user.UserId is not > 0)
-            throw new AppException("not_authenticated", "Oturum açmanız gerekiyor.", 401);
+            throw new AppException("not_authenticated", "You need to log in.", 401);
 
         if (!await siteAdmins.IsSiteAdminAsync(user.UserId.Value, ct))
-            throw new AppException("forbidden", "Bu işlem için yetkiniz yok.", 403);
+            throw new AppException("forbidden", "You do not have permission to do this.", 403);
     }
 }
 
@@ -71,7 +71,7 @@ public static class FileAdminEndpoints
             await auth.RequireSiteAdminAsync(ct);
             var result = await maintenance.RunAsync(ct);
             if (result.Skipped)
-                throw AppException.Conflict("maintenance_running", "Dosya temizliği şu anda başka bir işlemde yürütülüyor.");
+                throw AppException.Conflict("maintenance_running", "File cleanup is already running in another process.");
             return Results.Json(
                 new FileMaintenanceResponse(result.ExpiredDrafts, result.PurgedEntries, result.PurgedBlobs, result.Errors),
                 statusCode: StatusCodes.Status202Accepted);

@@ -4,10 +4,10 @@
 
 @* WBS-4 §6: ders dosyalarının çöp kutusu ve geri alma. Silme (FILE-FR-05) kaydı çöpe taşır; bekleme süresi
    (TrashRetentionHours, yönetici ayarı) dolana kadar buradan geri alınabilir. *@
-<PageTitle>Çöp kutusu · Ders dosyaları · Moodle</PageTitle>
-<nav class="crs-breadcrumb" aria-label="Ders gezinme"><a href="courses">Dersler</a><a href="@($"courses/{CourseId}")">Ders #@CourseId</a><a href="@($"courses/{CourseId}/files")">Dosyalar</a><span>/ Çöp kutusu</span></nav>
-<div class="crs-heading"><div><h1>Çöp kutusu</h1><p>Ders #@CourseId dosyaları. Silinen dosyalar bekleme süresi dolana kadar geri alınabilir.</p></div></div>
-<noscript><p>Çöp kutusu için JavaScript'i etkinleştirin.</p></noscript>
+<PageTitle>Trash · Course files · Moodle</PageTitle>
+<nav class="crs-breadcrumb" aria-label="Course navigation"><a href="courses">Courses</a><a href="@($"courses/{CourseId}")">Course #@CourseId</a><a href="@($"courses/{CourseId}/files")">Files</a><span>/ Trash</span></nav>
+<div class="crs-heading"><div><h1>Trash</h1><p>Files of course #@CourseId. Deleted files can be restored until the retention period ends.</p></div></div>
+<noscript><p>Enable JavaScript to view the trash.</p></noscript>
 
 <FileTrash Area="_area" />
 

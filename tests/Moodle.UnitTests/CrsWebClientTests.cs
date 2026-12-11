@@ -8,11 +8,11 @@ namespace Moodle.UnitTests;
 public sealed class CrsWebClientTests
 {
     [Theory]
-    [InlineData(401, "not_authenticated", "oturum açmanız gerekiyor")]
-    [InlineData(403, "forbidden", "yetkiniz yok")]
-    [InlineData(404, "not_found", "bulunamadı")]
+    [InlineData(401, "not_authenticated", "need to log in")]
+    [InlineData(403, "forbidden", "do not have permission")]
+    [InlineData(404, "not_found", "not found")]
     [InlineData(503, "auth_not_ready", "AUTH")]
-    [InlineData(500, "internal_error", "daha sonra")]
+    [InlineData(500, "internal_error", "try again later")]
     public async Task HTTP_errors_are_translated_without_showing_internal_messages(int status, string code, string expected)
     {
         using var handler = Handler(_ => Json(new { error = new { code, message = "Password=private" } }, (HttpStatusCode)status));

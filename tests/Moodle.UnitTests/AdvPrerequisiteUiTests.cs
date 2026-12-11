@@ -70,9 +70,9 @@ public sealed class AdvPrerequisiteUiTests
         }, out var handler);
         var page = context.Render<CoursePrerequisites>(p => p.Add(x => x.CourseId, 7));
 
-        page.WaitForAssertion(() => Assert.Contains("ön koşullarını yönetme yetkiniz yok", page.Find("[role=alert]").TextContent));
+        page.WaitForAssertion(() => Assert.Contains("do not have permission to manage the prerequisites", page.Find("[role=alert]").TextContent));
         Assert.Empty(page.FindAll("table, input, select, textarea"));
-        Assert.DoesNotContain(page.FindAll("button"), b => b.TextContent == "Ön koşul ekle");
+        Assert.DoesNotContain(page.FindAll("button"), b => b.TextContent == "Add prerequisite");
         // Yetki doğrulanmadan liste istenmez; danışmanlık ayarlarına da bakılmaz.
         Assert.Equal(Permissions, Assert.Single(handler.Requests).PathAndQuery);
     }
@@ -84,7 +84,7 @@ public sealed class AdvPrerequisiteUiTests
         var page = context.Render<CoursePrerequisites>(p => p.Add(x => x.CourseId, 7));
 
         page.WaitForAssertion(() => Assert.NotNull(page.Find("tr[data-rule-id='11']")));
-        Assert.Contains(page.FindAll("button"), b => b.TextContent == "Ön koşul ekle");
+        Assert.Contains(page.FindAll("button"), b => b.TextContent == "Add prerequisite");
         Assert.DoesNotContain(handler.Requests, r => r.PathAndQuery == Settings);
         Assert.Equal(Permissions, handler.Requests.First().PathAndQuery);
     }
@@ -110,7 +110,7 @@ public sealed class AdvPrerequisiteUiTests
 
         page.WaitForAssertion(() => Assert.NotNull(page.Find("[role=alert]")));
         Assert.Empty(page.FindAll("table, input, select, textarea"));
-        Assert.DoesNotContain(page.FindAll("button"), b => b.TextContent == "Ön koşul ekle");
+        Assert.DoesNotContain(page.FindAll("button"), b => b.TextContent == "Add prerequisite");
         Assert.Equal(Permissions, Assert.Single(handler.Requests).PathAndQuery);
         Assert.DoesNotContain("Password", page.Markup);
     }
@@ -122,11 +122,11 @@ public sealed class AdvPrerequisiteUiTests
         var page = context.Render<CoursePrerequisites>(p => p.Add(x => x.CourseId, 7));
 
         page.WaitForAssertion(() => Assert.Contains("Veri Yapıları", page.Find("tr[data-rule-id='11']").TextContent));
-        Assert.Contains("Zorunlu (Hard)", page.Find("tr[data-rule-id='11']").TextContent);
+        Assert.Contains("Required (Hard)", page.Find("tr[data-rule-id='11']").TextContent);
         Assert.Contains("Önce temel ders", page.Find("tr[data-rule-id='11']").TextContent);
         // CRS adı okuyamazsa (403) yalnızca kimlik gösterilir.
-        Assert.StartsWith("Ders #4", page.Find("tr[data-rule-id='12'] th").TextContent);
-        Assert.Contains("Önerilen (Soft)", page.Find("tr[data-rule-id='12']").TextContent);
+        Assert.StartsWith("Course #4", page.Find("tr[data-rule-id='12'] th").TextContent);
+        Assert.Contains("Recommended (Soft)", page.Find("tr[data-rule-id='12']").TextContent);
         Assert.Equal(["11", "12"], page.FindAll("tbody tr").Select(r => r.GetAttribute("data-rule-id")));
         Assert.DoesNotContain("Password", page.Markup);
     }
@@ -142,32 +142,32 @@ public sealed class AdvPrerequisiteUiTests
             _ => throw new InvalidOperationException(request.Method)
         }, out var handler);
         var page = context.Render<CoursePrerequisites>(p => p.Add(x => x.CourseId, 7));
-        page.WaitForAssertion(() => Assert.Contains("tanımlı ön koşul yok", page.Markup));
+        page.WaitForAssertion(() => Assert.Contains("has no prerequisites", page.Markup));
 
-        Button(page, "Ön koşul ekle").Click();
-        Button(page, "Kaydet").Click();                          // boş kimlik: istek gitmez
-        Assert.Contains("pozitif bir ders kimliği", page.Find("[aria-label='Ön koşul formu'] [role=alert]").TextContent);
+        Button(page, "Add prerequisite").Click();
+        Button(page, "Save").Click();                          // boş kimlik: istek gitmez
+        Assert.Contains("positive course ID", page.Find("[aria-label='Prerequisite form'] [role=alert]").TextContent);
         Assert.DoesNotContain(handler.Requests, r => r.Method == "POST");
 
         page.Find("#adv-prereq-required").Change("3");
         page.Find("#adv-prereq-kind").Change("2");
-        page.Find("#adv-prereq-note").Change("Önerilir");
-        Button(page, "Kaydet").Click();
+        page.Find("#adv-prereq-note").Change("Recommended");
+        Button(page, "Save").Click();
 
-        page.WaitForAssertion(() => Assert.Contains("Ön koşul eklendi", page.Markup));
+        page.WaitForAssertion(() => Assert.Contains("Prerequisite added", page.Markup));
         Assert.Contains("Veri Yapıları", page.Find("tr[data-rule-id='20']").TextContent);
         var post = Assert.Single(handler.Requests, r => r.Method == "POST");
         Assert.Equal(Rules, post.PathAndQuery);
-        Assert.Equal("""{"requiredCourseId":3,"kind":2,"note":"Önerilir"}""", JsonSerializer.Serialize(Body(post),
+        Assert.Equal("""{"requiredCourseId":3,"kind":2,"note":"Recommended"}""", JsonSerializer.Serialize(Body(post),
             new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
-        Assert.Empty(page.FindAll("[aria-label='Ön koşul formu']"));
+        Assert.Empty(page.FindAll("[aria-label='Prerequisite form']"));
     }
 
     [Theory]
-    [InlineData(HttpStatusCode.Conflict, "adv_prerequisite_cycle", "döngü")]
-    [InlineData(HttpStatusCode.Conflict, "adv_prerequisite_duplicate", "zaten ön koşul")]
-    [InlineData(HttpStatusCode.UnprocessableEntity, "adv_prerequisite_self", "kendisine")]
-    [InlineData(HttpStatusCode.NotFound, "course_not_found", "Ön koşul dersi bulunamadı")]
+    [InlineData(HttpStatusCode.Conflict, "adv_prerequisite_cycle", "cycle")]
+    [InlineData(HttpStatusCode.Conflict, "adv_prerequisite_duplicate", "already defined as a prerequisite")]
+    [InlineData(HttpStatusCode.UnprocessableEntity, "adv_prerequisite_self", "its own prerequisite")]
+    [InlineData(HttpStatusCode.NotFound, "course_not_found", "The prerequisite course was not found")]
     [InlineData(HttpStatusCode.UnprocessableEntity, "validation_failed", "Not en fazla")]
     public async Task Server_rule_errors_are_explained_and_the_form_keeps_the_input(HttpStatusCode status, string code, string text)
     {
@@ -177,16 +177,16 @@ public sealed class AdvPrerequisiteUiTests
         var page = context.Render<CoursePrerequisites>(p => p.Add(x => x.CourseId, 7));
         page.WaitForAssertion(() => page.Find("tr[data-rule-id='11']"));
 
-        Button(page, "Ön koşul ekle").Click();
+        Button(page, "Add prerequisite").Click();
         page.Find("#adv-prereq-required").Change("9");
         page.Find("#adv-prereq-note").Change("taslak not");
-        Button(page, "Kaydet").Click();
+        Button(page, "Save").Click();
 
         page.WaitForAssertion(() => Assert.Equal(code, page.Find("[role=alert][data-error-code]").GetAttribute("data-error-code")));
         Assert.Contains(text, page.Find("[data-error-code]").TextContent);
         Assert.Equal("9", page.Find("#adv-prereq-required").GetAttribute("value"));
         Assert.Equal("taslak not", page.Find("#adv-prereq-note").GetAttribute("value"));
-        Assert.False(Button(page, "Kaydet").HasAttribute("disabled"));    // yalnızca sürüm çakışması kaydetmeyi kilitler
+        Assert.False(Button(page, "Save").HasAttribute("disabled"));    // yalnızca sürüm çakışması kaydetmeyi kilitler
         Assert.Single(page.FindAll("tbody tr"));
         Assert.Single(handler.Requests, r => r.Method == "POST");
     }
@@ -207,23 +207,23 @@ public sealed class AdvPrerequisiteUiTests
         var page = context.Render<CoursePrerequisites>(p => p.Add(x => x.CourseId, 7));
         page.WaitForAssertion(() => page.Find("tr[data-rule-id='11']"));
 
-        Button(page, "Düzenle").Click();
+        Button(page, "Edit").Click();
         Assert.Equal("3", page.Find("#adv-prereq-required").GetAttribute("value"));
         page.Find("#adv-prereq-note").Change("benim notum");
-        Button(page, "Kaydet").Click();
+        Button(page, "Save").Click();
 
         page.WaitForAssertion(() => page.Find("[data-error-code='version_conflict']"));
-        Assert.Contains("başka bir işlemle değişti", page.Find("[data-error-code]").TextContent);
-        Assert.True(Button(page, "Kaydet").HasAttribute("disabled"));
+        Assert.Contains("changed by another action", page.Find("[data-error-code]").TextContent);
+        Assert.True(Button(page, "Save").HasAttribute("disabled"));
 
-        Button(page, "Güncel listeyi yükle").Click();
+        Button(page, "Load current list").Click();
         page.WaitForAssertion(() => Assert.Equal("3", page.Find("[data-server-version]").GetAttribute("data-server-version")));
         Assert.Contains("Başkası değiştirdi", page.Find("[data-server-version]").TextContent);
         Assert.Equal("benim notum", page.Find("#adv-prereq-note").GetAttribute("value"));   // taslak korunur
         Assert.Equal(1, writes);
 
-        Button(page, "Kaydet").Click();
-        page.WaitForAssertion(() => Assert.Contains("Ön koşul güncellendi", page.Markup));
+        Button(page, "Save").Click();
+        page.WaitForAssertion(() => Assert.Contains("Prerequisite updated", page.Markup));
         var puts = handler.Requests.Where(r => r.Method == "PUT").ToArray();
         Assert.All(puts, put => Assert.Equal(Rules + "/11", put.PathAndQuery));
         Assert.Equal([1L, 3L], puts.Select(put => Body(put).GetProperty("version").GetInt64()));
@@ -243,13 +243,13 @@ public sealed class AdvPrerequisiteUiTests
         }, out _);
         var page = context.Render<CoursePrerequisites>(p => p.Add(x => x.CourseId, 7));
         page.WaitForAssertion(() => page.Find("tr[data-rule-id='11']"));
-        Button(page, "Düzenle").Click();
-        Button(page, "Kaydet").Click();
+        Button(page, "Edit").Click();
+        Button(page, "Save").Click();
         page.WaitForAssertion(() => page.Find("[data-error-code='version_conflict']"));
 
-        Button(page, "Güncel listeyi yükle").Click();
-        page.WaitForAssertion(() => Assert.Contains("artık yok", page.Markup));
-        Assert.Empty(page.FindAll("[aria-label='Ön koşul formu']"));
+        Button(page, "Load current list").Click();
+        page.WaitForAssertion(() => Assert.Contains("no longer exists", page.Markup));
+        Assert.Empty(page.FindAll("[aria-label='Prerequisite form']"));
     }
 
     [Fact]
@@ -264,17 +264,17 @@ public sealed class AdvPrerequisiteUiTests
         var page = context.Render<CoursePrerequisites>(p => p.Add(x => x.CourseId, 7));
         page.WaitForAssertion(() => page.Find("tr[data-rule-id='12']"));
 
-        page.FindAll("tr[data-rule-id='12'] button").Single(b => b.TextContent == "Sil").Click();
-        Assert.Contains("Ders #4", page.Find("[aria-label='Silme onayı']").TextContent);
+        page.FindAll("tr[data-rule-id='12'] button").Single(b => b.TextContent == "Delete").Click();
+        Assert.Contains("Course #4", page.Find("[aria-label='Delete confirmation']").TextContent);
         Assert.DoesNotContain(handler.Requests, r => r.Method == "DELETE");
-        Button(page, "Vazgeç").Click();
-        Assert.Empty(page.FindAll("[aria-label='Silme onayı']"));
+        Button(page, "Cancel").Click();
+        Assert.Empty(page.FindAll("[aria-label='Delete confirmation']"));
 
-        page.FindAll("tr[data-rule-id='12'] button").Single(b => b.TextContent == "Sil").Click();
-        Button(page, "Silmeyi onayla").Click();
+        page.FindAll("tr[data-rule-id='12'] button").Single(b => b.TextContent == "Delete").Click();
+        Button(page, "Confirm delete").Click();
         page.WaitForAssertion(() => Assert.Empty(page.FindAll("tr[data-rule-id='12']")));
         Assert.Equal(Rules + "/12?version=4", Assert.Single(handler.Requests, r => r.Method == "DELETE").PathAndQuery);
-        Assert.Contains("Ön koşul silindi", page.Markup);
+        Assert.Contains("Prerequisite deleted", page.Markup);
         Assert.Single(page.FindAll("tbody tr"));
     }
 
@@ -288,21 +288,21 @@ public sealed class AdvPrerequisiteUiTests
         }, out var handler);
         var page = context.Render<CoursePrerequisites>(p => p.Add(x => x.CourseId, 7));
         page.WaitForAssertion(() => page.Find("tr[data-rule-id='11']"));
-        page.FindAll("tr[data-rule-id='11'] button").Single(b => b.TextContent == "Sil").Click();
-        Button(page, "Silmeyi onayla").Click();
+        page.FindAll("tr[data-rule-id='11'] button").Single(b => b.TextContent == "Delete").Click();
+        Button(page, "Confirm delete").Click();
 
         page.WaitForAssertion(() => page.Find("[data-error-code='version_conflict']"));
         Assert.Single(page.FindAll("tbody tr"));
-        Button(page, "Güncel listeyi yükle").Click();
-        page.WaitForAssertion(() => Assert.Empty(page.FindAll("[aria-label='Silme onayı']")));
+        Button(page, "Load current list").Click();
+        page.WaitForAssertion(() => Assert.Empty(page.FindAll("[aria-label='Delete confirmation']")));
         Assert.Single(handler.Requests, r => r.Method == "DELETE");
     }
 
     [Theory]
-    [InlineData(HttpStatusCode.Conflict, "adv_prerequisite_cycle", "döngü")]
-    [InlineData(HttpStatusCode.Conflict, "version_conflict", "güncel listeyi")]
-    [InlineData(HttpStatusCode.NotFound, "course_not_found", "bulunamadı")]
-    [InlineData(HttpStatusCode.Forbidden, "forbidden", "yetkiniz yok")]
+    [InlineData(HttpStatusCode.Conflict, "adv_prerequisite_cycle", "cycle")]
+    [InlineData(HttpStatusCode.Conflict, "version_conflict", "current list")]
+    [InlineData(HttpStatusCode.NotFound, "course_not_found", "not found")]
+    [InlineData(HttpStatusCode.Forbidden, "forbidden", "do not have permission")]
     public void Messages_never_echo_server_detail(HttpStatusCode status, string code, string text)
     {
         var message = AdvPrerequisiteMessages.For(new AdvApiException(status, code, "Password=private detail"));

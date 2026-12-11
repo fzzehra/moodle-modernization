@@ -41,6 +41,6 @@ public class ApiSmokeTests(WebApplicationFactory<Program> factory) : IClassFixtu
         var res = await _client.GetAsync("/");
         Assert.Equal(HttpStatusCode.OK, res.StatusCode);
         var html = await res.Content.ReadAsStringAsync();
-        Assert.Contains("Ana sayfa", html);
+        Assert.Contains("Home", html);
     }
 }

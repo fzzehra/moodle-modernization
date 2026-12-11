@@ -59,7 +59,7 @@ public sealed class AuthApiClient(HttpClient http) : IDisposable
         HttpResponseMessage response;
         try { response = await http.SendAsync(request, ct); }
         catch (Exception ex) when (ex is HttpRequestException or JSException || ex is OperationCanceledException && !ct.IsCancellationRequested)
-        { throw new AuthApiException(0, "connection_failed", "Sunucuya ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin."); }
+        { throw new AuthApiException(0, "connection_failed", "Could not reach the server. Check your connection and try again."); }
         if (response.IsSuccessStatusCode) return response;
 
         using (response)
@@ -79,18 +79,18 @@ public sealed class AuthApiClient(HttpClient http) : IDisposable
             catch (JsonException) { }
             var friendly = code switch
             {
-                "invalid_credentials" => "Kullanıcı adı veya parola hatalı.",
-                "account_locked" => "Hesabınız çok sayıda başarısız denemeden sonra kilitlendi. Lütfen daha sonra tekrar deneyin.",
-                "current_password_invalid" => "Mevcut parola hatalı.",
-                "not_authenticated" => "Oturum açmanız gerekiyor.",
-                "password_change_required" => "Devam etmek için parolanızı değiştirmeniz gerekiyor.",
+                "invalid_credentials" => "Invalid username or password.",
+                "account_locked" => "Your account has been locked after too many failed attempts. Please try again later.",
+                "current_password_invalid" => "The current password is incorrect.",
+                "not_authenticated" => "You need to log in.",
+                "password_change_required" => "You need to change your password to continue.",
                 _ when !string.IsNullOrWhiteSpace(message) => message,
-                _ => "İşlem tamamlanamadı. Lütfen daha sonra yeniden deneyin.",
+                _ => "The action could not be completed. Please try again later.",
             };
             throw new AuthApiException(response.StatusCode, code ?? "request_failed", friendly);
         }
     }
 
-    private static AuthApiException InvalidResponse() => new(0, "invalid_response", "Sunucudan beklenen yanıt alınamadı. Lütfen yeniden deneyin.");
+    private static AuthApiException InvalidResponse() => new(0, "invalid_response", "The server did not return the expected response. Please try again.");
     public void Dispose() => http.Dispose();
 }

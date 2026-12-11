@@ -52,8 +52,8 @@ public class AssignmentRevisionTests(AsgFixture fixture) : IClassFixture<AsgFixt
         Assert.False(view.Permissions.CanSave); Assert.False(view.Permissions.CanSend); Assert.NotNull(view.Permissions.UnavailableReason);
         var html = WebUtility.HtmlDecode(await student.GetStringAsync($"/assignments/{a.Id}/submit"));
         Assert.Contains(view.Permissions.UnavailableReason, html);
-        Assert.Matches("<button[^>]*disabled[^>]*>Kaydet", html);
-        Assert.Matches("<button[^>]*disabled[^>]*>Teslimi gönder", html);
+        Assert.Matches("<button[^>]*disabled[^>]*>Save", html);
+        Assert.Matches("<button[^>]*disabled[^>]*>Submit assignment", html);
         await Error(await student.PutAsJsonAsync(Mine(a.Id), new SaveSubmission("Reject", 1)), HttpStatusCode.Conflict);
         await Error(await student.PostAsJsonAsync(Mine(a.Id) + "/submit", new SubmitSubmission(1)), HttpStatusCode.Conflict);
         // Forging the disabled SSR form must not bypass the same API checks.
@@ -245,7 +245,7 @@ public class AssignmentRevisionTests(AsgFixture fixture) : IClassFixture<AsgFixt
         Assert.Contains("/assignments/42/submissions?cursor=50&status=notSubmitted", html);
         Assert.Contains("selected", System.Text.RegularExpressions.Regex.Match(html,"<option[^>]*value=\"notSubmitted\"[^>]*>").Value);
         html = WebUtility.HtmlDecode(await client.GetStringAsync("/assignments/42/submissions?cursor=50&status=notSubmitted"));
-        Assert.DoesNotContain("Sonraki sayfa",html);
+        Assert.DoesNotContain("Next page",html);
         Assert.Equal(2,handler.Queries.Count);
         Assert.Contains("limit=50",handler.Queries[0]); Assert.Contains("status=notSubmitted",handler.Queries[0]);
         Assert.Contains("cursor=50",handler.Queries[1]); Assert.Contains("status=notSubmitted",handler.Queries[1]);

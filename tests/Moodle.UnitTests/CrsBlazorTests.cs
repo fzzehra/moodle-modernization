@@ -63,7 +63,7 @@ public sealed class CrsBlazorTests
         page.Find("#course-short-name").Change("NEW101");
         page.Find("#course-category").Change("1");
         await page.Find("form").SubmitAsync(EventArgs.Empty);
-        page.WaitForAssertion(() => Assert.Contains("Ders kaydedildi", page.Markup));
+        page.WaitForAssertion(() => Assert.Contains("Course saved", page.Markup));
         var created = Assert.Single(handler.Requests, x => x.Method == "POST");
         using (var body = JsonDocument.Parse(created.Body!))
         {
@@ -71,7 +71,7 @@ public sealed class CrsBlazorTests
             Assert.Equal("Yeni ders", body.RootElement.GetProperty("fullName").GetString());
             Assert.Equal(1, body.RootElement.GetProperty("categoryId").GetInt32());
         }
-        await page.Find("tr[data-course-id='1'] button[aria-label$='düzenle']").ClickAsync(new MouseEventArgs());
+        await page.Find("tr[data-course-id='1'] button[aria-label^='Edit']").ClickAsync(new MouseEventArgs());
         page.Find("#course-name").Change("Düzenlendi");
         await page.Find("form").SubmitAsync(EventArgs.Empty);
         var updated = Assert.Single(handler.Requests, x => x.Method == "PATCH");
@@ -88,15 +88,15 @@ public sealed class CrsBlazorTests
         await using var context = Context(handler);
         var page = context.Render<Courses>();
         page.WaitForAssertion(() => Assert.Equal(2, page.FindAll("tbody tr").Count));
-        await page.Find("tr[data-course-id='1'] button[aria-label$='sil']").ClickAsync(new MouseEventArgs());
+        await page.Find("tr[data-course-id='1'] button[aria-label^='Delete']").ClickAsync(new MouseEventArgs());
         Assert.DoesNotContain(handler.Requests, x => x.Method == "DELETE");
         await page.Find("[role=alertdialog] button:last-child").ClickAsync(new MouseEventArgs());
         Assert.Empty(page.FindAll("[role=alertdialog]"));
         Assert.DoesNotContain(handler.Requests, x => x.Method == "DELETE");
-        await page.Find("tr[data-course-id='1'] button[aria-label$='sil']").ClickAsync(new MouseEventArgs());
+        await page.Find("tr[data-course-id='1'] button[aria-label^='Delete']").ClickAsync(new MouseEventArgs());
         await page.Find("[role=alertdialog] button:first-child").ClickAsync(new MouseEventArgs());
         Assert.Equal("/api/v1/courses/1", Assert.Single(handler.Requests, x => x.Method == "DELETE").Path);
-        Assert.Contains("Ders silindi", page.Markup);
+        Assert.Contains("Course deleted", page.Markup);
     }
 
     [Fact]
@@ -107,17 +107,17 @@ public sealed class CrsBlazorTests
         var page = context.Render<CourseDetails>(p => p.Add(x => x.CourseId, 1));
         page.WaitForAssertion(() => Assert.Contains("Cebir", page.Markup));
         Assert.Contains("Matematik", page.Markup);
-        Assert.Contains("Görünür", page.Markup);
-        Assert.Contains("01.01.2026 00:00 UTC", page.Markup);
-        Assert.Contains("Belirtilmedi", page.Markup);
-        var links = page.FindAll("section[aria-label='Ders bilgileri'] a").Select(x => x.GetAttribute("href")).ToList();
+        Assert.Contains("Visible", page.Markup);
+        Assert.Contains("1/1/2026 12:00 AM UTC", page.Markup);
+        Assert.Contains("Not set", page.Markup);
+        var links = page.FindAll("section[aria-label='Course information'] a").Select(x => x.GetAttribute("href")).ToList();
         Assert.Contains("/courses/1/files", links);
         Assert.Contains("/courses/1/gradebook", links);
         Assert.Contains("/courses/1/my-grades", links);
         await page.Find(".crs-heading button").ClickAsync(new MouseEventArgs());
         page.Find("#course-name").Change("Güncel");
         await page.Find("form").SubmitAsync(EventArgs.Empty);
-        Assert.Contains("Güncel", page.Find("section[aria-label='Ders bilgileri']").TextContent);
+        Assert.Contains("Güncel", page.Find("section[aria-label='Course information']").TextContent);
     }
 
     [Fact]
@@ -127,15 +127,15 @@ public sealed class CrsBlazorTests
             : request.Method == "DELETE" ? new(HttpStatusCode.NoContent) : Default(request));
         await using var context = Context(handler);
         var page = context.Render<CourseParticipants>(p => p.Add(x => x.CourseId, 1));
-        page.WaitForAssertion(() => Assert.Contains("Kullanıcı #42", page.Markup));
+        page.WaitForAssertion(() => Assert.Contains("User #42", page.Markup));
         Assert.Contains("Student", page.Markup);
-        Assert.Contains("Aktif", page.Markup);
+        Assert.Contains("Active", page.Markup);
         await page.Find(".crs-heading button").ClickAsync(new MouseEventArgs());
         page.Find("#enrolment-user").Change("55");
         await page.Find("form").SubmitAsync(EventArgs.Empty);
         var created = Assert.Single(handler.Requests, x => x.Method == "POST");
         using (var body = JsonDocument.Parse(created.Body!)) Assert.Equal(55, body.RootElement.GetProperty("userId").GetInt32());
-        await page.Find("tbody button[aria-label$='düzenle']").ClickAsync(new MouseEventArgs());
+        await page.Find("tbody button[aria-label^='Edit']").ClickAsync(new MouseEventArgs());
         Assert.True(page.Find("#enrolment-user").HasAttribute("disabled"));
         page.Find("input[type=checkbox]").Change(true);
         await page.Find("form").SubmitAsync(EventArgs.Empty);
@@ -145,7 +145,7 @@ public sealed class CrsBlazorTests
             Assert.False(body.RootElement.TryGetProperty("role", out _));
             Assert.False(body.RootElement.TryGetProperty("userId", out _));
         }
-        await page.Find("tbody button[aria-label$='kaldır']").ClickAsync(new MouseEventArgs());
+        await page.Find("tbody button[aria-label^='Unenrol']").ClickAsync(new MouseEventArgs());
         Assert.DoesNotContain(handler.Requests, x => x.Method == "DELETE");
         await page.Find("[role=alertdialog] button:first-child").ClickAsync(new MouseEventArgs());
         Assert.Equal("/api/v1/courses/1/enrolments/11", Assert.Single(handler.Requests, x => x.Method == "DELETE").Path);
@@ -158,7 +158,7 @@ public sealed class CrsBlazorTests
         await using var context = Context(handler);
         var page = context.Render<CourseParticipants>(p => p.Add(x => x.CourseId, 1));
         page.WaitForAssertion(() => Assert.Single(page.FindAll("tbody tr")));
-        await page.Find("tbody button[aria-label$='düzenle']").ClickAsync(new MouseEventArgs());
+        await page.Find("tbody button[aria-label^='Edit']").ClickAsync(new MouseEventArgs());
         page.Find("#enrolment-role").Change("Teacher");
         await page.Find("form").SubmitAsync(EventArgs.Empty);
         using var body = JsonDocument.Parse(Assert.Single(handler.Requests, x => x.Method == "PATCH").Body!);
@@ -175,8 +175,8 @@ public sealed class CrsBlazorTests
         page.WaitForAssertion(() => Assert.Equal(2, page.FindAll("tbody tr").Count));
         await page.Find(".crs-heading button").ClickAsync(new MouseEventArgs());
         await page.Find("form").SubmitAsync(EventArgs.Empty);
-        Assert.Contains("Ders adı zorunludur", page.Markup);
-        Assert.Contains("Bir kategori seçin", page.Markup);
+        Assert.Contains("Course name is required", page.Markup);
+        Assert.Contains("Select a category", page.Markup);
         Assert.All(handler.Requests, x => Assert.Equal("GET", x.Method));
     }
 
@@ -207,7 +207,7 @@ public sealed class CrsBlazorTests
         var editor = context.Render<CourseEditor>(p => p.Add(x => x.Model, model)
             .Add(x => x.Categories, Categories).Add(x => x.OnSave, _ => saved = true));
         await editor.Find("form").SubmitAsync(EventArgs.Empty);
-        Assert.Contains("Bitiş tarihi başlangıç tarihinden önce olamaz", editor.Markup);
+        Assert.Contains("End date cannot be before the start date", editor.Markup);
         Assert.False(saved);
     }
 
@@ -220,8 +220,8 @@ public sealed class CrsBlazorTests
         var editor = context.Render<EnrolmentEditor>(p => p.Add(x => x.Model, new EnrolmentEditModel { Role = "" })
             .Add(x => x.OnSave, _ => saved = true));
         await editor.Find("form").SubmitAsync(EventArgs.Empty);
-        Assert.Contains("Geçerli bir kullanıcı kimliği girin", editor.Markup);
-        Assert.Contains("Rol zorunludur", editor.Markup);
+        Assert.Contains("Enter a valid user ID", editor.Markup);
+        Assert.Contains("Role is required", editor.Markup);
         Assert.False(saved);
     }
 

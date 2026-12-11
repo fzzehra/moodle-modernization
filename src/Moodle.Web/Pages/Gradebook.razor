@@ -4,36 +4,36 @@
 @inherits GrdPageBase
 
 @* GRD-FR-03: değerlendiricinin ders not defteri. Satırlar etkin kayıtlı öğrenciler, sütunlar not kalemleri. *@
-<PageTitle>Not defteri · Moodle</PageTitle>
+<PageTitle>Gradebook · Moodle</PageTitle>
 <HeadContent><link rel="stylesheet" href="_content/Moodle.Web/grd.css" /></HeadContent>
-<GrdCourseHeading CourseId="CourseId">Not defteri</GrdCourseHeading>
+<GrdCourseHeading CourseId="CourseId">Gradebook</GrdCourseHeading>
 <GrdNotice Loading="Loading" Busy="Busy" Error="Error" Success="@Success" OnRetry="RefreshAsync" />
-<noscript><p>Not defteri için JavaScript'i etkinleştirin.</p></noscript>
+<noscript><p>Enable JavaScript to view the gradebook.</p></noscript>
 
 @if (HasData && _book is not null)
 {
     @if (_book.Learners.Count == 0)
     {
-        <p class="crs-panel">@(_cursor is null ? "Bu derse etkin kayıtlı öğrenci bulunmuyor." : "Bu sayfada öğrenci kalmadı.")</p>
+        <p class="crs-panel">@(_cursor is null ? "No students are actively enrolled in this course." : "There are no more students on this page.")</p>
     }
     else if (_book.Items.Count == 0)
     {
-        <p class="crs-panel">Bu derste henüz not kalemi bulunmuyor.</p>
+        <p class="crs-panel">This course has no grade items yet.</p>
     }
     else
     {
         @* Öğrenci adları yok: AUTH'ta kullanıcı bilgisi veren bir arayüz henüz bulunmuyor.
            Arayüz geldiğinde satır başlığında kimlik yerine ad gösterilecek. *@
-        <p class="crs-muted">Öğrenci adları kimlik sistemi tamamlandığında gösterilecek. Şimdilik öğrenci kimlikleri listelenir.</p>
-        <div class="grd-legend" aria-label="Simgeler">
-            <span><span class="grd-flag grd-flag-locked" aria-hidden="true">🔒</span> Kilitli</span>
-            <span><span class="grd-flag grd-flag-overridden" aria-hidden="true">✎</span> Elle değiştirilmiş</span>
-            <span><span class="grd-flag" aria-hidden="true">⦸</span> Öğrenciden gizli</span>
+        <p class="crs-muted">Student names will be shown once the identity system is complete. For now, student IDs are listed.</p>
+        <div class="grd-legend" aria-label="Legend">
+            <span><span class="grd-flag grd-flag-locked" aria-hidden="true">🔒</span> Locked</span>
+            <span><span class="grd-flag grd-flag-overridden" aria-hidden="true">✎</span> Overridden</span>
+            <span><span class="grd-flag" aria-hidden="true">⦸</span> Hidden from student</span>
         </div>
         <div class="crs-table-wrap"><table class="grd-table">
-            <caption>Öğrenci #@_book.Learners[0].LearnerId – #@_book.Learners[^1].LearnerId (@_book.Learners.Count öğrenci)</caption>
+            <caption>Student #@_book.Learners[0].LearnerId – #@_book.Learners[^1].LearnerId (students: @_book.Learners.Count)</caption>
             <thead><tr>
-                <th scope="col">Öğrenci</th>
+                <th scope="col">Student</th>
                 @foreach (var item in _book.Items)
                 {
                     <th scope="col" @key="item.ItemId" data-item-id="@item.ItemId">
@@ -46,7 +46,7 @@
                 @foreach (var learner in _book.Learners)
                 {
                     <tr @key="learner.LearnerId" data-learner-id="@learner.LearnerId">
-                        <th scope="row">Öğrenci #@learner.LearnerId</th>
+                        <th scope="row">Student #@learner.LearnerId</th>
                         @for (var i = 0; i < _book.Items.Count && i < learner.Grades.Count; i++)
                         {
                             var item = _book.Items[i];
@@ -55,7 +55,7 @@
                                 @if (item.AssignmentId is int assignmentId)
                                 {
                                     <a href="@EditorHref(assignmentId, learner.LearnerId, cell.Attempt)"
-                                       aria-label="@($"Öğrenci {learner.LearnerId}, {item.Name}: {GrdDisplay.Score(cell.Score)} — puanı düzenle")">@GrdDisplay.Score(cell.Score)</a>
+                                       aria-label="@($"Student {learner.LearnerId}, {item.Name}: {GrdDisplay.Score(cell.Score)} — edit grade")">@GrdDisplay.Score(cell.Score)</a>
                                 }
                                 else
                                 {
@@ -72,11 +72,11 @@
     <div class="crs-actions">
         @if (_cursor is not null)
         {
-            <button type="button" disabled="@(!CanAct)" @onclick="FirstPageAsync">İlk sayfa</button>
+            <button type="button" disabled="@(!CanAct)" @onclick="FirstPageAsync">First page</button>
         }
         @if (_book.NextCursor is not null)
         {
-            <button type="button" class="crs-primary" disabled="@(!CanAct)" @onclick="NextPageAsync">Sonraki sayfa</button>
+            <button type="button" class="crs-primary" disabled="@(!CanAct)" @onclick="NextPageAsync">Next page</button>
         }
     </div>
 }

@@ -10,9 +10,9 @@ async function login(page, user) {
   const ready = page.waitForEvent('websocket', {predicate: ws => ws.url().includes('/_blazor')})
     .then(ws => ws.waitForEvent('framesent', {predicate: e => Buffer.from(e.payload).includes(Buffer.from('OnRenderCompleted'))}));
   await page.goto('/login'); await ready;
-  await page.getByLabel('Kullanıcı adı', {exact:true}).fill(user);
-  await page.getByLabel('Parola', {exact:true}).fill(user);
-  await page.getByRole('button', {name:'Giriş yap', exact:true}).click();
+  await page.getByLabel('Username', {exact:true}).fill(user);
+  await page.getByLabel('Password', {exact:true}).fill(user);
+  await page.getByRole('button', {name:'Log in', exact:true}).click();
   await expect(page).toHaveURL(/\/$/);
   return {'X-CSRF-TOKEN':(await (await page.request.get('/api/v1/antiforgery')).json()).token};
 }
@@ -54,21 +54,21 @@ for (const width of [375,1280]) for (const [user,name,path] of screens) {
     await page.setViewportSize({width,height:900}); await login(page,user); await page.goto(path(fixture));
     await expect(page.locator('h1')).toHaveCount(1); await expect(page.getByRole('alert')).toHaveCount(0);
     if (name.includes('assignment') || name==='list' || name==='student-list') await expect(page.getByText('ASG arayüz doğrulaması',{exact:true})).toBeVisible();
-    if (name==='submit') await expect(page.getByLabel('Teslim metni')).toHaveValue(/Sentetik/);
+    if (name==='submit') await expect(page.getByLabel('Submission text')).toHaveValue(/Sentetik/);
     if (phase==='after') {
       await expect(page.getByRole('region', {name:await page.locator('h1').innerText(), exact:true})).toBeVisible();
       expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1)).toBeTruthy();
       if (name==='submissions') {
-        await expect(page.getByRole('table',{name:'Öğrenci teslimleri'})).toBeVisible();
+        await expect(page.getByRole('table',{name:'Student submissions'})).toBeVisible();
         await expect(page.locator('th[scope=col]')).toHaveCount(6);
-        await page.getByRole('region',{name:'Teslim tablosu'}).focus();
-        await expect(page.getByRole('region',{name:'Teslim tablosu'})).toBeFocused();
+        await page.getByRole('region',{name:'Submission table'}).focus();
+        await expect(page.getByRole('region',{name:'Submission table'})).toBeFocused();
       }
       if (name==='create') {
-        for (const label of ['Bölüm kimliği','Başlık','Açıklama','Açılış (UTC)','Son teslim (UTC)','Kesim (UTC)'])
+        for (const label of ['Section ID','Title','Description','Allow submissions from (UTC)','Due date (UTC)','Cut-off date (UTC)'])
           await expect(page.getByLabel(label,{exact:true})).toHaveCount(1);
-        await page.getByLabel('Başlık',{exact:true}).focus(); await page.keyboard.press('Tab');
-        await expect(page.getByLabel('Açıklama',{exact:true})).toBeFocused();
+        await page.getByLabel('Title',{exact:true}).focus(); await page.keyboard.press('Tab');
+        await expect(page.getByLabel('Description',{exact:true})).toBeFocused();
       }
     }
     if (evidence) {await mkdir(evidence,{recursive:true});await page.screenshot({path:`${evidence}/${phase}-${name}-${width}.png`,fullPage:true});}

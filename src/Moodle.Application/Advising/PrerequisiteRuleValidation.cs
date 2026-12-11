@@ -17,34 +17,34 @@ public static class PrerequisiteRuleValidation
     public static string? Validate(int courseId, int requiredCourseId, PrerequisiteKind kind, string? note, long? version = null)
     {
         if (requiredCourseId <= 0)
-            throw AppException.Validation("validation_failed", "Ön koşul dersi geçersiz.");
+            throw AppException.Validation("validation_failed", "Invalid prerequisite course.");
         if (requiredCourseId == courseId)
-            throw AppException.Validation(AdvErrorCodes.PrerequisiteSelf, "Ders kendisine ön koşul olarak eklenemez.");
+            throw AppException.Validation(AdvErrorCodes.PrerequisiteSelf, "A course cannot be its own prerequisite.");
         if (kind is not (PrerequisiteKind.Hard or PrerequisiteKind.Soft))
-            throw AppException.Validation("validation_failed", "Ön koşul türü zorunlu (1) ya da önerilen (2) olmalıdır.");
+            throw AppException.Validation("validation_failed", "Prerequisite type must be required (1) or recommended (2).");
         RequireVersion(version);
         var normalized = string.IsNullOrWhiteSpace(note) ? null : note.Trim();
         if (normalized?.Length > NoteMaxLength)
-            throw AppException.Validation("validation_failed", $"Not en fazla {NoteMaxLength} karakter olabilir.");
+            throw AppException.Validation("validation_failed", $"The note can be at most {NoteMaxLength} characters.");
         return normalized;
     }
 
     public static void RequireVersion(long? version)
     {
         if (version < 0)
-            throw AppException.Validation("validation_failed", "Sürüm negatif olamaz.");
+            throw AppException.Validation("validation_failed", "Version cannot be negative.");
     }
 
-    public static AppException CourseNotFound() => AppException.NotFound("Ders bulunamadı.");
+    public static AppException CourseNotFound() => AppException.NotFound("Course not found.");
 
-    public static AppException RuleNotFound() => AppException.NotFound("Ön koşul bulunamadı.");
+    public static AppException RuleNotFound() => AppException.NotFound("Prerequisite not found.");
 
     /// <summary>
     /// K9 (ADV-Ortak-Sozlesmeler-v3 §8): bulunamayan ve çağıranın göremediği gerekli ders aynı yanıtı alır,
     /// <c>404 course_not_found</c>; ileti de aynıdır, böylece gizli bir dersin var olduğu öğrenilemez.
     /// </summary>
     public static AppException RequiredCourseNotFound() =>
-        new(AdvErrorCodes.CourseNotFound, "Ön koşul dersi bulunamadı.", 404);
+        new(AdvErrorCodes.CourseNotFound, "Prerequisite course not found.", 404);
 
     /// <summary>
     /// Gerekli dersi çağıran görebilir mi: CRS <c>GET /courses/{id}</c> kuralı (<c>course.view</c> herkese açık; gizli
@@ -60,11 +60,11 @@ public static class PrerequisiteRuleValidation
     }
 
     public static AppException VersionConflict() =>
-        AppException.Conflict("version_conflict", "Ön koşul başka bir istekle değişti; sayfayı yenileyip yeniden deneyin.");
+        AppException.Conflict("version_conflict", "The prerequisite was changed by another request; refresh the page and try again.");
 
     public static AppException Duplicate() =>
-        AppException.Conflict(AdvErrorCodes.PrerequisiteDuplicate, "Bu ders zaten ön koşul olarak tanımlı.");
+        AppException.Conflict(AdvErrorCodes.PrerequisiteDuplicate, "This course is already defined as a prerequisite.");
 
     public static AppException Cycle() =>
-        AppException.Conflict(AdvErrorCodes.PrerequisiteCycle, "Bu ön koşul doğrudan ya da dolaylı bir döngü oluşturur.");
+        AppException.Conflict(AdvErrorCodes.PrerequisiteCycle, "This prerequisite would create a direct or indirect cycle.");
 }

@@ -13,11 +13,11 @@ public sealed class GrdConflictException(string code, string message) : InvalidO
     public string Code { get; } = code;
 
     public static GrdConflictException Locked() =>
-        new(GradeLocked, "Not defterindeki not kilitli; puan değiştirilemez.");
+        new(GradeLocked, "The grade in the gradebook is locked and cannot be changed.");
 
     public static GrdConflictException Overridden() =>
-        new(GradeOverridden, "Not defterindeki not elle değiştirilmiş; puan aktarılamaz.");
+        new(GradeOverridden, "The grade in the gradebook is overridden; the grade cannot be transferred.");
 
     public static GrdConflictException Version() =>
-        new(VersionConflict, "Değerlendirme başka bir istekle değişti; sayfayı yenileyip yeniden deneyin.");
+        new(VersionConflict, "The assessment was changed by another request; refresh the page and try again.");
 }

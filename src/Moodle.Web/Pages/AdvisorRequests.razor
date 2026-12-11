@@ -9,21 +9,21 @@
    Liste oturumdaki danışmanın etkin danışmanı olduğu öğrencilerin taleplerini içerir; site yöneticisi tümünü görür.
    Yetki sunucuda denetlenir. Düzen app.css'teki crs-* sınıflarını izler; adv.css yalnız gerekçe alanını biçimler.
    Ret gerekçesi zorunludur; onayda not isteğe bağlıdır. 409 durumlarında talep beklemede kalır. *@
-<PageTitle>Danışman onayları · Moodle</PageTitle>
+<PageTitle>Advisor approvals · Moodle</PageTitle>
 <HeadContent><link rel="stylesheet" href="_content/Moodle.Web/adv.css" /></HeadContent>
-<div class="crs-heading"><div><h1>Danışman onayları</h1><p>Danışmanı olduğunuz öğrencilerin onay bekleyen kayıt talepleri. Site yöneticileri tüm bekleyen talepleri görür.</p></div></div>
-<noscript><p>Danışman onayları için JavaScript'i etkinleştirin.</p></noscript>
+<div class="crs-heading"><div><h1>Advisor approvals</h1><p>Pending enrolment requests of the students you advise. Site administrators see all pending requests.</p></div></div>
+<noscript><p>Enable JavaScript to use advisor approvals.</p></noscript>
 
 @if (_loading)
 {
-    <p role="status" class="crs-notice">Talepler yükleniyor…</p>
+    <p role="status" class="crs-notice">Loading requests…</p>
 }
 @if (_error is not null)
 {
     <section class="crs-notice crs-error" role="alert" data-error-code="@_error.Code">
-        <h2>@(_error.Code == "auth_not_ready" ? "Danışman onayları henüz kullanılamıyor" : "İşlem tamamlanamadı")</h2>
+        <h2>@(_error.Code == "auth_not_ready" ? "Advisor approvals are not available yet" : "The action could not be completed")</h2>
         <p>@_error.Message</p>
-        <button type="button" disabled="@_busy" @onclick="ReloadAsync">Listeyi yenile</button>
+        <button type="button" disabled="@_busy" @onclick="ReloadAsync">Refresh list</button>
     </section>
 }
 @if (!string.IsNullOrEmpty(_success))
@@ -33,31 +33,31 @@
 
 @if (_requests is { Count: 0 })
 {
-    <p class="crs-panel">Onay bekleyen talep yok.</p>
+    <p class="crs-panel">There are no requests waiting for approval.</p>
 }
 else if (_requests is not null)
 {
-    <p class="crs-muted">Öğrenci adları kimlik sistemi tamamlandığında gösterilebilecek. Şimdilik kullanıcı kimlikleri listelenir.</p>
+    <p class="crs-muted">Student names can be shown once the identity system is complete. For now, user IDs are listed.</p>
     <div class="crs-table-wrap"><table>
-        <caption>Onay bekleyen @_requests.Count talep</caption>
-        <thead><tr><th scope="col">Ders</th><th scope="col">Öğrenci</th><th scope="col">Durum</th><th scope="col">Talep zamanı</th><th scope="col">Karar</th></tr></thead>
+        <caption>Requests waiting for approval: @_requests.Count</caption>
+        <thead><tr><th scope="col">Course</th><th scope="col">Student</th><th scope="col">Status</th><th scope="col">Requested</th><th scope="col">Decision</th></tr></thead>
         <tbody>
             @foreach (var request in _requests)
             {
                 var reasonId = $"adv-reason-{request.Id}";
                 <tr @key="request.Id" data-request-id="@request.Id">
-                    <th scope="row">@(request.CourseName ?? $"Ders #{request.CourseId}")<span class="crs-secondary">Ders #@request.CourseId</span></th>
-                    <td>Öğrenci #@request.StudentUserId</td>
-                    <td>Onay bekliyor</td>
-                    <td>@request.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                    <th scope="row">@(request.CourseName ?? $"Course #{request.CourseId}")<span class="crs-secondary">Course #@request.CourseId</span></th>
+                    <td>Student #@request.StudentUserId</td>
+                    <td>Waiting for approval</td>
+                    <td>@request.CreatedAt.ToLocalTime().ToString("M/d/yyyy h:mm tt", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</td>
                     <td class="adv-decision">
-                        <label for="@reasonId">Gerekçe (ret için zorunlu)</label>
+                        <label for="@reasonId">Reason (required to reject)</label>
                         <textarea id="@reasonId" maxlength="@ReasonMaxLength" rows="2" disabled="@_busy"
                                   value="@Reason(request.Id)" @oninput="e => _reasons[request.Id] = e.Value?.ToString()"></textarea>
                         <div class="crs-actions">
-                            <button type="button" class="crs-primary" disabled="@_busy" @onclick="() => DecideAsync(request, approve: true)">Onayla</button>
+                            <button type="button" class="crs-primary" disabled="@_busy" @onclick="() => DecideAsync(request, approve: true)">Approve</button>
                             <button type="button" class="crs-danger" disabled="@(_busy || string.IsNullOrWhiteSpace(Reason(request.Id)))"
-                                    @onclick="() => DecideAsync(request, approve: false)">Reddet</button>
+                                    @onclick="() => DecideAsync(request, approve: false)">Reject</button>
                         </div>
                     </td>
                 </tr>
@@ -113,8 +113,8 @@ else if (_requests is not null)
         });
         if (done)
             _success = approve
-                ? $"Talep onaylandı; öğrenci #{request.StudentUserId} derse kaydedildi."
-                : $"Talep reddedildi (öğrenci #{request.StudentUserId}).";
+                ? $"Request approved; student #{request.StudentUserId} has been enrolled in the course."
+                : $"Request rejected (student #{request.StudentUserId}).";
     }
 
     private async Task<bool> RunAsync(Func<Task> action)

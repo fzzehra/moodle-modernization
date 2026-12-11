@@ -4,7 +4,7 @@ async function request(path, options = {}) {
     const response = await fetch(path, { ...options, credentials: "same-origin",
         headers: { ...options.headers, "X-CSRF-TOKEN": token.token } });
     const body = await response.json();
-    if (!response.ok) throw new Error(body.error?.message ?? "İşlem tamamlanamadı.");
+    if (!response.ok) throw new Error(body.error?.message ?? "The action could not be completed.");
     return body;
 }
 document.addEventListener("click", async event => {
@@ -20,14 +20,14 @@ document.addEventListener("click", async event => {
     button.disabled = true;
     try {
         const selected = area.querySelector("[data-file-input]").files;
-        if (!selected.length) throw new Error("Bir dosya seçin.");
+        if (!selected.length) throw new Error("Select a file.");
         if (!field.value) field.value = (await request("/api/v1/file-drafts/", { method: "POST" })).draftId;
         for (const file of selected) {
-            status.textContent = file.name + " yükleniyor ve taranıyor…";
+            status.textContent = file.name + " is being uploaded and scanned…";
             const form = new FormData(); form.append("file", file);
             await request("/api/v1/file-drafts/"+field.value+"/files", { method: "POST", body: form });
         }
-        status.textContent = "Tarama tamamlandı. Teslimi kaydetmek için Kaydet'e basın.";
+        status.textContent = "Scan complete. Press Save to save the submission.";
     } catch (error) { status.textContent = error.message; }
     finally {
         if (field.value) {

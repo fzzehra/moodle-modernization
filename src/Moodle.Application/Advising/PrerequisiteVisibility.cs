@@ -9,7 +9,7 @@ public sealed record PrerequisiteDisclosure(IReadOnlyList<VisiblePrerequisite> V
 public sealed class PrerequisiteVisibility(ICourseDirectory courses, IAccessPolicy access)
 {
     public const string HiddenMessage =
-        "Bu ders için görüntüleme yetkiniz olmayan bir ön koşul var, danışmanınıza başvurun.";
+        "This course has a prerequisite you do not have permission to view; contact your advisor.";
 
     public async Task<PrerequisiteDisclosure> ProjectAsync(
         int callerId, IReadOnlyList<PrerequisiteRuleInfo> rules, CancellationToken ct = default)

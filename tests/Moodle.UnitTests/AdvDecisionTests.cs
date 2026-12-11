@@ -84,12 +84,12 @@ public sealed class AdvDecisionTests
     // ------------------------------------------------------------- Web istemcisi
 
     [Theory]
-    [InlineData(HttpStatusCode.Conflict, "adv_course_full", "kontenjanı dolu")]
-    [InlineData(HttpStatusCode.Conflict, "adv_prerequisite_no_longer_met", "ön şartı")]
-    [InlineData(HttpStatusCode.Conflict, "adv_enrolment_conflict", "beklemede kaldı")]
-    [InlineData(HttpStatusCode.Conflict, "version_conflict", "yenileyip")]
-    [InlineData(HttpStatusCode.Forbidden, "forbidden", "danışmanı")]
-    [InlineData(HttpStatusCode.UnprocessableEntity, "adv_reason_required", "gerekçe")]
+    [InlineData(HttpStatusCode.Conflict, "adv_course_full", "course is full")]
+    [InlineData(HttpStatusCode.Conflict, "adv_prerequisite_no_longer_met", "required prerequisite")]
+    [InlineData(HttpStatusCode.Conflict, "adv_enrolment_conflict", "remains pending")]
+    [InlineData(HttpStatusCode.Conflict, "version_conflict", "Refresh the list")]
+    [InlineData(HttpStatusCode.Forbidden, "forbidden", "advisor")]
+    [InlineData(HttpStatusCode.UnprocessableEntity, "adv_reason_required", "reason")]
     [InlineData(HttpStatusCode.ServiceUnavailable, "auth_not_ready", "AUTH")]
     public void ADV_FR_04_client_turns_error_codes_into_turkish_messages(HttpStatusCode status, string code, string text)
     {
@@ -115,15 +115,15 @@ public sealed class AdvDecisionTests
         var page = context.Render<AdvisorRequests>();
 
         page.WaitForAssertion(() => Assert.Contains("Yazılım Mühendisliği", page.Find("tr[data-request-id='11']").TextContent));
-        Assert.Contains("Öğrenci #42", page.Markup);
+        Assert.Contains("Student #42", page.Markup);
         Assert.Equal(PendingPath, handler.Requests.First().PathAndQuery);
 
-        await page.FindAll("tr[data-request-id='11'] button").First(b => b.TextContent == "Onayla").ClickAsync(new MouseEventArgs());
-        page.WaitForAssertion(() => Assert.Contains("Talep onaylandı", page.Markup));
+        await page.FindAll("tr[data-request-id='11'] button").First(b => b.TextContent == "Approve").ClickAsync(new MouseEventArgs());
+        page.WaitForAssertion(() => Assert.Contains("Request approved", page.Markup));
         var post = Assert.Single(handler.Requests, r => r.Method == "POST");
         Assert.Equal(DecisionPath, post.PathAndQuery);
         Assert.Equal("""{"decision":"approve","reason":null,"version":1}""", post.Body);
-        Assert.Contains("Onay bekleyen talep yok", page.Markup);
+        Assert.Contains("There are no requests waiting for approval", page.Markup);
     }
 
     [Fact]
@@ -137,12 +137,12 @@ public sealed class AdvDecisionTests
         var table = page.Find(".crs-table-wrap > table");
         Assert.False(table.HasAttribute("class"));
         Assert.Empty(page.FindAll(".adv-table"));
-        Assert.Equal("Onay bekleyen 1 talep", table.QuerySelector("caption")!.TextContent);
-        Assert.Contains(page.FindAll("thead th"), th => th.TextContent == "Durum");
-        Assert.Contains("Onay bekliyor", page.Find("tr[data-request-id='11']").TextContent);
+        Assert.Equal("Requests waiting for approval: 1", table.QuerySelector("caption")!.TextContent);
+        Assert.Contains(page.FindAll("thead th"), th => th.TextContent == "Status");
+        Assert.Contains("Waiting for approval", page.Find("tr[data-request-id='11']").TextContent);
         Assert.NotNull(page.Find("td.adv-decision textarea#adv-reason-11"));
-        Assert.Equal("crs-primary", page.FindAll("button").First(b => b.TextContent == "Onayla").GetAttribute("class"));
-        Assert.Equal("crs-danger", page.FindAll("button").First(b => b.TextContent == "Reddet").GetAttribute("class"));
+        Assert.Equal("crs-primary", page.FindAll("button").First(b => b.TextContent == "Approve").GetAttribute("class"));
+        Assert.Equal("crs-danger", page.FindAll("button").First(b => b.TextContent == "Reject").GetAttribute("class"));
     }
 
     [Fact]
@@ -153,12 +153,12 @@ public sealed class AdvDecisionTests
         var page = context.Render<AdvisorRequests>();
         page.WaitForAssertion(() => page.Find("textarea#adv-reason-11"));
 
-        var reject = page.FindAll("button").First(b => b.TextContent == "Reddet");
+        var reject = page.FindAll("button").First(b => b.TextContent == "Reject");
         Assert.True(reject.HasAttribute("disabled"));
         await page.Find("textarea#adv-reason-11").InputAsync(new ChangeEventArgs { Value = " Uygun değil " });
-        await page.FindAll("button").First(b => b.TextContent == "Reddet").ClickAsync(new MouseEventArgs());
+        await page.FindAll("button").First(b => b.TextContent == "Reject").ClickAsync(new MouseEventArgs());
 
-        page.WaitForAssertion(() => Assert.Contains("Talep reddedildi", page.Markup));
+        page.WaitForAssertion(() => Assert.Contains("Request rejected", page.Markup));
         using var body = JsonDocument.Parse(Assert.Single(handler.Requests, r => r.Method == "POST").Body!);
         Assert.Equal(("reject", "Uygun değil", 1L), (body.RootElement.GetProperty("decision").GetString(),
             body.RootElement.GetProperty("reason").GetString(), body.RootElement.GetProperty("version").GetInt64()));
@@ -172,9 +172,9 @@ public sealed class AdvDecisionTests
         var page = context.Render<AdvisorRequests>();
         page.WaitForAssertion(() => page.Find("tr[data-request-id='11']"));
 
-        await page.FindAll("button").First(b => b.TextContent == "Onayla").ClickAsync(new MouseEventArgs());
+        await page.FindAll("button").First(b => b.TextContent == "Approve").ClickAsync(new MouseEventArgs());
         page.WaitForAssertion(() => Assert.Equal("adv_course_full", page.Find("[role=alert]").GetAttribute("data-error-code")));
-        Assert.Contains("beklemede kaldı", page.Find("[role=alert]").TextContent);
+        Assert.Contains("remains pending", page.Find("[role=alert]").TextContent);
         Assert.NotNull(page.Find("tr[data-request-id='11']")); // satır kalır
     }
 
@@ -184,7 +184,7 @@ public sealed class AdvDecisionTests
         using var handler = Handler(_ => Error(HttpStatusCode.ServiceUnavailable, "auth_not_ready"));
         await using var context = Context(handler);
         var page = context.Render<AdvisorRequests>();
-        page.WaitForAssertion(() => Assert.Contains("henüz kullanılamıyor", page.Find("[role=alert] h2").TextContent));
+        page.WaitForAssertion(() => Assert.Contains("not available yet", page.Find("[role=alert] h2").TextContent));
         Assert.Empty(page.FindAll("table"));
     }
 }

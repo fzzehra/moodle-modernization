@@ -25,7 +25,7 @@ public sealed class PasswordChangeRequiredMiddleware(RequestDelegate next)
         var auth = context.RequestServices.GetRequiredService<AuthService>();
         if (await auth.RequiresPasswordChangeAsync(user.UserId.Value))
             throw new AppException("password_change_required",
-                "Devam etmek için parolanızı değiştirmeniz gerekiyor.", StatusCodes.Status403Forbidden);
+                "You need to change your password to continue.", StatusCodes.Status403Forbidden);
 
         await next(context);
     }

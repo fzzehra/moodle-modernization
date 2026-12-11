@@ -39,15 +39,15 @@ public static class AuthEndpoints
         api.MapPost("/login", async (LoginRequest request, AuthService auth, CancellationToken ct) =>
         {
             if (string.IsNullOrWhiteSpace(request.Username) || string.IsNullOrWhiteSpace(request.Password))
-                throw AppException.Validation("validation_failed", "Kullanıcı adı ve parola zorunludur.");
+                throw AppException.Validation("validation_failed", "Username and password are required.");
 
             var result = await auth.LoginAsync(request.Username, request.Password, ct);
             return result.Outcome switch
             {
                 LoginOutcome.Success => Results.Ok(new LoginResponse(true, result.RequiresPasswordChange)),
                 LoginOutcome.LockedOut => throw new AppException("account_locked",
-                    "Hesabınız çok sayıda başarısız denemeden sonra kilitlendi. Lütfen daha sonra tekrar deneyin.", 401),
-                _ => throw new AppException("invalid_credentials", "Kullanıcı adı veya parola hatalı.", 401),
+                    "Your account has been locked after too many failed attempts. Please try again later.", 401),
+                _ => throw new AppException("invalid_credentials", "Invalid username or password.", 401),
             };
         }).Produces<LoginResponse>(200).Errors(401, 422);
 
@@ -73,7 +73,7 @@ public static class AuthEndpoints
 
             var changed = await auth.ChangePasswordAsync(user.UserId!.Value, request.CurrentPassword, request.NewPassword, ct);
             if (!changed)
-                throw new AppException("current_password_invalid", "Mevcut parola hatalı.", 400);
+                throw new AppException("current_password_invalid", "The current password is incorrect.", 400);
             return Results.NoContent();
         }).Produces(204).Errors(400, 401, 422);
 
@@ -101,7 +101,7 @@ public static class AuthEndpoints
     private static void RequireAuthenticated(ICurrentUser user)
     {
         if (!user.IsAuthenticated || user.UserId is not > 0)
-            throw new AppException("not_authenticated", "Oturum açmanız gerekiyor.", 401);
+            throw new AppException("not_authenticated", "You need to log in.", 401);
     }
 
     private static RouteHandlerBuilder Errors(this RouteHandlerBuilder endpoint, params int[] statuses)

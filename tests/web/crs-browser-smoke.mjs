@@ -44,7 +44,7 @@ try {
     await command("Network.enable");
     for (const [size, width, height] of [["desktop", 1440, 1000], ["mobile", 390, 844]]) {
         await command("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: size === "mobile" });
-        for (const [slug, path, title] of [["courses", "/courses", "Dersler"], ["details", "/courses/1", "Ders detayı"], ["participants", "/courses/1/participants", "Katılımcılar"]]) {
+        for (const [slug, path, title] of [["courses", "/courses", "Courses"], ["details", "/courses/1", "Course details"], ["participants", "/courses/1/participants", "Participants"]]) {
             await command("Page.navigate", { url: base + path });
             let state;
             const deadline = Date.now() + 30000;
@@ -52,7 +52,7 @@ try {
                 const result = await command("Runtime.evaluate", { returnByValue: true, expression: `JSON.stringify({
                     path: location.pathname, title: document.querySelector('h1')?.textContent,
                     alert: document.querySelector('[role=alert]')?.textContent,
-                    loading: document.body.textContent.includes('yükleniyor'),
+                    loading: document.body.textContent.includes('Loading'),
                     disabled: [...document.querySelectorAll('.crs-heading button')].every(b => b.disabled),
                     forms: document.querySelectorAll('form').length,
                     font: getComputedStyle(document.body).fontFamily,

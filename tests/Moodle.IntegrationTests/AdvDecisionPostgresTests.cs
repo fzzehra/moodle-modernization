@@ -384,7 +384,7 @@ public sealed class AdvDecisionPostgresTests(CrsPostgresFixture fixture) : IClas
 
         await using var s = Open(advisor);
         var error = await Fails(() => s.Service.DecideAsync(id, Approve()), 409, AdvErrorCodes.PrerequisiteNoLongerMet);
-        Assert.Equal("Zorunlu ön şart artık sağlanmıyor; talep beklemede kaldı.", error.Message);
+        Assert.Equal("A required prerequisite is no longer met; the request remains pending.", error.Message);
         await AssertStillPendingAsync(id);
         Assert.Null(await EnrolmentAsync(course, student));
 

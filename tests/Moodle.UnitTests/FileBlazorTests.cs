@@ -50,10 +50,10 @@ public sealed class FileBlazorTests
         await using var context = Context(handler);
         var manager = RenderManager(context);
 
-        manager.WaitForAssertion(() => Assert.Contains("Dosyalar yükleniyor", manager.Markup));
+        manager.WaitForAssertion(() => Assert.Contains("Loading files", manager.Markup));
         Assert.Empty(manager.FindAll("table"));
         pending.SetResult(List(Notes));
-        manager.WaitForAssertion(() => Assert.DoesNotContain("Dosyalar yükleniyor", manager.Markup));
+        manager.WaitForAssertion(() => Assert.DoesNotContain("Loading files", manager.Markup));
     }
 
     [Fact]
@@ -65,8 +65,8 @@ public sealed class FileBlazorTests
 
         manager.WaitForAssertion(() => Assert.Equal(2, manager.FindAll("tbody tr").Count));
         var first = manager.Find("tr[data-file-id='1']");
-        Assert.Contains("1,5 KB", first.TextContent);
-        Assert.Contains("18.11.2026 09:30 UTC", first.TextContent);
+        Assert.Contains("1.5 KB", first.TextContent);
+        Assert.Contains("11/18/2026 9:30 AM UTC", first.TextContent);
         Assert.Contains("2 MB", manager.Find("tr[data-file-id='2']").TextContent);
         var link = first.QuerySelector("[data-testid=download]")!;
         Assert.Equal("api/v1/files/1/content?download=true", link.GetAttribute("href"));
@@ -81,7 +81,7 @@ public sealed class FileBlazorTests
         await using var context = Context(handler);
         var manager = RenderManager(context);
 
-        manager.WaitForAssertion(() => Assert.Contains("henüz dosya yok", manager.Find("[data-testid=file-empty]").TextContent));
+        manager.WaitForAssertion(() => Assert.Contains("no files here yet", manager.Find("[data-testid=file-empty]").TextContent));
         Assert.Empty(manager.FindAll("table"));
     }
 
@@ -96,7 +96,7 @@ public sealed class FileBlazorTests
         Assert.Empty(manager.FindAll("[data-testid=delete]"));
         Assert.Empty(manager.FindAll("[data-testid=upload-panel]"));
         Assert.Empty(manager.FindComponents<InputFile>());
-        Assert.DoesNotContain("İşlem", manager.Find("thead").TextContent);
+        Assert.DoesNotContain("Action", manager.Find("thead").TextContent);
         Assert.Equal(2, manager.FindAll("[data-testid=download]").Count); // okuma sürer
     }
 
@@ -145,7 +145,7 @@ public sealed class FileBlazorTests
         await manager.Find("[role=alertdialog] .crs-danger").ClickAsync(new MouseEventArgs());
 
         manager.WaitForAssertion(() => Assert.True(denied));
-        Assert.Contains("yetkiniz yok", manager.Find("[role=alert]").TextContent);
+        Assert.Contains("do not have permission", manager.Find("[role=alert]").TextContent);
     }
 
     [Fact]
@@ -165,7 +165,7 @@ public sealed class FileBlazorTests
         await manager.Find("tr[data-file-id='1'] [data-testid=delete]").ClickAsync(new MouseEventArgs());
         await manager.Find("[role=alertdialog] .crs-danger").ClickAsync(new MouseEventArgs());
 
-        manager.WaitForAssertion(() => Assert.Contains("zaten silinmiş", manager.Markup));
+        manager.WaitForAssertion(() => Assert.Contains("already deleted", manager.Markup));
         Assert.False(denied);
         Assert.Empty(manager.FindAll("[role=alert]"));
     }
@@ -186,11 +186,11 @@ public sealed class FileBlazorTests
 
         await manager.Find("[data-testid=upload]").ClickAsync(new MouseEventArgs());
         manager.WaitForAssertion(() => Assert.Contains("yeni.txt", manager.Find("[data-testid=draft]").TextContent));
-        Assert.Contains("taslağa yüklendi", manager.Markup);
+        Assert.Contains("uploaded to the draft", manager.Markup);
 
         await manager.Find("[data-testid=commit]").ClickAsync(new MouseEventArgs());
         manager.WaitForAssertion(() => Assert.Equal(3, manager.FindAll("tbody tr").Count));
-        Assert.Contains("1 dosya kaydedildi", manager.Markup);
+        Assert.Contains("Files saved: 1", manager.Markup);
         Assert.Empty(manager.FindAll("[data-testid=draft]"));
 
         var upload = Assert.Single(handler.Requests, r => r.PathAndQuery == DraftFilesPath);
@@ -215,7 +215,7 @@ public sealed class FileBlazorTests
         SelectFile(manager);
         await manager.Find("[data-testid=upload]").ClickAsync(new MouseEventArgs());
 
-        manager.WaitForAssertion(() => Assert.Contains("Yükleme şu an kullanılamıyor", manager.Find("[data-testid=upload-unavailable]").TextContent));
+        manager.WaitForAssertion(() => Assert.Contains("Upload is currently unavailable", manager.Find("[data-testid=upload-unavailable]").TextContent));
         Assert.Empty(manager.FindAll("[role=alert]"));
         Assert.Empty(manager.FindComponents<InputFile>());
         Assert.Equal(2, manager.FindAll("[data-testid=delete]").Count);
@@ -223,11 +223,11 @@ public sealed class FileBlazorTests
     }
 
     [Theory]
-    [InlineData(413, "file_too_large", "boyut sınırını aşıyor")]
-    [InlineData(415, "type_not_allowed", "dosya türü bu alanda kabul edilmiyor")]
+    [InlineData(413, "file_too_large", "exceeds the allowed size limit")]
+    [InlineData(415, "type_not_allowed", "file type is not accepted here")]
     [InlineData(422, "quota_exceeded", "Kotanız doldu.")]
-    [InlineData(409, "name_conflict", "Bu adla bir dosya zaten var")]
-    [InlineData(401, "not_authenticated", "oturum açmanız gerekiyor")]
+    [InlineData(409, "name_conflict", "A file with this name already exists")]
+    [InlineData(401, "not_authenticated", "need to log in")]
     [InlineData(503, "auth_not_ready", "AUTH")]
     public async Task FILE_yukleme_hatalari_Turkce_aciklanir(int status, string code, string text)
     {
@@ -267,11 +267,11 @@ public sealed class FileBlazorTests
     }
 
     [Theory]
-    [InlineData(401, "not_authenticated", "oturum açmanız gerekiyor", "Oturum açmanız gerekiyor")]
-    [InlineData(403, "forbidden", "yetkiniz yok", "İşlem tamamlanamadı")]
-    [InlineData(404, "not_found", "bulunamadı", "İşlem tamamlanamadı")]
-    [InlineData(503, "auth_not_ready", "AUTH", "Dosya işlemleri henüz kullanılamıyor")]
-    [InlineData(500, "internal_error", "daha sonra", "İşlem tamamlanamadı")]
+    [InlineData(401, "not_authenticated", "need to log in", "You need to log in")]
+    [InlineData(403, "forbidden", "do not have permission", "The action could not be completed")]
+    [InlineData(404, "not_found", "not found", "The action could not be completed")]
+    [InlineData(503, "auth_not_ready", "AUTH", "File actions are not available yet")]
+    [InlineData(500, "internal_error", "try again later", "The action could not be completed")]
     public async Task FILE_liste_hatalari_ic_ayrinti_gostermeden_aciklanir_ve_yeniden_denenir(int status, string code, string text, string heading)
     {
         using var handler = Handler(_ => Error((HttpStatusCode)status, code));
@@ -299,7 +299,7 @@ public sealed class FileBlazorTests
         var page = context.Render<CourseFiles>(p => p.Add(x => x.CourseId, 7));
 
         page.WaitForAssertion(() => Assert.Equal(2, page.FindAll("tbody tr").Count));
-        Assert.Equal("Ders dosyaları", page.Find("h1").TextContent);
+        Assert.Equal("Course files", page.Find("h1").TextContent);
         Assert.Equal(ListPath, handler.Requests.First().PathAndQuery);
         Assert.NotEmpty(page.FindAll("[data-testid=upload-panel]")); // yetki bilinmiyor: önce denetimler görünür
 
@@ -333,7 +333,7 @@ public sealed class FileBlazorTests
         await page.Find("#draft-ttl-hours").ChangeAsync(new ChangeEventArgs { Value = "48" });
         await page.Find("form").SubmitAsync();
 
-        page.WaitForAssertion(() => Assert.Contains("Dosya ayarları kaydedildi", page.Markup));
+        page.WaitForAssertion(() => Assert.Contains("File settings saved", page.Markup));
         using var body = JsonDocument.Parse(Assert.Single(handler.Requests, r => r.Method == "PUT").Body!);
         Assert.Equal(48, body.RootElement.GetProperty("draftTtlHours").GetInt32());
         Assert.Equal(52428800, body.RootElement.GetProperty("maxFileBytes").GetInt64());
@@ -387,15 +387,15 @@ public sealed class FileBlazorTests
 
         await page.Find("[data-testid=run-maintenance]").ClickAsync(new MouseEventArgs());
 
-        page.WaitForAssertion(() => Assert.Equal("Temizlik zaten çalışıyor", page.Find("[role=alert] h2").TextContent));
-        Assert.Contains("Temizlik zaten çalışıyor", page.Find("[role=alert] p").TextContent);
+        page.WaitForAssertion(() => Assert.Equal("Cleanup is already running", page.Find("[role=alert] h2").TextContent));
+        Assert.Contains("Cleanup is already running", page.Find("[role=alert] p").TextContent);
         Assert.Empty(page.FindAll("[data-testid=maintenance-result]"));
         Assert.NotEmpty(page.FindAll("form")); // ayar formu kalır
     }
 
     [Theory]
-    [InlineData(403, "forbidden", "yetkiniz yok")]
-    [InlineData(401, "not_authenticated", "oturum açmanız gerekiyor")]
+    [InlineData(403, "forbidden", "do not have permission")]
+    [InlineData(401, "not_authenticated", "need to log in")]
     [InlineData(503, "auth_not_ready", "AUTH")]
     public async Task FILE_yonetici_olmayan_ayar_formunu_goremez(int status, string code, string text)
     {

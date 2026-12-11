@@ -22,7 +22,7 @@ public sealed class AdvCourseDeletionGuard(AdvDbContext adv, CrsDbContext crs) :
             rule => rule.RequiredCourseId == courseId && rule.CourseId != courseId, ct))
         {
             throw new CrsConflictException(ICourseDeletionGuard.PrerequisiteConflict,
-                "Ders başka bir dersin ön koşulu olduğu için silinemez.");
+                "The course cannot be deleted because it is a prerequisite of another course.");
         }
 
         var result = await operation();

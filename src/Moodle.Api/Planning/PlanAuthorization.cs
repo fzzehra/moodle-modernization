@@ -30,7 +30,7 @@ public sealed class PlanAuthorization(ICurrentUser user, IAccessPolicy policy, I
         if (callerId == studentId) return callerId;
         if (await policy.HasCapabilityAsync(callerId, CapabilityRules.PlanViewAll, ContextRef.Site, ct)) return callerId;
         if (await advisors.FindActiveAdvisorIdAsync(studentId, ct) == callerId) return callerId;
-        throw new AppException("forbidden", "Bu öğrencinin planını görüntüleme yetkiniz yok.", 403);
+        throw new AppException("forbidden", "You do not have permission to view this student's plan.", 403);
     }
 
     private void RequireIdentity()
@@ -38,9 +38,9 @@ public sealed class PlanAuthorization(ICurrentUser user, IAccessPolicy policy, I
         // Depodaki AUTH sahteleri yönetici gibi davranır; PLAN bu sahtelerle hiçbir ortamda açılmaz (GRD ile aynı kural).
         if (user is FakeCurrentUser or UnavailableIdentity || policy is FakeAccessPolicy or UnavailableIdentity)
             throw new AppException("auth_not_ready",
-                "PLAN API için gerçek AUTH kimlik ve yetki servisleri henüz bağlı değil.", 503);
+                "The real AUTH identity and permission services are not connected to the PLAN API yet.", 503);
 
         if (!user.IsAuthenticated || user.UserId is not > 0)
-            throw new AppException("not_authenticated", "Oturum açmanız gerekiyor.", 401);
+            throw new AppException("not_authenticated", "You need to log in.", 401);
     }
 }

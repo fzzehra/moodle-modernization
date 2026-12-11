@@ -47,7 +47,7 @@ public sealed class GrdApiClient(HttpClient http) : IDisposable
         HttpResponseMessage response;
         try { response = await http.SendAsync(request, ct); }
         catch (Exception ex) when (ex is HttpRequestException or JSException || ex is OperationCanceledException && !ct.IsCancellationRequested)
-        { throw new GrdApiException(0, "connection_failed", "Sunucuya ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin."); }
+        { throw new GrdApiException(0, "connection_failed", "Could not reach the server. Check your connection and try again."); }
 
         using (response)
         {
@@ -88,31 +88,31 @@ public sealed class GrdApiClient(HttpClient http) : IDisposable
     internal static string Friendly(HttpStatusCode status, string? code, string? message) => (status, code) switch
     {
         (HttpStatusCode.ServiceUnavailable, "auth_not_ready") =>
-            "Not işlemleri şu anda kullanılamıyor. Kimlik ve yetkilendirme sistemi (AUTH) henüz hazır değil. Hazır olduğunda bu ekrandan işlem yapabilirsiniz.",
+            "Grade actions are currently unavailable. The authentication and authorization system (AUTH) is not ready yet. You can use this page once it is ready.",
         (HttpStatusCode.Unauthorized, _) =>
-            "Notları görmek için oturum açmanız gerekiyor. Oturum açıp yeniden deneyin.",
+            "You need to log in to view grades. Log in and try again.",
         (HttpStatusCode.Forbidden, _) =>
-            "Bu notları görüntüleme veya düzenleme yetkiniz yok.",
+            "You do not have permission to view or edit these grades.",
         (HttpStatusCode.NotFound, _) =>
-            "İstenen ödev, ders veya öğrenci bulunamadı. Öğrencinin derse kayıtlı olduğundan emin olun.",
+            "The requested assignment, course or student was not found. Make sure the student is enrolled in the course.",
         (HttpStatusCode.Conflict, "grade_locked") =>
-            "Bu not defterde korunuyor: not kilitli olduğu için puan değiştirilemez.",
+            "This grade is protected in the gradebook: it is locked, so it cannot be changed.",
         (HttpStatusCode.Conflict, "grade_overridden") =>
-            "Bu not defterde korunuyor: not defterde elle değiştirildiği için ödev puanı aktarılamaz.",
+            "This grade is protected in the gradebook: it has been overridden, so the assignment grade cannot be transferred.",
         (HttpStatusCode.Conflict, "version_conflict") =>
-            "Bu değerlendirmeyi siz düzenlerken başka biri değiştirdi. Güncel puanı görmek için yenileyin.",
+            "Someone else changed this assessment while you were editing it. Refresh to see the current grade.",
         (HttpStatusCode.Conflict, _) =>
-            "İşlem mevcut kayıtlarla çakışıyor. Sayfayı yenileyip yeniden deneyin.",
+            "The action conflicts with existing records. Refresh the page and try again.",
         (HttpStatusCode.UnprocessableEntity, _) when !string.IsNullOrWhiteSpace(message) => message,
         (HttpStatusCode.UnprocessableEntity, _) =>
-            "Girilen değer geçersiz. Alanları kontrol edip yeniden deneyin.",
+            "The entered value is invalid. Check the fields and try again.",
         (HttpStatusCode.BadRequest, _) =>
-            "İstek geçersiz. Sayfayı yenileyip yeniden deneyin.",
-        _ => "İşlem tamamlanamadı. Lütfen daha sonra yeniden deneyin."
+            "Invalid request. Refresh the page and try again.",
+        _ => "The action could not be completed. Please try again later."
     };
 
     private static GrdApiException InvalidResponse() =>
-        new(0, "invalid_response", "Sunucudan beklenen yanıt alınamadı. Lütfen yeniden deneyin.");
+        new(0, "invalid_response", "The server did not return the expected response. Please try again.");
 
     public void Dispose() => http.Dispose();
 }

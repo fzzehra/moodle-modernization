@@ -7,10 +7,10 @@ namespace Moodle.IntegrationTests;
 public sealed class GrdBlazorHostingTests(GrdUnavailableAuthFactory factory) : IClassFixture<GrdUnavailableAuthFactory>
 {
     [Theory]
-    [InlineData("/assignments/1/learners/3/grade", "Ödev puanı")]
-    [InlineData("/assignments/1/learners/3/grade?attempt=2", "Ödev puanı")]
-    [InlineData("/courses/1/my-grades", "Notlarım")]
-    [InlineData("/courses/1/gradebook", "Not defteri")]
+    [InlineData("/assignments/1/learners/3/grade", "Assignment grade")]
+    [InlineData("/assignments/1/learners/3/grade?attempt=2", "Assignment grade")]
+    [InlineData("/courses/1/my-grades", "My grades")]
+    [InlineData("/courses/1/gradebook", "Gradebook")]
     public async Task GRD_pages_use_the_existing_shell_and_prerender_loading(string path, string heading)
     {
         using var client = factory.CreateClient();
@@ -19,10 +19,10 @@ public sealed class GrdBlazorHostingTests(GrdUnavailableAuthFactory factory) : I
         var html = await response.Content.ReadAsStringAsync();
         Assert.Contains($"<h1>{heading}</h1>", html);
         Assert.Contains("app-shell", html);
-        Assert.Contains("Notlar</a>", html);
-        Assert.Contains("Dersler</a>", html);
+        Assert.Contains("Grades</a>", html);
+        Assert.Contains("Courses</a>", html);
         Assert.Contains("blazor.web", html);
-        Assert.Contains("Not bilgileri y", html); // API yüklemesi etkileşimli render'dan sonra başlar.
+        Assert.Contains("Loading gra", html); // API yüklemesi etkileşimli render'dan sonra başlar.
         Assert.Contains("_content/Moodle.Web/grd.css", html);
         Assert.DoesNotContain("<form", html);
         Assert.DoesNotContain("<table", html);
@@ -33,7 +33,7 @@ public sealed class GrdBlazorHostingTests(GrdUnavailableAuthFactory factory) : I
     {
         using var client = factory.CreateClient();
         var html = await client.GetStringAsync("/grades");
-        Assert.Contains("<h1>Notlar</h1>", html);
+        Assert.Contains("<h1>Grades</h1>", html);
         Assert.Contains("grades-course", html);
         Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/_content/Moodle.Web/grd.css")).StatusCode);
         Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/_content/Moodle.Web/grd-api.js")).StatusCode);
@@ -47,6 +47,6 @@ public sealed class GrdBlazorHostingTests(GrdUnavailableAuthFactory factory) : I
         var error = await Assert.ThrowsAsync<GrdApiException>(() => client.MyGradesAsync(1));
         Assert.Equal(HttpStatusCode.Unauthorized, error.Status);
         Assert.Equal("not_authenticated", error.Code);
-        Assert.Contains("oturum açmanız gerekiyor", error.Message);
+        Assert.Contains("need to log in", error.Message);
     }
 }

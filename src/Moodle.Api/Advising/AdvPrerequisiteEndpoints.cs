@@ -76,7 +76,7 @@ public static class AdvPrerequisiteEndpoints
         {
             await auth.RequireAsync(CapabilityRules.AdvPrerequisiteManage, ContextRef.ForCourse(courseId), ct);
             if (version is null)
-                throw new AppException("validation_failed", "Silme için version sorgu parametresi zorunludur.", 400);
+                throw new AppException("validation_failed", "The version query parameter is required for deletion.", 400);
             await prerequisites.DeleteAsync(courseId, ruleId, version.Value, ct);
             return TypedResults.NoContent();
         }).AddEndpointFilter<CookieWriteProtection>();

@@ -24,7 +24,7 @@ public sealed class CategoryPatchRequest
     public string? Name
     {
         get => _name;
-        init => _name = value ?? throw new JsonException("Name null olamaz.");
+        init => _name = value ?? throw new JsonException("Name cannot be null.");
     }
     public int? ParentId
     {
@@ -48,22 +48,22 @@ public sealed class CoursePatchRequest
     public int? CategoryId
     {
         get => _categoryId;
-        init => _categoryId = value ?? throw new JsonException("CategoryId null olamaz.");
+        init => _categoryId = value ?? throw new JsonException("CategoryId cannot be null.");
     }
     public string? FullName
     {
         get => _fullName;
-        init => _fullName = value ?? throw new JsonException("FullName null olamaz.");
+        init => _fullName = value ?? throw new JsonException("FullName cannot be null.");
     }
     public string? ShortName
     {
         get => _shortName;
-        init => _shortName = value ?? throw new JsonException("ShortName null olamaz.");
+        init => _shortName = value ?? throw new JsonException("ShortName cannot be null.");
     }
     public bool? Visible
     {
         get => _visible;
-        init => _visible = value ?? throw new JsonException("Visible null olamaz.");
+        init => _visible = value ?? throw new JsonException("Visible cannot be null.");
     }
     public string? IdNumber
     {
@@ -93,12 +93,12 @@ public sealed class EnrolmentPatchRequest
     public bool? Suspended
     {
         get => _suspended;
-        init => _suspended = value ?? throw new JsonException("Suspended null olamaz.");
+        init => _suspended = value ?? throw new JsonException("Suspended cannot be null.");
     }
     public string? Role
     {
         get => _role;
-        init => _role = value ?? throw new JsonException("Role null olamaz.");
+        init => _role = value ?? throw new JsonException("Role cannot be null.");
     }
     // CRS-FR-07: gönderilmeyen tarih değişmez; açıkça null gönderilen tarih temizlenir (ders PATCH'iyle aynı).
     private DateTimeOffset? _startsAt;

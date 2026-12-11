@@ -50,7 +50,7 @@ public sealed partial class AdvCompletionManagementService(
         if (current?.Source == CompletionSource.MoodleImport)
             throw Imported();
         if (!await auth.Users.AnyAsync(target => studentUserId > 0 && target.Id == studentUserId && !target.Deleted, ct))
-            throw AppException.NotFound("Hedef kullanıcı bulunamadı.");
+            throw AppException.NotFound("Target user not found.");
 
         var manual = rows.Where(row => row.Source == CompletionSource.Manual);
         string operation;
@@ -90,22 +90,22 @@ public sealed partial class AdvCompletionManagementService(
     {
         if (user is UnavailableIdentity || access is UnavailableIdentity ||
             (!allowDevelopmentIdentity && (user is FakeCurrentUser || access is FakeAccessPolicy)))
-            throw new AppException("auth_not_ready", "ADV API için gerçek AUTH kimlik ve yetki servisleri henüz bağlı değil.", 503);
+            throw new AppException("auth_not_ready", "The real AUTH identity and permission services are not connected to the ADV API yet.", 503);
         if (!user.IsAuthenticated || user.UserId is not > 0)
-            throw new AppException("not_authenticated", "Oturum açmanız gerekiyor.", 401);
+            throw new AppException("not_authenticated", "You need to log in.", 401);
         var actorId = user.UserId.Value;
         if (!await access.HasCapabilityAsync(actorId, CapabilityRules.AdvCompletionManage, ContextRef.ForCourse(courseId), ct))
-            throw new AppException("forbidden", "Bu işlem için yetkiniz yok.", 403);
+            throw new AppException("forbidden", "You do not have permission to do this.", 403);
         return actorId;
     }
 
     internal static AppException Imported() =>
-        AppException.Conflict("adv_completion_imported", "Moodle'dan aktarılan tamamlama kaydı değiştirilemez veya silinemez.");
+        AppException.Conflict("adv_completion_imported", "A completion record imported from Moodle cannot be changed or deleted.");
 
     private async Task RequireAvailableCourseAsync(int courseId, CancellationToken ct)
     {
         if (!await AdvCourseLifecycleLock.IsCourseAvailableAsync(crs, courseId, ct))
-            throw AppException.NotFound("Ders bulunamadı.");
+            throw AppException.NotFound("Course not found.");
     }
 
     [LoggerMessage(Level = LogLevel.Information,

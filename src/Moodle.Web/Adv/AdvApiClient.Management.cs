@@ -25,15 +25,15 @@ public sealed partial class AdvApiClient
 
     private static string ManagementMessage(HttpStatusCode status, string? code, string? message) => (status, code) switch
     {
-        (HttpStatusCode.Unauthorized, _) => "Bu sayfayı kullanmak için oturum açın.",
-        (HttpStatusCode.Forbidden, _) => "Bu ders için yönetim yetkiniz yok.",
-        (HttpStatusCode.NotFound, _) => message ?? "Ders veya hedef kullanıcı bulunamadı.",
-        (HttpStatusCode.ServiceUnavailable, "auth_not_ready") => "Kimlik ve yetkilendirme sistemi henüz hazır değil.",
-        (HttpStatusCode.Conflict, "adv_completion_imported") => "Moodle’dan aktarılan kayıt değiştirilemez veya silinemez.",
-        (HttpStatusCode.Conflict, "version_conflict") => "Ayarlar başka bir işlemle değişti. Taslağınız duruyor. Güncel ayarları yükleyip karşılaştırın.",
-        (HttpStatusCode.UnprocessableEntity, _) => message ?? "Girilen değerleri kontrol edin.",
-        (HttpStatusCode.BadRequest, _) => "İstek geçersiz. Girilen değerleri kontrol edin.",
-        _ => "İşlem tamamlanamadı. Lütfen yeniden deneyin."
+        (HttpStatusCode.Unauthorized, _) => "Log in to use this page.",
+        (HttpStatusCode.Forbidden, _) => "You do not have permission to manage this course.",
+        (HttpStatusCode.NotFound, _) => message ?? "The course or target user was not found.",
+        (HttpStatusCode.ServiceUnavailable, "auth_not_ready") => "The authentication and authorization system is not ready yet.",
+        (HttpStatusCode.Conflict, "adv_completion_imported") => "Records imported from Moodle cannot be changed or deleted.",
+        (HttpStatusCode.Conflict, "version_conflict") => "The settings were changed by another action. Your draft is kept. Load the current settings and compare.",
+        (HttpStatusCode.UnprocessableEntity, _) => message ?? "Check the entered values.",
+        (HttpStatusCode.BadRequest, _) => "Invalid request. Check the entered values.",
+        _ => "The action could not be completed. Please try again."
     };
 }
 

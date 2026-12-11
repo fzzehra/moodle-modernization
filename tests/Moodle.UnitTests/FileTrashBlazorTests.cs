@@ -37,11 +37,11 @@ public sealed class FileTrashBlazorTests
 
         trash.WaitForAssertion(() => Assert.Equal(2, trash.FindAll("tbody tr").Count));
         var first = trash.Find("tr[data-file-id='1']");
-        Assert.Contains("1,5 KB", first.TextContent);
-        Assert.Contains("07.12.2026 10:00 UTC", first.TextContent);
-        Assert.Equal("08.12.2026 10:00 UTC", first.QuerySelector("[data-testid=purge-at]")!.TextContent);
+        Assert.Contains("1.5 KB", first.TextContent);
+        Assert.Contains("12/7/2026 10:00 AM UTC", first.TextContent);
+        Assert.Equal("12/8/2026 10:00 AM UTC", first.QuerySelector("[data-testid=purge-at]")!.TextContent);
         Assert.Empty(first.QuerySelectorAll("[data-testid=restore-name]"));
-        Assert.Equal("Geri al", first.QuerySelector("[data-testid=restore]")!.TextContent);
+        Assert.Equal("Restore", first.QuerySelector("[data-testid=restore]")!.TextContent);
         Assert.Equal(new FileWebRequest("GET", TrashPath, null), Assert.Single(handler.Requests));
     }
 
@@ -52,7 +52,7 @@ public sealed class FileTrashBlazorTests
         await using var context = Context(handler);
         var trash = Render(context);
 
-        trash.WaitForAssertion(() => Assert.Contains("Çöp kutusu boş", trash.Find("[data-testid=trash-empty]").TextContent));
+        trash.WaitForAssertion(() => Assert.Contains("The trash is empty", trash.Find("[data-testid=trash-empty]").TextContent));
         Assert.Empty(trash.FindAll("table"));
     }
 
@@ -73,7 +73,7 @@ public sealed class FileTrashBlazorTests
 
         await trash.Find("tr[data-file-id='1'] [data-testid=restore]").ClickAsync(new MouseEventArgs());
 
-        trash.WaitForAssertion(() => Assert.Contains("\"SENG101 Ders Notları.pdf\" geri alındı.", trash.Markup));
+        trash.WaitForAssertion(() => Assert.Contains("\"SENG101 Ders Notları.pdf\" restored.", trash.Markup));
         Assert.Empty(trash.FindAll("tr[data-file-id='1']"));
         using var body = JsonDocument.Parse(Assert.Single(handler.Requests, r => r.Method == "POST").Body!);
         Assert.Equal(JsonValueKind.Null, body.RootElement.GetProperty("name").ValueKind);
@@ -92,14 +92,14 @@ public sealed class FileTrashBlazorTests
         var trash = Render(context);
         trash.WaitForAssertion(() => Assert.NotEmpty(trash.FindAll("[data-testid=restore-name]")));
 
-        Assert.Contains("bu adla etkin bir dosya var", trash.Find("[data-testid=name-taken]").TextContent);
+        Assert.Contains("an active file with this name exists", trash.Find("[data-testid=name-taken]").TextContent);
         Assert.Equal("hafta2 (1).pptx", trash.Find("[data-testid=restore-name]").GetAttribute("value"));
-        Assert.Equal("Yeni adla geri al", trash.Find("[data-testid=restore]").TextContent);
+        Assert.Equal("Restore with new name", trash.Find("[data-testid=restore]").TextContent);
 
         await trash.Find("[data-testid=restore-name]").ChangeAsync(new ChangeEventArgs { Value = "  hafta2-eski.pptx " });
         await trash.Find("[data-testid=restore]").ClickAsync(new MouseEventArgs());
 
-        trash.WaitForAssertion(() => Assert.Contains("\"hafta2.pptx\", \"hafta2-eski.pptx\" adıyla geri alındı.", trash.Markup));
+        trash.WaitForAssertion(() => Assert.Contains("\"hafta2.pptx\" restored as \"hafta2-eski.pptx\".", trash.Markup));
         using var body = JsonDocument.Parse(Assert.Single(handler.Requests, r => r.Method == "POST").Body!);
         Assert.Equal("hafta2-eski.pptx", body.RootElement.GetProperty("name").GetString());
     }
@@ -136,7 +136,7 @@ public sealed class FileTrashBlazorTests
 
         await trash.Find("[data-testid=restore]").ClickAsync(new MouseEventArgs());
 
-        trash.WaitForAssertion(() => Assert.Contains("Bu adla etkin bir dosya var", trash.Find("[role=alert]").TextContent));
+        trash.WaitForAssertion(() => Assert.Contains("An active file with this name exists", trash.Find("[role=alert]").TextContent));
         Assert.Equal("file_name_conflict", trash.Find("[role=alert]").GetAttribute("data-error-code"));
         Assert.Equal("SENG101 Ders Notları (1).pdf", trash.Find("[data-testid=restore-name]").GetAttribute("value"));
         Assert.DoesNotContain("Password=private detail", trash.Markup);
@@ -159,7 +159,7 @@ public sealed class FileTrashBlazorTests
 
         await trash.Find("tr[data-file-id='1'] [data-testid=restore]").ClickAsync(new MouseEventArgs());
 
-        trash.WaitForAssertion(() => Assert.Contains("Geri alma süresi dolmuş", trash.Find("[role=alert]").TextContent));
+        trash.WaitForAssertion(() => Assert.Contains("The restore period has expired", trash.Find("[role=alert]").TextContent));
         Assert.Empty(trash.FindAll("tr[data-file-id='1']"));
         Assert.Single(trash.FindAll("tbody tr"));
     }
@@ -200,8 +200,8 @@ public sealed class FileTrashBlazorTests
         await trash.Find("[data-testid=restore]").ClickAsync(new MouseEventArgs());
 
         trash.WaitForAssertion(() => Assert.Empty(trash.FindAll("[data-testid=restore]")));
-        Assert.Contains("yetkiniz yok", trash.Find("[role=alert]").TextContent);
-        Assert.DoesNotContain("İşlem", trash.Find("thead").TextContent);
+        Assert.Contains("do not have permission", trash.Find("[role=alert]").TextContent);
+        Assert.DoesNotContain("Action", trash.Find("thead").TextContent);
         Assert.NotEmpty(trash.FindAll("tr[data-file-id='1']"));
     }
 
@@ -221,13 +221,13 @@ public sealed class FileTrashBlazorTests
 
         await trash.Find("[data-testid=restore]").ClickAsync(new MouseEventArgs());
 
-        trash.WaitForAssertion(() => Assert.Contains("artık çöpte değil", trash.Markup));
+        trash.WaitForAssertion(() => Assert.Contains("no longer in the trash", trash.Markup));
         Assert.Empty(trash.FindAll("[role=alert]"));
         Assert.NotEmpty(trash.FindAll("[data-testid=trash-empty]"));
     }
 
     [Theory]
-    [InlineData(401, "not_authenticated", "oturum açmanız gerekiyor")]
+    [InlineData(401, "not_authenticated", "need to log in")]
     [InlineData(503, "auth_not_ready", "AUTH")]
     public async Task FILE_cop_kutusu_yuklenemezse_hata_ve_yeniden_dene_gosterir(int status, string code, string text)
     {
@@ -248,7 +248,7 @@ public sealed class FileTrashBlazorTests
         var page = context.Render<CourseFileTrash>(p => p.Add(x => x.CourseId, 7));
 
         page.WaitForAssertion(() => Assert.Single(page.FindAll("tbody tr")));
-        Assert.Equal("Çöp kutusu", page.Find("h1").TextContent);
+        Assert.Equal("Trash", page.Find("h1").TextContent);
         Assert.NotNull(page.Find("nav a[href='courses/7/files']"));
         Assert.Equal(TrashPath, Assert.Single(handler.Requests).PathAndQuery);
     }
@@ -264,9 +264,9 @@ public sealed class FileTrashBlazorTests
     }
 
     [Theory]
-    [InlineData(HttpStatusCode.Conflict, "file_name_conflict", "Yeni bir ad")]
-    [InlineData(HttpStatusCode.Gone, "restore_expired", "süresi dolmuş")]
-    [InlineData(HttpStatusCode.BadRequest, "invalid_name", "uzantısı değişmeyen")]
+    [InlineData(HttpStatusCode.Conflict, "file_name_conflict", "Enter a new name")]
+    [InlineData(HttpStatusCode.Gone, "restore_expired", "restore period has expired")]
+    [InlineData(HttpStatusCode.BadRequest, "invalid_name", "keeps the extension")]
     public async Task FILE_geri_alma_hatalari_anlasilir_Turkce_mesaja_cevrilir(HttpStatusCode status, string code, string text)
     {
         using var handler = Handler(_ => Error(status, code));

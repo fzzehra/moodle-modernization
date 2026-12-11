@@ -20,7 +20,7 @@ public sealed record AdvisorDecisionBody(
         {
             "approve" => AdvisorDecision.Approve,
             "reject" => AdvisorDecision.Reject,
-            _ => throw AppException.Validation("invalid_decision", "Karar 'approve' ya da 'reject' olmalıdır."),
+            _ => throw AppException.Validation("invalid_decision", "Decision must be 'approve' or 'reject'."),
         },
         Reason, Version);
 }
@@ -40,9 +40,9 @@ public sealed class AdvDecisionAuthorization(ICurrentUser user, IAccessPolicy po
     {
         if (user is FakeCurrentUser or UnavailableIdentity || policy is FakeAccessPolicy or UnavailableIdentity)
             throw new AppException("auth_not_ready",
-                "ADV API için gerçek AUTH kimlik ve yetki servisleri henüz bağlı değil.", 503);
+                "The real AUTH identity and permission services are not connected to the ADV API yet.", 503);
         if (!user.IsAuthenticated || user.UserId is not > 0)
-            throw new AppException("not_authenticated", "Oturum açmanız gerekiyor.", 401);
+            throw new AppException("not_authenticated", "You need to log in.", 401);
     }
 }
 
@@ -68,7 +68,7 @@ public static class AdvDecisionEndpoints
         {
             auth.RequireSession();
             if (!string.Equals(status, "pending", StringComparison.OrdinalIgnoreCase))
-                throw AppException.Validation("invalid_status", "Yalnızca status=pending desteklenir.");
+                throw AppException.Validation("invalid_status", "Only status=pending is supported.");
             var pending = await decisions.ListPendingAsync(advisorId, ct);
             var names = new Dictionary<int, string?>();
             foreach (var courseId in pending.Select(r => r.CourseId).Distinct())

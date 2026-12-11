@@ -151,7 +151,7 @@ public sealed class AdvStudentUiBackendTests(CrsApiFixture fixture) : IClassFixt
         var names = await AdvCourseNames.ResolveAsync(crs, prerequisites.UnmetHard.Select(r => r.RequiredCourseId), default);
         Assert.Equal("UiVisibleHardCourse", names[visible].FullName);
         var forced = await AdvCourseNames.ResolveAsync(crs, [hidden], default);
-        Assert.Equal($"Ders #{hidden}", AdvCourseNames.Label(forced, hidden));
+        Assert.Equal($"Course #{hidden}", AdvCourseNames.Label(forced, hidden));
 
         // API: 422 öğrenciye sunucunun maskelenmiş mesajıyla iletilir; talep oluşmaz.
         var failure = await Assert.ThrowsAsync<AdvApiException>(() => api.SubmitAsync(course));

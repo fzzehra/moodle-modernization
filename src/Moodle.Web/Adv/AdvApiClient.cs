@@ -28,7 +28,7 @@ public sealed partial class AdvApiClient(HttpClient http) : IDisposable
         HttpResponseMessage response;
         try { response = await http.SendAsync(request, ct); }
         catch (Exception ex) when (ex is HttpRequestException or JSException || ex is OperationCanceledException && !ct.IsCancellationRequested)
-        { throw new AdvApiException(0, "connection_failed", "Sunucuya ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin."); }
+        { throw new AdvApiException(0, "connection_failed", "Could not reach the server. Check your connection and try again."); }
 
         using (response)
         {
@@ -70,27 +70,27 @@ public sealed partial class AdvApiClient(HttpClient http) : IDisposable
     public static string Friendly(HttpStatusCode status, string? code, string? message) => (status, code) switch
     {
         (HttpStatusCode.ServiceUnavailable, "auth_not_ready") =>
-            "Danışman onayları şu anda kullanılamıyor. Kimlik ve yetkilendirme sistemi (AUTH) henüz hazır değil.",
-        (HttpStatusCode.Unauthorized, _) => "Talepleri görmek için oturum açmanız gerekiyor. Oturum açıp yeniden deneyin.",
-        (HttpStatusCode.Forbidden, _) => "Bu talep için karar yetkiniz yok. Yalnızca öğrencinin danışmanı karar verebilir.",
-        (HttpStatusCode.NotFound, _) => "Talep ya da ders bulunamadı. Listeyi yenileyin.",
-        (HttpStatusCode.Conflict, "version_conflict") => "Bu talep siz incelerken değişti. Listeyi yenileyip yeniden deneyin.",
-        (HttpStatusCode.Conflict, "adv_request_not_pending") => "Talep artık beklemede değil. Listeyi yenileyin.",
-        (HttpStatusCode.Conflict, "adv_course_full") => "Dersin kontenjanı dolu. Talep beklemede kaldı.",
-        (HttpStatusCode.Conflict, "adv_prerequisite_no_longer_met") => "Öğrenci zorunlu ön şartı artık sağlamıyor. Talep beklemede kaldı.",
+            "Advisor approvals are currently unavailable. The authentication and authorization system (AUTH) is not ready yet.",
+        (HttpStatusCode.Unauthorized, _) => "You need to log in to view requests. Log in and try again.",
+        (HttpStatusCode.Forbidden, _) => "You cannot decide on this request. Only the student's advisor can decide.",
+        (HttpStatusCode.NotFound, _) => "The request or course was not found. Refresh the list.",
+        (HttpStatusCode.Conflict, "version_conflict") => "This request changed while you were reviewing it. Refresh the list and try again.",
+        (HttpStatusCode.Conflict, "adv_request_not_pending") => "The request is no longer pending. Refresh the list.",
+        (HttpStatusCode.Conflict, "adv_course_full") => "The course is full. The request remains pending.",
+        (HttpStatusCode.Conflict, "adv_prerequisite_no_longer_met") => "The student no longer meets a required prerequisite. The request remains pending.",
         (HttpStatusCode.Conflict, "adv_enrolment_conflict") =>
-            "Öğrencinin bu derste askıda, süresi dolmuş, henüz başlamamış ya da başka rolde bir kaydı var. Talep beklemede kaldı.",
-        (HttpStatusCode.Conflict, "adv_already_enrolled") => "Öğrenci bu derse zaten kayıtlı; talep reddedilemez.",
-        (HttpStatusCode.Conflict, _) => "İşlem mevcut kayıtlarla çakışıyor. Talep beklemede kaldı; listeyi yenileyin.",
-        (HttpStatusCode.UnprocessableEntity, "adv_reason_required") => "Ret için gerekçe yazmanız gerekiyor.",
-        (HttpStatusCode.UnprocessableEntity, "adv_reason_too_long") => "Gerekçe en fazla 1000 karakter olabilir.",
+            "The student has a suspended, expired, not yet started or different-role enrolment in this course. The request remains pending.",
+        (HttpStatusCode.Conflict, "adv_already_enrolled") => "The student is already enrolled in this course; the request cannot be rejected.",
+        (HttpStatusCode.Conflict, _) => "The action conflicts with existing records. The request remains pending; refresh the list.",
+        (HttpStatusCode.UnprocessableEntity, "adv_reason_required") => "You need to give a reason to reject.",
+        (HttpStatusCode.UnprocessableEntity, "adv_reason_too_long") => "The reason can be at most 1000 characters.",
         (HttpStatusCode.UnprocessableEntity, _) when !string.IsNullOrWhiteSpace(message) => message,
-        (HttpStatusCode.UnprocessableEntity or HttpStatusCode.BadRequest, _) => "İstek geçersiz. Sayfayı yenileyip yeniden deneyin.",
-        _ => "İşlem tamamlanamadı. Lütfen daha sonra yeniden deneyin."
+        (HttpStatusCode.UnprocessableEntity or HttpStatusCode.BadRequest, _) => "Invalid request. Refresh the page and try again.",
+        _ => "The action could not be completed. Please try again later."
     };
 
     private static AdvApiException InvalidResponse() =>
-        new(0, "invalid_response", "Sunucudan beklenen yanıt alınamadı. Lütfen yeniden deneyin.");
+        new(0, "invalid_response", "The server did not return the expected response. Please try again.");
 
     public void Dispose() => http.Dispose();
 }

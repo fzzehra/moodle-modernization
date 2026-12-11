@@ -10,7 +10,7 @@ public sealed class CookieWriteProtection(IAntiforgery antiforgery) : IEndpointF
         var http=context.HttpContext;
         if(http.User.Identity?.IsAuthenticated==true && http.Request.Method is not ("GET" or "HEAD" or "OPTIONS")) {
             try { await antiforgery.ValidateRequestAsync(http); }
-            catch(AntiforgeryValidationException) { throw new AppException("invalid_csrf","İstek doğrulaması başarısız.",400); }
+            catch(AntiforgeryValidationException) { throw new AppException("invalid_csrf","Request verification failed.",400); }
         }
         return await next(context);
     }

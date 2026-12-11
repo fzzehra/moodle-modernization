@@ -25,9 +25,9 @@ public sealed class AdvAuthorization(ICurrentUser user, IAccessPolicy policy)
     {
         if (user is FakeCurrentUser or UnavailableIdentity || policy is FakeAccessPolicy or UnavailableIdentity)
             throw new AppException("auth_not_ready",
-                "ADV API için gerçek AUTH kimlik ve yetki servisleri henüz bağlı değil.", 503);
+                "The real AUTH identity and permission services are not connected to the ADV API yet.", 503);
         if (!user.IsAuthenticated || user.UserId is not > 0)
-            throw new AppException("not_authenticated", "Oturum açmanız gerekiyor.", 401);
+            throw new AppException("not_authenticated", "You need to log in.", 401);
         return user.UserId.Value;
     }
 
@@ -40,7 +40,7 @@ public sealed class AdvAuthorization(ICurrentUser user, IAccessPolicy policy)
     }
 
     /// <summary>Tek tip 403 (<c>forbidden</c>).</summary>
-    public static AppException Forbidden() => new("forbidden", "Bu işlem için yetkiniz yok.", 403);
+    public static AppException Forbidden() => new("forbidden", "You do not have permission to do this.", 403);
 
     /// <summary>Yeteneği sorar, hata fırlatmaz. Çağıran önce <see cref="RequireSession"/> çağırmış olmalıdır.</summary>
     public Task<bool> HasAsync(int userId, string capability, ContextRef context, CancellationToken ct) =>

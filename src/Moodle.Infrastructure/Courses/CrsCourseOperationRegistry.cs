@@ -29,7 +29,7 @@ public sealed class CrsCourseOperationRegistry(CrsDbContext db) : ICrsCourseOper
         await WithCourseLockAsync(courseId, async () =>
         {
             var state = await FindStateAsync(courseId, operationId, ct)
-                ?? throw new KeyNotFoundException("Ders işlemi bulunamadı.");
+                ?? throw new KeyNotFoundException("Course operation not found.");
             if (state == 1)
                 await db.Database.ExecuteSqlInterpolatedAsync($"""
                     UPDATE crs_course_operations SET "State" = 2
@@ -77,7 +77,7 @@ public sealed class CrsCourseOperationRegistry(CrsDbContext db) : ICrsCourseOper
         var ids = await db.Database.SqlQuery<int>($"""
             SELECT "Id" AS "Value" FROM crs_courses WHERE "Id" = {courseId} FOR UPDATE
             """).ToListAsync(ct);
-        if (ids.Count == 0) throw new KeyNotFoundException("Ders bulunamadı.");
+        if (ids.Count == 0) throw new KeyNotFoundException("Course not found.");
         var result = await action();
         if (transaction is not null) await transaction.CommitAsync(ct);
         return result;
@@ -99,13 +99,13 @@ internal static class CrsCourseOperationRules
 
     internal static void ValidateToken(Guid id)
     {
-        if (id == Guid.Empty) throw new ArgumentException("İşlem kimliği boş olamaz.", nameof(id));
+        if (id == Guid.Empty) throw new ArgumentException("Operation ID cannot be empty.", nameof(id));
     }
 
     internal static void EnsureDeletionAllowed(bool hasOperation)
     {
         if (hasOperation)
             throw new CrsConflictException("course_operation_in_progress",
-                "Bekleyen veya devam eden yedekleme/geri yükleme işlemi bulunan ders silinemez.");
+                "A course with a pending or running backup/restore operation cannot be deleted.");
     }
 }

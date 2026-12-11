@@ -4,10 +4,10 @@
 
 @* FILE-FR-13: ders dosyaları. Yazma yetkisini bildiren bir API alanı yok (WBS-2 §3.6.4); kaydetme veya silme
    403/404 ile reddedilirse yükleme ve silme denetimleri gizlenir. Okuma yetkisi sunucuda denetlenir. *@
-<PageTitle>Ders dosyaları · Moodle</PageTitle>
-<nav class="crs-breadcrumb" aria-label="Ders gezinme"><a href="courses">Dersler</a><a href="@($"courses/{CourseId}")">Ders #@CourseId</a><span>/ Dosyalar</span></nav>
-<div class="crs-heading"><div><h1>Ders dosyaları</h1><p>Ders #@CourseId</p></div><a href="@($"courses/{CourseId}/files/trash")" data-testid="trash-link">Çöp kutusu</a></div>
-<noscript><p>Ders dosyaları için JavaScript'i etkinleştirin.</p></noscript>
+<PageTitle>Course files · Moodle</PageTitle>
+<nav class="crs-breadcrumb" aria-label="Course navigation"><a href="courses">Courses</a><a href="@($"courses/{CourseId}")">Course #@CourseId</a><span>/ Files</span></nav>
+<div class="crs-heading"><div><h1>Course files</h1><p>Course #@CourseId</p></div><a href="@($"courses/{CourseId}/files/trash")" data-testid="trash-link">Trash</a></div>
+<noscript><p>Enable JavaScript to view course files.</p></noscript>
 
 <FileManager Area="_area" CanWrite="_canWrite" OnWriteDenied="WriteDenied" />
 

@@ -19,8 +19,8 @@ test.describe.configure({ timeout: 120_000 });
 const baseURL = process.env.E2E_BASE_URL || 'http://localhost:8080';
 const HARD = 1, SOFT = 2;
 const AUTO_APPROVED = 4; // EnrolmentRequestStatus.AutoApproved (sayısal)
-const SUBMIT = /^(Kayıt talebi oluştur|Yarım kalan talebi tamamla)$/;
-const HIDDEN_MESSAGE = 'Bu ders için görüntüleme yetkiniz olmayan bir ön koşul var, danışmanınıza başvurun.';
+const SUBMIT = /^(Create enrolment request|Complete unfinished request)$/;
+const HIDDEN_MESSAGE = 'This course has a prerequisite you do not have permission to view; contact your advisor.';
 
 async function login(page, user, password) {
   // InteractiveServer render onayını bekle (asg-file.spec.mjs ile aynı yöntem).
@@ -28,9 +28,9 @@ async function login(page, user, password) {
     .then(ws => ws.waitForEvent('framesent', { predicate: e => Buffer.from(e.payload).includes(Buffer.from('OnRenderCompleted')) }));
   await page.goto('/login');
   await ready;
-  await page.getByLabel('Kullanıcı adı', { exact: true }).fill(user);
-  await page.getByLabel('Parola', { exact: true }).fill(password); // izole, rastgele fixture parolası
-  await page.getByRole('button', { name: 'Giriş yap', exact: true }).click();
+  await page.getByLabel('Username', { exact: true }).fill(user);
+  await page.getByLabel('Password', { exact: true }).fill(password); // izole, rastgele fixture parolası
+  await page.getByRole('button', { name: 'Log in', exact: true }).click();
   // Giriş sonrası yönlendirme: yavaş ortamda 5 sn varsayılanı aşıldı (2. koşu); yalnız bekleme süresi (onay: Sinem).
   await expect(page).toHaveURL(/\/$/, { timeout: 30_000 });
   const response = await page.request.get('/api/v1/antiforgery');
@@ -127,7 +127,7 @@ async function openEligibility(learner, courseId) {
   const r = await response;
   expect(r.status()).toBe(200);
   const raw = await r.text();
-  await expect(learner.page.getByRole('heading', { name: 'Uygunluk' })).toBeVisible();
+  await expect(learner.page.getByRole('heading', { name: 'Eligibility' })).toBeVisible();
   return { raw, body: JSON.parse(raw) };
 }
 
@@ -158,20 +158,20 @@ test('T-ADV-01 (ADV-FR-01): öğretmen ön koşulu arayüzden tanımlar, öğren
     const { page } = data.teacher;
 
     await page.goto(`/courses/${target.id}`);
-    await page.getByRole('link', { name: 'Ön koşulları yönet' }).click();
-    await expect(page.getByRole('heading', { name: 'Ders ön koşulları' })).toBeVisible();
-    await page.getByRole('button', { name: 'Ön koşul ekle' }).click();
-    await page.getByLabel('Gerekli dersin kimliği').fill(String(required.id));
-    await page.getByLabel('Gerekli dersin kimliği').press('Tab');
-    await page.getByLabel('Tür').selectOption(String(HARD));
-    await page.getByLabel('Not (isteğe bağlı)').fill('E2E zorunlu');
-    await page.getByLabel('Not (isteğe bağlı)').press('Tab');
+    await page.getByRole('link', { name: 'Manage prerequisites' }).click();
+    await expect(page.getByRole('heading', { name: 'Course prerequisites' })).toBeVisible();
+    await page.getByRole('button', { name: 'Add prerequisite' }).click();
+    await page.getByLabel('Required course ID').fill(String(required.id));
+    await page.getByLabel('Required course ID').press('Tab');
+    await page.getByLabel('Type').selectOption(String(HARD));
+    await page.getByLabel('Note (optional)').fill('E2E zorunlu');
+    await page.getByLabel('Note (optional)').press('Tab');
     const posted = page.waitForResponse(r => r.request().method() === 'POST' && new URL(r.url()).pathname.endsWith(`/courses/${target.id}/prerequisites`));
-    await page.getByRole('button', { name: 'Kaydet', exact: true }).click();
+    await page.getByRole('button', { name: 'Save', exact: true }).click();
     expect((await posted).status()).toBe(201);
-    await expect(page.getByText('Ön koşul eklendi.')).toBeVisible();
+    await expect(page.getByText('Prerequisite added.')).toBeVisible();
     await expect(page.locator('tbody tr')).toHaveCount(1);
-    await expect(page.locator('tbody tr')).toContainText(`Ders #${required.id}`);
+    await expect(page.locator('tbody tr')).toContainText(`Course #${required.id}`);
     await expect(page.locator('tbody tr')).toContainText('E2E zorunlu');
 
     // WBS-2 §3.3 API'sinde görünür.
@@ -182,10 +182,10 @@ test('T-ADV-01 (ADV-FR-01): öğretmen ön koşulu arayüzden tanımlar, öğren
     expect(body.prerequisites.hardSatisfied).toBe(false);
     expect(body.prerequisites.unmetHard).toEqual([expect.objectContaining({ requiredCourseId: required.id, kind: HARD })]);
     const hard = data.learner.page.getByTestId('hard-prerequisites');
-    await expect(hard).toContainText('Sağlanmıyor');
+    await expect(hard).toContainText('Not met');
     await expect(hard.locator('li')).toHaveCount(1);
     // Öğrenci arayüzü dersi "Ad (KısaAd)" olarak gösterir; CRS adı okunamazsa "Ders #id".
-    await expect(hard.locator('li')).toHaveText(new RegExp(`^(${escape(required.fullName)} \\(${escape(required.shortName)}\\)|Ders #${required.id}) — E2E zorunlu$`));
+    await expect(hard.locator('li')).toHaveText(new RegExp(`^(${escape(required.fullName)} \\(${escape(required.shortName)}\\)|Course #${required.id}) — E2E zorunlu$`));
   } finally { await data.cleanup(); }
 });
 
@@ -199,7 +199,7 @@ test('T-ADV-02 (ADV-FR-02): zorunlu ön koşul sağlanmadan talep engellenir; ta
     const { body } = await openEligibility(data.learner, target.id);
     expect(body).toMatchObject({ requiresAdvisorApproval: false, canSubmit: false, alreadyActiveStudent: false, pendingRequest: null });
     expect(body.prerequisites.hardSatisfied).toBe(false);
-    await expectSubmitClosed(data.learner.page, 'Zorunlu ön şartları henüz sağlamıyorsunuz.');
+    await expectSubmitClosed(data.learner.page, 'You do not meet the required prerequisites yet.');
 
     const rejected = await submitByApi(data.learner, target.id);
     expect(rejected.status).toBe(422);
@@ -213,7 +213,7 @@ test('T-ADV-02 (ADV-FR-02): zorunlu ön koşul sağlanmadan talep engellenir; ta
     await data.complete(required.id, data.credentials.learnerId);
     const after = await openEligibility(data.learner, target.id);
     expect(after.body.canSubmit).toBe(true);
-    await expect(data.learner.page.getByRole('button', { name: 'Kayıt talebi oluştur', disabled: false })).toBeVisible();
+    await expect(data.learner.page.getByRole('button', { name: 'Create enrolment request', disabled: false })).toBeVisible();
   } finally { await data.cleanup(); }
 });
 
@@ -232,17 +232,17 @@ test('T-ADV-03 (ADV-FR-03): yumuşak ön koşul uyarısına rağmen kayıt yapı
     expect(body.prerequisites.hardSatisfied).toBe(true);
     expect(body.prerequisites.unmetSoft).toEqual([expect.objectContaining({ requiredCourseId: soft.id, kind: SOFT })]);
     const page = data.learner.page;
-    await expect(page.getByTestId('soft-prerequisites')).toContainText('Talebi engellemez.');
+    await expect(page.getByTestId('soft-prerequisites')).toContainText('Does not block the request.');
 
     const posted = page.waitForResponse(r => r.request().method() === 'POST' && new URL(r.url()).pathname.endsWith(`/courses/${target.id}/enrollment-requests`));
-    await page.getByRole('button', { name: 'Kayıt talebi oluştur', disabled: false }).click();
+    await page.getByRole('button', { name: 'Create enrolment request', disabled: false }).click();
     const response = await posted;
     expect(response.status()).toBe(201);
     const result = await response.json();
     expect(result.created).toBe(true);
     expect(result.softWarnings).toEqual([expect.objectContaining({ requiredCourseId: soft.id })]);
-    await expect(page.getByTestId('submit-result')).toContainText('Kaydınız yapıldı');
-    await expect(page.getByTestId('submit-result')).toContainText('Önerilen ama henüz tamamlamadığınız dersler');
+    await expect(page.getByTestId('submit-result')).toContainText('You are enrolled;');
+    await expect(page.getByTestId('submit-result')).toContainText('Recommended courses you have not completed yet');
 
     const enrolled = await (await page.request.get(`/api/v1/courses/${target.id}/enrollment-eligibility`)).json();
     expect(enrolled).toMatchObject({ alreadyActiveStudent: true, canSubmit: false });
@@ -270,8 +270,8 @@ test('T-ADV-06 (ADV-FR-06): kontenjan doluyken talep engellenir; tarayıcıda d�
     expect(body).toMatchObject({ requiresAdvisorApproval: false, canSubmit: false, alreadyActiveStudent: false });
     expect(body.capacity).toMatchObject({ maxActiveStudents: 1, activeStudents: 1, isFull: true });
     expect(body.prerequisites.hardSatisfied).toBe(true);
-    await expect(data.learner.page.getByTestId('capacity')).toHaveText('Dolu (1/1)');
-    await expectSubmitClosed(data.learner.page, 'Dersin kontenjanı dolu.');
+    await expect(data.learner.page.getByTestId('capacity')).toHaveText('Full (1/1)');
+    await expectSubmitClosed(data.learner.page, 'The course is full.');
 
     const rejected = await submitByApi(data.learner, target.id);
     expect(rejected.status).toBe(409);
@@ -293,7 +293,7 @@ test('Gizli ön koşul maskelemesi: tarayıcıda ve ağ yanıtlarında gizli der
     await data.prerequisite(softTarget.id, hidden.id, SOFT, 'gizli not');
     await data.enrol(hardTarget.id, data.credentials.teacherId, 'EditingTeacher');
     const page = data.learner.page;
-    const leaks = [hidden.fullName, hidden.shortName, `Ders #${hidden.id}`, 'gizli not'];
+    const leaks = [hidden.fullName, hidden.shortName, `Course #${hidden.id}`, 'gizli not'];
 
     // Zorunlu gizli ön koşul: uygunluk yanıtı ve sayfa.
     const hard = await openEligibility(data.learner, hardTarget.id);
@@ -305,7 +305,7 @@ test('Gizli ön koşul maskelemesi: tarayıcıda ve ağ yanıtlarında gizli der
     await expect(page.getByTestId('hidden-hard')).toBeVisible();
     await expect(page.getByTestId('hidden-prerequisite')).toBeVisible();
     for (const leak of leaks) await expect(page.locator('body')).not.toContainText(leak);
-    await expectSubmitClosed(page, 'Zorunlu ön şartları henüz sağlamıyorsunuz.');
+    await expectSubmitClosed(page, 'You do not meet the required prerequisites yet.');
 
     // API 422 gövdesi de maskelenir.
     const rejected = await submitByApi(data.learner, hardTarget.id);
@@ -322,7 +322,7 @@ test('Gizli ön koşul maskelemesi: tarayıcıda ve ağ yanıtlarında gizli der
     expect(soft.body.prerequisites).toMatchObject({ unmetSoft: [], hasHiddenSoftPrerequisite: true });
     await expect(page.getByTestId('hidden-soft')).toBeVisible();
     const posted = page.waitForResponse(r => r.request().method() === 'POST' && new URL(r.url()).pathname.endsWith(`/courses/${softTarget.id}/enrollment-requests`));
-    await page.getByRole('button', { name: 'Kayıt talebi oluştur', disabled: false }).click();
+    await page.getByRole('button', { name: 'Create enrolment request', disabled: false }).click();
     const response = await posted;
     expect(response.status()).toBe(201);
     const raw = await response.text();
@@ -339,7 +339,7 @@ test('Gizli ön koşul maskelemesi: tarayıcıda ve ağ yanıtlarında gizli der
     const teacherRaw = await (await listed).text();
     expect(JSON.parse(teacherRaw)).toEqual([]);
     for (const leak of leaks) expect(teacherRaw).not.toContain(leak);
-    await expect(teacherPage.getByText('Bu derse tanımlı ön koşul yok.')).toBeVisible();
+    await expect(teacherPage.getByText('This course has no prerequisites.')).toBeVisible();
     for (const leak of leaks) await expect(teacherPage.locator('body')).not.toContainText(leak);
     const adminList = await (await data.admin.page.request.get(`/api/v1/courses/${hardTarget.id}/prerequisites`)).json();
     expect(adminList).toEqual([expect.objectContaining({ requiredCourseId: hidden.id })]);

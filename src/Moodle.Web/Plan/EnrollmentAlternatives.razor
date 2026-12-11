@@ -1,22 +1,22 @@
 @inherits PlanPageBase
 
 <HeadContent><link rel="stylesheet" href="_content/Moodle.Web/plan.css" /></HeadContent>
-<section class="plan-section" aria-label="Alternatif ders önerileri">
-    <h3>Alternatif ders önerileri</h3>
+<section class="plan-section" aria-label="Alternative course suggestions">
+    <h3>Alternative course suggestions</h3>
     @if (Loading)
     {
-        <p role="status" class="crs-notice">Alternatif dersler yükleniyor…</p>
+        <p role="status" class="crs-notice">Loading alternative courses…</p>
     }
     @if (Error is not null)
     {
         <div class="crs-notice crs-error" role="alert" data-error-code="@Error.Code">
-            <p>Alternatif dersler yüklenemedi. @Error.Message</p>
-            <button type="button" disabled="@Busy" @onclick="RefreshAsync">Yeniden dene</button>
+            <p>Alternative courses could not be loaded. @Error.Message</p>
+            <button type="button" disabled="@Busy" @onclick="RefreshAsync">Try again</button>
         </div>
     }
     else if (HasData && _courses.Count == 0)
     {
-        <p class="crs-muted">Şu anda alternatif ders önerisi yok.</p>
+        <p class="crs-muted">There are no alternative course suggestions right now.</p>
     }
     else if (HasData)
     {

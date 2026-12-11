@@ -6,25 +6,25 @@
 @* YZ destekli (Claude Code). ADV 1 (Sinem): öğrencinin bir derse kayıt uygunluğu ve kayıt talebi oluşturma.
    Uygunluk kararı sunucudadır: düğme yalnızca canSubmit (ADV kuralları + K4) true ise açılır; POST yine tüm kuralları
    kilit altında yeniden denetler. Öğrenci kimliği gönderilmez. 201 yeni talep, 200 yarım kalan kendi talebinin tamamlanması. *@
-<PageTitle>Derse kayıt · Moodle</PageTitle>
-<nav class="crs-breadcrumb" aria-label="Kayıt gezinme">
-    <a href="courses">Dersler</a><span>/</span><a href="@($"courses/{CourseId}")">@CourseLabel(CourseId)</a><span>/ Derse kayıt</span>
+<PageTitle>Course enrolment · Moodle</PageTitle>
+<nav class="crs-breadcrumb" aria-label="Enrolment navigation">
+    <a href="courses">Courses</a><span>/</span><a href="@($"courses/{CourseId}")">@CourseLabel(CourseId)</a><span>/ Course enrolment</span>
 </nav>
-<div class="crs-heading"><div><h1>Derse kayıt</h1><p data-testid="course-label">@CourseLabel(CourseId)</p></div>
-    <a href="my-enrollment-requests">Kayıt taleplerim</a>
+<div class="crs-heading"><div><h1>Course enrolment</h1><p data-testid="course-label">@CourseLabel(CourseId)</p></div>
+    <a href="my-enrollment-requests">My enrolment requests</a>
 </div>
-<noscript><p>Kayıt işlemleri için JavaScript'i etkinleştirin.</p></noscript>
+<noscript><p>Enable JavaScript to enrol.</p></noscript>
 
 @if (Loading)
 {
-    <p role="status" class="crs-notice">Kayıt uygunluğu yükleniyor…</p>
+    <p role="status" class="crs-notice">Loading enrolment eligibility…</p>
 }
 @if (Error is not null)
 {
     <section class="crs-notice crs-error" role="alert" data-error-code="@Error.Code">
-        <h2>@(Error.Code == "auth_not_ready" ? "Kayıt talepleri henüz kullanılamıyor" : "İşlem tamamlanamadı")</h2>
+        <h2>@(Error.Code == "auth_not_ready" ? "Enrolment requests are not available yet" : "The action could not be completed")</h2>
         <p>@Error.Message</p>
-        <button type="button" disabled="@Busy" @onclick="RetryAsync">Yeniden dene</button>
+        <button type="button" disabled="@Busy" @onclick="RetryAsync">Try again</button>
     </section>
 }
 @if (!string.IsNullOrEmpty(Success))
@@ -35,14 +35,14 @@
         {
             @if (_result.SoftWarnings.Count > 0)
             {
-                <p>Önerilen ama henüz tamamlamadığınız dersler:</p>
+                <p>Recommended courses you have not completed yet:</p>
                 <ul>@foreach (var rule in _result.SoftWarnings) { <li>@CourseLabel(rule.RequiredCourseId)@Note(rule)</li> }</ul>
             }
             @if (_result.HasHiddenSoftPrerequisite)
             {
                 <p data-testid="submit-hidden-prerequisite">@AdvHiddenPrerequisite.Message(_result.HiddenPrerequisiteMessage)</p>
             }
-            <a href="@($"my-enrollment-requests/{_result.Request.Id}")">Talep ayrıntısı</a>
+            <a href="@($"my-enrollment-requests/{_result.Request.Id}")">Request details</a>
         }
     </section>
 }
@@ -50,54 +50,54 @@
 @if (HasData && _eligibility is { } e)
 {
     <section class="crs-panel" aria-labelledby="adv-eligibility-title">
-        <h2 id="adv-eligibility-title">Uygunluk</h2>
+        <h2 id="adv-eligibility-title">Eligibility</h2>
         <dl class="crs-details">
-            <dt>Zorunlu ön şartlar</dt>
+            <dt>Required prerequisites</dt>
             <dd data-testid="hard-prerequisites">
                 @* Karar HardSatisfied'dadır; görünür liste boş olsa da gizli bir zorunlu ön şart sağlanmamış olabilir. *@
                 @if (e.Prerequisites.HardSatisfied)
                 {
-                    <span>Sağlanıyor</span>
+                    <span>Met</span>
                 }
                 else
                 {
-                    <span>Sağlanmıyor.</span>
+                    <span>Not met.</span>
                     @if (e.Prerequisites.UnmetHard.Count > 0)
                     {
-                        <span>Önce şu dersleri tamamlamanız gerekiyor:</span>
+                        <span>You need to complete these courses first:</span>
                         <ul>@foreach (var rule in e.Prerequisites.UnmetHard) { <li>@CourseLabel(rule.RequiredCourseId)@Note(rule)</li> }</ul>
                     }
                     @if (e.Prerequisites.HasHiddenHardPrerequisite)
                     {
-                        <span data-testid="hidden-hard">@(e.Prerequisites.UnmetHard.Count > 0 ? "Ayrıca görüntüleme yetkiniz olmayan bir zorunlu ön şart var." : "Görüntüleme yetkiniz olmayan bir zorunlu ön şart var.")</span>
+                        <span data-testid="hidden-hard">@(e.Prerequisites.UnmetHard.Count > 0 ? "There is also a required prerequisite you do not have permission to view." : "There is a required prerequisite you do not have permission to view.")</span>
                     }
                 }
             </dd>
-            <dt>Önerilen ön şartlar</dt>
+            <dt>Recommended prerequisites</dt>
             <dd data-testid="soft-prerequisites">
                 @if (e.Prerequisites.UnmetSoft.Count == 0 && !e.Prerequisites.HasHiddenSoftPrerequisite)
                 {
-                    <span>Eksik önerilen ders yok</span>
+                    <span>No recommended course is missing</span>
                 }
                 else
                 {
-                    <span>Talebi engellemez.</span>
+                    <span>Does not block the request.</span>
                     @if (e.Prerequisites.UnmetSoft.Count > 0)
                     {
-                        <span>Önerilen dersler:</span>
+                        <span>Recommended courses:</span>
                         <ul>@foreach (var rule in e.Prerequisites.UnmetSoft) { <li>@CourseLabel(rule.RequiredCourseId)@Note(rule)</li> }</ul>
                     }
                     @if (e.Prerequisites.HasHiddenSoftPrerequisite)
                     {
-                        <span data-testid="hidden-soft">@(e.Prerequisites.UnmetSoft.Count > 0 ? "Ayrıca görüntüleme yetkiniz olmayan önerilen bir ders var." : "Görüntüleme yetkiniz olmayan önerilen bir ders var.")</span>
+                        <span data-testid="hidden-soft">@(e.Prerequisites.UnmetSoft.Count > 0 ? "There is also a recommended course you do not have permission to view." : "There is a recommended course you do not have permission to view.")</span>
                     }
                 }
             </dd>
-            <dt>Kontenjan</dt>
+            <dt>Capacity</dt>
             <dd data-testid="capacity">@CapacityText(e.Capacity)</dd>
-            <dt>Danışman onayı</dt>
-            <dd>@(e.RequiresAdvisorApproval ? "Gerekli: talebiniz danışmanınızın onayına gönderilir" : "Gerekmiyor: koşullar sağlanırsa kaydınız hemen yapılır")</dd>
-            <dt>Kayıt durumu</dt>
+            <dt>Advisor approval</dt>
+            <dd>@(e.RequiresAdvisorApproval ? "Required: your request is sent to your advisor for approval" : "Not required: you are enrolled immediately if the conditions are met")</dd>
+            <dt>Enrolment status</dt>
             <dd data-testid="enrolment-state">@EnrolmentText(e)</dd>
         </dl>
         @if (e.Prerequisites.HasHiddenPrerequisite)
@@ -107,29 +107,29 @@
     </section>
 
     <section class="crs-panel" aria-labelledby="adv-submit-title">
-        <h2 id="adv-submit-title">Kayıt talebi</h2>
+        <h2 id="adv-submit-title">Enrolment request</h2>
         @if (e.CanSubmit)
         {
-            <p>Koşulları sağlıyorsunuz. @(e.RequiresAdvisorApproval ? "Talebiniz oluşturulunca danışmanınızın onayını bekler." : "Talebiniz oluşturulunca derse kaydınız yapılır.")</p>
+            <p>You meet the conditions. @(e.RequiresAdvisorApproval ? "Once created, your request waits for your advisor's approval." : "Once your request is created, you are enrolled in the course.")</p>
             <div class="crs-actions">
-                <button type="button" class="crs-primary" disabled="@(!CanAct || _refreshing)" @onclick="SubmitAsync">Kayıt talebi oluştur</button>
+                <button type="button" class="crs-primary" disabled="@(!CanAct || _refreshing)" @onclick="SubmitAsync">Create enrolment request</button>
             </div>
         }
         else if (e.HasHalfFinishedRequest)
         {
-            <p>Bu ders için önceki talebiniz yarım kalmış. Tamamlamayı yeniden deneyebilirsiniz; sunucu kaydınızı doğrulayıp talebi kapatır.</p>
+            <p>Your previous request for this course was left unfinished. You can try to complete it; the server verifies your enrolment and closes the request.</p>
             <div class="crs-actions">
-                <button type="button" class="crs-primary" disabled="@(!CanAct || _refreshing)" @onclick="SubmitAsync">Yarım kalan talebi tamamla</button>
+                <button type="button" class="crs-primary" disabled="@(!CanAct || _refreshing)" @onclick="SubmitAsync">Complete unfinished request</button>
             </div>
         }
         else
         {
-            <p>Şu anda bu derse kayıt talebi oluşturamazsınız:</p>
+            <p>You cannot request enrolment in this course right now:</p>
             <ul data-testid="blocking-reasons">@foreach (var reason in BlockingReasons(e)) { <li>@reason</li> }</ul>
         }
         @if (e.PendingRequest is { } pending)
         {
-            <p><a href="@($"my-enrollment-requests/{pending.Id}")">Bekleyen talebinizi görüntüleyin</a></p>
+            <p><a href="@($"my-enrollment-requests/{pending.Id}")">View your pending request</a></p>
         }
     </section>
 }
@@ -192,36 +192,36 @@
 
     internal static string SubmitMessage(AdvSubmitResult result) => (result.Created, result.Request.Status) switch
     {
-        (true, AdvRequestStatus.AutoApproved) => "Kaydınız yapıldı; derse öğrenci olarak eklendiniz.",
-        (true, AdvRequestStatus.Pending) => "Talebiniz oluşturuldu ve danışmanınızın onayına gönderildi.",
-        (false, AdvRequestStatus.AutoApproved) => "Yarım kalan talebiniz tamamlandı; derse kaydınız doğrulandı.",
-        _ => $"Talebiniz kaydedildi. Durum: {AdvRequestStatus.Label(result.Request)}."
+        (true, AdvRequestStatus.AutoApproved) => "You are enrolled; you have been added to the course as a student.",
+        (true, AdvRequestStatus.Pending) => "Your request was created and sent to your advisor for approval.",
+        (false, AdvRequestStatus.AutoApproved) => "Your unfinished request was completed; your enrolment has been verified.",
+        _ => $"Your request was saved. Status: {AdvRequestStatus.Label(result.Request)}."
     };
 
     internal static string CapacityText(AdvCapacity capacity) => capacity switch
     {
-        { MaxActiveStudents: null } => $"Sınırsız ({capacity.ActiveStudents} kayıtlı öğrenci)",
-        { IsFull: true } => $"Dolu ({capacity.ActiveStudents}/{capacity.MaxActiveStudents})",
-        _ => $"{capacity.Remaining} yer boş ({capacity.ActiveStudents}/{capacity.MaxActiveStudents})"
+        { MaxActiveStudents: null } => $"Unlimited (enrolled students: {capacity.ActiveStudents})",
+        { IsFull: true } => $"Full ({capacity.ActiveStudents}/{capacity.MaxActiveStudents})",
+        _ => $"Places left: {capacity.Remaining} ({capacity.ActiveStudents}/{capacity.MaxActiveStudents})"
     };
 
     private static string EnrolmentText(AdvEligibility e) => e switch
     {
-        { AlreadyActiveStudent: true } => "Bu derse öğrenci olarak kayıtlısınız",
-        { HasConflictingEnrolment: true } => "Bu derste askıda, süresi dolmuş, henüz başlamamış ya da başka rolde bir kaydınız var",
-        { PendingRequest: { } p } => $"Talebiniz var: {AdvRequestStatus.Label(p)}",
-        _ => "Kaydınız ya da bekleyen talebiniz yok"
+        { AlreadyActiveStudent: true } => "You are enrolled in this course as a student",
+        { HasConflictingEnrolment: true } => "You have a suspended, expired, not yet started or different-role enrolment in this course",
+        { PendingRequest: { } p } => $"You have a request: {AdvRequestStatus.Label(p)}",
+        _ => "You have no enrolment or pending request"
     };
 
     internal static IEnumerable<string> BlockingReasons(AdvEligibility e)
     {
-        if (e.AlreadyActiveStudent) yield return "Bu derse zaten kayıtlısınız.";
-        if (e.HasConflictingEnrolment) yield return "Bu derste mevcut bir kaydınız var (askıda, süresi dolmuş, henüz başlamamış ya da başka rolde). Ders yöneticinize başvurun.";
-        if (e.PendingRequest is not null) yield return "Bu ders için bekleyen bir talebiniz var.";
-        if (!e.Prerequisites.HardSatisfied) yield return "Zorunlu ön şartları henüz sağlamıyorsunuz.";
-        if (e.Capacity.IsFull) yield return "Dersin kontenjanı dolu.";
+        if (e.AlreadyActiveStudent) yield return "You are already enrolled in this course.";
+        if (e.HasConflictingEnrolment) yield return "You already have an enrolment in this course (suspended, expired, not yet started or in another role). Contact your course manager.";
+        if (e.PendingRequest is not null) yield return "You have a pending request for this course.";
+        if (!e.Prerequisites.HardSatisfied) yield return "You do not meet the required prerequisites yet.";
+        if (e.Capacity.IsFull) yield return "The course is full.";
         if (!e.RequestCreateAllowed && !e.AlreadyActiveStudent && !e.HasConflictingEnrolment)
-            yield return "Derste bir rolünüz var ya da site yöneticisisiniz; bu hesapla kayıt talebi oluşturulamaz.";
+            yield return "You have a role in the course or are a site administrator; this account cannot create an enrolment request.";
     }
 
     private static string Note(AdvPrerequisiteRule rule) => string.IsNullOrWhiteSpace(rule.Note) ? "" : $" — {rule.Note}";

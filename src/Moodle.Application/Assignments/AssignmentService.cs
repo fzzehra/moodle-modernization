@@ -10,11 +10,11 @@ public sealed class AssignmentService(IAssignmentStore store, ICurrentUser user,
     IAssignmentLearnerQuery learners, ISubmissionAccessPolicy submissionAccess)
 {
     private int UserId => user.IsAuthenticated && user.UserId is > 0
-        ? user.UserId.Value : throw new AppException("not_authenticated", "Oturum açmanız gerekiyor.", 401);
+        ? user.UserId.Value : throw new AppException("not_authenticated", "You need to log in.", 401);
     private Task<bool> Can(string capability, ContextRef context, CancellationToken ct)
         => policy.HasCapabilityAsync(UserId, capability, context, ct);
-    private static AppException Forbidden() => new("forbidden", "Bu işlem için yetkiniz yok.", 403);
-    private static AppException Conflict() => AppException.Conflict("version_conflict", "Teslim değişti. Güncel sürümü yükleyip tekrar deneyin.");
+    private static AppException Forbidden() => new("forbidden", "You do not have permission to do this.", 403);
+    private static AppException Conflict() => AppException.Conflict("version_conflict", "The submission changed. Load the latest version and try again.");
 
     public async Task<IReadOnlyList<Assignment>> CourseAssignmentsAsync(int courseId,CancellationToken ct=default)
     {
@@ -31,15 +31,15 @@ public sealed class AssignmentService(IAssignmentStore store, ICurrentUser user,
         if (!await Can("moodle/course:manageactivities", ContextRef.ForCourse(courseId), ct)
             || !await Can("mod/assign:addinstance", ContextRef.ForCourse(courseId), ct)) throw Forbidden();
         if (!await sections.BelongsToCourseAsync(request.SectionId, courseId, ct))
-            throw AppException.Validation("invalid_section", "Bölüm bu derse ait değil.");
+            throw AppException.Validation("invalid_section", "The section does not belong to this course.");
         if (string.IsNullOrWhiteSpace(request.Title))
-            throw AppException.Validation("invalid_title", "Ödev başlığı zorunludur.");
+            throw AppException.Validation("invalid_title", "Assignment title is required.");
         if (request.EnabledSubmissionTypes is null || request.EnabledSubmissionTypes.Length == 0
             || request.EnabledSubmissionTypes.Distinct().Count() != request.EnabledSubmissionTypes.Length
             || request.EnabledSubmissionTypes.Any(t => t is not ("text" or "file")))
-            throw AppException.Validation("invalid_submission_types", "Yalnızca metin ve dosya teslim türleri kullanılabilir.");
+            throw AppException.Validation("invalid_submission_types", "Only text and file submission types can be used.");
         if (request.OpensAt > request.DueAt || request.DueAt > request.CutoffAt || request.OpensAt > request.CutoffAt)
-            throw AppException.Validation("invalid_dates", "Açılış, son teslim ve kesim tarihleri sıralı olmalıdır.");
+            throw AppException.Validation("invalid_dates", "Allow submissions from, due and cut-off dates must be in order.");
         var assignment = new Assignment { CourseId = courseId, SectionId = request.SectionId,
             Title = request.Title.Trim(), Instructions = request.Instructions ?? "",
             OpensAt = request.OpensAt?.ToUniversalTime(), DueAt = request.DueAt?.ToUniversalTime(),
@@ -63,10 +63,10 @@ public sealed class AssignmentService(IAssignmentStore store, ICurrentUser user,
         var assignment = await VisibleAsync(id, ct);
         var submit = await IsRequiredLearnerAsync(assignment, UserId, ct)
             && await Can("mod/assign:submit", ContextRef.ForModule(id), ct);
-        var reason = submit ? (await WindowFailureAsync(assignment, ct))?.Message : "Teslim için aktif öğrenci kaydı ve yetki gerekiyor.";
+        var reason = submit ? (await WindowFailureAsync(assignment, ct))?.Message : "Submitting requires an active student enrolment and permission.";
         var submission = submit ? await store.FindSubmissionAsync(id, UserId, ct) : null;
         if (reason is null && assignment.RequiresConfirmation && submission?.Status == "submitted")
-            reason = "Gönderilmiş teslim düzenlenemez.";
+            reason = "A submitted assignment cannot be edited.";
         var canSave = submit && reason is null;
         return new(assignment, new(submit, await Can("mod/assign:grade", ContextRef.ForModule(id), ct),
             canSave, canSave && assignment.RequiresConfirmation && submission?.Status == "draft", reason));
@@ -123,11 +123,11 @@ public sealed class AssignmentService(IAssignmentStore store, ICurrentUser user,
         var now = clock.GetUtcNow();
         var cutoff = assignment.CutoffAt;
         if (cutoff is not null && rule?.ExtendedUntil > cutoff) cutoff = rule.ExtendedUntil;
-        if (rule?.Locked == true) return AppException.Conflict("submission_locked", "Teslim düzenlemeye kapalı.");
+        if (rule?.Locked == true) return AppException.Conflict("submission_locked", "The submission can no longer be edited.");
         if (now < assignment.OpensAt || now > cutoff)
-            return AppException.Conflict("submission_closed", "Teslim penceresi kapalı.");
+            return AppException.Conflict("submission_closed", "The submission window is closed.");
         if (!assignment.EnabledSubmissionTypes.Any(t => t is "text" or "file"))
-            return AppException.Conflict("text_disabled", "Metin teslimi etkin değil.");
+            return AppException.Conflict("text_disabled", "Text submission is not enabled.");
         return null;
     }
 
@@ -148,14 +148,14 @@ public sealed class AssignmentService(IAssignmentStore store, ICurrentUser user,
             var created = submission is null;
             var fileEnabled = assignment.EnabledSubmissionTypes.Contains("file");
             if (request.FileDraftId is not null && !fileEnabled)
-                throw AppException.Conflict("file_disabled", "Dosya teslimi etkin değil.");
+                throw AppException.Conflict("file_disabled", "File submission is not enabled.");
             if (!string.IsNullOrWhiteSpace(request.Text) && !assignment.EnabledSubmissionTypes.Contains("text"))
-                throw AppException.Conflict("text_disabled", "Metin teslimi etkin değil.");
+                throw AppException.Conflict("text_disabled", "Text submission is not enabled.");
             if (string.IsNullOrWhiteSpace(request.Text) && (!fileEnabled || request.FileDraftId is null && (submission?.FileCount ?? 0) == 0))
-                throw AppException.Validation("invalid_text", "Metin veya en az bir dosya gerekiyor.");
+                throw AppException.Validation("invalid_text", "Text or at least one file is required.");
             if (request.Version != (submission?.Version ?? 0)) throw Conflict();
             if (assignment.RequiresConfirmation && submission?.Status == "submitted")
-                throw AppException.Conflict("already_submitted", "Gönderilmiş teslim düzenlenemez.");
+                throw AppException.Conflict("already_submitted", "A submitted assignment cannot be edited.");
             submission ??= new Submission { AssignmentId = id, LearnerId = UserId };
             submission.Text = request.Text ?? "";
             submission.Status = assignment.RequiresConfirmation ? "draft" : "submitted";
@@ -167,7 +167,7 @@ public sealed class AssignmentService(IAssignmentStore store, ICurrentUser user,
                 submission.FileCount = 1;
                 submission.FileCount = await store.AttachFilesAsync(UserId, draftId, submission, ct);
                 if (submission.FileCount == 0 && string.IsNullOrWhiteSpace(submission.Text))
-                    throw AppException.Validation("invalid_text", "Metin veya en az bir dosya gerekiyor.");
+                    throw AppException.Validation("invalid_text", "Text or at least one file is required.");
             }
             return new SaveResult(submission, created);
         }, ct);
@@ -183,7 +183,7 @@ public sealed class AssignmentService(IAssignmentStore store, ICurrentUser user,
             var submission = await store.FindSubmissionAsync(id, UserId, ct) ?? throw AppException.NotFound();
             if (request.Version != submission.Version) throw Conflict();
             if (!assignment.RequiresConfirmation || submission.Status != "draft")
-                throw AppException.Conflict("invalid_state", "Gönderilebilir bir taslak yok.");
+                throw AppException.Conflict("invalid_state", "There is no draft that can be submitted.");
             submission.Status = "submitted";
             submission.SubmittedAt = submission.UpdatedAt = clock.GetUtcNow();
             submission.Version++;
@@ -197,7 +197,7 @@ public sealed class AssignmentService(IAssignmentStore store, ICurrentUser user,
         var assignment = await VisibleAsync(id, ct);
         if (!await Can("mod/assign:grade", ContextRef.ForModule(id), ct)) throw Forbidden();
         if (limit is < 1 or > 100 || cursor < 0 || status is not (null or "draft" or "submitted" or "notSubmitted"))
-            throw AppException.Validation("invalid_page", "Durum, imleç veya sayfa boyutu geçersiz.");
+            throw AppException.Validation("invalid_page", "Invalid status, cursor or page size.");
         var required = await RequiredLearnersAsync(assignment, ct);
         var allowed = new List<int>();
         foreach (var learnerId in required.Order())

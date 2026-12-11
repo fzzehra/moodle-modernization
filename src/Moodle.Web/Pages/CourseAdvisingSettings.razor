@@ -3,14 +3,14 @@
 @using Moodle.Web.Adv
 @inherits AdvManagementPage
 
-<PageTitle>Ders danışmanlık ayarları · Moodle</PageTitle>
-<nav class="crs-breadcrumb" aria-label="Ders gezinme"><a href="@($"courses/{CourseId}")">Ders detayı</a><span>/ Danışmanlık ayarları</span></nav>
-<div class="crs-heading"><h1>Ders danışmanlık ayarları</h1></div>
-@if (Busy) { <p role="status" class="crs-notice">İşlem sürüyor…</p> }
+<PageTitle>Course advising settings · Moodle</PageTitle>
+<nav class="crs-breadcrumb" aria-label="Course navigation"><a href="@($"courses/{CourseId}")">Course details</a><span>/ Advising settings</span></nav>
+<div class="crs-heading"><h1>Course advising settings</h1></div>
+@if (Busy) { <p role="status" class="crs-notice">Working…</p> }
 @if (Error is not null)
 {
     <div role="alert" class="crs-notice crs-error" data-error-code="@Error.Code"><p>@Error.Message</p>
-        <button type="button" disabled="@Busy" @onclick="ReloadAsync">Güncel ayarları yükle</button>
+        <button type="button" disabled="@Busy" @onclick="ReloadAsync">Load current settings</button>
     </div>
 }
 @if (Success is not null) { <p role="status" class="crs-notice crs-success">@Success</p> }
@@ -18,22 +18,22 @@
 {
     @if (_showComparison)
     {
-        <section class="crs-panel" aria-label="Sunucudaki güncel ayarlar">
-            <h2>Sunucudaki güncel ayarlar</h2>
-            <p>Kontenjan: @(current.MaxActiveStudents?.ToString() ?? "Sınırsız")</p>
-            <p>Danışman onayı: @(current.RequiresAdvisorApproval ? "Gerekli" : "Gerekli değil")</p>
+        <section class="crs-panel" aria-label="Current settings on the server">
+            <h2>Current settings on the server</h2>
+            <p>Capacity: @(current.MaxActiveStudents?.ToString() ?? "Unlimited")</p>
+            <p>Advisor approval: @(current.RequiresAdvisorApproval ? "Required" : "Not required")</p>
         </section>
     }
-    <section class="crs-panel" aria-label="Danışmanlık ayarları formu">
-        <div><label><input id="adv-unlimited" type="checkbox" @bind="_unlimited" disabled="@Busy" /> Sınırsız kontenjan</label></div>
-        <label for="adv-capacity">Maksimum öğrenci kontenjanı</label>
+    <section class="crs-panel" aria-label="Advising settings form">
+        <div><label><input id="adv-unlimited" type="checkbox" @bind="_unlimited" disabled="@Busy" /> Unlimited capacity</label></div>
+        <label for="adv-capacity">Maximum number of students</label>
         <input id="adv-capacity" type="number" min="1" @bind="_capacity" disabled="@(Busy || _unlimited)" />
-        <div><label><input id="adv-approval" type="checkbox" @bind="_approval" disabled="@Busy" /> Danışman onayı gerekli</label></div>
+        <div><label><input id="adv-approval" type="checkbox" @bind="_approval" disabled="@Busy" /> Advisor approval required</label></div>
         @if (_validation is not null) { <p role="alert" class="crs-error">@_validation</p> }
-        <button type="button" class="crs-primary" disabled="@(Busy || _needsNewVersion)" @onclick="SaveAsync">Kaydet</button>
+        <button type="button" class="crs-primary" disabled="@(Busy || _needsNewVersion)" @onclick="SaveAsync">Save</button>
         @if (_showComparison)
         {
-            <button type="button" disabled="@Busy" @onclick="UseCurrent">Sunucudaki ayarları forma al</button>
+            <button type="button" disabled="@Busy" @onclick="UseCurrent">Copy server settings into the form</button>
         }
     </section>
 }
@@ -82,7 +82,7 @@
         _validation = null;
         if (!_unlimited && _capacity is not > 0)
         {
-            _validation = "Sınırlı kontenjan için en az 1 girin.";
+            _validation = "Enter at least 1 for a limited capacity.";
             return Task.CompletedTask;
         }
         var update = new AdvSettingsUpdate(_unlimited ? null : _capacity, _approval, current.Version);
@@ -94,7 +94,7 @@
                 if (token.IsCancellationRequested || CourseId != course) return;
                 _current = saved;
                 UseCurrent();
-                Success = "Danışmanlık ayarları kaydedildi.";
+                Success = "Advising settings saved.";
             }
             catch (AdvApiException ex) when (ex.Code == "version_conflict" && CourseId == course)
             {

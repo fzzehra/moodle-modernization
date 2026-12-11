@@ -70,7 +70,7 @@ public sealed class AdvManagementUiTests
             builder.AddAttribute(1, "CourseId", 7);
             builder.CloseComponent();
         });
-        page.WaitForAssertion(() => Assert.Contains("yönetim yetkiniz yok", page.Find("[role=alert]").TextContent));
+        page.WaitForAssertion(() => Assert.Contains("do not have permission to manage", page.Find("[role=alert]").TextContent));
         Assert.Empty(page.FindAll("input, table"));
         Assert.Equal("GET", Assert.Single(handler.Requests).Method);
     }
@@ -94,23 +94,23 @@ public sealed class AdvManagementUiTests
         page.Find("[data-student-id='42'] button").Click();
         Assert.Equal("2026-12-07T21:15:00.123456", page.Find("#adv-completed-at").GetAttribute("value"));
         page.Find("#adv-completed-at").Change("2026-12-08T00:05:10.654321");
-        page.FindAll("button").Single(b => b.TextContent == "Kaydet").Click();
+        page.FindAll("button").Single(b => b.TextContent == "Save").Click();
         page.WaitForAssertion(() => Assert.Contains("2026-12-08 00:05:10.654321", page.Find("[data-student-id='42']").TextContent));
         using var update = JsonDocument.Parse(Assert.Single(handler.Requests, r => r.Method == "PUT").Body!);
         Assert.Single(update.RootElement.EnumerateObject());
         Assert.Equal(updated.CompletedAt, update.RootElement.GetProperty("completedAt").GetDateTimeOffset());
         Assert.Equal(TimeSpan.Zero, update.RootElement.GetProperty("completedAt").GetDateTimeOffset().Offset);
 
-        page.FindAll("button").Single(b => b.TextContent == "Tamamlama ekle").Click();
+        page.FindAll("button").Single(b => b.TextContent == "Add completion").Click();
         page.Find("#adv-student").Change("99");
         page.Find("#adv-completed-at").Change("2026-12-08T00:05");
-        page.FindAll("button").Single(b => b.TextContent == "Kaydet").Click();
+        page.FindAll("button").Single(b => b.TextContent == "Save").Click();
         page.WaitForAssertion(() => Assert.Contains("Manual", page.Find("[data-student-id='99']").TextContent));
         Assert.Contains(handler.Requests, request => request.Method == "PUT" && request.PathAndQuery == Completions + "/99");
 
-        page.FindAll("[data-student-id='42'] button").Single(b => b.TextContent == "Sil").Click();
+        page.FindAll("[data-student-id='42'] button").Single(b => b.TextContent == "Delete").Click();
         Assert.DoesNotContain(handler.Requests, request => request.Method == "DELETE");
-        page.FindAll("button").Single(b => b.TextContent == "Silmeyi onayla").Click();
+        page.FindAll("button").Single(b => b.TextContent == "Confirm delete").Click();
         page.WaitForAssertion(() => Assert.Empty(page.FindAll("[data-student-id='42']")));
         Assert.Contains(handler.Requests, request => request.Method == "DELETE" && request.PathAndQuery == Completions + "/42");
     }
@@ -128,16 +128,16 @@ public sealed class AdvManagementUiTests
         page.WaitForAssertion(() => Assert.Equal("4", page.Find("#adv-capacity").GetAttribute("value")));
         page.Find("#adv-unlimited").Change(true);
         page.Find("#adv-approval").Change(true);
-        page.FindAll("button").Single(b => b.TextContent == "Kaydet").Click();
+        page.FindAll("button").Single(b => b.TextContent == "Save").Click();
         page.WaitForAssertion(() => page.Find("[data-error-code='version_conflict']"));
-        Assert.True(page.FindAll("button").Single(b => b.TextContent == "Kaydet").HasAttribute("disabled"));
-        page.FindAll("button").Single(b => b.TextContent == "Güncel ayarları yükle").Click();
-        page.WaitForAssertion(() => Assert.Contains("12", page.Find("[aria-label='Sunucudaki güncel ayarlar']").TextContent));
+        Assert.True(page.FindAll("button").Single(b => b.TextContent == "Save").HasAttribute("disabled"));
+        page.FindAll("button").Single(b => b.TextContent == "Load current settings").Click();
+        page.WaitForAssertion(() => Assert.Contains("12", page.Find("[aria-label='Current settings on the server']").TextContent));
         Assert.Equal(1, writes);
         Assert.True(page.Find("#adv-unlimited").HasAttribute("checked"));
         Assert.True(page.Find("#adv-approval").HasAttribute("checked"));
-        page.FindAll("button").Single(b => b.TextContent == "Kaydet").Click();
-        page.WaitForAssertion(() => Assert.Contains("ayarları kaydedildi", page.Markup));
+        page.FindAll("button").Single(b => b.TextContent == "Save").Click();
+        page.WaitForAssertion(() => Assert.Contains("settings saved", page.Markup));
         var bodies = handler.Requests.Where(r => r.Method == "PUT").Select(r =>
             JsonSerializer.Deserialize<AdvSettingsUpdate>(r.Body!, new JsonSerializerOptions(JsonSerializerDefaults.Web))).ToArray();
         using var firstBody = JsonDocument.Parse(handler.Requests.First(r => r.Method == "PUT").Body!);

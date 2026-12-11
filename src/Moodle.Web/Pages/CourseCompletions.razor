@@ -3,45 +3,45 @@
 @using Moodle.Web.Adv
 @inherits AdvManagementPage
 
-<PageTitle>Ders tamamlamaları · Moodle</PageTitle>
-<nav class="crs-breadcrumb" aria-label="Ders gezinme"><a href="@($"courses/{CourseId}")">Ders detayı</a><span>/ Tamamlamalar</span></nav>
-<div class="crs-heading"><h1>Ders tamamlamaları</h1>
+<PageTitle>Course completions · Moodle</PageTitle>
+<nav class="crs-breadcrumb" aria-label="Course navigation"><a href="@($"courses/{CourseId}")">Course details</a><span>/ Completions</span></nav>
+<div class="crs-heading"><h1>Course completions</h1>
     @if (_rows is not null)
     {
-        <button type="button" class="crs-primary" disabled="@Busy" @onclick="StartNew">Tamamlama ekle</button>
+        <button type="button" class="crs-primary" disabled="@Busy" @onclick="StartNew">Add completion</button>
     }
 </div>
 
-@if (Busy) { <p role="status" class="crs-notice">İşlem sürüyor…</p> }
+@if (Busy) { <p role="status" class="crs-notice">Working…</p> }
 @if (Error is not null)
 {
     <div role="alert" class="crs-notice crs-error"><p>@Error.Message</p>
-        <button type="button" disabled="@Busy" @onclick="ReloadAsync">Listeyi yenile</button>
+        <button type="button" disabled="@Busy" @onclick="ReloadAsync">Refresh list</button>
     </div>
 }
 @if (Success is not null) { <p role="status" class="crs-notice crs-success">@Success</p> }
-@if (_rows is { Count: 0 }) { <p class="crs-panel">Tamamlama kaydı yok.</p> }
+@if (_rows is { Count: 0 }) { <p class="crs-panel">There are no completion records.</p> }
 @if (_rows is { Count: > 0 })
 {
     <div class="crs-table-wrap"><table>
-        <caption>Ders tamamlama kayıtları</caption>
-        <thead><tr><th scope="col">Öğrenci kimliği</th><th scope="col">Tamamlanma zamanı (UTC)</th><th scope="col">Kaynak</th><th scope="col">İşlemler</th></tr></thead>
+        <caption>Course completion records</caption>
+        <thead><tr><th scope="col">Student ID</th><th scope="col">Completed at (UTC)</th><th scope="col">Source</th><th scope="col">Actions</th></tr></thead>
         <tbody>
             @foreach (var row in _rows)
             {
                 <tr @key="row.StudentUserId" data-student-id="@row.StudentUserId">
                     <th scope="row">@row.StudentUserId</th>
                     <td><time datetime="@row.CompletedAt.UtcDateTime.ToString("O")">@AdvCompletionUtc.Format(row.CompletedAt).Replace('T', ' ')</time></td>
-                    <td>@(row.IsManual ? "Elle girildi (Manual)" : "Moodle aktarımı (MoodleImport)")</td>
+                    <td>@(row.IsManual ? "Entered manually (Manual)" : "Imported from Moodle (MoodleImport)")</td>
                     <td>
                         @if (row.IsManual)
                         {
                             <div class="crs-actions">
-                                <button type="button" disabled="@Busy" @onclick="() => Edit(row)">Düzenle</button>
-                                <button type="button" class="crs-danger" disabled="@Busy" @onclick="() => AskDelete(row)">Sil</button>
+                                <button type="button" disabled="@Busy" @onclick="() => Edit(row)">Edit</button>
+                                <button type="button" class="crs-danger" disabled="@Busy" @onclick="() => AskDelete(row)">Delete</button>
                             </div>
                         }
-                        else { <span>Salt okunur</span> }
+                        else { <span>Read only</span> }
                     </td>
                 </tr>
             }
@@ -50,28 +50,28 @@
 }
 @if (_editing)
 {
-    <section class="crs-panel" aria-label="Tamamlama formu">
-        <h2>@(_existing ? "Tamamlamayı düzenle" : "Tamamlama ekle")</h2>
-        <label for="adv-student">Öğrenci kullanıcı kimliği</label>
+    <section class="crs-panel" aria-label="Completion form">
+        <h2>@(_existing ? "Edit completion" : "Add completion")</h2>
+        <label for="adv-student">Student user ID</label>
         <input id="adv-student" type="number" min="1" @bind="_student" disabled="@(Busy || _existing)" />
-        <label for="adv-completed-at">Tamamlanma zamanı (UTC)</label>
-        <p id="adv-utc-format" class="crs-muted">Biçim: 2026-12-08T14:30. Saniye ve kesir isteğe bağlıdır.</p>
+        <label for="adv-completed-at">Completed at (UTC)</label>
+        <p id="adv-utc-format" class="crs-muted">Format: 2026-12-08T14:30. Seconds and fractions are optional.</p>
         <input id="adv-completed-at" type="text" aria-describedby="adv-utc-format" value="@_timestamp"
                @onchange="e => _timestamp = e.Value?.ToString()" disabled="@Busy" />
         @if (_validation is not null) { <p role="alert" class="crs-error">@_validation</p> }
         <div class="crs-actions">
-            <button type="button" class="crs-primary" disabled="@Busy" @onclick="SaveAsync">Kaydet</button>
-            <button type="button" disabled="@Busy" @onclick="CancelEditor">Vazgeç</button>
+            <button type="button" class="crs-primary" disabled="@Busy" @onclick="SaveAsync">Save</button>
+            <button type="button" disabled="@Busy" @onclick="CancelEditor">Cancel</button>
         </div>
     </section>
 }
 @if (_delete is { } studentId)
 {
-    <section class="crs-panel" aria-label="Silme onayı">
-        <p>@studentId numaralı öğrencinin tamamlama kaydı silinsin mi?</p>
+    <section class="crs-panel" aria-label="Delete confirmation">
+        <p>Delete the completion record of student @studentId?</p>
         <div class="crs-actions">
-            <button type="button" class="crs-danger" disabled="@Busy" @onclick="() => DeleteAsync(studentId)">Silmeyi onayla</button>
-            <button type="button" disabled="@Busy" @onclick="CancelDelete">Vazgeç</button>
+            <button type="button" class="crs-danger" disabled="@Busy" @onclick="() => DeleteAsync(studentId)">Confirm delete</button>
+            <button type="button" disabled="@Busy" @onclick="CancelDelete">Cancel</button>
         </div>
     </section>
 }
@@ -138,14 +138,14 @@
         if (_rows is null || !_editing || Busy) return Task.CompletedTask;
         if (_student is not > 0 || !AdvCompletionUtc.TryParse(_timestamp, out var time))
         {
-            _validation = "Pozitif öğrenci kimliği ve UTC tamamlanma zamanı girin.";
+            _validation = "Enter a positive student ID and a UTC completion time.";
             return Task.CompletedTask;
         }
 
         var student = _student.Value;
         if (!_existing && _rows.Any(row => row.StudentUserId == student))
         {
-            _validation = "Bu öğrenci listede zaten var. Elle girilmiş kayıtları satırdan düzenleyebilirsiniz.";
+            _validation = "This student is already in the list. You can edit manually entered records from their row.";
             return Task.CompletedTask;
         }
         return RunAsync(async (course, token) =>
@@ -156,7 +156,7 @@
             _rows.Add(saved);
             _rows.Sort((a, b) => a.StudentUserId.CompareTo(b.StudentUserId));
             CancelEditor();
-            Success = "Tamamlama kaydedildi.";
+            Success = "Completion saved.";
         });
     }
 
@@ -166,6 +166,6 @@
         if (token.IsCancellationRequested || CourseId != course) return;
         _rows?.RemoveAll(row => row.StudentUserId == student);
         CancelDelete();
-        Success = "Tamamlama silindi.";
+        Success = "Completion deleted.";
     });
 }

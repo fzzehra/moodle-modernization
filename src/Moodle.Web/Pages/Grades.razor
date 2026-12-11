@@ -10,64 +10,64 @@
    mevcut ucundan (GET courses; sunucu course.view ile süzer) listelenir. Her ders için iki rapora bağlantı
    verilir; rapor yetkisi (öğrenci yalnızca kendi notu, not defteri yalnızca değerlendirici) GRD uçlarında denetlenir.
    Ders kimliğiyle açma alanı her durumda kalır. *@
-<PageTitle>Notlar · Moodle</PageTitle>
+<PageTitle>Grades · Moodle</PageTitle>
 <HeadContent><link rel="stylesheet" href="_content/Moodle.Web/grd.css" /></HeadContent>
-<div class="crs-heading"><div><h1>Notlar</h1><p>Bir ders seçip notlarınızı ya da dersin not defterini açın.</p></div></div>
+<div class="crs-heading"><div><h1>Grades</h1><p>Choose a course to open your grades or the course gradebook.</p></div></div>
 
 @if (_loading)
 {
-    <p role="status" class="crs-notice">Dersler yükleniyor…</p>
+    <p role="status" class="crs-notice">Loading courses…</p>
 }
 else if (_error is not null)
 {
     <section class="crs-notice crs-error" role="alert" data-error-code="@_error.Code">
-        <h2>Dersler listelenemedi</h2>
+        <h2>Courses could not be listed</h2>
         <p>@ErrorText(_error)</p>
-        <button type="button" @onclick="LoadAsync">Yeniden dene</button>
+        <button type="button" @onclick="LoadAsync">Try again</button>
     </section>
 }
 else if (_courses is { Count: 0 })
 {
-    <p class="crs-panel">Görüntüleyebileceğiniz ders bulunmuyor.</p>
+    <p class="crs-panel">There are no courses you can view.</p>
 }
 else if (_courses is not null)
 {
     <div class="crs-table-wrap"><table class="grd-table grd-course-list">
-        <caption>Dersleriniz</caption>
-        <thead><tr><th scope="col">Ders</th><th scope="col">Raporlar</th></tr></thead>
+        <caption>Your courses</caption>
+        <thead><tr><th scope="col">Course</th><th scope="col">Reports</th></tr></thead>
         <tbody>
             @foreach (var course in _courses)
             {
                 <tr @key="course.Id" data-course-id="@course.Id">
-                    <th scope="row">@course.FullName<span class="crs-secondary">@course.ShortName · Ders #@course.Id</span></th>
+                    <th scope="row">@course.FullName<span class="crs-secondary">@course.ShortName · Course #@course.Id</span></th>
                     <td>
                         <span class="grd-links">
-                            <a href="@($"courses/{course.Id}/my-grades")" aria-label="@($"{course.FullName}: Notlarım")">Notlarım</a>
-                            <a href="@($"courses/{course.Id}/gradebook")" aria-label="@($"{course.FullName}: Not defteri")">Not defteri</a>
+                            <a href="@($"courses/{course.Id}/my-grades")" aria-label="@($"{course.FullName}: My grades")">My grades</a>
+                            <a href="@($"courses/{course.Id}/gradebook")" aria-label="@($"{course.FullName}: Gradebook")">Gradebook</a>
                         </span>
                     </td>
                 </tr>
             }
         </tbody>
     </table></div>
-    <p class="crs-muted">Not defterini yalnızca dersin değerlendiricileri açabilir; öğrenciler yalnızca kendi notlarını görür.</p>
+    <p class="crs-muted">Only the course graders can open the gradebook; students see only their own grades.</p>
 }
 
-<section class="crs-panel grd-form" aria-label="Ders kimliğiyle aç">
+<section class="crs-panel grd-form" aria-label="Open by course ID">
     <div class="grd-field">
-        <label for="grades-course">Ders kimliğiyle aç</label>
+        <label for="grades-course">Open by course ID</label>
         <input id="grades-course" type="number" min="1" step="1" inputmode="numeric" @bind="_courseId" @bind:event="oninput" />
     </div>
     @if (_courseId is > 0)
     {
         <div class="crs-actions">
-            <a href="@($"courses/{_courseId}/my-grades")">Notlarım</a>
-            <a href="@($"courses/{_courseId}/gradebook")">Not defteri</a>
+            <a href="@($"courses/{_courseId}/my-grades")">My grades</a>
+            <a href="@($"courses/{_courseId}/gradebook")">Gradebook</a>
         </div>
     }
     else
     {
-        <p class="crs-muted">Bağlantılar geçerli bir ders kimliği girildiğinde görünür.</p>
+        <p class="crs-muted">Links appear once a valid course ID is entered.</p>
     }
 </section>
 
@@ -103,11 +103,11 @@ else if (_courses is not null)
     private static string ErrorText(CrsApiException error) => (error.Status, error.Code) switch
     {
         (HttpStatusCode.ServiceUnavailable, "auth_not_ready") =>
-            "Not işlemleri şu anda kullanılamıyor. Kimlik ve yetkilendirme sistemi (AUTH) henüz hazır değil.",
-        (HttpStatusCode.Unauthorized, _) => "Derslerinizi görmek için oturum açmanız gerekiyor. Oturum açıp yeniden deneyin.",
-        (HttpStatusCode.Forbidden, _) => "Ders listesini görüntüleme yetkiniz yok.",
-        (0, "connection_failed") => "Sunucuya ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin.",
-        _ => "Ders listesi alınamadı. Ders kimliğiyle açabilir ya da daha sonra yeniden deneyebilirsiniz.",
+            "Grade actions are currently unavailable. The authentication and authorization system (AUTH) is not ready yet.",
+        (HttpStatusCode.Unauthorized, _) => "You need to log in to view your courses. Log in and try again.",
+        (HttpStatusCode.Forbidden, _) => "You do not have permission to view the course list.",
+        (0, "connection_failed") => "Could not reach the server. Check your connection and try again.",
+        _ => "The course list could not be loaded. You can open a course by its ID or try again later.",
     };
 
     public void Dispose()

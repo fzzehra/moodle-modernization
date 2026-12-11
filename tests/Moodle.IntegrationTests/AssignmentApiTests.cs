@@ -294,7 +294,7 @@ public class AssignmentApiTests(AsgFixture fixture) : IClassFixture<AsgFixture>
             Assert.Matches("<h1(?:\\s[^>]*)?>", html);
         }
         var list = WebUtility.HtmlDecode(await teacher.GetStringAsync($"/assignments/{a.Id}/submissions"));
-        Assert.Contains("Taslak", list); Assert.Contains("Teslim edilmedi", list);
+        Assert.Contains("Draft", list); Assert.Contains("Not submitted", list);
         var detail = await teacher.GetStringAsync($"/assignments/{a.Id}/submissions/{submission.Id}");
         Assert.DoesNotContain("<script>alert", detail); Assert.Contains("&lt;script&gt;", detail);
         using var other = fixture.Client(4);
@@ -320,7 +320,7 @@ public class AssignmentApiTests(AsgFixture fixture) : IClassFixture<AsgFixture>
             ["Form.RequiresConfirmation"] = "true"
         }));
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        Assert.Contains("Ödev oluşturuldu", WebUtility.HtmlDecode(await response.Content.ReadAsStringAsync()));
+        Assert.Contains("Assignment created", WebUtility.HtmlDecode(await response.Content.ReadAsStringAsync()));
         using var scope = fixture.Services.CreateScope();
         Assert.True(await scope.ServiceProvider.GetRequiredService<MoodleDbContext>().Assignments.AnyAsync(a => a.Title == title));
     }
@@ -336,20 +336,20 @@ public class AssignmentApiTests(AsgFixture fixture) : IClassFixture<AsgFixture>
         }));
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var html = await response.Content.ReadAsStringAsync();
-        Assert.Contains("Teslim kaydedildi", WebUtility.HtmlDecode(html));
+        Assert.Contains("Submission saved", WebUtility.HtmlDecode(html));
         token = Antiforgery(html);
         response = await owner.PostAsync(path, new FormUrlEncodedContent(new Dictionary<string, string> {
             ["__RequestVerificationToken"] = token, ["_handler"] = "saveSubmission",
             ["Form.Text"] = "Korunacak kullanıcı metni", ["Form.Version"] = "0"
         }));
         html = WebUtility.HtmlDecode(await response.Content.ReadAsStringAsync());
-        Assert.Contains("Korunacak kullanıcı metni", html); Assert.Contains("Güncel sürümü", html);
+        Assert.Contains("Korunacak kullanıcı metni", html); Assert.Contains("latest version", html);
         token = Antiforgery(await owner.GetStringAsync(path));
         response = await owner.PostAsync(path, new FormUrlEncodedContent(new Dictionary<string, string> {
             ["__RequestVerificationToken"] = token, ["_handler"] = "confirmSubmission",
             ["Confirmation.Version"] = "1", ["Confirmation.Confirmed"] = "true"
         }));
-        Assert.Contains("Teslim gönderildi", WebUtility.HtmlDecode(await response.Content.ReadAsStringAsync()));
+        Assert.Contains("Submission sent", WebUtility.HtmlDecode(await response.Content.ReadAsStringAsync()));
         Assert.Equal("submitted", (await owner.GetFromJsonAsync<MySubmission>(Mine(a.Id)))!.Status);
     }
     [Fact]

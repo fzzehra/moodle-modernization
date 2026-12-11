@@ -95,7 +95,7 @@ public sealed class FileWebClientTests
         var draft = await Assert.ThrowsAsync<FileApiException>(() => client.CreateDraftAsync());
         var upload = await Assert.ThrowsAsync<FileApiException>(() => client.UploadToDraftAsync(1, "a.txt", null, new MemoryStream([1])));
         Assert.All(new[] { draft, upload }, e => Assert.Equal(FileApiClient.UploadUnavailable, e.Code));
-        Assert.Contains("Yükleme şu an kullanılamıyor", draft.Message);
+        Assert.Contains("Upload is currently unavailable", draft.Message);
     }
 
     [Fact]
@@ -126,17 +126,17 @@ public sealed class FileWebClientTests
     }
 
     [Theory]
-    [InlineData(401, "not_authenticated", "oturum açmanız gerekiyor")]
-    [InlineData(403, "forbidden", "yetkiniz yok")]
-    [InlineData(404, "not_found", "bulunamadı")]
-    [InlineData(409, "maintenance_running", "Temizlik zaten çalışıyor")]
-    [InlineData(409, "name_conflict", "Bu adla bir dosya zaten var")]
-    [InlineData(409, "conflict", "çakışıyor")]
-    [InlineData(413, "file_too_large", "boyut sınırını aşıyor")]
-    [InlineData(415, "type_not_allowed", "dosya türü bu alanda kabul edilmiyor")]
-    [InlineData(400, "bad_request", "İstek geçersiz")]
+    [InlineData(401, "not_authenticated", "need to log in")]
+    [InlineData(403, "forbidden", "do not have permission")]
+    [InlineData(404, "not_found", "not found")]
+    [InlineData(409, "maintenance_running", "Cleanup is already running")]
+    [InlineData(409, "name_conflict", "A file with this name already exists")]
+    [InlineData(409, "conflict", "conflicts with existing records")]
+    [InlineData(413, "file_too_large", "exceeds the allowed size limit")]
+    [InlineData(415, "type_not_allowed", "file type is not accepted here")]
+    [InlineData(400, "bad_request", "Invalid request")]
     [InlineData(503, "auth_not_ready", "AUTH")]
-    [InlineData(500, "internal_error", "daha sonra")]
+    [InlineData(500, "internal_error", "try again later")]
     public async Task FILE_hatalar_ic_ayrinti_gostermeden_Turkce_mesaja_cevrilir(int status, string code, string expected)
     {
         using var handler = Handler(_ => Error((HttpStatusCode)status, code));

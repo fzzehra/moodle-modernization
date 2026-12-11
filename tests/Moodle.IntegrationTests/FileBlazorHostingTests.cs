@@ -14,9 +14,9 @@ public sealed class FileHostingFactory : WebApplicationFactory<Program>
 public sealed class FileBlazorHostingTests(FileHostingFactory factory) : IClassFixture<FileHostingFactory>
 {
     [Theory]
-    [InlineData("/courses/1/files", "Ders dosyaları", "Dosyalar y")]
-    [InlineData("/admin/files", "Dosya ayarları", "Dosya ayarları y")]
-    [InlineData("/courses/1/files/trash", "Çöp kutusu", "Çöp kutusu y")]
+    [InlineData("/courses/1/files", "Course files", "Loading fi")]
+    [InlineData("/admin/files", "File settings", "Loading file set")]
+    [InlineData("/courses/1/files/trash", "Trash", "Loading tra")]
     public async Task FILE_pages_use_the_existing_shell_and_prerender_loading(string path, string heading, string loading)
     {
         using var client = factory.CreateClient();
@@ -25,8 +25,8 @@ public sealed class FileBlazorHostingTests(FileHostingFactory factory) : IClassF
         var html = await response.Content.ReadAsStringAsync();
         Assert.Contains($"<h1>{heading}</h1>", html);
         Assert.Contains("app-shell", html);
-        Assert.Contains("Dosya ayarları</a>", html); // NavMenu bağlantısı
-        Assert.Contains("Dersler</a>", html);
+        Assert.Contains("File settings</a>", html); // NavMenu bağlantısı
+        Assert.Contains("Courses</a>", html);
         Assert.Contains("blazor.web", html);
         // API yüklemesi etkileşimli render'dan sonra başlar. Parametreyle gelen metin prerender'da HTML kodlanır
         // (ör. "ı" → "&#x131;"), bu yüzden çözülmüş metinde aranır.
@@ -53,7 +53,7 @@ public sealed class FileBlazorHostingTests(FileHostingFactory factory) : IClassF
         var list = await Assert.ThrowsAsync<FileApiException>(() => client.ListAsync(FileAreaRef.CourseFiles(1)));
         Assert.Equal(HttpStatusCode.Unauthorized, list.Status);
         Assert.Equal("not_authenticated", list.Code);
-        Assert.Contains("oturum açmanız gerekiyor", list.Message);
+        Assert.Contains("need to log in", list.Message);
 
         var trash = await Assert.ThrowsAsync<FileApiException>(() => client.TrashAsync(FileAreaRef.CourseFiles(1)));
         Assert.Equal(HttpStatusCode.Unauthorized, trash.Status);

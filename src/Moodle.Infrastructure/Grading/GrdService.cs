@@ -27,7 +27,7 @@ public sealed class GrdService(
     /// <summary>Ödevi bulur; yoksa <see cref="KeyNotFoundException"/> (404). Yetki bağlamı için API de kullanır.</summary>
     public async Task<AssignmentInfo> FindAssignmentAsync(int assignmentId, CancellationToken ct = default) =>
         await assignments.FindAsync(assignmentId, ct)
-        ?? throw new KeyNotFoundException("Ödev bulunamadı.");
+        ?? throw new KeyNotFoundException("Assignment not found.");
 
     /// <summary>GET .../grade: kayıt yoksa değerlendirme null, sürüm 0; sınırlar not kaleminden gelir.</summary>
     public async Task<AssignmentGradeView> GetAssignmentGradeAsync(
@@ -162,7 +162,7 @@ public sealed class GrdService(
     /// <summary>Dersi bulur; yoksa <see cref="KeyNotFoundException"/> (404). Yetki bağlamı için API de kullanır.</summary>
     public async Task<CourseInfo> FindCourseAsync(int courseId, CancellationToken ct = default) =>
         await courses.FindAsync(courseId, ct)
-        ?? throw new KeyNotFoundException("Ders bulunamadı.");
+        ?? throw new KeyNotFoundException("Course not found.");
 
     // YZ destekli: kişisel not raporu (GRD-FR-02, GRD-NFR-01).
     /// <summary>
@@ -273,7 +273,7 @@ public sealed class GrdService(
     private int RequireSessionUserId() =>
         currentUser.UserId is int id && id > 0
             ? id
-            : throw new AppException("not_authenticated", "Oturum açmanız gerekiyor.", 401);
+            : throw new AppException("not_authenticated", "You need to log in.", 401);
 
     /// <summary>
     /// Ödev var olmalı ve öğrenci ödevin dersine etkin kayıtlı olmalı; aksi halde 404
@@ -284,7 +284,7 @@ public sealed class GrdService(
     {
         var assignment = await FindAssignmentAsync(assignmentId, ct);
         if (learnerId <= 0 || !await enrolments.IsActivelyEnrolledAsync(learnerId, assignment.CourseId, ct))
-            throw new KeyNotFoundException("Öğrenci bu derse kayıtlı değil.");
+            throw new KeyNotFoundException("The student is not enrolled in this course.");
         return assignment;
     }
 }

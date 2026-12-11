@@ -158,23 +158,23 @@ public sealed class CrsService(CrsDbContext db, IStudentCapacityGate? gate = nul
     {
         if (string.IsNullOrWhiteSpace(category.Name) || category.Name.Length > 255 ||
             category.Name.Any(char.IsControl))
-            throw new ArgumentException("Geçersiz kategori adı.");
+            throw new ArgumentException("Invalid category name.");
 
         if (category.ParentId == category.Id && category.Id != 0)
             throw new ArgumentException(
-                "Kategori kendisinin üst kategorisi olamaz.");
+                "A category cannot be its own parent.");
 
         if (category.ParentId.HasValue &&
             !await db.Categories.AnyAsync(
                 x => x.Id == category.ParentId.Value, ct))
-            throw new ArgumentException("Üst kategori bulunamadı.");
+            throw new ArgumentException("Parent category not found.");
 
         var parentId = category.ParentId;
         var visited = new HashSet<int>();
         while (parentId.HasValue)
         {
             if (parentId == category.Id || !visited.Add(parentId.Value))
-                throw new ArgumentException("Kategori hiyerarşisi döngü içeremez.");
+                throw new ArgumentException("The category hierarchy cannot contain a cycle.");
             parentId = await db.Categories.Where(x => x.Id == parentId.Value)
                 .Select(x => x.ParentId).SingleAsync(ct);
         }
@@ -186,7 +186,7 @@ public sealed class CrsService(CrsDbContext db, IStudentCapacityGate? gate = nul
             var current = await db.Categories.FindAsync(
                 [category.Id], ct)
                 ?? throw new KeyNotFoundException(
-                    "Kategori bulunamadı.");
+                    "Category not found.");
 
             current.Name = category.Name;
             current.ParentId = category.ParentId;
@@ -201,7 +201,7 @@ public sealed class CrsService(CrsDbContext db, IStudentCapacityGate? gate = nul
         int id, CancellationToken ct = default)
     {
         var category = await db.Categories.FindAsync([id], ct)
-            ?? throw new KeyNotFoundException("Kategori bulunamadı.");
+            ?? throw new KeyNotFoundException("Category not found.");
 
         if (await db.Courses.AnyAsync(
                 x => x.CategoryId == id, ct) ||
@@ -209,7 +209,7 @@ public sealed class CrsService(CrsDbContext db, IStudentCapacityGate? gate = nul
                 x => x.ParentId == id, ct))
         {
             // Preserve the existing service exception contract for callers.
-            var conflict = new CrsConflictException("category_not_empty", "Kategori boş değil.");
+            var conflict = new CrsConflictException("category_not_empty", "The category is not empty.");
             throw new InvalidOperationException(conflict.Message, conflict);
         }
 
@@ -231,18 +231,18 @@ public sealed class CrsService(CrsDbContext db, IStudentCapacityGate? gate = nul
 
         if (!await db.Categories.AnyAsync(
             x => x.Id == course.CategoryId, ct))
-            throw new ArgumentException("Kategori bulunamadı.");
+            throw new ArgumentException("Category not found.");
 
         if (await db.Courses.AnyAsync(
             x => x.Id != course.Id &&
                  x.ShortName == course.ShortName, ct))
-            throw new CrsConflictException("course_short_name_conflict", "Kısa ad benzersiz olmalıdır.");
+            throw new CrsConflictException("course_short_name_conflict", "Short name must be unique.");
 
         if (!string.IsNullOrWhiteSpace(course.IdNumber) &&
             await db.Courses.AnyAsync(
                 x => x.Id != course.Id &&
                      x.IdNumber == course.IdNumber, ct))
-            throw new CrsConflictException("course_id_number_conflict", "Kimlik numarası benzersiz olmalıdır.");
+            throw new CrsConflictException("course_id_number_conflict", "ID number must be unique.");
 
         if (course.Id == 0)
             db.Courses.Add(course);
@@ -250,7 +250,7 @@ public sealed class CrsService(CrsDbContext db, IStudentCapacityGate? gate = nul
         {
             var current = await db.Courses.FindAsync(
                 [course.Id], ct)
-                ?? throw new KeyNotFoundException("Ders bulunamadı.");
+                ?? throw new KeyNotFoundException("Course not found.");
 
             current.CategoryId = course.CategoryId;
             current.FullName = course.FullName;
@@ -279,7 +279,7 @@ public sealed class CrsService(CrsDbContext db, IStudentCapacityGate? gate = nul
         {
             await operations.EnsureDeletionAllowedAsync(id, ct);
             var course = await db.Courses.FindAsync([id], ct)
-                ?? throw new KeyNotFoundException("Ders bulunamadı.");
+                ?? throw new KeyNotFoundException("Course not found.");
             db.Courses.Remove(course);
             await db.SaveChangesAsync(ct);
             return true;
@@ -298,16 +298,16 @@ public sealed class CrsService(CrsDbContext db, IStudentCapacityGate? gate = nul
         CourseEnrolment enrolment, int? enrolledByUserId, CancellationToken ct = default)
     {
         if (enrolledByUserId is <= 0)
-            throw new ArgumentException("Geçersiz kaydı yapan kullanıcı.");
+            throw new ArgumentException("Invalid enrolling user.");
         CourseValidation.ValidateRole(enrolment.Role);
         enrolment.StartsAt = enrolment.StartsAt?.ToUniversalTime();
         enrolment.EndsAt = enrolment.EndsAt?.ToUniversalTime();
         if (enrolment.UserId <= 0)
-            throw new ArgumentException("Geçersiz kullanıcı.");
+            throw new ArgumentException("Invalid user.");
 
         if (!await db.Courses.AnyAsync(
             x => x.Id == enrolment.CourseId, ct))
-            throw new ArgumentException("Ders bulunamadı.");
+            throw new ArgumentException("Course not found.");
 
         CourseValidation.ValidateEnrolmentDates(enrolment.StartsAt, enrolment.EndsAt);
 
@@ -317,7 +317,7 @@ public sealed class CrsService(CrsDbContext db, IStudentCapacityGate? gate = nul
             if (await db.Enrolments.AnyAsync(
                 x => x.CourseId == enrolment.CourseId &&
                      x.UserId == enrolment.UserId, ct))
-                throw new CrsConflictException("enrolment_conflict", "Kullanıcı zaten kayıtlı.");
+                throw new CrsConflictException("enrolment_conflict", "The user is already enrolled.");
 
             enrolment.EnrolledBy = enrolledByUserId;
             enrolment.EnrolledAt = UtcNowAtDatabasePrecision(time);
@@ -377,7 +377,7 @@ public sealed class CrsService(CrsDbContext db, IStudentCapacityGate? gate = nul
         DateTimeOffset? startsAt, DateTimeOffset? endsAt, CancellationToken ct)
     {
         var enrolment = await db.Enrolments.FindAsync([id], ct)
-            ?? throw new KeyNotFoundException("Kayıt bulunamadı.");
+            ?? throw new KeyNotFoundException("Enrolment not found.");
 
         CourseValidation.ValidateRole(role);
         if (updateDates)
@@ -404,7 +404,7 @@ public sealed class CrsService(CrsDbContext db, IStudentCapacityGate? gate = nul
             {
                 await db.Entry(enrolment).ReloadAsync(ct); // Kilit altında güncel satır.
                 if (db.Entry(enrolment).State == EntityState.Detached)
-                    throw new KeyNotFoundException("Kayıt bulunamadı.");
+                    throw new KeyNotFoundException("Enrolment not found.");
                 var wasCounted = CrsCourseEnrolmentCommand.CountsTowardCapacity(enrolment, DateTimeOffset.UtcNow);
                 Apply(enrolment);
                 await LogIfOverCapacityAsync(enrolment, wasCounted, max, ct);
@@ -433,7 +433,7 @@ public sealed class CrsService(CrsDbContext db, IStudentCapacityGate? gate = nul
         int id, CancellationToken ct = default)
     {
         var enrolment = await db.Enrolments.FindAsync([id], ct)
-            ?? throw new KeyNotFoundException("Kayıt bulunamadı.");
+            ?? throw new KeyNotFoundException("Enrolment not found.");
 
         db.Enrolments.Remove(enrolment);
         await db.SaveChangesAsync(ct);

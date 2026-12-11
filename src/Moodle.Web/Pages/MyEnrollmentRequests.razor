@@ -5,34 +5,34 @@
 
 @* YZ destekli (Claude Code). ADV 1 (Sinem): oturum sahibinin kendi kayıt talepleri (GET enrollment-requests/mine).
    Öğrenci kimliği gönderilmez; liste sunucuda oturumdan süzülür. En yeni talep üstte gösterilir. *@
-<PageTitle>Kayıt taleplerim · Moodle</PageTitle>
-<div class="crs-heading"><div><h1>Kayıt taleplerim</h1><p>Derslere verdiğiniz kayıt talepleri ve durumları. Yeni talep için ders sayfasındaki "Kayıt uygunluğu ve talep" bağlantısını kullanın.</p></div>
-    <button type="button" disabled="@Busy" @onclick="RefreshAsync">Listeyi yenile</button>
+<PageTitle>My enrolment requests · Moodle</PageTitle>
+<div class="crs-heading"><div><h1>My enrolment requests</h1><p>Your course enrolment requests and their status. For a new request, use the "Enrolment eligibility and request" link on the course page.</p></div>
+    <button type="button" disabled="@Busy" @onclick="RefreshAsync">Refresh list</button>
 </div>
-<noscript><p>Kayıt talepleri için JavaScript'i etkinleştirin.</p></noscript>
+<noscript><p>Enable JavaScript to view enrolment requests.</p></noscript>
 
 @if (Loading)
 {
-    <p role="status" class="crs-notice">Talepler yükleniyor…</p>
+    <p role="status" class="crs-notice">Loading requests…</p>
 }
 @if (Error is not null)
 {
     <section class="crs-notice crs-error" role="alert" data-error-code="@Error.Code">
-        <h2>@(Error.Code == "auth_not_ready" ? "Kayıt talepleri henüz kullanılamıyor" : "Talepler yüklenemedi")</h2>
+        <h2>@(Error.Code == "auth_not_ready" ? "Enrolment requests are not available yet" : "Requests could not be loaded")</h2>
         <p>@Error.Message</p>
-        <button type="button" disabled="@Busy" @onclick="RefreshAsync">Yeniden dene</button>
+        <button type="button" disabled="@Busy" @onclick="RefreshAsync">Try again</button>
     </section>
 }
 
 @if (HasData && _requests is { Count: 0 })
 {
-    <p class="crs-panel">Henüz kayıt talebiniz yok. Bir derse talep oluşturmak için <a href="courses">Dersler</a> sayfasından dersi açın.</p>
+    <p class="crs-panel">You have no enrolment requests yet. To request a course, open it from the <a href="courses">Courses</a> page.</p>
 }
 else if (HasData && _requests is not null)
 {
     <div class="crs-table-wrap"><table>
-        <caption>@_requests.Count kayıt talebi</caption>
-        <thead><tr><th scope="col">Ders</th><th scope="col">Durum</th><th scope="col">Talep zamanı</th><th scope="col">Karar zamanı</th><th scope="col">Ayrıntı</th></tr></thead>
+        <caption>Enrolment requests: @_requests.Count</caption>
+        <thead><tr><th scope="col">Course</th><th scope="col">Status</th><th scope="col">Requested</th><th scope="col">Decided</th><th scope="col">Details</th></tr></thead>
         <tbody>
             @foreach (var request in _requests)
             {
@@ -41,7 +41,7 @@ else if (HasData && _requests is not null)
                     <td data-testid="status">@AdvRequestStatus.Label(request)</td>
                     <td>@Time(request.CreatedAt)</td>
                     <td>@(request.DecidedAt is { } decided ? Time(decided) : "—")</td>
-                    <td><a href="@($"my-enrollment-requests/{request.Id}")">Talep #@request.Id ayrıntısı</a></td>
+                    <td><a href="@($"my-enrollment-requests/{request.Id}")">Details of request #@request.Id</a></td>
                 </tr>
             }
         </tbody>
@@ -56,5 +56,5 @@ else if (HasData && _requests is not null)
 
     protected override IEnumerable<int> CourseIds() => _requests?.Select(r => r.CourseId) ?? [];
 
-    internal static string Time(DateTimeOffset value) => value.ToLocalTime().ToString("dd.MM.yyyy HH:mm");
+    internal static string Time(DateTimeOffset value) => value.ToLocalTime().ToString("M/d/yyyy h:mm tt", System.Globalization.CultureInfo.GetCultureInfo("en-US"));
 }

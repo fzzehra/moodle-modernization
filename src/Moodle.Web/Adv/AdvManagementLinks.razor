@@ -5,17 +5,17 @@
 
 @if (_completions)
 {
-    <a href="@($"courses/{CourseId}/manage-completions")">Ders tamamlamalarını yönet</a>
+    <a href="@($"courses/{CourseId}/manage-completions")">Manage course completions</a>
 }
 @if (_settings)
 {
-    <a href="@($"courses/{CourseId}/manage-advising-settings")">Danışmanlık ayarlarını yönet</a>
+    <a href="@($"courses/{CourseId}/manage-advising-settings")">Manage advising settings</a>
 }
 @if (_prerequisites)
 {
     @* Ön koşul listesi (GET) dersi görebilen herkese açıktır, yönetim yetkisini göstermez. Bağlantı, mevcut
        AUTH permissions ucuyla doğrudan adv.prerequisite.manage yetkisine bağlıdır; yazımları sunucu ayrıca denetler. *@
-    <a href="@($"courses/{CourseId}/manage-prerequisites")">Ön koşulları yönet</a>
+    <a href="@($"courses/{CourseId}/manage-prerequisites")">Manage prerequisites</a>
 }
 
 @code {

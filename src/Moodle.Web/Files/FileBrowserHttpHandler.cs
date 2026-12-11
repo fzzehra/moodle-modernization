@@ -39,7 +39,7 @@ public sealed class FileBrowserHttpHandler(IJSRuntime js) : HttpMessageHandler, 
             if (disposition?.FileNameStar is not null || disposition?.FileName is not null) file = part;
             else if (disposition?.Name is { } name) fields[name.Trim('"')] = await part.ReadAsStringAsync(ct);
         }
-        if (file is null) throw new InvalidOperationException("Yükleme isteğinde dosya yok.");
+        if (file is null) throw new InvalidOperationException("The upload request contains no file.");
 
         var fileName = (file.Headers.ContentDisposition!.FileNameStar ?? file.Headers.ContentDisposition.FileName!).Trim('"');
         var contentType = file.Headers.ContentType?.MediaType ?? "application/octet-stream";

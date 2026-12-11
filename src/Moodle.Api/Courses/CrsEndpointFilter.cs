@@ -35,7 +35,7 @@ public sealed class CrsEndpointFilter(CrsAuthorization authorization) : IEndpoin
             { SqlState: PostgresErrorCodes.UniqueViolation or PostgresErrorCodes.ForeignKeyViolation })
         {
             // Also handles concurrent writes which pass service pre-checks.
-            throw AppException.Conflict("conflict", "İşlem mevcut kayıtlarla çakışıyor.");
+            throw AppException.Conflict("conflict", "The action conflicts with existing records.");
         }
     }
 }

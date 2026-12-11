@@ -41,10 +41,10 @@ public sealed class AdvAdvisorDecisionService(
     {
         var userId = RequireUser();
         if (advisorUserId is <= 0)
-            throw AppException.Validation("invalid_user", "Geçersiz kullanıcı.");
+            throw AppException.Validation("invalid_user", "Invalid user.");
         var isSite = advisorUserId != userId && await IsSiteDeciderAsync(userId, ct);
         if (advisorUserId is { } other && other != userId && !isSite)
-            throw new AppException("forbidden", "Başka bir danışmanın taleplerini görme yetkiniz yok.", 403);
+            throw new AppException("forbidden", "You do not have permission to view another advisor's requests.", 403);
 
         var pending = adv.EnrolmentRequests.AsNoTracking()
             .Where(r => r.Status == EnrolmentRequestStatus.Pending && r.RequiresAdvisorApproval);
@@ -72,7 +72,7 @@ public sealed class AdvAdvisorDecisionService(
         ArgumentNullException.ThrowIfNull(decision);
         var userId = RequireUser();
         if (decision.Decision is not (AdvisorDecision.Approve or AdvisorDecision.Reject))
-            throw AppException.Validation("invalid_decision", "Karar 'approve' ya da 'reject' olmalıdır.");
+            throw AppException.Validation("invalid_decision", "Decision must be 'approve' or 'reject'.");
         try
         {
             return await DecideLockedAsync(requestId, decision, userId, ct);
@@ -96,22 +96,22 @@ public sealed class AdvAdvisorDecisionService(
                 .SingleOrDefaultAsync(ct)
             : null;
         if (request is null)
-            throw AppException.NotFound("Kayıt talebi bulunamadı.");
+            throw AppException.NotFound("Enrolment request not found.");
 
         // ADV-NFR-01: yalnızca öğrencinin etkin danışmanı veya site yöneticisi karar verir.
         if (await advisors.FindActiveAdvisorIdAsync(request.StudentUserId, ct) != userId && !await IsSiteDeciderAsync(userId, ct))
-            throw new AppException("forbidden", "Bu talep için karar yetkiniz yok.", 403);
+            throw new AppException("forbidden", "You do not have permission to decide on this request.", 403);
         if (decision.Version != request.Version)
-            throw AppException.Conflict("version_conflict", "Talep başka bir istekle değişti; sayfayı yenileyip yeniden deneyin.");
+            throw AppException.Conflict("version_conflict", "The request was changed by another request; refresh the page and try again.");
         // Danışman onayı istemeyen Pending talep yarım kalmış otomatik onaydır; onu ADV 1'in talep akışı tamamlar.
         if (request.Status != EnrolmentRequestStatus.Pending || !request.RequiresAdvisorApproval)
-            throw AppException.Conflict(AdvErrorCodes.RequestNotPending, "Talep artık beklemede değil.");
+            throw AppException.Conflict(AdvErrorCodes.RequestNotPending, "The request is no longer pending.");
 
         var reason = string.IsNullOrWhiteSpace(decision.Reason) ? null : decision.Reason.Trim();
         if (decision.Decision == AdvisorDecision.Reject && reason is null)
-            throw AppException.Validation(AdvErrorCodes.ReasonRequired, "Ret için gerekçe zorunludur.");
+            throw AppException.Validation(AdvErrorCodes.ReasonRequired, "A reason is required to reject.");
         if (reason is { Length: > AdvDbContext.ReasonMaxLength })
-            throw AppException.Validation(ReasonTooLong, $"Gerekçe en fazla {AdvDbContext.ReasonMaxLength} karakter olabilir.");
+            throw AppException.Validation(ReasonTooLong, $"The reason can be at most {AdvDbContext.ReasonMaxLength} characters.");
 
         // Gate mevcut ADV transaction'ına katılır: K1 kilidi talep kilidinden sonra alınır, sınır kilit altında okunur.
         await gate.RunAsync(request.CourseId, async max =>
@@ -136,7 +136,7 @@ public sealed class AdvAdvisorDecisionService(
         var enrolment = await crs.Enrolments.AsNoTracking()
             .SingleOrDefaultAsync(e => e.CourseId == request.CourseId && e.UserId == request.StudentUserId, ct);
         if (enrolment is not null && CrsCourseEnrolmentCommand.IsActiveStudent(enrolment, clock.GetUtcNow()))
-            throw AppException.Conflict(AdvErrorCodes.AlreadyEnrolled, "Öğrenci bu derse zaten kayıtlı; talep reddedilemez.");
+            throw AppException.Conflict(AdvErrorCodes.AlreadyEnrolled, "The student is already enrolled in this course; the request cannot be rejected.");
         await DecideAsync(request, EnrolmentRequestStatus.Rejected, userId, reason, ct);
     }
 
@@ -148,7 +148,7 @@ public sealed class AdvAdvisorDecisionService(
             throw CourseDeletedConflict(); // talep yalnız var olan derse açılır: ders sonradan silinmiştir
         if (!evaluation.HardSatisfied)
             throw AppException.Conflict(AdvErrorCodes.PrerequisiteNoLongerMet,
-                "Zorunlu ön şart artık sağlanmıyor; talep beklemede kaldı.");
+                "A required prerequisite is no longer met; the request remains pending.");
 
         var result = await command.EnrolStudentAsync(
             new StudentEnrolmentCommand(request.CourseId, request.StudentUserId, EnrolledByUserId: userId, max), ct);
@@ -158,10 +158,10 @@ public sealed class AdvAdvisorDecisionService(
                 await DecideAsync(request, EnrolmentRequestStatus.Approved, userId, reason, CancellationToken.None);
                 break;
             case StudentEnrolmentOutcome.CapacityReached:
-                throw AppException.Conflict(AdvErrorCodes.CourseFull, "Dersin kontenjanı dolu; talep beklemede kaldı.");
+                throw AppException.Conflict(AdvErrorCodes.CourseFull, "The course is full; the request remains pending.");
             default:
                 throw AppException.Conflict(AdvErrorCodes.EnrolmentConflict,
-                    "Öğrencinin bu derste askıda, süresi dolmuş, henüz başlamamış ya da başka rolde bir kaydı var; talep beklemede kaldı.");
+                    "The student has a suspended, expired, not yet started or different-role enrolment in this course; the request remains pending.");
         }
     }
 
@@ -177,7 +177,7 @@ public sealed class AdvAdvisorDecisionService(
     }
 
     private static AppException CourseDeletedConflict() =>
-        AppException.Conflict(CourseDeleted, "Ders silinmiş ya da silinmekte; talep beklemede kaldı.");
+        AppException.Conflict(CourseDeleted, "The course has been or is being deleted; the request remains pending.");
 
     /// <summary>PostgreSQL timestamptz mikrosaniye saklar; yanıt ile sonradan okunan değer aynı olsun.</summary>
     internal static DateTimeOffset AtDatabasePrecision(DateTimeOffset value) =>
@@ -186,7 +186,7 @@ public sealed class AdvAdvisorDecisionService(
     private int RequireUser() =>
         user.IsAuthenticated && user.UserId is int id && id > 0
             ? id
-            : throw new AppException("not_authenticated", "Oturum açmanız gerekiyor.", 401);
+            : throw new AppException("not_authenticated", "You need to log in.", 401);
 
     /// <summary>adv.request.decide site bağlamında yalnızca site yöneticisine açıktır (CapabilityRules, İrem #123).</summary>
     private Task<bool> IsSiteDeciderAsync(int userId, CancellationToken ct) =>

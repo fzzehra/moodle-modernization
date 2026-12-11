@@ -33,7 +33,7 @@ public sealed class AdvEnrolmentRequestService(
     private readonly PrerequisiteVisibility _visibility = new(courses, policy);
 
     private const string ConflictMessage =
-        "Bu derste askıda, süresi dolmuş, henüz başlamamış ya da başka rolde bir kaydınız var.";
+        "You have a suspended, expired, not yet started or different-role enrolment in this course.";
 
     public async Task<EnrolmentEligibility> GetEligibilityAsync(int courseId, CancellationToken ct = default)
     {
@@ -61,23 +61,23 @@ public sealed class AdvEnrolmentRequestService(
                 return await CompleteHalfFinishedAsync(pending, ct) is { } done
                     ? Result(done.Request, done.Evaluation ?? evaluation, created: false)
                     : throw AppException.Conflict(AdvErrorCodes.EnrolmentConflict, ConflictMessage);
-            throw AppException.Conflict(AdvErrorCodes.AlreadyEnrolled, "Bu derse zaten kayıtlısınız.");
+            throw AppException.Conflict(AdvErrorCodes.AlreadyEnrolled, "You are already enrolled in this course.");
         }
         if (existing is not null)
             throw AppException.Conflict(AdvErrorCodes.EnrolmentConflict, ConflictMessage);
         if (pending is not null)
-            throw AppException.Conflict(AdvErrorCodes.RequestPending, "Bu ders için bekleyen bir talebiniz var.");
+            throw AppException.Conflict(AdvErrorCodes.RequestPending, "You have a pending request for this course.");
         if (!evaluation.HardSatisfied)
         {
             var disclosure = await _visibility.ProjectAsync(userId, evaluation.UnmetHard, ct);
             var message = disclosure.Visible.Count == 0 ? "" :
-                "Zorunlu ön şart sağlanmadı: " + string.Join(", ", disclosure.Visible.Select(rule => rule.Course.FullName)) + ".";
+                "Required prerequisite not met:" + string.Join(", ", disclosure.Visible.Select(rule => rule.Course.FullName)) + ".";
             if (disclosure.HasHidden)
                 message = string.IsNullOrEmpty(message) ? PrerequisiteVisibility.HiddenMessage : message + " " + PrerequisiteVisibility.HiddenMessage;
             throw AppException.Validation(AdvErrorCodes.PrerequisiteNotMet, message);
         }
         if (snapshot.IsFull)
-            throw AppException.Conflict(AdvErrorCodes.CourseFull, "Dersin kontenjanı dolu.");
+            throw AppException.Conflict(AdvErrorCodes.CourseFull, "The course is full.");
 
         var request = await InsertPendingAsync(courseId, userId, ct);
         if (request.RequiresAdvisorApproval)
@@ -121,7 +121,7 @@ public sealed class AdvEnrolmentRequestService(
         var request = await adv.EnrolmentRequests.AsNoTracking().SingleOrDefaultAsync(r => r.Id == requestId, ct);
         // Görme yetkisi olmayana da 404: talebin varlığı sızdırılmaz.
         if (request is null || !await CanSeeAsync(userId, request.StudentUserId, ct))
-            throw AppException.NotFound("Kayıt talebi bulunamadı.");
+            throw AppException.NotFound("Enrolment request not found.");
         return ToInfo(request);
     }
 
@@ -137,12 +137,12 @@ public sealed class AdvEnrolmentRequestService(
         await using var transaction = await adv.Database.BeginTransactionAsync(ct);
         await AdvCourseLifecycleLock.AcquireForWriteAsync(adv, crs, [courseId], ct);
         if (!await AdvCourseLifecycleLock.IsCourseAvailableAsync(crs, courseId, ct))
-            throw AppException.NotFound("Ders bulunamadı.");
+            throw AppException.NotFound("Course not found.");
         if (await FindPendingAsync(courseId, userId, ct) is not null)
-            throw AppException.Conflict(AdvErrorCodes.RequestPending, "Bu ders için bekleyen bir talebiniz var.");
+            throw AppException.Conflict(AdvErrorCodes.RequestPending, "You have a pending request for this course.");
         var existing = await FindEnrolmentAsync(courseId, userId, ct);
         if (existing is not null && CrsCourseEnrolmentCommand.IsActiveStudent(existing, DateTimeOffset.UtcNow))
-            throw AppException.Conflict(AdvErrorCodes.AlreadyEnrolled, "Bu derse zaten kayıtlısınız.");
+            throw AppException.Conflict(AdvErrorCodes.AlreadyEnrolled, "You are already enrolled in this course.");
         if (existing is not null)
             throw AppException.Conflict(AdvErrorCodes.EnrolmentConflict, ConflictMessage);
 
@@ -159,7 +159,7 @@ public sealed class AdvEnrolmentRequestService(
         catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: PostgresErrorCodes.UniqueViolation })
         {
             adv.Entry(request).State = EntityState.Detached;
-            throw AppException.Conflict(AdvErrorCodes.RequestPending, "Bu ders için bekleyen bir talebiniz var.");
+            throw AppException.Conflict(AdvErrorCodes.RequestPending, "You have a pending request for this course.");
         }
         await transaction.CommitAsync(ct);
         return request;
@@ -179,7 +179,7 @@ public sealed class AdvEnrolmentRequestService(
                 await adv.Entry(request).ReloadAsync(ct);
                 if (adv.Entry(request).State == EntityState.Detached
                     || request.Status is not (EnrolmentRequestStatus.Pending or EnrolmentRequestStatus.AutoApproved))
-                    throw AppException.Conflict(AdvErrorCodes.RequestNotPending, "Talep artık beklemede değil.");
+                    throw AppException.Conflict(AdvErrorCodes.RequestNotPending, "The request is no longer pending.");
                 if (request.Status == EnrolmentRequestStatus.AutoApproved)
                     return null;
 
@@ -204,7 +204,7 @@ public sealed class AdvEnrolmentRequestService(
         return outcome.Outcome switch
         {
             StudentEnrolmentOutcome.Enrolled or StudentEnrolmentOutcome.AlreadyActiveStudent => request,
-            StudentEnrolmentOutcome.CapacityReached => throw AppException.Conflict(AdvErrorCodes.CourseFull, "Dersin kontenjanı dolu."),
+            StudentEnrolmentOutcome.CapacityReached => throw AppException.Conflict(AdvErrorCodes.CourseFull, "The course is full."),
             _ => throw AppException.Conflict(AdvErrorCodes.EnrolmentConflict, ConflictMessage),
         };
     }
@@ -271,7 +271,7 @@ public sealed class AdvEnrolmentRequestService(
                 // U-8: kapı yaşam döngüsü kilidini aldı; bu yol CRS komutunu çağırmadığı için ders burada yeniden doğrulanır.
                 // Var olan talep değişmez, ADV temizliği onu CourseDeleted yapar: ADV 2 kararıyla aynı 409 (sözleşme §6).
                 if (!await AdvCourseLifecycleLock.IsCourseAvailableAsync(crs, pending.CourseId, ct))
-                    throw AppException.Conflict(AdvErrorCodes.CourseDeleted, "Ders silinmiş ya da silinmekte; talep beklemede kaldı.");
+                    throw AppException.Conflict(AdvErrorCodes.CourseDeleted, "The course has been or is being deleted; the request remains pending.");
                 // Devam eden otomatik onayla aynı talep kilidi altında: önce o commit eder, burada güncel durum okunur.
                 await adv.Entry(pending).ReloadAsync(ct);
                 if (adv.Entry(pending).State == EntityState.Detached)
@@ -295,7 +295,7 @@ public sealed class AdvEnrolmentRequestService(
                 // zaten sayıldığı için öğrenci dışarıda bırakılıp bir kez eklenir. İhlal engellemez; kaydedilir.
                 var evaluation = await prerequisites.EvaluateAsync(pending.StudentUserId, pending.CourseId, ct);
                 if (evaluation.Status == PrerequisiteEvaluationStatus.CourseNotFound)
-                    throw AppException.Conflict(AdvErrorCodes.CourseDeleted, "Ders silinmiş ya da silinmekte; talep beklemede kaldı.");
+                    throw AppException.Conflict(AdvErrorCodes.CourseDeleted, "The course has been or is being deleted; the request remains pending.");
                 var others = await CrsCourseEnrolmentCommand.CountCapacityStudentsAsync(
                     crs, pending.CourseId, now, pending.StudentUserId, ct);
                 var reason = AdvRecoveryReason.Format(others + 1, max, evaluation.UnmetHard.Count > 0);
@@ -332,17 +332,17 @@ public sealed class AdvEnrolmentRequestService(
     private int RequireUser() =>
         user.IsAuthenticated && user.UserId is int id && id > 0
             ? id
-            : throw new AppException("not_authenticated", "Oturum açmanız gerekiyor.", 401);
+            : throw new AppException("not_authenticated", "You need to log in.", 401);
 
     private async Task<(PrerequisiteEvaluation, CourseCapacityInfo)> LoadCourseAsync(int userId, int courseId, CancellationToken ct)
     {
         var course = courseId > 0 ? await courses.FindAsync(courseId, ct) : null;
         if (course is null || !course.Visible)
-            throw AppException.NotFound("Ders bulunamadı.");
+            throw AppException.NotFound("Course not found.");
         var evaluation = await prerequisites.EvaluateAsync(userId, courseId, ct);
         var snapshot = await capacity.GetAsync(courseId, ct);
         if (snapshot is null || evaluation.Status == PrerequisiteEvaluationStatus.CourseNotFound)
-            throw AppException.NotFound("Ders bulunamadı.");
+            throw AppException.NotFound("Course not found.");
         return (evaluation, snapshot);
     }
 

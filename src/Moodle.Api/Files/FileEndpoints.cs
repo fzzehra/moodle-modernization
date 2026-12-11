@@ -81,7 +81,7 @@ public static class FileEndpoints
     private static int RequireAuthenticated(ICurrentUser user) =>
         user.IsAuthenticated && user.UserId is > 0
             ? user.UserId!.Value
-            : throw new AppException("not_authenticated", "Oturum açmanız gerekiyor.", 401);
+            : throw new AppException("not_authenticated", "You need to log in.", 401);
 
     private static RouteHandlerBuilder Errors(this RouteHandlerBuilder endpoint, params int[] statuses)
     {

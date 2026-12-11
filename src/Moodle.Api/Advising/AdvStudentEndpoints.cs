@@ -146,6 +146,6 @@ public static class AdvStudentEndpoints
     {
         if (request.Query.Count > 0 || request.ContentLength > 0 || request.Headers.TransferEncoding.Count > 0)
             throw new AppException("student_selection_not_allowed",
-                "Kayıt talepleri yalnızca oturum sahibi adına işlenir; istekte öğrenci ya da başka bir parametre gönderilemez.", 400);
+                "Enrolment requests are processed only for the logged-in user; the request cannot include a student or any other parameter.", 400);
     }
 }

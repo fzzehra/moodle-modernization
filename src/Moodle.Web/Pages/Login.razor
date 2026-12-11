@@ -6,6 +6,8 @@
 @inject NavigationManager Nav
 
 <PageTitle>Log in · Moodle</PageTitle>
+<div class="app-login-page">
+<section class="crs-panel app-login-card">
 <h1>Log in</h1>
 
 @if (error is not null)
@@ -27,6 +29,8 @@
     </p>
     <button type="submit" disabled="@_busy">@(_busy ? "Logging in..." : "Log in")</button>
 </EditForm>
+</section>
+</div>
 
 @code {
     private readonly LoginModel _model = new();

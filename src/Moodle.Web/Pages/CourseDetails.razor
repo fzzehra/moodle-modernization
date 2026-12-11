@@ -5,7 +5,7 @@
 <PageTitle>Course details · Moodle</PageTitle>
 <nav class="crs-breadcrumb" aria-label="Course navigation"><a href="courses">Courses</a><span>/ Course details</span></nav>
 <div class="crs-heading"><h1>Course details</h1>
-    <button type="button" disabled="@(!CanAct)" @onclick="Edit">Edit course</button>
+    <button type="button" class="crs-accent" disabled="@(!CanAct)" @onclick="Edit">Edit course</button>
 </div>
 <CrsNotice Loading="Loading" Busy="Busy" Error="Error" Success="@Success" OnRetry="RefreshAsync" />
 <noscript><p>Enable JavaScript to work with courses.</p></noscript>
@@ -13,7 +13,7 @@
 @if (HasData && _course is not null)
 {
     <section class="crs-panel" aria-label="Course information">
-        <h2>@_course.FullName</h2>
+        <h2 class="crs-icon-book">@_course.FullName</h2>
         <dl class="crs-details">
             <dt>Short name</dt><dd>@_course.ShortName</dd>
             <dt>Category</dt><dd>@(_categories.FirstOrDefault(x => x.Id == _course.CategoryId)?.Name ?? $"Category #{_course.CategoryId}")</dd>
@@ -22,6 +22,7 @@
             <dt>Start date</dt><dd>@CrsDisplay.Date(_course.StartDate)</dd>
             <dt>End date</dt><dd>@CrsDisplay.Date(_course.EndDate)</dd>
         </dl>
+        <div class="crs-chips">
         <a href="@($"courses/{CourseId}/participants")">Manage participants</a>
         <a href="@($"/courses/{CourseId}/assignments")">Assignments</a>
         @* FILE ve GRD sayfaları kendi yetki denetimini yapar; bağlantılar yalnızca gezinme sağlar. *@
@@ -31,6 +32,7 @@
         <Moodle.Web.Adv.AdvManagementLinks @key="CourseId" CourseId="CourseId" />
         @* ADV 1: uygunluk ve talep kararını sunucu verir; bağlantı yalnızca gezinme sağlar. *@
         <a href="@($"/courses/{CourseId}/enrollment")">Enrolment eligibility and request</a>
+        </div>
     </section>
     @if (_editor is not null)
     {

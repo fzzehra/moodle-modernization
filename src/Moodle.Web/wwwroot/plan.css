@@ -1,18 +1,19 @@
 /* PLAN sayfaları: app.css'teki kabuk, renkler ve crs-* panel sınıfları üzerine küçük eklemeler. */
 .plan-section { margin: 1.25rem 0; }
 .plan-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .6rem; }
-.plan-row { border: 1px solid var(--line); border-radius: .5rem; padding: .75rem 1rem; background: var(--bg); }
+.plan-row { border: 1px solid var(--card-line); border-radius: .75rem; padding: .75rem 1rem; background: var(--card); box-shadow: var(--card-shadow); }
+.plan-row-recommended { background: var(--ok-bg); border-color: var(--ok-line); }
+.plan-row-blocked { background: var(--bad-bg); border-color: var(--bad-line); }
 .plan-row-title { display: flex; align-items: center; gap: .6rem; }
 .plan-row-name { margin: .2rem 0 .4rem; color: var(--muted); }
-.plan-reasons { margin: 0; padding-left: 1.1rem; font-size: .9rem; }
+.plan-reasons { margin: 0; padding: 0; list-style: none; font-size: .9rem; }
+.plan-reasons li { position: relative; padding-left: 1.4rem; }
+.plan-reasons li::before { content: ""; position: absolute; left: 0; top: .2em; width: 1em; height: 1em; background: var(--warn-fg); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3L2 20h20z'/%3E%3Cpath d='M12 10v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E") center/contain no-repeat; }
+.plan-row-recommended .plan-reasons li::before { background: var(--ok-fg); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center/contain no-repeat; }
+.plan-row-blocked .plan-reasons li::before { background: var(--bad-fg); }
+.plan-row-full .plan-reasons li::before { background: var(--full-fg); }
 .plan-badge { display: inline-block; padding: .1rem .5rem; border-radius: 999px; font-size: .75rem; border: 1px solid var(--line); }
-.plan-badge-recommended { border-color: #2e8b57; color: #2e8b57; }
-.plan-badge-soft { border-color: #c6930c; color: #c6930c; }
-.plan-badge-blocked { border-color: #bd3d22; color: #bd3d22; }
-.plan-badge-full { border-color: #8a5cf6; color: #8a5cf6; }
-@media (prefers-color-scheme: dark) {
-    .plan-badge-recommended { color: #5fc793; }
-    .plan-badge-soft { color: #f2c94c; }
-    .plan-badge-blocked { color: #fda58e; }
-    .plan-badge-full { color: #b39ddb; }
-}
+.plan-badge-recommended { border-color: var(--ok-line); color: var(--ok-fg); }
+.plan-badge-soft { border-color: var(--warn-line); color: var(--warn-fg); }
+.plan-badge-blocked { border-color: var(--bad-line); color: var(--bad-fg); background: var(--badge-bad-bg); }
+.plan-badge-full { border-color: var(--full-line); color: var(--full-fg); }

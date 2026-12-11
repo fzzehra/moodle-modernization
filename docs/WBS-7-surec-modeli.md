@@ -372,4 +372,4 @@ Gerçek özgün Moodle 499 tablo hashleri eski/yeni önce-sonra aynı; canlı 4 
 
 ## 5. Nihai proje raporu (Fatma Zehra)
 
-Nihai rapor ayrı bir dosyada hazırlanır: [final-rapor.md](final-rapor.md). 07.12.2026 itibarıyla yalnız iskelet (bölümler, hedef uzunluklar, kaynaklar, bekleyenler) hazırdır; tam metin diğer parçalar bitince yazılır.
+Nihai rapor ayrı bir dosyada hazırlanır: [final-rapor.md](final-rapor.md). Rapor 11.12.2026'da tamamlandı.

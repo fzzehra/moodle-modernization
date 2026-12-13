@@ -681,7 +681,7 @@ Tasarım: WBS-2 §4.4, kriter K17 (eşik yok, raporlanır). Bütün kod YZ ile y
 | FILE | Temizlik görevi ve ders dosyaları (§2.5) | 1.086 | 1.697 | ~1,0 | 397,8 | 0,0025 | 4△ | 3,68 | 1 | §2.5 |
 | ASG | Ödeve dosya teslimi (§2.4) | 409 | 549 | Ölçülmedi | 142,7 | Hesaplanamaz | Kayıtta mevcut; kapsam bazında tekil sayım yok | Hesaplanamaz | Bağımsız insan turu doğrulanamadı | §1.4/§2.4; YZ-KAYDI; PR #21/#42/#51/#52 |
 | AUTH ve CRS | Kalan gereksinimler (§2.3) | 787 | 3.156 | 3,085 | 283,7 | 0,0109 | | | | §2.3, PR #31, #43, #44, #45, #46, #47, #48, #49, #56, #58 |
-| **Toplam** | Tüm satırlar | 8.121 | 12.644 | Bekliyor | 3.289,6 | Bekliyor | | | | |
+| **Toplam** | Tüm satırlar | 8.121 | 12.644 | Hesaplanmadı (3 satır ölçülmedi) | 3.289,6 | Hesaplanmadı (3 satır ölçülmedi) | | | | |
 | **Efor kaydı olan 8 satır** | Altyapı, AUTH §1.2, CRS, GRD, FILE §2.1, §2.2, §2.5, AUTH ve CRS §2.3 | 6.723 | 9.919 | ~10,9 | 2.697,7 | 0,0040 | | | | |
 
 Sinem'in bu iki satırdaki net YZ eforu, PR #58 efor kaydına göre sırasıyla 132,9 dk ve 185,1 dk, toplam 318 dk (5,3 saat). Kullanıcı etkileşim aralıkları bu değerlere dahil değildir.

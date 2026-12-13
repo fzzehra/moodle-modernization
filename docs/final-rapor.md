@@ -182,7 +182,9 @@ flowchart LR
 
 **Arayüz modernizasyonu.** Arayüz ve kullanıcıya dönen API mesajları İngilizceye çevrildi (#201). Terimler Moodle'ın İngilizce karşılıklarıyla uyumludur (ör. *Gradebook*, *My grades*); hata kodları değişmedi, dolayısıyla API sözleşmesi aynıdır. Ardından açık (lila) ve koyu (lacivert) iki tema ile bir tema düğmesi eklendi (#202). Renkler `app.css` değişkenlerinde toplanır; tema `data-theme` özniteliğiyle seçilir ve tarayıcıda saklanır. Normal metinde kontrast iki temada da en az 4,5:1'dir.
 
-**Dağıtım.** Docker Compose uygulamayı, PostgreSQL 17'yi ve ClamAV'ı birlikte başlatır; boş veritabanında migration'lar kendiliğinden uygulanır. Tasarımda eski ve yeni sistemin geçişte bir ters vekil arkasında modül modül yer değiştirmesi (strangler fig) öngörüldü: veritabanları ayrıdır, yeni sistem Moodle veritabanına yazmaz, bir modül aynı anda yalnız bir sistemde yazılır. Ters vekil bu projede kurulmadı; iki sistem aynı bilgisayarda yan yana çalıştırılıp karşılaştırıldı.
+**Dağıtım.** Docker Compose uygulamayı, PostgreSQL 17'yi ve ClamAV'ı birlikte başlatır; boş veritabanında migration'lar kendiliğinden uygulanır. Tasarımda eski ve yeni sistemin geçişte bir ters vekil arkasında modül modül yer değiştirmesi (strangler fig) öngörüldü: veritabanları ayrıdır, yeni sistem Moodle veritabanına yazmaz, bir modül aynı anda yalnız bir sistemde yazılır. Bu tasarımın yönlendirme altyapısı Caddy ile kuruldu (`docker/docker-compose.proxy.yml`, [`docker/proxy/`](../docker/proxy/README.md)): tek adresten (`localhost:8088`) girildiğinde yeni sistemin yolları yeni sisteme, diğerleri eski Moodle'a gider. Moodle'da yalnız `config.php`'ye, vekil adresi için koşullu bir `wwwroot` satırı eklendi; doğrudan erişim (8000 ve 8080) değişmedi. Yönlendirme testi (`test-routes.sh`) 45/45 geçti. Karşılaştırmalı testler ise iki sistem yan yana çalıştırılıp doğrudan erişimle yapıldı.
+
+Bir modülün tam geçişi için gereken şu işler yapılmadı: (a) eski Moodle adreslerinin (ör. `/mod/assign/view.php?id=…`) yeni sistemdeki karşılığına yönlendirilmesi ve ID eşlemesi, (b) vekil arkasındaki yeni sistemin Moodle'dan aktarılmış veriyle çalışması, (c) Moodle'da o işlevin kapatılması. Ayrıca aktarım aracı yalnız boş veritabanına yazdığı için kullanımdaki sisteme sonradan tek bir modül aktarılamaz; bu bir sınırlılıktır.
 
 ### 2.4 Başarı ölçütleri ve başlangıç ölçümleri
 
@@ -874,7 +876,7 @@ Modelle birlikte karar ve kontrol listeleri, YZ kayıt şablonu, dönüşüm kay
 
 **Üretime geçmeden yapılması gerekenler**
 
-- Eski–yeni sistem arasında yönlendirme yapacak ters vekilin kurulması ve TLS.
+- Ters vekilde (altyapı kuruldu, §2.3) kalanlar: eski Moodle adreslerinin yönlendirilmesi ve ID eşlemesi, modül bazlı veri aktarımı, taşınan işlevin Moodle'da kapatılması ve TLS.
 - Güvenlik başlığı katmanı ve oturumlu güvenlik taraması.
 - Gerçek veriyle aktarım provası, U-8 prosedürü ve yedekleme planı.
 - Danışman atamasını yönetecek ekran (şu an atama yazan bir arayüz yok) ve danışman onayı akışının bağımsız uçtan uca kabulü.

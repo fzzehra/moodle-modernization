@@ -194,7 +194,7 @@ Yaklaşım **modül modül geçiş**tir (strangler fig): ters vekil, hangi yolun
 
 ### 2.8 Açık noktalar
 
-- Ters vekil için nginx ve Caddy arasında seçim, kurulum denemesinden sonra yapılacaktır.
+- Ters vekil için Caddy seçildi; kurulum ve yönlendirme: [docker/proxy/README.md](../docker/proxy/README.md).
 - Ödev teslim dosyalarının yetkisi §3.4 ile birlikte kesinleşecektir.
 - Dil seçimi (C# / .NET 10 + Blazor) ve 1. sürümde ödev teslimi türü (metin / dosyalı) grup oylamasına bağlıdır; §2.7 madde 4 oylama sonucuna göre kesinleşir.
 

@@ -192,6 +192,8 @@ Yaklaşım **modül modül geçiş**tir (strangler fig): ters vekil, hangi yolun
 5. **Kimlik paylaşımı.** Geçiş döneminde kullanıcı iki sistemde de oturum açar. Tek oturum açma (SSO) bu proje kapsamında **yoktur**; sınav ve karşılaştırma ortamında test kullanıcıları iki sistemde aynı kimlikle tanımlanır (`ornek-veri.feature`).
 6. **Geri dönüş.** Modül yönlendirmesi vekil ayarıyla geri alınabilir; aktarım betiği yeniden çalıştırılabilir (aynı veriyle kurulum 5 dakika, `ortam/README.md`).
 
+**Uygulama durumu:** Bu tasarım Caddy ters vekiliyle uygulandı; aktarılmış veriyle çalışan geçiş kipinde eski Moodle ödev ve not bağlantıları yeni sisteme yönlendirilir. Moodle'da işlevlerin kapatılması (madde 2) yapılmadı. Ayrıntı: [docker/proxy/README.md](../docker/proxy/README.md).
+
 ### 2.8 Açık noktalar
 
 - Ters vekil için Caddy seçildi; kurulum ve yönlendirme: [docker/proxy/README.md](../docker/proxy/README.md).

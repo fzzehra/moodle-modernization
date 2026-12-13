@@ -1,0 +1,14 @@
+# Ters vekil (WBS-2 §2.7, modül modül geçiş). Ayrıntı: docker/proxy/README.md
+#   docker compose -f docker/docker-compose.proxy.yml up -d
+# Adres: http://localhost:8088. Moodle (8000) ve yeni sistem (8080) ayrıca çalışıyor olmalı.
+# Ayrı proje adı: ana compose ile (proje adı "docker") karışmaz; "down" yalnız vekili kapatır.
+name: moodle-proxy
+
+services:
+  proxy:
+    image: caddy:2.11-alpine
+    ports:
+      - "127.0.0.1:8088:8088"
+    volumes:
+      - ./proxy:/etc/caddy:ro   # dizin bağlanır: Caddyfile değişince "caddy reload" yeni içeriği görür
+    restart: "no"

@@ -1,0 +1,8 @@
+# Vekili aktarılmış veriyle çalışan örneğe (8081) çevirir ve eski Moodle bağlantılarını yönlendirir.
+#   docker compose -f docker/docker-compose.proxy.yml -f docker/docker-compose.proxy-gecis.yml up -d --force-recreate
+# Bu dosya verilmeden yeniden oluşturulursa vekil eski davranışına (8080, yönlendirme yok) döner.
+services:
+  proxy:
+    environment:
+      MODERN_PORT: "8081"
+      LEGACY_REDIRECTS: gecis/redirects.caddy

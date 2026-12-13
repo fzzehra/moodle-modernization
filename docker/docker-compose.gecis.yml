@@ -1,0 +1,58 @@
+# Gerçek geçiş örneği: aktarılmış Moodle verisiyle çalışan İKİNCİ yeni sistem (http://localhost:8081).
+# Kurulum ve aktarım: sh docker/proxy/gecis/aktar.sh   (ayrıntı: docker/proxy/README.md)
+# Ayrı proje adı, ayrı boş veritabanı ve birimler; docker-compose.yml (8080) değişmez ve etkilenmez.
+# ClamAV, çalışan 8080 kurulumununkidir (docker_default ağı); o proje açık olmalıdır.
+name: moodle-gecis
+
+services:
+  gecis-db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: moodle
+      POSTGRES_PASSWORD: "${GECIS_DB_PASSWORD:-local_dev_only}"
+      POSTGRES_DB: moodle_gecis
+    volumes:
+      - gecis-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U moodle -d moodle_gecis"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  gecis-app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    depends_on:
+      gecis-db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      # İç port dış portla aynı: ödev sayfaları sunucudan AsgApi:BaseUrl adresine istek atar.
+      ASPNETCORE_URLS: "http://+:8081"
+      AsgApi__BaseUrl: "http://localhost:8081"
+      Development__UseFakeIdentity: "false"
+      ClamAv__Host: "clamav"
+      Database__Initialize: "true"
+      SEED_SAMPLE_DATA: "false"   # veri yalnız aktarımdan gelir; hedef boş kalmalı
+      FILES_ROOT: /var/moodle-files
+      DataProtection__KeysPath: /var/moodle-keys
+      ConnectionStrings__Default: "Host=gecis-db;Port=5432;Database=moodle_gecis;Username=moodle;Password=${GECIS_DB_PASSWORD:-local_dev_only}"
+    volumes:
+      - gecis-files:/var/moodle-files
+      - gecis-dp-keys:/var/moodle-keys
+    ports:
+      - "127.0.0.1:8081:8081"
+    networks:
+      - default
+      - clam
+
+networks:
+  clam:
+    external: true
+    name: docker_default
+
+volumes:
+  gecis-db-data:
+  gecis-files:
+  gecis-dp-keys:

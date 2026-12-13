@@ -26,7 +26,7 @@
                 <input type="hidden" name="Form.FileDraftId" value="@Form!.FileDraftId" data-draft-id />
                 <label>Submission files <input type="file" multiple disabled="@(!canSave)" data-file-input /></label>
                 <button type="button" data-upload-files disabled="@(!canSave)">Upload and scan files</button>
-                <p role="status" aria-live="polite" data-upload-status></p><ul data-draft-files>@if(draftFiles is not null) { @foreach(var file in draftFiles.Files) { <li>@file.Name (@file.SizeBytes bayt)</li> } }</ul>
+                <p role="status" aria-live="polite" data-upload-status></p><ul data-draft-files>@if(draftFiles is not null) { @foreach(var file in draftFiles.Files) { <li>@file.Name (@file.SizeBytes bytes)</li> } }</ul>
                 <p>After uploading, press Save. The new file draft replaces the current submission files.</p>
             </section>
         }
@@ -44,7 +44,7 @@
 }
 @if (savedFiles is not null) {
     <h2>Saved files</h2>
-    <ul>@foreach(var file in savedFiles.Files) { <li><a href="@($"/api/v1/files/{file.FileId}/content?download=true")">@file.Name</a> (@file.SizeBytes bayt)</li> }</ul>
+    <ul>@foreach(var file in savedFiles.Files) { <li><a href="@($"/api/v1/files/{file.FileId}/content?download=true")">@file.Name</a> (@file.SizeBytes bytes)</li> }</ul>
 }
 </section>
 @code {

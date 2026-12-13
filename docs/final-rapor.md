@@ -1,6 +1,6 @@
 # Moodle 5.3.1'in Yapay Zekâ Destekli Modernizasyonu: Nihai Proje Raporu
 
-> Sürüm: 11.12.2026. Ana metin Bölüm 1–7'dir; ekler ayrıdır. Eski sistem referansı Moodle 5.3.1, revizyon `cfe123f2`'dir; `public/...:satır` biçimindeki atıflar bu revizyona göredir. Rapor, süreç modelinin ([WBS-7](WBS-7-surec-modeli.md)) §5'inde atıf yapılan nihai proje raporudur.
+> Sürüm: 13.12.2026. Ana metin Bölüm 1–7'dir; ekler ayrıdır. Eski sistem referansı Moodle 5.3.1, revizyon `cfe123f2`'dir; `public/...:satır` biçimindeki atıflar bu revizyona göredir. Rapor, süreç modelinin ([WBS-7](WBS-7-surec-modeli.md)) §5'inde atıf yapılan nihai proje raporudur.
 
 ## İçindekiler
 
@@ -180,6 +180,8 @@ flowchart LR
 
 **Arayüz–API bağlantısı.** Blazor Server'da isteği sunucudan göndermek, oturum çerezini kopyalamayı gerektirirdi. Bunun yerine istek zinciri `*ApiClient` → tarayıcı işleyicisi → modülün JavaScript dosyası şeklindedir: istek tarayıcıdan çıkar ve API gerçek aynı-köken oturum çerezini alır.
 
+**Arayüz modernizasyonu.** Arayüz ve kullanıcıya dönen API mesajları İngilizceye çevrildi (#201). Terimler Moodle'ın İngilizce karşılıklarıyla uyumludur (ör. *Gradebook*, *My grades*); hata kodları değişmedi, dolayısıyla API sözleşmesi aynıdır. Ardından açık (lila) ve koyu (lacivert) iki tema ile bir tema düğmesi eklendi (#202). Renkler `app.css` değişkenlerinde toplanır; tema `data-theme` özniteliğiyle seçilir ve tarayıcıda saklanır. Normal metinde kontrast iki temada da en az 4,5:1'dir.
+
 **Dağıtım.** Docker Compose uygulamayı, PostgreSQL 17'yi ve ClamAV'ı birlikte başlatır; boş veritabanında migration'lar kendiliğinden uygulanır. Tasarımda eski ve yeni sistemin geçişte bir ters vekil arkasında modül modül yer değiştirmesi (strangler fig) öngörüldü: veritabanları ayrıdır, yeni sistem Moodle veritabanına yazmaz, bir modül aynı anda yalnız bir sistemde yazılır. Ters vekil bu projede kurulmadı; iki sistem aynı bilgisayarda yan yana çalıştırılıp karşılaştırıldı.
 
 ### 2.4 Başarı ölçütleri ve başlangıç ölçümleri
@@ -355,7 +357,7 @@ Kurallar da netleştirildi: ders–kullanıcı çifti benzersizdir, ikinci oluş
 
 **Kanıt.** T-ASG-02 Aynı; testler gerçek bölüm aidiyetini, geçersiz alan ve tarihleri, yetkisiz oluşturmayı kapsar.
 
-#### 3.3.2 "Gönder" butonu: `submissiondrafts`
+#### 3.3.2 "Submit assignment" butonu: `submissiondrafts`
 
 **Eskide.** Moodle'da bir teslimin taslak mı gönderilmiş mi olduğu, ödevin `submissiondrafts` ayarına bağlıdır (`public/mod/assign/locallib.php:787` ve `:8661`'den itibaren): ayar açıksa kaydetme `draft`, kapalıysa doğrudan `submitted` yazar. Yani dosyayı yüklemiş olmak ile göndermiş olmak farklı şeylerdir.
 
@@ -379,7 +381,7 @@ Kurallar da netleştirildi: ders–kullanıcı çifti benzersizdir, ikinci oluş
 
 **Eskide.** Dosya eklentisi (`public/mod/assign/submission/file/locallib.php:216`) kullanıcının taslak alanındaki dosyaları teslim alanına kaydeder; indirme erişim denetiminden geçer (`public/mod/assign/submission/file/lib.php:38`).
 
-**Yolu.** 1. sürümde teslim yalnız metindi; dosya 2. sürümde FILE hazır olunca eklendi. YZ'ye FILE tasarımı, var olan servis arayüzleri ve doğrulama gereksinimleri verildi. Testler iki sorun ortaya çıkardı ve düzeltildi: yükleme sürerken "Kaydet" butonu açık kalıyordu; sürüm çatışmasında kullanıcının yazdığı metin ve yüklediği dosyalar kayboluyordu.
+**Yolu.** 1. sürümde teslim yalnız metindi; dosya 2. sürümde FILE hazır olunca eklendi. YZ'ye FILE tasarımı, var olan servis arayüzleri ve doğrulama gereksinimleri verildi. Testler iki sorun ortaya çıkardı ve düzeltildi: yükleme sürerken "Kaydet" (*Save*) butonu açık kalıyordu; sürüm çatışmasında kullanıcının yazdığı metin ve yüklediği dosyalar kayboluyordu.
 
 **Yenide.** Dosya önce taslağa yüklenir (`POST /api/v1/file-drafts/{draftId}/files`): ad, tür, boyut ve ClamAV denetimi, SHA-256 özeti. Teslim kaydedilirken `fileDraftId` gönderilir ve dosyalar teslimle **aynı veritabanı işleminde** bağlanır. İki modül farklı veritabanına ayarlanmışsa işlem yarım kalmasın diye istek 503 ile reddedilir.
 
@@ -534,7 +536,7 @@ Ankete katılan iki öğretmenin ikisi de bunu "çok önemli" işaretlemişti (G
 
 **Kanıt.** T-FILE-10 **Düzeldi**: iki klasördeki aynı 600 KiB dosyayı Moodle 614.400, yeni sistem 1.228.800 bayt saydı. T-FILE-05 Aynı.
 
-Geri alma yolu Moodle'da kullanıcıya açık değildi. Yeni sistemde çöp kutusu sayfası bekleme süresi dolmamış dosyaları listeler; aynı adda etkin dosya varsa yeni ad önerir. Geri alma kotayı da denetler.
+Geri alma yolu Moodle'da kullanıcıya açık değildi. Yeni sistemde **Trash** sayfası bekleme süresi dolmamış dosyaları listeler; aynı adda etkin dosya varsa yeni ad önerir. Geri alma kotayı da denetler.
 
 **FILE'ın sınırları.** Yalnız bilgisayardan yükleme vardır; Moodle'ın bulut ve URL depo eklentileri, dosya takma adları ve önizlemeler taşınmadı.
 
@@ -566,7 +568,7 @@ Beş modülde aynı dönüşüm kalıbı tekrarlandı:
 | Yetki | Kararı öğrencinin etkin danışmanı ya da site yöneticisi verir; CRS yetkiyi tekrar sormaz | Yetki tek yerde |
 | Gizlilik | Talebi görme yetkisi olmayana 404 | Varlık sızdırılmaz |
 
-**Yenide.** Öğrenci uygun dersleri görür ve talep oluşturur; danışman `/advising/requests` sayfasında yalnız kendi öğrencilerinin bekleyen taleplerini görür, onaylar ya da gerekçeyle reddeder. Reddedilen talepte öğrenciye alternatif dersler önerilir. Karar veren, karar zamanı ve gerekçe talep satırında saklanır. Onaylanan talep öğrenciyi `ICourseEnrolmentCommand` ile CRS'ye kaydeder.
+**Yenide.** Öğrenci uygun dersleri görür ve talep oluşturur; danışman **Advisor approvals** sayfasında (`/advising/requests`) yalnız kendi öğrencilerinin bekleyen taleplerini görür, onaylar ya da gerekçeyle reddeder. Reddedilen talepte öğrenciye alternatif dersler önerilir. Karar veren, karar zamanı ve gerekçe talep satırında saklanır. Onaylanan talep öğrenciyi `ICourseEnrolmentCommand` ile CRS'ye kaydeder.
 
 ```mermaid
 sequenceDiagram
@@ -675,7 +677,7 @@ Aktarım kodu ders silme kilidine katılmaz. Bunun yerine ekipçe onaylanan bir 
 
 ### 4.4 Dosya geri alma ve regresyon paketi
 
-WBS-4'te iki iş daha tamamlandı. **Çöp kutusu ve geri alma** Moodle'da olmayan bir işlevdir: silinen dosya saklama süresi boyunca listelenir ve geri alınır; aynı adda dosya varsa 409, süre dolmuşsa 410 döner. **Regresyon paketi** ile JavaScript testleri ve yalıtılmış bir ortamda (PostgreSQL 17, ClamAV, örnek veri) çalışan Playwright uçtan uca testleri sürekli entegrasyona eklendi.
+WBS-4'te iki iş daha tamamlandı. **Çöp kutusu (*Trash*) ve geri alma** Moodle'da olmayan bir işlevdir: silinen dosya saklama süresi boyunca listelenir ve geri alınır; aynı adda dosya varsa 409, süre dolmuşsa 410 döner. **Regresyon paketi** ile JavaScript testleri ve yalıtılmış bir ortamda (PostgreSQL 17, ClamAV, örnek veri) çalışan Playwright uçtan uca testleri sürekli entegrasyona eklendi.
 
 ---
 
@@ -751,7 +753,7 @@ Tarayıcıda 50 eşzamanlı kullanıcıyı üretmek, ölçülen sistemle aynı 8
 
 ### 5.5 Kullanıcı deneyimi: K11, K12
 
-Altı gerçek katılımcı, iki sistemde aynı beş görevi yaptı (giriş, dersi bulma, ödevi açma, not defterine ulaşma, çıkış); yarısı önce eski, yarısı önce yeni sistemle başladı.
+Altı gerçek katılımcı, iki sistemde aynı beş görevi yaptı (giriş (*Log in*), dersi bulma (*Courses*), ödevi açma (*Assignments*), not defterine ulaşma (*Gradebook*), çıkış (*Log out*)); yarısı önce eski, yarısı önce yeni sistemle başladı. Parantezdekiler ekranların bugünkü İngilizce adlarıdır; ölçüm Türkçe arayüzde yapıldı (§7.1).
 
 | Ölçü | Moodle | Yeni |
 | --- | ---: | ---: |
@@ -856,7 +858,7 @@ Modelle birlikte karar ve kontrol listeleri, YZ kayıt şablonu, dönüşüm kay
 - Örnek veri küçüktür (3 ders, 15 kullanıcı); üretim büyüklüğünde veriyle ne performans ne aktarım denendi.
 - Performans tek bilgisayarda ölçüldü; tarayıcıda 50 kullanıcılık yük bu donanımın kapasitesini zorladı.
 - Davranış koruma 41 senaryoya dayanır. Hata düzeltme oranı, 16 "düzeltilecek" gereksinimin yalnız 2'sini ölçer.
-- Ölçümler farklı revizyonlarda yapıldı ve son sürümde topluca yinelenmedi. Kullanılabilirlik ve erişilebilirlik ölçümleri arayüzdeki renk düzenlemesinden önce yapıldı; düzenleme yalnız renkleri kapsadı, görev akışı ve sayfa yapısı değişmedi, hocanın onayıyla yeniden koşulmadı.
+- Ölçümler farklı revizyonlarda yapıldı ve son sürümde topluca yinelenmedi. Kullanılabilirlik (K11) ve erişilebilirlik (K12) ölçümleri, arayüzün İngilizceye çevrilmesinden (#201) ve renk temasından (#202) önce, Türkçe arayüzde yapıldı. Sayfa yapısı ve görev akışı değişmedi; hocanın kararıyla ölçümler yeniden koşulmadı.
 - Kullanılabilirlik testi 6 katılımcılıdır ve katılımcıların bir kısmı ekip üyesidir.
 - Güvenlik taraması oturumsuz ve pasiftir; ADV ve PLAN yetki ve dinamik tarama kapsamında değildir.
 - COCOMO oranları kesin ölçüm değil göstergedir.

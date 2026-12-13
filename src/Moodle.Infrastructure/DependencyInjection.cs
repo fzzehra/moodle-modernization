@@ -163,6 +163,9 @@ public static class DependencyInjection
         services.AddScoped<IAdvisorDecisionService>(sp => useDevelopmentFakes(sp)
             ? ActivatorUtilities.CreateInstance<FakeAdvisorDecisionService>(sp)
             : ActivatorUtilities.CreateInstance<Moodle.Infrastructure.Advising.AdvAdvisorDecisionService>(sp));
+        // Gösterim için toplu kullanıcı adı (Fatma Zehra): AUTH kullanıcı tablosunu salt okur.
+        services.AddScoped<IUserNameQuery>(sp => useDevelopmentFakes(sp) ? new FakeUserNameQuery()
+            : ActivatorUtilities.CreateInstance<Moodle.Infrastructure.Grading.GrdUserNameQuery>(sp));
         // CRS-FR-11 / CRS-NFR-06: Crs:BackgroundDeletion:Enabled (varsayılan false) / PollIntervalMilliseconds / MaxAttempts.
         services.AddSingleton(sp => CrsBackgroundDeletionOptions.FromConfiguration(sp.GetRequiredService<IConfiguration>()));
         services.AddScoped<ICourseDeletionGuard, Moodle.Infrastructure.Advising.AdvCourseDeletionGuard>();

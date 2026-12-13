@@ -25,10 +25,10 @@ public sealed record AdvisorDecisionBody(
         Reason, Version);
 }
 
-/// <summary>Danışmanın bekleyen talep satırı: sözleşmedeki <see cref="EnrolmentRequestInfo"/> alanları ve ders adı (yalnız gösterim).</summary>
+/// <summary>Danışmanın bekleyen talep satırı: sözleşmedeki <see cref="EnrolmentRequestInfo"/> alanları ve ders ve öğrenci adı (yalnız gösterim).</summary>
 public sealed record AdvPendingRequestView(
     int Id, int CourseId, string? CourseName, int StudentUserId, EnrolmentRequestStatus Status, bool RequiresAdvisorApproval,
-    DateTimeOffset CreatedAt, long Version);
+    DateTimeOffset CreatedAt, long Version, string? StudentName = null);
 
 /// <summary>
 /// ADV 2 uçlarının kimlik ön kontrolü. Karar yetkisi servistedir: danışmanlık ders rolü değil, ADV ataması olduğu için
@@ -64,7 +64,7 @@ public static class AdvDecisionEndpoints
         var api = endpoints.MapGroup("/api/v1/enrollment-requests").WithTags("ADV");
 
         api.MapGet("", async (string? status, int? advisorId, AdvDecisionAuthorization auth, IAdvisorDecisionService decisions,
-            ICourseDirectory courses, CancellationToken ct) =>
+            ICourseDirectory courses, IUserNameQuery users, CancellationToken ct) =>
         {
             auth.RequireSession();
             if (!string.Equals(status, "pending", StringComparison.OrdinalIgnoreCase))
@@ -73,8 +73,11 @@ public static class AdvDecisionEndpoints
             var names = new Dictionary<int, string?>();
             foreach (var courseId in pending.Select(r => r.CourseId).Distinct())
                 names[courseId] = (await courses.FindAsync(courseId, ct))?.FullName;
+            // Yalnız listede görünen (yani karar verebileceği) öğrencilerin adı okunur.
+            var students = await users.GetDisplayNamesAsync(pending.Select(r => r.StudentUserId).ToList(), ct);
             return TypedResults.Ok(pending.Select(r => new AdvPendingRequestView(r.Id, r.CourseId, names[r.CourseId],
-                r.StudentUserId, r.Status, r.RequiresAdvisorApproval, r.CreatedAt, r.Version)).ToList());
+                r.StudentUserId, r.Status, r.RequiresAdvisorApproval, r.CreatedAt, r.Version,
+                students.GetValueOrDefault(r.StudentUserId))).ToList());
         });
 
         api.MapPost("/{requestId:int}/decision", async (int requestId, AdvisorDecisionBody body, AdvDecisionAuthorization auth,

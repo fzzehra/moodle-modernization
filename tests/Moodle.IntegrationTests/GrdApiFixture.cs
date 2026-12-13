@@ -25,6 +25,8 @@ public sealed class GrdApiFixture : IAsyncLifetime
     public const int MissingAssignmentId = 999_999;
     public const int NotEnrolledLearnerId = 666;
     public const int MissingCourseId = 999_998;
+    public const string NamedLearnerName = "Ada Yilmaz";
+    public const string GraderName = "Grace Hopper";
 
     private static int _nextAssignmentId = 100;
     private static int _nextCourseId = 1000;
@@ -63,6 +65,8 @@ public sealed class GrdApiFixture : IAsyncLifetime
             services.RemoveAll<IEnrolmentQuery>();
             services.RemoveAll<IAssignmentLearnerQuery>();
             services.RemoveAll<ICourseDirectory>();
+            services.RemoveAll<IUserNameQuery>();
+            services.AddSingleton<IUserNameQuery>(new TestUserNames());
             // Bu sahteler yalnızca test sunucusunda kaydedilir, Program.cs'te asla.
             services.AddSingleton<ICurrentUser>(new TestUser(authenticated, userId));
             services.AddSingleton<IAccessPolicy>(new TestPolicy(userId, permission ?? ((_, _) => true)));
@@ -83,6 +87,16 @@ public sealed class GrdApiFixture : IAsyncLifetime
     {
         await _root.DisposeAsync();
         await Database.DisposeAsync();
+    }
+
+    /// <summary>Yalnız 3 numaralı öğrencinin ve değerlendiricinin adı vardır; diğerleri numaraya düşer.</summary>
+    private sealed class TestUserNames : IUserNameQuery
+    {
+        public Task<IReadOnlyDictionary<int, string>> GetDisplayNamesAsync(
+            IReadOnlyCollection<int> userIds, CancellationToken ct = default) =>
+            Task.FromResult<IReadOnlyDictionary<int, string>>(
+                new Dictionary<int, string> { [3] = NamedLearnerName, [GraderId] = GraderName }
+                    .Where(x => userIds.Contains(x.Key)).ToDictionary());
     }
 
     private sealed class TestUser(bool authenticated, int userId) : ICurrentUser

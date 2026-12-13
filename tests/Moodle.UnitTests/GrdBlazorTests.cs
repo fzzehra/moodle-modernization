@@ -319,7 +319,7 @@ public sealed class GrdBlazorTests
 
         page.WaitForAssertion(() => Assert.Equal(3, page.FindAll("tbody tr").Count));
         Assert.Contains("Student #3", page.Find("tr[data-learner-id='3'] th").TextContent);
-        Assert.Contains("Student names will be shown once the identity system", page.Markup);
+        Assert.DoesNotContain("Student names will be shown", page.Markup);
 
         var headers = page.FindAll("thead th[data-item-id]");
         Assert.Equal(["1", "2"], headers.Select(x => x.GetAttribute("data-item-id")));
@@ -499,6 +499,66 @@ public sealed class GrdBlazorTests
     }
 
     [Fact]
+    public async Task GRD_FR_02_my_grades_table_caption_names_the_course()
+    {
+        using var handler = Handler();
+        using var crs = Handler(_ => Json(Course));
+        await using var context = Context(handler, crs);
+        var page = RenderPage(context, typeof(MyGrades));
+
+        page.WaitForAssertion(() => Assert.Equal("Your grades in Yazılım Mühendisliği", page.Find("caption").TextContent));
+        Assert.Single(crs.Requests);
+    }
+
+    [Fact]
+    public async Task GRD_FR_03_gradebook_shows_names_and_falls_back_to_the_number()
+    {
+        var gradebook = FirstPage with { Learners = [FirstPage.Learners[0] with { DisplayName = "Ada Yilmaz" }, FirstPage.Learners[1]] };
+        using var handler = Handler(request => request.PathAndQuery == GradebookPath ? Json(gradebook) : Default(request));
+        await using var context = Context(handler);
+        var page = RenderPage(context, typeof(Gradebook));
+
+        page.WaitForAssertion(() => Assert.Equal("Ada Yilmaz", page.Find("tr[data-learner-id='3'] th").TextContent));
+        Assert.Equal("Student #4", page.Find("tr[data-learner-id='4'] th").TextContent);
+        Assert.StartsWith("Ada Yilmaz, ", page.Find("tr[data-learner-id='3'] a").GetAttribute("aria-label"));
+        Assert.Equal("Students on this page: 2", page.Find("caption").TextContent);
+    }
+
+    [Fact]
+    public async Task GRD_FR_01_editor_shows_the_student_name_and_keeps_it_after_saving()
+    {
+        using var handler = Handler(request => request.Method == "PUT"
+            ? Json(new GrdGradeSaveResult(Assessment with { Score = 70m }, true, 0m, 100m))
+            : Json(GradedView with { LearnerName = "Ada Yilmaz" }));
+        await using var context = Context(handler);
+        var page = RenderPage(context, typeof(GradeEditor));
+
+        page.WaitForAssertion(() => Assert.Contains("Assignment #10 · Ada Yilmaz · Attempt 0", page.Markup));
+        page.Find("#grade-score").Change("70");
+        await page.Find("form").SubmitAsync(EventArgs.Empty);
+
+        page.WaitForAssertion(() => Assert.Equal("70", page.Find("[data-testid=current-score]").TextContent));
+        Assert.Contains("Ada Yilmaz", page.Markup);
+        Assert.DoesNotContain("Student #", page.Markup);
+    }
+
+    [Fact]
+    public async Task GRD_FR_01_editor_shows_the_grader_name_and_falls_back_to_the_number()
+    {
+        using var handler = Handler(request => request.Method == "PUT"
+            ? Json(new GrdGradeSaveResult(Assessment with { Score = 70m, GraderId = 43 }, true, 0m, 100m, "Grace Hopper"))
+            : Json(GradedView));
+        await using var context = Context(handler);
+        var page = RenderPage(context, typeof(GradeEditor));
+
+        page.WaitForAssertion(() => Assert.Contains("Graded by #42", page.Markup));
+        page.Find("#grade-score").Change("70");
+        await page.Find("form").SubmitAsync(EventArgs.Empty);
+
+        page.WaitForAssertion(() => Assert.Contains("Graded by Grace Hopper", page.Markup));
+    }
+
+    [Fact]
     public async Task GRD_FR_02_course_name_failure_falls_back_to_the_id_without_an_error()
     {
         using var handler = Handler();
@@ -509,6 +569,7 @@ public sealed class GrdBlazorTests
         page.WaitForAssertion(() => Assert.Equal(2, page.FindAll("tbody tr").Count));
         page.WaitForAssertion(() => Assert.Single(crs.Requests));
         Assert.Equal("Course #7", page.Find("[data-testid=course-label]").TextContent);
+        Assert.Equal("Your grades in this course", page.Find("caption").TextContent);
         Assert.Empty(page.FindAll("[data-testid=course-link]"));
         Assert.Empty(page.FindAll("[role=alert]"));
     }

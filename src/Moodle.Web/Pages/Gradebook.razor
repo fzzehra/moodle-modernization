@@ -22,16 +22,13 @@
     }
     else
     {
-        @* Öğrenci adları yok: AUTH'ta kullanıcı bilgisi veren bir arayüz henüz bulunmuyor.
-           Arayüz geldiğinde satır başlığında kimlik yerine ad gösterilecek. *@
-        <p class="crs-muted">Student names will be shown once the identity system is complete. For now, student IDs are listed.</p>
         <div class="grd-legend" aria-label="Legend">
             <span><span class="grd-flag grd-flag-locked" aria-hidden="true">🔒</span> Locked</span>
             <span><span class="grd-flag grd-flag-overridden" aria-hidden="true">✎</span> Overridden</span>
             <span><span class="grd-flag" aria-hidden="true">⦸</span> Hidden from student</span>
         </div>
         <div class="crs-table-wrap"><table class="grd-table">
-            <caption>Student #@_book.Learners[0].LearnerId – #@_book.Learners[^1].LearnerId (students: @_book.Learners.Count)</caption>
+            <caption>Students on this page: @_book.Learners.Count</caption>
             <thead><tr>
                 <th scope="col">Student</th>
                 @foreach (var item in _book.Items)
@@ -45,8 +42,9 @@
             <tbody>
                 @foreach (var learner in _book.Learners)
                 {
+                    var student = learner.DisplayName ?? $"Student #{learner.LearnerId}";
                     <tr @key="learner.LearnerId" data-learner-id="@learner.LearnerId">
-                        <th scope="row">Student #@learner.LearnerId</th>
+                        <th scope="row">@student</th>
                         @for (var i = 0; i < _book.Items.Count && i < learner.Grades.Count; i++)
                         {
                             var item = _book.Items[i];
@@ -55,7 +53,7 @@
                                 @if (item.AssignmentId is int assignmentId)
                                 {
                                     <a href="@EditorHref(assignmentId, learner.LearnerId, cell.Attempt)"
-                                       aria-label="@($"Student {learner.LearnerId}, {item.Name}: {GrdDisplay.Score(cell.Score)} — edit grade")">@GrdDisplay.Score(cell.Score)</a>
+                                       aria-label="@($"{student}, {item.Name}: {GrdDisplay.Score(cell.Score)} — edit grade")">@GrdDisplay.Score(cell.Score)</a>
                                 }
                                 else
                                 {

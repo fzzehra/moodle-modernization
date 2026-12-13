@@ -10,7 +10,9 @@ public sealed record AssignmentGradeView(
     AssignmentGrade? Assessment,
     decimal MinScore,
     decimal MaxScore,
-    int Version);
+    int Version,
+    string? LearnerName = null,
+    string? GraderName = null);
 
 /// <summary>
 /// PUT .../grade yanıtı: kaydedilen değerlendirme ve defter aktarım durumu.
@@ -21,7 +23,8 @@ public sealed record AssignmentGradeSaveResult(
     AssignmentGrade Assessment,
     bool GradebookUpdated,
     decimal MinScore,
-    decimal MaxScore);
+    decimal MaxScore,
+    string? GraderName = null);
 
 /// <summary>
 /// GET /courses/{courseId}/my-grades (GRD-FR-02, GRD-NFR-01). Yalnızca oturum sahibinin görünür notları;
@@ -46,7 +49,7 @@ public sealed record GradebookItem(
     int ItemId, int? AssignmentId, string Name, decimal MinScore, decimal MaxScore, bool Hidden, bool Locked);
 
 /// <summary>Not defteri satırı: hücreler <see cref="GradebookView.Items"/> ile aynı sıradadır.</summary>
-public sealed record GradebookRow(int LearnerId, IReadOnlyList<GradebookCell> Grades);
+public sealed record GradebookRow(int LearnerId, IReadOnlyList<GradebookCell> Grades, string? DisplayName = null);
 
 /// <summary>
 /// Hücre: nihai puan (yoksa null) ve koruma durumu (kalem veya not düzeyinde).

@@ -6,7 +6,7 @@
 @* GRD-FR-02, GRD-NFR-01: öğrenci yalnızca kendi görünür notlarını görür; öğrenci kimliği oturumdan gelir. *@
 <PageTitle>My grades · Moodle</PageTitle>
 <HeadContent><link rel="stylesheet" href="_content/Moodle.Web/grd.css" /></HeadContent>
-<GrdCourseHeading CourseId="CourseId">My grades</GrdCourseHeading>
+<GrdCourseHeading CourseId="CourseId" OnLoaded="course => _course = course">My grades</GrdCourseHeading>
 <GrdNotice Loading="Loading" Busy="Busy" Error="Error" Success="@Success" OnRetry="RefreshAsync" />
 <noscript><p>Enable JavaScript to view the grade report.</p></noscript>
 
@@ -19,7 +19,7 @@
     else
     {
         <div class="crs-table-wrap"><table class="grd-table">
-            <caption>Your grades in course #@CourseId</caption>
+            <caption>Your grades in @CourseName</caption>
             <thead><tr><th scope="col">Grade item</th><th scope="col">Grade</th><th scope="col">Range</th></tr></thead>
             <tbody>
                 @foreach (var item in _grades.Items)
@@ -40,6 +40,8 @@
     [Parameter] public int CourseId { get; set; }
     private int? _requestedId;
     private GrdMyGrades? _grades;
+    private Moodle.Web.Crs.CrsCourse? _course;
+    private string CourseName => _course?.Id == CourseId ? _course.FullName : "this course";
 
     protected override void OnParametersSet()
     {

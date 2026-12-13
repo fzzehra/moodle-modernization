@@ -37,7 +37,6 @@
 }
 else if (_requests is not null)
 {
-    <p class="crs-muted">Student names can be shown once the identity system is complete. For now, user IDs are listed.</p>
     <div class="crs-table-wrap"><table>
         <caption>Requests waiting for approval: @_requests.Count</caption>
         <thead><tr><th scope="col">Course</th><th scope="col">Student</th><th scope="col">Status</th><th scope="col">Requested</th><th scope="col">Decision</th></tr></thead>
@@ -47,7 +46,7 @@ else if (_requests is not null)
                 var reasonId = $"adv-reason-{request.Id}";
                 <tr @key="request.Id" data-request-id="@request.Id">
                     <th scope="row">@(request.CourseName ?? $"Course #{request.CourseId}")<span class="crs-secondary">Course #@request.CourseId</span></th>
-                    <td>Student #@request.StudentUserId</td>
+                    <td>@(request.StudentName ?? $"Student #{request.StudentUserId}")</td>
                     <td>Waiting for approval</td>
                     <td>@request.CreatedAt.ToLocalTime().ToString("M/d/yyyy h:mm tt", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</td>
                     <td class="adv-decision">
@@ -111,10 +110,11 @@ else if (_requests is not null)
             _requests?.Remove(request);
             _reasons.Remove(request.Id);
         });
+        var student = request.StudentName ?? $"student #{request.StudentUserId}";
         if (done)
             _success = approve
-                ? $"Request approved; student #{request.StudentUserId} has been enrolled in the course."
-                : $"Request rejected (student #{request.StudentUserId}).";
+                ? $"Request approved; {student} has been enrolled in the course."
+                : $"Request rejected ({student}).";
     }
 
     private async Task<bool> RunAsync(Func<Task> action)

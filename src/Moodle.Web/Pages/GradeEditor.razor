@@ -10,7 +10,7 @@
 <nav class="crs-breadcrumb" aria-label="Grade navigation"><a href="grades">Grades</a>@if (GradebookHref is not null)
     {<span>/</span><a href="@GradebookHref">Gradebook</a>}<span>/ Assignment grade</span></nav>
 <div class="crs-heading"><div><h1>Assignment grade</h1>
-    <p>Assignment #@AssignmentId · Student #@LearnerId · Attempt @EffectiveAttempt</p></div>
+    <p>Assignment #@AssignmentId · @StudentLabel · Attempt @EffectiveAttempt</p></div>
 </div>
 <GrdNotice Loading="Loading" Busy="Busy" Error="@NoticeError" Success="@Success" OnRetry="RefreshAsync" />
 <noscript><p>Enable JavaScript to work with grades.</p></noscript>
@@ -26,7 +26,7 @@
             @if (_view.Assessment is { } assessment)
             {
                 <dt>Last graded</dt>
-                <dd>@GrdDisplay.Date(assessment.GradedAt) · Graded by #@assessment.GraderId</dd>
+                <dd>@GrdDisplay.Date(assessment.GradedAt) · Graded by @(_view.GraderName ?? $"#{assessment.GraderId}")</dd>
             }
         </dl>
     </section>
@@ -69,6 +69,8 @@
     [SupplyParameterFromQuery(Name = "courseId")] public int? CourseId { get; set; }
 
     private int EffectiveAttempt => Attempt ?? 0;
+    // Ad yalnız bu öğrencinin verisi yüklüyken gösterilir; yükleme/yetki hatasında numara kalır.
+    private string StudentLabel => HasData && _view?.LearnerName is { } name ? name : $"Student #{LearnerId}";
     private string? GradebookHref => CourseId is > 0 ? $"courses/{CourseId}/gradebook" : null;
     private (int, int, int)? _requested;
     private GrdGradeView? _view;
@@ -109,7 +111,7 @@
         await ExecuteAsync(async () =>
         {
             var result = await Api.SaveGradeAsync(AssignmentId, LearnerId, EffectiveAttempt, request, Token);
-            _view = new GrdGradeView(result.Assessment, result.MinScore, result.MaxScore, result.Assessment.Version);
+            _view = new GrdGradeView(result.Assessment, result.MinScore, result.MaxScore, result.Assessment.Version, _view.LearnerName, result.GraderName);
             SetModel(GradeEditModel.From(_view));
             Success = result.GradebookUpdated
                 ? "Grade saved and transferred to the gradebook."

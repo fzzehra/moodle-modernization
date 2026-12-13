@@ -407,4 +407,61 @@ public sealed class GrdReportEndpointTests(GrdApiFixture fixture) : IClassFixtur
         using var response = await client.GetAsync(ReportPath(report, 1));
         await AssertErrorAsync(response, HttpStatusCode.Unauthorized, "not_authenticated");
     }
+
+    [Fact]
+    public async Task GRD_FR_03_gradebook_rows_carry_the_student_name_or_null()
+    {
+        var courseId = GrdApiFixture.NextCourseId();
+        GrdApiFixture.SetEnrolledLearners(courseId, Student, OtherStudent);
+        using var client = TeacherClient();
+
+        var view = await ReadJsonAsync(await client.GetAsync(GradebookPath(courseId)));
+
+        var rows = view.GetProperty("learners").EnumerateArray()
+            .ToDictionary(r => r.GetProperty("learnerId").GetInt32(), r => r.GetProperty("displayName").GetString());
+        Assert.Equal(GrdApiFixture.NamedLearnerName, rows[Student]);
+        Assert.Null(rows[OtherStudent]);
+    }
+
+    [Theory]
+    [InlineData("gradebook", HttpStatusCode.Forbidden)]
+    [InlineData("my-grades", HttpStatusCode.OK)]
+    public async Task GRD_FR_03_a_student_never_receives_student_names(string report, HttpStatusCode expected)
+    {
+        var courseId = GrdApiFixture.NextCourseId();
+        GrdApiFixture.SetEnrolledLearners(courseId, Student, OtherStudent);
+        using var client = StudentClient();
+
+        using var response = await client.GetAsync(ReportPath(report, courseId));
+
+        Assert.Equal(expected, response.StatusCode);
+        Assert.DoesNotContain(GrdApiFixture.NamedLearnerName, await response.Content.ReadAsStringAsync());
+    }
+
+    [Fact]
+    public async Task GRD_FR_01_saved_grade_and_grade_view_carry_the_grader_name()
+    {
+        var path = GradePath(GrdApiFixture.NextAssignmentId());
+        using var teacher = fixture.CreateFactory(now: Now).CreateClient();
+
+        var saved = await ReadJsonAsync(await PutGradeAsync(teacher, path, 70m, 0));
+        Assert.Equal(GrdApiFixture.GraderName, saved.GetProperty("graderName").GetString());
+
+        var view = await ReadJsonAsync(await teacher.GetAsync(path));
+        Assert.Equal(GrdApiFixture.GraderName, view.GetProperty("graderName").GetString());
+    }
+
+    [Fact]
+    public async Task GRD_FR_01_grade_view_carries_the_student_name_only_for_graders()
+    {
+        var path = GradePath(GrdApiFixture.NextAssignmentId());
+        using var teacher = fixture.CreateFactory(now: Now).CreateClient();
+        var view = await ReadJsonAsync(await teacher.GetAsync(path));
+        Assert.Equal(GrdApiFixture.NamedLearnerName, view.GetProperty("learnerName").GetString());
+
+        using var student = StudentClient();
+        using var response = await student.GetAsync(path);
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+        Assert.DoesNotContain(GrdApiFixture.NamedLearnerName, await response.Content.ReadAsStringAsync());
+    }
 }

@@ -83,7 +83,7 @@ Notlandırıcı raporu `gradereport/grader:view` ve `moodle/grade:viewall` ister
 
 ### Yolu
 
-İlk uygulama (#23) öğrencileri `IEnrolmentQuery.ListEnrolledUserIdsAsync` ile, yani rol filtresi olmadan alıyordu. WBS-3 testleri bunu yakalamadı: `GrdApiFixture` kayıt sorgusunu test ikiziyle değiştirip öğrenci kimliklerini hazır veriyordu. WBS-5 T-GRD-03 koşusu not defterinin etkin öğretmen ve asistan kayıtlarını da döndürdüğünü gösterdi (12 satır). #67 ile not defteri `IAssignmentLearnerQuery.ListRequiredLearnerIdsAsync` sorgusuna geçirildi; CRS bu sorguda `Role == "Student"` koşulunu sayfalama öncesi uygular. Genel kayıt sorgusunun sözleşmesi değiştirilmedi. Düzeltme gerçek CRS ile çalışan bir regresyon testiyle kanıtlandı ([kök neden ve düzeltme kaydı][wbs5-t03]). Öğrenciler kimlikle gösterilir; ad gösterimi AUTH kullanıcı bilgisi arayüzünü bekler.
+İlk uygulama (#23) öğrencileri `IEnrolmentQuery.ListEnrolledUserIdsAsync` ile, yani rol filtresi olmadan alıyordu. WBS-3 testleri bunu yakalamadı: `GrdApiFixture` kayıt sorgusunu test ikiziyle değiştirip öğrenci kimliklerini hazır veriyordu. WBS-5 T-GRD-03 koşusu not defterinin etkin öğretmen ve asistan kayıtlarını da döndürdüğünü gösterdi (12 satır). #67 ile not defteri `IAssignmentLearnerQuery.ListRequiredLearnerIdsAsync` sorgusuna geçirildi; CRS bu sorguda `Role == "Student"` koşulunu sayfalama öncesi uygular. Genel kayıt sorgusunun sözleşmesi değiştirilmedi. Düzeltme gerçek CRS ile çalışan bir regresyon testiyle kanıtlandı ([kök neden ve düzeltme kaydı][wbs5-t03]). Not defteri ve puan ekranı öğrenciyi adıyla gösterir (AUTH ad soyad; yoksa kullanıcı adı; ad alınamazsa "Student #id"). Adlar `IUserNameQuery` ile sayfa başına tek sorguda okunur; gerçeklemesi (`Infrastructure/Grading/GrdUserNameQuery.cs`) AUTH'un kullanıcı tablosunu GRD tarafında salt okur, AUTH verisine yazmaz. Yetki kuralları değişmedi.
 
 ### Yenide
 
@@ -156,7 +156,7 @@ Modüller arası FK kurulmadığından temizlik olayla yapılır: CRS'nin `cours
 | Ders ve kategori toplamları (`grade_categories` toplama yöntemleri) | Tablo ve `Aggregation` alanı var, toplam hesaplanmaz ve raporlarda listelenmez; toplam politikası tanımlanınca eklenecek (WBS-3 §1.5). |
 | Ölçek (scale) ve gelişmiş notlandırma (rubrik, işaretleme kılavuzu) | Yalnız sayısal puan. |
 | Değerlendirme iş akışı (`markingworkflow`) ve not tahsisi | Taşınmadı; `grading_disabled()`'ın iş akışı dalı karşılıksız. |
-| Not defterinde grup filtresi ve öğrenci adları | `groupId` yok sayılır; öğrenciler kimlikle gösterilir (AUTH kullanıcı bilgisi arayüzü bekleniyor). |
+| Not defterinde grup filtresi | `groupId` yok sayılır. |
 | `gradebookroles` site ayarı | Sabit kural: yalnız `Student` rolü (CRS `ListRequiredLearnerIdsAsync`). |
 | Korunan nota yazma | Moodle sessizce değiştirmez; yeni API `409` döndürür. |
 | Gizli satırın rapordaki görünümü | Moodle'da rapor ayarına bağlı; yeni sistem gizli kalemi çıkarır, gizli puanı boş döndürür. |

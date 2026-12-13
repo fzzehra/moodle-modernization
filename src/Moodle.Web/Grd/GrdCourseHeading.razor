@@ -19,6 +19,8 @@
     [Parameter, EditorRequired] public int CourseId { get; set; }
     /// <summary>Sayfa adı. Düz metin olarak verilir; literal içerik olduğu için ön render çıktısı sayfadaki gibi kalır.</summary>
     [Parameter, EditorRequired] public RenderFragment? ChildContent { get; set; }
+    /// <summary>Ders adı alındığında sayfaya bildirilir; sayfa ikinci bir istek atmaz.</summary>
+    [Parameter] public EventCallback<CrsCourse> OnLoaded { get; set; }
 
     private readonly CancellationTokenSource _lifetime = new();
     private int? _loadedFor;
@@ -43,6 +45,7 @@
             if (_disposed || CourseId != id || course.Id != id) return;
             _course = course;
             StateHasChanged();
+            await OnLoaded.InvokeAsync(course);
         }
         catch (CrsApiException) { }
         catch (OperationCanceledException) { }

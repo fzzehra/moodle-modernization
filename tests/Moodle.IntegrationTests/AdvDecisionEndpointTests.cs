@@ -1,5 +1,8 @@
 using System.Net;
 using System.Text.Json;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using Moodle.Application.Abstractions;
 using Microsoft.Extensions.DependencyInjection;
 using Moodle.Application.Advising;
 using Moodle.Domain.Advising;
@@ -86,6 +89,39 @@ public sealed class AdvDecisionEndpointTests(CrsApiFixture fixture) : IClassFixt
         await using var db = fixture.Database.CreateContext();
         Assert.Contains(db.Enrolments, e => e.CourseId == course && e.UserId == student && e.EnrolledBy == advisor);
         Assert.Empty(JsonDocument.Parse(await client.GetStringAsync("/api/v1/enrollment-requests?status=pending")).RootElement.EnumerateArray());
+    }
+
+    private sealed class RecordingNames : IUserNameQuery
+    {
+        public List<int> Requested { get; } = [];
+        public Task<IReadOnlyDictionary<int, string>> GetDisplayNamesAsync(
+            IReadOnlyCollection<int> userIds, CancellationToken ct = default)
+        {
+            Requested.AddRange(userIds);
+            return Task.FromResult<IReadOnlyDictionary<int, string>>(userIds.ToDictionary(id => id, id => $"Student Name {id}"));
+        }
+    }
+
+    [Fact]
+    public async Task ADV_FR_04_pending_list_names_only_the_advisors_own_students()
+    {
+        int advisor = NextUser(), other = NextUser();
+        var (_, _, student) = await SeedAsync(advisor);
+        var (_, _, hidden) = await SeedAsync(other);
+        var names = new RecordingNames();
+        using var factory = fixture.CreateFactory(userId: advisor, permission: (_, _) => false)
+            .WithWebHostBuilder(builder => builder.ConfigureTestServices(services =>
+            {
+                services.RemoveAll<IUserNameQuery>();
+                services.AddSingleton<IUserNameQuery>(names);
+            }));
+        using var client = factory.CreateClient();
+
+        using var json = JsonDocument.Parse(await client.GetStringAsync("/api/v1/enrollment-requests?status=pending"));
+
+        Assert.Equal($"Student Name {student}", Assert.Single(json.RootElement.EnumerateArray()).GetProperty("studentName").GetString());
+        Assert.Equal([student], names.Requested);
+        Assert.DoesNotContain(hidden, names.Requested);
     }
 
     private static async Task<List<int>> PendingIdsAsync(HttpClient client)

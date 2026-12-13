@@ -18,6 +18,7 @@ public sealed class GrdService(
     IAssignmentLearnerQuery learners,
     ICourseDirectory courses,
     ICurrentUser currentUser,
+    IUserNameQuery userNames,
     TimeProvider time)
 {
     /// <summary>Ödevin ana not kalemi henüz yoksa kullanılan sınırlar; ilk kayıtta kalem bu sınırlarla oluşur.</summary>
@@ -43,12 +44,17 @@ public sealed class GrdService(
                 x.AssignmentId == assignmentId &&
                 x.LearnerId == learnerId &&
                 x.Attempt == attempt, ct);
+        // Öğrenci ve (varsa) değerlendiren adı tek sorguda.
+        var names = await userNames.GetDisplayNamesAsync(
+            assessment is null ? [learnerId] : [learnerId, assessment.GraderId], ct);
 
         return new AssignmentGradeView(
             assessment,
             item?.MinScore ?? DefaultMinScore,
             item?.MaxScore ?? DefaultMaxScore,
-            assessment?.Version ?? 0);
+            assessment?.Version ?? 0,
+            names.GetValueOrDefault(learnerId),
+            assessment is null ? null : names.GetValueOrDefault(assessment.GraderId));
     }
 
     /// <summary>
@@ -156,7 +162,9 @@ public sealed class GrdService(
         await db.SaveChangesAsync(ct);
         await transaction.CommitAsync(ct);
 
-        return new AssignmentGradeSaveResult(assessment, transfer, item.MinScore, item.MaxScore);
+        var graderNames = await userNames.GetDisplayNamesAsync([graderId], ct);
+        return new AssignmentGradeSaveResult(assessment, transfer, item.MinScore, item.MaxScore,
+            graderNames.GetValueOrDefault(graderId));
     }
 
     /// <summary>Dersi bulur; yoksa <see cref="KeyNotFoundException"/> (404). Yetki bağlamı için API de kullanır.</summary>
@@ -240,6 +248,8 @@ public sealed class GrdService(
                 GradeValidation.IsLocked(item.Locked, item.LockAt, now)))
             .ToList();
 
+        // Adlar sayfa başına tek sorguyla alınır; yetki (grade viewall) uçta denetlenmiştir.
+        var names = await userNames.GetDisplayNamesAsync(page, ct);
         var rows = page
             .Select(learnerId => new GradebookRow(learnerId, columns
                 .Select(column =>
@@ -257,7 +267,7 @@ public sealed class GrdService(
                         column.Locked || (grade is not null && GradeValidation.IsLocked(grade.Locked, grade.LockAt, now)),
                         grade?.Overridden ?? false);
                 })
-                .ToList()))
+                .ToList(), names.GetValueOrDefault(learnerId)))
             .ToList();
 
         return new GradebookView(courseId, columns, rows, nextCursor);

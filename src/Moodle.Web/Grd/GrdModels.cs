@@ -10,10 +10,10 @@ public sealed record GrdAssessment(
     decimal? Score, string? Feedback, DateTimeOffset GradedAt, int Version);
 
 /// <summary>GET .../grade: değerlendirme yoksa <c>Assessment</c> null ve <c>Version</c> 0.</summary>
-public sealed record GrdGradeView(GrdAssessment? Assessment, decimal MinScore, decimal MaxScore, int Version);
+public sealed record GrdGradeView(GrdAssessment? Assessment, decimal MinScore, decimal MaxScore, int Version, string? LearnerName = null, string? GraderName = null);
 
 /// <summary>PUT .../grade yanıtı. <c>GradebookUpdated</c> false: defter daha yeni bir denemenin puanını koruyor.</summary>
-public sealed record GrdGradeSaveResult(GrdAssessment Assessment, bool GradebookUpdated, decimal MinScore, decimal MaxScore);
+public sealed record GrdGradeSaveResult(GrdAssessment Assessment, bool GradebookUpdated, decimal MinScore, decimal MaxScore, string? GraderName = null);
 
 /// <summary>PUT .../grade gövdesi. Değerlendirici, öğrenci ve deneme gövdede gönderilmez.</summary>
 public sealed record GradeWriteRequest(decimal? Score, string? Feedback, int Version);
@@ -23,7 +23,7 @@ public sealed record GrdMyGradeRow(int ItemId, string Name, decimal MinScore, de
 
 public sealed record GrdGradebook(int CourseId, List<GrdGradebookItem> Items, List<GrdGradebookRow> Learners, string? NextCursor);
 public sealed record GrdGradebookItem(int ItemId, int? AssignmentId, string Name, decimal MinScore, decimal MaxScore, bool Hidden, bool Locked);
-public sealed record GrdGradebookRow(int LearnerId, List<GrdGradebookCell> Grades);
+public sealed record GrdGradebookRow(int LearnerId, List<GrdGradebookCell> Grades, string? DisplayName = null);
 public sealed record GrdGradebookCell(int ItemId, decimal? Score, int? Attempt, bool Hidden, bool Locked, bool Overridden);
 
 /// <summary>

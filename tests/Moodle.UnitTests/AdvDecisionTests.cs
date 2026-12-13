@@ -127,6 +127,22 @@ public sealed class AdvDecisionTests
     }
 
     [Fact]
+    public async Task ADV_FR_04_page_shows_the_student_name_in_the_row_and_the_result_message()
+    {
+        using var handler = Handler(r => r.Method == "GET"
+            ? Json(new[] { Pending with { StudentName = "Ada Yilmaz" } }) : Json(Approved));
+        await using var context = Context(handler);
+        var page = context.Render<AdvisorRequests>();
+
+        page.WaitForAssertion(() => Assert.Contains("Ada Yilmaz", page.Find("tr[data-request-id='11']").TextContent));
+        Assert.DoesNotContain("Student #", page.Markup);
+        Assert.DoesNotContain("Student names can be shown", page.Markup);
+
+        await page.FindAll("button").First(b => b.TextContent == "Approve").ClickAsync(new MouseEventArgs());
+        page.WaitForAssertion(() => Assert.Contains("Request approved; Ada Yilmaz has been enrolled", page.Markup));
+    }
+
+    [Fact]
     public async Task ADV_FR_04_page_uses_shared_table_layout_and_shows_pending_status()
     {
         using var handler = Handler(_ => Json(new[] { Pending }));

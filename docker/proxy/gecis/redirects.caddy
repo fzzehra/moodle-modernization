@@ -1,0 +1,117 @@
+# Geçiş kipi: eski Moodle bağlantıları -> yeni sistem sayfaları. Caddyfile içindeki route'a alınır.
+# Yalnız GET/HEAD; "?moodle=1" taşıyan istek her zaman Moodle'da kalır; eşleşmeyen her şey Moodle'da kalır.
+# harita-*.txt dosyalarını harita-uret.sh üretir; dosya yoksa harita boştur ve yönlendirme olmaz.
+
+# Yeni sistemde oturum var mı: tarayıcının çerezleriyle /api/v1/courses sorulur (anonimde 401).
+# Girişten dönüş: giriş sonrası "/" isteğinde proxy_return çerezindeki sayfaya gidilir.
+@return {
+	path /
+	expression {query} == ""
+	header_regexp Cookie (^|;\s*)\.AspNetCore\.Identity\.Application=
+	vars_regexp {http.request.cookie.proxy_return} ^/(courses|assignments|grades)(/[a-z0-9-]+)*$
+}
+handle @return {
+	reverse_proxy host.docker.internal:{$MODERN_PORT:8080} {
+		method GET
+		rewrite /api/v1/courses?
+		header_up Host localhost:{$MODERN_PORT:8080}
+		@ok status 2xx
+		handle_response @ok {
+			header X-Served-By proxy-redirect
+			header +Set-Cookie "proxy_return=; Max-Age=0; Path=/"
+			redir {http.request.cookie.proxy_return} 302
+		}
+		handle_response {
+			header X-Served-By proxy-redirect
+			redir * /login 302
+		}
+	}
+}
+
+@legacy {
+	method GET HEAD
+	not query moodle=*
+	path /mod/assign/view.php /mod/assign/index.php /grade/report/grader/index.php /grade/report/user/index.php /grade/report/overview/index.php /course/index.php
+}
+route @legacy {
+	# cmid (course_modules.id) -> yeni ödev kimliği; aktarılan ders kimlikleri. Yalnız sayısal ve bilinen id eşleşir.
+	map {query.id} {cm_assign} {
+		import harita-odev*.txt
+		default ""
+	}
+	map {query.id} {ders} {
+		import harita-ders*.txt
+		default ""
+	}
+	vars hedef ""
+
+	@view {
+		path /mod/assign/view.php
+		expression {cm_assign} != "" && {query.action} in ["", "view"]
+	}
+	vars @view hedef /assignments/{cm_assign}
+	@submit {
+		path /mod/assign/view.php
+		expression {cm_assign} != "" && {query.action} == "editsubmission"
+	}
+	vars @submit hedef /assignments/{cm_assign}/submit
+	@grading {
+		path /mod/assign/view.php
+		expression {cm_assign} != "" && {query.action} == "grading"
+	}
+	vars @grading hedef /assignments/{cm_assign}/submissions
+	# userid'siz "grader" da taşınan sayfaya gider; yoksa not Moodle'a yazılabilirdi.
+	@grader_list {
+		path /mod/assign/view.php
+		expression {cm_assign} != "" && {query.action} == "grader" && {query.userid} == ""
+	}
+	vars @grader_list hedef /assignments/{cm_assign}/submissions
+	@grader_one {
+		path /mod/assign/view.php
+		expression {cm_assign} != "" && {query.action} == "grader" && {query.userid}.matches("^[0-9]+$")
+	}
+	vars @grader_one hedef /assignments/{cm_assign}/learners/{query.userid}/grade
+
+	@assignments {
+		path /mod/assign/index.php
+		expression {ders} != ""
+	}
+	vars @assignments hedef /courses/{ders}/assignments
+	@gradebook {
+		path /grade/report/grader/index.php
+		expression {ders} != "" && {query.userid} == ""
+	}
+	vars @gradebook hedef /courses/{ders}/gradebook
+	@mygrades {
+		path /grade/report/user/index.php
+		expression {ders} != "" && {query.userid} == ""
+	}
+	vars @mygrades hedef /courses/{ders}/my-grades
+	@overview {
+		path /grade/report/overview/index.php
+		expression {query} == ""
+	}
+	vars @overview hedef /grades
+	@courselist path /course/index.php
+	vars @courselist hedef /courses
+
+	@go expression {vars.hedef} != ""
+	handle @go {
+		reverse_proxy host.docker.internal:{$MODERN_PORT:8080} {
+			method GET
+			rewrite /api/v1/courses?
+			header_up Host localhost:{$MODERN_PORT:8080}
+			@ok status 2xx
+			handle_response @ok {
+				header X-Served-By proxy-redirect
+				header +Set-Cookie "proxy_return=; Max-Age=0; Path=/"
+				redir {vars.hedef} 302
+			}
+			handle_response {
+				header X-Served-By proxy-redirect
+				header +Set-Cookie "proxy_return={vars.hedef}; Max-Age=600; Path=/; HttpOnly; SameSite=Lax"
+				redir * /login 302
+			}
+		}
+	}
+}

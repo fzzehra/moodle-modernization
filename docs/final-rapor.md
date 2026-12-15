@@ -483,7 +483,7 @@ Ankete katılan iki öğretmenin ikisi de bunu "çok önemli" işaretlemişti (G
 
 **Kanıt.** `AsgCourseDeletionTests` gerçek ders silme olayının GRD ve ASG temizliğine ulaştığını sınar.
 
-**GRD'nin sınırları.** Ders ve kategori toplamları hesaplanmaz; yalnız sayısal puan vardır (ölçek ve rubrik yok); not defterinde öğrenciler kimlik numarasıyla gösterilir.
+**GRD'nin sınırları.** Ders ve kategori toplamları hesaplanmaz; yalnız sayısal puan vardır (ölçek ve rubrik yok). Not defteri, puan ekranı ve danışman onay listesi öğrenci adlarını gösterir; ad yoksa kimlik numarasını gösterir (#210).
 
 ### 3.5 FILE: dosya yönetimi
 

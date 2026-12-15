@@ -25,7 +25,8 @@ public sealed class FileBlazorHostingTests(FileHostingFactory factory) : IClassF
         var html = await response.Content.ReadAsStringAsync();
         Assert.Contains($"<h1>{heading}</h1>", html);
         Assert.Contains("app-shell", html);
-        Assert.Contains("File settings</a>", html); // NavMenu bağlantısı
+        Assert.DoesNotContain("href=\"admin/files\"", html); // NavMenu: yalnız SiteAdmin görür; burada oturum yok
+        Assert.Contains("Log in</a>", html); // AccountMenu
         Assert.Contains("Courses</a>", html);
         Assert.Contains("blazor.web", html);
         // API yüklemesi etkileşimli render'dan sonra başlar. Parametreyle gelen metin prerender'da HTML kodlanır

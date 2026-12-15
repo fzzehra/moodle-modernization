@@ -215,8 +215,10 @@ test('FILE çöp kutusu: öğretmen sildiği dosyayı geri alır, öğrenci geri
 
 test('Gerçek öğrenci dosya yönetici ayarlarını okuyamaz veya değiştiremez',async({page})=>{
   const headers=await login(page);
+  await expect(page.getByRole('navigation',{name:'Main menu'}).getByRole('link',{name:'File settings',exact:true})).toHaveCount(0);
   await page.goto('/admin/files');
-  await expect(page.getByRole('alert')).toBeVisible();
+  await expect(page.getByTestId('access-denied')).toContainText('Site administrators only');
+  await expect(page.getByRole('button',{name:'Try again',exact:true})).toHaveCount(0);
   expect((await page.request.get('/api/v1/admin/file-settings')).status()).toBe(403);
   expect((await page.request.put('/api/v1/admin/file-settings',{headers,data:{maxFileBytes:1,userQuotaBytes:1,draftTtlHours:1,trashRetentionHours:1}})).status()).toBe(403);
   expect((await page.request.post('/api/v1/admin/file-maintenance/run',{headers})).status()).toBe(403);
@@ -227,7 +229,8 @@ test('İzole gerçek SiteAdmin dosya ayarlarını kaydeder ve temizliği çalı�
   expect(process.env.E2E_ADMIN_FIXTURE,'Run the isolated Identity fixture bootstrap; see tests/e2e/README.md').toBeTruthy();
   const admin=JSON.parse(await readFile(process.env.E2E_ADMIN_FIXTURE,'utf8'));
   await login(page,admin.username,admin.password);
-  await page.goto('/admin/files');
+  await page.getByRole('navigation',{name:'Main menu'}).getByRole('link',{name:'File settings',exact:true}).click();
+  await expect(page).toHaveURL(/\/admin\/files$/);
   await expect(page.getByRole('heading',{name:'File settings',exact:true})).toBeVisible();
   await expect(page.getByTestId('save-settings')).toBeEnabled();
   await page.getByTestId('save-settings').click();

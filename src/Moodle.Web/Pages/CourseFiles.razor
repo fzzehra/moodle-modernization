@@ -1,12 +1,16 @@
 @page "/courses/{CourseId:int}/files"
 @rendermode InteractiveServer
 @using Moodle.Web.Files
+@using Moodle.Web.Auth
+@inject AuthApiClient Auth
+@implements IDisposable
 
-@* FILE-FR-13: ders dosyaları. Yazma yetkisini bildiren bir API alanı yok (WBS-2 §3.6.4); kaydetme veya silme
-   403/404 ile reddedilirse yükleme ve silme denetimleri gizlenir. Okuma yetkisi sunucuda denetlenir. *@
+@* FILE-FR-13: ders dosyaları. Yükleme, silme ve çöp kutusu yalnız course.managefiles yetkisi olana gösterilir
+   (AUTH GET /auth/permissions; CourseFilePolicy ile aynı yetenek). Yine de kaydetme veya silme 403/404 ile reddedilirse
+   denetimler gizlenir. Okuma ve yazma yetkisi her durumda sunucuda denetlenir. *@
 <PageTitle>Course files · Moodle</PageTitle>
 <nav class="crs-breadcrumb" aria-label="Course navigation"><a href="courses">Courses</a><a href="@($"courses/{CourseId}")">Course #@CourseId</a><span>/ Files</span></nav>
-<div class="crs-heading"><div><h1>Course files</h1><p>Course #@CourseId</p></div><a href="@($"courses/{CourseId}/files/trash")" data-testid="trash-link">Trash</a></div>
+<div class="crs-heading"><div><h1>Course files</h1><p>Course #@CourseId</p></div>@if (_canWrite) {<a href="@($"courses/{CourseId}/files/trash")" data-testid="trash-link">Trash</a>}</div>
 <noscript><p>Enable JavaScript to view course files.</p></noscript>
 
 <FileManager Area="_area" CanWrite="_canWrite" OnWriteDenied="WriteDenied" />
@@ -14,15 +18,35 @@
 @code {
     [Parameter] public int CourseId { get; set; }
     private FileAreaRef _area = default!;
-    private bool _canWrite = true;
+    private bool _canWrite;
+    private int _checkedCourse;
+    private readonly CancellationTokenSource _lifetime = new();
 
     protected override void OnParametersSet()
     {
         var area = FileAreaRef.CourseFiles(CourseId);
         if (area == _area) return;
         _area = area;
-        _canWrite = true;
+        _canWrite = false;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_checkedCourse == CourseId) return;
+        var courseId = _checkedCourse = CourseId;
+        IReadOnlySet<string> granted;
+        try { granted = await CoursePermissions.ForCourseAsync(Auth, courseId, [CoursePermissions.ManageFiles], _lifetime.Token); }
+        catch (OperationCanceledException) { return; }
+        if (courseId != CourseId || _lifetime.IsCancellationRequested) return;
+        _canWrite = granted.Contains(CoursePermissions.ManageFiles);
+        if (_canWrite) StateHasChanged();
     }
 
     private void WriteDenied() => _canWrite = false;
+
+    public void Dispose()
+    {
+        _lifetime.Cancel();
+        _lifetime.Dispose();
+    }
 }

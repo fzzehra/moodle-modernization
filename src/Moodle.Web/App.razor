@@ -40,6 +40,44 @@
 </head>
 <body>
     <Routes />
+    <script>
+        // Hesap menüsü (Layout/AccountMenu.razor): tıklama <details> ile çalışır; burada fareyle üzerine gelince açma,
+        // dışarı tıklayınca, bir bağlantı seçilince veya Escape ile kapatma eklenir.
+        (function () {
+            var hover = window.matchMedia('(hover: hover) and (pointer: fine)');
+            function menuOf(node) { return node && node.closest ? node.closest('details.app-account') : null; }
+            function close(menu) { menu.removeAttribute('open'); delete menu.dataset.hoverOpen; }
+            document.addEventListener('click', function (event) {
+                var menu = menuOf(event.target);
+                document.querySelectorAll('details.app-account[open]').forEach(function (m) { if (m !== menu) close(m); });
+                if (!menu) return;
+                if (event.target.closest('summary') && menu.dataset.hoverOpen) {
+                    // Üzerine gelince açılmış menüye tıklamak onu kapatmasın; menü açık kalır.
+                    event.preventDefault();
+                    delete menu.dataset.hoverOpen;
+                } else if (event.target.closest('.app-account-menu a')) {
+                    close(menu);
+                }
+            });
+            document.addEventListener('keydown', function (event) {
+                if (event.key !== 'Escape') return;
+                var menu = document.querySelector('details.app-account[open]');
+                if (!menu) return;
+                close(menu);
+                menu.querySelector('summary').focus();
+            });
+            document.addEventListener('pointerover', function (event) {
+                if (event.pointerType !== 'mouse' || !hover.matches) return;
+                var menu = menuOf(event.target);
+                if (menu && !menu.open) { menu.dataset.hoverOpen = '1'; menu.setAttribute('open', ''); }
+            });
+            document.addEventListener('pointerout', function (event) {
+                if (event.pointerType !== 'mouse' || !hover.matches) return;
+                var menu = menuOf(event.target);
+                if (menu && menu.dataset.hoverOpen && !menu.contains(event.relatedTarget)) close(menu);
+            });
+        })();
+    </script>
     <script src="@Assets["_framework/blazor.web.js"]"></script>
     <script type="module" src="/_content/Moodle.Web/asg-files.js"></script>
 </body>

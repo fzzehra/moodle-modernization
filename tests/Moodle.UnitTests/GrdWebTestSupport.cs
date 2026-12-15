@@ -93,6 +93,7 @@ internal static class GrdWebTestSupport
         context.Services.AddSingleton(new GrdApiClient(new HttpClient(handler) { BaseAddress = new("http://localhost/") }));
         context.Services.AddSingleton(new CrsApiClient(new HttpClient(crs ?? Handler(_ => Error(HttpStatusCode.NotFound, "not_found")))
             { BaseAddress = new("http://localhost/") }));
+        context.Services.AddSingleton(AuthTestSupport.Permissions()); // Grades sayfası bağlantıları yetkiye göre süzer
         return context;
     }
 

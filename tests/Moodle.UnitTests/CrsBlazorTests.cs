@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text.Json;
 using Bunit;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using Moodle.Web.Crs;
@@ -28,7 +29,8 @@ public sealed class CrsBlazorTests
         page.WaitForAssertion(() => Assert.Contains("AUTH", page.Find("[role=alert]").TextContent));
         Assert.DoesNotContain("Internal placeholder", page.Markup);
         Assert.Empty(page.FindAll("form"));
-        Assert.True(page.Find(".crs-heading button").HasAttribute("disabled"));
+        // Yetki okunamadığında düğmeler hiç gösterilmez; gösterilen varsa devre dışıdır.
+        Assert.All(page.FindAll(".crs-heading button"), button => Assert.True(button.HasAttribute("disabled")));
         await page.Find("[role=alert] button").ClickAsync(new MouseEventArgs());
         Assert.All(handler.Requests, request => Assert.Equal("GET", request.Method));
     }
@@ -112,8 +114,8 @@ public sealed class CrsBlazorTests
         Assert.Contains("Not set", page.Markup);
         var links = page.FindAll("section[aria-label='Course information'] a").Select(x => x.GetAttribute("href")).ToList();
         Assert.Contains("/courses/1/files", links);
-        Assert.Contains("/courses/1/gradebook", links);
-        Assert.Contains("/courses/1/my-grades", links);
+        Assert.Contains("/courses/1/gradebook", links); // değerlendirici: not defteri var, "My grades" yok
+        Assert.DoesNotContain("/courses/1/my-grades", links);
         await page.Find(".crs-heading button").ClickAsync(new MouseEventArgs());
         page.Find("#course-name").Change("Güncel");
         await page.Find("form").SubmitAsync(EventArgs.Empty);
@@ -240,5 +242,38 @@ public sealed class CrsBlazorTests
         pending.SetResult(Json(First));
         await submit;
         page.WaitForAssertion(() => Assert.Empty(page.FindAll("form")));
+    }
+
+    [Fact]
+    public async Task Student_sees_no_course_management_actions()
+    {
+        using var handler = Handler();
+        await using var context = Context(handler);
+        context.Services.AddSingleton(Moodle.UnitTests.AuthTestSupport.Permissions((_, capability) => capability is "grade.view"));
+        var page = context.Render<Courses>();
+
+        page.WaitForAssertion(() => Assert.NotEmpty(page.FindAll("tr[data-course-id]")));
+        Assert.Empty(page.FindAll(".crs-heading button")); // Create course yok
+        Assert.Empty(page.FindAll("button.crs-edit"));
+        Assert.Empty(page.FindAll("button.crs-danger"));
+        Assert.Empty(page.FindAll("a[href$='/participants']"));
+        Assert.Contains("Browse the courses you can view.", page.Markup);
+    }
+
+    [Fact]
+    public async Task Student_course_details_link_only_to_allowed_pages()
+    {
+        using var handler = Handler();
+        await using var context = Context(handler);
+        context.Services.AddSingleton(Moodle.UnitTests.AuthTestSupport.Permissions((_, capability) => capability is "grade.view"));
+        var page = context.Render<CourseDetails>(p => p.Add(x => x.CourseId, 1));
+
+        page.WaitForAssertion(() => Assert.Contains("Cebir", page.Markup));
+        var links = page.FindAll("section[aria-label='Course information'] a").Select(x => x.GetAttribute("href")).ToList();
+        Assert.Contains("/courses/1/my-grades", links);
+        Assert.Contains("/courses/1/files", links);
+        Assert.DoesNotContain("/courses/1/gradebook", links);
+        Assert.DoesNotContain("courses/1/participants", links);
+        Assert.Empty(page.FindAll(".crs-heading button")); // Edit course yok
     }
 }

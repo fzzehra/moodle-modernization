@@ -266,9 +266,22 @@ public sealed class FileBlazorTests
         Assert.Equal(code, manager.Find("[role=alert]").GetAttribute("data-error-code"));
     }
 
+    [Fact]
+    public async Task FILE_liste_403_acik_erisim_mesaji_gosterir_yeniden_deneme_yok()
+    {
+        using var handler = Handler(_ => Error(HttpStatusCode.Forbidden, "forbidden"));
+        await using var context = Context(handler);
+        var manager = RenderManager(context);
+
+        manager.WaitForAssertion(() => Assert.Equal("You don't have access to this", manager.Find("[data-testid=access-denied] h2").TextContent));
+        Assert.Contains("do not have permission", manager.Find("[role=alert]").TextContent);
+        Assert.DoesNotContain("private", manager.Markup);
+        Assert.Empty(manager.FindAll("[role=alert] button"));
+        Assert.Empty(manager.FindAll("[data-testid=upload-panel]"));
+    }
+
     [Theory]
     [InlineData(401, "not_authenticated", "need to log in", "You need to log in")]
-    [InlineData(403, "forbidden", "do not have permission", "The action could not be completed")]
     [InlineData(404, "not_found", "not found", "The action could not be completed")]
     [InlineData(503, "auth_not_ready", "AUTH", "File actions are not available yet")]
     [InlineData(500, "internal_error", "try again later", "The action could not be completed")]
@@ -406,5 +419,18 @@ public sealed class FileBlazorTests
         page.WaitForAssertion(() => Assert.Contains(text, page.Find("[role=alert]").TextContent));
         Assert.Empty(page.FindAll("form"));
         Assert.Empty(page.FindAll("[data-testid=run-maintenance]"));
+    }
+
+    [Fact]
+    public async Task FILE_yonetici_olmayana_genel_hata_yerine_acik_erisim_mesaji_gosterilir()
+    {
+        using var handler = Handler(_ => Error(HttpStatusCode.Forbidden, "forbidden"));
+        await using var context = Context(handler);
+        var page = context.Render<AdminFileSettings>();
+
+        page.WaitForAssertion(() => Assert.Equal("Site administrators only", page.Find("[data-testid=access-denied] h2").TextContent));
+        Assert.DoesNotContain("The action could not be completed", page.Markup);
+        Assert.DoesNotContain("Try again", page.Markup);
+        Assert.NotNull(page.Find("[data-testid=access-denied] a[href='/']"));
     }
 }

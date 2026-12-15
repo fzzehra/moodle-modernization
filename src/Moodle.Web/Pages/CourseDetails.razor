@@ -1,11 +1,16 @@
 @page "/courses/{CourseId:int}"
 @rendermode InteractiveServer
 @inherits CrsPageBase
+@using Moodle.Web.Auth
+@inject AuthApiClient Auth
 
 <PageTitle>Course details · Moodle</PageTitle>
 <nav class="crs-breadcrumb" aria-label="Course navigation"><a href="courses">Courses</a><span>/ Course details</span></nav>
 <div class="crs-heading"><h1>Course details</h1>
-    <button type="button" class="crs-accent" disabled="@(!CanAct)" @onclick="Edit">Edit course</button>
+    @if (Can(CoursePermissions.CourseUpdate))
+    {
+        <button type="button" class="crs-accent" disabled="@(!CanAct)" @onclick="Edit">Edit course</button>
+    }
 </div>
 <CrsNotice Loading="Loading" Busy="Busy" Error="Error" Success="@Success" OnRetry="RefreshAsync" />
 <noscript><p>Enable JavaScript to work with courses.</p></noscript>
@@ -23,15 +28,16 @@
             <dt>End date</dt><dd>@CrsDisplay.Date(_course.EndDate)</dd>
         </dl>
         <div class="crs-chips">
-        <a href="@($"courses/{CourseId}/participants")">Manage participants</a>
+        @* Bağlantılar yalnız yetkili olunan sayfalara verilir (GET /auth/permissions); sayfalar ayrıca kendi denetimini yapar. *@
+        @if (Can(CoursePermissions.EnrolmentView)) { <a href="@($"courses/{CourseId}/participants")">Manage participants</a> }
         <a href="@($"/courses/{CourseId}/assignments")">Assignments</a>
         @* FILE ve GRD sayfaları kendi yetki denetimini yapar; bağlantılar yalnızca gezinme sağlar. *@
         <a href="@($"/courses/{CourseId}/files")">Course files</a>
-        <a href="@($"/courses/{CourseId}/gradebook")">Gradebook</a>
-        <a href="@($"/courses/{CourseId}/my-grades")">My grades</a>
+        @if (Can(CoursePermissions.GradeViewAll)) { <a href="@($"/courses/{CourseId}/gradebook")">Gradebook</a> }
+        @if (Can(CoursePermissions.GradeView) && !Can(CoursePermissions.GradeViewAll)) { <a href="@($"/courses/{CourseId}/my-grades")">My grades</a> }
         <Moodle.Web.Adv.AdvManagementLinks @key="CourseId" CourseId="CourseId" />
         @* ADV 1: uygunluk ve talep kararını sunucu verir; bağlantı yalnızca gezinme sağlar. *@
-        <a href="@($"/courses/{CourseId}/enrollment")">Enrolment eligibility and request</a>
+        @if (Can(CoursePermissions.AdvRequestCreate)) { <a href="@($"/courses/{CourseId}/enrollment")">Enrolment eligibility and request</a> }
         </div>
     </section>
     @if (_editor is not null)
@@ -46,6 +52,10 @@
     private CrsCourse? _course;
     private List<CrsCategory> _categories = [];
     private CourseEditModel? _editor;
+    private static readonly string[] Caps = [CoursePermissions.CourseUpdate, CoursePermissions.EnrolmentView,
+        CoursePermissions.GradeView, CoursePermissions.GradeViewAll, CoursePermissions.AdvRequestCreate];
+    private IReadOnlySet<string> _caps = new HashSet<string>();
+    private bool Can(string capability) => _caps.Contains(capability);
 
     protected override void OnParametersSet()
     {
@@ -63,9 +73,10 @@
         await Task.WhenAll(course, categories);
         _course = await course;
         _categories = await categories;
+        _caps = await CoursePermissions.ForCourseAsync(Auth, id, Caps, Token);
     }
 
-    private void Edit() { if (CanAct && _course is not null) _editor = CourseEditModel.From(_course); }
+    private void Edit() { if (CanAct && _course is not null && Can(CoursePermissions.CourseUpdate)) _editor = CourseEditModel.From(_course); }
     private void CancelEdit() => _editor = null;
     private Task SaveAsync(CourseEditModel model)
     {

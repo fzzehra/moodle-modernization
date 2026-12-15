@@ -38,7 +38,6 @@ public sealed class GrdBlazorTests
         var errors = new (int Status, string Code, string Text)[]
         {
             (401, "not_authenticated", "need to log in"),
-            (403, "forbidden", "do not have permission"),
             (404, "not_found", "not found"),
             (503, "auth_not_ready", "AUTH"),
             (500, "internal_error", "try again later"),
@@ -66,6 +65,23 @@ public sealed class GrdBlazorTests
         page.WaitForAssertion(() => Assert.Single(handler.Requests));
         pending.SetResult(Default(Assert.Single(handler.Requests)));
         page.WaitForAssertion(() => Assert.DoesNotContain("Loading grades", page.Markup));
+    }
+
+    [Theory]
+    [InlineData(typeof(GradeEditor))]
+    [InlineData(typeof(MyGrades))]
+    [InlineData(typeof(Gradebook))]
+    public async Task GRD_pages_show_a_clear_access_message_on_403_without_retry(Type pageType)
+    {
+        using var handler = Handler(_ => Error(HttpStatusCode.Forbidden, "forbidden"));
+        await using var context = Context(handler);
+        var page = RenderPage(context, pageType);
+
+        page.WaitForAssertion(() => Assert.Equal("You don't have access to this", page.Find("[data-testid=access-denied] h2").TextContent));
+        Assert.Contains("do not have permission", page.Find("[role=alert]").TextContent);
+        Assert.DoesNotContain("private", page.Markup);
+        Assert.Empty(page.FindAll("[role=alert] button"));
+        Assert.Empty(page.FindAll("table"));
     }
 
     [Theory]
@@ -439,6 +455,9 @@ public sealed class GrdBlazorTests
             ? Json(new List<CrsCourse> { Course, Course with { Id = 9, FullName = "Veri Yapıları", ShortName = "VY201" } })
             : Error(HttpStatusCode.NotFound, "not_found"));
         await using var context = Context(handler, crs);
+        // Ders 9'da öğrenci (yalnız kendi notu), ders 7'de değerlendirici (not defteri).
+        context.Services.AddSingleton(AuthTestSupport.Permissions((course, capability) =>
+            course == 9 ? capability == "grade.view" : course == 7));
         var page = context.Render<Grades>();
 
         page.WaitForAssertion(() => Assert.Equal(2, page.FindAll("tr[data-course-id]").Count));
@@ -446,8 +465,10 @@ public sealed class GrdBlazorTests
         Assert.Contains("Veri Yapıları", row.TextContent);
         Assert.Contains("VY201", row.TextContent);
         Assert.Equal("courses/9/my-grades", row.QuerySelector("a[href$='my-grades']")!.GetAttribute("href"));
-        Assert.Equal("courses/9/gradebook", row.QuerySelector("a[href$='gradebook']")!.GetAttribute("href"));
+        Assert.Null(row.QuerySelector("a[href$='gradebook']")); // öğrenciye not defteri bağlantısı verilmez
         Assert.Equal("Veri Yapıları: My grades", row.QuerySelector("a[href$='my-grades']")!.GetAttribute("aria-label"));
+        var teacherRow = page.Find("tr[data-course-id='7']");
+        Assert.NotNull(teacherRow.QuerySelector("a[href='courses/7/gradebook']"));
         // Liste yalnızca CRS'den okunur; sayfa GRD verisi istemez, ders kimliği alanı da durur.
         Assert.Equal(new GrdWebRequest("GET", CoursesPath, null), Assert.Single(crs.Requests));
         Assert.Empty(handler.Requests);

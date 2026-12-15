@@ -1,6 +1,179 @@
 @page "/"
+@attribute [StreamRendering]
+@using System.Globalization
+@using Microsoft.AspNetCore.Components.Authorization
+@using Moodle.Web.Assignments
+@using Moodle.Web.Home
+@inject AsgClient Api
+@inject TimeProvider Clock
 
-<section class="crs-panel app-home-card">
-<h1>Moodle (new)</h1>
-<p>A rewrite of Moodle 5.3.1 in .NET. Use the menu to open courses, assignments, grades, your study plan and enrolment requests.</p>
-</section>
+@* Ana sayfa (öğrenci portalı): yaklaşan teslimler, derslerim, notlarım, kayıt talepleri ve önerilen dersler.
+   Veriler mevcut API uçlarından gelir (bkz. Home/DashboardLoader.cs); her bölüm kendi boş durumunu gösterir.
+   "File settings" kısayolu yalnız SiteAdmin'e görünür (NavMenu ile aynı kural; yetki ayrıca sunucuda denetlenir). *@
+<PageTitle>Home · Moodle</PageTitle>
+<AuthorizeView>
+    <Authorized>
+        <section class="app-home-hero">
+            <p class="app-home-date">@Today</p>
+            <h1>@Greeting, @(context.User.Identity?.Name ?? "there")</h1>
+            @if (_data is null)
+            {
+                <p role="status">Loading your dashboard…</p>
+            }
+            else
+            {
+                <p>@Summary</p>
+            }
+        </section>
+
+        @if (_data is not null)
+        {
+            <div class="app-dash">
+                <div class="app-dash-main">
+                    <section class="crs-panel app-dash-card" aria-labelledby="dash-deadlines">
+                        <div class="app-dash-head"><h2 id="dash-deadlines">Upcoming deadlines</h2></div>
+                        @if (_data.Deadlines.Count == 0)
+                        {
+                            <p class="app-dash-empty" data-testid="no-deadlines">Nothing due. You are all caught up.</p>
+                        }
+                        else
+                        {
+                            <ol class="app-deadlines" data-testid="deadlines">
+                                @foreach (var item in _data.Deadlines)
+                                {
+                                    <li class="@DueClass(item.DueAt)">
+                                        <span class="app-due-date" aria-hidden="true"><b>@Local(item.DueAt).Day</b>@Local(item.DueAt).ToString("MMM", En)</span>
+                                        <span class="app-due-body">
+                                            <a href="@($"assignments/{item.AssignmentId}")">@item.Title</a>
+                                            <span>@item.CourseShortName · @Local(item.DueAt).ToString("ddd, MMM d, h:mm tt", En)@(item.Teaching ? " · Teaching" : "")</span>
+                                        </span>
+                                        <span class="app-due-chip">@DueText(item.DueAt)</span>
+                                    </li>
+                                }
+                            </ol>
+                        }
+                    </section>
+
+                    <section class="crs-panel app-dash-card" aria-labelledby="dash-courses">
+                        <div class="app-dash-head"><h2 id="dash-courses">My courses</h2><a href="courses">All courses</a></div>
+                        @if (_data.CoursesUnavailable)
+                        {
+                            <p class="app-dash-empty">Your courses could not be loaded right now. Try refreshing the page.</p>
+                        }
+                        else if (_data.Courses.Count == 0)
+                        {
+                            <p class="app-dash-empty" data-testid="no-courses">You are not enrolled in any course yet. <a href="courses">Browse courses</a> to send an enrolment request.</p>
+                        }
+                        else
+                        {
+                            <ul class="app-course-grid" data-testid="my-courses">
+                                @foreach (var course in _data.Courses)
+                                {
+                                    <li>
+                                        <a class="app-course-name" href="@($"courses/{course.Id}")">@{ var badge = Badge(course.ShortName); }<span class="app-course-badge" aria-hidden="true"><b>@badge.Area</b>@if (badge.Code.Length > 0) {<small>@badge.Code</small>}</span>@course.FullName</a>
+                                        <span class="app-course-meta">@course.ShortName · <span class="app-role-chip">@(course.IsTeacher ? "Teaching" : "Student")</span></span>
+                                        <span class="app-course-links">
+                                            <a href="@($"courses/{course.Id}/assignments")">Assignments</a>
+                                            <a href="@($"courses/{course.Id}/files")">Files</a>
+                                            <a href="@(course.IsTeacher ? $"courses/{course.Id}/gradebook" : $"courses/{course.Id}/my-grades")">Grades</a>
+                                        </span>
+                                    </li>
+                                }
+                            </ul>
+                        }
+                    </section>
+                </div>
+
+                <aside class="app-dash-side">
+                    <section class="crs-panel app-dash-card" aria-labelledby="dash-grades">
+                        <div class="app-dash-head"><h2 id="dash-grades">My grades</h2><a href="grades">All grades</a></div>
+                        @if (_data.Grades.Count == 0)
+                        {
+                            <p class="app-dash-empty" data-testid="no-grades">No grades yet.</p>
+                        }
+                        else
+                        {
+                            <ul class="app-grade-list" data-testid="grades">
+                                @foreach (var grade in _data.Grades)
+                                {
+                                    <li>
+                                        <span><b>@grade.Name</b><small>@grade.CourseShortName</small></span>
+                                        <span class="app-grade-score">@Number(grade.Score)<small>/ @Number(grade.MaxScore)</small></span>
+                                        <span class="app-grade-bar" aria-hidden="true"><span style="width:@Percent(grade)%"></span></span>
+                                    </li>
+                                }
+                            </ul>
+                        }
+                    </section>
+
+                    @if (_data.Requests is { } requests && requests.Pending + requests.Approved + requests.Rejected > 0)
+                    {
+                        <section class="crs-panel app-dash-card" aria-labelledby="dash-requests">
+                            <div class="app-dash-head"><h2 id="dash-requests">Enrolment requests</h2><a href="my-enrollment-requests">Details</a></div>
+                            <dl class="app-stat-row" data-testid="requests">
+                                <div><dt>Pending</dt><dd>@requests.Pending</dd></div>
+                                <div><dt>Approved</dt><dd>@requests.Approved</dd></div>
+                                <div><dt>Rejected</dt><dd>@requests.Rejected</dd></div>
+                            </dl>
+                        </section>
+                    }
+
+                    @if (_data.Suggestions.Count > 0)
+                    {
+                        <section class="crs-panel app-dash-card" aria-labelledby="dash-plan">
+                            <div class="app-dash-head"><h2 id="dash-plan">Suggested next courses</h2><a href="plan">My plan</a></div>
+                            <ul class="app-suggestions" data-testid="suggestions">
+                                @foreach (var course in _data.Suggestions)
+                                {
+                                    <li><a href="@($"courses/{course.CourseId}")">@course.FullName</a><small>@course.ShortName</small></li>
+                                }
+                            </ul>
+                        </section>
+                    }
+
+                    <section class="crs-panel app-dash-card" aria-labelledby="dash-links">
+                        <div class="app-dash-head"><h2 id="dash-links">Quick links</h2></div>
+                        <ul class="app-quick-links">
+                            <li><a href="plan">My plan</a></li>
+                            <li><a href="my-enrollment-requests">My enrolment requests</a></li>
+                            <li><a href="advising/requests">Advisor approvals</a></li>
+                            <AuthorizeView Roles="SiteAdmin" Context="admin">
+                                <li><a href="admin/files">File settings</a></li>
+                            </AuthorizeView>
+                        </ul>
+                    </section>
+                </aside>
+            </div>
+        }
+    </Authorized>
+    <NotAuthorized>
+        <section class="app-home-hero">
+            <h1>Welcome to Moodle (new)</h1>
+            <p>A rewrite of Moodle 5.3.1 in .NET. Log in to see your courses, deadlines, grades, study plan and enrolment requests.</p>
+            <p><a class="app-login" href="/login">Log in</a> <a class="app-home-secondary" href="courses">Browse courses</a></p>
+        </section>
+    </NotAuthorized>
+</AuthorizeView>
+
+@code {
+    [CascadingParameter] private Task<AuthenticationState>? AuthState { get; set; }
+    private DashboardData? _data;
+    private DashboardFormat F => new(Clock.GetUtcNow());
+    private static readonly CultureInfo En = DashboardFormat.En;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (AuthState is null || (await AuthState).User.Identity?.IsAuthenticated != true) return;
+        _data = await new DashboardLoader(Api, Clock).LoadAsync();
+    }
+
+    private static DateTimeOffset Local(DateTimeOffset value) => value.ToLocalTime();
+    private string Today => F.Today;
+    private string Greeting => F.Greeting;
+    private string Summary => F.Summary(_data!);
+    private string DueText(DateTimeOffset due) => F.DueText(due);
+    private string DueClass(DateTimeOffset due) => F.IsSoon(due) ? "app-due-soon" : "";
+    private static (string Area, string Code) Badge(string shortName) => DashboardFormat.Badge(shortName);
+    private static string Number(decimal value) => DashboardFormat.Number(value);
+    private static int Percent(DashboardGrade grade) => DashboardFormat.Percent(grade);
+}

@@ -1,0 +1,33 @@
+@using Microsoft.AspNetCore.Components.Authorization
+
+@* Sağ üstteki hesap menüsü. <details> sayesinde JavaScript olmadan da tıklayınca açılır; App.razor'daki küçük betik
+   fareyle üzerine gelince açar, dışarı tıklayınca veya Escape ile kapatır. *@
+<AuthorizeView>
+    <Authorized>
+        <details class="app-account">
+            <summary aria-label="@($"Account menu for {Name(context)}")">
+                <span class="app-avatar" aria-hidden="true">@Initial(context)</span>
+                <span class="app-user">@Name(context)</span>
+                <svg class="app-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>
+            </summary>
+            <div class="app-account-menu">
+                <p class="app-account-head">Signed in as <strong>@Name(context)</strong></p>
+                <a href="change-password">Change password</a>
+                <a href="/logout" class="app-logout">Log out</a>
+            </div>
+        </details>
+    </Authorized>
+    <NotAuthorized>
+        <NavLink href="/login" class="app-login">Log in</NavLink>
+    </NotAuthorized>
+</AuthorizeView>
+
+@code {
+    private static string Name(AuthenticationState state) => state.User.Identity?.Name ?? "Account";
+
+    private static string Initial(AuthenticationState state)
+    {
+        var name = Name(state);
+        return name.Length == 0 ? "?" : char.ToUpperInvariant(name[0]).ToString();
+    }
+}

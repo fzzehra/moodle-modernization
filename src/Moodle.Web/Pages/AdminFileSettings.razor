@@ -7,7 +7,19 @@
    sınırlar sunucuda denetlenir, 422 mesajı forma döner. *@
 <PageTitle>File settings · Moodle</PageTitle>
 <div class="crs-heading"><div><h1>File settings</h1><p>Only a site administrator can change these.</p></div></div>
-<FileNotice Loading="Loading" LoadingText="Loading file settings…" Busy="Busy" Error="Error" Success="@Success" OnRetry="RefreshAsync" />
+@if (Error?.Status == System.Net.HttpStatusCode.Forbidden)
+{
+    @* Site yöneticisi olmayan kullanıcıya genel hata ve "Try again" yerine açık bir erişim mesajı gösterilir. *@
+    <section class="crs-notice crs-error" role="alert" data-error-code="@Error.Code" data-testid="access-denied">
+        <h2>Site administrators only</h2>
+        <p>You do not have permission to view or change file settings. Only a site administrator can open this page.</p>
+        <p><a href="/">Back to home</a></p>
+    </section>
+}
+else
+{
+    <FileNotice Loading="Loading" LoadingText="Loading file settings…" Busy="Busy" Error="Error" Success="@Success" OnRetry="RefreshAsync" />
+}
 <noscript><p>Enable JavaScript to manage file settings.</p></noscript>
 
 @if (HasData && _model is not null)

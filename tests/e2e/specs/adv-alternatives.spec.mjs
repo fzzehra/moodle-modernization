@@ -25,7 +25,8 @@ test("T-ADV-07 shows a visible alternative below the rejection reason", async ({
     await page.getByLabel("Username", { exact: true }).fill(ADV_ALTERNATIVES_STUDENT);
     await page.getByLabel("Password", { exact: true }).fill(ADV_ALTERNATIVES_PASSWORD);
     await page.getByRole("button", { name: "Log in", exact: true }).click();
-    await expect(page.getByRole("link", { name: "Log out", exact: true }).first()).toBeVisible();
+    // Çıkış bağlantısı artık sağdaki hesap menüsünde; giriş, kullanıcı adının göründüğüyle doğrulanır.
+    await expect(page.locator("details.app-account summary")).toContainText(ADV_ALTERNATIVES_STUDENT);
     await page.getByRole("link", { name: "My enrolment requests", exact: true }).first().click();
 
     const response = page.waitForResponse(r => r.request().method() === "GET"

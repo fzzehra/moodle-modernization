@@ -2,7 +2,16 @@
 {
     <p role="status" class="crs-notice">Loading grades…</p>
 }
-@if (Error is not null)
+@if (Error is not null && Error.Status == System.Net.HttpStatusCode.Forbidden)
+{
+    @* 403: yeniden denemek sonucu değiştirmez; "Try again" yerine açık bir erişim mesajı gösterilir. *@
+    <section class="crs-notice crs-error" role="alert" data-error-code="@Error.Code" data-testid="access-denied">
+        <h2>You don't have access to this</h2>
+        <p>@Error.Message</p>
+        <p><a href="/">Back to home</a></p>
+    </section>
+}
+else @if (Error is not null)
 {
     <section class="crs-notice crs-error" role="alert" data-error-code="@Error.Code">
         <h2>@Heading</h2>

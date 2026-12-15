@@ -1,5 +1,7 @@
 @using Microsoft.AspNetCore.Components.Authorization
 
+@* Ana menü: yalnız sayfa bağlantıları. Kullanıcı adı, parola değiştirme ve çıkış sağdaki AccountMenu'dedir.
+   "File settings" yalnız site yöneticisine görünür (FILE-FR-12; yetki ayrıca sunucuda denetlenir). *@
 <nav class="app-nav" aria-label="Main menu">
     <NavLink href="/" Match="NavLinkMatch.All">Home</NavLink>
     <NavLink href="courses">Courses</NavLink>
@@ -7,17 +9,7 @@
     <NavLink href="plan">My plan</NavLink>
     <NavLink href="my-enrollment-requests">My enrolment requests</NavLink>
     <NavLink href="advising/requests">Advisor approvals</NavLink>
-    @* Modüller sayfalarını ekledikçe buraya bağlantı koyar:
-       CRS: Dersler · ASG: Ödevler · GRD: Notlarım · PLAN: Planım *@
-    <a href="courses">Assignments (choose course)</a>
-    <NavLink href="admin/files">File settings</NavLink>
-    <AuthorizeView>
-        <Authorized>
-            <span class="app-user">@context.User.Identity?.Name</span>
-            <a href="/logout">Log out</a>
-        </Authorized>
-        <NotAuthorized>
-            <NavLink href="/login" class="app-login">Log in</NavLink>
-        </NotAuthorized>
+    <AuthorizeView Roles="SiteAdmin">
+        <NavLink href="admin/files">File settings</NavLink>
     </AuthorizeView>
 </nav>

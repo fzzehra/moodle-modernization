@@ -1,10 +1,15 @@
 @page "/courses"
 @rendermode InteractiveServer
 @inherits CrsPageBase
+@using Moodle.Web.Auth
+@inject AuthApiClient Auth
 
 <PageTitle>Courses · Moodle</PageTitle>
-<div class="crs-heading"><div><h1>Courses</h1><p>View and manage courses.</p></div>
-    <button type="button" class="crs-primary" disabled="@(!CanAct)" @onclick="Create">Create course</button>
+<div class="crs-heading"><div><h1>Courses</h1><p>@(_siteCaps.Contains(CoursePermissions.CourseCreate) ? "View and manage courses." : "Browse the courses you can view.")</p></div>
+    @if (_siteCaps.Contains(CoursePermissions.CourseCreate))
+    {
+        <button type="button" class="crs-primary" disabled="@(!CanAct)" @onclick="Create">Create course</button>
+    }
 </div>
 <CrsNotice Loading="Loading" Busy="Busy" Error="Error" Success="@Success" OnRetry="RefreshAsync" />
 <noscript><p>Enable JavaScript to work with courses.</p></noscript>
@@ -36,18 +41,22 @@
     {
         <div class="crs-table-wrap"><table>
             <caption class="crs-icon-list">Course list</caption>
-            <thead><tr><th scope="col">Course</th><th scope="col">Category</th><th scope="col">Visibility</th><th scope="col">Actions</th></tr></thead>
+            <thead><tr><th scope="col">Course</th><th scope="col">Category</th><th scope="col">Visibility</th>@if (AnyActions) {<th scope="col">Actions</th>}</tr></thead>
             <tbody>
                 @foreach (var course in Filtered)
                 {
                     <tr @key="course.Id" data-course-id="@course.Id">
                         <td><a href="@($"courses/{course.Id}")">@course.FullName</a><span class="crs-secondary">@course.ShortName</span></td>
                         <td>@CategoryName(course.CategoryId)</td><td>@(course.Visible ? "Visible" : "Hidden")</td>
-                        <td><div class="crs-actions">
-                            <a href="@($"courses/{course.Id}/participants")">Participants</a>
-                            <button type="button" class="crs-edit" disabled="@(!CanAct)" aria-label="@($"Edit course {course.FullName}")" @onclick="() => Edit(course)">Edit</button>
-                            <button type="button" class="crs-danger" disabled="@(!CanAct)" aria-label="@($"Delete course {course.FullName}")" @onclick="() => ConfirmDelete(course)">Delete</button>
-                        </div></td>
+                        @if (AnyActions)
+                        {
+                            <td><div class="crs-actions">
+                                @* Yalnız yetkili olunan işlemler gösterilir (GET /auth/permissions); sunucu ayrıca denetler. *@
+                                @if (Can(course.Id, CoursePermissions.EnrolmentView)) { <a href="@($"courses/{course.Id}/participants")">Participants</a> }
+                                @if (Can(course.Id, CoursePermissions.CourseUpdate)) { <button type="button" class="crs-edit" disabled="@(!CanAct)" aria-label="@($"Edit course {course.FullName}")" @onclick="() => Edit(course)">Edit</button> }
+                                @if (Can(course.Id, CoursePermissions.CourseDelete)) { <button type="button" class="crs-danger" disabled="@(!CanAct)" aria-label="@($"Delete course {course.FullName}")" @onclick="() => ConfirmDelete(course)">Delete</button> }
+                            </div></td>
+                        }
                     </tr>
                 }
             </tbody>
@@ -62,6 +71,11 @@
     private int? _editingId;
     private CourseEditModel? _editor;
     private CrsCourse? _delete;
+    private static readonly string[] RowCaps = [CoursePermissions.EnrolmentView, CoursePermissions.CourseUpdate, CoursePermissions.CourseDelete];
+    private IReadOnlySet<string> _siteCaps = new HashSet<string>();
+    private IReadOnlyDictionary<int, IReadOnlySet<string>> _perms = new Dictionary<int, IReadOnlySet<string>>();
+    private bool Can(int courseId, string capability) => _perms.TryGetValue(courseId, out var granted) && granted.Contains(capability);
+    private bool AnyActions => Filtered.Any(c => RowCaps.Any(cap => Can(c.Id, cap)));
     private IEnumerable<CrsCourse> Filtered => _courses.Where(x => _categoryId == 0 || x.CategoryId == _categoryId);
     private string CategoryName(int id) => _categories.FirstOrDefault(x => x.Id == id)?.Name ?? $"Category #{id}";
 
@@ -72,9 +86,13 @@
         await Task.WhenAll(courses, categories);
         _courses = await courses;
         _categories = await categories;
+        var site = CoursePermissions.ForCourseAsync(Auth, CoursePermissions.SiteContext, [CoursePermissions.CourseCreate], Token);
+        var rows = CoursePermissions.ForCoursesAsync(Auth, _courses.Select(c => c.Id), RowCaps, Token);
+        _siteCaps = await site;
+        _perms = await rows;
     }
 
-    private void Create() { if (!CanAct) return; _delete = null; _editingId = null; _editor = new() { CategoryId = _categoryId }; }
+    private void Create() { if (!CanAct || !_siteCaps.Contains(CoursePermissions.CourseCreate)) return; _delete = null; _editingId = null; _editor = new() { CategoryId = _categoryId }; }
     private void Edit(CrsCourse course) { if (!CanAct) return; _delete = null; _editingId = course.Id; _editor = CourseEditModel.From(course); }
     private void CancelEdit() { _editor = null; _editingId = null; }
     private void ConfirmDelete(CrsCourse course) { if (!CanAct) return; CancelEdit(); _delete = course; }

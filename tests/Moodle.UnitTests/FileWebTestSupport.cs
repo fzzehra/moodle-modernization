@@ -79,6 +79,7 @@ internal static class FileWebTestSupport
         var context = new BunitContext();
         context.JSInterop.Mode = JSRuntimeMode.Loose; // InputFile
         context.Services.AddSingleton(new FileApiClient(new HttpClient(handler) { BaseAddress = new("http://localhost/") }));
+        context.Services.AddSingleton(AuthTestSupport.Permissions()); // ders dosyaları: course.managefiles
         return context;
     }
 

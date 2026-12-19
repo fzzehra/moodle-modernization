@@ -14,6 +14,7 @@ public sealed class MudBlazorHostingTests(CrsUnavailableAuthFactory factory) : I
     {
         using var client = factory.CreateClient();
         var html = await client.GetStringAsync("/courses");
+        Assert.Contains("<html lang=\"en\" data-theme=\"dark\">", html);
 
         var styles = Regex.Matches(html, "<link rel=\"stylesheet\" href=\"([^\"]*)\"").Select(m => WebUtility.HtmlDecode(m.Groups[1].Value)).ToList();
         var order = new[] { "mud-layer", "/app", "theme" }.Select(name => styles.FindIndex(s => s.Contains(name))).ToList();

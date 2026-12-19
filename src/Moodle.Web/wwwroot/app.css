@@ -9,16 +9,16 @@ code,kbd,samp,pre { font-family:var(--font-mono); }
 :where(input:not([type=checkbox]):not([type=radio]):not([class*="mud-"]),select:not([class*="mud-"]),textarea:not([class*="mud-"])) { padding:.55rem .75rem; border:1px solid var(--input-line); border-radius:var(--radius); background:var(--input-bg); color:var(--fg); font:inherit; }
 ::placeholder { color:var(--muted); }
 .app-shell { min-height:100vh; display:flex; flex-direction:column; }
-.app-header { position:relative; z-index:10; display:flex; align-items:center; gap:.75rem; padding:.6rem 1.25rem; background:var(--menu-bg); border-bottom:1px solid var(--line); box-shadow:var(--menu-shadow); font-size:.95rem; }
-.app-brand { display:inline-flex; align-items:center; gap:.35rem; white-space:nowrap; font-weight:700; color:var(--brand); text-decoration:none; }
+.app-header { position:relative; z-index:10; display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; padding:.65rem 1.25rem; background:var(--menu-bg); border-bottom:1px solid var(--line); box-shadow:var(--menu-shadow); font-size:.95rem; }
+.app-brand { display:inline-flex; align-items:center; gap:.45rem; white-space:nowrap; font-family:var(--font-display); font-size:1.05rem; font-weight:800; color:var(--brand); text-decoration:none; }
 .app-brand svg { width:1.4rem; height:1.4rem; }
 .app-brand span { color:var(--muted); font-weight:400; }
-.app-nav { display:flex; flex:1; flex-wrap:wrap; align-items:center; gap:.35rem .9rem; min-width:0; margin-inline-start:1rem; }
+.app-nav { display:flex; flex:1; flex-wrap:wrap; align-items:center; gap:.35rem; min-width:min-content; margin-inline-start:1rem; }
 .app-nav a,.app-user,.app-login { white-space:nowrap; }
-.app-nav a { color:var(--fg); text-decoration:none; padding:.35rem .7rem; border-radius:.5rem; }
-.app-nav a:hover { text-decoration:underline; }
+.app-nav a { color:var(--fg); text-decoration:none; padding:.4rem .85rem; border-radius:var(--radius-pill); font-family:var(--font-display); font-size:.9rem; font-weight:600; }
+.app-nav a:hover { background:var(--chip-bg); color:var(--chip-fg); text-decoration:none; }
 .app-nav a.active { background:var(--pill-bg); color:var(--pill-fg); }
-a.app-login { flex:none; padding:.35rem .9rem; border-radius:.5rem; background:var(--menu-login-bg); color:var(--menu-login-fg); text-decoration:none; }
+a.app-login { flex:none; padding:.4rem 1rem; border-radius:var(--radius-pill); background:var(--menu-login-bg); color:var(--menu-login-fg); font-family:var(--font-display); font-weight:700; text-decoration:none; }
 a.app-login:hover { text-decoration:underline; }
 .app-user { color:var(--fg); max-width:12rem; overflow:hidden; text-overflow:ellipsis; }
 /* Hesap menüsü: sağa yaslı kullanıcı adı; tıklayınca (ve fareyle üzerine gelince) açılır. */
@@ -30,7 +30,7 @@ a.app-login:hover { text-decoration:underline; }
 .app-avatar { display:inline-grid; place-items:center; width:1.6rem; height:1.6rem; border-radius:999px; background:var(--pill-bg); color:var(--pill-fg); font-size:.8rem; font-weight:700; }
 .app-caret { width:1rem; height:1rem; color:var(--muted); transition:transform .15s; }
 .app-account[open] .app-caret { transform:rotate(180deg); }
-.app-account-menu { position:absolute; inset-inline-end:0; top:calc(100% + .4rem); z-index:20; display:flex; flex-direction:column; min-width:13rem; padding:.35rem; border:1px solid var(--card-line); border-radius:.75rem; background:var(--input-bg); box-shadow:var(--card-shadow); }
+.app-account-menu { font-family:var(--font-body); position:absolute; inset-inline-end:0; top:calc(100% + .4rem); z-index:20; display:flex; flex-direction:column; min-width:13rem; padding:.35rem; border:1px solid var(--card-line); border-radius:var(--radius-lg); background:var(--card); box-shadow:var(--card-shadow); }
 .app-account-menu::before { content:""; position:absolute; inset-inline:0; top:-.45rem; height:.45rem; } /* fareyle geçerken menü kapanmasın */
 .app-account-head { margin:0 0 .25rem; padding:.4rem .6rem .5rem; border-bottom:1px solid var(--line); color:var(--muted); font-size:.85rem; }
 .app-account-head strong { color:var(--fg); overflow-wrap:anywhere; }
@@ -38,8 +38,9 @@ a.app-login:hover { text-decoration:underline; }
 .app-account-menu a:hover { background:var(--pill-bg); color:var(--pill-fg); }
 .app-account-menu a.app-logout { color:var(--bad-fg); }
 .app-account-menu a.app-logout:hover { background:var(--del-bg); color:var(--del-fg); }
-.app-theme-toggle { display:inline-flex; flex:none; align-items:center; justify-content:center; width:2.1rem; height:2.1rem; padding:0; border-radius:999px; }
+.app-theme-toggle { display:inline-flex; flex:none; align-items:center; justify-content:center; width:2.1rem; height:2.1rem; margin-inline-start:auto; padding:0; border-radius:var(--radius-pill); }
 .app-theme-toggle svg { width:1.15rem; height:1.15rem; }
+@media (max-width:360px) { .app-account { margin-inline-start:auto; } } /* alt satırda tek kalınca açılır menü ekran içinde kalsın */
 .app-theme-toggle .app-icon-sun,[data-theme="dark"] .app-theme-toggle .app-icon-moon { display:none; }
 [data-theme="dark"] .app-theme-toggle .app-icon-sun { display:block; }
 .app-bg { position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
@@ -47,7 +48,7 @@ a.app-login:hover { text-decoration:underline; }
 .app-bg-login,.app-shell:has(.app-login-page) .app-bg-inner { display:none; }
 .app-shell:has(.app-login-page) .app-bg-login { display:block; }
 /* İçerik sütununun arkasında hafif perde: doğrudan arka planda duran metinler okunur kalır, dalgalar kenarlarda yoğundur. */
-.app-bg::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,transparent,var(--veil) 12%,var(--veil) 88%,transparent); }
+.app-bg::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,transparent,var(--veil) max(0px,calc(50% - 40rem)),var(--veil) min(100%,calc(50% + 40rem)),transparent); }
 .app-shell:has(.app-login-page) .app-bg::after { display:none; }
 @media (max-width:860px) { .app-bg::after { background:var(--veil); } }
 .app-bg-glow { background:radial-gradient(580px circle at 88% 12%,var(--glow-a),transparent 65%),radial-gradient(520px circle at 12% 86%,var(--glow-b),transparent 62%),radial-gradient(460px circle at 82% 84%,var(--glow-c),transparent 65%); }
@@ -55,7 +56,7 @@ a.app-login:hover { text-decoration:underline; }
 .app-bg-dots { position:absolute; width:8rem; height:8rem; background-image:radial-gradient(var(--dot) 1.5px,transparent 1.5px); background-size:16px 16px; }
 .app-bg-dots-top { top:4.5rem; right:2rem; }
 .app-bg-dots-bottom { bottom:2.5rem; left:2rem; }
-.app-main { flex:1; width:100%; max-width:72rem; margin:0 auto; padding:1.5rem 1.25rem; }
+.app-main { flex:1; width:100%; max-width:80rem; margin:0 auto; padding:1.5rem 1.25rem; }
 .app-footer { padding:.75rem 1.25rem; color:var(--muted); font-size:.85rem; border-top:1px solid var(--line); background:var(--card); }
 .app-home-hero { margin:.5rem 0 1.5rem; }
 .app-home-hero h1 { margin:0 0 .35rem; font-size:2rem; overflow-wrap:anywhere; }
@@ -204,5 +205,5 @@ input:focus-visible,select:focus-visible,textarea:focus-visible { outline:2px so
 }
 
 /* Keep the shared navigation within the viewport on ASG routes only. */
-.app-shell:has(.asg-page) .app-nav { flex-wrap:wrap; min-width:0; }
+.app-shell:has(.asg-page) .app-nav { flex-wrap:wrap; min-width:min-content; }
 .app-shell:has(.asg-page) .app-user { overflow-wrap:anywhere; }

@@ -1,21 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Moodle (new)</title>
     <base href="/" />
     <script>
-        // Tema: kayıtlı seçim, yoksa sistem tercihi; ilk boyamadan önce uygulanır.
+        // Tema: kayıtlı seçim, yoksa koyu; stillerden önce çalıştığı için ilk boyamada uygulanır.
         (function () {
             var root = document.documentElement, key = 'moodle-theme';
-            var media = window.matchMedia('(prefers-color-scheme: dark)');
             var chosen = null;
             try {
                 var saved = localStorage.getItem(key);
                 if (saved === 'light' || saved === 'dark') chosen = saved;
             } catch (e) { }
-            function current() { return chosen || (media.matches ? 'dark' : 'light'); }
+            function current() { return chosen || 'dark'; }
             // Yalnız fark varsa yazar; Blazor gelişmiş gezinmesi öznitelikleri sunucu HTML'ine döndürürse geri koyar.
             function apply() {
                 var theme = current();
@@ -31,7 +30,6 @@
                 try { localStorage.setItem(key, chosen); } catch (e) { }
                 apply();
             });
-            media.addEventListener('change', apply);
             new MutationObserver(apply).observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-theme', 'aria-label'] });
         })();
     </script>

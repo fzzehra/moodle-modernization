@@ -1,0 +1,117 @@
+/* Uygulamanın tek renk, yazı tipi, köşe ve gölge kaynağı (açık ve koyu). Değerler onaylanan tasarımdandır
+   (.local/design/stitch); metin/zemin çiftleri tests/web/theme.test.mjs ile en az 4,5:1 olarak denetlenir. */
+
+@font-face { font-family:'Red Hat Display'; font-style:normal; font-weight:600 800; font-display:swap; src:url('fonts/red-hat-display-latin-ext.woff2') format('woff2'); unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family:'Red Hat Display'; font-style:normal; font-weight:600 800; font-display:swap; src:url('fonts/red-hat-display-latin.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family:'Red Hat Mono'; font-style:normal; font-weight:500; font-display:swap; src:url('fonts/red-hat-mono-latin-ext.woff2') format('woff2'); unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family:'Red Hat Mono'; font-style:normal; font-weight:500; font-display:swap; src:url('fonts/red-hat-mono-latin.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family:'Red Hat Text'; font-style:normal; font-weight:400 700; font-display:swap; src:url('fonts/red-hat-text-latin-ext.woff2') format('woff2'); unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family:'Red Hat Text'; font-style:normal; font-weight:400 700; font-display:swap; src:url('fonts/red-hat-text-latin.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  color-scheme:light;
+  --bg:#f4f8fb; --fg:#001d39; --heading:#001d39; --muted:#2a5378; --accent:#0a4174; --line:#d5e4f0; --card:#ffffff;
+  --page-bg:linear-gradient(#f4f8fb,#f4f8fb);
+  --menu-bg:rgba(255,255,255,.94); --menu-shadow:0 1px 3px rgba(0,29,57,.08);
+  --brand:#0a4174; --pill-bg:#bdd8e9; --pill-fg:#001d39;
+  --card-line:#d5e4f0; --card-shadow:0 1px 2px rgba(0,29,57,.05),0 8px 24px rgba(0,29,57,.07); --glow:0 10px 30px rgba(0,29,57,.14); --thead-bg:#ebf1ff;
+  --btn-bg:#ffffff;
+  --primary-bg:#0a4174; --primary-fg:#ffffff;
+  --login-bg:#0a4174; --login-fg:#ffffff;
+  --menu-login-bg:#0a4174; --menu-login-fg:#ffffff;
+  --rose-bg:#bdd8e9; --rose-fg:#001d39;
+  --edit-bg:#ffe6c2; --edit-fg:#2d1600; --edit-line:#f0d5a8;
+  --del-bg:#ffdad6; --del-fg:#410002; --del-line:#f2bcb7;
+  --chip-bg:#e4f3ff; --chip-fg:#0a4174;
+  --input-bg:#ffffff; --input-line:#6b8fb0; --focus:#0a4174; --ring:rgba(10,65,116,.25);
+  --stripe:#ba1a1a; --confirm-stripe:#8a5300; --success-stripe:#0e6b47;
+  --error-title:#93000a; --retry-bg:#ffdad6; --retry-fg:#410002; --error-text:#ba1a1a;
+  --ok-bg:#d1f5e3; --ok-line:#0e6b47; --ok-fg:#0a5537;
+  --bad-bg:#fff0ee; --bad-line:#f2bcb7; --bad-fg:#93000a; --badge-bad-bg:#ffdad6;
+  --warn-fg:#7a4900; --warn-line:#b8790a; --full-fg:#0a4174; --full-line:#49769f;
+  --flag-locked:#8a5300; --flag-overridden:#5b3fc4;
+  --accent-rgb:10,65,116; --accent-darken:#07335c; --accent-lighten:#49769f;
+  --icon-error:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 11h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1z'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E");
+  --font-body:"Red Hat Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Red Hat Display",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"Red Hat Mono",ui-monospace,Consolas,monospace;
+  --radius-sm:8px; --radius:12px; --radius-lg:18px; --radius-xl:22px; --radius-pill:999px;
+  /* arka plan dalgaları */
+  --wave-1:#BDD8E9; --wave-2:0.38; --wave-3:#6EA2B3; --wave-4:0.30; --wave-5:#49769F; --wave-6:0.44;
+  --wave-7:#E8DFD1; --wave-8:0.54; --wave-9:#BDD8E9; --wave-10:#49769F; --wave-11:0.58; --wave-12:#F0E7D8;
+  --wave-13:0.66; --wave-14:#BDD8E9; --wave-15:0.58; --wave-16:0.54; --wave-17:#49769F; --wave-18:#6EA2B3;
+  --wave-19:#E8DFD1; --wave-20:0.56; --wave-21:0.58; --wave-22:0.46; --wave-23:0.60; --wave-24:#F4F8FB;
+  --wave-25:0.52; --wave-26:0.24; --wave-27:0.62; --wave-28:0.26; --wave-29:#FFFFFF; --wave-30:0.22;
+  --wave-31:#0A4174; --wave-32:0.58; --wave-33:0.34; --wave-34:#0A4174; --wave-35:0.62; --wave-36:0.28;
+  --wave-37:0.58; --wave-38:0.34; --wave-39:0.22; --wave-40:#0A4174; --wave-41:0.38; --wave-42:0.78;
+  --wave-43:#FFFFFF; --wave-44:0.38; --wave-45:0.72; --wave-46:#BDD8E9; --wave-47:0.58; --wave-48:0.68;
+  --wave-49:#0A4174; --wave-50:0.78; --wave-51:#F2E9DC; --wave-52:0.76; --wave-53:0.54; --wave-54:0.38;
+  --wave-55:#0A4174; --wave-56:0.76; --wave-57:#49769F; --wave-58:0.64; --wave-59:0.46; --wave-60:0.46;
+  --wave-61:0.52; --wave-62:#F2E9DC; --wave-63:0.3; --wave-64:0.74; --wave-65:0.38; --wave-66:#0A4174;
+  --wave-67:0.12; --wave-68:0.44; --wave-69:#BDD8E9; --wave-70:0.68; --wave-71:0.28; --wave-72:#F2E9DC;
+  --wave-73:0.38; --wave-74:#0A4174; --wave-75:0.18; --wave-76:#49769F; --wave-77:0.28; --wave-78:0.32;
+  --wave-79:0.55; --wave-80:0.45; --wave-81:0.36; --wave-82:0.72; --wave-83:0.32; --wave-84:0.55;
+  --wave-85:#6EA2B3;
+  --veil:rgba(244,248,251,.62); --grid-line:rgba(73,118,159,.07); --dot:rgba(10,65,116,.14);
+  --glow-a:rgba(123,189,232,.20); --glow-b:rgba(189,216,233,.32); --glow-c:rgba(78,142,162,.14);
+}
+[data-theme="dark"] {
+  color-scheme:dark;
+  --bg:#121116; --fg:#f4f2f8; --heading:#ffffff; --muted:#b6b1c6; --accent:#c9b8f5; --line:#343040; --card:#1c1a23;
+  --page-bg:linear-gradient(#121116,#121116);
+  --menu-bg:rgba(28,26,35,.95); --menu-shadow:none;
+  --brand:#c9b8f5; --pill-bg:#c9b8f5; --pill-fg:#121116;
+  --card-line:#2a2733; --card-shadow:0 8px 24px rgba(0,0,0,.32); --glow:0 18px 48px rgba(0,0,0,.45); --thead-bg:#221f2b;
+  --btn-bg:#2a2733;
+  --primary-bg:#c9b8f5; --primary-fg:#121116;
+  --login-bg:#c9b8f5; --login-fg:#121116;
+  --menu-login-bg:#c9b8f5; --menu-login-fg:#121116;
+  --rose-bg:#3b2f6b; --rose-fg:#f4f2f8;
+  --edit-bg:#352614; --edit-fg:#f6c87a; --edit-line:#5c4524;
+  --del-bg:#451d28; --del-fg:#ffb4ab; --del-line:#6e2d3a;
+  --chip-bg:#2a2733; --chip-fg:#c9b8f5;
+  --input-bg:#121116; --input-line:#6f6987; --focus:#c9b8f5; --ring:rgba(201,184,245,.35);
+  --stripe:#ffb4ab; --confirm-stripe:#f6c87a; --success-stripe:#7ce0b0;
+  --error-title:#ffffff; --retry-bg:#343040; --retry-fg:#f4f2f8; --error-text:#ffb4ab;
+  --ok-bg:#183328; --ok-line:#2f8f6b; --ok-fg:#7ce0b0;
+  --bad-bg:#2b1a20; --bad-line:#6e2d3a; --bad-fg:#ffb4ab; --badge-bad-bg:#451d28;
+  --warn-fg:#f6c87a; --warn-line:#8a6d1d; --full-fg:#c9b8f5; --full-line:#8b6cf0;
+  --flag-locked:#f6c87a; --flag-overridden:#a98bfa;
+  --accent-rgb:201,184,245; --accent-darken:#b09bee; --accent-lighten:#ddd1fa;
+  --icon-error:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3L2 20h20z'/%3E%3Cpath d='M12 10v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
+  --wave-1:#2A2733; --wave-2:0.42; --wave-3:#3B2F6B; --wave-4:0.34; --wave-5:#121116; --wave-6:0.55;
+  --wave-7:#5B3FC4; --wave-8:0.52; --wave-9:#3B2F6B; --wave-10:#2A2733; --wave-11:0.65; --wave-12:#8B6CF0;
+  --wave-13:0.38; --wave-14:#5B3FC4; --wave-15:0.52; --wave-16:0.60; --wave-17:#3B2F6B; --wave-18:#5B3FC4;
+  --wave-19:#8B6CF0; --wave-20:0.36; --wave-21:0.62; --wave-22:0.48; --wave-23:0.36; --wave-24:#121116;
+  --wave-25:0.50; --wave-26:0.22; --wave-27:0.60; --wave-28:0.22; --wave-29:#C9B8F5; --wave-30:0.24;
+  --wave-31:#8B6CF0; --wave-32:0.32; --wave-33:0.24; --wave-34:#C9B8F5; --wave-35:0.34; --wave-36:0.22;
+  --wave-37:0.34; --wave-38:0.26; --wave-39:0.18; --wave-40:#C9B8F5; --wave-41:0.32; --wave-42:0.45;
+  --wave-43:#C9B8F5; --wave-44:0.32; --wave-45:0.38; --wave-46:#8B6CF0; --wave-47:0.42; --wave-48:0.58;
+  --wave-49:#2A2733; --wave-50:0.92; --wave-51:#C9B8F5; --wave-52:0.28; --wave-53:0.32; --wave-54:0.65;
+  --wave-55:#3B2F6B; --wave-56:0.88; --wave-57:#5B3FC4; --wave-58:0.52; --wave-59:0.45; --wave-60:0.62;
+  --wave-61:0.58; --wave-62:#8B6CF0; --wave-63:0.22; --wave-64:0.92; --wave-65:0.26; --wave-66:#000000;
+  --wave-67:0.42; --wave-68:0.46; --wave-69:#3B2F6B; --wave-70:0.72; --wave-71:0.22; --wave-72:#8B6CF0;
+  --wave-73:0.55; --wave-74:#3B2F6B; --wave-75:0.22; --wave-76:#C9B8F5; --wave-77:0.24; --wave-78:0.22;
+  --wave-79:0.32; --wave-80:0.28; --wave-81:0.3; --wave-82:0.45; --wave-83:0.28; --wave-84:0.35;
+  --wave-85:#C9B8F5;
+  --veil:rgba(18,17,22,.5); --grid-line:rgba(201,184,245,.04); --dot:rgba(201,184,245,.18);
+  --glow-a:rgba(139,108,240,.16); --glow-b:rgba(201,184,245,.10); --glow-c:rgba(139,108,240,.12);
+}
+
+/* MudBlazor paleti aynı değişkenlere bağlanır. "html:root", MudThemeProvider'ın gövdeye yazdığı ":root" kurallarını geçer. */
+html:root {
+  --mud-palette-primary:var(--accent); --mud-palette-primary-rgb:var(--accent-rgb); --mud-palette-primary-text:var(--primary-fg);
+  --mud-palette-primary-darken:var(--accent-darken); --mud-palette-primary-lighten:var(--accent-lighten);
+  --mud-palette-primary-hover:rgba(var(--accent-rgb),.08);
+  --mud-palette-text-primary:var(--fg); --mud-palette-text-secondary:var(--muted);
+  --mud-palette-background:var(--bg); --mud-palette-surface:var(--card);
+  --mud-palette-lines-default:var(--line); --mud-palette-table-lines:var(--line); --mud-palette-divider:var(--line);
+  --mud-palette-action-default:var(--muted);
+  --mud-palette-success:var(--ok-fg); --mud-palette-success-text:var(--bg);
+  --mud-palette-warning:var(--warn-fg); --mud-palette-warning-text:var(--bg);
+  --mud-palette-error:var(--error-text); --mud-palette-error-text:var(--bg);
+  --mud-default-borderradius:var(--radius);
+  --mud-typography-default-family:var(--font-body); --mud-typography-button-family:var(--font-display);
+  --mud-typography-h1-family:var(--font-display); --mud-typography-h2-family:var(--font-display); --mud-typography-h3-family:var(--font-display);
+  --mud-typography-h4-family:var(--font-display); --mud-typography-h5-family:var(--font-display); --mud-typography-h6-family:var(--font-display);
+}

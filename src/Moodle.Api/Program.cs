@@ -1,3 +1,4 @@
+using MudBlazor.Services;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.EntityFrameworkCore;
 using Moodle.Infrastructure.Persistence;
@@ -38,6 +39,7 @@ builder.Services.AddAdvApi();
 builder.Services.AddAdvDecisionApi();
 builder.Services.AddRazorComponents().AddInteractiveServerComponents();
 builder.Services.AddCascadingAuthenticationState();
+builder.Services.AddMudServices();
 builder.Services.AddCrsWeb();
 builder.Services.AddGrdWeb();
 builder.Services.AddAuthWeb();

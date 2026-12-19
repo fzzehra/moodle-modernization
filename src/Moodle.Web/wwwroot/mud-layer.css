@@ -1,0 +1,2 @@
+/* MudBlazor stili alt katmanda yüklenir: uygulamanın katmansız kuralları (odak çerçevesi dahil) her zaman önce gelir. */
+@import url("../MudBlazor/MudBlazor.min.css") layer(mud);

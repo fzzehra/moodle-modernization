@@ -35,7 +35,9 @@
             new MutationObserver(apply).observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-theme', 'aria-label'] });
         })();
     </script>
+    <link rel="stylesheet" href="@Assets["_content/Moodle.Web/mud-layer.css"]" />
     <link rel="stylesheet" href="@Assets["_content/Moodle.Web/app.css"]" />
+    <link rel="stylesheet" href="@Assets["_content/Moodle.Web/theme.css"]" />
     <HeadOutlet />
 </head>
 <body>

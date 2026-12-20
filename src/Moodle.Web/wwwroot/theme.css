@@ -10,7 +10,7 @@
 
 :root {
   color-scheme:light;
-  --bg:#f4f8fb; --fg:#001d39; --heading:#001d39; --muted:#2a5378; --accent:#0a4174; --line:#d5e4f0; --card:#ffffff;
+  --bg:#f4f8fb; --fg:#001d39; --heading:#001d39; --muted:#173f68; --accent:#0a4174; --line:#d5e4f0; --card:#ffffff;
   --page-bg:linear-gradient(#f4f8fb,#f4f8fb);
   --menu-bg:rgba(255,255,255,.94); --menu-shadow:0 1px 3px rgba(0,29,57,.08);
   --brand:#0a4174; --pill-bg:#bdd8e9; --pill-fg:#001d39;
@@ -37,22 +37,22 @@
   --font-mono:"Red Hat Mono",ui-monospace,Consolas,monospace;
   --radius-sm:8px; --radius:12px; --radius-lg:18px; --radius-xl:22px; --radius-pill:999px;
   /* arka plan dalgaları */
-  --wave-1:#BDD8E9; --wave-2:0.38; --wave-3:#6EA2B3; --wave-4:0.30; --wave-5:#49769F; --wave-6:0.44;
-  --wave-7:#E8DFD1; --wave-8:0.54; --wave-9:#BDD8E9; --wave-10:#49769F; --wave-11:0.58; --wave-12:#F0E7D8;
-  --wave-13:0.66; --wave-14:#BDD8E9; --wave-15:0.58; --wave-16:0.54; --wave-17:#49769F; --wave-18:#6EA2B3;
-  --wave-19:#E8DFD1; --wave-20:0.56; --wave-21:0.58; --wave-22:0.46; --wave-23:0.60; --wave-24:#F4F8FB;
-  --wave-25:0.52; --wave-26:0.24; --wave-27:0.62; --wave-28:0.26; --wave-29:#FFFFFF; --wave-30:0.22;
-  --wave-31:#0A4174; --wave-32:0.58; --wave-33:0.34; --wave-34:#0A4174; --wave-35:0.62; --wave-36:0.28;
-  --wave-37:0.58; --wave-38:0.34; --wave-39:0.22; --wave-40:#0A4174; --wave-41:0.38; --wave-42:0.78;
-  --wave-43:#FFFFFF; --wave-44:0.38; --wave-45:0.72; --wave-46:#BDD8E9; --wave-47:0.58; --wave-48:0.68;
-  --wave-49:#0A4174; --wave-50:0.78; --wave-51:#F2E9DC; --wave-52:0.76; --wave-53:0.54; --wave-54:0.38;
-  --wave-55:#0A4174; --wave-56:0.76; --wave-57:#49769F; --wave-58:0.64; --wave-59:0.46; --wave-60:0.46;
-  --wave-61:0.52; --wave-62:#F2E9DC; --wave-63:0.3; --wave-64:0.74; --wave-65:0.38; --wave-66:#0A4174;
-  --wave-67:0.12; --wave-68:0.44; --wave-69:#BDD8E9; --wave-70:0.68; --wave-71:0.28; --wave-72:#F2E9DC;
-  --wave-73:0.38; --wave-74:#0A4174; --wave-75:0.18; --wave-76:#49769F; --wave-77:0.28; --wave-78:0.32;
-  --wave-79:0.55; --wave-80:0.45; --wave-81:0.36; --wave-82:0.72; --wave-83:0.32; --wave-84:0.55;
+  --wave-1:#BDD8E9; --wave-2:0.51; --wave-3:#6EA2B3; --wave-4:0.41; --wave-5:#49769F; --wave-6:0.59;
+  --wave-7:#E8DFD1; --wave-8:0.73; --wave-9:#BDD8E9; --wave-10:#49769F; --wave-11:0.78; --wave-12:#F0E7D8;
+  --wave-13:0.89; --wave-14:#BDD8E9; --wave-15:0.78; --wave-16:0.73; --wave-17:#49769F; --wave-18:#6EA2B3;
+  --wave-19:#E8DFD1; --wave-20:0.76; --wave-21:0.78; --wave-22:0.62; --wave-23:0.81; --wave-24:#F4F8FB;
+  --wave-25:0.70; --wave-26:0.32; --wave-27:0.84; --wave-28:0.35; --wave-29:#FFFFFF; --wave-30:0.30;
+  --wave-31:#0A4174; --wave-32:0.78; --wave-33:0.46; --wave-34:#0A4174; --wave-35:0.84; --wave-36:0.38;
+  --wave-37:0.78; --wave-38:0.46; --wave-39:0.30; --wave-40:#0A4174; --wave-41:0.51; --wave-42:0.95;
+  --wave-43:#FFFFFF; --wave-44:0.51; --wave-45:0.95; --wave-46:#BDD8E9; --wave-47:0.78; --wave-48:0.92;
+  --wave-49:#0A4174; --wave-50:0.95; --wave-51:#F2E9DC; --wave-52:0.95; --wave-53:0.73; --wave-54:0.51;
+  --wave-55:#0A4174; --wave-56:0.95; --wave-57:#49769F; --wave-58:0.86; --wave-59:0.62; --wave-60:0.62;
+  --wave-61:0.70; --wave-62:#F2E9DC; --wave-63:0.41; --wave-64:0.95; --wave-65:0.51; --wave-66:#0A4174;
+  --wave-67:0.16; --wave-68:0.59; --wave-69:#BDD8E9; --wave-70:0.92; --wave-71:0.38; --wave-72:#F2E9DC;
+  --wave-73:0.51; --wave-74:#0A4174; --wave-75:0.24; --wave-76:#49769F; --wave-77:0.38; --wave-78:0.43;
+  --wave-79:0.74; --wave-80:0.61; --wave-81:0.49; --wave-82:0.95; --wave-83:0.43; --wave-84:0.74;
   --wave-85:#6EA2B3;
-  --veil:rgba(244,248,251,.62); --grid-line:rgba(73,118,159,.07); --dot:rgba(10,65,116,.14);
+  --veil:rgba(244,248,251,.42); --grid-line:rgba(73,118,159,.07); --dot:rgba(10,65,116,.14);
   --glow-a:rgba(123,189,232,.20); --glow-b:rgba(189,216,233,.32); --glow-c:rgba(78,142,162,.14);
 }
 [data-theme="dark"] {

@@ -1,0 +1,72 @@
+/* Hareket: arka plan kayması, kartların sırayla belirmesi, hover, not çubuğu dolumu ve sim izi (js/motion.js).
+   "Hareketi azalt" tercihinde hiçbiri çalışmaz. Yalnız transform ve opacity canlandırılır. */
+.app-trail-toggle,.app-trail,.app-bg-orbit { display:none; }
+
+@media (prefers-reduced-motion:no-preference) {
+  /* Işık kutusu negatif inset'li: kayarken kenarı görünmez. */
+  .app-bg > .app-bg-glow { inset:-4rem; width:auto; height:auto; animation:motion-glow 20s ease-in-out infinite alternate; }
+  .app-bg > svg { animation:motion-wave 9s cubic-bezier(.37,0,.63,1) infinite alternate; }
+
+  /* Dönen ışık: dış kutu yatayda, içteki leke dikeyde sinüs gibi salınır; çeyrek periyot fark elips çizer.
+     Büyük leke saat yönünde 18 sn'de, küçüğü ters yönde 16 sn'de tur atar. */
+  .app-bg-orbit { display:block; position:absolute; inset:0; animation:motion-orbit-x 9s cubic-bezier(.37,0,.63,1) infinite alternate; }
+  .app-bg-orbit span { position:absolute; left:50%; top:50%; width:var(--orb-size); height:var(--orb-size); margin:calc(var(--orb-size) / -2) 0 0 calc(var(--orb-size) / -2); border-radius:50%; background:radial-gradient(closest-side,var(--orb),transparent); animation:motion-orbit-y 9s -4.5s cubic-bezier(.37,0,.63,1) infinite alternate; }
+  .app-bg-orbit-a { --orb:var(--orb-a); --orb-size:64vmax; }
+  .app-bg-orbit-b { --orb:var(--orb-b); --orb-size:40vmax; }
+  .app-bg-orbit-b,.app-bg-orbit-b span { animation-duration:8s; }
+  .app-bg-orbit-b span { animation-delay:-4s; animation-direction:alternate-reverse; }
+
+  /* Belirme yalnız statik SSR sayfalarında: etkileşimli sayfalar devre bağlanınca DOM'u yenilediği için iki kez oynar. */
+  .app-dash .app-dash-card,.asg-page .crs-panel,.asg-page .asg-assignment-list li { animation:motion-appear .45s ease-out backwards; }
+  .app-dash-main > :nth-child(2),.asg-page .asg-assignment-list li:nth-child(2) { animation-delay:.14s; }
+  .app-dash-side > :nth-child(1),.asg-page .asg-assignment-list li:nth-child(3) { animation-delay:.07s; }
+  .app-dash-side > :nth-child(2) { animation-delay:.21s; }
+  .app-dash-side > :nth-child(3),.asg-page .asg-assignment-list li:nth-child(4) { animation-delay:.28s; }
+  .app-dash-side > :nth-child(4),.asg-page .asg-assignment-list li:nth-child(n+5) { animation-delay:.35s; }
+  .app-grade-bar span { transform-origin:left; animation:motion-fill .8s .25s ease-out backwards; }
+
+  .app-deadlines li,.asg-assignment-list li { transition:transform .15s,box-shadow .15s; }
+  .app-dash-card { transition:border-color .15s,box-shadow .15s; }
+}
+
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  .app-deadlines li:hover,.asg-assignment-list li:hover { transform:translateY(-2px); }
+  .crs-panel.app-dash-card:hover { border-color:var(--line); box-shadow:var(--glow); }
+}
+
+@media (prefers-reduced-motion:no-preference) and (pointer:fine) {
+  .app-trail { display:block; position:fixed; inset:0; width:100%; height:100%; z-index:30; pointer-events:none; }
+  .app-trail-toggle { display:inline-flex; flex:none; align-items:center; justify-content:center; width:2.1rem; height:2.1rem; padding:0; border-radius:var(--radius-pill); }
+  .app-trail-toggle svg { width:1.15rem; height:1.15rem; }
+  .app-trail-toggle .app-trail-slash { display:none; }
+  .app-trail-toggle[aria-pressed="false"] { color:var(--muted); }
+  .app-trail-toggle[aria-pressed="false"] .app-trail-slash { display:inline; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .app-course-grid li,.app-caret { transition:none; }
+  .app-course-grid li:hover { transform:none; }
+}
+
+@keyframes motion-glow {
+  from { transform:translate3d(0,0,0) scale(1); opacity:.78; }
+  to { transform:translate3d(24px,-18px,0) scale(1.04); opacity:1; }
+}
+@keyframes motion-wave {
+  from { transform:translate3d(1.8%,-1.4%,0) scale(1.06); }
+  to { transform:translate3d(-1.8%,1.4%,0) scale(1.06); }
+}
+@keyframes motion-orbit-x {
+  from { transform:translate3d(-42vw,0,0); }
+  to { transform:translate3d(42vw,0,0); }
+}
+@keyframes motion-orbit-y {
+  from { transform:translate3d(0,-38vh,0); }
+  to { transform:translate3d(0,38vh,0); }
+}
+@keyframes motion-appear {
+  from { opacity:0; transform:translateY(12px); }
+}
+@keyframes motion-fill {
+  from { transform:scaleX(0); }
+}

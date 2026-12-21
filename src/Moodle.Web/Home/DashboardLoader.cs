@@ -7,6 +7,7 @@ public sealed record DashboardDeadline(int AssignmentId, string Title, int Cours
 public sealed record DashboardGrade(int CourseId, string CourseShortName, string Name, decimal Score, decimal MaxScore);
 public sealed record DashboardRequests(int Pending, int Approved, int Rejected);
 public sealed record DashboardSuggestion(int CourseId, string ShortName, string FullName);
+public sealed record DashboardCourseAverage(int CourseId, string ShortName, string FullName, int Percent);
 
 public sealed record DashboardData(
     IReadOnlyList<DashboardCourse> Courses,
@@ -14,7 +15,15 @@ public sealed record DashboardData(
     IReadOnlyList<DashboardGrade> Grades,
     DashboardRequests? Requests,
     IReadOnlyList<DashboardSuggestion> Suggestions,
-    bool CoursesUnavailable);
+    bool CoursesUnavailable)
+{
+    /// <summary>Liste sınırından önceki bütün yaklaşan teslimler.</summary>
+    public int DeadlineCount { get; init; }
+    public int DueThisWeek { get; init; }
+    /// <summary>Notlu kalemlerin ağırlıksız yüzde ortalaması; not yoksa null.</summary>
+    public int? AveragePercent { get; init; }
+    public IReadOnlyList<DashboardCourseAverage> CourseAverages { get; init; } = [];
+}
 
 /// <summary>
 /// YZ destekli (Claude Code): ana sayfa panosu. Yeni API ucu eklemez; mevcut uçları sunucu tarafında, oturum çereziyle
@@ -65,13 +74,28 @@ public sealed class DashboardLoader(AsgClient api, TimeProvider clock)
             return (Deadlines: deadlines.ToList(), Grades: grades.ToList());
         }));
 
+        // Sayılar ve ortalamalar liste sınırlarından önce hesaplanır.
+        var allDeadlines = perCourse.SelectMany(x => x.Deadlines).OrderBy(d => d.DueAt).ToList();
+        var allGrades = perCourse.SelectMany(x => x.Grades).ToList();
+        var averages = courses
+            .Select(c => (Course: c, Percent: DashboardFormat.Average(allGrades.Where(g => g.CourseId == c.Id))))
+            .Where(x => x.Percent is not null)
+            .Select(x => new DashboardCourseAverage(x.Course.Id, x.Course.ShortName, x.Course.FullName, x.Percent!.Value))
+            .ToList();
+
         return new DashboardData(
             courses,
-            perCourse.SelectMany(x => x.Deadlines).OrderBy(d => d.DueAt).Take(MaxDeadlines).ToList(),
-            perCourse.SelectMany(x => x.Grades).Take(MaxGrades).ToList(),
+            allDeadlines.Take(MaxDeadlines).ToList(),
+            allGrades.Take(MaxGrades).ToList(),
             await requests,
             await suggestions ?? [],
-            visible is null);
+            visible is null)
+        {
+            DeadlineCount = allDeadlines.Count,
+            DueThisWeek = allDeadlines.Count(d => d.DueAt - now <= TimeSpan.FromDays(7)),
+            AveragePercent = DashboardFormat.Average(allGrades),
+            CourseAverages = averages,
+        };
     }
 
     private async Task<DashboardRequests> LoadRequestsAsync()

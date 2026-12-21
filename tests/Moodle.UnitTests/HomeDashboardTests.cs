@@ -144,6 +144,93 @@ public sealed class HomeDashboardTests
     public void Course_badge_shows_area_over_code(string shortName, string area, string code) =>
         Assert.Equal((area, code), DashboardFormat.Badge(shortName));
 
+    // Sekiz teslim ve altı notlu kalem: liste sınırları (6 teslim, 5 not) sayıları ve ortalamayı etkilememeli.
+    private static HttpResponseMessage Many(GrdWebRequest r) => r.PathAndQuery switch
+    {
+        "/api/v1/courses/7/assignments" => Json(Enumerable.Range(1, 8).Select(i => Assignment(i, 7, "Task " + i, Now.AddDays(i <= 7 ? 1 : 30))).ToArray()),
+        "/api/v1/courses/8/assignments" => Json(Array.Empty<object>()),
+        "/api/v1/courses/7/my-grades" => Json(new
+        {
+            courseId = 7,
+            items = new[] { (80m, 100m), (80m, 100m), (80m, 100m), (80m, 100m), (80m, 100m), (19m, 20m), (5m, 0m) }
+                .Select((g, i) => new { itemId = i, name = "Item " + i, minScore = 0m, maxScore = g.Item2, score = (decimal?)g.Item1 }),
+        }),
+        _ => Respond(r),
+    };
+
+    [Fact]
+    public async Task Loader_counts_and_averages_before_the_list_limits()
+    {
+        using var handler = Handler(Many);
+        var data = await new DashboardLoader(Client(handler), new FixedClock(Now)).LoadAsync();
+
+        Assert.Equal(6, data.Deadlines.Count);
+        Assert.Equal(8, data.DeadlineCount);
+        Assert.Equal(7, data.DueThisWeek);
+        Assert.Equal(5, data.Grades.Count);
+        Assert.Equal(83, data.AveragePercent); // (5×80 + 95) / 6 = 82,5; azami puanı 0 olan kalem sayılmaz
+        Assert.Equal(new DashboardCourseAverage(7, "SE101", "Software Engineering", 83), Assert.Single(data.CourseAverages));
+        Assert.EndsWith("7 deadlines this week.", new DashboardFormat(Now).Summary(data));
+    }
+
+    private static BunitContext SignedIn(GrdWebHandler handler)
+    {
+        var context = new BunitContext();
+        context.AddAuthorization().SetAuthorized("ogrenci1");
+        context.Services.AddSingleton(Client(handler));
+        context.Services.AddSingleton<TimeProvider>(new FixedClock(Now));
+        return context;
+    }
+
+    [Fact]
+    public void Home_shows_stat_cards_and_course_average_chart()
+    {
+        using var handler = Handler(Respond);
+        using var context = SignedIn(handler);
+        var home = context.Render<Home>();
+
+        home.WaitForAssertion(() => Assert.NotEmpty(home.FindAll("[data-testid=stats] li")));
+        Assert.Equal(["2", "2", "82"], home.FindAll("[data-testid=stats] [data-countup]").Select(e => e.TextContent));
+        Assert.Contains("SE101", home.Find("[data-testid=course-averages]").TextContent);
+        Assert.Contains("82%", home.Find("[data-testid=course-averages]").TextContent);
+    }
+
+    [Fact]
+    public void Home_without_grades_has_no_average_card_and_an_empty_chart()
+    {
+        using var handler = Handler(r => r.PathAndQuery == "/api/v1/courses/7/my-grades"
+            ? Json(new { courseId = 7, items = Array.Empty<object>() }) : Respond(r));
+        using var context = SignedIn(handler);
+        var home = context.Render<Home>();
+
+        home.WaitForAssertion(() => Assert.NotEmpty(home.FindAll("[data-testid=no-averages]")));
+        Assert.Empty(home.FindAll("[data-testid=average]"));
+    }
+
+    [Fact]
+    public void Home_of_a_teacher_has_no_chart()
+    {
+        using var handler = Handler(r => r.PathAndQuery == "/api/v1/auth/permissions?courseId=7&" + Perms
+            ? Json(new { courseId = 7, permissions = new[] { "mod/assign:grade" } }) : Respond(r));
+        using var context = SignedIn(handler);
+        var home = context.Render<Home>();
+
+        home.WaitForAssertion(() => Assert.NotEmpty(home.FindAll("[data-testid=stats]")));
+        Assert.Empty(home.FindAll(".app-chart"));
+        Assert.Empty(home.FindAll("[data-testid=average]"));
+    }
+
+    [Fact]
+    public void Home_shows_no_counters_when_courses_cannot_be_listed()
+    {
+        using var handler = Handler(_ => Error(HttpStatusCode.ServiceUnavailable, "auth_not_ready"));
+        using var context = SignedIn(handler);
+        var home = context.Render<Home>();
+
+        home.WaitForAssertion(() => Assert.Contains("could not be loaded", home.Markup));
+        Assert.Empty(home.FindAll("[data-testid=stats]"));
+    }
+
     private sealed class FixedClock(DateTimeOffset now) : TimeProvider
     {
         public override DateTimeOffset GetUtcNow() => now;

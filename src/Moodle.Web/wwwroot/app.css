@@ -65,7 +65,7 @@ a.app-login:hover { text-decoration:underline; }
 .app-home-hero .app-home-date { margin:0 0 .2rem; color:var(--accent); font-size:.85rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; }
 .app-home-secondary { padding:.35rem .9rem; border:1px solid var(--line); border-radius:.5rem; background:var(--btn-bg); color:var(--fg); text-decoration:none; }
 /* Ana sayfa panosu: solda teslimler ve dersler, sağda notlar, talepler, öneriler ve kısayollar. */
-.app-dash { display:grid; grid-template-columns:minmax(0,2fr) minmax(16rem,1fr); gap:1.25rem; align-items:start; }
+.app-dash { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(16rem,1fr); gap:1.25rem; align-items:start; }
 .app-dash-main,.app-dash-side { display:grid; gap:1.25rem; min-width:0; }
 .crs-panel.app-dash-card { margin:0; padding:1.1rem 1.25rem; }
 .app-dash-head { display:flex; align-items:baseline; justify-content:space-between; gap:.75rem; margin-bottom:.75rem; }
@@ -109,6 +109,25 @@ a.app-login:hover { text-decoration:underline; }
 .app-suggestions li { display:flex; flex-direction:column; }
 .app-suggestions small { color:var(--muted); font-size:.8rem; }
 @media (max-width:860px) { .app-dash { grid-template-columns:1fr; } }
+/* Üstteki bento satırı: sayaç kartları ve ders ortalaması grafiği; grafik yoksa sayaçlar satırı doldurur. */
+.app-bento { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,28rem),1fr)); gap:1.25rem; margin-bottom:1.25rem; }
+.app-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(11rem,1fr)); gap:1.25rem; margin:0; padding:0; list-style:none; }
+.crs-panel.app-stat { display:flex; flex-direction:column; justify-content:space-between; gap:.5rem; margin:0; padding:1.1rem 1.25rem; }
+.app-stat p { margin:0; }
+.app-stat-label { font-weight:600; }
+.app-stat-value { color:var(--heading); font-family:var(--font-display); font-size:2.25rem; font-weight:800; line-height:1.1; }
+.app-stat-note { color:var(--muted); font-size:.85rem; }
+.crs-panel.app-stat-primary { background:var(--primary-bg); border-color:var(--primary-bg); color:var(--primary-fg); }
+.app-stat-primary .app-stat-value,.app-stat-primary .app-stat-note { color:var(--primary-fg); }
+.crs-panel.app-chart { display:flex; flex-direction:column; }
+.app-bars { display:flex; flex:1; flex-wrap:wrap; align-items:stretch; justify-content:space-around; gap:1rem; min-height:11rem; margin:0; padding:0; list-style:none; }
+.app-bars li { display:flex; flex:1; flex-direction:column; align-items:center; gap:.35rem; min-width:4rem; max-width:7rem; }
+.app-bar-value { font-weight:700; }
+.app-bar-track { display:flex; flex:1; align-items:flex-end; width:2.75rem; min-height:7rem; border-radius:var(--radius); background:var(--chip-bg); overflow:hidden; }
+.app-bar-track span { display:block; width:100%; border-radius:var(--radius); background:var(--primary-bg); }
+.app-bar-label { color:var(--muted); font-size:.8rem; }
+/* FocusOnNavigate odağı başlığa taşır; çerçeve yalnız klavyeyle gezinirken görünür (js/focus.js). */
+html:not([data-input=keyboard]) h1[tabindex="-1"]:focus { outline:none; }
 .app-login-page { display:flex; justify-content:center; padding-block:2rem; }
 .crs-panel.app-login-card { width:100%; max-width:23rem; padding:1.5rem; box-shadow:var(--glow); }
 .app-login-card h1 { margin-top:0; font-size:1.6rem; }

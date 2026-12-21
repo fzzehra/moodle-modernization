@@ -24,6 +24,10 @@
   .app-dash-side > :nth-child(3),.asg-page .asg-assignment-list li:nth-child(4) { animation-delay:.28s; }
   .app-dash-side > :nth-child(4),.asg-page .asg-assignment-list li:nth-child(n+5) { animation-delay:.35s; }
   .app-grade-bar span { transform-origin:left; animation:motion-fill .8s .25s ease-out backwards; }
+  .app-stats > li,.app-bento > .app-chart { animation:motion-appear .45s ease-out backwards; }
+  .app-stats > li:nth-child(2) { animation-delay:.07s; }
+  .app-stats > li:nth-child(3),.app-bento > .app-chart { animation-delay:.14s; }
+  .app-bar-track span { transform-origin:bottom; animation:motion-rise .8s .3s ease-out backwards; }
 
   .app-deadlines li,.asg-assignment-list li { transition:transform .15s,box-shadow .15s; }
   .app-dash-card { transition:border-color .15s,box-shadow .15s; }
@@ -66,6 +70,9 @@
 }
 @keyframes motion-appear {
   from { opacity:0; transform:translateY(12px); }
+}
+@keyframes motion-rise {
+  from { transform:scaleY(0); }
 }
 @keyframes motion-fill {
   from { transform:scaleX(0); }

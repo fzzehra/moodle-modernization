@@ -1,6 +1,7 @@
 @page "/courses/{CourseId:int}/assignments"
 @using Moodle.Web.Assignments
 @inject AsgClient Api
+<HeadContent><link rel="stylesheet" href="_content/Moodle.Web/asg.css" /></HeadContent>
 <section class="asg-page" aria-labelledby="asg-page-title">
 <h1 id="asg-page-title">Course assignments</h1>
 <nav class="crs-breadcrumb" aria-label="Assignment navigation"><a href="@($"/courses/{CourseId}")">Back to course</a> · <a href="@($"/courses/{CourseId}/assignments/new")">Create assignment</a></nav>

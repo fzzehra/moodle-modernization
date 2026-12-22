@@ -3,6 +3,7 @@
 @using Moodle.Web.Assignments
 @using Microsoft.AspNetCore.Components.Forms
 @inject AsgClient Api
+<HeadContent><link rel="stylesheet" href="_content/Moodle.Web/asg.css" /></HeadContent>
 <section class="asg-page" aria-labelledby="asg-page-title">
 <h1 id="asg-page-title">Create assignment</h1>
 <p class="crs-muted" id="asg-create-help">Course: @CourseId. Enter dates in UTC. Text and file submissions are supported.</p>
@@ -16,8 +17,8 @@
     <p><label>Allow submissions from (UTC)<InputDate Type="InputDateType.DateTimeLocal" @bind-Value="Form!.OpensAt" /></label></p>
     <p><label>Due date (UTC)<InputDate Type="InputDateType.DateTimeLocal" @bind-Value="Form!.DueAt" /></label></p>
     <p><label>Cut-off date (UTC)<InputDate Type="InputDateType.DateTimeLocal" @bind-Value="Form!.CutoffAt" /></label></p>
-    <p><label><InputCheckbox @bind-Value="Form!.RequiresConfirmation" /> Require submit confirmation</label></p>
-    <p><label><InputCheckbox @bind-Value="Form!.TextEnabled" /> Text submission</label>
+    <p class="asg-options"><label><InputCheckbox @bind-Value="Form!.RequiresConfirmation" /> Require submit confirmation</label></p>
+    <p class="asg-options"><label><InputCheckbox @bind-Value="Form!.TextEnabled" /> Text submission</label>
     <label><InputCheckbox @bind-Value="Form!.FileEnabled" /> File submission</label></p>
     <button class="crs-primary" type="submit">Create</button>
 </EditForm>

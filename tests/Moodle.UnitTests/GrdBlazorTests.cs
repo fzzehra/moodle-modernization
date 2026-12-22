@@ -322,6 +322,22 @@ public sealed class GrdBlazorTests
     // ---- Gradebook (GRD-FR-03, GRD-FR-04) ----
 
     [Fact]
+    public async Task GRD_FR_03_gradebook_keeps_caption_legend_and_header_markup()
+    {
+        using var handler = Handler(request =>
+            request.PathAndQuery == GradebookPath ? Json(FirstPage) : Default(request));
+        await using var context = Context(handler);
+        var page = RenderPage(context, typeof(Gradebook));
+
+        page.WaitForAssertion(() => Assert.NotEmpty(page.FindAll("tbody tr")));
+        Assert.StartsWith("Students on this page: ", page.Find(".crs-table-wrap > table.grd-table > caption").TextContent);
+        Assert.Equal(["Locked", "Overridden", "Hidden from student"],
+            page.FindAll(".grd-legend > span").Select(x => x.TextContent.Trim().Split(' ', 2)[^1].Trim()));
+        Assert.Equal("col", page.Find("thead th:first-child").GetAttribute("scope"));
+        Assert.All(page.FindAll("tbody tr"), row => Assert.Equal("row", row.QuerySelector("th")!.GetAttribute("scope")));
+    }
+
+    [Fact]
     public async Task GRD_FR_03_gradebook_shows_learners_items_flags_and_editor_links()
     {
         var gradebook = FirstPage with

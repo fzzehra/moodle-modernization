@@ -47,7 +47,7 @@ else if (_requests is not null)
                 <tr @key="request.Id" data-request-id="@request.Id">
                     <th scope="row">@(request.CourseName ?? $"Course #{request.CourseId}")<span class="crs-secondary">Course #@request.CourseId</span></th>
                     <td>@(request.StudentName ?? $"Student #{request.StudentUserId}")</td>
-                    <td>Waiting for approval</td>
+                    <td><span class="adv-status">Waiting for approval</span></td>
                     <td>@request.CreatedAt.ToLocalTime().ToString("M/d/yyyy h:mm tt", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</td>
                     <td class="adv-decision">
                         <label for="@reasonId">Reason (required to reject)</label>

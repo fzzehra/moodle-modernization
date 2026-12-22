@@ -330,6 +330,18 @@ public sealed class FileBlazorTests
     // ---------- AdminFileSettings sayfası ----------
 
     [Fact]
+    public async Task FILE_FR_12_settings_form_keeps_its_classes_and_the_cleanup_button()
+    {
+        using var handler = Handler(Default);
+        await using var context = Context(handler);
+        var page = context.Render<AdminFileSettings>();
+
+        page.WaitForAssertion(() => page.Find("form.crs-panel.crs-form-grid.file-settings"));
+        Assert.NotNull(page.Find("[data-testid=save-settings]"));
+        Assert.Equal("Run cleanup now", page.Find("[data-testid=run-maintenance]").TextContent);
+    }
+
+    [Fact]
     public async Task FILE_yonetici_ayarlari_yuklenir_ve_kaydedilir()
     {
         using var handler = Handler(request => request.Method == "PUT"

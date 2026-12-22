@@ -9,6 +9,7 @@
    (AUTH GET /auth/permissions; CourseFilePolicy ile aynı yetenek). Yine de kaydetme veya silme 403/404 ile reddedilirse
    denetimler gizlenir. Okuma ve yazma yetkisi her durumda sunucuda denetlenir. *@
 <PageTitle>Course files · Moodle</PageTitle>
+<HeadContent><link rel="stylesheet" href="_content/Moodle.Web/files.css" /></HeadContent>
 <nav class="crs-breadcrumb" aria-label="Course navigation"><a href="courses">Courses</a><a href="@($"courses/{CourseId}")">Course #@CourseId</a><span>/ Files</span></nav>
 <div class="crs-heading"><div><h1>Course files</h1><p>Course #@CourseId</p></div>@if (_canWrite) {<a href="@($"courses/{CourseId}/files/trash")" data-testid="trash-link">Trash</a>}</div>
 <noscript><p>Enable JavaScript to view course files.</p></noscript>

@@ -10,6 +10,7 @@
    Sunucu talebi yalnızca sahibine, öğrencinin etkin danışmanına ve site yöneticisine gösterir; diğerleri 404 alır.
    "reason" ret gerekçesi, onay notu ya da yarım kalan talebin kurtarma notu olabilir; olduğu gibi gösterilir. *@
 <PageTitle>Enrolment request · Moodle</PageTitle>
+<HeadContent><link rel="stylesheet" href="_content/Moodle.Web/crs.css" /></HeadContent>
 <nav class="crs-breadcrumb" aria-label="Request navigation"><a href="my-enrollment-requests">My enrolment requests</a><span>/ Request #@RequestId</span></nav>
 <div class="crs-heading"><div><h1>Enrolment request</h1><p data-testid="course-label">@(_request is null ? $"Request #{RequestId}" : CourseLabel(_request.CourseId))</p></div></div>
 <noscript><p>Enable JavaScript to view enrolment requests.</p></noscript>
@@ -31,9 +32,9 @@
 {
     <section class="crs-panel" aria-label="Request information">
         <h2>Request #@r.Id</h2>
-        <dl class="crs-details">
+        <dl class="crs-details crs-rows">
             <dt>Course</dt><dd><a href="@($"courses/{r.CourseId}/enrollment")">@CourseLabel(r.CourseId)</a></dd>
-            <dt>Status</dt><dd data-testid="status">@AdvRequestStatus.Label(r)</dd>
+            <dt>Status</dt><dd data-testid="status"><span class="crs-status" data-tone="@MyEnrollmentRequests.Tone(r.Status)">@AdvRequestStatus.Label(r)</span></dd>
             <dt>Advisor approval</dt><dd>@(r.RequiresAdvisorApproval ? "Required" : "Not required")</dd>
             <dt>Requested</dt><dd>@MyEnrollmentRequests.Time(r.CreatedAt)</dd>
             <dt>Decided</dt><dd>@(r.DecidedAt is { } decided ? MyEnrollmentRequests.Time(decided) : "No decision yet")</dd>

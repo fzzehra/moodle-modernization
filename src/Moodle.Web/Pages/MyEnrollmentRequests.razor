@@ -6,6 +6,7 @@
 @* YZ destekli (Claude Code). ADV 1 (Sinem): oturum sahibinin kendi kayıt talepleri (GET enrollment-requests/mine).
    Öğrenci kimliği gönderilmez; liste sunucuda oturumdan süzülür. En yeni talep üstte gösterilir. *@
 <PageTitle>My enrolment requests · Moodle</PageTitle>
+<HeadContent><link rel="stylesheet" href="_content/Moodle.Web/crs.css" /></HeadContent>
 <div class="crs-heading"><div><h1>My enrolment requests</h1><p>Your course enrolment requests and their status. For a new request, use the "Enrolment eligibility and request" link on the course page.</p></div>
     <button type="button" disabled="@Busy" @onclick="RefreshAsync">Refresh list</button>
 </div>
@@ -30,7 +31,7 @@
 }
 else if (HasData && _requests is not null)
 {
-    <div class="crs-table-wrap"><table>
+    <div class="crs-table-wrap"><table class="crs-table">
         <caption>Enrolment requests: @_requests.Count</caption>
         <thead><tr><th scope="col">Course</th><th scope="col">Status</th><th scope="col">Requested</th><th scope="col">Decided</th><th scope="col">Details</th></tr></thead>
         <tbody>
@@ -38,7 +39,7 @@ else if (HasData && _requests is not null)
             {
                 <tr @key="request.Id" data-request-id="@request.Id">
                     <th scope="row">@CourseLabel(request.CourseId)</th>
-                    <td data-testid="status">@AdvRequestStatus.Label(request)</td>
+                    <td data-testid="status"><span class="crs-status" data-tone="@Tone(request.Status)">@AdvRequestStatus.Label(request)</span></td>
                     <td>@Time(request.CreatedAt)</td>
                     <td>@(request.DecidedAt is { } decided ? Time(decided) : "—")</td>
                     <td><a href="@($"my-enrollment-requests/{request.Id}")">Details of request #@request.Id</a></td>
@@ -56,5 +57,11 @@ else if (HasData && _requests is not null)
 
     protected override IEnumerable<int> CourseIds() => _requests?.Select(r => r.CourseId) ?? [];
 
+    internal static string Tone(int status) => status switch
+    {
+        AdvRequestStatus.Approved or AdvRequestStatus.AutoApproved => "ok",
+        AdvRequestStatus.Rejected or AdvRequestStatus.CourseDeleted => "bad",
+        _ => "neutral",
+    };
     internal static string Time(DateTimeOffset value) => value.ToLocalTime().ToString("M/d/yyyy h:mm tt", System.Globalization.CultureInfo.GetCultureInfo("en-US"));
 }

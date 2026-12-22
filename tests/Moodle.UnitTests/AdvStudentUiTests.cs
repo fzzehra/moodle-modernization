@@ -193,6 +193,17 @@ public sealed class AdvStudentUiTests
     // ------------------------------------------------------------- uygunluk ve talep sayfası
 
     [Fact]
+    public async Task ADV_FR_01_eligibility_details_are_separated_rows()
+    {
+        using var handler = Handler(_ => Json(Eligibility()));
+        await using var context = Context(handler);
+        var page = context.Render<EnrollmentEligibility>(p => p.Add(x => x.CourseId, 7));
+
+        page.WaitForAssertion(() => Assert.Contains("Met", page.Find("[data-testid='hard-prerequisites']").TextContent));
+        Assert.NotNull(page.Find("dl.crs-details.crs-rows"));
+    }
+
+    [Fact]
     public async Task ADV_FR_02_eligible_student_submits_and_sees_the_auto_approval()
     {
         var submitted = false;
@@ -579,6 +590,38 @@ public sealed class AdvStudentUiTests
             page.WaitForAssertion(() => Assert.Contains("need to log in", page.Find("[role='alert']").TextContent));
             Assert.Empty(page.FindAll("table"));
         }
+    }
+
+    [Fact]
+    public async Task ADV_FR_05_my_requests_status_is_a_badge_with_a_tone_and_the_same_text()
+    {
+        using var crsCalls = Handler(CrsNames);
+        using var handler = Handler(_ => Json(new[]
+        {
+            Request(id: 11, status: AdvRequestStatus.Rejected, reason: "Ön şart"),
+            Request(id: 12, status: AdvRequestStatus.Pending, courseId: 3),
+            Request(id: 13, status: AdvRequestStatus.AutoApproved, advisor: false),
+        }));
+        await using var context = Context(handler, crsCalls);
+        var page = context.Render<MyEnrollmentRequests>();
+
+        page.WaitForAssertion(() => Assert.Contains("Programlamaya Giriş", page.Markup));
+        var badges = page.FindAll("tbody tr").Select(r => r.QuerySelector("[data-testid='status'] > span.crs-status")!).ToList();
+        Assert.Equal(["ok", "neutral", "bad"], badges.Select(b => b.GetAttribute("data-tone")));
+        Assert.Equal(["Approved automatically", "Waiting for advisor approval", "Rejected"], badges.Select(b => b.TextContent));
+        Assert.All(page.FindAll("table"), t => Assert.Contains("crs-table", t.ClassList));
+    }
+
+    [Fact]
+    public async Task ADV_FR_05_detail_status_is_a_badge_and_the_details_are_separated_rows()
+    {
+        using var handler = Handler(_ => Json(Request(status: AdvRequestStatus.Approved, decidedBy: 5)));
+        await using var context = Context(handler);
+        var page = context.Render<EnrollmentRequestDetail>(p => p.Add(x => x.RequestId, 11));
+
+        page.WaitForAssertion(() => Assert.Equal("Approved", page.Find("[data-testid='status']").TextContent));
+        Assert.Equal("ok", page.Find("[data-testid='status'] > span.crs-status").GetAttribute("data-tone"));
+        Assert.NotNull(page.Find("dl.crs-details.crs-rows"));
     }
 
     [Fact]

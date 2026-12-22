@@ -5,6 +5,7 @@
 @inject AuthApiClient Auth
 
 <PageTitle>Courses · Moodle</PageTitle>
+<HeadContent><link rel="stylesheet" href="_content/Moodle.Web/crs.css" /></HeadContent>
 <div class="crs-heading"><div><h1>Courses</h1><p>@(_siteCaps.Contains(CoursePermissions.CourseCreate) ? "View and manage courses." : "Browse the courses you can view.")</p></div>
     @if (_siteCaps.Contains(CoursePermissions.CourseCreate))
     {
@@ -39,7 +40,7 @@
     }
     else
     {
-        <div class="crs-table-wrap"><table>
+        <div class="crs-table-wrap"><table class="crs-table">
             <caption class="crs-icon-list">Course list</caption>
             <thead><tr><th scope="col">Course</th><th scope="col">Category</th><th scope="col">Visibility</th>@if (AnyActions) {<th scope="col">Actions</th>}</tr></thead>
             <tbody>

@@ -102,6 +102,20 @@ public sealed class CrsBlazorTests
     }
 
     [Fact]
+    public async Task CRS_FR_01_details_are_six_tiles_with_the_same_labels()
+    {
+        using var handler = Handler(Default);
+        await using var context = Context(handler);
+        var page = context.Render<CourseDetails>(p => p.Add(x => x.CourseId, 1));
+        page.WaitForAssertion(() => Assert.Contains("Cebir", page.Markup));
+
+        var tiles = page.FindAll("dl.crs-details.crs-tiles > div");
+        Assert.Equal(["Short name", "Category", "ID number", "Visibility", "Start date", "End date"],
+            tiles.Select(t => t.QuerySelector("dt")!.TextContent));
+        Assert.All(tiles, t => Assert.Single(t.QuerySelectorAll("dd")));
+    }
+
+    [Fact]
     public async Task Details_show_category_visibility_dates_and_editable_information()
     {
         using var handler = Handler(request => request.Method == "PATCH" ? Json(First with { FullName = "Güncel" }) : Default(request));

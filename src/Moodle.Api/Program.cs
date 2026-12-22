@@ -53,6 +53,11 @@ var app = builder.Build();
 var useDevelopmentFakes = DevelopmentConfiguration.Validate(app.Environment, app.Configuration);
 
 app.UseMiddleware<ApiErrorMiddleware>();
+// Bilinmeyen SAYFA adresleri (GET/HEAD, HTML bekleyen, API/statik/Blazor altyapısı dışı) Routes'taki 404 kartına yönlenir;
+// durum kodu 404 kalır. API'nin JSON hataları, FILE'ın varlığı gizleyen 404'ü ve dosya 404'leri değişmez.
+app.UseWhen(IsPageRequest, pages => pages.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true));
+// Yeniden yürütmenin /not-found uç noktasını yeniden seçebilmesi için yönlendirme, durum kodu sayfalarından SONRA açıkça eklenir.
+app.UseRouting();
 app.UseStaticFiles();
 // AUTH: HttpContext.User, çerezden burada doldurulur; uçlar kendi 401/403'ünü yukarıdaki ApiErrorMiddleware
 // ile döndüğünden çerez tabanlı 302 yönlendirmesi AddCookie olay işleyicilerinde devre dışı bırakılmıştır.
@@ -106,6 +111,16 @@ if (builder.Configuration.GetValue<bool>("SEED_SAMPLE_DATA"))
 }
 
 app.Run();
+
+static bool IsPageRequest(HttpContext context)
+{
+    var request = context.Request;
+    if (!HttpMethods.IsGet(request.Method) && !HttpMethods.IsHead(request.Method)) return false;
+    foreach (var prefix in new[] { "/api", "/_content", "/_framework", "/_blazor" })
+        if (request.Path.StartsWithSegments(prefix, StringComparison.OrdinalIgnoreCase)) return false;
+    if (Path.HasExtension(request.Path.Value)) return false;
+    return request.GetTypedHeaders().Accept.Any(a => a.MediaType.Equals("text/html", StringComparison.OrdinalIgnoreCase));
+}
 
 /// <summary>Entegrasyon testlerinin <c>WebApplicationFactory</c> ile erişmesi için.</summary>
 public partial class Program;

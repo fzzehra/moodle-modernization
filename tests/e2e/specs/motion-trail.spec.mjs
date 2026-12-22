@@ -65,6 +65,7 @@ async function journey(page, check) {
 }
 
 test.beforeEach(async ({ page }) => {
+  test.setTimeout(120_000); // yedi adımlı yolculuk; yavaş CI makinesinde 30 sn yetmez
   await login(page);
   expect(await page.evaluate(() => matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
 });

@@ -128,13 +128,33 @@ a.app-login:hover { text-decoration:underline; }
 .app-bar-label { color:var(--muted); font-size:.8rem; }
 /* FocusOnNavigate odağı başlığa taşır; çerçeve yalnız klavyeyle gezinirken görünür (js/focus.js). */
 html:not([data-input=keyboard]) h1[tabindex="-1"]:focus { outline:none; }
-.app-login-page { display:flex; justify-content:center; padding-block:2rem; }
-.crs-panel.app-login-card { width:100%; max-width:23rem; padding:1.5rem; box-shadow:var(--glow); }
-.app-login-card h1 { margin-top:0; font-size:1.6rem; }
+.app-login-page { display:flex; flex-direction:column; align-items:center; gap:1.5rem; padding-block:1rem 2rem; }
+.app-login-hero { display:flex; flex-direction:column; align-items:center; gap:.75rem; max-width:40rem; text-align:center; }
+.app-login-badge { display:inline-flex; align-items:center; gap:.4rem; margin:0; padding:.3rem .85rem; border:1px solid var(--line); border-radius:var(--radius-pill); background:var(--card); color:var(--fg); font-size:.8rem; font-weight:600; }
+.app-login-badge svg { width:1rem; height:1rem; }
+.app-login-headline { margin:0; color:var(--heading); font-family:var(--font-display); font-size:clamp(1.9rem,4vw,2.9rem); font-weight:800; line-height:1.1; letter-spacing:-.02em; }
+.app-login-lead { width:fit-content; max-width:100%; margin:0; padding:.35rem .9rem; border-radius:var(--radius); background:var(--card); color:var(--fg); }
+.crs-panel.app-login-card { width:100%; max-width:26rem; margin:0; padding:1.75rem; box-shadow:var(--glow); }
+.app-login-mark { display:inline-grid; place-items:center; width:2.6rem; height:2.6rem; margin-bottom:.75rem; border-radius:var(--radius); background:var(--primary-bg); color:var(--primary-fg); }
+.app-login-mark svg { width:1.4rem; height:1.4rem; }
+.app-login-card h1 { margin:0 0 .25rem; font-size:1.7rem; }
+.app-login-sub { margin:0 0 1rem; color:var(--muted); }
+.app-login-note { padding:.6rem .8rem; border-radius:var(--radius); background:var(--chip-bg); color:var(--chip-fg); }
 .app-login-card label { font-weight:550; }
 .app-login-card input { width:100%; margin-top:.35rem; }
 .app-login-card [role=alert] { color:var(--error-text); }
+.app-field { position:relative; display:block; }
+.app-field svg { position:absolute; inset-inline-start:.8rem; top:calc(50% + .175rem); width:1.1rem; height:1.1rem; transform:translateY(-50%); color:var(--muted); pointer-events:none; }
+.crs-panel button[type=submit] svg { width:1.1rem; height:1.1rem; vertical-align:-.2em; margin-inline-start:.35rem; }
 .crs-panel.app-login-card button[type=submit] { width:100%; padding-block:.65rem; background:var(--login-bg); border-color:var(--login-bg); color:var(--login-fg); font-weight:600; }
+.app-login-features { display:grid; grid-template-columns:repeat(auto-fit,minmax(11rem,1fr)); gap:.75rem; width:100%; max-width:56rem; margin:0; padding:0; list-style:none; }
+.app-login-features li { display:flex; flex-direction:column; gap:.2rem; padding:.9rem 1rem; border:1px solid var(--card-line); border-radius:var(--radius-lg); background:var(--card); }
+.app-login-features svg { width:2rem; height:2rem; padding:.4rem; margin-bottom:.35rem; border-radius:var(--radius-pill); background:var(--chip-bg); color:var(--chip-fg); }
+.app-login-features b { color:var(--heading); font-family:var(--font-display); }
+.app-login-features span { color:var(--muted); font-size:.85rem; }
+.app-login-features li.app-login-feature-accent { background:var(--pill-bg); border-color:var(--pill-bg); }
+.app-login-features li.app-login-feature-accent b,.app-login-features li.app-login-feature-accent span { color:var(--pill-fg); }
+.app-login-features li.app-login-feature-accent svg { background:var(--card); color:var(--accent); }
 
 /* CRS pages share the existing shell, colors, and navigation. */
 .crs-heading { display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; margin-bottom:1rem; }
@@ -160,6 +180,7 @@ html:not([data-input=keyboard]) h1[tabindex="-1"]:focus { outline:none; }
 .crs-check { display:flex; gap:.5rem; align-items:center; margin:1rem 0; }
 .crs-panel input:where(:not([class*="mud-"])),.crs-panel select:where(:not([class*="mud-"])),.crs-toolbar select:where(:not([class*="mud-"])) { padding:.6rem .75rem; border:1px solid var(--input-line); border-radius:var(--radius); background:var(--input-bg); color:var(--fg); font:inherit; }
 .crs-heading button:where(:not(.mud-button-root)),.crs-panel button:where(:not(.mud-button-root)),.crs-notice button:where(:not(.mud-button-root)),.crs-table-wrap button:where(:not(.mud-button-root)) { padding:.5rem .95rem; border:1px solid var(--line); border-radius:var(--radius-pill); font:inherit; background:var(--btn-bg); color:var(--fg); cursor:pointer; }
+.crs-panel .app-field input:where(:not([class*="mud-"])) { padding-inline-start:2.5rem; }
 .crs-error button { background:var(--retry-bg); border-color:var(--retry-bg); color:var(--retry-fg); }
 button.crs-primary { color:var(--primary-fg); background:var(--primary-bg); border-color:var(--primary-bg); }
 button.crs-accent { color:var(--rose-fg); background:var(--rose-bg); border-color:var(--rose-bg); }

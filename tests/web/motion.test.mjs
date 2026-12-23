@@ -139,3 +139,14 @@ test('every animation is inside a no-preference media query', () => {
   }
   assert.doesNotMatch(rest, /animation(-[a-z]+)?\s*:/);
 });
+
+test('light theme enlarges the purple orb (about 1.9x); the dark theme keeps the original size', () => {
+  const base = /\.app-bg-orbit-b\s*\{[^}]*--orb-size:\s*(\d+)vmax/.exec(css);
+  const light = /:root:not\(\[data-theme="dark"\]\)\s+\.app-bg-orbit-b\s*\{[^}]*--orb-size:\s*(\d+)vmax/.exec(css);
+  assert.ok(base && light, 'both rules exist');
+  assert.equal(Number(base[1]), 40);
+  assert.ok(Number(light[1]) / Number(base[1]) >= 1.5 && Number(light[1]) / Number(base[1]) <= 2, 'between 1.5x and 2x');
+  assert.doesNotMatch(css, /\[data-theme="dark"\]\s+\.app-bg-orbit-b/);
+  // Büyütme hareketi azalt tercihinde de çalışan blok içindedir: orb'lar orada zaten gizlidir.
+  assert.ok(css.indexOf(light[0]) > css.indexOf('@media (prefers-reduced-motion:no-preference)'));
+});

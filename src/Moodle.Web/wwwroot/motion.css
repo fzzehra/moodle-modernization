@@ -13,6 +13,8 @@
   .app-bg-orbit span { position:absolute; left:50%; top:50%; width:var(--orb-size); height:var(--orb-size); margin:calc(var(--orb-size) / -2) 0 0 calc(var(--orb-size) / -2); border-radius:50%; background:radial-gradient(closest-side,var(--orb),transparent); animation:motion-orbit-y 9s -4.5s cubic-bezier(.37,0,.63,1) infinite alternate; }
   .app-bg-orbit-a { --orb:var(--orb-a); --orb-size:64vmax; }
   .app-bg-orbit-b { --orb:var(--orb-b); --orb-size:40vmax; }
+  /* Açık temada mor/lavanta leke belirgin biçimde daha büyük ve geniş alana yayılır (≈1,9×); koyu tema aynı kalır. */
+  :root:not([data-theme="dark"]) .app-bg-orbit-b { --orb-size:76vmax; }
   .app-bg-orbit-b,.app-bg-orbit-b span { animation-duration:8s; }
   .app-bg-orbit-b span { animation-delay:-4s; animation-direction:alternate-reverse; }
 

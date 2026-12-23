@@ -54,7 +54,8 @@ a.app-login:hover { text-decoration:underline; }
 .app-bg-dots-top { top:4.5rem; right:2rem; }
 .app-bg-dots-bottom { bottom:2.5rem; left:2rem; }
 .app-main { flex:1; width:100%; max-width:80rem; margin:0 auto; padding:1.5rem 1.25rem; }
-.app-footer { padding:.75rem 1.25rem; color:var(--muted); font-size:.85rem; border-top:1px solid var(--line); background:var(--card); }
+.app-footer { padding:.75rem 1.25rem; color:var(--muted); font-size:.85rem; background:transparent; } /* şeffaf: arka plan (dalgalar, ışık, desen, mevsim süsleri) altına kadar sürer */
+.app-footer-text { display:inline-block; padding:.25rem .85rem; border-radius:999px; background:color-mix(in srgb,var(--card) 94%,transparent); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); } /* yalnız yazının arkasında hafif cam zemin: okunaklılık */
 .app-home-hero { margin:.5rem 0 1.5rem; }
 .app-home-hero h1 { margin:0 0 .35rem; font-size:2rem; overflow-wrap:anywhere; }
 .app-home-hero p { margin:.25rem 0; color:var(--muted); }

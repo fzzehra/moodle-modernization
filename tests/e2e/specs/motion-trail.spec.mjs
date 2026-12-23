@@ -7,6 +7,11 @@ const user = 'ogrenci1';
 const canvas = page => page.locator('canvas.app-trail');
 const toggle = page => page.locator('[data-trail-toggle]');
 
+// Düğmeler "Effects" menüsündedir; kapalıysa açar (açıksa dokunmaz).
+async function openEffects(page) {
+  if (!(await page.locator('details.app-effects').evaluate(el => el.open))) await page.locator('details.app-effects > summary').click();
+}
+
 // Fareyi oynatır ve hemen ardından bağlı tuvaldeki çizili piksel sayısını okur (parçacıklar 600 ms yaşar).
 let step = 0;
 async function moveAndCount(page) {
@@ -83,11 +88,13 @@ test('the sparkle trail keeps drawing after navigation, reload, logout and login
 });
 
 test('the off choice survives navigation, reload, logout and login, and the trail can be turned on again', async ({ page }) => {
+  await openEffects(page);
   await toggle(page).click();
   await journey(page, async label => {
     await expect(toggle(page), label).toHaveAttribute('aria-pressed', 'false');
     expect(await moveAndCount(page), label).toBe(0);
   });
+  await openEffects(page);
   await toggle(page).click();
   await expect(toggle(page)).toHaveAttribute('aria-pressed', 'true');
   await drawing(page, 'yeniden açıldı');

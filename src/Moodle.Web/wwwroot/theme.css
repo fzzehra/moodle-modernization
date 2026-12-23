@@ -21,6 +21,8 @@
   --edit-bg:#ffe6c2; --edit-fg:#2d1600; --edit-line:#f0d5a8;
   --del-bg:#ffdad6; --del-fg:#410002; --del-line:#f2bcb7;
   --chip-bg:#e4f3ff; --chip-fg:#0a4174;
+  --season-snow:#6f93c9; --season-snowman:#ffffff; --season-leaf-a:#c2571a; --season-leaf-b:#9a5b1e; --season-leaf-c:#d98b2b; --season-petal-a:#e58fb2; --season-petal-b:#f4b6c9; --season-wing-a:#7a5ce2; --season-wing-b:#f08a24; --season-sun:#f2a01f;
+  --season-p-snow:#6f93c9; --season-p-leaf-a:#c2571a; --season-p-leaf-b:#9a5b1e; --season-p-leaf-c:#d98b2b; --season-p-petal-a:#e58fb2; --season-p-petal-b:#f4b6c9; --season-p-wing-a:#7a5ce2; --season-p-wing-b:#f08a24; --season-p-alpha:.6;
   --input-bg:#ffffff; --input-line:#6b8fb0; --focus:#0a4174; --ring:rgba(10,65,116,.25);
   --stripe:#ba1a1a; --confirm-stripe:#8a5300; --success-stripe:#0e6b47;
   --error-title:#93000a; --retry-bg:#ffdad6; --retry-fg:#410002; --error-text:#ba1a1a;
@@ -69,6 +71,8 @@
   --edit-bg:#352614; --edit-fg:#f6c87a; --edit-line:#5c4524;
   --del-bg:#451d28; --del-fg:#ffb4ab; --del-line:#6e2d3a;
   --chip-bg:#2a2733; --chip-fg:#c9b8f5;
+  --season-snow:#eceaf8; --season-snowman:#eceaf8; --season-leaf-a:#e8863a; --season-leaf-b:#c98a4b; --season-leaf-c:#f0b35a; --season-petal-a:#f2a7c3; --season-petal-b:#e58fb2; --season-wing-a:#c9b8f5; --season-wing-b:#f6c87a; --season-sun:#f6c87a;
+  --season-p-snow:#8b97c9; --season-p-leaf-a:#b85a1c; --season-p-leaf-b:#8e5a2a; --season-p-leaf-c:#c07a2a; --season-p-petal-a:#c0698f; --season-p-petal-b:#b9708f; --season-p-wing-a:#8f7bd0; --season-p-wing-b:#c08a3a; --season-p-alpha:.4;
   --input-bg:#121116; --input-line:#6f6987; --focus:#c9b8f5; --ring:rgba(201,184,245,.35);
   --stripe:#ffb4ab; --confirm-stripe:#f6c87a; --success-stripe:#7ce0b0;
   --error-title:#ffffff; --retry-bg:#343040; --retry-fg:#f4f2f8; --error-text:#ffb4ab;

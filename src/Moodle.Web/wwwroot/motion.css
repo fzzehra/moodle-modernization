@@ -1,6 +1,6 @@
 /* Hareket: arka plan kayması, kartların sırayla belirmesi, hover, not çubuğu dolumu ve sim izi (js/motion.js).
    "Hareketi azalt" tercihinde hiçbiri çalışmaz. Yalnız transform ve opacity canlandırılır. */
-.app-trail-toggle,.app-trail,.app-bg-orbit { display:none; }
+.app-trail,.app-fx-row.app-fx-trail,.app-bg-orbit { display:none; }
 
 @media (prefers-reduced-motion:no-preference) {
   /* Işık kutusu negatif inset'li: kayarken kenarı görünmez. */
@@ -42,11 +42,7 @@
 
 @media (prefers-reduced-motion:no-preference) and (pointer:fine) {
   .app-trail { display:block; position:fixed; inset:0; width:100%; height:100%; z-index:30; pointer-events:none; }
-  .app-trail-toggle { display:inline-flex; flex:none; align-items:center; justify-content:center; width:2.1rem; height:2.1rem; padding:0; border-radius:var(--radius-pill); }
-  .app-trail-toggle svg { width:1.15rem; height:1.15rem; }
-  .app-trail-toggle .app-trail-slash { display:none; }
-  .app-trail-toggle[aria-pressed="false"] { color:var(--muted); }
-  .app-trail-toggle[aria-pressed="false"] .app-trail-slash { display:inline; }
+  .app-fx-row.app-fx-trail { display:flex; } /* sim izi satırı yalnız iz çalışabilirken görünür (effects.css'te varsayılan gizli) */
 }
 
 @media (prefers-reduced-motion:reduce) {

@@ -1,0 +1,27 @@
+@* "Effects" menüsü: tema, sim izi, mevsim efekti ve mevsim seçimi tek yerde. Menü giriş yapılmamışken de görünür.
+   Tema ve sim izi düğmeleri aynı data-* özniteliklerini taşır; onları App.razor'daki tema betiği ve js/motion.js belge
+   düzeyinde yakalar. Mevsim düğmesi ve seçimi js/seasons.js'indir; açma/kapama, Escape ve ok tuşları da orada.
+   "On/Off" ve "Dark/Light" rozetleri CSS ile üretilir (effects.css). *@
+<details class="app-effects">
+    <summary aria-label="Effects menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M10 4l1.8 5.2L17 11l-5.2 1.8L10 18l-1.8-5.2L3 11l5.2-1.8zM18 3v4M16 5h4M18 16v4M16 18h4" />
+        </svg>
+        <span>Effects</span>
+    </summary>
+    <div class="app-effects-menu" role="group" aria-label="Effects">
+        <button type="button" class="app-fx-row" data-theme-toggle aria-label="Switch to light theme"><span>Theme</span></button>
+        <button type="button" class="app-fx-row app-fx-trail" data-trail-toggle aria-pressed="true"><span>Cursor sparkle trail</span></button>
+        <button type="button" class="app-fx-row" data-season-toggle aria-pressed="true"><span>Season effects</span></button>
+        <label class="app-fx-row app-fx-select">
+            <span>Season</span>
+            <select data-season-select>
+                <option value="auto">Auto</option>
+                <option value="winter">Winter</option>
+                <option value="spring">Spring</option>
+                <option value="summer">Summer</option>
+                <option value="autumn">Autumn</option>
+            </select>
+        </label>
+    </div>
+</details>

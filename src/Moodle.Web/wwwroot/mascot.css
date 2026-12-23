@@ -3,7 +3,9 @@
 .app-mascot { position:fixed; right:.75rem; bottom:.75rem; z-index:15; width:4.5rem; height:4.5rem; padding:0; border:0; border-radius:50%; background:transparent; cursor:pointer; opacity:1; transition:opacity .18s; }
 .app-mascot svg { display:block; width:100%; height:100%; overflow:visible; }
 .app-mascot:focus-visible { outline:2px solid var(--focus); outline-offset:3px; }
-.app-mascot.is-away { opacity:0; visibility:hidden; pointer-events:none; transition:opacity .18s,visibility 0s .18s; }
+/* Altında içerik varken yarı saydam olur ve tıklamayı geçirir; fare üstüne gelince (is-peek), odaktayken ya da tepki verirken tam görünür. */
+.app-mascot.is-over { opacity:.35; pointer-events:none; }
+.app-mascot.is-over.is-peek,.app-mascot.is-over:focus-visible,.app-mascot.is-over.is-wave,.app-mascot.is-over.is-jump,.app-mascot.is-over.is-thumb,.app-mascot.is-over.is-cheer { opacity:1; }
 html[data-mascot="off"] .app-mascot { display:none; }
 @media (max-width:900px) { .app-mascot { display:none; } }
 @media print { .app-mascot,canvas.app-confetti { display:none; } }

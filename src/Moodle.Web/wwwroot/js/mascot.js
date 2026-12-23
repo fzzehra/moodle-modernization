@@ -119,8 +119,10 @@
         });
     }
 
-    // ---- İçeriği örtmeme ----
-    var checkTimer = 0, clear = 0, away = false;
+    // ---- İçeriğin üstündeyken yarı saydam ----
+    // Maskot kaybolmaz: altında etkileşimli öğe ya da metin varken yarı saydam olur (is-over) ve tıklamayı geçirir.
+    // Fare üstüne gelince (is-peek), odaktayken ve tepki verirken tam görünür.
+    var checkTimer = 0, clear = 0, over = false, overRect = null;
     var INTERACTIVE = 'main a, main button, main input, main select, main textarea, main summary, main label, main [role="button"], footer a, footer button';
 
     function hasOwnText(el) {
@@ -146,13 +148,28 @@
         checkTimer = 0;
         var el = owl();
         if (!el) return;
-        var focused = document.activeElement === el;
-        if (!focused && covering(el)) { clear = 0; away = true; }
-        else if (away && (focused || ++clear >= 2)) away = false;
-        else if (away) { checkTimer = window.setTimeout(runCheck, 150); }
-        if (el.classList.contains('is-away') !== away) el.classList.toggle('is-away', away);
+        if (covering(el)) { clear = 0; over = true; }
+        else if (over && ++clear >= 2) over = false;
+        else if (over) { checkTimer = window.setTimeout(runCheck, 150); }
+        if (el.classList.contains('is-over') !== over) el.classList.toggle('is-over', over);
+        if (!over && el.classList.contains('is-peek')) el.classList.remove('is-peek');
+        overRect = over ? el.getBoundingClientRect() : null;
     }
     function scheduleCheck() { if (!checkTimer) checkTimer = window.setTimeout(runCheck, 150); }
+    // Yalnız yarı saydamken ve yalnız dikdörtgen karşılaştırması yapar; yerleşim okumaz.
+    document.addEventListener('pointermove', function (event) {
+        if (!overRect) return;
+        var el = owl();
+        if (!el) return;
+        var inside = event.clientX >= overRect.left && event.clientX <= overRect.right && event.clientY >= overRect.top && event.clientY <= overRect.bottom;
+        if (el.classList.contains('is-peek') !== inside) el.classList.toggle('is-peek', inside);
+    }, { passive: true });
+    // Fare pencereden çıkınca pointermove gelmez: peek takılı kalmasın.
+    document.addEventListener('pointerout', function (event) {
+        if (event.relatedTarget) return;
+        var el = owl();
+        if (el && el.classList.contains('is-peek')) el.classList.remove('is-peek');
+    });
 
     // ---- Menü ----
     function syncUi() {

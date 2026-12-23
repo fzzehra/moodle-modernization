@@ -3,6 +3,7 @@
 // (p.crs-notice[role=status]) DOM'a eklenerek sınanır. Metinler SubmissionForm, GradeEditor ve AdvisorRequests kaynağından alınmıştır.
 import { test, expect } from '@playwright/test';
 
+
 const user = 'ogrenci1';
 const owl = page => page.locator('.app-mascot');
 
@@ -107,4 +108,44 @@ test('the owl never blocks a button at the bottom right of a long page', async (
   await page.mouse.wheel(0, 3000);
   await page.locator('#e2e-corner').click({ timeout: 5000 });
   await expect(page.locator('#e2e-corner')).toHaveAttribute('data-clicked', '1');
+});
+
+test('over content the owl is half transparent, lets clicks through, shows fully on hover and keeps reacting', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await login(page);
+  await page.evaluate(() => {
+    const p = document.createElement('p');
+    p.id = 'e2e-under'; p.textContent = 'Content under the owl';
+    p.style.cssText = 'position:fixed;right:1rem;bottom:1.5rem;z-index:1;margin:0;padding:1rem;';
+    document.querySelector('main').appendChild(p);
+  });
+  await expect.poll(() => owl(page).evaluate(el => Number(getComputedStyle(el).opacity)), { timeout: 4000 }).toBeCloseTo(0.35, 1);
+  await expect(owl(page)).toBeVisible();
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector('.app-mascot')).pointerEvents)).toBe('none');
+  const box = await owl(page).boundingBox();
+  const hit = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.id, { x: box.x + box.width / 2, y: box.y + box.height / 2 });
+  expect(hit).toBe('e2e-under');
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await expect.poll(() => owl(page).evaluate(el => Number(getComputedStyle(el).opacity))).toBeCloseTo(1, 1);
+  await page.mouse.move(100, 100);
+  await expect.poll(() => owl(page).evaluate(el => Number(getComputedStyle(el).opacity))).toBeCloseTo(0.35, 1);
+  await notify(page, 'Grade saved and transferred to the gradebook.');
+  await expect(owl(page)).toHaveClass(/is-thumb/);
+  await expect.poll(() => owl(page).evaluate(el => Number(getComputedStyle(el).opacity))).toBeCloseTo(1, 1);
+});
+
+test('the keyboard can focus the owl and make it wave, fully visible even over content', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await login(page);
+  await page.evaluate(() => {
+    const p = document.createElement('p');
+    p.textContent = 'Content under the owl';
+    p.style.cssText = 'position:fixed;right:1rem;bottom:1.5rem;z-index:1;margin:0;padding:1rem;';
+    document.querySelector('main').appendChild(p);
+  });
+  await expect.poll(() => owl(page).evaluate(el => Number(getComputedStyle(el).opacity)), { timeout: 4000 }).toBeCloseTo(0.35, 1);
+  await owl(page).focus();
+  await page.keyboard.press('Enter');
+  await expect(owl(page)).toHaveClass(/is-wave/);
+  await expect.poll(() => owl(page).evaluate(el => Number(getComputedStyle(el).opacity))).toBeCloseTo(1, 1);
 });

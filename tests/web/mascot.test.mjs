@@ -38,13 +38,13 @@ function run({ store = {}, reduced = false, loading = false, nav = 'navigate', n
     setTimeout: (fn, ms) => { timers.push({ fn, ms }); return timers.length; }, clearTimeout: id => { if (timers[id - 1]) timers[id - 1].fn = null; },
     requestAnimationFrame: cb => frames.push(cb), cancelAnimationFrame: id => { if (frames[id - 1]) frames[id - 1] = null; },
     performance: { getEntriesByType: () => nav ? [{ type: nav }] : [] }, getComputedStyle: () => ({ getPropertyValue: () => '#123456' }),
-    innerWidth: 1000, innerHeight: 700, addEventListener() {},
+    innerWidth: 1000, innerHeight: 700, addEventListener: (type, h) => { win[`on_${type}`] = h; },
   };
   const localStorage = { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = v; } };
   class MutationObserver { constructor(cb) { observers.push(cb); } observe() {} }
   new Function('window', 'document', 'localStorage', 'MutationObserver', script)(win, document, localStorage, MutationObserver);
   const page = {
-    owl, classes, attrs, store, toggle, created, notices, handlers, frames,
+    win, owl, classes, attrs, store, toggle, created, notices, handlers, frames,
     start: () => handlers.DOMContentLoaded?.(),
     reaction: () => ['wave', 'jump', 'thumb', 'cheer'].filter(n => classes.has('is-' + n)),
     mutate() { observers.at(-1)([{ type: 'childList', addedNodes: [{}], removedNodes: [] }]); page.flush(); },
@@ -135,23 +135,54 @@ test('confetti uses one canvas, restarts on a second burst, ends after 1.5 s and
   assert.equal(page.frames.filter(Boolean).length, 0, 'no more frames');
 });
 
-test('the owl steps away when it would cover interactive content and returns after two clear readings', () => {
+test('the owl turns half transparent (never hidden) over content and returns after two clear readings', () => {
   const covered = { getBoundingClientRect: () => ({ left: 710, top: 510, right: 760, bottom: 540, width: 50, height: 30 }) };
   const page = run({ interactive: [covered] });
   page.runTimers();
-  assert.equal(page.classes.has('is-away'), true);
+  assert.equal(page.classes.has('is-over'), true);
+  assert.equal(page.classes.has('is-away'), false);
   covered.getBoundingClientRect = () => ({ left: 0, top: 0, right: 10, bottom: 10, width: 10, height: 10 });
   page.mutate(); // kaydırma/DOM değişimi yeniden okumayı başlatır
   page.runTimers(); // ilk temiz okuma
-  assert.equal(page.classes.has('is-away'), true, 'hysteresis');
+  assert.equal(page.classes.has('is-over'), true, 'hysteresis');
   page.runTimers(); // ikinci temiz okuma
-  assert.equal(page.classes.has('is-away'), false);
+  assert.equal(page.classes.has('is-over'), false);
 });
 
-test('the owl never steps away while it has keyboard focus', () => {
+test('while half transparent the owl becomes fully visible when the pointer is over it, and not otherwise', () => {
   const covered = { getBoundingClientRect: () => ({ left: 710, top: 510, right: 760, bottom: 540, width: 50, height: 30 }) };
-  const page = run({ interactive: [covered], focus: true });
+  const page = run({ interactive: [covered] });
+  assert.equal(page.handlers.pointermove === undefined, false);
+  page.handlers.pointermove({ clientX: 720, clientY: 520 });
+  assert.equal(page.classes.has('is-peek'), false, 'no peek before the owl is half transparent');
   page.runTimers();
+  page.handlers.pointermove({ clientX: 720, clientY: 520 });
+  assert.equal(page.classes.has('is-peek'), true);
+  page.handlers.pointermove({ clientX: 100, clientY: 100 });
+  assert.equal(page.classes.has('is-peek'), false);
+});
+
+test('peek is cleared when the pointer leaves the window, and a resize triggers a fresh reading', () => {
+  const covered = { getBoundingClientRect: () => ({ left: 710, top: 510, right: 760, bottom: 540, width: 50, height: 30 }) };
+  const page = run({ interactive: [covered] });
+  page.runTimers();
+  page.handlers.pointermove({ clientX: 720, clientY: 520 });
+  assert.equal(page.classes.has('is-peek'), true);
+  page.handlers.pointerout({ relatedTarget: null });
+  assert.equal(page.classes.has('is-peek'), false);
+  assert.equal(typeof page.win.on_resize, 'function');
+  covered.getBoundingClientRect = () => ({ left: 0, top: 0, right: 10, bottom: 10, width: 10, height: 10 });
+  page.win.on_resize();
+  page.runTimers(); page.runTimers();
+  assert.equal(page.classes.has('is-over'), false, 'reading refreshed after resize');
+});
+
+test('reactions still run while the owl is over content (every page shows them)', () => {
+  const covered = { getBoundingClientRect: () => ({ left: 710, top: 510, right: 760, bottom: 540, width: 50, height: 30 }) };
+  const page = run({ interactive: [covered], notices: [notice('Grade saved and transferred to the gradebook.')] });
+  assert.deepEqual(page.reaction(), ['thumb'], 'the reaction starts on any page');
+  page.runTimers(); // örtme okuması (ve tepkinin sonu)
+  assert.equal(page.classes.has('is-over'), true, 'over content: half transparent, not hidden');
   assert.equal(page.classes.has('is-away'), false);
 });
 
@@ -164,6 +195,9 @@ test('the owl is a labelled real button with a decorative SVG, and the menu has 
 
 test('css: theme colours only, no animation under reduced motion, hidden on narrow screens and print, confetti never blocks clicks', () => {
   assert.doesNotMatch(css, /#[0-9a-fA-F]{3,8}\b|rgba?\(/);
+  assert.match(css, /\.app-mascot\.is-over\s*\{\s*opacity:\s*\.35;\s*pointer-events:\s*none/);
+  assert.doesNotMatch(css, /visibility\s*:\s*hidden|is-away/);
+  for (const state of ['is-peek', 'focus-visible', 'is-wave', 'is-jump', 'is-thumb', 'is-cheer']) assert.ok(css.includes(state), state);
   assert.match(css, /canvas\.app-confetti\s*\{[^}]*pointer-events:\s*none/);
   assert.match(css, /@media \(max-width:900px\)\s*\{\s*\.app-mascot\s*\{\s*display:none/);
   assert.match(css, /@media print/);

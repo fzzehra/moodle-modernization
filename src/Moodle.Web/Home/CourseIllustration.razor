@@ -1,0 +1,62 @@
+@* Ders illüstrasyonu (dekoratif, satır içi SVG): renkler course-art.css'te tema değişkenlerinden gelir. SVG içinde id yoktur
+   (aynı sayfada çok kez çizilir). viewBox 240×120; ana nesne ortadaki 120×120'dedir, böylece 40 px küçük resimde de kırpılarak görünür. *@
+<svg class="course-art" viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <rect class="art-bg" width="240" height="120" />
+    @switch (Kind)
+    {
+        case CourseArtKind.Programming:
+            <circle class="art-soft" cx="34" cy="30" r="16" />
+            <rect class="art-soft" x="190" y="68" width="30" height="30" rx="8" />
+            <rect class="art-panel" x="72" y="20" width="96" height="60" rx="6" />
+            <rect class="art-accent" x="72" y="20" width="96" height="10" rx="5" />
+            <circle class="art-warn" cx="80" cy="25" r="2" /><circle class="art-ok" cx="87" cy="25" r="2" /><circle class="art-full" cx="94" cy="25" r="2" />
+            <rect class="art-ok" x="82" y="38" width="22" height="5" rx="2.5" />
+            <rect class="art-accent" x="108" y="38" width="36" height="5" rx="2.5" />
+            <rect class="art-full" x="90" y="48" width="30" height="5" rx="2.5" />
+            <rect class="art-warn" x="124" y="48" width="24" height="5" rx="2.5" />
+            <rect class="art-accent" x="90" y="58" width="18" height="5" rx="2.5" />
+            <rect class="art-ok" x="112" y="58" width="34" height="5" rx="2.5" />
+            <path class="art-base" d="M60 84h120l-8 10H68z" />
+            <rect class="art-soft" x="108" y="86" width="24" height="3" rx="1.5" />
+            break;
+        case CourseArtKind.Database:
+            <rect class="art-panel" x="18" y="42" width="48" height="36" rx="5" />
+            <rect class="art-accent" x="18" y="42" width="48" height="9" rx="4.5" />
+            <path class="art-line" d="M18 62h48M42 51v27" />
+            <rect class="art-panel" x="174" y="34" width="48" height="36" rx="5" />
+            <rect class="art-full" x="174" y="34" width="48" height="9" rx="4.5" />
+            <path class="art-line" d="M174 54h48M198 43v27" />
+            <path class="art-panel" d="M86 34v46a34 11 0 0 0 68 0V34z" />
+            <path class="art-stroke" d="M86 54a34 11 0 0 0 68 0M86 68a34 11 0 0 0 68 0" />
+            <ellipse class="art-accent" cx="120" cy="34" rx="34" ry="11" />
+            <ellipse class="art-top" cx="120" cy="32" rx="22" ry="5" />
+            <path class="art-link" d="M66 60h14M154 52h20" />
+            break;
+        case CourseArtKind.DataStructures:
+            <path class="art-link" d="M120 28L88 58M120 28L152 58M88 58L70 92M88 58L106 92M152 58L134 92M152 58L170 92" />
+            <circle class="art-accent" cx="120" cy="26" r="11" />
+            <circle class="art-full" cx="88" cy="58" r="9" /><circle class="art-ok" cx="152" cy="58" r="9" />
+            <circle class="art-warn" cx="70" cy="92" r="8" /><circle class="art-accent" cx="106" cy="92" r="8" />
+            <circle class="art-accent" cx="134" cy="92" r="8" /><circle class="art-full" cx="170" cy="92" r="8" />
+            <circle class="art-soft" cx="30" cy="96" r="14" /><rect class="art-soft" x="196" y="22" width="26" height="26" rx="7" />
+            break;
+        default:
+            <circle class="art-soft" cx="32" cy="30" r="15" />
+            <path class="art-panel" d="M120 36C104 28 84 28 68 34v52c16-6 36-6 52 2z" />
+            <path class="art-panel" d="M120 36c16-8 36-8 52-2v52c-16-6-36-6-52 2z" />
+            <path class="art-line" d="M120 36v52" />
+            <path class="art-stroke" d="M78 46c10-3 22-3 32 1M78 58c10-3 22-3 32 1M78 70c10-3 22-3 32 1" />
+            <path class="art-stroke-soft" d="M130 47c10-4 22-4 32-1M130 59c10-4 22-4 32-1" />
+            <g transform="rotate(38 172 64)">
+                <rect class="art-warn" x="164" y="26" width="16" height="52" rx="3" />
+                <rect class="art-accent" x="164" y="26" width="16" height="9" rx="3" />
+                <path class="art-panel" d="M164 78h16l-8 14z" />
+                <path class="art-accent" d="M169 87h6l-3 5z" />
+            </g>
+            break;
+    }
+</svg>
+
+@code {
+    [Parameter] public CourseArtKind Kind { get; set; } = CourseArtKind.General;
+}

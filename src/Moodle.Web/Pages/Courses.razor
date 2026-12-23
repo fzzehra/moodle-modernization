@@ -2,10 +2,11 @@
 @rendermode InteractiveServer
 @inherits CrsPageBase
 @using Moodle.Web.Auth
+@using Moodle.Web.Home
 @inject AuthApiClient Auth
 
 <PageTitle>Courses · Moodle</PageTitle>
-<HeadContent><link rel="stylesheet" href="_content/Moodle.Web/crs.css" /></HeadContent>
+<HeadContent><link rel="stylesheet" href="_content/Moodle.Web/crs.css" /><link rel="stylesheet" href="_content/Moodle.Web/course-art.css" /></HeadContent>
 <div class="crs-heading"><div><h1>Courses</h1><p>@(_siteCaps.Contains(CoursePermissions.CourseCreate) ? "View and manage courses." : "Browse the courses you can view.")</p></div>
     @if (_siteCaps.Contains(CoursePermissions.CourseCreate))
     {
@@ -47,7 +48,7 @@
                 @foreach (var course in Filtered)
                 {
                     <tr @key="course.Id" data-course-id="@course.Id">
-                        <td><a href="@($"courses/{course.Id}")">@course.FullName</a><span class="crs-secondary">@course.ShortName</span></td>
+                        <td><div class="crs-course-cell"><span class="crs-thumb" aria-hidden="true"><CourseIllustration Kind="CourseArt.Pick(course.FullName, course.ShortName, CategoryName(course.CategoryId))" /></span><a href="@($"courses/{course.Id}")">@course.FullName</a><span class="crs-secondary">@course.ShortName</span></div></td>
                         <td>@CategoryName(course.CategoryId)</td><td>@(course.Visible ? "Visible" : "Hidden")</td>
                         @if (AnyActions)
                         {

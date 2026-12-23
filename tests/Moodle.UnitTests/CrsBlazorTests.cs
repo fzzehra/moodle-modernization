@@ -42,6 +42,10 @@ public sealed class CrsBlazorTests
         await using var context = Context(handler);
         var page = context.Render<Courses>();
         page.WaitForAssertion(() => Assert.Equal(2, page.FindAll("tbody tr").Count));
+        // Dekoratif küçük resim: satır başına bir tane, gizli; bağlantı ve kısa ad yerinde.
+        Assert.Equal(2, page.FindAll("tbody tr .crs-thumb[aria-hidden=true] svg.course-art").Count);
+        Assert.Empty(page.FindAll("tbody svg [id]"));
+        Assert.All(page.FindAll("tbody tr"), row => { Assert.NotNull(row.QuerySelector("td a[href^='courses/']")); Assert.NotNull(row.QuerySelector("td .crs-secondary")); });
         page.Find("#category-filter").Change("1");
         Assert.Single(page.FindAll("tbody tr"));
         Assert.Contains("Cebir", page.Find("tbody").TextContent);

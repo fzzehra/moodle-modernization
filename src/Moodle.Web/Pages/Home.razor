@@ -11,6 +11,7 @@
    Veriler mevcut API uçlarından gelir (bkz. Home/DashboardLoader.cs); her bölüm kendi boş durumunu gösterir.
    "File settings" kısayolu yalnız SiteAdmin'e görünür (NavMenu ile aynı kural; yetki ayrıca sunucuda denetlenir). *@
 <PageTitle>Home · Moodle</PageTitle>
+<HeadContent><link rel="stylesheet" href="_content/Moodle.Web/course-art.css" /></HeadContent>
 <AuthorizeView>
     <Authorized>
         <section class="app-home-hero">
@@ -95,6 +96,7 @@
                                 @foreach (var course in _data.Courses)
                                 {
                                     <li>
+                                        <span class="app-course-art" aria-hidden="true"><CourseIllustration Kind="CourseArt.Pick(course.FullName, course.ShortName, null)" /></span>
                                         <a class="app-course-name" href="@($"courses/{course.Id}")">@{ var badge = Badge(course.ShortName); }<span class="app-course-badge" aria-hidden="true"><b>@badge.Area</b>@if (badge.Code.Length > 0) {<small>@badge.Code</small>}</span>@course.FullName</a>
                                         <span class="app-course-meta">@course.ShortName · <span class="app-role-chip">@(course.IsTeacher ? "Teaching" : "Student")</span></span>
                                         <span class="app-course-links">

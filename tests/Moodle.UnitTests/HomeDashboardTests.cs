@@ -107,6 +107,10 @@ public sealed class HomeDashboardTests
         home.WaitForAssertion(() => Assert.NotEmpty(home.FindAll("[data-testid=deadlines] li")));
         Assert.EndsWith(", ogrenci1", home.Find("h1").TextContent);
         Assert.Equal(2, home.FindAll("[data-testid=my-courses] li").Count);
+        // Dekoratif ders illüstrasyonu: her kartta bir şerit, ekran okuyucudan gizli, SVG içinde id yok; ders rozeti yerinde.
+        Assert.Equal(2, home.FindAll("[data-testid=my-courses] li .app-course-art[aria-hidden=true] svg.course-art").Count);
+        Assert.Equal(2, home.FindAll("[data-testid=my-courses] li .app-course-badge").Count);
+        Assert.Empty(home.FindAll("[data-testid=my-courses] svg [id]"));
         Assert.Contains("Midterm", home.Find("[data-testid=grades]").TextContent);
         Assert.Contains("Pending", home.Find("[data-testid=requests]").TextContent);
         Assert.Empty(home.FindAll("[data-testid=suggestions]"));

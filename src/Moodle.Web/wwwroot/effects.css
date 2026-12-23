@@ -25,9 +25,10 @@ canvas.app-season { position:fixed; inset:0; width:100%; height:100%; z-index:-1
 .app-season-art svg { display:none; position:absolute; opacity:.85; pointer-events:none; }
 .art-a { left:1.25rem; bottom:3.5rem; width:4.5rem; }
 .art-b { right:1.5rem; top:5.5rem; width:3rem; }
+.art-winter.art-a { left:.4rem; bottom:1rem; width:3.4rem; } /* kardan adam kısa ve tombul; kartın dışında, kenarda */
 .art-summer.art-a { left:auto; bottom:auto; right:1.5rem; top:5rem; width:5rem; }
 html[data-season="winter"] .art-winter,html[data-season="autumn"] .art-autumn,html[data-season="spring"] .art-spring,html[data-season="summer"] .art-summer { display:block; }
-@media (max-width:700px) { .art-b { display:none !important; } .art-a { width:3.25rem; } }
+@media (max-width:700px) { .art-b { display:none !important; } .art-a,.art-winter.art-a { width:3rem; } }
 .art-winter circle { fill:var(--season-snowman); stroke:var(--season-snow); stroke-width:1.5; }
 .app-season-art .art-dark { fill:var(--fg); stroke:none; }
 .art-nose { fill:var(--season-wing-b); }

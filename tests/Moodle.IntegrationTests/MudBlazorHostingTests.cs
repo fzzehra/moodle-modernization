@@ -25,8 +25,9 @@ public sealed class MudBlazorHostingTests(CrsUnavailableAuthFactory factory) : I
         foreach (var asset in styles.Concat([
             WebUtility.HtmlDecode(script.Groups[1].Value),
             "/_content/MudBlazor/MudBlazor.min.css",
-            "/_content/Moodle.Web/fonts/red-hat-text-latin-ext.woff2",
-            "/_content/Moodle.Web/fonts/red-hat-display-latin-ext.woff2"]))
+            "/_content/Moodle.Web/fonts/fraunces-latin.woff2",
+            "/_content/Moodle.Web/fonts/fraunces-latin-ext.woff2",
+            "/_content/Moodle.Web/fonts/red-hat-mono-latin-ext.woff2"]))
             Assert.Equal(HttpStatusCode.OK, (await client.GetAsync(asset)).StatusCode);
     }
 }

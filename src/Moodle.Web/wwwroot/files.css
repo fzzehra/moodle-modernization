@@ -3,7 +3,7 @@
 .crs-table-wrap .file-table caption { font-family: var(--font-display); font-size: 1.05rem; padding-bottom: .85rem; }
 .crs-table-wrap .file-table thead th { font-size: .85rem; line-height: 1.35; }
 .crs-table-wrap .file-table th[scope=row] { min-width: 9rem; max-width: 22rem; font-weight: 600; overflow-wrap: anywhere; }
-.crs-table-wrap .file-table td { font-variant-numeric: tabular-nums; }
+.crs-table-wrap .file-table td { font-variant-numeric: lining-nums tabular-nums; }
 .file-table a[download] { font-weight: 600; }
 @media (hover: hover) {
     .crs-table-wrap .file-table tbody tr:hover > th,
@@ -27,7 +27,7 @@
 .file-settings p { margin: 0; }
 .file-settings .crs-muted { display: block; margin-top: .3rem; }
 .file-settings input { width: 100%; }
-[data-testid=maintenance-result] dd { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+[data-testid=maintenance-result] dd { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
 
 @media (prefers-reduced-motion: no-preference) {
     .file-upload input[type=file]::file-selector-button, .crs-table-wrap .file-table tbody tr > * { transition: background-color .15s, border-color .15s; }

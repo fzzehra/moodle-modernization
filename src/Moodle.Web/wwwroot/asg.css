@@ -39,7 +39,7 @@
 .asg-page .asg-table-region:focus-visible { outline-offset: -3px; }
 .asg-page .asg-table-region caption { font-family: var(--font-display); font-size: 1.05rem; padding-bottom: .85rem; }
 .asg-page .asg-table-region thead th { font-size: .85rem; line-height: 1.35; }
-.asg-page .asg-table-region td { font-variant-numeric: tabular-nums; }
+.asg-page .asg-table-region td { font-variant-numeric: lining-nums tabular-nums; }
 @media (hover: hover) {
     .asg-page .asg-table-region tbody tr:hover > td,
     .asg-page .asg-table-region tbody tr:hover > th { background: var(--thead-bg); }

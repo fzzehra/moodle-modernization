@@ -18,7 +18,7 @@
 .plan-row-recommended .plan-reasons li::before { background: var(--ok-fg); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center/contain no-repeat; }
 .plan-row-blocked .plan-reasons li::before { background: var(--bad-fg); }
 .plan-row-full .plan-reasons li::before { background: var(--full-fg); }
-.plan-badge { display: inline-block; padding: .1rem .65rem; border-radius: var(--radius-pill); font-size: .75rem; font-weight: 600; border: 1px solid var(--line); }
+.plan-badge { display: inline-block; padding: .1rem .65rem; border-radius: var(--radius-pill); font-size:.8125rem; font-weight: 600; border: 1px solid var(--line); }
 .plan-badge-recommended { border-color: var(--ok-line); background: var(--ok-bg); color: var(--ok-fg); }
 .plan-badge-soft { border-color: var(--warn-line); background: var(--edit-bg); color: var(--edit-fg); }
 .plan-badge-blocked { border-color: var(--bad-fg); color: var(--bad-fg); background: var(--badge-bad-bg); }

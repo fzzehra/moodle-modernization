@@ -4,7 +4,7 @@
 .crs-table-wrap .crs-table caption { font-family: var(--font-display); font-size: 1.05rem; padding-bottom: .85rem; }
 .crs-table-wrap .crs-table thead th { font-size: .85rem; line-height: 1.35; }
 .crs-table-wrap .crs-table th[scope=row] { font-weight: 600; overflow-wrap: anywhere; }
-.crs-table-wrap .crs-table td { font-variant-numeric: tabular-nums; }
+.crs-table-wrap .crs-table td { font-variant-numeric: lining-nums tabular-nums; }
 .crs-table-wrap .crs-table td .crs-actions { margin: 0; }
 @media (hover: hover) {
     .crs-table-wrap .crs-table tbody tr:hover > th,

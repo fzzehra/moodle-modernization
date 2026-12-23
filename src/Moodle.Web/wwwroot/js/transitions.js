@@ -5,6 +5,13 @@
 (function () {
     var root = document.documentElement;
     if (typeof document.startViewTransition !== 'function') return;
+    // Otomasyonda (navigator.webdriver) süslü efektler varsayılan kapalıdır: tam ekran tuval ve animasyonlar başsız tarayıcıda
+    // yazılım çiziminde ana iş parçacığını doldurur ve uzun e2e senaryolarını yavaşlatır. Efekt testleri localStorage
+    // 'moodle-fx-automation' = 'on' ile açıkça açar. Gerçek kullanıcılar (webdriver false) etkilenmez.
+    var automated = false;
+    try { automated = (window.navigator || {}).webdriver === true && localStorage.getItem('moodle-fx-automation') !== 'on'; }
+    catch (e) { automated = (window.navigator || {}).webdriver === true; }
+    if (automated) return;
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     var TIMEOUT = 1500;
     var lastPath = location.pathname, clicked = null, active = false;

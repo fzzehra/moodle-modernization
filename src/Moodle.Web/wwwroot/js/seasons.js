@@ -7,6 +7,12 @@
     window.__moodleSeasons = true;
 
     var root = document.documentElement;
+    // Otomasyonda (navigator.webdriver) süslü efektler varsayılan kapalıdır: tam ekran tuval ve animasyonlar başsız tarayıcıda
+    // yazılım çiziminde ana iş parçacığını doldurur ve uzun e2e senaryolarını yavaşlatır. Efekt testleri localStorage
+    // 'moodle-fx-automation' = 'on' ile açıkça açar. Gerçek kullanıcılar (webdriver false) etkilenmez.
+    var automated = false;
+    try { automated = (window.navigator || {}).webdriver === true && localStorage.getItem('moodle-fx-automation') !== 'on'; }
+    catch (e) { automated = (window.navigator || {}).webdriver === true; }
     var SEASONS = ['winter', 'spring', 'summer', 'autumn'];
     var KEY_SEASON = 'moodle-season', KEY_FX = 'moodle-season-fx';
     var IDLE = 30000, FRAME = 33;
@@ -30,7 +36,7 @@
         return 'autumn';
     }
     function season() { return choice === 'auto' ? seasonOf(new Date()) : choice; }
-    function effectOn() { return saved === null ? !touch.matches : saved; }
+    function effectOn() { return !automated && (saved === null ? !touch.matches : saved); }
 
     // Yalnız fark varsa yazar: gelişmiş gezinme html özniteliklerini sunucu HTML'ine döndürürse geri koyar.
     function applyAttribute() {

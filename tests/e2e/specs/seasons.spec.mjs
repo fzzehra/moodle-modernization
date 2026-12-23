@@ -1,6 +1,10 @@
 // YZ destekli (Claude Code): "Effects" menüsü ve mevsim efektleri. Örnek veri kullanıcısıyla yalnız okur.
 import { test, expect } from '@playwright/test';
 
+// Otomasyonda süslü efektler varsayılan kapalıdır (js/*.js, navigator.webdriver); bu dosya efektin kendisini sınar ve açıkça açar.
+const enableEffects = context => context.addInitScript(() => localStorage.setItem('moodle-fx-automation', 'on'));
+test.beforeEach(async ({ context }) => { await enableEffects(context); });
+
 const user = 'ogrenci1';
 const summary = page => page.locator('details.app-effects > summary');
 const season = page => page.evaluate(() => document.documentElement.dataset.season ?? null);
@@ -67,6 +71,7 @@ test('a chosen season paints particles that never block clicks, survives navigat
 
 test('with reduced motion the particles stay off while the static decorations remain', async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
+  await enableEffects(context);
   const page = await context.newPage();
   await login(page);
   expect(await season(page)).not.toBeNull();

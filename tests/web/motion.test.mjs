@@ -7,8 +7,9 @@ const web = new URL('../../src/Moodle.Web/wwwroot/', import.meta.url);
 const script = readFileSync(new URL('js/motion.js', web), 'utf8');
 const css = readFileSync(new URL('motion.css', web), 'utf8');
 
-function run({ saved, reduced = false, fine = true, numbers = [] } = {}) {
+function run({ saved, reduced = false, fine = true, numbers = [], webdriver, optIn = false } = {}) {
   const store = saved ? { 'moodle-trail': saved } : {};
+  if (optIn) store['moodle-fx-automation'] = 'on';
   const handlers = {};
   const frames = [];
   const canvases = [];
@@ -27,6 +28,7 @@ function run({ saved, reduced = false, fine = true, numbers = [] } = {}) {
     addEventListener: (type, handler) => { handlers[type] = handler; },
   };
   const window = {
+    navigator: webdriver === undefined ? undefined : { webdriver },
     matchMedia: query => ({ matches: query.includes('reduced') ? reduced : fine, addEventListener() {} }),
     requestAnimationFrame: callback => frames.push(callback),
     getComputedStyle: () => ({ getPropertyValue: () => '#0a4174' }),
@@ -149,4 +151,17 @@ test('light theme enlarges the purple orb (about 1.9x); the dark theme keeps the
   assert.doesNotMatch(css, /\[data-theme="dark"\]\s+\.app-bg-orbit-b/);
   // Büyütme hareketi azalt tercihinde de çalışan blok içindedir: orb'lar orada zaten gizlidir.
   assert.ok(css.indexOf(light[0]) > css.indexOf('@media (prefers-reduced-motion:no-preference)'));
+});
+
+test('automation: no sparkle trail or count-up under webdriver unless opted in; real users keep both', () => {
+  const auto = run({ webdriver: true, numbers: ['5'] });
+  auto.move();
+  assert.equal(auto.canvases.length, 0);
+  assert.equal(auto.stats[0].firstChild.nodeValue, '5', 'count-up does not rewrite the number');
+  const opted = run({ webdriver: true, optIn: true });
+  opted.move();
+  assert.equal(opted.canvases.length, 1);
+  const real = run({ webdriver: false });
+  real.move();
+  assert.equal(real.canvases.length, 1);
 });

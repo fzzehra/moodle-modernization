@@ -8,7 +8,7 @@ const web = new URL('../../src/Moodle.Web/', import.meta.url);
 const script = readFileSync(new URL('wwwroot/js/transitions.js', web), 'utf8');
 const css = readFileSync(new URL('wwwroot/transitions.css', web), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
-function run({ supported = true, reduced = false, blazor = true, path = '/' } = {}) {
+function run({ supported = true, reduced = false, blazor = true, path = '/', webdriver, optIn = false } = {}) {
   const listeners = {}, blazorListeners = {}, calls = [];
   const classes = new Set();
   const root = { classList: { add: c => classes.add(c), remove: c => classes.delete(c), contains: c => classes.has(c) } };
@@ -19,8 +19,9 @@ function run({ supported = true, reduced = false, blazor = true, path = '/' } = 
     querySelector: () => null,
     startViewTransition: supported ? cb => { let resolveFinished; const finished = new Promise(res => { resolveFinished = res; }); const r = { cb, finished, resolveFinished }; calls.push(r); return r; } : undefined,
   };
-  const window = { matchMedia: () => ({ matches: reduced }), Blazor: blazor ? { addEventListener: (n, f) => { (blazorListeners[n] ||= []).push(f); } } : undefined };
-  const context = { document, window, location, Blazor: window.Blazor, URL, Date, setTimeout, clearTimeout, Promise, MutationObserver: class { observe() {} disconnect() {} } };
+  const localStorage = { getItem: k => (k === 'moodle-fx-automation' && optIn ? 'on' : null) };
+  const window = { navigator: webdriver === undefined ? undefined : { webdriver }, matchMedia: () => ({ matches: reduced }), Blazor: blazor ? { addEventListener: (n, f) => { (blazorListeners[n] ||= []).push(f); } } : undefined };
+  const context = { localStorage, document, window, location, Blazor: window.Blazor, URL, Date, setTimeout, clearTimeout, Promise, MutationObserver: class { observe() {} disconnect() {} } };
   vm.runInNewContext(script, context);
   const click = (href) => (listeners.click || []).forEach(f => f({ target: { closest: () => ({ href, target: '', hasAttribute: () => false, closest: () => null }) }, defaultPrevented: false, button: 0 }));
   const fire = (name) => (blazorListeners[name] || []).forEach(f => f({}));
@@ -103,4 +104,10 @@ test('App.razor loads transitions.css and loads transitions.js after blazor.web.
   const app = readFileSync(new URL('App.razor', web), 'utf8');
   assert.match(app, /_content\/Moodle\.Web\/transitions\.css/);
   assert.ok(app.indexOf('_framework/blazor.web.js') < app.indexOf('js/transitions.js'));
+});
+
+test('automation: no page transition under webdriver unless opted in; real users keep it', () => {
+  assert.deepEqual(Object.keys(run({ webdriver: true }).blazorListeners), []);
+  assert.ok(run({ webdriver: true, optIn: true }).blazorListeners.enhancednavigationstart);
+  assert.ok(run({ webdriver: false }).blazorListeners.enhancednavigationstart);
 });

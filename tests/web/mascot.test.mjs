@@ -11,7 +11,7 @@ const menu = readFileSync(new URL('../Layout/EffectsMenu.razor', web), 'utf8');
 
 function notice(text) { return { textContent: text }; }
 
-function run({ store = {}, reduced = false, loading = false, nav = 'navigate', notices = [], interactive = [], focus = false } = {}) {
+function run({ store = {}, reduced = false, loading = false, nav = 'navigate', notices = [], interactive = [], focus = false, webdriver, optIn = false } = {}) {
   const handlers = {}, attrs = {}, timers = [], frames = [], observers = [], created = [];
   const classes = new Set();
   const owl = {
@@ -33,7 +33,9 @@ function run({ store = {}, reduced = false, loading = false, nav = 'navigate', n
   };
   document.body.removeChild = c => { c.parentNode = null; };
   if (focus) document.activeElement = owl;
+  if (optIn) store['moodle-fx-automation'] = 'on';
   const win = {
+    navigator: webdriver === undefined ? undefined : { webdriver },
     matchMedia: () => ({ matches: reduced }),
     setTimeout: (fn, ms) => { timers.push({ fn, ms }); return timers.length; }, clearTimeout: id => { if (timers[id - 1]) timers[id - 1].fn = null; },
     requestAnimationFrame: cb => frames.push(cb), cancelAnimationFrame: id => { if (frames[id - 1]) frames[id - 1] = null; },
@@ -205,4 +207,16 @@ test('css: theme colours only, no animation under reduced motion, hidden on narr
   assert.doesNotMatch(outside.replace(/@keyframes[^{]+\{[\s\S]*?\}\s*\}/g, ''), /animation\s*:/);
   const keyframes = [...css.matchAll(/@keyframes[^{]+\{([\s\S]*?)\n(?=@|$)/g)].map(m => m[1]).join('');
   assert.doesNotMatch(keyframes, /\b(top|left|right|bottom|width|height|margin)\s*:/);
+});
+
+test('automation: the mascot is off under webdriver (no reactions, hidden), on when opted in, unchanged for real users', () => {
+  const auto = run({ webdriver: true, notices: [notice('Submission sent.')] });
+  assert.deepEqual(auto.reaction(), []);
+  assert.equal(auto.attrs['data-mascot'], 'off');
+  auto.click(s => s === '[data-mascot-toggle]');
+  assert.equal(auto.attrs['data-mascot'], 'off', 'the menu toggle does not switch it on during automation');
+  assert.equal(auto.store['moodle-mascot'], undefined);
+  assert.deepEqual(run({ webdriver: true, optIn: true, notices: [notice('Submission sent.')] }).reaction(), ['jump']);
+  assert.deepEqual(run({ webdriver: false, notices: [notice('Submission sent.')] }).reaction(), ['jump']);
+  assert.equal(run({ webdriver: true, optIn: true, store: { 'moodle-mascot': 'off' } }).attrs['data-mascot'], 'off', 'user choice still wins');
 });

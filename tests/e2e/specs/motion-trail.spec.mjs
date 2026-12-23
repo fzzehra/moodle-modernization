@@ -2,6 +2,10 @@
 // Örnek veri kullanıcısıyla yalnız okur. Gelişmiş gezinme tuvali siliyordu; fare hareket ettikçe iz geri gelmiyordu.
 import { test, expect } from '@playwright/test';
 
+// Otomasyonda süslü efektler varsayılan kapalıdır (js/*.js, navigator.webdriver); bu dosya efektin kendisini sınar ve açıkça açar.
+const enableEffects = context => context.addInitScript(() => localStorage.setItem('moodle-fx-automation', 'on'));
+test.beforeEach(async ({ context }) => { await enableEffects(context); });
+
 const user = 'ogrenci1';
 
 const canvas = page => page.locator('canvas.app-trail');

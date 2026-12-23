@@ -9,7 +9,7 @@ const css = readFileSync(new URL('effects.css', web), 'utf8');
 const theme = readFileSync(new URL('theme.css', web), 'utf8');
 const razor = readFileSync(new URL('../Layout/EffectsMenu.razor', web), 'utf8');
 
-function run({ date = '2026-07-10T12:00:00', store = {}, reduced = false, coarse = false, hidden = false, textRect = null } = {}) {
+function run({ date = '2026-07-10T12:00:00', store = {}, reduced = false, coarse = false, hidden = false, textRect = null, webdriver, optIn = false } = {}) {
   const handlers = {}, attrs = {}, frames = [], canvases = [], win = {};
   let now = 0, mediaHandlers = [];
   const drawn = { arc: 0 };
@@ -28,7 +28,9 @@ function run({ date = '2026-07-10T12:00:00', store = {}, reduced = false, coarse
     createRange: () => ({ selectNodeContents() {}, getBoundingClientRect: () => textRect }),
     addEventListener: (t, h) => { handlers[t] = h; },
   };
+  if (optIn) store['moodle-fx-automation'] = 'on';
   Object.assign(win, {
+    navigator: webdriver === undefined ? undefined : { webdriver },
     matchMedia: q => ({ matches: q.includes('reduced') ? reduced : coarse, addEventListener: (_, h) => mediaHandlers.push(h) }),
     requestAnimationFrame: cb => frames.push(cb), performance: { now: () => now },
     getComputedStyle: () => ({ getPropertyValue: () => '#abcdef' }), innerWidth: 800, innerHeight: 600,
@@ -144,4 +146,14 @@ test('particles are not drawn over text rectangles, so text contrast is unaffect
   const frame = options => { const page = run({ date: '2026-01-15T12:00:00', ...options }); page.handlers.pointermove(); page.advance(100); page.step(); return page.drawn.arc; };
   assert.ok(frame({}) > 0, 'drawn without text');
   assert.equal(frame({ textRect: { left: -50, top: -50, right: 900, bottom: 700, width: 950, height: 750 } }), 0, 'skipped over text');
+});
+
+test('automation: season effects are off by default under webdriver, on when opted in, and unchanged for real users', () => {
+  assert.equal(run({ webdriver: true }).attrs['data-season'], undefined);
+  assert.equal(run({ webdriver: true }).frames.length, 0);
+  assert.equal(run({ webdriver: true, optIn: true }).attrs['data-season'], 'summer');
+  assert.equal(run({ webdriver: false }).attrs['data-season'], 'summer');
+  assert.equal(run().attrs['data-season'], 'summer');
+  // gerçek kullanıcının kendi kapatması her zaman geçerlidir
+  assert.equal(run({ webdriver: true, optIn: true, store: { 'moodle-season-fx': 'off' } }).attrs['data-season'], undefined);
 });

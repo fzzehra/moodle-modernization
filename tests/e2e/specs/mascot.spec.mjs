@@ -3,6 +3,9 @@
 // (p.crs-notice[role=status]) DOM'a eklenerek sınanır. Metinler SubmissionForm, GradeEditor ve AdvisorRequests kaynağından alınmıştır.
 import { test, expect } from '@playwright/test';
 
+// Otomasyonda süslü efektler varsayılan kapalıdır (js/*.js, navigator.webdriver); bu dosya efektin kendisini sınar ve açıkça açar.
+const enableEffects = context => context.addInitScript(() => localStorage.setItem('moodle-fx-automation', 'on'));
+test.beforeEach(async ({ context }) => { await enableEffects(context); });
 
 const user = 'ogrenci1';
 const owl = page => page.locator('.app-mascot');
@@ -83,6 +86,7 @@ test('narrow screens hide the owl', async ({ page }) => {
 
 test('with reduced motion the owl stays still and nothing reacts', async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1366, height: 900 } });
+  await enableEffects(context);
   const page = await context.newPage();
   await login(page);
   await expect(owl(page)).toBeVisible();

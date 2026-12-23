@@ -11,6 +11,13 @@
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     var enabled = true;
     try { if (localStorage.getItem(KEY) === 'off') enabled = false; } catch (e) { }
+    // Otomasyonda (navigator.webdriver) süslü efektler varsayılan kapalıdır: tam ekran tuval ve animasyonlar başsız tarayıcıda
+    // yazılım çiziminde ana iş parçacığını doldurur ve uzun e2e senaryolarını yavaşlatır. Efekt testleri localStorage
+    // 'moodle-fx-automation' = 'on' ile açıkça açar. Gerçek kullanıcılar (webdriver false) etkilenmez.
+    var automated = false;
+    try { automated = (window.navigator || {}).webdriver === true && localStorage.getItem('moodle-fx-automation') !== 'on'; }
+    catch (e) { automated = (window.navigator || {}).webdriver === true; }
+    if (automated) enabled = false;
 
     // SubmissionForm.razor ("Submission sent."), GradeEditor.razor ("Grade saved…"), AdvisorRequests.razor ("Request approved; …").
     var RULES = [
@@ -180,6 +187,7 @@
         var target = event.target;
         if (!target.closest) return;
         if (target.closest('[data-mascot-toggle]')) {
+            if (automated) return;
             enabled = !enabled;
             try { localStorage.setItem(KEY, enabled ? 'on' : 'off'); } catch (e) { }
             applyAttribute(); syncUi();

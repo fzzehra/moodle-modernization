@@ -2,6 +2,10 @@
 // Örnek veri (ogrenci1) gerekir; sarmalayıcı yalnız çağrıları sayar, geçişi değiştirmez.
 import { test, expect } from '@playwright/test';
 
+// Otomasyonda süslü efektler varsayılan kapalıdır (js/*.js, navigator.webdriver); bu dosya efektin kendisini sınar ve açıkça açar.
+const enableEffects = context => context.addInitScript(() => localStorage.setItem('moodle-fx-automation', 'on'));
+test.beforeEach(async ({ context }) => { await enableEffects(context); });
+
 const user = 'ogrenci1';
 
 async function login(page) {
@@ -67,6 +71,7 @@ test('a course link morphs into the course page (course-hero) and the name is re
 
 test('prefers-reduced-motion: navigation works without any transition', async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
+  await enableEffects(context);
   const page = await context.newPage();
   await login(page); await instrument(page);
   await menu(page, 'courses').click();
@@ -77,6 +82,7 @@ test('prefers-reduced-motion: navigation works without any transition', async ({
 
 test('without View Transitions support navigation is normal', async ({ browser }) => {
   const context = await browser.newContext();
+  await enableEffects(context);
   await context.addInitScript(() => { Object.defineProperty(Document.prototype, 'startViewTransition', { value: undefined, configurable: true }); });
   const page = await context.newPage();
   await login(page);

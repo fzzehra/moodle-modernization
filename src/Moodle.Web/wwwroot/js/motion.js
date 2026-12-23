@@ -7,10 +7,16 @@
     var fine = window.matchMedia('(pointer: fine)');
     var enabled = true;
     try { enabled = localStorage.getItem(key) !== 'off'; } catch (e) { }
+    // Otomasyonda (navigator.webdriver) süslü efektler varsayılan kapalıdır: tam ekran tuval ve animasyonlar başsız tarayıcıda
+    // yazılım çiziminde ana iş parçacığını doldurur ve uzun e2e senaryolarını yavaşlatır. Efekt testleri localStorage
+    // 'moodle-fx-automation' = 'on' ile açıkça açar. Gerçek kullanıcılar (webdriver false) etkilenmez.
+    var automated = false;
+    try { automated = (window.navigator || {}).webdriver === true && localStorage.getItem('moodle-fx-automation') !== 'on'; }
+    catch (e) { automated = (window.navigator || {}).webdriver === true; }
 
     var canvas = null, context = null, particles = [], frame = 0, color = '';
 
-    function allowed() { return enabled && fine.matches && !reduced.matches; }
+    function allowed() { return enabled && !automated && fine.matches && !reduced.matches; }
 
     function apply() {
         var button = document.querySelector('[data-trail-toggle]');
@@ -98,7 +104,7 @@
 
     // Metin düğümünün değeri yazılır (düğüm değişmez). Metni başkası değiştirirse (gelişmiş gezinme) sayaç bırakır.
     function countUp(element) {
-        if (counted.has(element) || reduced.matches) return;
+        if (counted.has(element) || reduced.matches || automated) return;
         var node = element.firstChild;
         if (!node || node.nodeType !== 3 || !/^\s*\d+\s*$/.test(node.nodeValue)) return;
         counted.add(element);

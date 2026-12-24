@@ -206,7 +206,9 @@ jobs:
         run: python3 tests/prepare_allure.py allure-results coverage "$K6_SUMMARY"
       - name: Allure HTML raporu
         if: always()
-        run: tests/e2e/node_modules/.bin/allure generate allure-results --single-file -o allure-report
+        run: |
+          tests/e2e/node_modules/.bin/allure generate allure-results --single-file -o allure-report
+          python3 tests/allure_features.py allure-report/index.html
       - uses: actions/upload-artifact@v4
         if: always()
         with:

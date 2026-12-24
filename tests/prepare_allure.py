@@ -5,6 +5,7 @@ import uuid
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from allure_features import annotate, load_matrix
 from k6_metrics import performance_metrics
 
 results = Path(sys.argv[1])
@@ -92,6 +93,7 @@ def reject_constant(value):
     raise ValueError(value)
 
 
+native = {}
 for path in playwright:
     try:
         record = json.loads(path.read_text(encoding="utf-8-sig"), parse_constant=reject_constant)
@@ -106,6 +108,13 @@ for path in playwright:
         mark_missing(f"Playwright ({path.name})")
         # Preserve the raw input outside Allure's result file pattern.
         path.rename(path.with_suffix(".json.invalid"))
+
+    else:
+        native[path] = record
+
+
+for path in annotate(native, load_matrix()):
+    path.write_text(json.dumps(native[path]), encoding="utf-8")
 
 
 if not playwright:

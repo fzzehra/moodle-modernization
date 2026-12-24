@@ -15,7 +15,8 @@
     catch (e) { automated = (window.navigator || {}).webdriver === true; }
     var SEASONS = ['winter', 'spring', 'summer', 'autumn'];
     var KEY_SEASON = 'moodle-season', KEY_FX = 'moodle-season-fx';
-    var IDLE = 30000, FRAME = 33;
+    // Tuval yarı çözünürlükte (CSS ile tam ekrana gerilir) ve 15 kare/sn: parçacıklar küçük ve yumuşaktır; yazılım çizimde yük bunun dörtte biridir.
+    var IDLE = 30000, FRAME = 66, SCALE = 0.5;
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     var touch = window.matchMedia('(pointer: coarse), (hover: none)');
 
@@ -81,7 +82,9 @@
         // Gelişmiş gezinme, sunucu HTML'inde olmayan tuvali silebilir.
         if (!canvas.isConnected) document.body.appendChild(canvas);
         var w = window.innerWidth, h = window.innerHeight;
-        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+        var cw = Math.round(w * SCALE), ch = Math.round(h * SCALE);
+        if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+        context.setTransform(SCALE, 0, 0, SCALE, 0, 0);
     }
 
     function count(name) {
@@ -148,7 +151,7 @@
         if (!colors) readColors();
         if (kind !== season()) reset();
         if (holesDirty || now - holesAt > HOLE_EVERY) gatherHoles(now);
-        var w = canvas.width, h = canvas.height, t = now / 1000;
+        var w = window.innerWidth, h = window.innerHeight, t = now / 1000;
         context.clearRect(0, 0, w, h);
         context.globalAlpha = colors.alpha;
         parts.forEach(function (p) {
@@ -192,7 +195,7 @@
 
     function clearCanvas() {
         parts = [];
-        if (context) context.clearRect(0, 0, canvas.width, canvas.height);
+        if (context) { context.setTransform(1, 0, 0, 1, 0, 0); context.clearRect(0, 0, canvas.width, canvas.height); }
     }
 
     // Etkileşim sayacını yeniler; döngü durmuşsa ve çalışabilirse başlatır. İşleyiciler yalnız bunu yapar.

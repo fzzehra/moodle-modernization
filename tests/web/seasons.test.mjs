@@ -157,3 +157,15 @@ test('automation: season effects are off by default under webdriver, on when opt
   // gerçek kullanıcının kendi kapatması her zaman geçerlidir
   assert.equal(run({ webdriver: true, optIn: true, store: { 'moodle-season-fx': 'off' } }).attrs['data-season'], undefined);
 });
+
+test('performance: the canvas is half resolution and a frame is drawn at most every 66 ms (15 fps)', () => {
+  const page = run();
+  page.advance(100); page.step();
+  assert.equal(page.canvases[0].width, 400);
+  assert.equal(page.canvases[0].height, 300);
+  const before = page.drawn.arc;
+  page.advance(20); page.step(); // 20 ms later: skipped
+  assert.equal(page.drawn.arc, before);
+  page.advance(60); page.step(); // 80 ms after the last drawn frame
+  assert.ok(page.drawn.arc > before);
+});

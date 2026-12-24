@@ -1,6 +1,12 @@
 name: CI
 
 on:
+  workflow_dispatch:
+    inputs:
+      run_k6:
+        description: "FILE-NFR-01 k6 ölçümünü çalıştır"
+        type: boolean
+        default: false
   pull_request:
   push:
     branches: [main]
@@ -112,6 +118,50 @@ jobs:
           name: playwright-report
           path: coverage/playwright/
           if-no-files-found: ignore
+      - name: k6 FILE-NFR-01 (50 VU)
+        if: inputs.run_k6
+        shell: bash
+        run: |
+          file_id=$(docker compose -f docker/docker-compose.yml -f docker/docker-compose.v2-test.yml \
+            exec -T modern-db psql -U moodle -d moodle_modern -Atc \
+            "SELECT f.\"Id\" FROM file_entry f JOIN \"AspNetUsers\" u ON u.\"Id\"=f.\"ContextId\"
+             WHERE u.\"UserName\"='ogretmen1' AND f.\"OwnerUserId\"=u.\"Id\"
+               AND f.\"Component\"='user' AND f.\"Area\"='private' AND f.\"ItemId\"=0
+               AND f.\"Name\"='performans-ornek.txt' AND f.\"Status\"='active'
+               AND f.\"DeletedAt\" IS NULL AND f.\"SizeBytes\">0")
+          [[ "$file_id" =~ ^[0-9]+$ ]] || { echo "::error::Expected one active FILE-NFR-01 fixture"; exit 1; }
+          mkdir "$RUNNER_TEMP/k6"
+          measure() {
+            docker run --rm -i --network host -e BASE=http://127.0.0.1:8180 \
+              -e FILE_ID="$file_id" -e VUS=50 -e SECONDS_PER_RUN="$1" \
+              grafana/k6:1.0.0 run --quiet --no-usage-report - < ortam/testler/file-nfr01/download.js
+          }
+          # k6 exit 99 means a threshold failed. Warm-up is not a measured run.
+          measure 10 > /dev/null || {
+            code=$?
+            if (( code != 99 )); then exit "$code"; fi
+            echo "::warning::Warm-up threshold failed (excluded from measurements)"
+          }
+          status=0
+          for run in 1 2 3; do
+            # Keep valid metrics even on exit 99. Never publish setup_data (cookie).
+            out="$RUNNER_TEMP/k6/run$run.summary.json"
+            measure 30 | jq -es 'select(length == 1) | .[0] | select(.metrics | type == "object") | {metrics}' > "$out.tmp" || {
+              codes=("${PIPESTATUS[@]}")
+              if (( codes[0] != 0 && codes[0] != 99 )); then exit "${codes[0]}"; fi
+              if (( codes[1] != 0 )); then exit "${codes[1]}"; fi
+              status=99
+            }
+            mv "$out.tmp" "$out"
+          done
+          exit "$status"
+      - name: k6 özetleri
+        if: always() && inputs.run_k6
+        uses: actions/upload-artifact@v4
+        with:
+          name: k6-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/k6/*.summary.json
+          if-no-files-found: error
       - name: Uygulama günlükleri (hata durumunda)
         if: failure()
         run: docker compose -f docker/docker-compose.yml -f docker/docker-compose.v2-test.yml logs --no-color | tail -300
@@ -144,9 +194,16 @@ jobs:
           pattern: coverage
           merge-multiple: true
           path: coverage
+      - uses: actions/download-artifact@v4
+        if: always() && inputs.run_k6
+        with:
+          name: k6-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/k6
       - name: JUnit ve Playwright sonuçlarını hazırla
         if: always()
-        run: python3 tests/prepare_allure.py allure-results coverage
+        env:
+          K6_SUMMARY: ${{ inputs.run_k6 && format('{0}/k6', runner.temp) || '' }}
+        run: python3 tests/prepare_allure.py allure-results coverage "$K6_SUMMARY"
       - name: Allure HTML raporu
         if: always()
         run: tests/e2e/node_modules/.bin/allure generate allure-results --single-file -o allure-report

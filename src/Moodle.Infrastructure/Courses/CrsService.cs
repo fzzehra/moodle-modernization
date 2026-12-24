@@ -13,7 +13,7 @@ namespace Moodle.Infrastructure.Courses;
 // gate/logger: K1/K3 (docs/ADV-Ortak-Sozlesmeler-v3.md §6). gate null ise (ADV'siz birim testleri) yalnızca CRS ders kilidi alınır.
 public sealed class CrsService(CrsDbContext db, IStudentCapacityGate? gate = null, ILogger<CrsService>? logger = null,
     ICourseDeletionGuard? deletionGuard = null, TimeProvider? clock = null)
-    : ICourseDirectory, ICourseCatalogQuery, IEnrolmentQuery, IAssignmentLearnerQuery
+    : ICourseDirectory, ICourseCatalogQuery, IEnrolmentQuery, IAssignmentLearnerQuery, ICourseTeacherQuery
 {
     private readonly CrsQueryCache cache = new();
     private readonly ILogger log = logger ?? NullLogger<CrsService>.Instance;
@@ -82,57 +82,31 @@ public sealed class CrsService(CrsDbContext db, IStudentCapacityGate? gate = nul
             .Select(c => new CourseInfo(c.Id, c.CategoryId, c.FullName, c.ShortName, c.Visible, c.StartDate, c.EndDate))
             .ToList();
 
-    public async Task<bool> IsActivelyEnrolledAsync(
-        int userId, int courseId, CancellationToken ct = default)
+    private IQueryable<CourseEnrolment> ActiveEnrolments(int courseId)
     {
-        var now = DateTimeOffset.UtcNow;
-        return await db.Enrolments.AsNoTracking()
-            .AnyAsync(x =>
-                x.UserId == userId &&
-                x.CourseId == courseId &&
-                !x.Suspended &&
-                (!x.StartsAt.HasValue || x.StartsAt <= now) &&
-                (!x.EndsAt.HasValue || x.EndsAt > now), ct);
+        var now = UtcNowAtDatabasePrecision(time);
+        return db.Enrolments.AsNoTracking().Where(x => x.CourseId == courseId && !x.Suspended
+            && (!x.StartsAt.HasValue || x.StartsAt <= now)
+            && (!x.EndsAt.HasValue || x.EndsAt > now));
     }
 
-    public async Task<string?> FindActiveRoleAsync(int userId, int courseId, CancellationToken ct = default)
-    {
-        var now = DateTimeOffset.UtcNow;
-        return await db.Enrolments.AsNoTracking()
-            .Where(x =>
-                x.UserId == userId &&
-                x.CourseId == courseId &&
-                !x.Suspended &&
-                (!x.StartsAt.HasValue || x.StartsAt <= now) &&
-                (!x.EndsAt.HasValue || x.EndsAt > now))
-            .Select(x => x.Role)
-            .SingleOrDefaultAsync(ct);
-    }
+    public Task<bool> IsActivelyEnrolledAsync(int userId, int courseId, CancellationToken ct = default) =>
+        ActiveEnrolments(courseId).AnyAsync(x => x.UserId == userId, ct);
 
-    public async Task<IReadOnlyList<int>> ListEnrolledUserIdsAsync(
-        int courseId, CancellationToken ct = default)
-    {
-        var now = DateTimeOffset.UtcNow;
-        return await db.Enrolments.AsNoTracking()
-            .Where(x =>
-                x.CourseId == courseId &&
-                !x.Suspended &&
-                (!x.StartsAt.HasValue || x.StartsAt <= now) &&
-                (!x.EndsAt.HasValue || x.EndsAt > now))
-            .Select(x => x.UserId)
-            .ToListAsync(ct);
-    }
+    public Task<string?> FindActiveRoleAsync(int userId, int courseId, CancellationToken ct = default) =>
+        ActiveEnrolments(courseId).Where(x => x.UserId == userId)
+            .Select(x => x.Role).SingleOrDefaultAsync(ct);
 
-    // ASG individual submissions: active Student enrolments only, never all enrolled roles.
-    public async Task<IReadOnlyList<int>> ListRequiredLearnerIdsAsync(int courseId, CancellationToken ct = default)
-    {
-        var now = DateTimeOffset.UtcNow;
-        return await db.Enrolments.AsNoTracking()
-            .Where(x => x.CourseId == courseId && x.Role == "Student" && !x.Suspended
-                && (!x.StartsAt.HasValue || x.StartsAt <= now)
-                && (!x.EndsAt.HasValue || x.EndsAt > now))
+    public async Task<IReadOnlyList<int>> ListEnrolledUserIdsAsync(int courseId, CancellationToken ct = default) =>
+        await ActiveEnrolments(courseId).Select(x => x.UserId).ToListAsync(ct);
+
+    public async Task<IReadOnlyList<int>> ListRequiredLearnerIdsAsync(int courseId, CancellationToken ct = default) =>
+        await ActiveEnrolments(courseId).Where(x => x.Role == "Student")
             .Select(x => x.UserId).Distinct().OrderBy(id => id).ToListAsync(ct);
-    }
+
+    public async Task<IReadOnlyList<int>> ListActiveTeacherIdsAsync(int courseId, CancellationToken ct = default) =>
+        await ActiveEnrolments(courseId).Where(x => x.Role == "Teacher" || x.Role == "EditingTeacher")
+            .Select(x => x.UserId).Distinct().OrderBy(id => id).ToListAsync(ct);
 
     public Task<List<Course>> ListCoursesAsync(
         CancellationToken ct = default) =>

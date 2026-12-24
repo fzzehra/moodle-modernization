@@ -109,6 +109,7 @@ public static class DependencyInjection
         services.AddScoped<CrsService>();
         services.AddScoped<ICourseDirectory>(sp => sp.GetRequiredService<CrsService>());
         services.AddScoped<IEnrolmentQuery>(sp => sp.GetRequiredService<CrsService>());
+        services.AddScoped<ICourseTeacherQuery>(sp => sp.GetRequiredService<CrsService>());
         services.AddScoped<IAssignmentLearnerQuery>(sp => sp.GetRequiredService<CrsService>());
 
         // PLAN: İrem (WBS-4). Müfredat girdisi CRS'nin gerçek ICourseCatalogQuery'sindendir. ADV henüz
@@ -238,6 +239,7 @@ public static class DependencyInjection
         services.AddScoped<SeedRunner>();
         services.AddScoped<ISeedContributor, Moodle.Infrastructure.Assignments.AsgSampleSeedContributor>();
         services.AddScoped<ISeedContributor, CrsSeedContributor>();   // CRS örnek verisi
+        services.AddScoped<ISeedContributor, Moodle.Infrastructure.Advising.AdvSampleSeedContributor>();
         services.AddScoped<ISeedContributor, FilesSeedContributor>(); // FILE örnek verisi (İrem)
         return services;
     }

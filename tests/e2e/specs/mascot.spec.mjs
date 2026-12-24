@@ -153,3 +153,24 @@ test('the keyboard can focus the owl and make it wave, fully visible even over c
   await expect(owl(page)).toHaveClass(/is-wave/);
   await expect.poll(() => owl(page).evaluate(el => Number(getComputedStyle(el).opacity))).toBeCloseTo(1, 1);
 });
+
+test('the owl outline and lines are near-black in the dark theme and unchanged in the light theme; the eyes stay readable', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await login(page);
+  const read = () => page.evaluate(() => {
+    const css = (sel, prop) => getComputedStyle(document.querySelector(sel))[prop];
+    return { theme: document.documentElement.getAttribute('data-theme'), body: css('.mc .mc-body', 'stroke'), line: css('.mc .mc-line', 'stroke'),
+      cap: css('.mc .mc-cap', 'stroke'), wing: css('.mc .mc-wing-r .mc-body', 'stroke'), eye: css('.mc .mc-eye', 'fill'), pupil: css('.mc .mc-pupil', 'fill') };
+  });
+  for (const theme of ['dark', 'light']) {
+    await page.evaluate(t => localStorage.setItem('moodle-theme', t), theme);
+    await page.reload();
+    await expect(owl(page)).toBeVisible();
+    const c = await read();
+    expect(c.theme).toBe(theme);
+    const ink = theme === 'dark' ? 'rgb(18, 17, 22)' : 'rgb(0, 29, 57)';
+    for (const stroke of [c.body, c.line, c.cap, c.wing]) expect(stroke).toBe(ink);
+    expect(c.pupil).toBe(ink);
+    expect(c.eye).toBe(theme === 'dark' ? 'rgb(244, 242, 248)' : 'rgb(255, 255, 255)'); // eye white differs from pupil
+  }
+});

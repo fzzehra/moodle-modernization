@@ -220,3 +220,13 @@ test('automation: the mascot is off under webdriver (no reactions, hidden), on w
   assert.deepEqual(run({ webdriver: false, notices: [notice('Submission sent.')] }).reaction(), ['jump']);
   assert.equal(run({ webdriver: true, optIn: true, store: { 'moodle-mascot': 'off' } }).attrs['data-mascot'], 'off', 'user choice still wins');
 });
+
+test('css: the owl outline, pupils and eye whites use the mascot ink/paper tokens; dark ink is #121116, light values are unchanged', () => {
+  const theme = readFileSync(new URL('../../src/Moodle.Web/wwwroot/theme.css', import.meta.url), 'utf8');
+  const mascot = readFileSync(new URL('../../src/Moodle.Web/wwwroot/mascot.css', import.meta.url), 'utf8');
+  assert.match(mascot, /\.mc \* \{ stroke:var\(--mascot-ink\)/);
+  assert.match(mascot, /\.mc-pupil \{ fill:var\(--mascot-ink\)/);
+  assert.match(mascot, /\.mc-belly,\.mc \.mc-eye \{ fill:var\(--mascot-paper\)/);
+  assert.match(theme.slice(0, theme.indexOf('[data-theme="dark"]')), /--mascot-ink:#001d39; --mascot-paper:#ffffff;/);
+  assert.match(theme.slice(theme.indexOf('[data-theme="dark"]')), /--mascot-ink:#121116; --mascot-paper:#f4f2f8;/);
+});

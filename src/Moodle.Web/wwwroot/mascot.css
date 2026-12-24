@@ -10,11 +10,11 @@ html[data-mascot="off"] .app-mascot { display:none; }
 @media (max-width:900px) { .app-mascot { display:none; } }
 @media print { .app-mascot,canvas.app-confetti { display:none; } }
 
-.mc * { stroke:var(--fg); stroke-width:2.4; stroke-linejoin:round; stroke-linecap:round; }
+.mc * { stroke:var(--mascot-ink); stroke-width:2.4; stroke-linejoin:round; stroke-linecap:round; }
 .mc .mc-body { fill:var(--accent); }
-.mc .mc-belly,.mc .mc-eye { fill:var(--card); }
-.mc .mc-pupil { fill:var(--fg); stroke:none; }
-.mc .mc-shine { fill:var(--card); stroke:none; }
+.mc .mc-belly,.mc .mc-eye { fill:var(--mascot-paper); }
+.mc .mc-pupil { fill:var(--mascot-ink); stroke:none; }
+.mc .mc-shine { fill:var(--mascot-paper); stroke:none; }
 .mc .mc-beak,.mc .mc-tassel { fill:var(--season-sun); }
 .mc .mc-cap { fill:var(--fg); }
 .mc .mc-line { fill:none; }

@@ -1,0 +1,19 @@
+{
+  "cloc_version": "1.98",
+  "languages": {
+    "PHP": {
+      "files": 445,
+      "blank": 16690,
+      "comment": 45457,
+      "code": 80290
+    },
+    "JavaScript": {
+      "files": 69,
+      "blank": 1188,
+      "comment": 4220,
+      "code": 7236
+    }
+  },
+  "total_code": 87526,
+  "total_files": 514
+}

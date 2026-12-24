@@ -196,3 +196,23 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: inceleme bekliyor.
 **Harcanan süre:** İnsan: ölçülmedi · YZ ile çalışma: ölçülmedi (23–24.12.2026 oturumları)
 **Kanıt:** Bu değişikliğin PR'ı (Seray açacak). `DomainEventTests` 20/20, `DomainEventsPostgresTests` 12/12. Tüm koşu (24.12.2026, main `9660e33` üstünde): birim 993/993, entegrasyon 902 geçti, 2 atlandı. Ekip yanıtlarından sonraki değişiklik (`GradeChange`, main `fb4260a` üstünde): birim 994/994; entegrasyonda yalnız ilgili sınıflar koşuldu.
+
+## 19. C4 diyagramları ve CodeCharta haritası (24.12.2026)
+
+**Model ve sürüm:** Claude Opus 5.6 (Claude Code, bulut oturumu)
+**Kullanılan adım(lar):** Kaynak kod inceleme, diyagram çizme, statik ölçüm, betik ve belge yazma
+**Verilen bağlam:** main `fb4260a`, Moodle `cfe123f2`, WBS-2 §2, NTF ortak olay sözleşmesi, `quality/scope`
+**Yapılan iş:** Eski ve yeni sistem için bağlam, konteyner ve bileşen diyagramları ([C4](mimari/C4-diyagramlari.md)); iki sistemin [CodeCharta haritaları](mimari/codecharta/README.md) ve bunları üreten `quality/scripts/codecharta.py`. Uygulama kodu değişmedi.
+**Yapılan düzeltmeler:** İlk ölçümde `target` adlı klasördeki 8 PHP dosyası ve 54 Razor dosyası sayılmamıştı; betikte düzeltildi. İnsan düzeltmesi: inceleme bekliyor.
+**Harcanan süre:** İnsan: ölçülmedi · YZ ile çalışma: ölçülmedi
+**Kanıt:** Haritalardaki dosyalar kapsam listesiyle birebir aynı (514 ve 289). PR'ı Seray açacak.
+
+## 20. Metrik tablosu ve SchemaSpy ER şemaları (24.12.2026)
+
+**Model ve sürüm:** Claude Opus 5.6 (Claude Code, bulut oturumu)
+**Kullanılan adım(lar):** Ölçüm ortamı kurma, ölçüm betikleri yazma, belge yazma
+**Verilen bağlam:** 24.12.2026 görev dağılımı, `quality/scope`, WBS-5 ve WBS-6 ölçüm kayıtları, Moodle 5.3.1 kaynağı
+**Yapılan iş:** İki sistemin boş veritabanı PostgreSQL 17'de kuruldu; cloc, lizard ve tür sayımı koşuldu; SchemaSpy ile üç ER görseli üretildi; [metrik belgesi](mimari-karsilastirma-metrikler.md) yazıldı. Sonar ve k6 değerleri mevcut kayıtlardan alındı. Uygulama kodu değişmedi.
+**Yapılan düzeltmeler:** 20,4 sn ile 63–151 ms karşılaştırması eşit koşullu olmadığı için tabloya T-FILE-15 değerleri (90,57 / 42,57 ms) kondu. İnsan düzeltmesi: inceleme bekliyor.
+**Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ~0,2 saat (oturum süresi, tahmin)
+**Kanıt:** `ortam/testler/metrik-karsilastirma/`; bu değişikliğin PR'ı (Seray açacak).

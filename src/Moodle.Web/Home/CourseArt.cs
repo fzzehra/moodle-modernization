@@ -11,6 +11,9 @@ public enum CourseArtKind { General, Programming, Database, DataStructures }
 /// </summary>
 public static class CourseArt
 {
+    // Statik alanlar yazıldığı sırayla ilklenir: zaman aşımı, ByName'den önce tanımlı olmalıdır.
+    private static readonly TimeSpan MatchTimeout = TimeSpan.FromSeconds(1);
+
     // Sıra önemlidir: "Veritabanı" ve "Veri Yapıları", daha genel "programlama"dan önce denenir.
     private static readonly (CourseArtKind Kind, Regex Words)[] ByName =
     [
@@ -39,7 +42,7 @@ public static class CourseArt
         return null;
     }
 
-    private static Regex Words(string pattern) => new(@"(?<![a-z0-9])(?:" + pattern + ")", RegexOptions.CultureInvariant | RegexOptions.Compiled);
+    private static Regex Words(string pattern) => new(@"(?<![a-z0-9])(?:" + pattern + ")", RegexOptions.CultureInvariant | RegexOptions.Compiled, MatchTimeout);
 
     /// <summary>Türkçe büyük/küçük harf ve aksanları katlar: İ, I, ı → i; ğ, ş, ü, ö, ç → g, s, u, o, c; sonra küçük harf.</summary>
     internal static string Fold(string text)

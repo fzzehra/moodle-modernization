@@ -221,7 +221,7 @@
     private static DateTimeOffset Local(DateTimeOffset value) => value.ToLocalTime();
     private string Today => F.Today;
     private string Greeting => F.Greeting;
-    private string Summary => F.Summary(_data!);
+    private string Summary => DashboardFormat.Summary(_data!);
     private string DueText(DateTimeOffset due) => F.DueText(due);
     private string DueClass(DateTimeOffset due) => F.IsSoon(due) ? "app-due-soon" : "";
     private static (string Area, string Code) Badge(string shortName) => DashboardFormat.Badge(shortName);

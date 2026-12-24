@@ -64,7 +64,7 @@
             // Parçacıklar metnin arkasından geçebilir: koyu temada daha koyu renk ve düşük alfa (--season-p-*), kontrast için.
             snow: color('p-snow'), leaf: [color('p-leaf-a'), color('p-leaf-b'), color('p-leaf-c')],
             petal: [color('p-petal-a'), color('p-petal-b')], wing: [color('p-wing-a'), color('p-wing-b')],
-            alpha: parseFloat(color('p-alpha')) || 0.4
+            alpha: Number.parseFloat(color('p-alpha')) || 0.4
         };
     }
 

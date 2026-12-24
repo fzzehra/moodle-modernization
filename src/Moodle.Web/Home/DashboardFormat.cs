@@ -19,7 +19,7 @@ public sealed record DashboardFormat(DateTimeOffset NowUtc)
         _ => "Good evening",
     };
 
-    public string Summary(DashboardData data)
+    public static string Summary(DashboardData data)
     {
         var soon = data.DueThisWeek;
         var courses = data.Courses.Count == 1 ? "1 course" : $"{data.Courses.Count} courses";

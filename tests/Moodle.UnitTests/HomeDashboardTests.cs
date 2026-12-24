@@ -17,6 +17,8 @@ namespace Moodle.UnitTests;
 public sealed class HomeDashboardTests
 {
     private static readonly DateTimeOffset Now = new(2026, 12, 15, 9, 0, 0, TimeSpan.Zero);
+    private static readonly string[] SubmitPermissions = ["mod/assign:submit"];
+    private static readonly string[] GradePermissions = ["mod/assign:grade"];
     private const string Perms = "capabilities=mod%2Fassign%3Asubmit%2Cmod%2Fassign%3Agrade";
 
     private static HttpResponseMessage Respond(GrdWebRequest r) => r.PathAndQuery switch
@@ -27,8 +29,8 @@ public sealed class HomeDashboardTests
             new { id = 8, categoryId = 1, fullName = "Databases", shortName = "DB201", visible = true },
             new { id = 9, categoryId = 1, fullName = "Not mine", shortName = "NM1", visible = true },
         }),
-        "/api/v1/auth/permissions?courseId=7&" + Perms => Json(new { courseId = 7, permissions = new[] { "mod/assign:submit" } }),
-        "/api/v1/auth/permissions?courseId=8&" + Perms => Json(new { courseId = 8, permissions = new[] { "mod/assign:grade" } }),
+        "/api/v1/auth/permissions?courseId=7&" + Perms => Json(new { courseId = 7, permissions = SubmitPermissions }),
+        "/api/v1/auth/permissions?courseId=8&" + Perms => Json(new { courseId = 8, permissions = GradePermissions }),
         "/api/v1/auth/permissions?courseId=9&" + Perms => Json(new { courseId = 9, permissions = Array.Empty<string>() }),
         "/api/v1/courses/7/assignments" => Json(new[]
         {
@@ -174,7 +176,7 @@ public sealed class HomeDashboardTests
         Assert.Equal(5, data.Grades.Count);
         Assert.Equal(83, data.AveragePercent); // (5×80 + 95) / 6 = 82,5; azami puanı 0 olan kalem sayılmaz
         Assert.Equal(new DashboardCourseAverage(7, "SE101", "Software Engineering", 83), Assert.Single(data.CourseAverages));
-        Assert.EndsWith("7 deadlines this week.", new DashboardFormat(Now).Summary(data));
+        Assert.EndsWith("7 deadlines this week.", DashboardFormat.Summary(data));
     }
 
     private static BunitContext SignedIn(GrdWebHandler handler)
@@ -215,7 +217,7 @@ public sealed class HomeDashboardTests
     public void Home_of_a_teacher_has_no_chart()
     {
         using var handler = Handler(r => r.PathAndQuery == "/api/v1/auth/permissions?courseId=7&" + Perms
-            ? Json(new { courseId = 7, permissions = new[] { "mod/assign:grade" } }) : Respond(r));
+            ? Json(new { courseId = 7, permissions = GradePermissions }) : Respond(r));
         using var context = SignedIn(handler);
         var home = context.Render<Home>();
 

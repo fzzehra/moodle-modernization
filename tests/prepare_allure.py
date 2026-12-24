@@ -11,6 +11,47 @@ missing = []
 playwright = list(results.glob("*-result.json"))
 
 
+def coverage_counts(directory):
+    reports = list(directory.rglob("coverage.cobertura.xml"))
+    if len(reports) != 1:
+        print(f"{directory}: expected one coverage report, found {len(reports)}", file=sys.stderr)
+        return {}
+    try:
+        root = ET.parse(reports[0]).getroot()
+    except (OSError, ET.ParseError) as error:
+        print(f"{directory}: {error}", file=sys.stderr)
+        return {}
+    return root.attrib if root.tag == "coverage" else {}
+
+
+def format_ratio(covered, total):
+    try:
+        covered, total = int(covered), int(total)
+    except (TypeError, ValueError):
+        return "N/A"
+    if not 0 <= covered <= total or total == 0:
+        return "N/A"
+    return f"{covered / total:.2%} ({covered}/{total})"
+
+
+def write_metrics(directory):
+    # Allure Environment uses stable scope.metric keys, independent of test results.
+    metrics = {}
+    for suite in ("Unit", "Integration"):
+        counts = coverage_counts(directory / suite)
+        for metric, field in (("LineCoverage", "lines"), ("BranchCoverage", "branches")):
+            metrics[f"{suite}.{metric}"] = format_ratio(
+                counts.get(f"{field}-covered"), counts.get(f"{field}-valid")
+            )
+    (results / "environment.properties").write_text(
+        "".join(f"{key}={value}\n" for key, value in metrics.items()), encoding="utf-8"
+    )
+
+
+if len(sys.argv) > 2:
+    write_metrics(Path(sys.argv[2]))
+
+
 def mark_missing(source):
     missing.append(source)
     identifier = str(uuid.uuid4())
@@ -67,4 +108,3 @@ if not playwright:
 
 if missing:
     sys.exit("Eksik veya geçersiz sonuçlar: " + ", ".join(missing))
-

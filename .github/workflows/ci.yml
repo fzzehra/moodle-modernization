@@ -18,10 +18,14 @@ jobs:
       - name: Derle
         run: dotnet build Moodle.slnx --no-restore -c Release
       - name: Birim ve entegrasyon testi (Testcontainers) + kapsam
-        run: >
-          dotnet test Moodle.slnx --no-build -c Release
-          --collect:"XPlat Code Coverage" --results-directory ./coverage
-          --logger "junit;LogFilePath=${{ github.workspace }}/coverage/TEST-{assembly}.xml"
+        run: |
+          status=0
+          for suite in Unit Integration; do
+            dotnet test "tests/Moodle.${suite}Tests" --no-build -c Release \
+              --collect:"XPlat Code Coverage" --results-directory "./coverage/$suite" \
+              --logger "junit;LogFilePath=$GITHUB_WORKSPACE/coverage/TEST-{assembly}.xml" || status=$?
+          done
+          exit "$status"
       - name: Allure (dotnet)
         if: always()
         uses: actions/upload-artifact@v4
@@ -135,9 +139,14 @@ jobs:
           pattern: results-*
           merge-multiple: true
           path: allure-results
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: coverage
+          merge-multiple: true
+          path: coverage
       - name: JUnit ve Playwright sonuçlarını hazırla
         if: always()
-        run: python3 tests/prepare_allure.py allure-results
+        run: python3 tests/prepare_allure.py allure-results coverage
       - name: Allure HTML raporu
         if: always()
         run: tests/e2e/node_modules/.bin/allure generate allure-results --single-file -o allure-report

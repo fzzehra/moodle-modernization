@@ -5,6 +5,8 @@ import uuid
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from k6_metrics import performance_metrics
+
 results = Path(sys.argv[1])
 results.mkdir(parents=True, exist_ok=True)
 missing = []
@@ -34,7 +36,7 @@ def format_ratio(covered, total):
     return f"{covered / total:.2%} ({covered}/{total})"
 
 
-def write_metrics(directory):
+def write_metrics(directory, performance):
     # Allure Environment uses stable scope.metric keys, independent of test results.
     metrics = {}
     for suite in ("Unit", "Integration"):
@@ -43,13 +45,16 @@ def write_metrics(directory):
             metrics[f"{suite}.{metric}"] = format_ratio(
                 counts.get(f"{field}-covered"), counts.get(f"{field}-valid")
             )
+    metrics.update(performance)
+    escapes = str.maketrans({"\\": "\\\\", "\r": " ", "\n": " "})
     (results / "environment.properties").write_text(
-        "".join(f"{key}={value}\n" for key, value in metrics.items()), encoding="utf-8"
+        "".join(f"{key}={str(value).translate(escapes)}\n" for key, value in metrics.items()), encoding="utf-8"
     )
 
 
+performance, performance_failed = performance_metrics(sys.argv[3] if len(sys.argv) > 3 else None)
 if len(sys.argv) > 2:
-    write_metrics(Path(sys.argv[2]))
+    write_metrics(Path(sys.argv[2]), performance)
 
 
 def mark_missing(source):
@@ -108,3 +113,6 @@ if not playwright:
 
 if missing:
     sys.exit("Eksik veya geçersiz sonuçlar: " + ", ".join(missing))
+
+if performance_failed:
+    sys.exit("k6: check thresholds and summary files")

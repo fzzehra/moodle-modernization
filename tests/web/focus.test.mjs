@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { compileScript } from './_load.mjs';
 
 const web = new URL('../../src/Moodle.Web/wwwroot/', import.meta.url);
 const script = readFileSync(new URL('js/focus.js', web), 'utf8');
@@ -25,7 +26,7 @@ function run() {
     addEventListener: (type, handler) => { handlers[type] = handler; },
   };
   class MutationObserver { constructor(callback) { mutated = callback; } observe() {} }
-  new Function('document', 'MutationObserver', script)(document, MutationObserver);
+  compileScript('js/focus.js', ['document', 'MutationObserver'])(document, MutationObserver);
   return {
     attributes, document,
     key: () => handlers.keydown({}), pointer: () => handlers.pointerdown({}), mutate: () => mutated(),

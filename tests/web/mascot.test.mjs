@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { compileScript } from './_load.mjs';
 
 const web = new URL('../../src/Moodle.Web/wwwroot/', import.meta.url);
 const script = readFileSync(new URL('js/mascot.js', web), 'utf8');
@@ -44,7 +45,7 @@ function run({ store = {}, reduced = false, loading = false, nav = 'navigate', n
   };
   const localStorage = { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = v; } };
   class MutationObserver { constructor(cb) { observers.push(cb); } observe() {} }
-  new Function('window', 'document', 'localStorage', 'MutationObserver', script)(win, document, localStorage, MutationObserver);
+  compileScript('js/mascot.js', ['window', 'document', 'localStorage', 'MutationObserver'])(win, document, localStorage, MutationObserver);
   const page = {
     win, owl, classes, attrs, store, toggle, created, notices, handlers, frames,
     start: () => handlers.DOMContentLoaded?.(),

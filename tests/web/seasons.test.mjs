@@ -2,9 +2,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { compileScript } from './_load.mjs';
 
 const web = new URL('../../src/Moodle.Web/wwwroot/', import.meta.url);
 const script = readFileSync(new URL('js/seasons.js', web), 'utf8');
+
 const css = readFileSync(new URL('effects.css', web), 'utf8');
 const theme = readFileSync(new URL('theme.css', web), 'utf8');
 const razor = readFileSync(new URL('../Layout/EffectsMenu.razor', web), 'utf8');
@@ -40,7 +42,7 @@ function run({ date = '2026-07-10T12:00:00', store = {}, reduced = false, coarse
   class MutationObserver { constructor() {} observe() {} }
   const RealDate = Date;
   class FakeDate extends RealDate { constructor(...a) { super(...(a.length ? a : [date])); } }
-  new Function('window', 'document', 'localStorage', 'MutationObserver', 'Date', script)(win, document, localStorage, MutationObserver, FakeDate);
+  compileScript('js/seasons.js', ['window', 'document', 'localStorage', 'MutationObserver', 'Date'])(win, document, localStorage, MutationObserver, FakeDate);
   return { drawn, attrs, store, frames, canvases, handlers, toggle, select, details, win, advance: ms => { now += ms; },
     step() { const f = frames.shift(); if (f) f(now); }, media: () => mediaHandlers };
 }

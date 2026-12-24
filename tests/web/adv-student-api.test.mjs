@@ -1,10 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { loadModule } from "./_load.mjs";
 
 // ADV 1 (ADV-FR-02, 03, 05, 06): öğrenci kayıt sayfalarının tarayıcı taşıması.
-const source = await readFile(new URL("../../src/Moodle.Web/wwwroot/adv-student-api.js", import.meta.url), "utf8");
-const { send } = await import("data:text/javascript;base64," + Buffer.from(source).toString("base64"));
+const { send } = await loadModule("adv-student-api.js");
 globalThis.document = { baseURI: "http://localhost/app/" };
 globalThis.location = { origin: "http://localhost" };
 

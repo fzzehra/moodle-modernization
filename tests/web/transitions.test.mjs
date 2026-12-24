@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import vm from 'node:vm';
+import { runScript } from './_load.mjs';
 
 const web = new URL('../../src/Moodle.Web/', import.meta.url);
 const script = readFileSync(new URL('wwwroot/js/transitions.js', web), 'utf8');
@@ -22,7 +22,7 @@ function run({ supported = true, reduced = false, blazor = true, path = '/', web
   const localStorage = { getItem: k => (k === 'moodle-fx-automation' && optIn ? 'on' : null) };
   const window = { navigator: webdriver === undefined ? undefined : { webdriver }, matchMedia: () => ({ matches: reduced }), Blazor: blazor ? { addEventListener: (n, f) => { (blazorListeners[n] ||= []).push(f); } } : undefined };
   const context = { localStorage, document, window, location, Blazor: window.Blazor, URL, Date, setTimeout, clearTimeout, Promise, MutationObserver: class { observe() {} disconnect() {} } };
-  vm.runInNewContext(script, context);
+  runScript('js/transitions.js', context);
   const click = (href) => (listeners.click || []).forEach(f => f({ target: { closest: () => ({ href, target: '', hasAttribute: () => false, closest: () => null }) }, defaultPrevented: false, button: 0 }));
   const fire = (name) => (blazorListeners[name] || []).forEach(f => f({}));
   return { listeners, blazorListeners, calls, classes, click, fire, location };

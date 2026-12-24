@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { compileScript } from './_load.mjs';
 
 const web = new URL('../../src/Moodle.Web/wwwroot/', import.meta.url);
 const script = readFileSync(new URL('js/motion.js', web), 'utf8');
@@ -37,7 +38,7 @@ function run({ saved, reduced = false, fine = true, numbers = [], webdriver, opt
   };
   const localStorage = { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = v; } };
   class MutationObserver { constructor(callback) { mutated = callback; } observe() {} }
-  new Function('window', 'document', 'localStorage', 'MutationObserver', script)(window, document, localStorage, MutationObserver);
+  compileScript('js/motion.js', ['window', 'document', 'localStorage', 'MutationObserver'])(window, document, localStorage, MutationObserver);
   return {
     store, frames, canvases, stats, pressed,
     move: (pointerType = 'mouse') => handlers.pointermove({ pointerType, clientX: 10, clientY: 10 }),

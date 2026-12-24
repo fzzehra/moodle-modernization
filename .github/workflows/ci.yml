@@ -12,6 +12,21 @@ on:
     branches: [main]
 
 jobs:
+  feature-matrix:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/feature_matrix.py --github
+      - uses: actions/upload-artifact@v4
+        with:
+          name: feature-matrix
+          path: docs/ozellik-eslestirme-paneli.html
+          if-no-files-found: error
+
   build-test:
     runs-on: ubuntu-latest
     steps:

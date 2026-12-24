@@ -1,15 +1,17 @@
 """Run with python scripts/feature_matrix.py to rebuild the offline dashboard."""
+import argparse
 import csv
+import os
 from html import escape
 from pathlib import Path, PurePosixPath
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 TEMPLATE = "ozellik-eslestirme-matrisi.csv"
 OUTPUT = "ozellik-eslestirme-paneli.html"
 
 
-def evidence(value):
+def evidence(value, blob=None):
     """Allow web URLs and repository files, never executable URL schemes."""
     value = value.strip()
     if not value or "\\" in value or any(ord(c) < 32 for c in value):
@@ -27,36 +29,52 @@ def evidence(value):
             target = (DOCS / PurePosixPath(path)).resolve()
             if not target.is_relative_to(DOCS.parent) or not target.is_file():
                 return "Kanıt bulunamadı"
+            if blob:
+                repo_path = quote(target.relative_to(DOCS.parent).as_posix())
+                value = f"{blob}/{repo_path}" + url._replace(path="").geturl()
     except (ValueError, OSError):
         return "—"
     return f'<a href="{escape(value)}" target="_blank" rel="noopener noreferrer">Kanıt ↗</a>'
 
 
+def read_csv(path):
+    try:
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            reader = csv.reader(stream, strict=True)
+            for row in reader:
+                yield reader.line_num, row
+    except (csv.Error, UnicodeError) as error:
+        raise ValueError(f"{path.name} satır {max(1, reader.line_num)}: CSV okunamadı ({error})") from error
+
+
 def rows():
-    with (DOCS / TEMPLATE).open(encoding="utf-8-sig", newline="") as stream:
-        header = next(csv.reader(stream))
+    _, header = next(read_csv(DOCS / TEMPLATE), (0, []))
+    if len(header) != 11:
+        raise ValueError(f"{TEMPLATE}: şablonda 11 sütun bekleniyor")
     for path in sorted(DOCS.glob("ozellik-eslestirme-*.csv")):
         if path.name == TEMPLATE:
             continue
-        with path.open(encoding="utf-8-sig", newline="") as stream:
-            reader = csv.reader(stream)
-            if next(reader, []) != header:
-                raise ValueError(f"{path.name} şablon başlıklarıyla eşleşmiyor")
-            for row in reader:
-                if not any(cell.strip() for cell in row):
-                    continue
-                if len(row) != 11 or not all(row[i].strip() for i in (0, 1, 7, 8)):
-                    raise ValueError(f"{path.name} satır {reader.line_num} eksik veya hatalı")
-                yield [cell.strip() for cell in row]
+        reader = read_csv(path)
+        if next(reader, (0, []))[1] != header:
+            raise ValueError(f"{path.name} satır 1: başlıklar {TEMPLATE} ile eşleşmiyor")
+        for line, row in reader:
+            if not row:
+                continue
+            if len(row) != len(header):
+                raise ValueError(f"{path.name} satır {line}: 11 sütun bekleniyor, {len(row)} bulundu")
+            for i in (0, 1, 7, 8):
+                if not row[i].strip():
+                    raise ValueError(f"{path.name} satır {line}: {header[i]} boş olamaz")
+            yield [cell.strip() for cell in row]
 
 
-def render(row):
+def render(row, blob=None):
     module, code, old, new, test, before, after, kind, status, reason = map(escape, row[:10])
     return f"""<tr>
 <td><b>{code}</b><small>{module}</small><span class="tag">{kind}</span></td>
 <td><div>{old}</div><small>{before}</small></td>
 <td><div>{new}</div><small>{after}</small></td>
-<td><strong>{status}</strong><div>{test}</div>{evidence(row[10])}</td>
+<td><strong>{status}</strong><div>{test}</div>{evidence(row[10], blob)}</td>
 <td>{reason}</td>
 </tr>"""
 
@@ -98,7 +116,7 @@ strong{display:block;color:var(--tone,#116756);margin-bottom:6px}
 a{display:inline-block;color:#156294;margin-top:8px;font-weight:600}
 #empty{padding:24px;text-align:center}footer{color:#526475;font-size:13px;margin:12px 0}
 </style>
-<header><div><section><p>MOODLE · MODERNİZASYON</p><h1>Özellik eşleştirme</h1></section>
+<header><div><section><p>MOODLE · MODERNİZASYON</p><h1>Özellik eşleştirme</h1>__COMMIT__</section>
 <div class="totals" aria-live="polite"><div><b id="requirements"></b>gereksinim</div>
 <div><b id="scenarios"></b>senaryo</div></div></div></header>
 <main>
@@ -188,8 +206,26 @@ update();
 """
 
 
-if __name__ == "__main__":
-    content = "\n".join(render(row) for row in rows())
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--github", action="store_true", help="Pin evidence to the GitHub Actions checkout")
+    args = parser.parse_args()
+    blob = None
+    commit = ""
+    if args.github:
+        sha = os.environ["GITHUB_SHA"]
+        blob = f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/blob/{sha}"
+        commit = f'<div style="overflow-wrap:anywhere">Commit <code>{escape(sha)}</code></div>'
+    try:
+        content = "\n".join(render(row, blob) for row in rows())
+    except (ValueError, OSError) as error:
+        parser.error(str(error))
+    if not content:
+        parser.error("Modül CSV dosyalarında senaryo bulunamadı")
     output = DOCS / OUTPUT
-    output.write_text(PAGE.replace("__ROWS__", content), encoding="utf-8")
+    output.write_text(PAGE.replace("__COMMIT__", commit).replace("__ROWS__", content), encoding="utf-8")
     print(output)
+
+
+if __name__ == "__main__":
+    main()

@@ -22,6 +22,7 @@ public sealed class CrsPostgresFixture : IAsyncLifetime
         // K1: CRS Student yazımları ADV kontenjan kilidine ve sınırına katılır; ADV aynı veritabanındadır.
         await using var adv = CreateAdvContext();
         await adv.Database.MigrateAsync();
+        await EventsTestDatabase.MigrateAsync(_container.GetConnectionString());
     }
 
     public Moodle.Infrastructure.Advising.AdvDbContext CreateAdvContext() => new(

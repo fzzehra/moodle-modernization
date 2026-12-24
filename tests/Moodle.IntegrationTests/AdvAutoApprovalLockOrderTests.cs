@@ -123,7 +123,8 @@ public sealed class AdvAutoApprovalLockOrderTests(CrsPostgresFixture fixture) : 
         await using var decisionCrs = fixture.CreateContext();
         var decisions = new AdvAdvisorDecisionService(new TestUser(advisor), new NoCapabilities(), decisionAdv, decisionCrs,
             new AdvAdvisorAssignmentQuery(decisionAdv), new AdvPrerequisiteQuery(decisionAdv, decisionCrs),
-            new AdvStudentCapacityGate(decisionAdv, decisionCrs), new CrsCourseEnrolmentCommand(decisionCrs), TimeProvider.System);
+            new AdvStudentCapacityGate(decisionAdv, decisionCrs), new CrsCourseEnrolmentCommand(decisionCrs), TimeProvider.System,
+            new AdvTestEvents(fixture));
         await using var autoAdv = fixture.CreateAdvContext();
         await using var autoCrs = fixture.CreateContext();
         var requests = Service(auto, autoAdv, autoCrs);
@@ -164,7 +165,7 @@ public sealed class AdvAutoApprovalLockOrderTests(CrsPostgresFixture fixture) : 
     private AdvEnrolmentRequestService Service(int user, AdvDbContext adv, CrsDbContext crs, IStudentCapacityGate? gate = null) =>
         new(new TestUser(user), new NoCapabilities(), adv, crs, new CrsService(crs), new AdvPrerequisiteQuery(adv, crs),
             new AdvCapacityQuery(adv, crs), new AdvAdvisorAssignmentQuery(adv), gate ?? new AdvStudentCapacityGate(adv, crs),
-            new CrsCourseEnrolmentCommand(crs));
+            new CrsCourseEnrolmentCommand(crs), new AdvTestEvents(fixture));
 
     private async Task<int> CourseAsync(int? max = null, bool requiresApproval = false)
     {

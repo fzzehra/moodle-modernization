@@ -4,6 +4,7 @@ using Moodle.Application.Abstractions;
 using Moodle.Application.Advising;
 using Moodle.Application.Auth;
 using Moodle.Application.Errors;
+using Moodle.Application.Events;
 using Moodle.Domain.Advising;
 using Moodle.Infrastructure.Courses;
 using Npgsql;
@@ -28,7 +29,8 @@ public sealed class AdvEnrolmentRequestService(
     ICapacityQuery capacity,
     IAdvisorAssignmentQuery advisors,
     IStudentCapacityGate gate,
-    ICourseEnrolmentCommand command) : IEnrolmentRequestService
+    ICourseEnrolmentCommand command,
+    IDomainEventPublisher events) : IEnrolmentRequestService
 {
     private readonly PrerequisiteVisibility _visibility = new(courses, policy);
 
@@ -161,6 +163,9 @@ public sealed class AdvEnrolmentRequestService(
             adv.Entry(request).State = EntityState.Detached;
             throw AppException.Conflict(AdvErrorCodes.RequestPending, "You have a pending request for this course.");
         }
+        if (request.RequiresAdvisorApproval)
+            await events.PublishAsync(new EnrolmentRequestCreated(courseId, request.Id, userId, userId),
+                transaction.GetDbTransaction(), ct);
         await transaction.CommitAsync(ct);
         return request;
     }

@@ -266,7 +266,7 @@ public sealed class AdvLifecycleWritePathsTests(CrsPostgresFixture fixture) : IC
         var crs = fixture.CreateContext();
         var service = new AdvEnrolmentRequestService(new TestUser(user), new NoCapabilities(), adv, crs,
             new CrsService(crs), new AdvPrerequisiteQuery(adv, crs), new AdvCapacityQuery(adv, crs),
-            new AdvAdvisorAssignmentQuery(adv), new AdvStudentCapacityGate(adv, crs), new CrsCourseEnrolmentCommand(crs));
+            new AdvAdvisorAssignmentQuery(adv), new AdvStudentCapacityGate(adv, crs), new CrsCourseEnrolmentCommand(crs), new AdvTestEvents(fixture));
         return new Scope { Adv = adv, Crs = crs, Service = service };
     }
 

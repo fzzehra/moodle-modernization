@@ -77,6 +77,7 @@ public sealed class AdvCourseDeletedExtensionTests : IAsyncLifetime
         var replayed = await adv.EnrolmentRequests.AsNoTracking().OrderBy(row => row.StudentUserId).ToListAsync();
         Assert.Equal(rows.Select(row => (row.Status, row.CourseDeletedAt, row.Version)),
             replayed.Select(row => (row.Status, row.CourseDeletedAt, row.Version)));
+        Assert.Empty(await AdvTestEvents.ForCourseAsync(_database, deleted));
     }
 
     [Fact]

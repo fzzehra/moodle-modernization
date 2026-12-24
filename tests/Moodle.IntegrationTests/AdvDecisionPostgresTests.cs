@@ -3,6 +3,7 @@ using Moodle.Application.Abstractions;
 using Moodle.Application.Advising;
 using Moodle.Application.Auth;
 using Moodle.Application.Errors;
+using Moodle.Application.Events;
 using Moodle.Domain.Advising;
 using Moodle.Domain.Courses;
 using Moodle.Infrastructure.Advising;
@@ -74,7 +75,8 @@ public sealed class AdvDecisionPostgresTests(CrsPostgresFixture fixture) : IClas
     }
 
     private Scope Open(int? user, int[]? managers = null, Func<ICourseEnrolmentCommand, ICourseEnrolmentCommand>? wrap = null,
-        Func<IAdvisorAssignmentQuery, IAdvisorAssignmentQuery>? wrapAdvisors = null, TimeProvider? clock = null)
+        Func<IAdvisorAssignmentQuery, IAdvisorAssignmentQuery>? wrapAdvisors = null, TimeProvider? clock = null,
+        bool failAfterWrite = false)
     {
         var adv = fixture.CreateAdvContext();
         var crs = fixture.CreateContext();
@@ -82,7 +84,7 @@ public sealed class AdvDecisionPostgresTests(CrsPostgresFixture fixture) : IClas
         IAdvisorAssignmentQuery advisors = new AdvAdvisorAssignmentQuery(adv);
         var service = new AdvAdvisorDecisionService(new TestUser(user), new TestPolicy(managers ?? []), adv, crs,
             wrapAdvisors is null ? advisors : wrapAdvisors(advisors), new AdvPrerequisiteQuery(adv, crs), new AdvStudentCapacityGate(adv, crs),
-            wrap is null ? command : wrap(command), clock ?? TimeProvider.System);
+            wrap is null ? command : wrap(command), clock ?? TimeProvider.System, new AdvTestEvents(fixture, failAfterWrite));
         return new Scope { Adv = adv, Crs = crs, Service = service };
     }
 
@@ -245,6 +247,8 @@ public sealed class AdvDecisionPostgresTests(CrsPostgresFixture fixture) : IClas
 
         await using var s = Open(advisor);
         var result = await s.Service.DecideAsync(id, Approve("  uygun  "));
+        Assert.Equal(new EnrolmentRequestDecided(course, id, student, true, advisor),
+            Assert.Single(await AdvTestEvents.ForCourseAsync(fixture, course)));
 
         Assert.Equal((EnrolmentRequestStatus.Approved, advisor, "uygun", 2L),
             (result.Status, result.DecidedByUserId!.Value, result.Reason!, result.Version));
@@ -297,6 +301,8 @@ public sealed class AdvDecisionPostgresTests(CrsPostgresFixture fixture) : IClas
         Assert.Equal((EnrolmentRequestStatus.Rejected, advisor, "Ön koşul dersini önce alın.", 2L),
             (result.Status, result.DecidedByUserId!.Value, result.Reason!, result.Version));
         Assert.Equal(result.DecidedAt, (await ReadAsync(id)).DecidedAt);
+        Assert.Equal(new EnrolmentRequestDecided(course, id, student, false, advisor),
+            Assert.Single(await AdvTestEvents.ForCourseAsync(fixture, course)));
         Assert.Null(await EnrolmentAsync(course, student));
     }
 
@@ -432,6 +438,24 @@ public sealed class AdvDecisionPostgresTests(CrsPostgresFixture fixture) : IClas
     }
 
     [Fact]
+    public async Task Publication_failure_rolls_back_decision_and_event_then_reapproval_publishes_once()
+    {
+        int advisor = NextUser(), student = NextUser(), course = await CourseAsync();
+        await AssignAsync(advisor, student);
+        var id = await RequestAsync(course, student);
+        await using (var failed = Open(advisor, failAfterWrite: true))
+            await Assert.ThrowsAsync<AdvTestEvents.WriteFailure>(() => failed.Service.DecideAsync(id, Approve()));
+        await AssertStillPendingAsync(id);
+        Assert.Empty(await AdvTestEvents.ForCourseAsync(fixture, course));
+
+        await using var retry = Open(advisor);
+        await retry.Service.DecideAsync(id, Approve());
+        Assert.Equal(1, await StudentCountAsync(course));
+        Assert.Equal(new EnrolmentRequestDecided(course, id, student, true, advisor),
+            Assert.Single(await AdvTestEvents.ForCourseAsync(fixture, course)));
+    }
+
+    [Fact]
     public async Task ADV_FR_04_partial_failure_keeps_request_pending_and_reapproval_completes_it()
     {
         int advisor = NextUser(), student = NextUser(), course = await CourseAsync(max: 3);
@@ -530,6 +554,8 @@ public sealed class AdvDecisionPostgresTests(CrsPostgresFixture fixture) : IClas
         var error = Assert.IsType<AppException>(Assert.Single(both, t => t.IsFaulted).Exception!.InnerException);
         Assert.Equal((409, "version_conflict"), (error.StatusCode, error.Code));
         Assert.Equal(winner.Status, (await ReadAsync(id)).Status);
+        Assert.Equal(new EnrolmentRequestDecided(course, id, student, winner.Status == EnrolmentRequestStatus.Approved, advisor),
+            Assert.Single(await AdvTestEvents.ForCourseAsync(fixture, course)));
         Assert.Equal(winner.Status == EnrolmentRequestStatus.Approved ? 1 : 0, await StudentCountAsync(course));
     }
     // ------------------------------------------------------------- ADV-NFR-01: liste sorgu sayısı (altıncı sözleşme)
@@ -628,6 +654,7 @@ public sealed class AdvDecisionPostgresTests(CrsPostgresFixture fixture) : IClas
         await using var s = Open(advisor);
         var decision = kind == AdvisorDecision.Approve ? Approve() : Reject("ders kapanıyor");
         await Fails(() => s.Service.DecideAsync(id, decision), 409, AdvAdvisorDecisionService.CourseDeleted);
+        Assert.Empty(await AdvTestEvents.ForCourseAsync(fixture, course));
         await AssertStillPendingAsync(id);
         Assert.Null(await EnrolmentAsync(course, student));
     }

@@ -186,3 +186,13 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: inceleme bekliyor.
 **Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ~0,4 saat (oturum süresi, 10.12.2026, tahmin)
 **Kanıt:** Bu değişikliğin PR'ı (Seray açacak).
+
+## 18. NTF ortak olay sözleşmesi ve olay altyapısı
+
+**Model ve sürüm:** Claude Opus 5.6 (Claude Code, bulut oturumu)
+**Kullanılan adım(lar):** Eski Moodle kaynağında bildirim analizi, tasarım ve sözleşme yazımı, hedef dilde kod üretme, migration, birim ve PostgreSQL testi yazımı
+**Verilen bağlam:** Zehra'nın NTF planı ve kararları (23.12.2026), Moodle 5.3.1 `cfe123f2` (`mod/assign`, `message/output/popup`, `course`), `CrsEventDispatcher`, `GrdItemProvisioner`, ADV bağlantı yapılandırması
+**Yapılan iş:** `docs/NTF-Ortak-Olay-Sozlesmesi.md`; `Moodle.Application/Events` (beş olay türü, yayıncı ve dinleyici arayüzleri); `Moodle.Infrastructure/Events` (`domain_events`, `domain_event_deliveries`, `InitialEvents` migration'ı, aynı transaction'da yayın, yeniden denemeli dağıtım görevi, 30 günlük temizlik). Henüz hiçbir modül olay yayınlamıyor, dinleyici yok.
+**Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: inceleme bekliyor.
+**Harcanan süre:** İnsan: ölçülmedi · YZ ile çalışma: ölçülmedi (23–24.12.2026 oturumları)
+**Kanıt:** Bu değişikliğin PR'ı (Seray açacak). `DomainEventTests` 20/20, `DomainEventsPostgresTests` 12/12. Tüm koşu (24.12.2026, main `9660e33` üstünde): birim 993/993, entegrasyon 902 geçti, 2 atlandı. Ekip yanıtlarından sonraki değişiklik (`GradeChange`, main `fb4260a` üstünde): birim 994/994; entegrasyonda yalnız ilgili sınıflar koşuldu.

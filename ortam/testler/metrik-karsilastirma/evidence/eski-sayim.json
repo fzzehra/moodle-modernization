@@ -1,0 +1,41 @@
+{
+  "dosya": {
+    ".php": 445,
+    ".js": 69
+  },
+  "csharp_turleri": {},
+  "karmasiklik": {
+    ".php": {
+      "fonksiyon": 3571,
+      "ortalama_cc": 4.29,
+      "medyan_cc": 2,
+      "en_yuksek_cc": 223,
+      "cc_10_ustu": 304,
+      "cc_15_ustu": 163,
+      "ortalama_uzunluk": 19.3,
+      "en_karmasik_5": [
+        "223 file_pluginfile (public/lib/filelib.php)",
+        "107 grade_category::aggregate_values_and_adjust_bounds (public/lib/grade/grade_category.php)",
+        "99 user::fill_table_recursive (public/grade/report/user/classes/report/user.php)",
+        "91 assign_grading_table::__construct (public/mod/assign/gradingtable.php)",
+        "87 assign::add_grade_form_elements (public/mod/assign/locallib.php)"
+      ]
+    },
+    ".js": {
+      "fonksiyon": 755,
+      "ortalama_cc": 2.05,
+      "medyan_cc": 1,
+      "en_yuksek_cc": 16,
+      "cc_10_ustu": 10,
+      "cc_15_ustu": 1,
+      "ortalama_uzunluk": 9.2,
+      "en_karmasik_5": [
+        "16 handle (public/course/yui/src/management/js/category.js)",
+        "15 (anonymous) (public/course/amd/src/actions.js)",
+        "15 (anonymous) (public/course/yui/src/dragdrop/js/section.js)",
+        "14 handleBulkSortByaction (public/course/yui/src/management/js/console.js)",
+        "14 getBulkActions (public/mod/assign/amd/src/bulkactions/grading/bulk_actions.js)"
+      ]
+    }
+  }
+}

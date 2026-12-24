@@ -1,0 +1,48 @@
+{
+  "dosya": {
+    ".cs": 222,
+    ".razor": 54,
+    ".js": 13
+  },
+  "csharp_turleri": {
+    "record": 169,
+    "class": 233,
+    "enum": 19,
+    "record struct": 4,
+    "interface": 39
+  },
+  "karmasiklik": {
+    ".cs": {
+      "fonksiyon": 751,
+      "ortalama_cc": 3.66,
+      "medyan_cc": 2,
+      "en_yuksek_cc": 52,
+      "cc_10_ustu": 51,
+      "cc_15_ustu": 23,
+      "ortalama_uzunluk": 10.9,
+      "en_karmasik_5": [
+        "52 SectionRequest::MapCrsEndpoints (src/Moodle.Api/Courses/CrsEndpoints.cs)",
+        "49 DraftUploadService::AddAsync (src/Moodle.Infrastructure/Files/DraftUploadService.cs)",
+        "45 CrsEnrolmentsStep::RunAsync (src/Moodle.Infrastructure/Migration/Crs/CrsEnrolmentsStep.cs)",
+        "39 CrsCoursesStep::RunAsync (src/Moodle.Infrastructure/Migration/Crs/CrsCoursesStep.cs)",
+        "38 AuthUsersStep::RunAsync (src/Moodle.Infrastructure/Migration/Auth/AuthUsersStep.cs)"
+      ]
+    },
+    ".js": {
+      "fonksiyon": 132,
+      "ortalama_cc": 3.85,
+      "medyan_cc": 3.0,
+      "en_yuksek_cc": 13,
+      "cc_10_ustu": 8,
+      "cc_15_ustu": 0,
+      "ortalama_uzunluk": 7.7,
+      "en_karmasik_5": [
+        "13 send (src/Moodle.Web/wwwroot/adv-student-api.js)",
+        "13 covering (src/Moodle.Web/wwwroot/js/mascot.js)",
+        "12 (anonymous) (src/Moodle.Web/wwwroot/js/mascot.js)",
+        "12 (anonymous) (src/Moodle.Web/wwwroot/js/transitions.js)",
+        "12 start (src/Moodle.Web/wwwroot/js/transitions.js)"
+      ]
+    }
+  }
+}

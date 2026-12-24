@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "module": "CRS",
+  "commit": "3293a4e6378b8885e5f4d61925ce780de85753eb",
+  "runUtc": "20261224T193740452431Z",
+  "dirty": false,
+  "sdk": "10.0.402",
+  "stryker": "5.1.0",
+  "coverlet": "10.1.1",
+  "sourceProject": "Moodle.Infrastructure.csproj",
+  "testProject": "tests/Moodle.IntegrationTests/Moodle.IntegrationTests.csproj",
+  "files": [
+    "Courses/CourseSectionService.cs",
+    "Courses/CrsCourseDeletionJobs.cs",
+    "Courses/CrsCourseDeletionProcessor.cs",
+    "Courses/CrsCourseEnrolmentCommand.cs",
+    "Courses/CrsCourseOperationRegistry.cs",
+    "Courses/CrsDatabaseConfiguration.cs",
+    "Courses/CrsDbContext.cs",
+    "Courses/CrsDbContextFactory.cs",
+    "Courses/CrsEventDispatchWorker.cs",
+    "Courses/CrsEventDispatcher.cs",
+    "Courses/CrsQueryCache.cs",
+    "Courses/CrsSeedContributor.cs",
+    "Courses/CrsService.cs"
+  ],
+  "mode": "both",
+  "smoke": false,
+  "testFilter": null,
+  "status": "incomplete",
+  "mutation": null,
+  "coverage": null
+}

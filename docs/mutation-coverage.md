@@ -34,3 +34,33 @@ ASG Api ayrıca `AssignmentEndpoints.cs` dosyasını içerir. Ortak kod, Razor i
 - [Mutation skoru](https://stryker-mutator.io/docs/mutation-testing-elements/mutant-states-and-metrics/) = 100 × (Killed + Timeout) / (Killed + Timeout + Survived + NoCoverage). CompileError, RuntimeError ve Ignored ayrı sayılır. Pending veya tanınmayan durum varsa skor verilmez.
 - Line ve branch yüzdeleri ayrı hesaplanır. Her biri için kapsanan ve toplam sayı saklanır. Eksik ölçüm veya boş payda `null` olur. Araç hatasında `incomplete` işaretli koşu yayımlanmaz.
 - Yüzdeleri ortalamayın. Aynı SHA, araç sürümleri ve test koşullarında ayrık kapsamlar için pay ve paydaları ayrı toplayın. Örtüşen Unit ve Integration sonuçlarını ayrı tutun. Betik genel skor hesaplamaz.
+
+## Allure Environment
+
+CI checkout ile gelen `docs/measurements` özetlerini `historical` olarak gösterir.
+PR sırasında ölçüm başlatılmaz. Yeni bir yerel koşuyu paylaşmak için aşağıdaki
+komuta yalnız ilgili koşu dizinini veya modül kökünü verin. Çıktıyı gözden geçirip
+yalnız üretilen `summary.json` dosyalarını PR'a ekleyin. Ham raporlar yerelde kalır.
+Aynı özet tekrar aktarılabilir, farklı içerik mevcut dosyanın üzerine yazılmaz.
+
+```powershell
+python tests/mutation_metrics.py --archive coverage/measurements/CRS
+python tests/mutation_metrics.py docs/measurements
+```
+
+Yerelde hazırlık varsayılan olarak `coverage/measurements` okur.
+Hazır JUnit ve Playwright sonuçlarıyla PowerShell örneği:
+
+```powershell
+python tests/mutation_metrics.py coverage/measurements
+python --% tests/prepare_allure.py allure-results coverage "" docs/measurements
+tests/e2e/node_modules/.bin/allure generate allure-results --single-file -o allure-report
+python tests/allure_features.py allure-report/index.html
+```
+
+Üçüncü argüman isteğe bağlı k6 özet dizinidir. Dördüncü argümandan başlayarak birden fazla ölçüm kökü verilebilir.
+`Mutation.*` satırları her koşuyu ayrı gösterir. SHA karşılaştırması CI'da
+`GITHUB_SHA`, yerelde HEAD ile yapılır. `DIFFERENT` geçmiş ölçümü belirtir.
+`Not run` ölçüm yok, `empty` ilgili kapsam boş, `incomplete` sonuçlar geçersiz
+anlamına gelir. Eski özetlerde süre `N/A` kalır. Yeni özetlerde `durationSeconds`
+ölçüm adımlarının toplam süresini saniye olarak verir.

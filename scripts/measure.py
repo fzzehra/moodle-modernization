@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+from time import monotonic
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -161,14 +162,17 @@ def main():
     }
     print(out, flush=True)
     save(out / "summary.json", summary)
+    start = monotonic()
     try:
         measure(args, project, assembly, selected, test_filter, out, summary)
     except (OSError, ValueError, KeyError, TypeError, AttributeError, ET.ParseError,
             subprocess.CalledProcessError) as error:
+        summary["durationSeconds"] = round(monotonic() - start, 3)
         summary["error"] = str(error)
         save(out / "summary.json", summary)
         raise
 
+    summary["durationSeconds"] = round(monotonic() - start, 3)
     issues = []
     empty = []
     if args.mode != "mutation":

@@ -1,16 +1,14 @@
 /* Uygulamanın tek renk, yazı tipi, köşe ve gölge kaynağı (açık ve koyu). Değerler onaylanan tasarımdandır
    (.local/design/stitch); metin/zemin çiftleri tests/web/theme.test.mjs ile en az 4,5:1 olarak denetlenir. */
 
-@font-face { font-family:'Red Hat Display'; font-style:normal; font-weight:600 800; font-display:swap; src:url('fonts/red-hat-display-latin-ext.woff2') format('woff2'); unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family:'Red Hat Display'; font-style:normal; font-weight:600 800; font-display:swap; src:url('fonts/red-hat-display-latin.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family:'Fraunces'; font-style:normal; font-weight:100 900; font-display:swap; src:url('fonts/fraunces-latin-ext.woff2') format('woff2'); unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family:'Fraunces'; font-style:normal; font-weight:100 900; font-display:swap; src:url('fonts/fraunces-latin.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family:'Red Hat Mono'; font-style:normal; font-weight:500; font-display:swap; src:url('fonts/red-hat-mono-latin-ext.woff2') format('woff2'); unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family:'Red Hat Mono'; font-style:normal; font-weight:500; font-display:swap; src:url('fonts/red-hat-mono-latin.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family:'Red Hat Text'; font-style:normal; font-weight:400 700; font-display:swap; src:url('fonts/red-hat-text-latin-ext.woff2') format('woff2'); unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family:'Red Hat Text'; font-style:normal; font-weight:400 700; font-display:swap; src:url('fonts/red-hat-text-latin.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 :root {
   color-scheme:light;
-  --bg:#f4f8fb; --fg:#001d39; --heading:#001d39; --muted:#173f68; --accent:#0a4174; --line:#d5e4f0; --card:#ffffff;
+  --bg:#f4f8fb; --fg:#001d39; --heading:#001d39; --muted:#173f68; --accent:#0a4174; --line:#d5e4f0; --card:#ffffff; --mascot-ink:#001d39; --mascot-paper:#ffffff;
   --page-bg:linear-gradient(#f4f8fb,#f4f8fb);
   --menu-bg:rgba(255,255,255,.94); --menu-shadow:0 1px 3px rgba(0,29,57,.08);
   --brand:#0a4174; --pill-bg:#bdd8e9; --pill-fg:#001d39;
@@ -23,6 +21,8 @@
   --edit-bg:#ffe6c2; --edit-fg:#2d1600; --edit-line:#f0d5a8;
   --del-bg:#ffdad6; --del-fg:#410002; --del-line:#f2bcb7;
   --chip-bg:#e4f3ff; --chip-fg:#0a4174;
+  --season-snow:#6f93c9; --season-snowman:#ffffff; --season-leaf-a:#c2571a; --season-leaf-b:#9a5b1e; --season-leaf-c:#d98b2b; --season-petal-a:#e58fb2; --season-petal-b:#f4b6c9; --season-wing-a:#7a5ce2; --season-wing-b:#f08a24; --season-sun:#f2a01f;
+  --season-p-snow:#6f93c9; --season-p-leaf-a:#c2571a; --season-p-leaf-b:#9a5b1e; --season-p-leaf-c:#d98b2b; --season-p-petal-a:#e58fb2; --season-p-petal-b:#f4b6c9; --season-p-wing-a:#7a5ce2; --season-p-wing-b:#f08a24; --season-p-alpha:.6;
   --input-bg:#ffffff; --input-line:#6b8fb0; --focus:#0a4174; --ring:rgba(10,65,116,.25);
   --stripe:#ba1a1a; --confirm-stripe:#8a5300; --success-stripe:#0e6b47;
   --error-title:#93000a; --retry-bg:#ffdad6; --retry-fg:#410002; --error-text:#ba1a1a;
@@ -32,8 +32,8 @@
   --flag-locked:#8a5300; --flag-overridden:#5b3fc4;
   --accent-rgb:10,65,116; --accent-darken:#07335c; --accent-lighten:#49769f;
   --icon-error:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 11h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1z'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E");
-  --font-body:"Red Hat Text",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --font-display:"Red Hat Display",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"Fraunces",Georgia,system-ui,serif;
+  --font-display:"Fraunces",Georgia,system-ui,serif;
   --font-mono:"Red Hat Mono",ui-monospace,Consolas,monospace;
   --radius-sm:8px; --radius:12px; --radius-lg:18px; --radius-xl:22px; --radius-pill:999px;
   /* arka plan dalgaları */
@@ -53,11 +53,12 @@
   --wave-79:0.74; --wave-80:0.61; --wave-81:0.49; --wave-82:0.95; --wave-83:0.43; --wave-84:0.74;
   --wave-85:#6EA2B3;
   --veil:rgba(244,248,251,.42); --grid-line:rgba(73,118,159,.07); --dot:rgba(10,65,116,.14);
+  --orb-a:rgba(48,102,230,.58); --orb-b:rgba(122,92,226,.56);
   --glow-a:rgba(123,189,232,.20); --glow-b:rgba(189,216,233,.32); --glow-c:rgba(78,142,162,.14);
 }
 [data-theme="dark"] {
   color-scheme:dark;
-  --bg:#121116; --fg:#f4f2f8; --heading:#ffffff; --muted:#b6b1c6; --accent:#c9b8f5; --line:#343040; --card:#1c1a23;
+  --bg:#121116; --fg:#f4f2f8; --heading:#ffffff; --muted:#b6b1c6; --accent:#c9b8f5; --line:#343040; --card:#1c1a23; --mascot-ink:#121116; --mascot-paper:#f4f2f8;
   --page-bg:linear-gradient(#121116,#121116);
   --menu-bg:rgba(28,26,35,.95); --menu-shadow:none;
   --brand:#c9b8f5; --pill-bg:#c9b8f5; --pill-fg:#121116;
@@ -70,6 +71,8 @@
   --edit-bg:#352614; --edit-fg:#f6c87a; --edit-line:#5c4524;
   --del-bg:#451d28; --del-fg:#ffb4ab; --del-line:#6e2d3a;
   --chip-bg:#2a2733; --chip-fg:#c9b8f5;
+  --season-snow:#eceaf8; --season-snowman:#eceaf8; --season-leaf-a:#e8863a; --season-leaf-b:#c98a4b; --season-leaf-c:#f0b35a; --season-petal-a:#f2a7c3; --season-petal-b:#e58fb2; --season-wing-a:#c9b8f5; --season-wing-b:#f6c87a; --season-sun:#f6c87a;
+  --season-p-snow:#8b97c9; --season-p-leaf-a:#b85a1c; --season-p-leaf-b:#8e5a2a; --season-p-leaf-c:#c07a2a; --season-p-petal-a:#c0698f; --season-p-petal-b:#b9708f; --season-p-wing-a:#8f7bd0; --season-p-wing-b:#c08a3a; --season-p-alpha:.4;
   --input-bg:#121116; --input-line:#6f6987; --focus:#c9b8f5; --ring:rgba(201,184,245,.35);
   --stripe:#ffb4ab; --confirm-stripe:#f6c87a; --success-stripe:#7ce0b0;
   --error-title:#ffffff; --retry-bg:#343040; --retry-fg:#f4f2f8; --error-text:#ffb4ab;
@@ -95,6 +98,7 @@
   --wave-79:0.32; --wave-80:0.28; --wave-81:0.3; --wave-82:0.45; --wave-83:0.28; --wave-84:0.35;
   --wave-85:#C9B8F5;
   --veil:rgba(18,17,22,.5); --grid-line:rgba(201,184,245,.04); --dot:rgba(201,184,245,.18);
+  --orb-a:rgba(139,108,240,.46); --orb-b:rgba(201,184,245,.26);
   --glow-a:rgba(139,108,240,.16); --glow-b:rgba(201,184,245,.10); --glow-c:rgba(139,108,240,.12);
 }
 

@@ -7,6 +7,7 @@
    Uygunluk kararı sunucudadır: düğme yalnızca canSubmit (ADV kuralları + K4) true ise açılır; POST yine tüm kuralları
    kilit altında yeniden denetler. Öğrenci kimliği gönderilmez. 201 yeni talep, 200 yarım kalan kendi talebinin tamamlanması. *@
 <PageTitle>Course enrolment · Moodle</PageTitle>
+<HeadContent><link rel="stylesheet" href="_content/Moodle.Web/crs.css" /></HeadContent>
 <nav class="crs-breadcrumb" aria-label="Enrolment navigation">
     <a href="courses">Courses</a><span>/</span><a href="@($"courses/{CourseId}")">@CourseLabel(CourseId)</a><span>/ Course enrolment</span>
 </nav>
@@ -51,7 +52,7 @@
 {
     <section class="crs-panel" aria-labelledby="adv-eligibility-title">
         <h2 id="adv-eligibility-title">Eligibility</h2>
-        <dl class="crs-details">
+        <dl class="crs-details crs-rows">
             <dt>Required prerequisites</dt>
             <dd data-testid="hard-prerequisites">
                 @* Karar HardSatisfied'dadır; görünür liste boş olsa da gizli bir zorunlu ön şart sağlanmamış olabilir. *@

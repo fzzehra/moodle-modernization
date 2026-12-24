@@ -3,6 +3,7 @@
 @inherits CrsPageBase
 
 <PageTitle>Participants · Moodle</PageTitle>
+<HeadContent><link rel="stylesheet" href="_content/Moodle.Web/crs.css" /></HeadContent>
 <nav class="crs-breadcrumb" aria-label="Course navigation"><a href="courses">Courses</a><a href="@($"courses/{CourseId}")">Course details</a><span>/ Participants</span></nav>
 <div class="crs-heading"><div><h1>Participants</h1>@if (HasData) { <p>@_course?.FullName</p> }</div>
     <button type="button" class="crs-primary" disabled="@(!CanAct)" @onclick="Create">Enrol user</button>
@@ -28,7 +29,7 @@
     else
     {
         <p class="crs-muted">User names can be shown once the identity system is complete. For now, user IDs are listed.</p>
-        <div class="crs-table-wrap"><table>
+        <div class="crs-table-wrap"><table class="crs-table">
             <caption>Enrolled users: @_enrolments.Count</caption>
             <thead><tr><th scope="col">User</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Start date</th><th scope="col">End date</th><th scope="col">Actions</th></tr></thead>
             <tbody>

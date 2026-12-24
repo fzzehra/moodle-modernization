@@ -3,6 +3,7 @@
 @using Microsoft.AspNetCore.Components.Forms
 @using Moodle.Web.Assignments
 @inject AsgClient Api
+<HeadContent><link rel="stylesheet" href="_content/Moodle.Web/asg.css" /></HeadContent>
 <section class="asg-page" aria-labelledby="asg-page-title">
 <h1 id="asg-page-title">Assignment submission</h1>
 <nav class="crs-breadcrumb" aria-label="Submission navigation"><a href="@($"/assignments/{Id}")">Back to assignment</a></nav>
@@ -10,10 +11,10 @@
 @if (conflict) { <p>Your text and uploaded file draft are kept below. After copying them,<a href="@($"/assignments/{Id}/submit")">load the latest version</a>.</p> }
 @if (unavailableReason is not null) { <p class="crs-notice" role="status">@unavailableReason</p> }
 @if (message is not null) { <p class="crs-notice" role="status">@message</p> }
-@if (allowed && requiresConfirmation && status == "submitted") { <p>Submitted. The submission can no longer be edited.</p><pre class="asg-content">@Form?.Text</pre> }
+@if (allowed && requiresConfirmation && status == "submitted") { <p class="asg-status">Submitted. The submission can no longer be edited.</p><pre class="asg-content">@Form?.Text</pre> }
 @if (allowed && (!requiresConfirmation || status != "submitted"))
 {
-    <p>Status: @Labels.Status(status)</p>
+    <p class="asg-status">Status: @Labels.Status(status)</p>
     <EditForm class="crs-panel asg-form" Model="Form" OnValidSubmit="Save" FormName="saveSubmission">
         <DataAnnotationsValidator /><ValidationSummary />
         <InputNumber @bind-Value="Form!.Version" type="hidden" />
@@ -44,7 +45,7 @@
 }
 @if (savedFiles is not null) {
     <h2>Saved files</h2>
-    <ul>@foreach(var file in savedFiles.Files) { <li><a href="@($"/api/v1/files/{file.FileId}/content?download=true")">@file.Name</a> (@file.SizeBytes bytes)</li> }</ul>
+    <ul class="asg-files">@foreach(var file in savedFiles.Files) { <li><a href="@($"/api/v1/files/{file.FileId}/content?download=true")">@file.Name</a> (@file.SizeBytes bytes)</li> }</ul>
 }
 </section>
 @code {

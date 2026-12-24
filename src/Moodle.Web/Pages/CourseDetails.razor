@@ -5,6 +5,7 @@
 @inject AuthApiClient Auth
 
 <PageTitle>Course details · Moodle</PageTitle>
+<HeadContent><link rel="stylesheet" href="_content/Moodle.Web/crs.css" /></HeadContent>
 <nav class="crs-breadcrumb" aria-label="Course navigation"><a href="courses">Courses</a><span>/ Course details</span></nav>
 <div class="crs-heading"><h1>Course details</h1>
     @if (Can(CoursePermissions.CourseUpdate))
@@ -19,13 +20,13 @@
 {
     <section class="crs-panel" aria-label="Course information">
         <h2 class="crs-icon-book">@_course.FullName</h2>
-        <dl class="crs-details">
-            <dt>Short name</dt><dd>@_course.ShortName</dd>
-            <dt>Category</dt><dd>@(_categories.FirstOrDefault(x => x.Id == _course.CategoryId)?.Name ?? $"Category #{_course.CategoryId}")</dd>
-            <dt>ID number</dt><dd>@(_course.IdNumber ?? "Not set")</dd>
-            <dt>Visibility</dt><dd>@(_course.Visible ? "Visible" : "Hidden")</dd>
-            <dt>Start date</dt><dd>@CrsDisplay.Date(_course.StartDate)</dd>
-            <dt>End date</dt><dd>@CrsDisplay.Date(_course.EndDate)</dd>
+        <dl class="crs-details crs-tiles">
+            <div><dt>Short name</dt><dd>@_course.ShortName</dd></div>
+            <div><dt>Category</dt><dd>@(_categories.FirstOrDefault(x => x.Id == _course.CategoryId)?.Name ?? $"Category #{_course.CategoryId}")</dd></div>
+            <div><dt>ID number</dt><dd>@(_course.IdNumber ?? "Not set")</dd></div>
+            <div><dt>Visibility</dt><dd>@(_course.Visible ? "Visible" : "Hidden")</dd></div>
+            <div><dt>Start date</dt><dd>@CrsDisplay.Date(_course.StartDate)</dd></div>
+            <div><dt>End date</dt><dd>@CrsDisplay.Date(_course.EndDate)</dd></div>
         </dl>
         <div class="crs-chips">
         @* Bağlantılar yalnız yetkili olunan sayfalara verilir (GET /auth/permissions); sayfalar ayrıca kendi denetimini yapar. *@

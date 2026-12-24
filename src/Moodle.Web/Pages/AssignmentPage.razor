@@ -1,6 +1,7 @@
 @page "/assignments/{Id:int}"
 @using Moodle.Web.Assignments
 @inject AsgClient Api
+<HeadContent><link rel="stylesheet" href="_content/Moodle.Web/asg.css" /></HeadContent>
 <section class="asg-page" aria-labelledby="asg-page-title">
 <h1 id="asg-page-title">Assignment</h1>
 @if (error is not null) { <p class="crs-notice crs-error" role="alert">@error</p> }
@@ -9,7 +10,7 @@ else
 {
     <h2>@data.Assignment.Title</h2>
     <p class="asg-content">@data.Assignment.Instructions</p>
-    <dl class="crs-details crs-panel">
+    <dl class="crs-details crs-panel asg-rows">
         <dt>Course / Section</dt><dd>@data.Assignment.CourseId / @data.Assignment.SectionId</dd>
         <dt>Allow submissions from (UTC)</dt><dd>@data.Assignment.OpensAt?.ToUniversalTime().ToString("M/d/yyyy h:mm tt 'UTC'", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</dd>
         <dt>Due date (UTC)</dt><dd>@data.Assignment.DueAt?.ToUniversalTime().ToString("M/d/yyyy h:mm tt 'UTC'", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</dd>

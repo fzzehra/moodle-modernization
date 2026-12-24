@@ -11,6 +11,7 @@
    Veriler mevcut API uçlarından gelir (bkz. Home/DashboardLoader.cs); her bölüm kendi boş durumunu gösterir.
    "File settings" kısayolu yalnız SiteAdmin'e görünür (NavMenu ile aynı kural; yetki ayrıca sunucuda denetlenir). *@
 <PageTitle>Home · Moodle</PageTitle>
+<HeadContent><link rel="stylesheet" href="_content/Moodle.Web/course-art.css" /></HeadContent>
 <AuthorizeView>
     <Authorized>
         <section class="app-home-hero">
@@ -26,10 +27,112 @@
             }
         </section>
 
+        @if (_data is { CoursesUnavailable: false })
+        {
+            <div class="app-bento">
+                <ul class="app-stats" data-testid="stats">
+                    <li class="crs-panel app-stat app-stat-primary">
+                        <p class="app-stat-label">Courses</p>
+                        <p class="app-stat-value"><span data-countup>@_data.Courses.Count</span></p>
+                        <p class="app-stat-note">@DashboardFormat.RoleText(_data.Courses)</p>
+                    </li>
+                    <li class="crs-panel app-stat">
+                        <p class="app-stat-label">Upcoming deadlines</p>
+                        <p class="app-stat-value"><span data-countup>@_data.DeadlineCount</span></p>
+                        <p class="app-stat-note">@F.NextDueText(_data)</p>
+                    </li>
+                    @if (_data.AveragePercent is { } average)
+                    {
+                        <li class="crs-panel app-stat" data-testid="average">
+                            <p class="app-stat-label">Average grade</p>
+                            <p class="app-stat-value"><span data-countup>@average</span>%</p>
+                            <p class="app-stat-note">Average of your grades</p>
+                        </li>
+                    }
+                </ul>
+                @if (_data.Courses.Any(c => c.IsStudent))
+                {
+                    <section class="crs-panel app-dash-card app-chart" aria-labelledby="dash-averages">
+                        <div class="app-dash-head"><h2 id="dash-averages">Average by course</h2></div>
+                        @if (_data.CourseAverages.Count == 0)
+                        {
+                            <p class="app-dash-empty" data-testid="no-averages">No grades to chart yet.</p>
+                        }
+                        else
+                        {
+                            <ul class="app-bars" data-testid="course-averages">
+                                @foreach (var course in _data.CourseAverages)
+                                {
+                                    <li title="@course.FullName">
+                                        <span class="app-bar-value">@course.Percent%</span>
+                                        <span class="app-bar-track" aria-hidden="true"><span style="height:@course.Percent%"></span></span>
+                                        <span class="app-bar-label">@course.ShortName</span>
+                                    </li>
+                                }
+                            </ul>
+                        }
+                    </section>
+                }
+            </div>
+        }
+
         @if (_data is not null)
         {
             <div class="app-dash">
                 <div class="app-dash-main">
+                    <section class="crs-panel app-dash-card" aria-labelledby="dash-courses">
+                        <div class="app-dash-head"><h2 id="dash-courses">My courses</h2><a href="courses">All courses</a></div>
+                        @if (_data.CoursesUnavailable)
+                        {
+                            <p class="app-dash-empty">Your courses could not be loaded right now. Try refreshing the page.</p>
+                        }
+                        else if (_data.Courses.Count == 0)
+                        {
+                            <p class="app-dash-empty" data-testid="no-courses">You are not enrolled in any course yet. <a href="courses">Browse courses</a> to send an enrolment request.</p>
+                        }
+                        else
+                        {
+                            <ul class="app-course-grid" data-testid="my-courses">
+                                @foreach (var course in _data.Courses)
+                                {
+                                    <li>
+                                        <span class="app-course-art" aria-hidden="true"><CourseIllustration Kind="CourseArt.Pick(course.FullName, course.ShortName, null)" /></span>
+                                        <a class="app-course-name" href="@($"courses/{course.Id}")">@{ var badge = Badge(course.ShortName); }<span class="app-course-badge" aria-hidden="true"><b>@badge.Area</b>@if (badge.Code.Length > 0) {<small>@badge.Code</small>}</span>@course.FullName</a>
+                                        <span class="app-course-meta">@course.ShortName · <span class="app-role-chip">@(course.IsTeacher ? "Teaching" : "Student")</span></span>
+                                        <span class="app-course-links">
+                                            <a href="@($"courses/{course.Id}/assignments")">Assignments</a>
+                                            <a href="@($"courses/{course.Id}/files")">Files</a>
+                                            <a href="@(course.IsTeacher ? $"courses/{course.Id}/gradebook" : $"courses/{course.Id}/my-grades")">Grades</a>
+                                        </span>
+                                    </li>
+                                }
+                            </ul>
+                        }
+                    </section>
+
+                    <section class="crs-panel app-dash-card" aria-labelledby="dash-grades">
+                        <div class="app-dash-head"><h2 id="dash-grades">My grades</h2><a href="grades">All grades</a></div>
+                        @if (_data.Grades.Count == 0)
+                        {
+                            <p class="app-dash-empty" data-testid="no-grades">No grades yet.</p>
+                        }
+                        else
+                        {
+                            <ul class="app-grade-list" data-testid="grades">
+                                @foreach (var grade in _data.Grades)
+                                {
+                                    <li>
+                                        <span><b>@grade.Name</b><small>@grade.CourseShortName</small></span>
+                                        <span class="app-grade-score">@Number(grade.Score)<small>/ @Number(grade.MaxScore)</small></span>
+                                        <span class="app-grade-bar" aria-hidden="true"><span style="width:@Percent(grade)%"></span></span>
+                                    </li>
+                                }
+                            </ul>
+                        }
+                    </section>
+                </div>
+
+                <aside class="app-dash-side">
                     <section class="crs-panel app-dash-card" aria-labelledby="dash-deadlines">
                         <div class="app-dash-head"><h2 id="dash-deadlines">Upcoming deadlines</h2></div>
                         @if (_data.Deadlines.Count == 0)
@@ -51,58 +154,6 @@
                                     </li>
                                 }
                             </ol>
-                        }
-                    </section>
-
-                    <section class="crs-panel app-dash-card" aria-labelledby="dash-courses">
-                        <div class="app-dash-head"><h2 id="dash-courses">My courses</h2><a href="courses">All courses</a></div>
-                        @if (_data.CoursesUnavailable)
-                        {
-                            <p class="app-dash-empty">Your courses could not be loaded right now. Try refreshing the page.</p>
-                        }
-                        else if (_data.Courses.Count == 0)
-                        {
-                            <p class="app-dash-empty" data-testid="no-courses">You are not enrolled in any course yet. <a href="courses">Browse courses</a> to send an enrolment request.</p>
-                        }
-                        else
-                        {
-                            <ul class="app-course-grid" data-testid="my-courses">
-                                @foreach (var course in _data.Courses)
-                                {
-                                    <li>
-                                        <a class="app-course-name" href="@($"courses/{course.Id}")">@{ var badge = Badge(course.ShortName); }<span class="app-course-badge" aria-hidden="true"><b>@badge.Area</b>@if (badge.Code.Length > 0) {<small>@badge.Code</small>}</span>@course.FullName</a>
-                                        <span class="app-course-meta">@course.ShortName · <span class="app-role-chip">@(course.IsTeacher ? "Teaching" : "Student")</span></span>
-                                        <span class="app-course-links">
-                                            <a href="@($"courses/{course.Id}/assignments")">Assignments</a>
-                                            <a href="@($"courses/{course.Id}/files")">Files</a>
-                                            <a href="@(course.IsTeacher ? $"courses/{course.Id}/gradebook" : $"courses/{course.Id}/my-grades")">Grades</a>
-                                        </span>
-                                    </li>
-                                }
-                            </ul>
-                        }
-                    </section>
-                </div>
-
-                <aside class="app-dash-side">
-                    <section class="crs-panel app-dash-card" aria-labelledby="dash-grades">
-                        <div class="app-dash-head"><h2 id="dash-grades">My grades</h2><a href="grades">All grades</a></div>
-                        @if (_data.Grades.Count == 0)
-                        {
-                            <p class="app-dash-empty" data-testid="no-grades">No grades yet.</p>
-                        }
-                        else
-                        {
-                            <ul class="app-grade-list" data-testid="grades">
-                                @foreach (var grade in _data.Grades)
-                                {
-                                    <li>
-                                        <span><b>@grade.Name</b><small>@grade.CourseShortName</small></span>
-                                        <span class="app-grade-score">@Number(grade.Score)<small>/ @Number(grade.MaxScore)</small></span>
-                                        <span class="app-grade-bar" aria-hidden="true"><span style="width:@Percent(grade)%"></span></span>
-                                    </li>
-                                }
-                            </ul>
                         }
                     </section>
 
@@ -170,7 +221,7 @@
     private static DateTimeOffset Local(DateTimeOffset value) => value.ToLocalTime();
     private string Today => F.Today;
     private string Greeting => F.Greeting;
-    private string Summary => F.Summary(_data!);
+    private string Summary => DashboardFormat.Summary(_data!);
     private string DueText(DateTimeOffset due) => F.DueText(due);
     private string DueClass(DateTimeOffset due) => F.IsSoon(due) ? "app-due-soon" : "";
     private static (string Area, string Code) Badge(string shortName) => DashboardFormat.Badge(shortName);

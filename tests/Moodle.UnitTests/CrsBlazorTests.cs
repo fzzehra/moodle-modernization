@@ -42,6 +42,10 @@ public sealed class CrsBlazorTests
         await using var context = Context(handler);
         var page = context.Render<Courses>();
         page.WaitForAssertion(() => Assert.Equal(2, page.FindAll("tbody tr").Count));
+        // Dekoratif küçük resim: satır başına bir tane, gizli; bağlantı ve kısa ad yerinde.
+        Assert.Equal(2, page.FindAll("tbody tr .crs-thumb[aria-hidden=true] svg.course-art").Count);
+        Assert.Empty(page.FindAll("tbody svg [id]"));
+        Assert.All(page.FindAll("tbody tr"), row => { Assert.NotNull(row.QuerySelector("td a[href^='courses/']")); Assert.NotNull(row.QuerySelector("td .crs-secondary")); });
         page.Find("#category-filter").Change("1");
         Assert.Single(page.FindAll("tbody tr"));
         Assert.Contains("Cebir", page.Find("tbody").TextContent);
@@ -99,6 +103,20 @@ public sealed class CrsBlazorTests
         await page.Find("[role=alertdialog] button:first-child").ClickAsync(new MouseEventArgs());
         Assert.Equal("/api/v1/courses/1", Assert.Single(handler.Requests, x => x.Method == "DELETE").Path);
         Assert.Contains("Course deleted", page.Markup);
+    }
+
+    [Fact]
+    public async Task CRS_FR_01_details_are_six_tiles_with_the_same_labels()
+    {
+        using var handler = Handler(Default);
+        await using var context = Context(handler);
+        var page = context.Render<CourseDetails>(p => p.Add(x => x.CourseId, 1));
+        page.WaitForAssertion(() => Assert.Contains("Cebir", page.Markup));
+
+        var tiles = page.FindAll("dl.crs-details.crs-tiles > div");
+        Assert.Equal(["Short name", "Category", "ID number", "Visibility", "Start date", "End date"],
+            tiles.Select(t => t.QuerySelector("dt")!.TextContent));
+        Assert.All(tiles, t => Assert.Single(t.QuerySelectorAll("dd")));
     }
 
     [Fact]

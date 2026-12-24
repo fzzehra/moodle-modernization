@@ -7,8 +7,20 @@
 
 <PageTitle>Log in · Moodle</PageTitle>
 <div class="app-login-page">
+<div class="app-login-hero">
+    <p class="app-login-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3.5 3 8.5 3 12 0v-5M22 9v6" /></svg>
+        Moodle (new)
+    </p>
+    <p class="app-login-headline">Everything you need for your semester, in one place</p>
+    <p class="app-login-lead">Browse courses, follow assignment deadlines, check your grades and see which courses to take next.</p>
+</div>
 <section class="crs-panel app-login-card">
+<span class="app-login-mark" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3.5 3 8.5 3 12 0v-5M22 9v6" /></svg>
+</span>
 <h1>Log in</h1>
+<p class="app-login-sub">Sign in with your username.</p>
 
 @if (error is not null)
 {
@@ -21,15 +33,42 @@
     <ValidationSummary />
     <p>
         <label for="username">Username</label><br />
-        <InputText id="username" @bind-Value="_model.Username" disabled="@_busy" autocomplete="username" />
+        <span class="app-field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></svg>
+            <InputText id="username" @bind-Value="_model.Username" disabled="@_busy" autocomplete="username" />
+        </span>
     </p>
     <p>
         <label for="password">Password</label><br />
-        <InputText id="password" type="password" @bind-Value="_model.Password" disabled="@_busy" autocomplete="current-password" />
+        <span class="app-field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 11h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1zM8 11V7a4 4 0 0 1 8 0v4" /></svg>
+            <InputText id="password" type="password" @bind-Value="_model.Password" disabled="@_busy" autocomplete="current-password" />
+        </span>
     </p>
-    <button type="submit" disabled="@_busy">@(_busy ? "Logging in..." : "Log in")</button>
+    <button type="submit" disabled="@_busy">
+        @(_busy ? "Logging in..." : "Log in")
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+    </button>
 </EditForm>
 </section>
+<ul class="app-login-features" data-testid="login-features">
+    <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4a2 2 0 0 1 2-2h12v16H7a2 2 0 0 0-2 2zM5 20a2 2 0 0 0 2 2h12v-4" /></svg>
+        <b>Browse and enrol</b><span>Courses and requests</span>
+    </li>
+    <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4h6v3H9zM7 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1M9 12h6M9 16h6" /></svg>
+        <b>Deadlines and uploads</b><span>Assignments in one list</span>
+    </li>
+    <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 20V11M12 20V4M18 20v-6" /></svg>
+        <b>Your grades per course</b><span>Scores and averages</span>
+    </li>
+    <li class="app-login-feature-accent">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19c0-6 4-4 4-8a3 3 0 0 1 6 0c0 4 4 2 4 8M5 19h14" /></svg>
+        <b>Recommended courses</b><span>Your study plan</span>
+    </li>
+</ul>
 </div>
 
 @code {

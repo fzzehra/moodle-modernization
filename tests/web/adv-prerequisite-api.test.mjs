@@ -1,10 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { loadModule } from "./_load.mjs";
 
 // YZ destekli (Claude Code). ADV 1 ön koşul yönetimi arayüzü (ADV-FR-01, K9/K9b): adv-api.js taşımasının ön koşul yolları.
-const source = await readFile(new URL("../../src/Moodle.Web/wwwroot/adv-api.js", import.meta.url), "utf8");
-const { send } = await import("data:text/javascript;base64," + Buffer.from(source).toString("base64"));
+const { send } = await loadModule("adv-api.js");
 globalThis.document = { baseURI: "http://localhost/app/" };
 globalThis.location = { origin: "http://localhost" };
 
@@ -73,8 +72,7 @@ test("ADV-FR-01 transport refuses other prerequisite routes, methods and queries
 });
 
 // Sayfa ve bağlantı adv.prerequisite.manage yetkisini mevcut AUTH permissions ucuyla sorgular (auth-api.js taşıması).
-const authSource = await readFile(new URL("../../src/Moodle.Web/wwwroot/auth-api.js", import.meta.url), "utf8");
-const { send: authSend } = await import("data:text/javascript;base64," + Buffer.from(authSource).toString("base64"));
+const { send: authSend } = await loadModule("auth-api.js");
 const permissions = "/app/api/v1/auth/permissions?courseId=7&capabilities=adv.prerequisite.manage";
 
 test("ADV-FR-01 prerequisite permission check is a same-origin GET to the existing AUTH permissions endpoint", async () => {

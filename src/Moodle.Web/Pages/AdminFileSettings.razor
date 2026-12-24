@@ -6,6 +6,7 @@
 @* Yönetici dosya ayarları ve temizlik (WBS-2 §3.6.4; FILE-FR-12; FILE-BR-04, 05, 08, 10). Yalnızca site yöneticisi;
    sınırlar sunucuda denetlenir, 422 mesajı forma döner. *@
 <PageTitle>File settings · Moodle</PageTitle>
+<HeadContent><link rel="stylesheet" href="_content/Moodle.Web/files.css" /></HeadContent>
 <div class="crs-heading"><div><h1>File settings</h1><p>Only a site administrator can change these.</p></div></div>
 @if (Error?.Status == System.Net.HttpStatusCode.Forbidden)
 {
@@ -24,7 +25,7 @@ else
 
 @if (HasData && _model is not null)
 {
-    <EditForm Model="_model" OnValidSubmit="SaveAsync" FormName="file-settings" class="crs-panel crs-form-grid">
+    <EditForm Model="_model" OnValidSubmit="SaveAsync" FormName="file-settings" class="crs-panel crs-form-grid file-settings">
         <p>
             <label for="max-file-bytes">Maximum size per file (bytes)</label>
             <InputNumber id="max-file-bytes" @bind-Value="_model.MaxFileBytes" />

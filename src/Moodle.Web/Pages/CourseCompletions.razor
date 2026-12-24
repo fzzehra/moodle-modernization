@@ -4,6 +4,7 @@
 @inherits AdvManagementPage
 
 <PageTitle>Course completions · Moodle</PageTitle>
+<HeadContent><link rel="stylesheet" href="_content/Moodle.Web/crs.css" /></HeadContent>
 <nav class="crs-breadcrumb" aria-label="Course navigation"><a href="@($"courses/{CourseId}")">Course details</a><span>/ Completions</span></nav>
 <div class="crs-heading"><h1>Course completions</h1>
     @if (_rows is not null)
@@ -23,7 +24,7 @@
 @if (_rows is { Count: 0 }) { <p class="crs-panel">There are no completion records.</p> }
 @if (_rows is { Count: > 0 })
 {
-    <div class="crs-table-wrap"><table>
+    <div class="crs-table-wrap"><table class="crs-table">
         <caption>Course completion records</caption>
         <thead><tr><th scope="col">Student ID</th><th scope="col">Completed at (UTC)</th><th scope="col">Source</th><th scope="col">Actions</th></tr></thead>
         <tbody>

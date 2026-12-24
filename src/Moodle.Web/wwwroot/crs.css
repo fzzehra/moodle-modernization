@@ -1,0 +1,45 @@
+/* CRS ve ADV 1 öğrenci sayfaları: app.css'teki kabuk ve renkler üzerine eklemeler. Kurallar yalnız bu sayfalara
+   eklenen sınıflara (.crs-table, .crs-tiles, .crs-rows, .crs-status) bağlıdır; ortak .crs-table-wrap/.crs-details,
+   .crs-primary/.crs-danger ve CrsConfirm (FILE sayfasıyla paylaşılır) değişmez. */
+.crs-table-wrap .crs-table caption { font-family: var(--font-display); font-size: 1.05rem; padding-bottom: .85rem; }
+.crs-table-wrap .crs-table thead th { font-size: .85rem; line-height: 1.35; }
+.crs-table-wrap .crs-table th[scope=row] { font-weight: 600; overflow-wrap: anywhere; }
+.crs-table-wrap .crs-table td { font-variant-numeric: lining-nums tabular-nums; }
+.crs-table-wrap .crs-table td .crs-actions { margin: 0; }
+@media (hover: hover) {
+    .crs-table-wrap .crs-table tbody tr:hover > th,
+    .crs-table-wrap .crs-table tbody tr:hover > td { background: var(--thead-bg); }
+}
+
+/* Ders bilgisi: altı kutu */
+.crs-details.crs-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin: 1rem 0; }
+.crs-tiles > div { display: flex; flex-direction: column; gap: .2rem; padding: .75rem 1rem; border: 1px solid var(--card-line); border-radius: var(--radius); background: var(--bg); }
+.crs-tiles dt { color: var(--muted); font-size: .8rem; font-weight: 600; }
+.crs-tiles dd { font-weight: 650; overflow-wrap: anywhere; }
+.crs-tiles > div:nth-child(-n+3) dd:not(:empty) { font-family: var(--font-display); }
+.crs-chips a { padding: .35rem .9rem; border: 1px solid var(--card-line); border-radius: var(--radius-pill); font-weight: 600; }
+.crs-chips a:hover { border-color: var(--accent); text-decoration: none; }
+
+/* Uygunluk ve talep ayrıntısı: ayraçlı satırlar */
+.crs-details.crs-rows { gap: 0 1rem; }
+.crs-rows dt, .crs-rows dd { padding: .65rem 0; border-top: 1px solid var(--line); }
+.crs-rows dt:first-of-type, .crs-rows dt:first-of-type + dd { border-top: 0; }
+.crs-rows dt { color: var(--muted); }
+
+/* Talep durumu rozeti */
+.crs-status { display: inline-block; padding: .15rem .7rem; border-radius: var(--radius-pill); background: var(--chip-bg); color: var(--chip-fg); font-size: .875rem; font-weight: 600; }
+.crs-status[data-tone=ok] { background: var(--ok-bg); color: var(--ok-fg); }
+.crs-status[data-tone=bad] { background: var(--bad-bg); color: var(--bad-fg); }
+
+/* Formlar */
+.crs-check input[type=checkbox] { width: 1.1rem; height: 1.1rem; accent-color: var(--accent); }
+.crs-form-grid .validation-message { display: block; margin-top: .3rem; font-size: .875rem; }
+
+@media (max-width: 640px) {
+    .crs-details.crs-tiles { grid-template-columns: 1fr; }
+    .crs-rows dt { padding-bottom: 0; }
+    .crs-rows dt + dd { border-top: 0; padding-top: .15rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .crs-chips a, .crs-table-wrap .crs-table tbody tr > * { transition: background-color .15s, border-color .15s; }
+}

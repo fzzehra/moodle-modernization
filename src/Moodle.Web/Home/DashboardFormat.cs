@@ -19,9 +19,9 @@ public sealed record DashboardFormat(DateTimeOffset NowUtc)
         _ => "Good evening",
     };
 
-    public string Summary(DashboardData data)
+    public static string Summary(DashboardData data)
     {
-        var soon = data.Deadlines.Count(d => d.DueAt - NowUtc <= TimeSpan.FromDays(7));
+        var soon = data.DueThisWeek;
         var courses = data.Courses.Count == 1 ? "1 course" : $"{data.Courses.Count} courses";
         return soon switch
         {
@@ -35,6 +35,27 @@ public sealed record DashboardFormat(DateTimeOffset NowUtc)
     {
         var days = (due.ToLocalTime().Date - LocalNow.Date).Days;
         return days switch { <= 0 => "Due today", 1 => "Tomorrow", _ => $"In {days} days" };
+    }
+
+    public string NextDueText(DashboardData data) =>
+        data.Deadlines.Count == 0 ? "Nothing due" : (DueText(data.Deadlines[0].DueAt) switch
+        {
+            "Due today" => "Next due today",
+            var text => "Next due " + char.ToLowerInvariant(text[0]) + text[1..],
+        });
+
+    public static string RoleText(IReadOnlyList<DashboardCourse> courses)
+    {
+        var student = courses.Count(c => c.IsStudent);
+        var teaching = courses.Count(c => c.IsTeacher);
+        return string.Join(" · ", new[] { student > 0 ? $"{student} as student" : null, teaching > 0 ? $"{teaching} teaching" : null }.OfType<string>());
+    }
+
+    /// <summary>Kalem yüzdelerinin (0–100'e kırpılmış) ağırlıksız ortalaması; azami puanı olmayan kalem sayılmaz.</summary>
+    public static int? Average(IEnumerable<DashboardGrade> grades)
+    {
+        var ratios = grades.Where(g => g.MaxScore > 0).Select(g => Math.Clamp(g.Score / g.MaxScore * 100, 0, 100)).ToList();
+        return ratios.Count == 0 ? null : (int)Math.Round(ratios.Average(), MidpointRounding.AwayFromZero);
     }
 
     public bool IsSoon(DateTimeOffset due) => due - NowUtc <= TimeSpan.FromDays(2);

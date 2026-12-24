@@ -13,6 +13,7 @@
    yeniden üretmez, yalnızca sunucunun koduna göre ileti gösterir. Listede çağıranın göremediği gerekli derse ait
    kural yoktur (K9b, sunucu süzer). Yazımlar adv-api.js üzerinden antiforgery belirteciyle gider. *@
 <PageTitle>Course prerequisites · Moodle</PageTitle>
+<HeadContent><link rel="stylesheet" href="_content/Moodle.Web/crs.css" /></HeadContent>
 <nav class="crs-breadcrumb" aria-label="Course navigation"><a href="@($"courses/{CourseId}")">Course details</a><span>/ Prerequisites</span></nav>
 <div class="crs-heading"><h1>Course prerequisites</h1>
     @if (_rows is not null)
@@ -33,7 +34,7 @@
 @if (_rows is { Count: 0 }) { <p class="crs-panel">This course has no prerequisites.</p> }
 @if (_rows is { Count: > 0 })
 {
-    <div class="crs-table-wrap"><table>
+    <div class="crs-table-wrap"><table class="crs-table">
         <caption>Course prerequisites</caption>
         <thead><tr><th scope="col">Required course</th><th scope="col">Type</th><th scope="col">Note</th><th scope="col">Actions</th></tr></thead>
         <tbody>

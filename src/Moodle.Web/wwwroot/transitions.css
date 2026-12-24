@@ -1,0 +1,18 @@
+/* Sayfa geçişleri (js/transitions.js): içerik hafif solup kayarak değişir; ders kartı sayfaya dönüşür.
+   Yalnız opacity/transform; "hareketi azalt" tercihinde kapalı. Adlar yalnız geçiş sırasında (html.vt-active) verilir. */
+@media (prefers-reduced-motion: no-preference) {
+  :root.vt-active main.app-main { view-transition-name: app-main; }
+
+  /* Sayfa kabuğu ve arka plan sabit kalır; yalnız içerik (app-main) ve ders kartı (course-hero) hareket eder. */
+  ::view-transition-old(root) { animation: none; opacity: 0; }
+  ::view-transition-new(root) { animation: none; }
+
+  ::view-transition-group(app-main) { animation-duration: 260ms; }
+  ::view-transition-old(app-main) { animation: vt-out 200ms ease-in both; }
+  ::view-transition-new(app-main) { animation: vt-in 260ms ease-out both; }
+
+  ::view-transition-group(course-hero) { animation-duration: 320ms; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+}
+
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(12px); } }

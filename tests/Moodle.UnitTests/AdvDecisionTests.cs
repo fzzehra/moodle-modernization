@@ -162,6 +162,19 @@ public sealed class AdvDecisionTests
     }
 
     [Fact]
+    public async Task ADV_FR_04_pending_status_is_a_badge_with_the_same_text()
+    {
+        using var handler = Handler(_ => Json(new[] { Pending }));
+        await using var context = Context(handler);
+        var page = context.Render<AdvisorRequests>();
+        page.WaitForAssertion(() => page.Find("tr[data-request-id='11']"));
+
+        var badge = page.Find("tr[data-request-id='11'] td > span.adv-status");
+        Assert.Equal("Waiting for approval", badge.TextContent);
+        Assert.Equal("Waiting for approval", badge.ParentElement!.TextContent);
+    }
+
+    [Fact]
     public async Task ADV_FR_05_page_requires_a_reason_before_rejecting()
     {
         using var handler = Handler(r => r.Method == "GET" ? Json(new[] { Pending }) : Json(Approved with { Status = 3, Reason = "Uygun değil" }));

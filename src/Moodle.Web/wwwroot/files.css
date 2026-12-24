@@ -1,0 +1,34 @@
+/* Dosya sayfaları (FileManager, FileTrash, yönetici ayarı): app.css'teki kabuk ve renkler üzerine eklemeler.
+   Seçiciler .file-* ile sınırlıdır; ortak .crs-primary/.crs-danger kuralları ezilmez. */
+.crs-table-wrap .file-table caption { font-family: var(--font-display); font-size: 1.05rem; padding-bottom: .85rem; }
+.crs-table-wrap .file-table thead th { font-size: .85rem; line-height: 1.35; }
+.crs-table-wrap .file-table th[scope=row] { min-width: 9rem; max-width: 22rem; font-weight: 600; overflow-wrap: anywhere; }
+.crs-table-wrap .file-table td { font-variant-numeric: lining-nums tabular-nums; }
+.file-table a[download] { font-weight: 600; }
+@media (hover: hover) {
+    .crs-table-wrap .file-table tbody tr:hover > th,
+    .crs-table-wrap .file-table tbody tr:hover > td { background: var(--thead-bg); }
+}
+.file-table label { display: block; margin-bottom: .25rem; font-size: .85rem; font-weight: 550; }
+.file-table input { width: 100%; min-width: 11rem; margin-bottom: .5rem; padding: .5rem .7rem; border: 1px solid var(--input-line); border-radius: var(--radius); background: var(--input-bg); color: var(--fg); font: inherit; }
+.file-table td button { margin-inline-end: .35rem; }
+.file-trash .crs-table-wrap, .file-manager .crs-table-wrap { margin-bottom: 1rem; }
+
+/* Yükleme alanı */
+.crs-panel.file-upload { border-style: dashed; border-color: var(--input-line); }
+.file-upload h2 { margin-top: 0; font-size: 1.1rem; }
+.file-upload label { display: block; margin-bottom: .4rem; font-weight: 550; }
+.file-upload input[type=file] { max-width: 100%; color: var(--muted); font: inherit; }
+.file-upload input[type=file]::file-selector-button { margin-inline-end: .75rem; padding: .4rem .95rem; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--chip-bg); color: var(--chip-fg); font: inherit; font-weight: 600; cursor: pointer; }
+.file-upload ul { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0 1rem; padding: 0; list-style: none; }
+.file-upload li { padding: .2rem .75rem; border: 1px solid var(--card-line); border-radius: var(--radius-pill); background: var(--chip-bg); color: var(--chip-fg); font-size: .9rem; overflow-wrap: anywhere; }
+
+/* Yönetici ayarları */
+.file-settings p { margin: 0; }
+.file-settings .crs-muted { display: block; margin-top: .3rem; }
+.file-settings input { width: 100%; }
+[data-testid=maintenance-result] dd { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .file-upload input[type=file]::file-selector-button, .crs-table-wrap .file-table tbody tr > * { transition: background-color .15s, border-color .15s; }
+}

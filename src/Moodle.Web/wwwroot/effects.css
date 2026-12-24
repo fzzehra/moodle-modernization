@@ -1,0 +1,42 @@
+/* "Effects" menüsü (Layout/EffectsMenu.razor), mevsim tuvali ve arka plan süsleri (js/seasons.js). Renkler theme.css'teki
+   değişkenlerden gelir. Parçacıklar tuvale js/seasons.js'te çizilir; tuval içeriğin arkasında kalır ve tıklamayı geçirir. */
+.app-effects { position:relative; flex:none; margin-inline-start:auto; }
+.app-effects > summary { display:inline-flex; align-items:center; gap:.4rem; padding:.3rem .75rem; border:1px solid var(--line); border-radius:var(--radius-pill); background:var(--btn-bg); color:var(--fg); cursor:pointer; list-style:none; user-select:none; font-size:.9rem; }
+.app-effects > summary::-webkit-details-marker { display:none; }
+.app-effects > summary svg { width:1.1rem; height:1.1rem; }
+.app-effects > summary:hover,.app-effects[open] > summary { border-color:var(--focus); }
+.app-effects > summary:focus-visible,.app-fx-row:focus-visible,.app-fx-select select:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+.app-effects-menu { font-family:var(--font-body); position:absolute; inset-inline-end:0; top:calc(100% + .4rem); z-index:20; display:flex; flex-direction:column; gap:.15rem; min-width:15rem; padding:.35rem; border:1px solid var(--card-line); border-radius:var(--radius-lg); background:var(--card); box-shadow:var(--card-shadow); }
+.app-fx-row { display:flex; align-items:center; gap:.75rem; width:100%; padding:.45rem .6rem; border:0; border-radius:.5rem; background:transparent; color:var(--fg); font:inherit; text-align:start; cursor:pointer; }
+.app-fx-row:hover { background:var(--pill-bg); color:var(--pill-fg); }
+.app-fx-row::after { margin-inline-start:auto; padding:.05rem .5rem; border-radius:var(--radius-pill); background:var(--chip-bg); color:var(--chip-fg); font-size:.8125rem; }
+[data-theme-toggle]::after { content:"Light"; }
+[data-theme="dark"] [data-theme-toggle]::after { content:"Dark"; }
+.app-fx-row[aria-pressed="true"]::after { content:"On"; }
+.app-fx-row[aria-pressed="false"]::after { content:"Off"; }
+.app-fx-select { cursor:default; }
+.app-fx-select::after { content:none; }
+.app-fx-select select { margin-inline-start:auto; padding:.2rem .4rem; border:1px solid var(--line); border-radius:.5rem; background:var(--btn-bg); color:var(--fg); font:inherit; }
+/* Sim izi satırı (.app-fx-trail) motion.css'te: yalnız iz çalışabilirken (hareket serbest, ince imleç) görünür. */
+
+canvas.app-season { position:fixed; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; }
+
+.app-season-art { position:absolute; inset:0; z-index:1; pointer-events:none; }
+.app-season-art svg { display:none; position:absolute; opacity:.85; pointer-events:none; }
+.art-a { left:1.25rem; bottom:3.5rem; width:4.5rem; }
+.art-b { right:1.5rem; top:5.5rem; width:3rem; }
+.art-winter.art-a { left:.4rem; bottom:1rem; width:3.4rem; } /* kardan adam kısa ve tombul; kartın dışında, kenarda */
+.art-summer.art-a { left:auto; bottom:auto; right:1.5rem; top:5rem; width:5rem; }
+html[data-season="winter"] .art-winter,html[data-season="autumn"] .art-autumn,html[data-season="spring"] .art-spring,html[data-season="summer"] .art-summer { display:block; }
+@media (max-width:700px) { .art-b { display:none !important; } .art-a,.art-winter.art-a { width:3rem; } }
+.art-winter circle { fill:var(--season-snowman); stroke:var(--season-snow); stroke-width:1.5; }
+.app-season-art .art-dark { fill:var(--fg); stroke:none; }
+.art-nose { fill:var(--season-wing-b); }
+.art-line { fill:none; stroke:var(--season-snow); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+.art-leaf-a { fill:var(--season-leaf-a); }
+.art-leaf-c { fill:var(--season-leaf-c); }
+.art-vein { fill:none; stroke:var(--season-leaf-b); stroke-width:2; stroke-linecap:round; }
+.art-petal-a circle { fill:var(--season-petal-a); }
+.art-petal-b circle { fill:var(--season-petal-b); }
+.app-season-art .art-sun { fill:var(--season-sun); stroke:none; }
+.art-ray { fill:none; stroke:var(--season-sun); stroke-width:4; stroke-linecap:round; }

@@ -35,6 +35,11 @@ public sealed class AsgLayoutListTests(AsgFixture fixture) : IClassFixture<AsgFi
         Assert.DoesNotContain($"/assignments/{assignment.Id}/submit\"", teacherView);
         Assert.Contains($"/assignments/{assignment.Id}/submit\"", learnerView);
         Assert.DoesNotContain($"/assignments/{assignment.Id}/submissions\"", learnerView);
+
+        // Görünüm: stil dosyası sayfaya bağlanır, sunulur; ayrıntı satırları ve liste işaretlemesi korunur.
+        Assert.Contains("_content/Moodle.Web/asg.css", list);
+        Assert.Contains("asg-rows", teacherView);
+        Assert.Equal(HttpStatusCode.OK, (await learner.GetAsync("/_content/Moodle.Web/asg.css")).StatusCode);
     }
 }
 

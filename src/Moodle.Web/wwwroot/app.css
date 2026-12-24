@@ -2,8 +2,9 @@
 /* MudBlazor'ın genel öğe sıfırlaması Mud olmayan HTML'e uygulanmaz. Bu kural dosyada ilk sırada kalmalı. */
 :where(:not([class*="mud-"], .mud-simple-table *, .mud-table *, svg, svg *)) { all:revert; }
 * { box-sizing: border-box; }
-body { margin:0; min-height:100vh; font-family:var(--font-body); font-size:1rem; font-weight:400; line-height:normal; letter-spacing:normal; text-transform:none; color:var(--fg); background:var(--page-bg) fixed var(--bg); }
-h1,h2,h3 { color:var(--heading); font-family:var(--font-display); letter-spacing:-.01em; }
+body { margin:0; min-height:100vh; font-family:var(--font-body); font-size:1rem; font-weight:400; line-height:1.5; font-optical-sizing:auto; font-variant-numeric:lining-nums; letter-spacing:normal; text-transform:none; color:var(--fg); background:var(--page-bg) fixed var(--bg); }
+h1,h2,h3 { color:var(--heading); font-family:var(--font-display); font-weight:650; letter-spacing:-.01em; }
+/* Fraunces (değişken): başlıkta opsz otomatik yükselir (karakterli, yüksek kontrast); gövdede ve küçük yazıda sade ve sağlam kalır. */
 code,kbd,samp,pre { font-family:var(--font-mono); }
 :where(button:not(.mud-button-root)) { padding:.45rem .95rem; border:1px solid var(--line); border-radius:var(--radius-pill); font:inherit; background:var(--btn-bg); color:var(--fg); cursor:pointer; }
 :where(input:not([type=checkbox]):not([type=radio]):not([class*="mud-"]),select:not([class*="mud-"]),textarea:not([class*="mud-"])) { padding:.55rem .75rem; border:1px solid var(--input-line); border-radius:var(--radius); background:var(--input-bg); color:var(--fg); font:inherit; }
@@ -38,11 +39,7 @@ a.app-login:hover { text-decoration:underline; }
 .app-account-menu a:hover { background:var(--pill-bg); color:var(--pill-fg); }
 .app-account-menu a.app-logout { color:var(--bad-fg); }
 .app-account-menu a.app-logout:hover { background:var(--del-bg); color:var(--del-fg); }
-.app-theme-toggle { display:inline-flex; flex:none; align-items:center; justify-content:center; width:2.1rem; height:2.1rem; margin-inline-start:auto; padding:0; border-radius:var(--radius-pill); }
-.app-theme-toggle svg { width:1.15rem; height:1.15rem; }
 @media (max-width:360px) { .app-account { margin-inline-start:auto; } } /* alt satırda tek kalınca açılır menü ekran içinde kalsın */
-.app-theme-toggle .app-icon-sun,[data-theme="dark"] .app-theme-toggle .app-icon-moon { display:none; }
-[data-theme="dark"] .app-theme-toggle .app-icon-sun { display:block; }
 .app-bg { position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
 .app-bg > svg,.app-bg-glow,.app-bg-grid { position:absolute; inset:0; width:100%; height:100%; }
 .app-bg-login,.app-shell:has(.app-login-page) .app-bg-inner { display:none; }
@@ -57,7 +54,8 @@ a.app-login:hover { text-decoration:underline; }
 .app-bg-dots-top { top:4.5rem; right:2rem; }
 .app-bg-dots-bottom { bottom:2.5rem; left:2rem; }
 .app-main { flex:1; width:100%; max-width:80rem; margin:0 auto; padding:1.5rem 1.25rem; }
-.app-footer { padding:.75rem 1.25rem; color:var(--muted); font-size:.85rem; border-top:1px solid var(--line); background:var(--card); }
+.app-footer { padding:.75rem 1.25rem; color:var(--muted); font-size:.85rem; background:transparent; } /* şeffaf: arka plan (dalgalar, ışık, desen, mevsim süsleri) altına kadar sürer */
+.app-footer-text { display:inline-block; padding:.25rem .85rem; border-radius:999px; background:color-mix(in srgb,var(--card) 94%,transparent); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); } /* yalnız yazının arkasında hafif cam zemin: okunaklılık */
 .app-home-hero { margin:.5rem 0 1.5rem; }
 .app-home-hero h1 { margin:0 0 .35rem; font-size:2rem; overflow-wrap:anywhere; }
 .app-home-hero p { margin:.25rem 0; color:var(--muted); }
@@ -65,7 +63,7 @@ a.app-login:hover { text-decoration:underline; }
 .app-home-hero .app-home-date { margin:0 0 .2rem; color:var(--accent); font-size:.85rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; }
 .app-home-secondary { padding:.35rem .9rem; border:1px solid var(--line); border-radius:.5rem; background:var(--btn-bg); color:var(--fg); text-decoration:none; }
 /* Ana sayfa panosu: solda teslimler ve dersler, sağda notlar, talepler, öneriler ve kısayollar. */
-.app-dash { display:grid; grid-template-columns:minmax(0,2fr) minmax(16rem,1fr); gap:1.25rem; align-items:start; }
+.app-dash { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(16rem,1fr); gap:1.25rem; align-items:start; }
 .app-dash-main,.app-dash-side { display:grid; gap:1.25rem; min-width:0; }
 .crs-panel.app-dash-card { margin:0; padding:1.1rem 1.25rem; }
 .app-dash-head { display:flex; align-items:baseline; justify-content:space-between; gap:.75rem; margin-bottom:.75rem; }
@@ -76,22 +74,22 @@ a.app-login:hover { text-decoration:underline; }
 .app-deadlines { display:grid; gap:.5rem; }
 .app-deadlines li { display:flex; align-items:center; gap:.85rem; padding:.55rem .65rem; border:1px solid var(--line); border-radius:var(--radius); border-inline-start:4px solid var(--accent); }
 .app-deadlines li.app-due-soon { border-inline-start-color:var(--stripe); }
-.app-due-date { display:grid; flex:none; place-items:center; width:2.9rem; padding:.2rem 0; border-radius:.55rem; background:var(--chip-bg); color:var(--chip-fg); font-size:.7rem; text-transform:uppercase; line-height:1.15; }
+.app-due-date { display:grid; flex:none; place-items:center; width:2.9rem; padding:.2rem 0; border-radius:.55rem; background:var(--chip-bg); color:var(--chip-fg); font-size:.8125rem; text-transform:uppercase; line-height:1.15; }
 .app-due-date b { font-size:1.15rem; }
 .app-due-body { display:flex; flex:1; flex-direction:column; min-width:0; }
 .app-due-body a { font-weight:600; overflow-wrap:anywhere; }
 .app-due-body span { color:var(--muted); font-size:.85rem; }
-.app-due-chip { flex:none; padding:.15rem .55rem; border-radius:999px; background:var(--chip-bg); color:var(--chip-fg); font-size:.78rem; font-weight:600; white-space:nowrap; }
+.app-due-chip { flex:none; padding:.15rem .55rem; border-radius:999px; background:var(--chip-bg); color:var(--chip-fg); font-size:.8125rem; font-weight:600; white-space:nowrap; }
 .app-due-soon .app-due-chip { background:var(--del-bg); color:var(--del-fg); }
 .app-course-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(14rem,1fr)); gap:.75rem; }
 .app-course-grid li { display:flex; flex-direction:column; gap:.4rem; padding:.85rem; border:1px solid var(--line); border-radius:var(--radius); transition:border-color .15s,transform .15s; }
 .app-course-grid li:hover { border-color:var(--focus); transform:translateY(-2px); }
 .app-course-name { display:flex; align-items:center; gap:.6rem; color:var(--heading); font-weight:650; text-decoration:none !important; overflow-wrap:anywhere; }
 .app-course-badge { display:inline-flex; flex:none; flex-direction:column; align-items:center; justify-content:center; width:3.1rem; height:3.1rem; border-radius:.65rem; background:var(--primary-bg); color:var(--primary-fg); line-height:1.05; overflow:hidden; }
-.app-course-badge b { font-size:.72rem; font-weight:800; letter-spacing:.03em; }
+.app-course-badge b { font-size:.8125rem; font-weight:800; letter-spacing:.03em; }
 .app-course-badge small { font-size:.95rem; font-weight:700; }
 .app-course-meta { color:var(--muted); font-size:.85rem; }
-.app-role-chip { padding:.05rem .45rem; border-radius:999px; background:var(--chip-bg); color:var(--chip-fg); font-size:.75rem; font-weight:600; }
+.app-role-chip { padding:.05rem .45rem; border-radius:999px; background:var(--chip-bg); color:var(--chip-fg); font-size:.8125rem; font-weight:600; }
 .app-course-links { display:flex; flex-wrap:wrap; gap:.25rem .75rem; font-size:.85rem; }
 .app-grade-list { display:grid; gap:.7rem; }
 .app-grade-list li { display:grid; grid-template-columns:1fr auto; gap:.3rem .75rem; }
@@ -103,19 +101,58 @@ a.app-login:hover { text-decoration:underline; }
 .app-grade-bar span { display:block; height:100%; border-radius:inherit; background:var(--primary-bg); }
 .app-stat-row { display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem; margin:0; }
 .app-stat-row div { padding:.5rem; border-radius:.6rem; background:var(--chip-bg); text-align:center; }
-.app-stat-row dt { color:var(--chip-fg); font-size:.78rem; }
+.app-stat-row dt { color:var(--chip-fg); font-size:.8125rem; }
 .app-stat-row dd { margin:0; color:var(--heading); font-size:1.4rem; font-weight:700; }
 .app-suggestions,.app-quick-links { display:grid; gap:.45rem; }
 .app-suggestions li { display:flex; flex-direction:column; }
 .app-suggestions small { color:var(--muted); font-size:.8rem; }
 @media (max-width:860px) { .app-dash { grid-template-columns:1fr; } }
-.app-login-page { display:flex; justify-content:center; padding-block:2rem; }
-.crs-panel.app-login-card { width:100%; max-width:23rem; padding:1.5rem; box-shadow:var(--glow); }
-.app-login-card h1 { margin-top:0; font-size:1.6rem; }
+/* Üstteki bento satırı: sayaç kartları ve ders ortalaması grafiği; grafik yoksa sayaçlar satırı doldurur. */
+.app-bento { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,28rem),1fr)); gap:1.25rem; margin-bottom:1.25rem; }
+.app-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(11rem,1fr)); gap:1.25rem; margin:0; padding:0; list-style:none; }
+.crs-panel.app-stat { display:flex; flex-direction:column; justify-content:space-between; gap:.5rem; margin:0; padding:1.1rem 1.25rem; }
+.app-stat p { margin:0; }
+.app-stat-label { font-weight:600; }
+.app-stat-value { color:var(--heading); font-family:var(--font-display); font-size:2.25rem; font-weight:800; line-height:1.1; }
+.app-stat-note { color:var(--muted); font-size:.85rem; }
+.crs-panel.app-stat-primary { background:var(--primary-bg); border-color:var(--primary-bg); color:var(--primary-fg); }
+.app-stat-primary .app-stat-value,.app-stat-primary .app-stat-note { color:var(--primary-fg); }
+.crs-panel.app-chart { display:flex; flex-direction:column; }
+.app-bars { display:flex; flex:1; flex-wrap:wrap; align-items:stretch; justify-content:space-around; gap:1rem; min-height:11rem; margin:0; padding:0; list-style:none; }
+.app-bars li { display:flex; flex:1; flex-direction:column; align-items:center; gap:.35rem; min-width:4rem; max-width:7rem; }
+.app-bar-value { font-weight:700; }
+.app-bar-track { display:flex; flex:1; align-items:flex-end; width:2.75rem; min-height:7rem; border-radius:var(--radius); background:var(--chip-bg); overflow:hidden; }
+.app-bar-track span { display:block; width:100%; border-radius:var(--radius); background:var(--primary-bg); }
+.app-bar-label { color:var(--muted); font-size:.8rem; }
+/* FocusOnNavigate odağı başlığa taşır; çerçeve yalnız klavyeyle gezinirken görünür (js/focus.js). */
+html:not([data-input=keyboard]) h1[tabindex="-1"]:focus { outline:none; }
+.app-login-page { display:flex; flex-direction:column; align-items:center; gap:1.5rem; padding-block:1rem 2rem; }
+.app-login-hero { display:flex; flex-direction:column; align-items:center; gap:.75rem; max-width:40rem; text-align:center; }
+.app-login-badge { display:inline-flex; align-items:center; gap:.4rem; margin:0; padding:.3rem .85rem; border:1px solid var(--line); border-radius:var(--radius-pill); background:var(--card); color:var(--fg); font-size:.8rem; font-weight:600; }
+.app-login-badge svg { width:1rem; height:1rem; }
+.app-login-headline { margin:0; color:var(--heading); font-family:var(--font-display); font-size:clamp(1.9rem,4vw,2.9rem); font-weight:800; line-height:1.1; letter-spacing:-.02em; }
+.app-login-lead { width:fit-content; max-width:100%; margin:0; padding:.35rem .9rem; border-radius:var(--radius); background:var(--card); color:var(--fg); }
+.crs-panel.app-login-card { width:100%; max-width:26rem; margin:0; padding:1.75rem; box-shadow:var(--glow); }
+.app-login-mark { display:inline-grid; place-items:center; width:2.6rem; height:2.6rem; margin-bottom:.75rem; border-radius:var(--radius); background:var(--primary-bg); color:var(--primary-fg); }
+.app-login-mark svg { width:1.4rem; height:1.4rem; }
+.app-login-card h1 { margin:0 0 .25rem; font-size:1.7rem; }
+.app-login-sub { margin:0 0 1rem; color:var(--muted); }
+.app-login-note { padding:.6rem .8rem; border-radius:var(--radius); background:var(--chip-bg); color:var(--chip-fg); }
 .app-login-card label { font-weight:550; }
 .app-login-card input { width:100%; margin-top:.35rem; }
 .app-login-card [role=alert] { color:var(--error-text); }
+.app-field { position:relative; display:block; }
+.app-field svg { position:absolute; inset-inline-start:.8rem; top:calc(50% + .175rem); width:1.1rem; height:1.1rem; transform:translateY(-50%); color:var(--muted); pointer-events:none; }
+.crs-panel button[type=submit] svg { width:1.1rem; height:1.1rem; vertical-align:-.2em; margin-inline-start:.35rem; }
 .crs-panel.app-login-card button[type=submit] { width:100%; padding-block:.65rem; background:var(--login-bg); border-color:var(--login-bg); color:var(--login-fg); font-weight:600; }
+.app-login-features { display:grid; grid-template-columns:repeat(auto-fit,minmax(11rem,1fr)); gap:.75rem; width:100%; max-width:56rem; margin:0; padding:0; list-style:none; }
+.app-login-features li { display:flex; flex-direction:column; gap:.2rem; padding:.9rem 1rem; border:1px solid var(--card-line); border-radius:var(--radius-lg); background:var(--card); }
+.app-login-features svg { width:2rem; height:2rem; padding:.4rem; margin-bottom:.35rem; border-radius:var(--radius-pill); background:var(--chip-bg); color:var(--chip-fg); }
+.app-login-features b { color:var(--heading); font-family:var(--font-display); }
+.app-login-features span { color:var(--muted); font-size:.85rem; }
+.app-login-features li.app-login-feature-accent { background:var(--pill-bg); border-color:var(--pill-bg); }
+.app-login-features li.app-login-feature-accent b,.app-login-features li.app-login-feature-accent span { color:var(--pill-fg); }
+.app-login-features li.app-login-feature-accent svg { background:var(--card); color:var(--accent); }
 
 /* CRS pages share the existing shell, colors, and navigation. */
 .crs-heading { display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; margin-bottom:1rem; }
@@ -141,6 +178,7 @@ a.app-login:hover { text-decoration:underline; }
 .crs-check { display:flex; gap:.5rem; align-items:center; margin:1rem 0; }
 .crs-panel input:where(:not([class*="mud-"])),.crs-panel select:where(:not([class*="mud-"])),.crs-toolbar select:where(:not([class*="mud-"])) { padding:.6rem .75rem; border:1px solid var(--input-line); border-radius:var(--radius); background:var(--input-bg); color:var(--fg); font:inherit; }
 .crs-heading button:where(:not(.mud-button-root)),.crs-panel button:where(:not(.mud-button-root)),.crs-notice button:where(:not(.mud-button-root)),.crs-table-wrap button:where(:not(.mud-button-root)) { padding:.5rem .95rem; border:1px solid var(--line); border-radius:var(--radius-pill); font:inherit; background:var(--btn-bg); color:var(--fg); cursor:pointer; }
+.crs-panel .app-field input:where(:not([class*="mud-"])) { padding-inline-start:2.5rem; }
 .crs-error button { background:var(--retry-bg); border-color:var(--retry-bg); color:var(--retry-fg); }
 button.crs-primary { color:var(--primary-fg); background:var(--primary-bg); border-color:var(--primary-bg); }
 button.crs-accent { color:var(--rose-fg); background:var(--rose-bg); border-color:var(--rose-bg); }

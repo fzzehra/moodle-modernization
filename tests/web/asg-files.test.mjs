@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import vm from 'node:vm';
+import {runScript} from './_load.mjs';
 const source=await readFile(new URL('../../src/Moodle.Web/wwwroot/asg-files.js',import.meta.url),'utf8');
 for(const fail of [false,true]) test('ASG upload blocks save until scan finishes; failure='+fail,async()=>{
   let click,finish;
@@ -19,7 +19,7 @@ for(const fail of [false,true]) test('ASG upload blocks save until scan finishes
     if(options.method==='POST') {uploads++;await waiting;return {ok:!fail,json:async()=>fail?{error:{message:'Tarama tamamlanamadı'}}:{fileId:1}};}
     return {ok:true,json:async()=>({files:fail?[]:[{name:'work.txt',sizeBytes:4}]})};
   };
-  vm.runInNewContext(source,{document:{addEventListener:(name,handler)=>click=handler,createElement:()=>({textContent:''})},fetch,FormData:class {append(){}},Error});
+  runScript('asg-files.js',{document:{addEventListener:(name,handler)=>click=handler,createElement:()=>({textContent:''})},fetch,FormData:class {append(){}},Error});
   const pending=click({target:{closest:()=>button}});
   assert.equal(save.disabled,true);assert.equal(button.disabled,true);
   finish();await pending;

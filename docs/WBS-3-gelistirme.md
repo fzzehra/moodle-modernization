@@ -234,6 +234,16 @@ Bu tablo ön tahmindir; COCOMO hesabı raporda herkes için aynı kurallarla top
 **Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ~0,2 saat (oturum süresi, tahmin)
 **Kanıt:** Commit `4447d33`, PR #192 ile main'de (birleştirme `e64eb48`); ayrıntı [yz-kaydi-seray.md §15](yz-kaydi-seray.md)
 
+#### YZ kaydı (Seray, NTF ortak olay altyapısı)
+
+**Model ve sürüm:** Claude Opus 5.6 (Claude Code)
+**Kullanılan adım(lar):** Eski kod analizi, sözleşme yazımı, kod üretme, birim ve PostgreSQL testi yazımı
+**Verilen bağlam:** Zehra'nın NTF kararları (23.12.2026), Moodle 5.3.1 bildirim kaynakları, CRS olay dağıtıcısı
+**Yapılan iş:** [Ortak olay sözleşmesi](NTF-Ortak-Olay-Sozlesmesi.md); `Application/Events` ve `Infrastructure/Events` (aynı transaction'da yayın, yeniden denemeli dağıtım, temizlik).
+**Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: inceleme bekliyor.
+**Harcanan süre:** İnsan: ölçülmedi · YZ ile çalışma: ölçülmedi
+**Kanıt:** Bu değişikliğin PR'ı; ayrıntı [yz-kaydi-seray.md §18](yz-kaydi-seray.md)
+
 ### 2.2 Dosya kaydetme, indirme, silme ve kota (İrem)
 
 **Kapsam:** FILE-FR-02, 03, 04, 05, 09; FILE-BR-10, 11, 12, 13, 14; FILE-BUG-01 (WBS-1 §4.6, WBS-2 §3.6).

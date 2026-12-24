@@ -234,6 +234,13 @@ public static class DependencyInjection
         services.AddSingleton(sp => SeedScannerWait.FromConfiguration(sp.GetRequiredService<IConfiguration>()));
         services.AddScoped<ISeedContributor, CourseFilesSeedContributor>(); // SENG101 ders dosyası, CRS'den sonra (Order 31)
 
+        // Ortak olaylar (Seray, docs/NTF-Ortak-Olay-Sozlesmesi.md): modüller IDomainEventPublisher ile kendi transaction'ında yayınlar;
+        // dinleyiciler IDomainEventHandler kaydeder. Dinleyici yokken görev veritabanına dokunmadan çıkar.
+        services.AddDbContext<Moodle.Infrastructure.Events.EventsDbContext>(Moodle.Infrastructure.Events.EventsDatabaseConfiguration.Configure);
+        services.AddScoped<Moodle.Application.Events.IDomainEventPublisher, Moodle.Infrastructure.Events.DomainEventPublisher>();
+        services.AddScoped<Moodle.Infrastructure.Events.DomainEventDispatcher>();
+        services.AddHostedService<Moodle.Infrastructure.Events.DomainEventDispatchWorker>();
+
         // Örnek veri yükleyici (Seray). Modüller ISeedContributor kaydederek kendi tablolarına veri yükler.
         services.AddScoped<SeedRunner>();
         services.AddScoped<ISeedContributor, Moodle.Infrastructure.Assignments.AsgSampleSeedContributor>();

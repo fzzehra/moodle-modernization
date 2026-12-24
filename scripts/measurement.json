@@ -1,0 +1,37 @@
+{
+  "modules": {
+    "CRS": "Courses",
+    "ADV": "Advising",
+    "AUTH": "Auth",
+    "PLAN": "Planning",
+    "ASG": "Assignments",
+    "GRD": "Grading",
+    "FILE": "Files"
+  },
+  "web": {
+    "CRS": "Crs",
+    "ADV": "Adv",
+    "AUTH": "Auth",
+    "PLAN": "Plan",
+    "ASG": "Assignments",
+    "GRD": "Grd",
+    "FILE": "Files"
+  },
+  "exclude": [
+    "Migrations",
+    "Comparisons",
+    "obj",
+    "bin"
+  ],
+  "stryker": {
+    "reporters": [
+      "Html",
+      "Json"
+    ],
+    "concurrency": 2
+  },
+  "smoke": {
+    "file": "Courses/CourseValidation.cs",
+    "filter": "FullyQualifiedName~CrsValidationTests"
+  }
+}

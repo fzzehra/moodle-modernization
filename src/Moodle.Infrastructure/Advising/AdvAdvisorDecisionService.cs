@@ -1,8 +1,10 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 using Moodle.Application.Abstractions;
 using Moodle.Application.Advising;
 using Moodle.Application.Auth;
 using Moodle.Application.Errors;
+using Moodle.Application.Events;
 using Moodle.Domain.Advising;
 using Moodle.Infrastructure.Courses;
 
@@ -29,7 +31,8 @@ public sealed class AdvAdvisorDecisionService(
     IPrerequisiteQuery prerequisites,
     IStudentCapacityGate gate,
     ICourseEnrolmentCommand command,
-    TimeProvider clock) : IAdvisorDecisionService
+    TimeProvider clock,
+    IDomainEventPublisher events) : IAdvisorDecisionService
 {
     /// <summary>Gerekçe <see cref="AdvDbContext.ReasonMaxLength"/> karakteri aşıyor (422). Sözleşme dışı ek kod; AdvErrorCodes değişmedi.</summary>
     public const string ReasonTooLong = "adv_reason_too_long";
@@ -127,6 +130,8 @@ public sealed class AdvAdvisorDecisionService(
         }, ct);
 
         // CRS kaydı commit edildiyse iptal ADV'yi yarıda bırakmasın; başarısızlıkta talep Pending kalır (§6).
+        await events.PublishAsync(new EnrolmentRequestDecided(request.CourseId, request.Id, request.StudentUserId,
+            request.Status == EnrolmentRequestStatus.Approved, userId), tx.GetDbTransaction(), CancellationToken.None);
         await tx.CommitAsync(CancellationToken.None);
         return ToInfo(request);
     }

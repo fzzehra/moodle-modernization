@@ -3,6 +3,7 @@ using Moodle.Application.Abstractions;
 using Moodle.Application.Advising;
 using Moodle.Application.Auth;
 using Moodle.Application.Errors;
+using Moodle.Application.Events;
 using Moodle.Domain.Advising;
 using Moodle.Domain.Courses;
 using Moodle.Infrastructure.Advising;
@@ -62,14 +63,14 @@ public sealed class AdvServicesPostgresTests(CrsPostgresFixture fixture) : IClas
     }
 
     private Scope Open(int? user, int[]? managers = null, ICourseEnrolmentCommand? command = null,
-        Func<Task>? beforeLock = null)
+        Func<Task>? beforeLock = null, bool failAfterWrite = false)
     {
         var adv = fixture.CreateAdvContext();
         var crs = fixture.CreateContext();
         var service = new AdvEnrolmentRequestService(new TestUser(user), new TestPolicy(managers ?? []), adv, crs,
             new CrsService(crs), new AdvPrerequisiteQuery(adv, crs), new AdvCapacityQuery(adv, crs), new AdvAdvisorAssignmentQuery(adv),
             beforeLock is null ? new AdvStudentCapacityGate(adv, crs) : new BeforeLockGate(new AdvStudentCapacityGate(adv, crs), beforeLock),
-            command ?? new CrsCourseEnrolmentCommand(crs));
+            command ?? new CrsCourseEnrolmentCommand(crs), new AdvTestEvents(fixture, failAfterWrite));
         return new Scope { Adv = adv, Crs = crs, Service = service };
     }
 
@@ -288,6 +289,7 @@ public sealed class AdvServicesPostgresTests(CrsPostgresFixture fixture) : IClas
             Assert.Equal(("Student", (int?)student), (enrolment.Role, enrolment.EnrolledBy));   // ADV-BR-01
             await Fails(() => s.Service.SubmitAsync(target), 409, AdvErrorCodes.AlreadyEnrolled);
             Assert.True((await s.Service.GetEligibilityAsync(target)).AlreadyActiveStudent);
+            Assert.Empty(await AdvTestEvents.ForCourseAsync(fixture, target));
         }
     }
 
@@ -308,6 +310,19 @@ public sealed class AdvServicesPostgresTests(CrsPostgresFixture fixture) : IClas
         Assert.False(await s.Crs.Enrolments.AnyAsync(e => e.CourseId == course && e.UserId == student));
         Assert.Equal(created.Request.Id, (await s.Service.GetEligibilityAsync(course)).PendingRequest!.Id);
         await Fails(() => s.Service.SubmitAsync(course), 409, AdvErrorCodes.RequestPending);
+        Assert.Equal(new EnrolmentRequestCreated(course, created.Request.Id, student, student),
+            Assert.Single(await AdvTestEvents.ForCourseAsync(fixture, course)));
+    }
+
+    [Fact]
+    public async Task Publication_failure_rolls_back_pending_request_and_event()
+    {
+        var course = await CourseAsync(approval: true);
+        await using var s = Open(NextUser(), failAfterWrite: true);
+        await Assert.ThrowsAsync<AdvTestEvents.WriteFailure>(() => s.Service.SubmitAsync(course));
+        await using var check = fixture.CreateAdvContext();
+        Assert.False(await check.EnrolmentRequests.AnyAsync(r => r.CourseId == course));
+        Assert.Empty(await AdvTestEvents.ForCourseAsync(fixture, course));
     }
 
     [Fact]

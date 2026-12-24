@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Özellik eşleştirme · Moodle</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#162d3b;font:15px/1.48 system-ui,sans-serif}
+main,header>div{width:min(96%,1480px);margin:auto;padding:22px 12px}
+header{background:#102d3b;color:white;border-bottom:4px solid #41ceb3}
+header>div,form,.charts,.totals{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header>div{justify-content:space-between;padding-block:28px}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,34px);letter-spacing:-.03em}
+header p{color:#85e4d1;font-size:12px;letter-spacing:.14em;font-weight:700}
+.totals{gap:28px;color:#c7d8df}.totals b{display:block;color:white;font-size:32px;line-height:1.2}
+form{align-items:end;gap:12px}label{flex:1;min-width:155px;font-size:13px;font-weight:600}
+label:first-child{flex:2;min-width:min(100%,280px)}
+input,select,button{background:white;color:inherit;border:1px solid #becbd2;border-radius:7px;
+width:100%;height:42px;margin-top:5px;padding:0 10px;font:14px system-ui}
+button{cursor:pointer;width:auto;background:#146759;color:white;border:none;padding:0 18px}
+button:hover{background:#104b43}.charts{margin:20px 0;align-items:stretch}
+article,.table{background:white;border:1px solid #dbe3e7;border-radius:12px}
+article{flex:1;min-width:min(100%,380px);padding:16px 20px}
+h2{font-size:16px;margin-bottom:10px}.bar{display:grid;grid-template-columns:155px 1fr 32px;align-items:center;
+gap:8px;font-size:13px;min-height:25px;overflow-wrap:anywhere}
+.bar b{text-align:right}.track{background:#edf1f4;border-radius:8px;overflow:hidden}
+i{display:block;height:8px;background:var(--tone,#297c91)}
+.table{overflow:auto;max-height:72vh}table{border-collapse:separate;border-spacing:0;width:100%;
+min-width:1040px;table-layout:fixed;text-align:left;font-size:14px;overflow-wrap:anywhere}
+th,td{vertical-align:top;padding:15px 16px;border-bottom:1px solid #e4eaed}
+th{position:sticky;top:0;background:#e6edf1;font-size:13px;z-index:1}
+th:first-child{width:17%}th:nth-child(2),th:nth-child(3){width:20%}th:nth-child(4){width:21%}
+tr:hover td{background:#f4faf9}td:nth-child(3){background:#f5fbf9}
+small,.tag{display:block;margin-top:7px;font-size:12px;color:#526475}
+.tag{display:inline-block;border-radius:5px;padding:3px 6px;background:#ecf0f4;color:#254459}
+strong{display:block;color:var(--tone,#116756);margin-bottom:6px}
+a{display:inline-block;color:#156294;margin-top:8px;font-weight:600}
+#empty{padding:24px;text-align:center}footer{color:#526475;font-size:13px;margin:12px 0}
+</style>
+<header><div><section><p>MOODLE · MODERNİZASYON</p><h1>Özellik eşleştirme</h1></section>
+<div class="totals" aria-live="polite"><div><b id="requirements"></b>gereksinim</div>
+<div><b id="scenarios"></b>senaryo</div></div></div></header>
+<main>
+<form id="filters">
+<label>Ara<input id="search" type="search" placeholder="Gereksinim ID, işlev veya test adı"></label>
+<label>Modül<select id="module"></select></label>
+<label>Sınıflandırma<select id="kind"></select></label>
+<label>Doğrulama durumu<select id="status"></select></label>
+<button type="reset">Filtreleri temizle</button>
+</form>
+<div class="charts">
+<article><h2>Sınıflandırma · senaryo</h2><div id="classes"></div></article>
+<article><h2>Doğrulama durumu · senaryo</h2><div id="states"></div></article>
+</div>
+<div class="table" tabindex="0" aria-label="Senaryo karşılaştırması">
+<table><thead><tr><th>Gereksinim</th><th>Eski Moodle</th><th>Yeni sistem</th>
+<th>Doğrulama ve kanıt</th><th>Fark ve gerekçesi</th></tr></thead>
+<tbody><tr>
+<td><b>ADV-FR-01</b><small>ADV</small><span class="tag">yeni</span></td>
+<td><div>Dersler arası zorunlu ön şart yok</div><small>uygulanamaz</small></td>
+<td><div>Öğretmen ön şart tanımlar, öğrenci uygunlukta görür</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-ADV-01</div><a href="../ortam/testler/adv-kabul/2026-12-09-kosu3/report.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Üçüncü kabul koşusunda arayüz ve API doğrulandı.</td>
+</tr>
+<tr>
+<td><b>ADV-FR-01</b><small>ADV</small><span class="tag">korunan</span></td>
+<td><div>Ders tamamlama kayıtlarını saklama</div><small>üretim kaynağı seçilmedi</small></td>
+<td><div>Üretim kaynağındaki tamamlamaları eşlenmiş öğrenci ve derslerle aktarma</div><small>üretim kabulü bekliyor</small></td>
+<td><strong>açık</strong><div>Üretim kaynak ve hedef kayıtlarının bağımsız mutabakatı</div><a href="../ortam/testler/adv-tamamlama-aktarim/NOT.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Üretim kaynak kopyası kararı ve bu veri üzerinde bağımsız mutabakat bekleniyor. #198 yerel aktarımı bu kabulü kapsamıyor.</td>
+</tr>
+<tr>
+<td><b>ADV-FR-01</b><small>ADV</small><span class="tag">bilinçli değiştirilen</span></td>
+<td><div>Ders silmede bağlı tamamlama ölçütlerini kaldırma</div><small>doğrulanmadı</small></td>
+<td><div>Ön şart olarak kullanılan dersi silmeye karşı koruma</div><small>geçti</small></td>
+<td><strong>kısmi</strong><div>CrsAdvDeletionGuardTests</div><a href="donusum/ADV.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>U-8 ile ön şart zincirini korumak için 409 döner.</td>
+</tr>
+<tr>
+<td><b>ADV-FR-01</b><small>ADV</small><span class="tag">bilinçli değiştirilen</span></td>
+<td><div>Derse bağlı tamamlama verisini silme</div><small>doğrulanmadı</small></td>
+<td><div>Kural, kontenjan ve tamamlamaları silip talepleri işaretleme</div><small>geçti</small></td>
+<td><strong>kısmi</strong><div>AdvCourseDeletedExtensionTests, AdvLifecycleWritePathsTests</div><a href="donusum/ADV.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>U-8 ile karar geçmişi korunur. Bekleyen talepler CourseDeleted olur.</td>
+</tr>
+<tr>
+<td><b>ADV-FR-01</b><small>ADV</small><span class="tag">korunan</span></td>
+<td><div>Moodle ders tamamlamalarını saklama</div><small>izole Moodle kopyasında 3 gerçek tamamlama</small></td>
+<td><div>Kontrollü üç tamamlamayı aktararak kaynakla karşılaştırma</div><small>3/3 aktarıldı ve eşleşti</small></td>
+<td><strong>doğrulandı</strong><div>PR #198 yerel aktarım ve bağımsız SQL kontrolü</div><a href="../ortam/testler/adv-tamamlama-aktarim/NOT.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>10.12.2026 tarihinde öğretmen arayüzünden oluşturulan üç kaydın öğrenci–ders çiftleri, tamamlama zamanları ve kimlikleri boş hedefe aktarım sonrası eşleşti. Veri yerel ve kontrollüdür.</td>
+</tr>
+<tr>
+<td><b>ADV-FR-02</b><small>ADV</small><span class="tag">yeni</span></td>
+<td><div>Etkinlik koşulu aynı dersle sınırlı</div><small>geçti (tarihsel)</small></td>
+<td><div>Başka dersteki tamamlama durumunu değerlendirme</div><small>doğrulanmadı</small></td>
+<td><strong>kısmi</strong><div>T-ADV-E02</div><a href="WBS-1-analiz.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Tarihsel Moodle deneyi diğer dersin etkinliğini bulamadı. Yeni kabul T-ADV-02 ile ayrı ölçüldü.</td>
+</tr>
+<tr>
+<td><b>ADV-FR-02</b><small>ADV</small><span class="tag">yeni</span></td>
+<td><div>Dersler arası zorunlu koşulla kayıt engeli yok</div><small>uygulanamaz</small></td>
+<td><div>Eksik ön şartta talebi engelleme ve nedenini gösterme</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-ADV-02</div><a href="../ortam/testler/adv-kabul/2026-12-09-kosu3/report.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Zorunlu koşul sağlanmadığında arayüz ve API kayda izin vermedi.</td>
+</tr>
+<tr>
+<td><b>ADV-FR-02</b><small>ADV</small><span class="tag">yeni</span></td>
+<td><div>Dersler arası gizli ön koşul akışı yok</div><small>uygulanamaz</small></td>
+<td><div>Gizli ön şartın kimliğini ve adını maskeleme</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>Gizli ön koşul maskelemesi</div><a href="../ortam/testler/adv-kabul/2026-12-09-kosu3/report.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Yetkisiz öğrenciye arayüz ve ağ yanıtlarında gizli ders bilgisi verilmedi.</td>
+</tr>
+<tr>
+<td><b>ADV-FR-03</b><small>ADV</small><span class="tag">yeni</span></td>
+<td><div>Engellemeyen yumuşak koşul yok</div><small>uygulanamaz</small></td>
+<td><div>Uyarı göstererek kayda devam etme</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-ADV-03</div><a href="../ortam/testler/adv-kabul/2026-12-09-kosu3/report.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Önerilen ön şart eksik olsa da kayıt oluştu.</td>
+</tr>
+<tr>
+<td><b>ADV-FR-04</b><small>ADV</small><span class="tag">yeni</span></td>
+<td><div>Danışman ataması yok</div><small>uygulanamaz</small></td>
+<td><div>Etkin danışmanı ve bağlı öğrencileri sorgulama</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>AdvServicesPostgresTests.Advisor_query_*, Advisee_query_*</div><a href="donusum/ADV.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>K4 sorguları doğrulandı. Karar akışının bağımsız kabulü ayrı değerlendirildi.</td>
+</tr>
+<tr>
+<td><b>ADV-FR-04</b><small>ADV</small><span class="tag">yeni</span></td>
+<td><div>Danışman onayı yok</div><small>uygulanamaz</small></td>
+<td><div>Onay gerektiren derste kayıt açmadan talep bekletme ve danışman kararı</div><small>geliştirme testleri geçti, kabul bekliyor</small></td>
+<td><strong>kısmi</strong><div>T-ADV-04, AdvDecisionPostgresTests, AdvDecisionEndpointTests</div><a href="WBS-5-karsilastirmali-test.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Onaysız kayıt engeli entegrasyon ve API düzeyinde geçti. Bağımsız uçtan uca kabul bekliyor.</td>
+</tr>
+<tr>
+<td><b>ADV-FR-04</b><small>ADV</small><span class="tag">yeni</span></td>
+<td><div>Ders silinmesiyle çakışan karar akışı yok</div><small>uygulanamaz</small></td>
+<td><div>Yaşam döngüsü kilidiyle onay ve ret öncesi dersi doğrulama</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>AdvDecisionPostgresTests</div><a href="donusum/ADV.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>U-8 kapsamında silme kesinleşirse 409 dönüyor ve karar yazılmıyor. Geri alınan silme onayı engellemiyor.</td>
+</tr>
+<tr>
+<td><b>ADV-FR-05</b><small>ADV</small><span class="tag">yeni</span></td>
+<td><div>Danışman karar geçmişi yok</div><small>uygulanamaz</small></td>
+<td><div>Karar, danışman, zaman ve gerekçeyi talepte saklama</div><small>geliştirme testleri geçti, kabul bekliyor</small></td>
+<td><strong>kısmi</strong><div>T-ADV-05, AdvDecisionPostgresTests</div><a href="WBS-5-karsilastirmali-test.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Entegrasyon ve yönetici reddi veritabanı kanıtı var. Bağımsız kabul bekliyor. Geçmiş ayrı uç yerine talep üzerinden okunuyor.</td>
+</tr>
+<tr>
+<td><b>ADV-FR-06</b><small>ADV</small><span class="tag">korunan</span></td>
+<td><div>Öz kayıt örneğinde kapasite sınırı</div><small>geçti</small></td>
+<td><div>Dolu derste yeni talebi reddetme</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-ADV-06</div><a href="../ortam/testler/karsilastirma/evidence/t-adv-k/RAPOR.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İlk kayıt korundu. İkinci öğrenci için kayıt oluşmadı.</td>
+</tr>
+<tr>
+<td><b>ADV-FR-06</b><small>ADV</small><span class="tag">korunan</span></td>
+<td><div>Dolulukta öz kayıt düğmesini gizleme</div><small>doğrulanmadı</small></td>
+<td><div>Dolu derste talebi kapatma ve API’de 409 döndürme</div><small>geçti</small></td>
+<td><strong>yeni sistem doğrulandı</strong><div>T-ADV-06 (Playwright)</div><a href="../ortam/testler/adv-kabul/2026-12-09-kosu3/report.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Yeni tarayıcı kabulü üçüncü koşuda geçti. İki sistemin karşılaştırması ayrı satırda.</td>
+</tr>
+<tr>
+<td><b>ADV-FR-06</b><small>ADV</small><span class="tag">bilinçli değiştirilen</span></td>
+<td><div>Elle kayıtları öz kayıt sınırından hariç tutma</div><small>öz kayıt kabul edildi</small></td>
+<td><div>K2 ile dersin tüm uygun öğrenci kayıtlarını sayma</div><small>talep reddedildi</small></td>
+<td><strong>fark doğrulandı</strong><div>T-ADV-06-TF</div><a href="../ortam/testler/karsilastirma/evidence/t-adv-k/RAPOR.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Dersin toplam kapasitesini korumak için elle eklenen öğrenci de yer tüketir.</td>
+</tr>
+<tr>
+<td><b>ADV-FR-06</b><small>ADV</small><span class="tag">iyileştirilen</span></td>
+<td><div>Kayıt yöntemi bazında sınır</div><small>doğrulanmadı</small></td>
+<td><div>Eşzamanlı otomatik onayları kapasite kilidiyle sınırlama</div><small>geçti</small></td>
+<td><strong>kısmi</strong><div>K1_Concurrent_auto_approvals_fill_exactly_the_capacity_and_leave_no_pending_rows</div><a href="donusum/ADV.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Sekiz eşzamanlı talepte iki kişilik kontenjana iki öğrenci alındı. Eski sistemde eşzamanlı koşu yok.</td>
+</tr>
+<tr>
+<td><b>ADV-FR-06</b><small>ADV</small><span class="tag">bilinçli değiştirilen</span></td>
+<td><div>Yöntem örneği sayacı</div><small>doğrulanmadı</small></td>
+<td><div>K2 öğrenci sayımında tarih ve durum süzme</div><small>geçti</small></td>
+<td><strong>kısmi</strong><div>Capacity_query_counts_capacity_students_including_future_dated_and_omits_unknown_courses</div><a href="donusum/ADV.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İleri tarihli kayıt yer ayırır. Askıdaki ve süresi dolanlar sayılmaz.</td>
+</tr>
+<tr>
+<td><b>ADV-FR-06</b><small>ADV</small><span class="tag">bilinçli değiştirilen</span></td>
+<td><div>customint3 ile yöntem kapasitesi</div><small>doğrulanmadı</small></td>
+<td><div>MaxActiveStudents alanına aktarım kararı bekliyor</div><small>doğrulanmadı</small></td>
+<td><strong>açık</strong><div>U-9 aktarım eşlemesi</div><a href="ADV-Ortak-Sozlesmeler-v3.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>U-9 aktarım sahipliği düzeltildi. Bir derste birden fazla öz kayıt örneği olabildiğinden customint3 → MaxActiveStudents eşlemesi hâlâ öneri. K2 ders bazında sayımı belirler, aktarım kuralını belirlemez.</td>
+</tr>
+<tr>
+<td><b>ADV-FR-07</b><small>ADV</small><span class="tag">yeni</span></td>
+<td><div>Ret sonrası alternatif önerisi yok</div><small>uygulanamaz</small></td>
+<td><div>Reddedilmiş talebin gerekçesi altında görünür ders önerme</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-ADV-07</div><a href="../ortam/testler/adv-kabul/2026-12-09-t07/report.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Görünür alternatif listelendi ve gizli ders gösterilmedi. Kanıt hazır bir ret kaydının ayrıntısıyla sınırlı.</td>
+</tr>
+<tr>
+<td><b>ADV-NFR-01</b><small>ADV</small><span class="tag">yeni</span></td>
+<td><div>Danışman karar yetkisi yok</div><small>uygulanamaz</small></td>
+<td><div>Atanmamış veya yetkisiz kişinin kararını engelleme</div><small>geliştirme testleri geçti, kabul bekliyor</small></td>
+<td><strong>kısmi</strong><div>T-ADV-08, AdvDecisionPostgresTests, AdvDecisionEndpointTests</div><a href="WBS-5-karsilastirmali-test.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>403 ve talebin değişmemesi doğrulandı. Liste yalıtımı test edildi. Bağımsız uçtan uca kabul bekliyor.</td>
+</tr>
+<tr>
+<td><b>ADV-BR-01</b><small>ADV</small><span class="tag">korunan</span></td>
+<td><div>Kaydı yapanı ve zamanı kaydetme</div><small>geçti</small></td>
+<td><div>EnrolledBy ve EnrolledAt ile ilk kaydı izleme</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-ADV-BR01</div><a href="../ortam/testler/karsilastirma/evidence/t-adv-k/RAPOR.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Öz ve elle kayıt yapan aktör doğru. Zaman farkı beş saniyelik toleransta.</td>
+</tr>
+<tr>
+<td><b>ADV-BR-01</b><small>ADV</small><span class="tag">bilinçli değiştirilen</span></td>
+<td><div>Güncellemede modifierid üzerine yazma</div><small>doğrulanmadı</small></td>
+<td><div>İlk kayıt yapanı ve zamanı sabit tutma</div><small>geçti</small></td>
+<td><strong>kısmi</strong><div>CrsEnrolmentAuditPostgresTests, CrsEnrolmentAuditTests</div><a href="donusum/ADV.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İlk kayıt kaynağını korumak için son değiştiren bilgisiyle değiştirilmez. Karşılaştırma oluşturmayı ölçtü.</td>
+</tr>
+<tr>
+<td><b>ADV-BR-01</b><small>ADV</small><span class="tag">iyileştirilen</span></td>
+<td><div>Kayıt zamanı ve aktörü</div><small>doğrulanmadı</small></td>
+<td><div>Elle, otomatik ve danışman onaylı kayıtta ortak saat kullanımı</div><small>geçti</small></td>
+<td><strong>kısmi</strong><div>U-10, CrsEnrolmentAuditPostgresTests, AdvStudentApiTests, AdvDecisionPostgresTests</div><a href="donusum/ADV.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>TimeProvider ile üç sahte saat regresyonu geçti. Moodle için eşdeğer saat deneyi yok.</td>
+</tr>
+<tr>
+<td><b>ADV-BR-01</b><small>ADV</small><span class="tag">korunan</span></td>
+<td><div>modifierid ve timecreated alanları</div><small>kaynak doğrulandı</small></td>
+<td><div>EnrolledBy ve EnrolledAt alanlarına eşleme</div><small>eşleşti</small></td>
+<td><strong>doğrulandı</strong><div>WBS-4 kayıt alanı karşılaştırması</div><a href="../ortam/testler/wbs4-auth-crs-gercek/NOT.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>24 kayıt alan karşılaştırmasında eşleşti. Aktarım mevcut modifierid değerini kullanır.</td>
+</tr>
+<tr>
+<td><b>ADV-BR-02</b><small>ADV</small><span class="tag">bilinçli değiştirilen</span></td>
+<td><div>Yöntem başına benzersizlik</div><small>iki yöntemle iki kayıt</small></td>
+<td><div>Ders ve öğrenci başına tek kayıt</div><small>ikinci yöntem reddedildi</small></td>
+<td><strong>kısmi</strong><div>T-ADV-BR02</div><a href="../ortam/testler/karsilastirma/evidence/t-adv-k/RAPOR.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Aynı yöntemle tekrar engellendi. Farklı yöntemde Moodle iki satır açtı, CRS tek yöntem modeli nedeniyle 409 döndürdü.</td>
+</tr>
+<tr>
+<td><b>ADV-BR-02</b><small>ADV</small><span class="tag">yeni</span></td>
+<td><div>Bekleyen danışman talebi yok</div><small>uygulanamaz</small></td>
+<td><div>Öğrenci ve ders için tek bekleyen talep</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>AdvPostgresTests, AdvServicesPostgresTests.K5_*</div><a href="donusum/ADV.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Eşzamanlı başvurularda tek Pending kalır. Onaydan önce kayıt oluşmaz.</td>
+</tr>
+<tr>
+<td><b>ADV-BR-02</b><small>ADV</small><span class="tag">yeni</span></td>
+<td><div>Yarım kalan otomatik onay akışı yok</div><small>uygulanamaz</small></td>
+<td><div>Mevcut talebi ikinci kayıt oluşturmadan tamamlama</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>Half_finished_auto_approval_is_completed_and_failed_command_leaves_no_blocking_row</div><a href="donusum/ADV.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Yeniden denemede mükerrer kayıt ve engelleyici talep önlenir.</td>
+</tr>
+<tr>
+<td><b>ADV-BR-03</b><small>ADV</small><span class="tag">bilinçli değiştirilen</span></td>
+<td><div>Öz kayıt sayacında elle kayıtları hariç tutma</div><small>geçti (tarihsel)</small></td>
+<td><div>Ders düzeyi sayım</div><small>doğrulanmadı</small></td>
+<td><strong>kısmi</strong><div>T-ADV-E01</div><a href="WBS-1-analiz.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Tarihsel Moodle koşusu yalnız öz kayıt örneğini saydı. Yeni sayım T-ADV-06-TF ile karşılaştırıldı.</td>
+</tr>
+<tr>
+<td><b>ADV-BR-03</b><small>ADV</small><span class="tag">korunan</span></td>
+<td><div>Kontenjan dolunca mevcut kaydı koruma</div><small>geçti</small></td>
+<td><div>İlk kaydı koruyarak ikinci talebi reddetme</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-ADV-06</div><a href="../ortam/testler/karsilastirma/evidence/t-adv-k/RAPOR.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Kapasite bir iken ilk öğrencinin kaydı değişmedi.</td>
+</tr>
+<tr>
+<td><b>ADV-BR-03</b><small>ADV</small><span class="tag">bilinçli değiştirilen</span></td>
+<td><div>Elle kayıt öz kayıt sayacını etkilemez</div><small>öz kayıt kabul edildi</small></td>
+<td><div>Elle kaydı dersin kapasitesine dahil etme</div><small>talep reddedildi</small></td>
+<td><strong>fark doğrulandı</strong><div>T-ADV-06-TF</div><a href="../ortam/testler/karsilastirma/evidence/t-adv-k/RAPOR.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>K2 tüm öğrenci kayıt yollarının aynı kontenjanı paylaşmasını öngörüyor.</td>
+</tr>
+<tr>
+<td><b>ADV-BR-03</b><small>ADV</small><span class="tag">korunan</span></td>
+<td><div>Kapasite sınırını değiştirme</div><small>doğrulanmadı</small></td>
+<td><div>Sınır düşürülünce mevcut kayıtları koruma</div><small>geçti</small></td>
+<td><strong>kısmi</strong><div>AdvCourseSettingsTests.Lowering_the_limit_below_active_students_keeps_existing_enrolments_and_blocks_new_ones</div><a href="donusum/ADV.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Yeni kayıt engelleniyor, mevcut öğrenciler çıkarılmıyor. Karşılaştırmalı sınır düşürme koşusu yok.</td>
+</tr>
+<tr>
+<td><b>ADV-BR-04</b><small>ADV</small><span class="tag">bilinçli değiştirilen</span></td>
+<td><div>Ders bağlamında elle kayıt ve ayar yetkisi</div><small>ayar yetkisi reddedildi</small></td>
+<td><div>Elle kayıtta bağlam kontrolü, ayarlarda adv.capacity.manage</div><small>ayar yetkisi verildi</small></td>
+<td><strong>kısmi</strong><div>T-ADV-BR04</div><a href="../ortam/testler/karsilastirma/evidence/t-adv-k/RAPOR.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Altı elle kayıt kararı eşleşti. K4 ders öğretmenine düzenleme yetkisi olmadan da kontenjan yönetimi veriyor. Moodle bu öğretmeni reddetti.</td>
+</tr>
+<tr>
+<td><b>ADV-BR-04</b><small>ADV</small><span class="tag">bilinçli değiştirilen</span></td>
+<td><div>Öğretmen ve danışmanın manuel kayıt yetkisini sorgulama</div><small>geçti (tarihsel)</small></td>
+<td><div>Danışman kararını manuel kayıttan ayrı yetkilendirme</div><small>doğrulanmadı</small></td>
+<td><strong>kısmi</strong><div>T-ADV-E03</div><a href="WBS-1-analiz.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Moodle öğretmene izin verdi ve danışmana vermedi. Bu tarihsel deney danışman karar yetkisinin kabulü değildir.</td>
+</tr>
+<tr>
+<td><b>ADV-BR-04</b><small>ADV</small><span class="tag">taşınmayan</span></td>
+<td><div>Öz kayıt anahtarını doğrulama</div><small>geçti (tarihsel)</small></td>
+<td><div>Kayıt anahtarı ve kohort kısıtı aktarılmadı</div><small>uygulanamaz</small></td>
+<td><strong>kapsam dışı</strong><div>T-ADV-E04</div><a href="WBS-1-analiz.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Yanlış ve doğru anahtar Moodle’da sınandı. ADV kapsamı yöntem eklentisi ayarlarını içermiyor.</td>
+</tr>
+<tr>
+<td><b>ADV-BR-04</b><small>ADV</small><span class="tag">bilinçli değiştirilen</span></td>
+<td><div>Ders bağlamı yetki kontrolü</div><small>doğrulanmadı</small></td>
+<td><div>Ön şart ve kontenjan değişikliklerinde ders yetkilerini denetleme</div><small>geçti</small></td>
+<td><strong>kısmi</strong><div>AdvCourseSettingsTests, AdvPrerequisiteManagementTests</div><a href="donusum/ADV.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Yeni yönetim işlevleri ayrı yetenekler kullanır. Aynı yetenekler için Moodle karşılaştırması yok.</td>
+</tr>
+<tr>
+<td><b>ADV-BR-04</b><small>ADV</small><span class="tag">yeni</span></td>
+<td><div>Danışman talebi erişim kapsamı yok</div><small>uygulanamaz</small></td>
+<td><div>Talebi yalnız sahibi, atanmış danışman ve yöneticiye gösterme</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>K4_Request_is_visible_to_owner_assigned_advisor_and_site_manager_only, AdvStudentApiTests</div><a href="donusum/ADV.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>K4 kapsam dışı erişimi engeller. Liste ve talep gizliliği karar verme izninden ayrıdır.</td>
+</tr>
+<tr>
+<td><b>CRS-FR-01</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Geçerli kategoride ders açma</div><small>geçti</small></td>
+<td><div>SENG kategorisinde ders oluşturma</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-CRS-01</div><a href="../ortam/testler/karsilastirma/evidence/t-crs-01-07/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Ders açıldı ve ders sayısı bir arttı.</td>
+</tr>
+<tr>
+<td><b>CRS-FR-01</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Kategorilerde üst ilişki ve bütünlük</div><small>doğrulanmadı</small></td>
+<td><div>Kategori oluşturma, taşıma ve boş kategori silme</div><small>test tanımlı</small></td>
+<td><strong>kısmi</strong><div>CrsEndpointTests.Categories_support_CRUD_parent_changes_and_integrity_checks</div><a href="donusum/CRS.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Geçerli kategori için destekleyici senaryo. Yeni test kapsamı belgeli, bağımsız karşılaştırma yok.</td>
+</tr>
+<tr>
+<td><b>CRS-FR-01</b><small>CRS</small><span class="tag">taşınmayan</span></td>
+<td><div>Kategori görünürlüğünü alt içeriğe yayma</div><small>doğrulanmadı</small></td>
+<td><div>Görünürlük yayılımı uygulanmadı</div><small>uygulanamaz</small></td>
+<td><strong>kapsam dışı</strong><div>Kategori kapsam incelemesi</div><a href="donusum/CRS.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Kategori kapsamı hiyerarşi ve yetki kontrolüyle sınırlandı.</td>
+</tr>
+<tr>
+<td><b>CRS-FR-01</b><small>CRS</small><span class="tag">taşınmayan</span></td>
+<td><div>İçeriği taşıyarak kategori silme</div><small>doğrulanmadı</small></td>
+<td><div>Yalnız boş kategori silinebiliyor</div><small>uygulanamaz</small></td>
+<td><strong>kapsam dışı</strong><div>Kategori kapsam incelemesi</div><a href="donusum/CRS.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Bağlı kayıtların bütünlüğünü korumak için dolu kategori silinmiyor.</td>
+</tr>
+<tr>
+<td><b>CRS-FR-01</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Kategori ve ders yapısını saklama</div><small>kaynak doğrulandı</small></td>
+<td><div>Kategori, ders ve bölümlerin aktarılması</div><small>eşleşti</small></td>
+<td><strong>doğrulandı</strong><div>WBS-4 alan karşılaştırması</div><a href="../ortam/testler/wbs4-auth-crs-gercek/NOT.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Örnek veri üzerinde 4 kategori, 3 ders ve 15 bölümün raporda belirtilen alanları eşleşti.</td>
+</tr>
+<tr>
+<td><b>CRS-FR-02</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Kısa ad benzersizliği</div><small>geçti</small></td>
+<td><div>Yinelenen SENG101 kısa adını reddetme</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-CRS-03</div><a href="../ortam/testler/karsilastirma/evidence/t-crs-01-07/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İkinci ders oluşmadı. Kimlik numarası bu senaryonun dışında.</td>
+</tr>
+<tr>
+<td><b>CRS-FR-02</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Oluşturma ve güncellemede kimlik denetimi</div><small>doğrulanmadı</small></td>
+<td><div>Dolu idnumber ve kısa ad için benzersizlik kısıtları</div><small>geçti (yeni sistem testleri)</small></td>
+<td><strong>kısmi</strong><div>CrsEndpointTests.Duplicate_course_identifiers_return_conflict, CrsPostgresTests</div><a href="izlenebilirlik.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Eski koşu yalnız kısa adı sınadı. Güncelleme ve idnumber eşdeğerliği açık.</td>
+</tr>
+<tr>
+<td><b>CRS-FR-03</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Ders başlangıç ve bitiş tarihlerini doğrulama</div><small>doğrulanmadı</small></td>
+<td><div>Formda ve API’de geçersiz tarih aralığını reddetme</div><small>geçti (yeni sistem testleri)</small></td>
+<td><strong>kısmi</strong><div>CrsValidationTests, CrsBlazorTests, CrsEndpointTests</div><a href="izlenebilirlik.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Arayüz yazma öncesinde uyarıyor. Moodle için ayrı koşu yok.</td>
+</tr>
+<tr>
+<td><b>CRS-FR-04</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Ders bilgilerini düzenleme</div><small>geçti</small></td>
+<td><div>Tam adı güncelleme</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-CRS-02</div><a href="../ortam/testler/karsilastirma/evidence/t-crs-01-07/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Kısa ad ve kategori iki sistemde de korundu.</td>
+</tr>
+<tr>
+<td><b>CRS-FR-05</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Dersi ve kayıtları silme</div><small>geçti</small></td>
+<td><div>Ders ve öğrenci kaydını kaldırma</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-CRS-04</div><a href="../ortam/testler/karsilastirma/evidence/t-crs-01-07/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Temel silme doğrulandı. Modül içerikleri bu koşuda ölçülmedi.</td>
+</tr>
+<tr>
+<td><b>CRS-FR-05</b><small>CRS</small><span class="tag">bilinçli değiştirilen</span></td>
+<td><div>İlişkili içeriği silme</div><small>doğrulanmadı</small></td>
+<td><div>Commit sonrasında course.deleted ile modül temizliği</div><small>geçti (yeni sistem testleri)</small></td>
+<td><strong>kısmi</strong><div>CrsCourseDeletionCleanupTests, AsgCourseDeletionTests, FileCourseDeletedTests, AdvCourseDeletedExtensionTests</div><a href="donusum/CRS.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Moodle silme sırasında içeriği temizler. CRS silme işlemi tamamlandığında diğer modüllerin temizliği hâlâ sürebilir. Modüller kendi verilerini sonradan temizler.</td>
+</tr>
+<tr>
+<td><b>CRS-FR-05</b><small>CRS</small><span class="tag">bilinçli değiştirilen</span></td>
+<td><div>Ders silmede bağlı tamamlama ölçütlerini kaldırma</div><small>doğrulanmadı</small></td>
+<td><div>Ön şart olan dersi silmeyi 409 ile engelleme</div><small>geçti</small></td>
+<td><strong>kısmi</strong><div>CrsAdvDeletionGuardTests</div><a href="donusum/ADV.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Diğer derslerin ön şartının sessizce kaybolmasını önlemek için silme reddedilir.</td>
+</tr>
+<tr>
+<td><b>CRS-FR-06</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Öğrenciyi elle derse kaydetme</div><small>geçti</small></td>
+<td><div>Tek örtük manuel yöntemle öğrenci kaydı</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-CRS-05</div><a href="../ortam/testler/karsilastirma/evidence/t-crs-01-07/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>T-CRS-05 iki sistemde de etkin kayıt oluşturdu. Yöntemler arası tekillik farkı BR-07’de ele alındı.</td>
+</tr>
+<tr>
+<td><b>CRS-FR-06</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Kayıtların kullanıcı ve ders ilişkileri</div><small>kaynak doğrulandı</small></td>
+<td><div>Kayıt ve denetim alanlarının aktarılması</div><small>eşleşti</small></td>
+<td><strong>doğrulandı</strong><div>WBS-4 kayıt alanı karşılaştırması</div><a href="../ortam/testler/wbs4-auth-crs-gercek/NOT.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>24 kaydın kimlik, ders, kullanıcı, kaydeden ve zaman alanları eşleşti. Yöntem ayarları ölçülmedi.</td>
+</tr>
+<tr>
+<td><b>CRS-FR-07</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Kaydı askıya alma</div><small>geçti</small></td>
+<td><div>Durumu silmeden güncelleme</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-CRS-06</div><a href="../ortam/testler/karsilastirma/evidence/t-crs-01-07/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Kayıt iki sistemde de korundu.</td>
+</tr>
+<tr>
+<td><b>CRS-FR-07</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Kayıt süresini değiştirme</div><small>doğrulanmadı</small></td>
+<td><div>StartsAt ve EndsAt alanlarını PATCH ile güncelleme</div><small>geçti (yeni sistem testleri)</small></td>
+<td><strong>kısmi</strong><div>CrsFr07EnrolmentDatesTests, CrsFr07EnrolmentDatesPostgresTests, CrsWebApiContractTests</div><a href="izlenebilirlik.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Askıya alma testi tarihleri ölçmüyor. Yeni sistemde tarih ve saat dilimi kontrolleri var.</td>
+</tr>
+<tr>
+<td><b>CRS-FR-08</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Tek kayıtlı öğrencinin kaydını ve rolünü kaldırma</div><small>geçti</small></td>
+<td><div>Tek kayıt ve bağlı rolü silme</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-CRS-07</div><a href="../ortam/testler/karsilastirma/evidence/t-crs-01-07/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Tek kayıtlı örnekte sonuç aynı. Diğer yöntemlerin korunması BR-09 kapsamında.</td>
+</tr>
+<tr>
+<td><b>CRS-FR-09</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Kayıtta ders rolü atama</div><small>geçti</small></td>
+<td><div>Kayıt satırında öğrenci rolü</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-CRS-05</div><a href="../ortam/testler/karsilastirma/evidence/t-crs-01-07/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Öğrenci rolü verildi. Ayrı rol kaynağı yerine kayıt satırı kullanılır.</td>
+</tr>
+<tr>
+<td><b>CRS-FR-09</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Rol atama iznini denetleme</div><small>doğrulanmadı</small></td>
+<td><div>Yetki eksikse oluşturma veya güncellemenin tamamını engelleme</div><small>geçti (yeni sistem testleri)</small></td>
+<td><strong>kısmi</strong><div>CrsEndpointTests.Missing_role_permission_blocks_creation_and_entire_update, AuthCrsIntegrationTests</div><a href="izlenebilirlik.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Yetkisiz rol değişikliğini önler. T-CRS-05 yalnız izinli işlemi kapsar.</td>
+</tr>
+<tr>
+<td><b>CRS-FR-10</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Ders ve kayıt olaylarını tetikleme</div><small>doğrulanmadı</small></td>
+<td><div>Değişiklikleri crs_events tablosuna yazıp dağıtma</div><small>geçti (yeni sistem testleri)</small></td>
+<td><strong>kısmi</strong><div>CrsEventExtensionTests, CrsEventsPostgresTests</div><a href="izlenebilirlik.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Olay kaybını önlemek için kayıt aynı işlemde, dağıtım commit sonrasında yapılır.</td>
+</tr>
+<tr>
+<td><b>CRS-FR-11</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>İsteğe bağlı asenkron ders silme</div><small>doğrulanmadı</small></td>
+<td><div>Yapılandırmayla arka plan silme işini etkinleştirme</div><small>geçti (yeni sistem testleri)</small></td>
+<td><strong>kısmi</strong><div>CrsBackgroundDeletionTests, CrsBackgroundDeletionPostgresTests</div><a href="izlenebilirlik.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Moodle görev kuyruğu yerine CRS çalışanı kullanılıyor. Varsayılan eşzamanlı silme.</td>
+</tr>
+<tr>
+<td><b>CRS-NFR-01</b><small>CRS</small><span class="tag">bilinçli değiştirilen</span></td>
+<td><div>Yöntem örneğinde mükerrer kayıt kontrolü</div><small>doğrulanmadı</small></td>
+<td><div>Ders ve kullanıcı çifti için benzersiz indeks</div><small>geçti (yeni sistem testleri)</small></td>
+<td><strong>kısmi</strong><div>CrsPostgresTests.Unique_constraints_reject_duplicates, CrsEndpointTests</div><a href="izlenebilirlik.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Yöntem kimliği kaldırıldığı için benzersizlik tüm ders için geçerli.</td>
+</tr>
+<tr>
+<td><b>CRS-NFR-02</b><small>CRS</small><span class="tag">bilinçli değiştirilen</span></td>
+<td><div>İlişkili veri bütünlüğü</div><small>kısmi (temel silme)</small></td>
+<td><div>CRS kayıtlarını zincirleme, diğer modülleri olayla temizleme</div><small>geçti (yeni sistem testleri)</small></td>
+<td><strong>kısmi</strong><div>CrsCourseDeletionCleanupTests, AdvCourseDeletedExtensionTests</div><a href="izlenebilirlik.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>T-CRS-04 içerikleri ölçmedi. Karar geçmişi için ADV talepleri silinmeden işaretleniyor.</td>
+</tr>
+<tr>
+<td><b>CRS-NFR-03</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Yedekleme ve geri yükleme sırasında silmeyi engelleme</div><small>doğrulanmadı</small></td>
+<td><div>Bekleyen ve çalışan işlemleri kayıt arayüzü ve kilitle koruma</div><small>geçti (yeni sistem testleri)</small></td>
+<td><strong>kısmi</strong><div>CrsNfr03DeleteGuardTests, CrsNfr03DeleteGuardPostgresTests</div><a href="izlenebilirlik.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Koruma test edildi. Gerçek yedekleme ve geri yükleme yürütücüsü bulunmuyor.</td>
+</tr>
+<tr>
+<td><b>CRS-NFR-04</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Ders ve kayıt önbelleklerini geçersizleştirme</div><small>doğrulanmadı</small></td>
+<td><div>CrsQueryCache girdilerini olay revizyonuyla yenileme</div><small>geçti (yeni sistem testleri)</small></td>
+<td><strong>kısmi</strong><div>CrsNfr04CacheTests, CrsNfr04CachePostgresTests</div><a href="izlenebilirlik.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Eski verinin okunmasını önlemek için revizyon izleniyor. Performans karşılaştırması yok.</td>
+</tr>
+<tr>
+<td><b>CRS-NFR-05</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Değişmeyen kayıt için yazmayı atlama</div><small>doğrulanmadı</small></td>
+<td><div>EF değişiklik takibi ve tetikleyici kontrolü</div><small>geçti (yeni sistem testleri)</small></td>
+<td><strong>kısmi</strong><div>CrsNfr05NoopTests, CrsNfr05NoopPostgresTests, CrsFr07EnrolmentDatesTests</div><a href="izlenebilirlik.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Aynı anı belirten farklı saat dilimleri değişiklik sayılmaz. Eski koşu yok.</td>
+</tr>
+<tr>
+<td><b>CRS-NFR-06</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Silme yükünü arka plana aktarma</div><small>doğrulanmadı</small></td>
+<td><div>CrsCourseDeletionWorker ile ayrı iş kapsamları</div><small>geçti (yeni sistem testleri)</small></td>
+<td><strong>kısmi</strong><div>CrsBackgroundDeletionTests, CrsBackgroundDeletionPostgresTests, CrsBackgroundDeletionApiTests</div><a href="izlenebilirlik.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Uzun işlemi istekten ayıran yapılandırılabilir görev. Karşılaştırmalı yük ölçümü yok.</td>
+</tr>
+<tr>
+<td><b>CRS-NFR-07</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Ders ve kayıt değişikliklerini izleme</div><small>doğrulanmadı</small></td>
+<td><div>crs_record_change ile işlem içinde olay üretme</div><small>geçti (yeni sistem testleri)</small></td>
+<td><strong>kısmi</strong><div>CrsEventsPostgresTests, CrsEventExtensionTests</div><a href="izlenebilirlik.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Alan değerlerini saklamadan değişen alan adları izlenir.</td>
+</tr>
+<tr>
+<td><b>CRS-NFR-08</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Moodle eklenti ve hook desteği</div><small>doğrulanmadı</small></td>
+<td><div>ICrsEventExtension ve DI üzerinden olay dağıtımı</div><small>geçti (yeni sistem testleri)</small></td>
+<td><strong>kısmi</strong><div>CrsEventExtensionTests, CrsEventsPostgresTests, CrsCourseDeletionCleanupTests</div><a href="izlenebilirlik.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Modül uzantıları bağımlılık enjeksiyonuyla bağlanıyor. Moodle eklentilerinin uyumluluğu ölçülmedi.</td>
+</tr>
+<tr>
+<td><b>CRS-BR-01</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Ders için geçerli kategori zorunluluğu</div><small>doğrulanmadı</small></td>
+<td><div>Kategori ilişkisini doğrulama</div><small>geçti (yeni sistem testleri)</small></td>
+<td><strong>kısmi</strong><div>CrsMRequirementTests, CrsEndpointTests</div><a href="izlenebilirlik.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>T-CRS-01 geçerli kategoriyi kullandı. Geçersiz kategori için iki taraflı kanıt yok.</td>
+</tr>
+<tr>
+<td><b>CRS-BR-02</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Kısa adın tekilliği</div><small>geçti</small></td>
+<td><div>Yinelenen kısa adı reddetme</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-CRS-03</div><a href="../ortam/testler/karsilastirma/evidence/t-crs-01-07/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Oluşturma sırasında çakışan kısa ad reddedildi.</td>
+</tr>
+<tr>
+<td><b>CRS-BR-03</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Dolu kimlik numarasının tekilliği</div><small>doğrulanmadı</small></td>
+<td><div>Yinelenen idnumber için çakışma yanıtı</div><small>geçti (yeni sistem testleri)</small></td>
+<td><strong>kısmi</strong><div>CrsEndpointTests.Duplicate_course_identifiers_return_conflict</div><a href="izlenebilirlik.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>FR-02 yeni sistem kanıtı var. Moodle kısa ad senaryosu bu alanı kapsamıyor.</td>
+</tr>
+<tr>
+<td><b>CRS-BR-04</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Ders tarih kuralları</div><small>doğrulanmadı</small></td>
+<td><div>Geçersiz başlangıç ve bitiş sırasını reddetme</div><small>geçti (yeni sistem testleri)</small></td>
+<td><strong>kısmi</strong><div>CrsValidationTests, CrsBlazorTests</div><a href="izlenebilirlik.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>FR-03 altında yeni sistem kanıtı var. Eski tarih sınırları sınanmadı.</td>
+</tr>
+<tr>
+<td><b>CRS-BR-05</b><small>CRS</small><span class="tag">taşınmayan</span></td>
+<td><div>SITEID dersini güncelleme, silme ve kayıttan koruma</div><small>site dersi mevcut</small></td>
+<td><div>Kategori 0 olan site dersi ve bölümleri aktarılmıyor</div><small>aktarım dışında</small></td>
+<td><strong>kapsam dışı</strong><div>WBS-4 crs.courses kaynak ve hedef sayımı</div><a href="WBS-4-yeni-islevler-aktarim.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Modeli sadeleştirmek için site dersi dışarıda bırakıldı. Dört kaynak dersinden üçü aktarıldı. Üç işlem için birebir karşılık yok.</td>
+</tr>
+<tr>
+<td><b>CRS-BR-06</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Yedekleme ve geri yükleme ile çakışan silmeyi önleme</div><small>doğrulanmadı</small></td>
+<td><div>CrsCourseOperationRegistry ile silme koruması</div><small>geçti (yeni sistem testleri)</small></td>
+<td><strong>kısmi</strong><div>CrsNfr03DeleteGuardTests, CrsNfr03DeleteGuardPostgresTests</div><a href="izlenebilirlik.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>NFR-03 kayıt arayüzünü kapsar. Gerçek yürütücüyle doğrulanmadı.</td>
+</tr>
+<tr>
+<td><b>CRS-BR-07</b><small>CRS</small><span class="tag">bilinçli değiştirilen</span></td>
+<td><div>Aynı yöntemden ikinci kaydı engelleme</div><small>iki yöntemle iki kayıt</small></td>
+<td><div>Tüm yöntemlerde ders başına tek kayıt</div><small>ikinci yöntem reddedildi</small></td>
+<td><strong>kısmi</strong><div>T-ADV-BR02</div><a href="../ortam/testler/karsilastirma/evidence/t-adv-k/RAPOR.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Aynı yöntemde tekrar engellendi. Farklı yöntemle Moodle ikinci kaydı kabul ederken CRS tekillik nedeniyle reddetti.</td>
+</tr>
+<tr>
+<td><b>CRS-BR-08</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Yalnız değişen kaydı güncelleme</div><small>doğrulanmadı</small></td>
+<td><div>Değişmeyen kayıtta UPDATE atlama</div><small>geçti (yeni sistem testleri)</small></td>
+<td><strong>kısmi</strong><div>CrsNfr05NoopPostgresTests</div><a href="izlenebilirlik.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>NFR-05 yeni sistem kanıtı mevcut. T-CRS-06 gerçek değişiklik içeriyor.</td>
+</tr>
+<tr>
+<td><b>CRS-BR-09</b><small>CRS</small><span class="tag">taşınmayan</span></td>
+<td><div>Bir yöntemden çıkarken diğer kayıtları koruma</div><small>doğrulanmadı</small></td>
+<td><div>Birden çok yöntem örneği desteklenmiyor</div><small>uygulanamaz</small></td>
+<td><strong>kapsam dışı</strong><div>CRS-FR-08 kapsam kararı</div><a href="izlenebilirlik.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Tek ders ve kullanıcı kaydı seçildiği için korunacak ikinci yöntem yok.</td>
+</tr>
+<tr>
+<td><b>CRS-BR-10</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Son kayıtta ders rolünü kaldırma</div><small>kısmi</small></td>
+<td><div>Kayıtla birlikte rolü kaldırma</div><small>kısmi</small></td>
+<td><strong>kısmi</strong><div>T-CRS-07</div><a href="../ortam/testler/karsilastirma/evidence/t-crs-01-07/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Korunan kısım yalnız rolün kaldırılması. Grup, not ve son erişim verilerinin temizliği karşılaştırılmadı.</td>
+</tr>
+<tr>
+<td><b>CRS-BR-11</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Etkinse silmeyi kuyruğa aktarma</div><small>doğrulanmadı</small></td>
+<td><div>Arka plan silme seçeneği</div><small>geçti (yeni sistem testleri)</small></td>
+<td><strong>kısmi</strong><div>CrsBackgroundDeletionTests, CrsBackgroundDeletionPostgresTests</div><a href="izlenebilirlik.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>FR-11 kapsamında görev yürütücüsü değişti. Eski kuyruk koşusu yok.</td>
+</tr>
+<tr>
+<td><b>CRS-BR-12</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Belirtilen rolü ders bağlamında atama</div><small>geçti</small></td>
+<td><div>Kayıtta öğrenci rolü saklama</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-CRS-05</div><a href="../ortam/testler/karsilastirma/evidence/t-crs-01-07/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Rol kayıtla birlikte yönetiliyor. Öğrenci rolü senaryosu geçti.</td>
+</tr>
+<tr>
+<td><b>CRS-BR-13</b><small>CRS</small><span class="tag">korunan</span></td>
+<td><div>Ders ve kayıt işlemlerinde olay üretme</div><small>doğrulanmadı</small></td>
+<td><div>İşlemsel olay kaydı ve uzantı dağıtımı</div><small>geçti (yeni sistem testleri)</small></td>
+<td><strong>kısmi</strong><div>CrsEventsPostgresTests, CrsEventExtensionTests</div><a href="izlenebilirlik.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>FR-10 ve NFR-07 olay kaydını kapsıyor. Moodle olayları ayrı çalıştırılmadı.</td>
+</tr></tbody></table>
+<p id="empty" hidden>Filtrelerle eşleşen senaryo yok.</p></div>
+<footer>Her satır bir senaryodur. Gereksinimler modül ve ID’ye göre tekil sayılır.
+İşlevlerin altında ilgili sistemin test sonucu yer alır.</footer>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const normalize = s => s.toLocaleLowerCase('tr').replaceAll('ı','i').normalize('NFC');
+const colors = new Map([['açık','#bc3544'],['kısmi','#a65b00'],['kapsam dışı','#59677a'],
+  ['doğrulandı','#117666'],['fark doğrulandı','#7254ac'],['yeni sistem doğrulandı','#265ca3']]);
+const records = Array.from(document.querySelectorAll('tbody tr'), row => {
+  const text = selector => row.querySelector(selector).textContent;
+  const status = text('strong');
+  row.style.setProperty('--tone',colors.get(status) || '#16647b');
+  return {row, module:text('small'), code:text('b'), kind:text('.tag'), status,
+    search:normalize([text('b'), ...Array.from(row.querySelectorAll('td div'), x=>x.textContent)].join(' '))};
+});
+const fields = ['module','kind','status'];
+const options = {};
+for (const key of fields) {
+  options[key] = [...new Set(records.map(r=>r[key]))].sort((a,b)=>a.localeCompare(b,'tr'));
+  byId(key).add(new Option('Tümü',''));
+  for (const value of options[key]) byId(key).add(new Option(value,value));
+}
+function chart(id,key,visible) {
+  const panel = byId(id);
+  panel.replaceChildren();
+  const counts = new Map();
+  for (const r of visible) counts.set(r[key], (counts.get(r[key]) || 0)+1);
+  for (const value of options[key]) {
+    const n = counts.get(value) || 0;
+    const line = document.createElement('div');
+    line.className = 'bar';
+    const label = document.createElement('span');
+    label.textContent = value;
+    const track = document.createElement('div');
+    track.className = 'track';
+    const fill = document.createElement('i');
+    fill.style.width = (100*n / (visible.length || 1))+'%';
+    fill.style.backgroundColor = colors.get(value) || '#297c91';
+    track.append(fill);
+    const count = document.createElement('b');
+    count.textContent = n;
+    line.append(label,track,count);
+    panel.append(line);
+  }
+}
+function update() {
+  const query = normalize(byId('search').value.trim());
+  const visible = records.filter(r => {
+    r.row.hidden = !r.search.includes(query) || fields.some(k=>byId(k).value && r[k]!==byId(k).value);
+    return !r.row.hidden;
+  });
+  byId('requirements').textContent = new Set(visible.map(r=>JSON.stringify([r.module,r.code]))).size;
+  byId('scenarios').textContent = visible.length;
+  byId('empty').hidden = visible.length > 0;
+  chart('classes','kind',visible);
+  chart('states','status',visible);
+  document.querySelector('.table').scrollTop = 0;
+}
+byId('filters').addEventListener('input',update);
+byId('filters').addEventListener('reset',event=>{
+  event.preventDefault();
+  for (const key of [...fields,'search']) byId(key).value = '';
+  update();
+});
+byId('filters').addEventListener('submit',e=>e.preventDefault());
+update();
+</script></html>

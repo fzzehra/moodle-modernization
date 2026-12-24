@@ -102,7 +102,7 @@ jobs:
           /d:sonar.inclusions="$SONAR_INCLUSIONS"
           /d:sonar.exclusions="$SONAR_EXCLUSIONS"
           /d:sonar.cs.opencover.reportsPaths="coverage/**/coverage.opencover.xml"
-          /d:sonar.javascript.lcov.reportPaths="coverage/js/lcov.info"
+          /d:sonar.javascript.lcov.reportPaths="$GITHUB_WORKSPACE/coverage/js/lcov.info"
       - name: Derle
         run: dotnet build Moodle.slnx -c Release
       - name: Birim ve entegrasyon testleri (Testcontainers) ve OpenCover
@@ -125,6 +125,11 @@ jobs:
             --test-reporter=lcov --test-reporter-destination=coverage/js/lcov.info \
             tests/web/*.test.mjs
           test -s coverage/js/lcov.info
+          # .NET tarayıcısı her csproj'u ayrı modül sayar (JS dosyaları src/Moodle.Web modülündedir); göreli SF yolları o modülün
+          # köküne göre çözülürdü. Mutlak yol, modülden bağımsız eşleşir.
+          sed -i "s#^SF:\([^/]\)#SF:${GITHUB_WORKSPACE}/\1#" coverage/js/lcov.info
+          grep -c '^SF:' coverage/js/lcov.info
+          grep -m3 '^SF:' coverage/js/lcov.info
       - name: Analizi bitir
         run: dotnet sonarscanner end /d:sonar.token="$SONAR_TOKEN"
       - name: SonarCloud ölçülerini indir

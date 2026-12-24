@@ -7,6 +7,7 @@ from pathlib import Path
 
 from allure_features import annotate, load_matrix
 from k6_metrics import performance_metrics
+from mutation_metrics import measurement_metrics
 
 results = Path(sys.argv[1])
 results.mkdir(parents=True, exist_ok=True)
@@ -47,6 +48,7 @@ def write_metrics(directory, performance):
                 counts.get(f"{field}-covered"), counts.get(f"{field}-valid")
             )
     metrics.update(performance)
+    metrics.update(measurement_metrics(sys.argv[4:] or [directory / "measurements"]))
     escapes = str.maketrans({"\\": "\\\\", "\r": " ", "\n": " "})
     (results / "environment.properties").write_text(
         "".join(f"{key}={str(value).translate(escapes)}\n" for key, value in metrics.items()), encoding="utf-8"

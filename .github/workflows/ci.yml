@@ -203,7 +203,7 @@ jobs:
         if: always()
         env:
           K6_SUMMARY: ${{ inputs.run_k6 && format('{0}/k6', runner.temp) || '' }}
-        run: python3 tests/prepare_allure.py allure-results coverage "$K6_SUMMARY"
+        run: python3 tests/prepare_allure.py allure-results coverage "$K6_SUMMARY" coverage/measurements docs/measurements
       - name: Allure HTML raporu
         if: always()
         run: |

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "module": "ADV",
+  "commit": "3293a4e6378b8885e5f4d61925ce780de85753eb",
+  "runUtc": "20261224T202445829362Z",
+  "dirty": false,
+  "sdk": "10.0.402",
+  "stryker": "5.1.0",
+  "coverlet": "10.1.1",
+  "sourceProject": "Moodle.Web.csproj",
+  "testProject": "tests/Moodle.UnitTests/Moodle.UnitTests.csproj",
+  "files": [
+    "Adv/AdvApiClient.Management.cs",
+    "Adv/AdvApiClient.Prerequisites.cs",
+    "Adv/AdvApiClient.cs",
+    "Adv/AdvBrowserHttpHandler.cs",
+    "Adv/AdvManagementPage.cs",
+    "Adv/AdvModels.cs",
+    "Adv/AdvStudentApiClient.cs",
+    "Adv/AdvStudentBrowserHttpHandler.cs",
+    "Adv/AdvStudentModels.cs",
+    "Adv/AdvStudentPageBase.cs"
+  ],
+  "mode": "both",
+  "smoke": false,
+  "testFilter": null,
+  "status": "completed",
+  "mutation": {
+    "counts": {
+      "Killed": 156,
+      "Survived": 61,
+      "Timeout": 7,
+      "NoCoverage": 73,
+      "CompileError": 34,
+      "RuntimeError": 0,
+      "Ignored": 41,
+      "Pending": 0
+    },
+    "detected": 163,
+    "valid": 297,
+    "scorePct": 54.88
+  },
+  "coverage": {
+    "line": {
+      "covered": 318,
+      "total": 402,
+      "percent": 79.1
+    },
+    "branch": {
+      "covered": 189,
+      "total": 232,
+      "percent": 81.47
+    }
+  }
+}

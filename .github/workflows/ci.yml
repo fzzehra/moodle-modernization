@@ -21,7 +21,16 @@ jobs:
         run: >
           dotnet test Moodle.slnx --no-build -c Release
           --collect:"XPlat Code Coverage" --results-directory ./coverage
+          --logger "junit;LogFilePath=${{ github.workspace }}/coverage/TEST-{assembly}.xml"
+      - name: Allure (dotnet)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-dotnet
+          path: coverage/TEST-*.xml
+          if-no-files-found: error
       - name: Kapsam raporu
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: coverage
@@ -43,7 +52,17 @@ jobs:
         with:
           node-version: 22
       - name: JS testleri (tests/web)
-        run: node --test tests/web/*.test.mjs
+        run: >
+          node --test --test-reporter=spec --test-reporter-destination=stdout
+          --test-reporter=junit --test-reporter-destination=TEST-node.xml
+          tests/web/*.test.mjs
+      - name: Allure (node)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-node
+          path: TEST-node.xml
+          if-no-files-found: error
 
   e2e:
     runs-on: ubuntu-latest
@@ -75,6 +94,13 @@ jobs:
         env:
           E2E_AUTH_CONNECTION: Host=modern-db;Port=5432;Database=moodle_modern;Username=moodle;Password=ci_only_e2e
         run: sh tests/e2e/run-isolated.sh
+      - name: Allure (playwright)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-playwright
+          path: coverage/playwright/allure-results/
+          if-no-files-found: error
       - name: Playwright raporu
         if: always()
         uses: actions/upload-artifact@v4
@@ -88,3 +114,36 @@ jobs:
       - name: Ortamı kaldır
         if: always()
         run: docker compose -f docker/docker-compose.yml -f docker/docker-compose.v2-test.yml down -v
+
+  allure-report:
+    needs: [build-test, js-tests, e2e]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm ci
+        working-directory: tests/e2e
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: results-*
+          merge-multiple: true
+          path: allure-results
+      - name: JUnit ve Playwright sonuçlarını hazırla
+        if: always()
+        run: python3 tests/prepare_allure.py allure-results
+      - name: Allure HTML raporu
+        if: always()
+        run: tests/e2e/node_modules/.bin/allure generate allure-results --single-file -o allure-report
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: allure-report
+          path: allure-report/index.html
+          if-no-files-found: error

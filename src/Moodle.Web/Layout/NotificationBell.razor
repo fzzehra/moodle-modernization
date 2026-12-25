@@ -1,0 +1,24 @@
+@using Microsoft.AspNetCore.Components.Authorization
+
+@* Bildirim zili (docs/NTF-Ortak-Olay-Sozlesmesi.md §6). Kabuk statiktir; sayı ve liste js/notifications.js ile API'den gelir.
+   Açmak okundu yapmaz; bildirime tıklamak ya da "Mark all as read" yapar. data-permanent: Blazor gelişmiş gezinmesi
+   betiğin yazdığı içeriği sunucu HTML'iyle silmesin. *@
+<AuthorizeView>
+    <Authorized>
+        <details class="app-bell" id="app-bell" data-permanent data-signalr="@Assets["_content/Moodle.Web/lib/signalr/signalr.min.js"]">
+            <summary aria-label="Notifications">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 8h-17c0-1 2.5-2 2.5-8M10 20.5a2.2 2.2 0 0 0 4 0" /></svg>
+                <span class="app-bell-count" aria-hidden="true" hidden></span>
+            </summary>
+            <div class="app-bell-panel" role="group" aria-label="Notifications">
+                <div class="app-bell-head">
+                    <strong>Notifications</strong>
+                    <button type="button" data-bell-all hidden>Mark all as read</button>
+                </div>
+                <p class="app-bell-status" role="status"></p>
+                <ul></ul>
+                <button type="button" class="app-bell-more" data-bell-more hidden>Show older</button>
+            </div>
+        </details>
+    </Authorized>
+</AuthorizeView>

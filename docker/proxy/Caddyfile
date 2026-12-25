@@ -15,7 +15,7 @@
 # Site adresi yalnız port olmalı: "localhost:8088" yazılırsa Caddy HTTPS açar.
 :8088 {
 	# Yeni sisteme giden yollar. /api/* geneli değil: Moodle da /api/ altını kullanabilir.
-	@modern path /api/v1/* /_blazor /_blazor/* /_framework/* /_content/* /login /logout /change-password /courses /courses/* /assignments/* /grades /plan /students/* /advising/* /my-enrollment-requests /my-enrollment-requests/* /admin/files
+	@modern path /api/v1/* /_blazor /_blazor/* /_framework/* /_content/* /hubs/* /login /logout /change-password /courses /courses/* /assignments/* /grades /plan /students/* /advising/* /my-enrollment-requests /my-enrollment-requests/* /admin/files
 
 	# "/" iki sistemde de var: yeni sistemin oturum çerezi varsa ve sorgu yoksa yeni ana sayfa.
 	@modern_home {

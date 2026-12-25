@@ -1,0 +1,25 @@
+/* Bildirim zili (Layout/NotificationBell.razor). Renkler theme.css'teki değişkenlerden gelir. */
+.app-bell { position:relative; flex:none; }
+.app-bell > summary { position:relative; display:inline-grid; place-items:center; width:2.2rem; height:2.2rem; border:1px solid var(--line); border-radius:var(--radius-pill); background:var(--btn-bg); color:var(--fg); cursor:pointer; list-style:none; user-select:none; }
+.app-bell > summary::-webkit-details-marker { display:none; }
+.app-bell > summary svg { width:1.25rem; height:1.25rem; }
+.app-bell > summary:hover,.app-bell[open] > summary { border-color:var(--focus); }
+.app-bell > summary:focus-visible,.app-bell-panel a:focus-visible,.app-bell-panel button:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+.app-bell-count { position:absolute; inset-inline-end:-.35rem; top:-.35rem; min-width:1.2rem; padding:0 .3rem; border-radius:var(--radius-pill); background:var(--del-bg); color:var(--del-fg); border:1px solid var(--del-line); font-size:.72rem; font-weight:700; line-height:1.1rem; text-align:center; }
+.app-bell-panel { font-family:var(--font-body); position:absolute; inset-inline-end:0; top:calc(100% + .4rem); z-index:20; width:22rem; max-height:min(28rem,70vh); overflow-y:auto; padding:.35rem; border:1px solid var(--card-line); border-radius:var(--radius-lg); background:var(--card); box-shadow:var(--card-shadow); }
+.app-bell-head { display:flex; align-items:center; justify-content:space-between; gap:.75rem; padding:.35rem .6rem .5rem; border-bottom:1px solid var(--line); }
+.app-bell-panel button { padding:.25rem .5rem; border:0; border-radius:.5rem; background:transparent; color:var(--accent); font:inherit; font-size:.85rem; cursor:pointer; }
+.app-bell-panel button:hover { background:var(--pill-bg); color:var(--pill-fg); }
+.app-bell-status { margin:0; padding:.6rem; color:var(--muted); font-size:.9rem; }
+.app-bell-status:empty { padding:0; }
+.app-bell-panel ul { margin:.25rem 0 0; padding:0; list-style:none; }
+.app-bell-panel li a { position:relative; display:flex; flex-direction:column; gap:.1rem; padding:.5rem .6rem .5rem 1.4rem; border-radius:.5rem; color:var(--fg); text-decoration:none; overflow-wrap:anywhere; }
+.app-bell-panel li a:hover { background:var(--chip-bg); }
+.app-bell-panel li time { color:var(--muted); font-size:.8rem; }
+.app-bell-panel li a[data-unread] { font-weight:700; }
+.app-bell-panel li a[data-unread]::before { content:""; position:absolute; inset-inline-start:.5rem; top:.95rem; width:.5rem; height:.5rem; border-radius:50%; background:var(--accent); }
+.app-bell-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.app-bell-more { display:block; width:100%; }
+.app-bell [hidden] { display:none; }
+/* Dar ekranda zil satırın solunda kalabilir; panel ekranın içinde açılır. */
+@media (max-width:640px) { .app-bell-panel { position:fixed; inset-inline:.75rem; top:auto; width:auto; margin-top:.4rem; } }

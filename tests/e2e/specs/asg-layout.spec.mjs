@@ -82,6 +82,24 @@ for (const width of [375,1280]) for (const [user,name,path] of screens) {
     if (phase==='after') {
       await expect(page.getByRole('region', {name:await page.locator('h1').innerText(), exact:true})).toBeVisible();
       expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1)).toBeTruthy();
+      const root = page.locator('html');
+      const originalTheme = await root.getAttribute('data-theme');
+      for (const theme of ['light','dark']) {
+        await root.evaluate((el,value) => el.setAttribute('data-theme',value),theme);
+        await expect(page.locator('.asg-page')).toBeVisible();
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1)).toBeTruthy();
+        if (name==='submit') {
+          const picker = page.locator('input[type=file]');
+          await expect(picker).toBeVisible();
+          const bounds = await picker.boundingBox();
+          expect(bounds.x).toBeGreaterThanOrEqual(0);
+          expect(bounds.x + bounds.width).toBeLessThanOrEqual(width+1);
+        }
+      }
+      await root.evaluate((el,value) => {
+        if (value === null) el.removeAttribute('data-theme');
+        else el.setAttribute('data-theme',value);
+      },originalTheme);
       if (name==='submissions') {
         await expect(page.getByRole('table',{name:'Student submissions'})).toBeVisible();
         await expect(page.locator('th[scope=col]')).toHaveCount(6);

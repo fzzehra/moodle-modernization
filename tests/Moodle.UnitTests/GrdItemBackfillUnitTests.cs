@@ -27,7 +27,8 @@ public sealed class GrdItemBackfillUnitTests
             return Task.FromResult<IReadOnlyList<Assignment>>(page);
         }
         public Task<Assignment?> FindAsync(int id, CancellationToken ct) => throw new NotSupportedException();
-        public Task AddAsync(Assignment assignment, CancellationToken ct) => throw new NotSupportedException();
+        public Task AddAsync(Assignment assignment, CancellationToken ct, int? notifyActorId = null) => throw new NotSupportedException();
+        public Task PublishSubmittedAsync(int courseId, Submission submission, int actorId, CancellationToken ct) => throw new NotSupportedException();
         public Task<Submission?> FindSubmissionAsync(int assignmentId, int learnerId, CancellationToken ct) => throw new NotSupportedException();
         public Task<Submission?> FindSubmissionByIdAsync(int assignmentId, int submissionId, CancellationToken ct) => throw new NotSupportedException();
         public Task<SubmissionRule?> FindRuleAsync(int assignmentId, int learnerId, CancellationToken ct) => throw new NotSupportedException();
@@ -134,7 +135,8 @@ public sealed class GrdItemBackfillUnitTests
     private sealed class StoreWithoutPaging : IAssignmentStore
     {
         public Task<Assignment?> FindAsync(int id, CancellationToken ct) => throw new NotSupportedException();
-        public Task AddAsync(Assignment assignment, CancellationToken ct) => throw new NotSupportedException();
+        public Task AddAsync(Assignment assignment, CancellationToken ct, int? notifyActorId = null) => throw new NotSupportedException();
+        public Task PublishSubmittedAsync(int courseId, Submission submission, int actorId, CancellationToken ct) => throw new NotSupportedException();
         public Task<Submission?> FindSubmissionAsync(int assignmentId, int learnerId, CancellationToken ct) => throw new NotSupportedException();
         public Task<Submission?> FindSubmissionByIdAsync(int assignmentId, int submissionId, CancellationToken ct) => throw new NotSupportedException();
         public Task<SubmissionRule?> FindRuleAsync(int assignmentId, int learnerId, CancellationToken ct) => throw new NotSupportedException();

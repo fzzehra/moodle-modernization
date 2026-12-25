@@ -24,6 +24,7 @@ public sealed class AsgFixture : WebApplicationFactory<Program>, IAsyncLifetime
     public async Task InitializeAsync()
     {
         await postgres.StartAsync();
+        await EventsTestDatabase.MigrateAsync(postgres.GetConnectionString());
         using var scope = Services.CreateScope();
         await scope.ServiceProvider.GetRequiredService<MoodleDbContext>().Database.MigrateAsync();
         // T-GRD-03: ödev oluşturma GRD kalemini aynı transaction'da açar; GRD şeması aynı veritabanında olmalı.
@@ -39,6 +40,7 @@ public sealed class AsgFixture : WebApplicationFactory<Program>, IAsyncLifetime
             services.RemoveAll<GrdDbContext>(); services.RemoveAll<DbContextOptions<GrdDbContext>>();
             services.RemoveAll<IDbContextOptionsConfiguration<GrdDbContext>>();
             services.AddDbContext<GrdDbContext>(o => o.UseNpgsql(postgres.GetConnectionString()));
+            services.UseEventsDatabase(postgres.GetConnectionString());
             services.RemoveAll<ICourseDirectory>(); services.AddScoped<ICourseDirectory, Moodle.Infrastructure.Fakes.FakeCourseDirectory>();
             services.RemoveAll<IEnrolmentQuery>(); services.AddScoped<IEnrolmentQuery, Moodle.Infrastructure.Fakes.FakeEnrolmentQuery>();
             services.RemoveAll<ICourseSectionQuery>(); services.AddScoped<ICourseSectionQuery, Moodle.Infrastructure.Fakes.FakeCourseSectionQuery>();

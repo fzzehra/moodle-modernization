@@ -3,7 +3,7 @@ using Moodle.Domain.Assignments;
 namespace Moodle.Application.Assignments;
 public sealed record CreateAssignment(int SectionId, string Title, string? Instructions,
     DateTimeOffset? OpensAt, DateTimeOffset? DueAt, DateTimeOffset? CutoffAt,
-    bool RequiresConfirmation, string[] EnabledSubmissionTypes);
+    bool RequiresConfirmation, string[] EnabledSubmissionTypes, bool NotifyStudents = false);
 public sealed record SaveSubmission(string Text, [property: JsonRequired] long Version, long? FileDraftId = null);
 public sealed record SubmitSubmission([property: JsonRequired] long Version);
 public sealed record AssignmentPermissions(bool CanSubmit, bool CanGrade, bool CanSave = false, bool CanSend = false, string? UnavailableReason = null);
@@ -17,7 +17,8 @@ public sealed record SaveResult(Submission Submission, bool Created);
 public interface IAssignmentStore
 {
     Task<Assignment?> FindAsync(int id, CancellationToken ct);
-    Task AddAsync(Assignment assignment, CancellationToken ct);
+    Task AddAsync(Assignment assignment, CancellationToken ct, int? notifyActorId = null);
+    Task PublishSubmittedAsync(int courseId, Submission submission, int actorId, CancellationToken ct);
     Task<IReadOnlyList<Assignment>> ListCourseAsync(int courseId,CancellationToken ct) => throw new NotSupportedException();
     /// <summary>Kimliği <paramref name="afterId"/>'den büyük en fazla <paramref name="limit"/> ödev, kimliğe göre artan (IAssignmentQuery.ListAsync).</summary>
     Task<IReadOnlyList<Assignment>> ListPageAsync(int afterId, int limit, CancellationToken ct) => throw new NotSupportedException();

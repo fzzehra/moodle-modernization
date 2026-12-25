@@ -9,6 +9,7 @@ using Moodle.Application.Assignments;
 using Moodle.Application.Errors;
 using Moodle.Domain.Assignments;
 using Npgsql;
+using Moodle.Application.Events;
 namespace Moodle.Infrastructure.Persistence;
 
 /// <summary>
@@ -28,7 +29,7 @@ public sealed class AssignmentStore(MoodleDbContext db, IServiceProvider? servic
         => await Current.Assignments.AsNoTracking().Where(a=>a.CourseId==courseId).OrderBy(a=>a.Id).ToArrayAsync(ct);
     public async Task<IReadOnlyList<Assignment>> ListPageAsync(int afterId, int limit, CancellationToken ct)
         => await Current.Assignments.AsNoTracking().Where(a => a.Id > afterId).OrderBy(a => a.Id).Take(limit).ToArrayAsync(ct);
-    public async Task AddAsync(Assignment assignment, CancellationToken ct)
+    public async Task AddAsync(Assignment assignment, CancellationToken ct, int? notifyActorId = null)
         => await InTransactionAsync(null, async () =>
         {
             await AsgCourseWriteFence.RequireLiveAsync(Current, assignment.CourseId, ct);
@@ -41,8 +42,23 @@ public sealed class AssignmentStore(MoodleDbContext db, IServiceProvider? servic
                 await grades.EnsureAssignmentItemAsync(assignment.Id, assignment.CourseId, assignment.Title,
                     Current.Database.CurrentTransaction!.GetDbTransaction(), ct);
             }
+            if (notifyActorId is int actor)
+            {
+                if (grades is null) await Current.SaveChangesAsync(ct);
+                await PublishAsync(new AssignmentCreated(assignment.CourseId, assignment.Id, actor), ct);
+            }
             return true;
         }, ct);
+    private Task PublishAsync(DomainEvent evt, CancellationToken ct)
+        => (services ?? throw new InvalidOperationException("Missing event services."))
+            .GetRequiredService<IDomainEventPublisher>().PublishAsync(evt, Current.Database.CurrentTransaction!.GetDbTransaction(), ct);
+
+    public async Task PublishSubmittedAsync(int courseId, Submission submission, int actorId, CancellationToken ct)
+    {
+        if (writer is null) throw new InvalidOperationException("Submission event requires a write transaction.");
+        await writer.SaveChangesAsync(ct);
+        await PublishAsync(new AssignmentSubmitted(courseId, submission.AssignmentId, submission.Id, submission.LearnerId, actorId), ct);
+    }
     public Task<Submission?> FindSubmissionAsync(int assignmentId, int learnerId, CancellationToken ct)
     {
         var query = Current.Submissions.AsQueryable();

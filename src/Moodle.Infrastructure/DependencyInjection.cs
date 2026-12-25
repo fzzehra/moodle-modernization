@@ -20,6 +20,7 @@ using Moodle.Infrastructure.Courses;
 using Moodle.Infrastructure.Fakes;
 using Moodle.Infrastructure.Files;
 using Moodle.Infrastructure.Grading;
+using Moodle.Infrastructure.Notifications;
 using Moodle.Infrastructure.Persistence;
 
 namespace Moodle.Infrastructure;
@@ -236,11 +237,13 @@ public static class DependencyInjection
         services.AddScoped<ISeedContributor, CourseFilesSeedContributor>(); // SENG101 ders dosyası, CRS'den sonra (Order 31)
 
         // Ortak olaylar (Seray, docs/NTF-Ortak-Olay-Sozlesmesi.md): modüller IDomainEventPublisher ile kendi transaction'ında yayınlar;
-        // dinleyiciler IDomainEventHandler kaydeder. Dinleyici yokken görev veritabanına dokunmadan çıkar.
+        // dinleyiciler IDomainEventHandler kaydeder.
         services.AddDbContext<Moodle.Infrastructure.Events.EventsDbContext>(Moodle.Infrastructure.Events.EventsDatabaseConfiguration.Configure);
         services.AddScoped<Moodle.Application.Events.IDomainEventPublisher, Moodle.Infrastructure.Events.DomainEventPublisher>();
         services.AddScoped<Moodle.Infrastructure.Events.DomainEventDispatcher>();
         services.AddHostedService<Moodle.Infrastructure.Events.DomainEventDispatchWorker>();
+        // NTF (Seray): ortak olayları dinleyen ayrı modül. Diğer modüller ona doğrudan bağlanmaz.
+        services.AddNotifications();
 
         // Örnek veri yükleyici (Seray). Modüller ISeedContributor kaydederek kendi tablolarına veri yükler.
         services.AddScoped<SeedRunner>();

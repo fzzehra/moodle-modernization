@@ -1,5 +1,6 @@
 // Bildirim zili (Layout/NotificationBell.razor, docs/NTF-Ortak-Olay-Sozlesmesi.md §6). Sayı sayfa yüklenince, gezinince ve
 // SignalR sinyalinde yenilenir; sinyal içerik taşımaz. Açmak okundu yapmaz. SignalR bağlanamazsa zil yine çalışır.
+// `void`: işlev hatasını kendi içinde ele alır, beklenmez.
 (function () {
     var API = '/api/v1/notifications', HUB = '/hubs/notifications';
     var bell = null, connection = null, token = null, next = null, version = 0;
@@ -77,8 +78,8 @@
 
     function refresh() {
         if (!bell) return;
-        refreshCount();
-        if (bell.open) loadList(false);
+        void refreshCount();
+        if (bell.open) void loadList(false);
     }
 
     function close(returnFocus) {
@@ -98,7 +99,7 @@
             link.removeAttribute('data-unread');
             var unread = link.querySelector('.app-bell-sr');
             if (unread) unread.remove();
-            if (bell) refreshCount();
+            if (bell) void refreshCount();
         }).catch(function () { /* Okunmadı olarak kalır; kullanıcı yeniden tıklayabilir. */ });
     }
 
@@ -122,7 +123,7 @@
             connection = created;
             await created.start();
             if (connection !== created) created.stop();
-            else refreshCount(); // İlk sayımla bağlantı arasında gelen bildirim kaçmasın.
+            else void refreshCount(); // İlk sayımla bağlantı arasında gelen bildirim kaçmasın.
         } catch { /* Anlık güncelleme yok; sayı gezinince yenilenir. */ }
     }
 
@@ -136,13 +137,13 @@
             if (bell) {
                 bell.addEventListener('toggle', function (event) {
                     if (event.target !== bell || !bell.open) return;
-                    loadList(false);
+                    void loadList(false);
                     if (!token) loadToken().catch(function () { });
                 });
-                connect(bell);
+                void connect(bell);
             }
         }
-        if (bell) { close(false); refreshCount(); }
+        if (bell) { close(false); void refreshCount(); }
     }
 
     document.addEventListener('click', function (event) {
@@ -150,8 +151,8 @@
         if (!bell.contains(event.target)) { close(false); return; }
         var link = event.target.closest('a[data-bell-id]');
         if (link) { openItem(link); if (!(event.ctrlKey || event.metaKey || event.shiftKey)) close(false); }
-        else if (event.target.closest('[data-bell-all]')) markAll();
-        else if (event.target.closest('[data-bell-more]')) loadList(true);
+        else if (event.target.closest('[data-bell-all]')) void markAll();
+        else if (event.target.closest('[data-bell-more]')) void loadList(true);
     });
     document.addEventListener('auxclick', function (event) {
         var link = bell && event.button === 1 && event.target.closest('#app-bell a[data-bell-id]');

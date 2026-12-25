@@ -18,6 +18,10 @@ export default {
   screen: { width: Number(screen[1]), height: Number(screen[2]) },
   speed: speeds[speedName],
   speedName,
+  // Dört pencereli sahne (senaryo 3): yakınlık ve görev çubuğu payı (ekran pikseli).
+  quadZoom: Number(process.env.DEMO_ZOOM ?? 0.75),
+  taskbar: 60,
+  quadVideo: process.env.DEMO_VIDEO === '1',
   expectTimeout: 20_000,
   warmupTimeout: 180_000,
   navigationTimeout: 120_000,

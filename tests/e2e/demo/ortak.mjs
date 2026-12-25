@@ -11,6 +11,8 @@ export function blazorReady(page, timeout = config.navigationTimeout) {
   return ready;
 }
 
+const greetings = { ogretmen1: 'Hi, Ayşe!' };
+
 export const girisAdimi = user => ({
   title: `Öğrenci girişi (${user})`,
   async old(page) {
@@ -19,7 +21,7 @@ export const girisAdimi = user => ({
     await type(page.locator('#password'), user);
     await click(page.locator('#loginbtn'));
     await expect(page).toHaveURL(/\/my\//);
-    await show(page.getByText('Hi, Öğrenci!'));
+    await show(page.getByText(greetings[user] ?? 'Hi, Öğrenci!'));
   },
   async new(page) {
     const ready = blazorReady(page);

@@ -103,6 +103,48 @@ const visits = {
       await visit('çıkış', () => page.goto('/logout'));
     },
   },
+  // Teslime bağlı ayrıntı sayfası açılmaz: "hepsi"de teslim ısınmadan sonra oluşur. Hiçbir şey kaydedilmez.
+  3: {
+    async eski(page, visit) {
+      await eskiGiris(page, visit, 'ogretmen1');
+      await visit('demo dersi (öğretmen)', () => follow(page, page.locator('#region-main').getByRole('link', { name: demoCourse.fullName })));
+      await visit('demo ödevi (öğretmen)', () => follow(page, page.locator('#region-main').getByRole('link', { name: demoCourse.assignment })));
+      await visit('not ekranı', async () => {
+        await follow(page, page.locator('#region-main').getByRole('link', { name: 'Grade', exact: true }));
+        await page.locator('#id_grade').waitFor();
+      });
+      // Kullanıcı değişimi çerez silerek yapılır (not ekranında kullanıcı menüsü yoktur).
+      // Açık sayfa çerez silinince kendini giriş sayfasına yönlendirip sonraki girişle yarışır.
+      await page.goto('about:blank');
+      await page.context().clearCookies();
+      await eskiGiris(page, visit, 'ogrenci7');
+      await visit('not listesi', () => page.goto('/grade/report/overview/index.php'));
+      await visit('demo notları', () => follow(page, page.locator('#region-main').getByRole('link', { name: demoCourse.fullName })));
+    },
+    async yeni(page, visit) {
+      await yeniGiris(page, visit, 'ogretmen1');
+      await visit('ders listesi', () => page.goto('/courses'));
+      await visit('demo dersi', () => follow(page, page.getByRole('table').getByRole('link', { name: demoCourse.fullName, exact: true })));
+      const courseUrl = page.url();
+      await visit('ödev listesi', () => follow(page, page.getByRole('link', { name: 'Assignments', exact: true })));
+      await visit('demo ödevi', () => follow(page, page.getByRole('link', { name: demoCourse.assignment, exact: true })));
+      await visit('teslim listesi', () => follow(page, page.getByRole('link', { name: 'Submissions', exact: true })));
+      await visit('not defteri', async () => {
+        await page.goto(courseUrl);
+        await follow(page, page.getByRole('link', { name: 'Gradebook', exact: true }));
+      });
+      await visit('not ekranı', async () => {
+        await follow(page, page.getByRole('link', { name: /Öğrenci 7, Demo Ödevi/ }));
+        await page.getByLabel(/^Grade \(/).waitFor();
+      });
+      await page.context().clearCookies();
+      await yeniGiris(page, visit, 'ogrenci7');
+      await visit('demo notları', async () => {
+        await page.goto(`${courseUrl}/my-grades`);
+        await page.locator('.grd-score').waitFor();
+      });
+    },
+  },
 };
 
 async function warm(browser, system, scenarios) {

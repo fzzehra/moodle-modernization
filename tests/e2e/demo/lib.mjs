@@ -1,4 +1,4 @@
-// İki pencere, adım şeridi, vurgu ve eşzamanlı adım yürütücüsü. Uygulama koduna dokunmaz.
+// Pencereler (iki ya da dört), adım şeridi, vurgu ve eşzamanlı adım yürütücüsü. Uygulama koduna dokunmaz.
 import { chromium, expect as baseExpect } from '@playwright/test';
 import { spawnSync } from 'node:child_process';
 import { mkdir, rm } from 'node:fs/promises';
@@ -9,17 +9,41 @@ import { moodleReady, turuKapat } from './moodle.mjs';
 
 export const expect = baseExpect.configure({ timeout: config.expectTimeout });
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-const BANNER = 56;
+
+// Senaryo 1 ve 2: solda eski, sağda yeni.
+export function ikiPencere() {
+  const width = Math.floor(config.screen.width / 2);
+  return Object.entries(config.systems).map(([name, system], index) => ({
+    name, system, key: system.key, title: system.title,
+    x: index * width, y: 0, width, height: config.screen.height, zoom: 1, banner: 56, fx: true, video: true,
+  }));
+}
+
+// Senaryo 3: solda eski, sağda yeni; üstte öğretmen, altta öğrenci. Alt pencereler görev çubuğunun altında kalmasın.
+export function dortPencere() {
+  const width = Math.floor(config.screen.width / 2);
+  const height = Math.floor((config.screen.height - config.taskbar) / 2);
+  return [['Teacher', 'ogretmen', 'Öğretmen'], ['Student', 'ogrenci', 'Öğrenci']].flatMap(([suffix, key, role], row) =>
+    Object.entries(config.systems).map(([name, system], column) => ({
+      name: name + suffix, system, key: `${system.key}-${key}`, title: `${system.title} · ${role}`,
+      x: column * width, y: row * height, width, height, zoom: config.quadZoom, banner: 40,
+      // Dört pencerede süs efektleri ve video işlemciyi doldurup demoyu zaman aşımına düşürüyor.
+      fx: false, video: config.quadVideo,
+    })));
+}
 
 // Her belgede çalışır. Şerit üstte sabittir; sayfa şerit kadar aşağı itilir, böylece içerik kapanmaz.
-function installBanner({ title, height, accent }) {
+function installBanner({ title, height, accent, hide, fx }) {
   if (window.top !== window) return;
   // Yeni sistemde süs efektleri otomasyonda varsayılan kapalıdır; demo gerçek kullanıcı gibi açar.
-  try { localStorage.setItem('moodle-fx-automation', 'on'); } catch { }
+  if (fx) try { localStorage.setItem('moodle-fx-automation', 'on'); } catch { }
   const css = `
     #demo-banner { position:fixed; inset:0 0 auto 0; height:${height}px; z-index:2147483647; display:flex; align-items:center;
       gap:12px; padding:0 14px; box-sizing:border-box; background:${accent}; color:#fff; font:600 15px/1.2 "Segoe UI",sans-serif;
       box-shadow:0 2px 6px rgba(0,0,0,.35); overflow:hidden; white-space:nowrap; }
+    #demo-note { position:fixed; inset:auto 0 0 0; z-index:2147483647; padding:8px 14px; box-sizing:border-box;
+      background:#111827; color:#fff; font:600 15px/1.35 "Segoe UI",sans-serif; }
+    ${hide ? hide + ' { display:none !important; }' : ''}
     #demo-banner b { font-size:17px; }
     #demo-banner span { margin-left:auto; font-size:16px; overflow:hidden; text-overflow:ellipsis; }
     html:not(:has(.navbar.fixed-top)) { padding-top:${height}px !important; }
@@ -49,6 +73,21 @@ function installBanner({ title, height, accent }) {
       bar.append(name, step);
       root.appendChild(bar);
     }
+    let noteText = '';
+    try { noteText = sessionStorage.getItem('demo-note') || ''; } catch { }
+    if (noteText && !document.getElementById('demo-note')) {
+      const note = document.createElement('div');
+      note.id = 'demo-note';
+      note.textContent = noteText;
+      root.appendChild(note);
+    }
+  };
+  // Pencerenin altındaki açıklama (ölçüm sonucu); sayfa yenilense de kalır.
+  window.__demoNote = text => {
+    try { sessionStorage.setItem('demo-note', text); } catch { }
+    ensure();
+    const note = document.getElementById('demo-note');
+    if (note) note.textContent = text;
   };
   window.__demoStep = text => {
     try { sessionStorage.setItem('demo-step', text); } catch { }
@@ -61,12 +100,12 @@ function installBanner({ title, height, accent }) {
   ensure();
 }
 
-async function launch(system, index) {
-  const width = Math.floor(config.screen.width / 2);
-  const height = config.screen.height;
+// Konum ve boyut ekran pikselidir; Chromium bu değerleri yakınlığa bölünmüş birimle ister.
+async function launch({ x, y, width, height, zoom }) {
+  const dip = value => Math.round(value / zoom);
   const browser = await chromium.launch({
     headless: false,
-    args: [`--window-position=${index * width},0`, `--window-size=${width},${height}`, '--force-device-scale-factor=1'],
+    args: [`--window-position=${dip(x)},${dip(y)}`, `--window-size=${dip(width)},${dip(height)}`, `--force-device-scale-factor=${zoom}`],
     ignoreDefaultArgs: ['--enable-automation'],
   });
   // Video boyutu pencerenin gerçek iç boyutudur (çift sayı: mp4 için gerekli).
@@ -76,52 +115,57 @@ async function launch(system, index) {
   return { browser, size: { width: inner.width & ~1, height: inner.height & ~1 } };
 }
 
-export async function openSides(outputDir) {
+export async function openSides(outputDir, windows) {
   await mkdir(path.join(outputDir, 'ekran'), { recursive: true });
-  const entries = await Promise.all(Object.values(config.systems).map(async (system, index) => {
-    const { browser, size } = await launch(system, index);
+  const entries = await Promise.all(windows.map(async spec => {
+    const { system } = spec;
+    const { browser, size } = await launch(spec);
     const context = await browser.newContext({
       viewport: null, baseURL: system.url, locale: 'en-US',
-      recordVideo: { dir: path.join(outputDir, 'ham'), size },
+      ...(spec.video && { recordVideo: { dir: path.join(outputDir, 'ham'), size } }),
     });
-    if (system === config.systems.old) await turuKapat(context);
-    await context.addInitScript(installBanner, { title: system.title, height: BANNER, accent: index === 0 ? '#9a4d00' : '#1d4ed8' });
+    const old = system === config.systems.old;
+    if (old) await turuKapat(context);
+    // Eski test Moodle'ındaki performans paneli yalnız demo tarayıcısında gizlenir; site ayarına dokunulmaz.
+    await context.addInitScript(installBanner,
+      { title: spec.title, height: spec.banner, accent: old ? '#9a4d00' : '#1d4ed8', hide: old ? '.performanceinfo' : '', fx: spec.fx });
     await context.tracing.start({ screenshots: false, snapshots: true });
     const page = await context.newPage();
     const videoStart = Date.now();
     page.setDefaultTimeout(config.expectTimeout);
     page.setDefaultNavigationTimeout(config.navigationTimeout);
-    const side = { system, browser, context, page, videoStart, label: '' };
+    const side = { key: spec.key, title: spec.title, system, browser, context, page, videoStart, label: '' };
     page.on('domcontentloaded', () => page.evaluate(text => window.__demoStep?.(text), side.label).catch(() => { }));
-    return side;
+    return [spec.name, side];
   }));
-  return { old: entries[0], new: entries[1] };
+  return Object.fromEntries(entries);
 }
 
-// İki pencere birlikte kapanır; dönen her video için "trim", geç başlayan kayda göre fazladan baştaki süredir (sn).
+// Pencereler birlikte kapanır; dönen her video için "trim", geç başlayan kayda göre fazladan baştaki süredir (sn).
 export async function closeSides(sides, outputDir) {
   const latest = Math.max(...Object.values(sides).map(side => side.videoStart));
   await Promise.all(Object.values(sides).map(side =>
-    side.context.tracing.stop({ path: path.join(outputDir, `${side.system.key}-trace.zip`) })));
+    side.context.tracing.stop({ path: path.join(outputDir, `${side.key}-trace.zip`) })));
   const videos = Object.values(sides).map(side => side.page.video());
   await Promise.all(Object.values(sides).map(side => side.context.close()));
   const files = await Promise.all(Object.values(sides).map(async (side, index) => {
-    const file = path.join(outputDir, `${side.system.key}.webm`);
-    await videos[index].saveAs(file);
+    const file = path.join(outputDir, `${side.key}.webm`);
+    await videos[index]?.saveAs(file);
     await side.browser.close();
-    return { file, trim: (latest - side.videoStart) / 1000 };
+    return videos[index] ? { file, trim: (latest - side.videoStart) / 1000 } : null;
   }));
   await rm(path.join(outputDir, 'ham'), { recursive: true, force: true });
-  return files;
+  return files.filter(Boolean);
 }
 
-// ffmpeg PATH'te varsa iki videoyu yan yana birleştirir; yoksa null döner (kurulmaz).
+// ffmpeg PATH'te varsa videoları yan yana (dört video için 2x2) birleştirir; yoksa null döner (kurulmaz).
 export function mergeVideos(videos, outputDir) {
   if (spawnSync('ffmpeg', ['-version']).status !== 0) return null;
   const file = path.join(outputDir, 'yan-yana.mp4');
   const inputs = videos.flatMap(video => ['-ss', String(video.trim), '-i', video.file]);
   const result = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', ...inputs,
-    '-filter_complex', '[0:v][1:v]hstack=inputs=2[v]', '-map', '[v]', '-pix_fmt', 'yuv420p', file], { stdio: 'inherit' });
+    '-filter_complex', videos.length === 4
+      ? '[0:v][1:v][2:v][3:v]xstack=inputs=4:layout=0_0|w0_0|0_h0|w0_h0[v]' : '[0:v][1:v]hstack=inputs=2[v]', '-map', '[v]', '-pix_fmt', 'yuv420p', file], { stdio: 'inherit' });
   return result.status === 0 ? file : null;
 }
 
@@ -146,8 +190,8 @@ async function highlight(locator) {
   await sleep(config.speed.highlight);
 }
 
-// Yalnız eski sistemde: form doldurma ve tıklamadan önce sayfanın hazır olması beklenir.
-async function ready(page) {
+// Yalnız eski sistemde: form doldurma, tıklama ve AJAX ile gelen içeriği doğrulamadan önce sayfanın hazır olması beklenir.
+export async function ready(page) {
   if (page.url().startsWith(config.systems.old.url)) await moodleReady(page, config.navigationTimeout);
 }
 
@@ -190,7 +234,7 @@ export async function show(locator) {
 }
 
 let lines;
-function readLine(prompt) {
+export function readLine(prompt) {
   lines ??= createInterface({ input: process.stdin })[Symbol.asyncIterator]();
   process.stdout.write(prompt);
   return lines.next();
@@ -220,6 +264,7 @@ export function stepRunner(sides, outputDir, total) {
     const label = `Adım ${number}/${total} · ${title}`;
     console.log(label);
     const names = Object.keys(sides);
+    const actors = names.filter(name => actions[name]);
     for (const side of Object.values(sides)) {
       side.label = label;
       await side.page.evaluate(text => window.__demoStep?.(text), label).catch(() => { });
@@ -229,13 +274,14 @@ export function stepRunner(sides, outputDir, total) {
     for (const name of names)
       before[name] = { url: sides[name].page.url(), cookies: await sides[name].context.cookies() };
 
-    let pending = names;
+    let pending = actors;
     let retrying = false;
     while (pending.length) {
       // İki taraf birlikte başlar; ikisi de bitmeden sonraki adıma geçilmez.
       const results = await Promise.allSettled(pending.map(async name => {
         const { page, context } = sides[name];
-        if (retrying) {
+        // noReload: adım sayfayı yenilemeden gözlem yapar; tekrar denemede de sayfaya dokunulmaz.
+        if (retrying && !actions.noReload) {
           await context.clearCookies();
           await context.addCookies(before[name].cookies);
           await page.goto(before[name].url);
@@ -243,14 +289,14 @@ export function stepRunner(sides, outputDir, total) {
         await actions[name](page);
       }));
       for (const side of Object.values(sides))
-        await side.page.screenshot({ path: path.join(outputDir, 'ekran', `${String(number).padStart(2, '0')}-${side.system.key}.png`) }).catch(() => { });
+        await side.page.screenshot({ path: path.join(outputDir, 'ekran', `${String(number).padStart(2, '0')}-${side.key}.png`) }).catch(() => { });
       const failed = results.flatMap((result, index) => result.status === 'rejected'
         ? [{ name: pending[index], message: String(result.reason?.message ?? result.reason) }] : []);
       if (!failed.length) break;
-      const report = failed.map(f => `FARK [${sides[f.name].system.title}] ${label}\n${f.message}`).join('\n\n');
+      const report = failed.map(f => `FARK [${sides[f.name].title}] ${label}\n${f.message}`).join('\n\n');
       // Sorulacak kimse yoksa (stdin terminal değil) hatayla çıkılır.
       if (!process.stdin.isTTY) throw new Error(report);
-      const reasons = failed.map(f => `[${sides[f.name].system.title}] ${shortReason(f.message)}`);
+      const reasons = failed.map(f => `[${sides[f.name].title}] ${shortReason(f.message)}`);
       console.error(reasons.map(reason => `\nFARK ${reason}`).join(''));
       if (!await askRetry()) throw new Error(`Adım ${number} hatasından sonra çıkıldı.\n\n${report}`);
       retried.push(...reasons.map(reason => `${label} ${reason}`));

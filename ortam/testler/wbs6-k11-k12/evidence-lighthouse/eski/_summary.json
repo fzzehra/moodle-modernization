@@ -1,0 +1,32 @@
+[
+  {
+    "name": "login",
+    "url": "http://localhost:8000/login/index.php",
+    "accessibility": 100,
+    "bestPractices": 100
+  },
+  {
+    "name": "dashboard",
+    "url": "http://localhost:8000/my/",
+    "accessibility": 100,
+    "bestPractices": 96
+  },
+  {
+    "name": "course-view",
+    "url": "http://localhost:8000/course/view.php?id=2",
+    "accessibility": 100,
+    "bestPractices": 100
+  },
+  {
+    "name": "assignment-view",
+    "url": "http://localhost:8000/mod/assign/view.php?id=1",
+    "accessibility": 99,
+    "bestPractices": 100
+  },
+  {
+    "name": "gradebook",
+    "url": "http://localhost:8000/grade/report/grader/index.php?id=2",
+    "accessibility": 100,
+    "bestPractices": 96
+  }
+]

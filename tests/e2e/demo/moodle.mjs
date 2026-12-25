@@ -8,3 +8,9 @@ export async function moodleReady(page, timeout) {
     return !togglesPassword || document.querySelector('.toggle-sensitive-btn') !== null;
   }, undefined, { timeout });
 }
+
+// İlk girişte açılan tanıtım turu sayfayı kapatır. "Got it" demek kullanıcı tercihi yazar; onun yerine
+// yalnız demo tarayıcısında tur isteği "gösterilecek tur yok" diye yanıtlanır. Moodle'a bir şey yazılmaz.
+export async function turuKapat(context) {
+  await context.route(/tool_usertours_fetch_and_start_tour/, route => route.fulfill({ json: [{ error: false, data: {} }] }));
+}

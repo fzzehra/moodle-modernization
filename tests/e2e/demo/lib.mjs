@@ -5,7 +5,7 @@ import { mkdir, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { createInterface } from 'node:readline';
 import config from './demo.config.mjs';
-import { moodleReady } from './moodle.mjs';
+import { moodleReady, turuKapat } from './moodle.mjs';
 
 export const expect = baseExpect.configure({ timeout: config.expectTimeout });
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -84,6 +84,7 @@ export async function openSides(outputDir) {
       viewport: null, baseURL: system.url, locale: 'en-US',
       recordVideo: { dir: path.join(outputDir, 'ham'), size },
     });
+    if (system === config.systems.old) await turuKapat(context);
     await context.addInitScript(installBanner, { title: system.title, height: BANNER, accent: index === 0 ? '#9a4d00' : '#1d4ed8' });
     await context.tracing.start({ screenshots: false, snapshots: true });
     const page = await context.newPage();
@@ -163,8 +164,23 @@ export async function type(locator, text) {
   await ready(locator.page());
   await expect(locator).toBeEditable();
   await highlight(locator);
+  // R ile tekrar denemede alan dolu olabilir; metin iki kez yazılmaz.
+  await locator.fill('');
   await locator.pressSequentially(text, { delay: config.speed.typeDelay });
   await expect(locator).toHaveValue(text);
+}
+
+// Moodle'ın zengin metin düzenleyicisi (TinyMCE, iframe). Otomatik taslak geri gelebileceği için önce silinir.
+export async function typeEditor(page, frame, text) {
+  await ready(page);
+  const body = page.frameLocator(frame).locator('body');
+  await expect(body).toBeVisible();
+  await highlight(page.locator(frame));
+  await body.click();
+  await body.press('ControlOrMeta+a');
+  await body.press('Delete');
+  await body.pressSequentially(text, { delay: config.speed.typeDelay });
+  await expect(body).toHaveText(text);
 }
 
 // Doğrulanan öğeyi ekrana getirip vurgular.

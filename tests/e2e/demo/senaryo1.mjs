@@ -1,7 +1,7 @@
 // Senaryo 1 (ogrenci1, yalnız okuma): giriş → ders listesi → SENG101 → Ödev 1 → teslimim → notlarım → çıkış.
 // Beklenen değerler ortam/ornek-veri.feature'dandır. Teslim formunda hiçbir şey yazılmaz ve kaydedilmez.
-import config from './demo.config.mjs';
-import { click, expect, show, type } from './lib.mjs';
+import { click, expect, show } from './lib.mjs';
+import { cikisAdimi, girisAdimi } from './ortak.mjs';
 
 const user = 'ogrenci1';
 const courses = ['Programlamaya Giriş', 'Veri Yapıları', 'Veritabanı Sistemleri'];
@@ -10,38 +10,8 @@ const assignment = 'SENG101 Ödev 1';
 const intro = 'Değişkenler ve döngüler';
 const submission = 'Öğrenci 1 teslim metni';
 
-// Blazor giriş formu etkileşimli olmadan yazılan metin silinir; devrenin ilk çizimi beklenir.
-function blazorReady(page) {
-  const timeout = config.navigationTimeout;
-  const ready = page.waitForEvent('websocket', { predicate: ws => ws.url().includes('/_blazor'), timeout })
-    .then(ws => ws.waitForEvent('framesent', { predicate: e => Buffer.from(e.payload).includes(Buffer.from('OnRenderCompleted')), timeout }));
-  // goto önce hata verirse bekleyen söz sahipsiz kalıp süreci kapatmasın.
-  ready.catch(() => { });
-  return ready;
-}
-
 export default [
-  {
-    title: 'Öğrenci girişi (ogrenci1)',
-    async old(page) {
-      await page.goto('/login/index.php');
-      await type(page.locator('#username'), user);
-      await type(page.locator('#password'), user);
-      await click(page.locator('#loginbtn'));
-      await expect(page).toHaveURL(/\/my\//);
-      await show(page.getByText('Hi, Öğrenci!'));
-    },
-    async new(page) {
-      const ready = blazorReady(page);
-      await page.goto('/login');
-      await ready;
-      await type(page.getByLabel('Username', { exact: true }), user);
-      await type(page.getByLabel('Password', { exact: true }), user);
-      await click(page.getByRole('button', { name: 'Log in', exact: true }));
-      await expect(page).toHaveURL(/:\d+\/$/);
-      await show(page.getByRole('heading', { level: 1, name: new RegExp(user) }));
-    },
-  },
+  girisAdimi(user),
   {
     title: 'Derslerim: üç ders',
     async old(page) {
@@ -115,19 +85,5 @@ export default [
       await show(row);
     },
   },
-  {
-    title: 'Çıkış',
-    async old(page) {
-      await click(page.locator('#user-menu-toggle'));
-      await click(page.locator('#user-action-menu, .usermenu').getByRole('menuitem', { name: 'Log out' }));
-      await expect(page.locator('#user-menu-toggle')).toHaveCount(0);
-      await show(page.locator('#loginbtn'));
-    },
-    async new(page) {
-      await click(page.locator('details.app-account > summary'));
-      await click(page.getByRole('link', { name: 'Log out', exact: true }));
-      await expect(page).toHaveURL(/\/login/);
-      await show(page.getByRole('button', { name: 'Log in', exact: true }));
-    },
-  },
+  cikisAdimi,
 ];

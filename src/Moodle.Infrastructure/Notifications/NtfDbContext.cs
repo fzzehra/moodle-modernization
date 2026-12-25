@@ -10,7 +10,7 @@ public sealed class NtfDbContext(DbContextOptions<NtfDbContext> options) : DbCon
 {
     public DbSet<Notification> Notifications => Set<Notification>();
 
-    protected override void OnModelCreating(ModelBuilder model) => model.Entity<Notification>(e =>
+    protected override void OnModelCreating(ModelBuilder modelBuilder) => modelBuilder.Entity<Notification>(e =>
     {
         e.ToTable("ntf_notifications");
         e.Property(x => x.Type).HasMaxLength(Notification.TypeMaxLength).IsRequired();

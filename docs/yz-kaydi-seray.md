@@ -223,6 +223,6 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Kullanılan adım(lar):** Kod inceleme, hedef dilde kod üretme, migration, birim, PostgreSQL, JS ve Playwright testi yazımı
 **Verilen bağlam:** [Ortak olay sözleşmesi](NTF-Ortak-Olay-Sozlesmesi.md) §5, §6, §8; main `e038011` (ADV ve GRD olayları dahil); `Events` altyapısı, `MainLayout`
 **Yapılan iş:** Ayrı NTF modülü: olaydan alıcı, metin ve bağlantı üreten `NotificationComposer`, `ntf_notifications` tablosu ve `InitialNotifications` migration'ı, dört API ucu, `/hubs/notifications` (SignalR), ders silinince ve 7/30 günde temizlik, navbar zili. SignalR istemcisi (10.0.11, MIT) `wwwroot/lib/signalr` altına kondu. ASG olayları henüz yayınlanmıyor.
-**Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: inceleme bekliyor.
+**Yapılan düzeltmeler:** Zehra'nın incelemesiyle ters vekile `/hubs/*` yolu ve zil kontrolleri eklendi. SonarCloud kalite kapısı (yinelenen kod %3,1, güvenilirlik C) için kopya bağlantı ayarı sınıfı kaldırıldı ve `notifications.js` düzeltildi.
 **Harcanan süre:** İnsan: ölçülmedi · YZ ile çalışma: ~0,3 saat (oturum süresi, 25.12.2026)
 **Kanıt:** Bu değişikliğin PR'ı (Seray açacak). Birim 1039/1039, entegrasyon 934 geçti, 2 atlandı (`NotificationComposerTests`, `NotificationTests` dahil), JS 176/176; `notifications.spec.mjs` ve kabuğun diğer 23 Playwright senaryosu yerel kurulumda geçti (main `e038011` üstünde).

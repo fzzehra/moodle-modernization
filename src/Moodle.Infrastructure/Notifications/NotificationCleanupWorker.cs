@@ -34,7 +34,10 @@ public sealed class NotificationCleanupWorker(
                 }
             }
         }
-        catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested) { }
+        catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+        {
+            // Uygulama kapanıyor.
+        }
     }
 
     public static Task<int> CleanupAsync(NtfDbContext db, DateTimeOffset now, CancellationToken ct = default)

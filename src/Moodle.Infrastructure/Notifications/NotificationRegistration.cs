@@ -2,6 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Moodle.Application.Courses;
 using Moodle.Application.Events;
 using Moodle.Application.Notifications;
+using Moodle.Infrastructure.Events;
 
 namespace Moodle.Infrastructure.Notifications;
 
@@ -13,7 +14,8 @@ public static class NotificationRegistration
 {
     public static IServiceCollection AddNotifications(this IServiceCollection services)
     {
-        services.AddDbContext<NtfDbContext>(NtfDatabaseConfiguration.Configure);
+        // NTF, ortak olay tablolarıyla aynı veritabanını kullanır; ayrı bir bağlantı ayarı yoktur.
+        services.AddDbContext<NtfDbContext>(EventsDatabaseConfiguration.Configure);
         services.AddScoped<NotificationComposer>();
         services.AddScoped<IDomainEventHandler, NotificationEventHandler>();
         services.AddScoped<INotificationService, NotificationService>();

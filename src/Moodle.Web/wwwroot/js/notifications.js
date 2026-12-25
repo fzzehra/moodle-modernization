@@ -36,7 +36,7 @@
         try {
             var result = await get(API + '/unread-count');
             if (bell && bell === current) showCount(result.count);
-        } catch (e) { /* Son bilinen sayı kalır; sonraki gezinme ya da sinyalde yeniden denenir. */ }
+        } catch { /* Son bilinen sayı kalır; sonraki gezinme ya da sinyalde yeniden denenir. */ }
     }
 
     function row(item) {
@@ -65,12 +65,12 @@
         try {
             var page = await get(API + '?limit=20' + (older && next ? '&cursor=' + next : ''));
             if (!bell || request !== version) return; // Daha yeni bir istek ya da çıkış var.
-            var rows = page.items.map(row);
+            var rows = page.items.map(function (item) { return row(item); });
             if (older) list.append(...rows); else list.replaceChildren(...rows);
             next = page.nextCursor;
             part('[data-bell-more]').hidden = next === null;
             status.textContent = list.childElementCount ? '' : 'You have no notifications.';
-        } catch (e) {
+        } catch {
             if (bell && request === version) status.textContent = 'Notifications could not be loaded.';
         }
     }
@@ -89,7 +89,7 @@
 
     async function markAll() {
         try { await post('/read-all'); refresh(); }
-        catch (e) { if (bell) part('.app-bell-status').textContent = 'Notifications could not be updated.'; }
+        catch { if (bell) part('.app-bell-status').textContent = 'Notifications could not be updated.'; }
     }
 
     function openItem(link) {
@@ -99,7 +99,7 @@
             var unread = link.querySelector('.app-bell-sr');
             if (unread) unread.remove();
             if (bell) refreshCount();
-        }, function () { /* Okunmadı olarak kalır; kullanıcı yeniden tıklayabilir. */ });
+        }).catch(function () { /* Okunmadı olarak kalır; kullanıcı yeniden tıklayabilir. */ });
     }
 
     function loadSignalR(source) {
@@ -123,7 +123,7 @@
             await created.start();
             if (connection !== created) created.stop();
             else refreshCount(); // İlk sayımla bağlantı arasında gelen bildirim kaçmasın.
-        } catch (e) { /* Anlık güncelleme yok; sayı gezinince yenilenir. */ }
+        } catch { /* Anlık güncelleme yok; sayı gezinince yenilenir. */ }
     }
 
     // Zil yalnız oturum açıkken sayfadadır; giriş ve çıkış gelişmiş gezinmeyle de olabilir.

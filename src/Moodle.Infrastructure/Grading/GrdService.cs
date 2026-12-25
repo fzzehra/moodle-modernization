@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 using Moodle.Application.Abstractions;
 using Moodle.Application.Errors;
+using Moodle.Application.Events;
 using Moodle.Application.Grading;
 using Moodle.Domain.Grading;
 
@@ -19,6 +21,7 @@ public sealed class GrdService(
     ICourseDirectory courses,
     ICurrentUser currentUser,
     IUserNameQuery userNames,
+    IDomainEventPublisher events,
     TimeProvider time)
 {
     /// <summary>Ödevin ana not kalemi henüz yoksa kullanılan sınırlar; ilk kayıtta kalem bu sınırlarla oluşur.</summary>
@@ -60,6 +63,7 @@ public sealed class GrdService(
     /// <summary>
     /// PUT .../grade: puanı kaydeder ve aynı işlemde deftere aktarır.
     /// Herhangi bir denetim başarısız olursa hiçbir satır değişmez.
+    /// Öğrenciye görünen değişiklik <see cref="AssignmentGraded"/> olayı olarak aynı işlemde yayınlanır.
     /// </summary>
     public async Task<AssignmentGradeSaveResult> SaveAssignmentGradeAsync(
         int assignmentId, int learnerId, int attempt,
@@ -139,6 +143,10 @@ public sealed class GrdService(
             db.AssignmentGrades.Add(assessment);
         }
 
+        // Olay kuralı için eski değerler üzerlerine yazılmadan önce saklanır.
+        var oldScore = assessment.Score;
+        var oldFeedback = assessment.Feedback;
+
         assessment.GraderId = graderId;
         assessment.Score = score;
         assessment.Feedback = feedback;
@@ -160,6 +168,14 @@ public sealed class GrdService(
         }
 
         await db.SaveChangesAsync(ct);
+
+        var hidden = GradeVisibility.IsHidden(item.Hidden, item.HiddenUntil, now) ||
+                     (learnerGrade is not null && GradeVisibility.IsHidden(learnerGrade.Hidden, learnerGrade.HiddenUntil, now));
+        if (GradeChangeRule.Determine(oldScore, oldFeedback, score, feedback, hidden, transfer) is { } change)
+            await events.PublishAsync(
+                new AssignmentGraded(assignment.CourseId, assignmentId, learnerId, change, graderId),
+                transaction.GetDbTransaction(), ct);
+
         await transaction.CommitAsync(ct);
 
         var graderNames = await userNames.GetDisplayNamesAsync([graderId], ct);

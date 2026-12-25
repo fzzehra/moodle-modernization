@@ -43,7 +43,13 @@ public sealed class GrdApiFixture : IAsyncLifetime
     /// <summary>Dersin etkin kayıtlı öğrencilerini belirler; belirtilmeyen derslerde 3, 4 ve 5 kayıtlıdır.</summary>
     public static void SetEnrolledLearners(int courseId, params int[] learnerIds) => CourseLearners[courseId] = learnerIds;
 
-    public Task InitializeAsync() => Database.InitializeAsync();
+    public async Task InitializeAsync()
+    {
+        await Database.InitializeAsync();
+        // Not kaydı olay yayınlar; olay tabloları GRD'nin test veritabanında olmalı.
+        await using var db = Database.CreateContext();
+        await EventsTestDatabase.MigrateAsync(db.Database.GetConnectionString()!);
+    }
 
     /// <param name="userId">Oturum sahibi; varsayılan değerlendirici (42).</param>
     /// <param name="now">Sunucu saati; verilmezse gerçek saat.</param>
@@ -59,6 +65,7 @@ public sealed class GrdApiFixture : IAsyncLifetime
             services.RemoveAll<DbContextOptions<GrdDbContext>>();
             services.RemoveAll<IDbContextOptionsConfiguration<GrdDbContext>>();
             services.AddDbContext<GrdDbContext>(options => options.UseNpgsql(connectionString));
+            services.UseEventsDatabase(connectionString!);
             services.RemoveAll<ICurrentUser>();
             services.RemoveAll<IAccessPolicy>();
             services.RemoveAll<IAssignmentQuery>();

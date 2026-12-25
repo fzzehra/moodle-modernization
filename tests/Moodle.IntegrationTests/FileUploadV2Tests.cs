@@ -30,6 +30,7 @@ public sealed class V2Fixture : WebApplicationFactory<Program>,IAsyncLifetime
     public async Task InitializeAsync()
     {
         await postgres.StartAsync();
+        await EventsTestDatabase.MigrateAsync(postgres.GetConnectionString());
         using(var scope=Services.CreateScope()) {
             foreach(var db in new DbContext[]{scope.ServiceProvider.GetRequiredService<AuthDbContext>(),scope.ServiceProvider.GetRequiredService<CrsDbContext>(),
                 scope.ServiceProvider.GetRequiredService<MoodleDbContext>(),scope.ServiceProvider.GetRequiredService<FilesDbContext>(),scope.ServiceProvider.GetRequiredService<GrdDbContext>(),
@@ -54,6 +55,7 @@ public sealed class V2Fixture : WebApplicationFactory<Program>,IAsyncLifetime
             Replace<AuthDbContext>(services);Replace<CrsDbContext>(services);Replace<MoodleDbContext>(services);
             Replace<FilesDbContext>(services);Replace<GrdDbContext>(services);
             services.UseAdvDatabase(postgres.GetConnectionString());
+            services.UseEventsDatabase(postgres.GetConnectionString());
             services.RemoveAll<IFileStore>();services.AddSingleton<IFileStore>(new LocalDiskFileStore(new(root)));
             services.RemoveAll<IVirusScanner>();services.AddSingleton<IVirusScanner>(Scanner);
             services.AddHttpClient<Moodle.Web.Assignments.AsgClient>(c=>c.BaseAddress=new Uri("http://localhost"))

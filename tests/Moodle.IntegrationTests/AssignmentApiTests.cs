@@ -24,6 +24,7 @@ public sealed class AsgFixture : WebApplicationFactory<Program>, IAsyncLifetime
     public async Task InitializeAsync()
     {
         await postgres.StartAsync();
+        await EventsTestDatabase.MigrateAsync(postgres.GetConnectionString());
         using var scope = Services.CreateScope();
         await scope.ServiceProvider.GetRequiredService<MoodleDbContext>().Database.MigrateAsync();
         // T-GRD-03: ödev oluşturma GRD kalemini aynı transaction'da açar; GRD şeması aynı veritabanında olmalı.
@@ -39,6 +40,7 @@ public sealed class AsgFixture : WebApplicationFactory<Program>, IAsyncLifetime
             services.RemoveAll<GrdDbContext>(); services.RemoveAll<DbContextOptions<GrdDbContext>>();
             services.RemoveAll<IDbContextOptionsConfiguration<GrdDbContext>>();
             services.AddDbContext<GrdDbContext>(o => o.UseNpgsql(postgres.GetConnectionString()));
+            services.UseEventsDatabase(postgres.GetConnectionString());
             services.RemoveAll<ICourseDirectory>(); services.AddScoped<ICourseDirectory, Moodle.Infrastructure.Fakes.FakeCourseDirectory>();
             services.RemoveAll<IEnrolmentQuery>(); services.AddScoped<IEnrolmentQuery, Moodle.Infrastructure.Fakes.FakeEnrolmentQuery>();
             services.RemoveAll<ICourseSectionQuery>(); services.AddScoped<ICourseSectionQuery, Moodle.Infrastructure.Fakes.FakeCourseSectionQuery>();
@@ -97,6 +99,20 @@ public class AssignmentApiTests(AsgFixture fixture) : IClassFixture<AsgFixture>
         var assignment = (await response.Content.ReadFromJsonAsync<Assignment>())!;
         Assert.Equal($"/api/v1/assignments/{assignment.Id}", response.Headers.Location!.ToString());
         return assignment;
+    }
+    [Fact]
+    public async Task Creation_event_is_opt_in_and_uses_the_persisted_assignment_id()
+    {
+        var silent = await Create();
+        var notified = await Create(Request() with { NotifyStudents = true });
+        using var scope = fixture.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<MoodleDbContext>();
+        var ids = await db.Database.SqlQueryRaw<int>("""
+            SELECT ("Payload"->>'AssignmentId')::int AS "Value"
+            FROM domain_events WHERE "Kind" = 'asg.assignment.created'
+            """).ToListAsync();
+        Assert.DoesNotContain(silent.Id, ids);
+        Assert.Single(ids, id => id == notified.Id);
     }
     private static string Mine(int id) => $"/api/v1/assignments/{id}/my-submission";
     private static async Task Error(HttpResponseMessage response, HttpStatusCode status, string? code = null)

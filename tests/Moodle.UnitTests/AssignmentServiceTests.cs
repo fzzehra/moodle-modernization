@@ -22,6 +22,9 @@ public class AssignmentServiceTests
     public async Task T_ASG_02_ASG_FR_01_creates_in_course_and_section()
     {
         var result = await Service.CreateAsync(1, Request);
+        Assert.Null(store.NotifyActor);
+        await Service.CreateAsync(1, Request with { NotifyStudents = true });
+        Assert.Equal(user.UserId, store.NotifyActor);
         Assert.Equal(1, result.CourseId); Assert.Equal(1, result.SectionId); Assert.Equal("Ödev", result.Title);
     }
     [Theory]
@@ -49,6 +52,13 @@ public class AssignmentServiceTests
         Assert.Equal("Teslim", (await Service.MineAsync(a.Id)).Submission!.Text);
         var updated = await Service.SaveAsync(a.Id, new("Yeni metin", 1));
         Assert.False(updated.Created); Assert.Equal(2, updated.Submission.Version);
+        if (confirmation)
+        {
+            Assert.Empty(store.SubmittedIds);
+            await Service.SubmitAsync(a.Id, new(2));
+            Assert.Equal(saved.Submission.Id, Assert.Single(store.SubmittedIds));
+        }
+        else Assert.Equal(new[] { saved.Submission.Id, updated.Submission.Id }, store.SubmittedIds);
     }
     [Fact]
     public async Task T_ASG_01_ASG_FR_02_submit_then_edit_is_rejected()
@@ -207,7 +217,14 @@ public class AssignmentServiceTests
         public List<Submission> Submissions { get; } = [];
         public SubmissionRule? Rule { get; set; }
         public Task<Assignment?> FindAsync(int id, CancellationToken ct) => Task.FromResult(Assignments.SingleOrDefault(a => a.Id == id));
-        public Task AddAsync(Assignment a, CancellationToken ct) { a.Id = Assignments.Count + 1; Assignments.Add(a); return Task.CompletedTask; }
+        public int? NotifyActor { get; private set; }
+        public List<int> SubmittedIds { get; } = [];
+        public Task PublishSubmittedAsync(int courseId, Submission submission, int actorId, CancellationToken ct)
+        {
+            SubmittedIds.Add(submission.Id);
+            return Task.CompletedTask;
+        }
+        public Task AddAsync(Assignment a, CancellationToken ct, int? notifyActorId = null) { NotifyActor = notifyActorId; a.Id = Assignments.Count + 1; Assignments.Add(a); return Task.CompletedTask; }
         public Task<Submission?> FindSubmissionAsync(int id, int learnerId, CancellationToken ct) => Task.FromResult(Submissions.SingleOrDefault(s => s.AssignmentId == id && s.LearnerId == learnerId));
         public Task<Submission?> FindSubmissionByIdAsync(int id, int sid, CancellationToken ct) => Task.FromResult(Submissions.SingleOrDefault(s => s.AssignmentId == id && s.Id == sid));
         public Task<SubmissionRule?> FindRuleAsync(int id, int learnerId, CancellationToken ct) => Task.FromResult(Rule);

@@ -17,6 +17,7 @@
     <p><label>Allow submissions from (UTC)<InputDate Type="InputDateType.DateTimeLocal" @bind-Value="Form!.OpensAt" /></label></p>
     <p><label>Due date (UTC)<InputDate Type="InputDateType.DateTimeLocal" @bind-Value="Form!.DueAt" /></label></p>
     <p><label>Cut-off date (UTC)<InputDate Type="InputDateType.DateTimeLocal" @bind-Value="Form!.CutoffAt" /></label></p>
+    <p class="asg-options"><label><InputCheckbox @bind-Value="Form!.NotifyStudents" /> Notify students</label></p>
     <p class="asg-options"><label><InputCheckbox @bind-Value="Form!.RequiresConfirmation" /> Require submit confirmation</label></p>
     <p class="asg-options"><label><InputCheckbox @bind-Value="Form!.TextEnabled" /> Text submission</label>
     <label><InputCheckbox @bind-Value="Form!.FileEnabled" /> File submission</label></p>
@@ -34,7 +35,7 @@
     {
         try {
             created = await Api.SendAsync<AssignmentData>(HttpMethod.Post, $"/api/v1/courses/{CourseId}/assignments",
-                new { Form!.SectionId, Form.Title, Form.Instructions, opensAt = Utc(Form.OpensAt),
+                new { Form!.SectionId, Form.Title, Form.Instructions, Form.NotifyStudents, opensAt = Utc(Form.OpensAt),
                     dueAt = Utc(Form.DueAt), cutoffAt = Utc(Form.CutoffAt), Form.RequiresConfirmation, enabledSubmissionTypes = Form.FileEnabled ? (Form.TextEnabled ? new[] { "text", "file" } : new[] { "file" }) : new[] { "text" } });
         }
         catch (Exception ex) when (ex is AsgClientException or HttpRequestException)
@@ -48,6 +49,7 @@
         public DateTime? OpensAt { get; set; }
         public DateTime? DueAt { get; set; }
         public DateTime? CutoffAt { get; set; }
+        public bool NotifyStudents { get; set; }
         public bool RequiresConfirmation { get; set; }
         public bool TextEnabled { get; set; } = true;
         public bool FileEnabled { get; set; }

@@ -45,7 +45,7 @@ public sealed class AssignmentService(IAssignmentStore store, ICurrentUser user,
             OpensAt = request.OpensAt?.ToUniversalTime(), DueAt = request.DueAt?.ToUniversalTime(),
             CutoffAt = request.CutoffAt?.ToUniversalTime(), RequiresConfirmation = request.RequiresConfirmation,
             EnabledSubmissionTypes = request.EnabledSubmissionTypes.ToArray() };
-        await store.AddAsync(assignment, ct);
+        await store.AddAsync(assignment, ct, request.NotifyStudents ? UserId : null);
         return assignment;
     }
 
@@ -169,6 +169,8 @@ public sealed class AssignmentService(IAssignmentStore store, ICurrentUser user,
                 if (submission.FileCount == 0 && string.IsNullOrWhiteSpace(submission.Text))
                     throw AppException.Validation("invalid_text", "Text or at least one file is required.");
             }
+            if (submission.Status == "submitted")
+                await store.PublishSubmittedAsync(assignment.CourseId, submission, UserId, ct);
             return new SaveResult(submission, created);
         }, ct);
     }
@@ -187,6 +189,7 @@ public sealed class AssignmentService(IAssignmentStore store, ICurrentUser user,
             submission.Status = "submitted";
             submission.SubmittedAt = submission.UpdatedAt = clock.GetUtcNow();
             submission.Version++;
+            await store.PublishSubmittedAsync(assignment.CourseId, submission, UserId, ct);
             return submission;
         }, ct);
     }

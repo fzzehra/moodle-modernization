@@ -100,6 +100,20 @@ public class AssignmentApiTests(AsgFixture fixture) : IClassFixture<AsgFixture>
         Assert.Equal($"/api/v1/assignments/{assignment.Id}", response.Headers.Location!.ToString());
         return assignment;
     }
+    [Fact]
+    public async Task Creation_event_is_opt_in_and_uses_the_persisted_assignment_id()
+    {
+        var silent = await Create();
+        var notified = await Create(Request() with { NotifyStudents = true });
+        using var scope = fixture.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<MoodleDbContext>();
+        var ids = await db.Database.SqlQueryRaw<int>("""
+            SELECT ("Payload"->>'AssignmentId')::int AS "Value"
+            FROM domain_events WHERE "Kind" = 'asg.assignment.created'
+            """).ToListAsync();
+        Assert.DoesNotContain(silent.Id, ids);
+        Assert.Single(ids, id => id == notified.Id);
+    }
     private static string Mine(int id) => $"/api/v1/assignments/{id}/my-submission";
     private static async Task Error(HttpResponseMessage response, HttpStatusCode status, string? code = null)
     {

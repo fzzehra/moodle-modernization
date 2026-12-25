@@ -13,7 +13,7 @@ namespace Moodle.Infrastructure.Files;
 /// alanına küçük bir PDF ekler (FILE-FR-13; T-FILE-03, T-FILE-05). Dosyayı dersin düzenleyen öğretmeni
 /// <c>ogretmen1</c> ekler; yazma yetkisi <see cref="CourseFilePolicy"/>'den geçer. Ders kimliği CRS tablosundan
 /// kısa adla bulunur; bu yüzden CRS tohumlamasından (Order 20) sonra çalışır. Tekrar çalıştırılabilir
-/// (<c>replace: true</c>), yinelenen kayıt birikmez. Virüs tarayıcısı hazır değilse <see cref="SeedScannerWait"/>
+/// Mevcut ders dosyaları korunur. Virüs tarayıcısı hazır değilse <see cref="SeedScannerWait"/>
 /// kadar bekler; yine hazır değilse uyarı yazıp atlar, uygulamayı çökertmez.
 /// </summary>
 public sealed class CourseFilesSeedContributor(IFileService files, CrsDbContext courses, SeedScannerWait? scannerWait = null,
@@ -31,15 +31,17 @@ public sealed class CourseFilesSeedContributor(IFileService files, CrsDbContext 
             .Where(c => c.ShortName == CourseShortName).Select(c => (int?)c.Id).SingleOrDefaultAsync(ct)
             ?? throw new InvalidOperationException($"Örnek ders bulunamadı: {CourseShortName}");
         var teacherId = data.UserId("ogretmen1");
+        var area = CourseFilePolicy.AreaFor(courseId);
+        var entries = await files.ListAsync(teacherId, area, ct: ct);
+        if (entries.Any(entry => entry.Name == FileName)) return;
 
         var draft = await files.CreateDraftAsync(teacherId, ct);
         var added = await ScannerAwareSeed.TryAddAsync(SamplePdf,
             content => files.AddToDraftAsync(teacherId, draft.DraftId, FileName, content, overwrite: true, ct: ct),
             scannerWait ?? new SeedScannerWait(), clock ?? TimeProvider.System,
             (ILogger?)logger ?? NullLogger.Instance, Name, ct);
-        // Eklenemediyse kaydetme: boş taslağı replace ile kaydetmek alandaki mevcut dosyayı silerdi.
         if (!added) return;
-        await files.CommitAsync(teacherId, draft.DraftId, CourseFilePolicy.AreaFor(courseId), replace: true, ct: ct);
+        await files.CommitAsync(teacherId, draft.DraftId, area, replace: false, ct: ct);
     }
 
     /// <summary>Tek sayfalık, geçerli ve deterministik küçük bir PDF.</summary>

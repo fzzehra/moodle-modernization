@@ -1,0 +1,32 @@
+[
+  {
+    "name": "login",
+    "url": "http://localhost:8080/login",
+    "accessibility": 100,
+    "bestPractices": 96
+  },
+  {
+    "name": "dashboard",
+    "url": "http://localhost:8080/courses",
+    "accessibility": 100,
+    "bestPractices": 96
+  },
+  {
+    "name": "course-view",
+    "url": "http://localhost:8080/courses/1",
+    "accessibility": 100,
+    "bestPractices": 96
+  },
+  {
+    "name": "assignment-view",
+    "url": "http://localhost:8080/assignments/1",
+    "accessibility": 100,
+    "bestPractices": 96
+  },
+  {
+    "name": "gradebook",
+    "url": "http://localhost:8080/courses/1/gradebook",
+    "accessibility": 100,
+    "bestPractices": 96
+  }
+]

@@ -49,3 +49,39 @@
 - **Etkileşim testi yok:** Klavye ile gezinme, ekran okuyucu ile gerçek kullanım, odak yönetimi (`blazor-focus-on-navigate` dışında) gibi konular bu betikte test edilmedi; bunlar axe-core'un statik DOM taramasının kapsamı dışındadır.
 - **Tek rol:** Tüm sayfalar `ogretmen1` (öğretmen) oturumuyla tarandı; öğrenci/danışman/yönetici arayüzleri (farklı menü/yetki durumları) ayrıca taranmadı.
 - **Dinamik içerik:** Boş durum (ör. hiç ödev gönderimi olmayan bir not defteri) ile dolu durum arasındaki fark test edilmedi; mevcut örnek veri setindeki durum taranmıştır.
+
+## Tekrar ölçüm ve Lighthouse eklenmesi (İrem, 25.12.2026, depo HEAD `dbfbdd9`)
+
+**Amaç.** UI geçişi (MudBlazor, bento tema, Fraunces fontu, ders illüstrasyonları, hareketli arka plan, mevsim efektleri, maskot) main'e girdikten sonra axe-core sonucunun değişip değişmediğini görmek ve K12 yöntemine (WBS-1 §6: "axe/**Lighthouse**") eksik olan Lighthouse'u eklemek.
+
+- `scan.mjs` değiştirilmedi; aynı yöntemle, aynı 5 sayfa, aynı `ogretmen1` oturumuyla her iki sistem de yeniden tarandı, `evidence/` üzerine yazıldı. Sonuç 08.12.2026 ile birebir aynı çıktığından (bkz. aşağıdaki tablo) ayrı bir "eski koşu" kopyası tutulmadı; git geçmişinde 08.12.2026 tarihli commit zaten orijinal kanıttır.
+- Bu makinede Playwright'ın Chromium ikili dosyası (önbellek temizliği sırasında silinmişti) `npx playwright install chromium` ile geri yüklendi.
+- **Lighthouse eklendi** ([lighthouse-run.mjs](lighthouse-run.mjs), `lighthouse` npm paketi, `accessibility` + `best-practices` kategorileri, `--chrome-flags=--headless=new`). Giriş sayfası çerezsiz, diğer 4 sayfa Playwright ile girişten alınan oturum çerezi `--extra-headers` ile Lighthouse Chrome'una geçirilerek tarandı. Chrome ikilisi olarak Playwright'ın kurduğu "Chrome for Testing" (`chromium-1255`) kullanıldı — bu makinede ayrı bir Chrome kurulumu yoktu.
+
+### axe-core sonucu (tekrar)
+
+| Sayfa | Eski — toplam ihlal | Yeni — toplam ihlal |
+| --- | ---: | ---: |
+| login | 0 | 0 |
+| dashboard | 0 | 0 |
+| course-view | 0 | 0 |
+| assignment-view | 0 | 0 |
+| gradebook | 0 | 0 |
+
+UI geçişi sonrası da **0 ihlal, 0 kritik** — 08.12.2026 ile aynı. K12 "Karşılandı" durumu değişmedi.
+
+### Lighthouse sonucu (yeni, accessibility / best-practices, 0-100)
+
+| Sayfa | Eski | Yeni |
+| --- | ---: | ---: |
+| login | 100 / 100 | 100 / 96 |
+| dashboard | 100 / 96 | 100 / 96 |
+| course-view | 100 / 100 | 100 / 96 |
+| assignment-view | 99 / 100 | 100 / 96 |
+| gradebook | 100 / 96 | 100 / 96 |
+
+**Değerlendirme.** Lighthouse erişilebilirlik puanı yeni sistemde 5 sayfanın 5'inde **100**; eski sistemde 4'ü 100, biri (assignment-view) 99. Bu, axe-core sonucuyla tutarlı (ikisi de "neredeyse mükemmel" diyor) ama aynı şey değil: Lighthouse kendi erişilebilirlik denetçisini kullanır (axe-core'un bir alt kümesini temel alır ama birebir aynı kural seti değildir), bu yüzden axe-core "0 ihlal" derken Lighthouse'un 99/100 vermesi çelişki değildir — farklı ağırlıklandırma/kural kapsamı. `best-practices` puanı erişilebilirlik ölçütü değildir (HTTPS, konsol hatası, kullanımdan kalkmış API gibi konular); yeni sistemde sabit 96, eski sistemde 96-100 arası — ikisi de iyi, fark anlamlı değil.
+
+**Kanıt:** `evidence/` (axe-core, tekrar koşu) ve `evidence-lighthouse/eski/`, `evidence-lighthouse/yeni/` (Lighthouse ham JSON raporları + `_summary.json`).
+
+**Ek sınırlılık (bu tekrar koşuya özgü):** Lighthouse'a oturum çerezi `--extra-headers` ile geçirildi; bu, tarayıcıda gerçek bir oturum açma akışından farklıdır ve bazı istemci taraflı davranışları (ör. ilk yüklemede çerez olmadan yönlendirme) yakalamaz. Performans kategorisi bilinçli olarak ölçülmedi (K8/K9/K10 kapsamında ayrı ölçülüyor, bkz. Aslı Ceren'in bölümü); yalnızca `accessibility` ve `best-practices` çalıştırıldı.

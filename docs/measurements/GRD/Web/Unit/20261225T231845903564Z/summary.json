@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "module": "GRD",
+  "commit": "17a10bcad85a15d91edb839c5a1fb69127bd6b9b",
+  "runUtc": "20261225T231845903564Z",
+  "dirty": false,
+  "sdk": "10.0.405",
+  "stryker": "5.1.0",
+  "coverlet": "10.1.1",
+  "sourceProject": "Moodle.Web.csproj",
+  "testProject": "tests/Moodle.UnitTests/Moodle.UnitTests.csproj",
+  "files": [
+    "Grd/GrdApiClient.cs",
+    "Grd/GrdBrowserHttpHandler.cs",
+    "Grd/GrdModels.cs",
+    "Grd/GrdPageBase.cs"
+  ],
+  "mode": "both",
+  "smoke": false,
+  "testFilter": null,
+  "status": "completed",
+  "durationSeconds": 296.925,
+  "mutation": {
+    "counts": {
+      "Killed": 105,
+      "Survived": 19,
+      "Timeout": 2,
+      "NoCoverage": 8,
+      "CompileError": 18,
+      "RuntimeError": 0,
+      "Ignored": 21,
+      "Pending": 0
+    },
+    "detected": 107,
+    "valid": 134,
+    "scorePct": 79.85
+  },
+  "coverage": {
+    "line": {
+      "covered": 180,
+      "total": 191,
+      "percent": 94.24
+    },
+    "branch": {
+      "covered": 90,
+      "total": 96,
+      "percent": 93.75
+    }
+  }
+}

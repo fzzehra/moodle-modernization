@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "module": "GRD",
+  "commit": "17a10bcad85a15d91edb839c5a1fb69127bd6b9b",
+  "runUtc": "20261225T231557989687Z",
+  "dirty": false,
+  "sdk": "10.0.405",
+  "stryker": "5.1.0",
+  "coverlet": "10.1.1",
+  "sourceProject": "Moodle.Application.csproj",
+  "testProject": "tests/Moodle.UnitTests/Moodle.UnitTests.csproj",
+  "files": [
+    "Grading/GradeChangeRule.cs",
+    "Grading/GradeResults.cs",
+    "Grading/GradeValidation.cs",
+    "Grading/GradeVisibility.cs",
+    "Grading/GradebookPaging.cs",
+    "Grading/GrdConflictException.cs"
+  ],
+  "mode": "both",
+  "smoke": false,
+  "testFilter": null,
+  "status": "completed",
+  "durationSeconds": 165.442,
+  "mutation": {
+    "counts": {
+      "Killed": 67,
+      "Survived": 9,
+      "Timeout": 0,
+      "NoCoverage": 0,
+      "CompileError": 8,
+      "RuntimeError": 0,
+      "Ignored": 7,
+      "Pending": 0
+    },
+    "detected": 67,
+    "valid": 76,
+    "scorePct": 88.16
+  },
+  "coverage": {
+    "line": {
+      "covered": 61,
+      "total": 86,
+      "percent": 70.93
+    },
+    "branch": {
+      "covered": 52,
+      "total": 52,
+      "percent": 100.0
+    }
+  }
+}

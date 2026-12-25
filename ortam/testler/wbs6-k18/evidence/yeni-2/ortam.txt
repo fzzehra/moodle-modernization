@@ -1,0 +1,4 @@
+tarih_utc: 2026-12-25T11:23:58Z
+depo_head: adfb21ec5b5ba4406e7ff9dfe6eba4eebf9fec77
+docker: 29.6.1
+Docker Compose version v5.3.0

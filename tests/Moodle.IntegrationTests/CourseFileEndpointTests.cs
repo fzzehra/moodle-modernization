@@ -205,14 +205,22 @@ public sealed class CourseFilesSeedTests(FilesPostgresFixture files)
             courseId = await crsDb.Courses.Where(c => c.ShortName == "SENG101").Select(c => c.Id).SingleAsync();
 
         var policy = new CourseFilePolicy(new AnyCourse(), new TeacherOf(data.UserId("ogretmen1")), new NoCapabilities());
-        for (var run = 0; run < 2; run++)
+        long? firstId = null;
+        var store = new FakeFileStore();
+        for (var run = 0; run < 3; run++)
         {
             await using var filesDb = files.CreateContext();
             await using var crsDb = CreateCrsContext();
-            var store = new FakeFileStore();
             var uploads = new DraftUploadService(filesDb, store, new CleanTestScanner(), new UploadLimits(), TimeProvider.System);
             var service = new FileService(filesDb, store, new FilePolicyRegistry([new UserFilePolicy(), policy]), TimeProvider.System, uploads);
             await new CourseFilesSeedContributor(service, crsDb).SeedAsync(data);
+            var records = await filesDb.Entries.AsNoTracking()
+                .Where(e => e.Component == "course" && e.ContextId == courseId && e.Name == CourseFilesSeedContributor.FileName)
+                .ToListAsync();
+            var only = Assert.Single(records);
+            Assert.Null(only.DeletedAt);
+            firstId ??= only.Id;
+            Assert.Equal(firstId, only.Id);
         }
 
         await using var check = files.CreateContext();

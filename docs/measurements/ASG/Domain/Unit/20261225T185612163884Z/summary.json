@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "module": "ASG",
+  "commit": "93d6fc2379757a8f4c7157b942542a4bfc9121ab",
+  "runUtc": "20261225T185612163884Z",
+  "dirty": true,
+  "sdk": "10.0.405",
+  "stryker": "5.1.0",
+  "coverlet": "10.1.1",
+  "sourceProject": "Moodle.Domain.csproj",
+  "testProject": "tests/Moodle.UnitTests/Moodle.UnitTests.csproj",
+  "files": [
+    "Assignments/AsgDeletedCourse.cs",
+    "Assignments/Assignment.cs",
+    "Assignments/Submission.cs",
+    "Assignments/SubmissionRule.cs"
+  ],
+  "mode": "both",
+  "smoke": false,
+  "testFilter": null,
+  "status": "completed",
+  "durationSeconds": 67.806,
+  "mutation": {
+    "counts": {
+      "Killed": 0,
+      "Survived": 5,
+      "Timeout": 0,
+      "NoCoverage": 0,
+      "CompileError": 0,
+      "RuntimeError": 0,
+      "Ignored": 0,
+      "Pending": 0
+    },
+    "detected": 0,
+    "valid": 5,
+    "scorePct": 0.0
+  },
+  "coverage": {
+    "line": {
+      "covered": 23,
+      "total": 28,
+      "percent": 82.14
+    },
+    "branch": null
+  }
+}

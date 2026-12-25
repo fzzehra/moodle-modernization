@@ -20,7 +20,7 @@
     {
         <div class="crs-table-wrap"><table class="grd-table">
             <caption>Your grades in @CourseName</caption>
-            <thead><tr><th scope="col">Grade item</th><th scope="col">Grade</th><th scope="col">Range</th></tr></thead>
+            <thead><tr><th scope="col">Grade item</th><th scope="col">Grade</th><th scope="col">Range</th><th scope="col">Feedback</th></tr></thead>
             <tbody>
                 @foreach (var item in _grades.Items)
                 {
@@ -28,11 +28,12 @@
                         <th scope="row">@item.Name</th>
                         <td class="grd-score">@GrdDisplay.Score(item.Score)@if (item.Score is null) { <span class="grd-sr"> (no grade)</span> }</td>
                         <td>@GrdDisplay.Range(item.MinScore, item.MaxScore)</td>
+                        <td>@if (string.IsNullOrWhiteSpace(item.Feedback)) { <span aria-hidden="true">—</span><span class="grd-sr">No feedback</span> } else { <div class="grd-feedback">@item.Feedback</div> }</td>
                     </tr>
                 }
             </tbody>
         </table></div>
-        <p class="crs-muted">"—" means the grade has not been given yet or is hidden by the teacher.</p>
+        <p class="crs-muted">"—" means the grade or feedback has not been given yet or is hidden by the teacher.</p>
     }
 }
 

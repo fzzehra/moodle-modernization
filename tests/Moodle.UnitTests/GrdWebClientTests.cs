@@ -1,3 +1,4 @@
+using Microsoft.JSInterop;
 using System.Net;
 using System.Text;
 using System.Text.Json;
@@ -141,4 +142,45 @@ public sealed class GrdWebClientTests
     [InlineData(12.34567, "12.34567")]
     public void GRD_FR_02_scores_are_shown_with_dash_for_empty_and_Turkish_decimals(double? score, string expected) =>
         Assert.Equal(expected, GrdDisplay.Score((decimal?)score));
+
+    [Fact]
+    public async Task GRD_FR_02_handler_reads_a_large_response_from_the_browser_stream()
+    {
+        var feedback = new string('ğ', 40_000);
+        var json = JsonSerializer.Serialize(
+            new GrdMyGrades(7, [new(1, "Essay", 0m, 100m, null, feedback)]), JsonSerializerOptions.Web);
+        var stream = new StreamReference(Encoding.UTF8.GetBytes(json));
+        await using var handler = new GrdBrowserHttpHandler(
+            new Runtime(new Module(new GrdBrowserHttpHandler.BrowserResponse(200, null, stream))));
+        using var http = new HttpClient(handler, disposeHandler: false) { BaseAddress = new Uri("http://localhost/") };
+
+        var grades = await new GrdApiClient(http).MyGradesAsync(7, CancellationToken.None);
+
+        Assert.Equal(feedback, Assert.Single(grades.Items).Feedback);
+        Assert.True(stream.Disposed);
+    }
+
+    private sealed class Runtime(Module module) : IJSRuntime
+    {
+        public ValueTask<T> InvokeAsync<T>(string identifier, object?[]? args) => new((T)(object)module);
+        public ValueTask<T> InvokeAsync<T>(string identifier, CancellationToken ct, object?[]? args) => InvokeAsync<T>(identifier, args);
+    }
+
+    private sealed class Module(object response) : IJSObjectReference
+    {
+        public ValueTask<T> InvokeAsync<T>(string identifier, object?[]? args) => new((T)response);
+        public ValueTask<T> InvokeAsync<T>(string identifier, CancellationToken ct, object?[]? args) => InvokeAsync<T>(identifier, args);
+        public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+    }
+
+    private sealed class StreamReference(byte[] data) : IJSStreamReference
+    {
+        public bool Disposed { get; private set; }
+        public long Length => data.Length;
+        public ValueTask<Stream> OpenReadStreamAsync(long maxAllowedSize = 512000, CancellationToken ct = default) =>
+            new(new MemoryStream(data));
+        public ValueTask<T> InvokeAsync<T>(string identifier, object?[]? args) => throw new NotSupportedException();
+        public ValueTask<T> InvokeAsync<T>(string identifier, CancellationToken ct, object?[]? args) => throw new NotSupportedException();
+        public ValueTask DisposeAsync() { Disposed = true; return ValueTask.CompletedTask; }
+    }
 }

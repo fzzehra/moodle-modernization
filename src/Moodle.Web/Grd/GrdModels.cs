@@ -19,7 +19,8 @@ public sealed record GrdGradeSaveResult(GrdAssessment Assessment, bool Gradebook
 public sealed record GradeWriteRequest(decimal? Score, string? Feedback, int Version);
 
 public sealed record GrdMyGrades(int CourseId, List<GrdMyGradeRow> Items);
-public sealed record GrdMyGradeRow(int ItemId, string Name, decimal MinScore, decimal MaxScore, decimal? Score);
+public sealed record GrdMyGradeRow(
+    int ItemId, string Name, decimal MinScore, decimal MaxScore, decimal? Score, string? Feedback = null);
 
 public sealed record GrdGradebook(int CourseId, List<GrdGradebookItem> Items, List<GrdGradebookRow> Learners, string? NextCursor);
 public sealed record GrdGradebookItem(int ItemId, int? AssignmentId, string Name, decimal MinScore, decimal MaxScore, bool Hidden, bool Locked);

@@ -61,6 +61,25 @@ public sealed class GrdReportEndpointTests(GrdApiFixture fixture) : IClassFixtur
         await db.SaveChangesAsync();
     }
 
+    private async Task<(int ItemId, int AssignmentId)> AddAssignmentItemAsync(
+        int courseId, string name, Action<GradeItem>? configure = null)
+    {
+        var itemId = await AddItemAsync(courseId, name, GradeItemType.Assignment, configure);
+        await using var db = fixture.Database.CreateContext();
+        return (itemId, (await db.Items.FindAsync(itemId))!.AssignmentId!.Value);
+    }
+
+    private async Task AddAssessmentAsync(int assignmentId, int learnerId, int attempt, string? feedback, decimal? score = null)
+    {
+        await using var db = fixture.Database.CreateContext();
+        db.AssignmentGrades.Add(new AssignmentGrade
+        {
+            AssignmentId = assignmentId, LearnerId = learnerId, Attempt = attempt, GraderId = 1,
+            Score = score, Feedback = feedback, GradedAt = Now, Version = 1,
+        });
+        await db.SaveChangesAsync();
+    }
+
     private static Dictionary<string, JsonElement> RowsByName(JsonElement view) =>
         view.GetProperty("items").EnumerateArray().ToDictionary(x => x.GetProperty("name").GetString()!);
 
@@ -145,6 +164,55 @@ public sealed class GrdReportEndpointTests(GrdApiFixture fixture) : IClassFixtur
         // Gizli puanlar ve gizli kalem adları gövdenin hiçbir yerinde yoktur.
         foreach (var secret in new[] { "12.5", "13.5", "15.5", "16.5", "Gizli kalem", "Süreli gizli kalem" })
             Assert.DoesNotContain(secret, body);
+    }
+
+    [Fact]
+    public async Task GRD_FR_02_feedback_comes_from_the_latest_graded_attempt_of_the_session_student()
+    {
+        var courseId = GrdApiFixture.NextCourseId();
+        var (item, assignment) = await AddAssignmentItemAsync(courseId, "Essay");
+        var (_, ungradedScore) = await AddAssignmentItemAsync(courseId, "Comment only");
+        await AddItemAsync(courseId, "Participation");
+        await AddGradeAsync(item, Student, 80m);
+        await AddAssessmentAsync(assignment, Student, 1, "latest-attempt line 1\nline 2", 80m);
+        await AddAssessmentAsync(assignment, Student, 0, "old-attempt-text", 40m);
+        await AddAssessmentAsync(assignment, OtherStudent, 2, "other-student-text", 10m);
+        await AddAssessmentAsync(ungradedScore, Student, 0, "no-score-text");
+
+        using var client = StudentClient();
+        var body = await client.GetStringAsync(MyGradesPath(courseId));
+        using var json = JsonDocument.Parse(body);
+        var rows = RowsByName(json.RootElement);
+
+        Assert.Equal("latest-attempt line 1\nline 2", rows["Essay"].GetProperty("feedback").GetString());
+        Assert.Equal("no-score-text", rows["Comment only"].GetProperty("feedback").GetString());
+        Assert.Equal(JsonValueKind.Null, rows["Comment only"].GetProperty("score").ValueKind);
+        Assert.Equal(JsonValueKind.Null, rows["Participation"].GetProperty("feedback").ValueKind);
+        Assert.DoesNotContain("old-attempt-text", body);
+        Assert.DoesNotContain("other-student-text", body);
+    }
+
+    [Fact]
+    public async Task GRD_FR_02_feedback_of_hidden_grades_and_items_never_reaches_the_response()
+    {
+        var courseId = GrdApiFixture.NextCourseId();
+        var (hidden, hiddenAssignment) = await AddAssignmentItemAsync(courseId, "Hidden grade");
+        var (until, untilAssignment) = await AddAssignmentItemAsync(courseId, "Hidden until later");
+        var (_, itemAssignment) = await AddAssignmentItemAsync(courseId, "Hidden item", x => x.Hidden = true);
+        await AddGradeAsync(hidden, Student, 70m, x => x.Hidden = true);
+        await AddGradeAsync(until, Student, 71m, x => x.HiddenUntil = Now.AddDays(1));
+        await AddAssessmentAsync(hiddenAssignment, Student, 0, "secret-grade-text", 70m);
+        await AddAssessmentAsync(untilAssignment, Student, 0, "secret-until-text", 71m);
+        await AddAssessmentAsync(itemAssignment, Student, 0, "secret-item-text", 72m);
+
+        using var client = StudentClient();
+        var body = await client.GetStringAsync(MyGradesPath(courseId));
+        using var json = JsonDocument.Parse(body);
+        var rows = RowsByName(json.RootElement);
+
+        Assert.Equal(2, rows.Count);
+        Assert.All(rows.Values, row => Assert.Equal(JsonValueKind.Null, row.GetProperty("feedback").ValueKind));
+        Assert.DoesNotContain("secret-", body);
     }
 
     [Fact]

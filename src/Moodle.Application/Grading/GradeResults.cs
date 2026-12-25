@@ -32,7 +32,8 @@ public sealed record AssignmentGradeSaveResult(
 /// </summary>
 public sealed record MyGradesView(int CourseId, IReadOnlyList<MyGradeRow> Items);
 
-public sealed record MyGradeRow(int ItemId, string Name, decimal MinScore, decimal MaxScore, decimal? Score);
+public sealed record MyGradeRow(
+    int ItemId, string Name, decimal MinScore, decimal MaxScore, decimal? Score, string? Feedback = null);
 
 /// <summary>GET /courses/{courseId}/gradebook (GRD-FR-03): izinli öğrenci ve kalem sayfası.</summary>
 public sealed record GradebookView(

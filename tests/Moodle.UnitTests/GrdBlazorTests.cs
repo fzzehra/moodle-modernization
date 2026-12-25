@@ -310,6 +310,26 @@ public sealed class GrdBlazorTests
     }
 
     [Fact]
+    public async Task GRD_FR_02_my_grades_shows_feedback_as_text_and_marks_missing_feedback()
+    {
+        const string feedback = "First line\n<script>alert(1)</script> <b>bold</b>";
+        using var handler = Handler(_ => Json(new GrdMyGrades(7,
+            [new(1, "Essay", 0m, 100m, null, feedback), new(2, "Quiz", 0m, 20m, 10m)])));
+        await using var context = Context(handler);
+        var page = RenderPage(context, typeof(MyGrades));
+
+        page.WaitForAssertion(() => Assert.Equal(2, page.FindAll("tbody tr").Count));
+        Assert.Equal(["Grade item", "Grade", "Range", "Feedback"], page.FindAll("thead th").Select(x => x.TextContent));
+        var text = page.Find("tr[data-item-id='1'] .grd-feedback");
+        Assert.Equal(feedback, text.TextContent);
+        Assert.Empty(text.Children);
+        Assert.Empty(page.FindAll("script, tbody b"));
+        var empty = page.Find("tr[data-item-id='2'] td:last-child");
+        Assert.Equal("—", empty.QuerySelector("[aria-hidden=true]")!.TextContent);
+        Assert.Equal("No feedback", empty.QuerySelector(".grd-sr")!.TextContent);
+    }
+
+    [Fact]
     public async Task GRD_FR_02_my_grades_empty_course_shows_a_message()
     {
         using var handler = Handler(_ => Json(new GrdMyGrades(7, [])));

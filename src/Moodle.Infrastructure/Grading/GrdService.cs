@@ -205,17 +205,30 @@ public sealed class GrdService(
             .Where(x => x.LearnerId == learnerId && itemIds.Contains(x.ItemId))
             .ToDictionaryAsync(x => x.ItemId, ct);
 
-        var rows = items
-            // Gizli kalemin satırı da gösterilmez.
-            .Where(item => !GradeVisibility.IsHidden(item.Hidden, item.HiddenUntil, now))
+        // Gizli kalemin satırı da gösterilmez.
+        var visible = items.Where(item => !GradeVisibility.IsHidden(item.Hidden, item.HiddenUntil, now)).ToList();
+        // Yalnızca not gizliyse satır görünür; puan ve geri bildirim boş döner.
+        var hiddenGradeItemIds = grades.Values
+            .Where(x => GradeVisibility.IsHidden(x.Hidden, x.HiddenUntil, now))
+            .Select(x => x.ItemId)
+            .ToHashSet();
+        // GRD-FR-02: geri bildirim, defterdeki puanla aynı denemeden (en son değerlendirilen) gelir.
+        // Gizli notlu ödev sorguya hiç girmez; başka öğrencinin satırı okunmaz (GRD-NFR-01).
+        var feedback = await LatestFeedbackAsync(
+            learnerId,
+            visible.Where(x => x.AssignmentId.HasValue && !hiddenGradeItemIds.Contains(x.Id))
+                .Select(x => x.AssignmentId!.Value)
+                .ToList(),
+            ct);
+
+        var rows = visible
             .Select(item =>
             {
                 grades.TryGetValue(item.Id, out var grade);
-                // Yalnızca not gizliyse satır görünür, puan boş döner.
-                var score = grade is null || GradeVisibility.IsHidden(grade.Hidden, grade.HiddenUntil, now)
-                    ? null
-                    : grade.FinalScore;
-                return new MyGradeRow(item.Id, item.Name, item.MinScore, item.MaxScore, score);
+                var score = hiddenGradeItemIds.Contains(item.Id) ? null : grade?.FinalScore;
+                var text = item.AssignmentId is int assignmentId ? feedback.GetValueOrDefault(assignmentId) : null;
+                return new MyGradeRow(item.Id, item.Name, item.MinScore, item.MaxScore, score,
+                    string.IsNullOrWhiteSpace(text) ? null : text);
             })
             .ToList();
 
@@ -288,6 +301,19 @@ public sealed class GrdService(
 
         return new GradebookView(courseId, columns, rows, nextCursor);
     }
+
+    /// <summary>Öğrencinin verilen ödevlerdeki en son değerlendirilen denemesinin geri bildirimi; tek sorgu.</summary>
+    private async Task<Dictionary<int, string?>> LatestFeedbackAsync(
+        int learnerId, List<int> assignmentIds, CancellationToken ct) =>
+        assignmentIds.Count == 0
+            ? []
+            : await db.AssignmentGrades.AsNoTracking()
+                .Where(x => x.LearnerId == learnerId && assignmentIds.Contains(x.AssignmentId))
+                .GroupBy(x => x.AssignmentId)
+                .Select(g => g.OrderByDescending(x => x.Attempt)
+                    .Select(x => new { x.AssignmentId, x.Feedback })
+                    .First())
+                .ToDictionaryAsync(x => x.AssignmentId, x => x.Feedback, ct);
 
     private Task<List<GradeItem>> ReportableItemsAsync(int courseId, CancellationToken ct) =>
         db.Items.AsNoTracking()

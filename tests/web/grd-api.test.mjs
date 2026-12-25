@@ -68,3 +68,13 @@ test("network failures are not replaced by a fake success response", async () =>
     globalThis.fetch = async () => { throw new Error("network down"); };
     await assert.rejects(send("/app/api/v1/courses/7/my-grades", "GET", null), /network down/);
 });
+
+test("GRD-FR-02 a large response is handed over as a stream, not as one circuit message", async () => {
+    const text = JSON.stringify({ items: [{ feedback: "ğ".repeat(40000) }] });
+    let streamed;
+    globalThis.DotNet = { createJSStreamReference: bytes => { streamed = bytes; return "stream-ref"; } };
+    globalThis.fetch = async () => ({ status: 200, text: async () => text });
+    const response = await send("/app/api/v1/courses/7/my-grades", "GET", null);
+    assert.deepEqual(response, { status: 200, body: null, stream: "stream-ref" });
+    assert.equal(new TextDecoder().decode(streamed), text);
+});

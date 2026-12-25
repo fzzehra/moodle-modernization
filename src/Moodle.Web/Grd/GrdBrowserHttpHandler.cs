@@ -20,8 +20,29 @@ public sealed class GrdBrowserHttpHandler(IJSRuntime js) : HttpMessageHandler, I
         var result = await module.InvokeAsync<BrowserResponse>("send", ct,
             request.RequestUri!.PathAndQuery, request.Method.Method,
             request.Content is null ? null : await request.Content.ReadAsStringAsync(ct));
+        var content = result.Stream is null ? result.Body ?? "" : await ReadAsync(result.Stream, ct);
         return new((System.Net.HttpStatusCode)result.Status)
-        { Content = new StringContent(result.Body, Encoding.UTF8, "application/json") };
+        { Content = new StringContent(content, Encoding.UTF8, "application/json") };
+    }
+
+    private const long MaxResponseBytes = 10 * 1024 * 1024;
+
+    /// <summary>Büyük yanıt (uzun geri bildirim) devreyi koparmasın diye parça parça okunur.</summary>
+    private static async Task<string> ReadAsync(IJSStreamReference reference, CancellationToken ct)
+    {
+        try
+        {
+            await using (reference)
+            {
+                await using var stream = await reference.OpenReadStreamAsync(MaxResponseBytes, ct);
+                using var reader = new StreamReader(stream, Encoding.UTF8);
+                return await reader.ReadToEndAsync(ct);
+            }
+        }
+        catch (Exception ex) when (ex is IOException or TimeoutException or ArgumentOutOfRangeException)
+        {
+            throw new HttpRequestException("The response could not be read.", ex);
+        }
     }
 
     public async ValueTask DisposeAsync()
@@ -35,7 +56,7 @@ public sealed class GrdBrowserHttpHandler(IJSRuntime js) : HttpMessageHandler, I
         Dispose();
     }
 
-    public sealed record BrowserResponse(int Status, string Body);
+    public sealed record BrowserResponse(int Status, string? Body, IJSStreamReference? Stream = null);
 }
 
 public static class GrdWebRegistration

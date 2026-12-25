@@ -1,5 +1,7 @@
 /* GRD sayfaları: app.css'teki kabuk, renkler ve crs-* panel/tablo sınıfları üzerine küçük eklemeler. */
 .grd-score { font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+/* Geri bildirim düz metindir: satır sonları korunur, uzun kelime tabloyu taşırmaz. */
+.grd-feedback { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 12rem; max-width: 32rem; }
 .grd-flags { display: inline-flex; gap: .25rem; margin-inline-start: .35rem; vertical-align: middle; }
 .grd-flag { display: inline-block; min-width: 1.4rem; padding: 0 .4rem; border: 1px solid var(--line); border-radius: var(--radius-pill); font-size:.8125rem; line-height: 1.3rem; text-align: center; color: var(--muted); }
 .grd-flag-locked { border-color: var(--flag-locked); color: var(--flag-locked); }

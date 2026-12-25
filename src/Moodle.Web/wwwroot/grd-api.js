@@ -7,6 +7,9 @@ const routes = [
     { method: "GET", pattern: /^courses\/\d+\/gradebook$/ }
 ];
 
+// Blazor Server, tarayıcıdan gelen tek mesajı 32 KB ile sınırlar; büyük gövde akış olarak verilir.
+const inlineLimit = 8192;
+
 export async function send(path, method, body) {
     const url = new URL(path, document.baseURI);
     const api = new URL("api/v1/", document.baseURI);
@@ -28,7 +31,11 @@ export async function send(path, method, body) {
             body: body === null ? undefined : body,
             signal: controller.signal
         });
-        return { status: response.status, body: await response.text() };
+        const text = await response.text();
+        const bytes = new TextEncoder().encode(text);
+        return bytes.length <= inlineLimit
+            ? { status: response.status, body: text }
+            : { status: response.status, body: null, stream: DotNet.createJSStreamReference(bytes) };
     } finally {
         clearTimeout(timeout);
     }

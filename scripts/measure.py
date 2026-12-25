@@ -26,9 +26,16 @@ def mutation(report, selected):
     for filename, data in files.items():
         if not isinstance(data["mutants"], list):
             raise ValueError(f"Invalid mutant list: {filename}")
-        matched |= matches(filename, selected)
-        if data["mutants"] and not matches(filename, selected):
-            raise ValueError(f"Unexpected mutation scope: {filename}")
+        in_scope = matches(filename, selected)
+        matched |= in_scope
+        if not in_scope:
+            # Stryker sometimes lists an out-of-scope file with its mutants already
+            # resolved to "Ignored" (filtered by the mutate scope) instead of omitting
+            # it entirely. Those don't affect the score, so only a non-Ignored status
+            # outside the selected scope is a genuine leak worth failing on.
+            if any(m["status"] != "Ignored" for m in data["mutants"]):
+                raise ValueError(f"Unexpected mutation scope: {filename}")
+            continue
         counts.update(m["status"] for m in data["mutants"])
     if files and not matched:
         raise ValueError("No selected files in mutation report")

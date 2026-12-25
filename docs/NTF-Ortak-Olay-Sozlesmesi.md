@@ -1,6 +1,6 @@
 # NTF ortak olay sözleşmesi (v1, 24.12.2026)
 
-**Durum:** Tasarımı Zehra 23.12.2026'da onayladı. Sözleşmeyi Zehra ve Sinem 24.12.2026'da onayladı; Aslı ve İrem'in yanıtı bekleniyor. §3'teki olay altyapısı yazıldı; NTF modülü, zil ve olayların modüllere bağlanması henüz yok.
+**Durum:** Tasarımı Zehra 23.12.2026'da onayladı. Sözleşmeyi Zehra ve Sinem 24.12.2026'da onayladı; Aslı ve İrem'in yanıtı bekleniyor. Olay altyapısı (PR #226), ADV olayları (PR #228) ve GRD olayı (PR #234) main'de; NTF modülü ve zil yazıldı (25.12.2026). ASG olayları henüz bağlı değil.
 **Dayanak:** main `fb4260a`, Moodle 5.3.1 `cfe123f2` (kaynak okundu, bildirimler çalıştırılarak denenmedi).
 **Hazırlayan:** Seray, YZ destekli (Claude Code).
 **(öneri)** yazan maddeler ekipte konuşulmadı; itiraz yoksa geçerli sayılır.
@@ -98,7 +98,7 @@ public interface IDomainEventHandler
 
 **Yeni olay türü eklerken** tür `DomainEventTypes` listesine de yazılır; yazılmazsa birim testi kırılır.
 
-**Kendi testinizde:** Olay yayınlayan testlerde önce `EventsTestDatabase.MigrateAsync(bağlantı)` çağrılır, test konağında `services.UseEventsDatabase(bağlantı)` kullanılır. Aksi hâlde yayın 503 verir ya da tabloyu bulamaz.
+**Kendi testinizde:** Olay yayınlayan testlerde önce `EventsTestDatabase.MigrateAsync(bağlantı)` çağrılır, test konağında `services.UseEventsDatabase(bağlantı)` kullanılır. Aksi hâlde yayın 503 verir ya da tabloyu bulamaz. `UseEventsDatabase` NTF dinleyicisini de kaldırır; kendi dinleyicinizi bu çağrıdan sonra kaydedin.
 
 **Uyumluluk:** Var olan bir olayın alanı silinmez, anlamı değiştirilmez. Gerekirse `Version` artar.
 
@@ -182,6 +182,7 @@ Benzersiz: (`SourceEventId`, `RecipientUserId`, `Type`). `course.deleted` gelinc
 - **Zil:** Açmak okundu yapmaz. Bildirime tıklamak ya da "Mark all as read" okundu yapar.
 - **SignalR:** `/hubs/notifications` yalnız "yeni var" sinyali gönderir; içerik API'den okunur. Bağlantı koparsa yeniden bağlanınca sayı tazelenir.
 - **Temizlik:** Okunanlar okunduktan 7 gün, tüm bildirimler oluştuktan 30 gün sonra silinir.
+- Sinyal yalnız olayı işleyen sunucu örneğine bağlı sayfalara gider. Birden çok örnek çalıştırılırsa SignalR için ortak bir arka uç gerekir; zil o olmadan da sayfa yüklenince güncellenir.
 - İlk sürümde e-posta, mobil bildirim ve kişisel bildirim tercihi yok.
 
 ## 7. Eşleştirme matrisi için satırlar
@@ -207,7 +208,7 @@ Moodle kaynakları: `mod/assign/locallib.php` (`cron`, `apply_grade_to_user`, `n
 
 - **Her modül:** olay doğru koşulda yazılır; yayınlanmaması gereken durumda yazılmaz; işlem geri alınınca olay da kalmaz.
 - **Seray:** tekrar teslimde tek bildirim, hatalı olayın diğerlerini bekletmemesi, başkasının bildirimine 404, okundu kuralları, temizlik süreleri, zil için Playwright.
-- **İrem:** Bütün modüller aynı derlemede olduğundan derleme başvurusuna bakmak yetmez. Test, `Notifications` ad alanı dışındaki kaynakların bu ad alanını kullanmadığını denetlemeli. İzinli istisnalar: `DependencyInjection.cs`, `Program.cs` ve testler.
+- **İrem:** Bütün modüller aynı derlemede olduğundan derleme başvurusuna bakmak yetmez. Test, `Notifications` ad alanı dışındaki kaynakların bu ad alanını kullanmadığını denetlemeli. İzinli istisnalar: `DependencyInjection.cs`, `Program.cs` ve testler. NTF kodu `Moodle.Domain`, `Moodle.Application`, `Moodle.Infrastructure` ve `Moodle.Api` altındaki `Notifications` klasörlerindedir; arayüzü `Moodle.Web/Layout/NotificationBell.razor` ve `wwwroot/js/notifications.js`'tir.
 
 ## 9. Açık konular
 

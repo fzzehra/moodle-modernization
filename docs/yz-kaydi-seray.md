@@ -216,3 +216,13 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Yapılan düzeltmeler:** 20,4 sn ile 63–151 ms karşılaştırması eşit koşullu olmadığı için tabloya T-FILE-15 değerleri (90,57 / 42,57 ms) kondu. İnsan düzeltmesi: inceleme bekliyor.
 **Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ~0,2 saat (oturum süresi, tahmin)
 **Kanıt:** `ortam/testler/metrik-karsilastirma/`; bu değişikliğin PR'ı (Seray açacak).
+
+## 21. NTF bildirim modülü ve navbar zili (25.12.2026)
+
+**Model ve sürüm:** Claude Opus 5.6 (Claude Code, bulut oturumu)
+**Kullanılan adım(lar):** Kod inceleme, hedef dilde kod üretme, migration, birim, PostgreSQL, JS ve Playwright testi yazımı
+**Verilen bağlam:** [Ortak olay sözleşmesi](NTF-Ortak-Olay-Sozlesmesi.md) §5, §6, §8; main `e038011` (ADV ve GRD olayları dahil); `Events` altyapısı, `MainLayout`
+**Yapılan iş:** Ayrı NTF modülü: olaydan alıcı, metin ve bağlantı üreten `NotificationComposer`, `ntf_notifications` tablosu ve `InitialNotifications` migration'ı, dört API ucu, `/hubs/notifications` (SignalR), ders silinince ve 7/30 günde temizlik, navbar zili. SignalR istemcisi (10.0.11, MIT) `wwwroot/lib/signalr` altına kondu. ASG olayları henüz yayınlanmıyor.
+**Yapılan düzeltmeler:** Zehra'nın incelemesiyle ters vekile `/hubs/*` yolu ve zil kontrolleri eklendi. SonarCloud kalite kapısı (yinelenen kod %3,1, güvenilirlik C) için kopya bağlantı ayarı sınıfı kaldırıldı ve `notifications.js` düzeltildi.
+**Harcanan süre:** İnsan: ölçülmedi · YZ ile çalışma: ~0,3 saat (oturum süresi, 25.12.2026)
+**Kanıt:** Bu değişikliğin PR'ı (Seray açacak). Birim 1039/1039, entegrasyon 934 geçti, 2 atlandı (`NotificationComposerTests`, `NotificationTests` dahil), JS 176/176; `notifications.spec.mjs` ve kabuğun diğer 23 Playwright senaryosu yerel kurulumda geçti (main `e038011` üstünde).

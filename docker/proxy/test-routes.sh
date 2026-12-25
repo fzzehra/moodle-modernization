@@ -125,6 +125,16 @@ else
     fi
 fi
 
+echo "== Bildirim zili (/hubs/notifications)"
+get '/hubs/notifications/negotiate?negotiateVersion=1' -X POST
+check "zil negotiate oturumsuz" "modern 401" "$(hdr X-Served-By) $(status)"
+get '/hubs/notifications/negotiate?negotiateVersion=1' -X POST -b nj
+check "zil negotiate oturumla" "modern 200" "$(hdr X-Served-By) $(status)"
+# Yükseltilen bağlantı açık kalır; curl süre dolunca kapatır, 101 başlığı yeterlidir.
+get /hubs/notifications -b nj --http1.1 --max-time 5 -H 'Connection: Upgrade' -H 'Upgrade: websocket' \
+    -H 'Sec-WebSocket-Version: 13' -H 'Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ=='
+check "zil WebSocket yukseltmesi" "modern 101" "$(hdr X-Served-By) $(status)"
+
 echo "== WebSocket (/_blazor)"
 # Node'un WebSocket'i çerez göndermez; negotiate de çerezsiz olmalı (SignalR kimlik eşleşmesi ister).
 get '/_blazor/negotiate?negotiateVersion=1' -X POST

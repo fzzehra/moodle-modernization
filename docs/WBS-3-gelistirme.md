@@ -244,6 +244,16 @@ Bu tablo ön tahmindir; COCOMO hesabı raporda herkes için aynı kurallarla top
 **Harcanan süre:** İnsan: ölçülmedi · YZ ile çalışma: ölçülmedi
 **Kanıt:** Bu değişikliğin PR'ı; ayrıntı [yz-kaydi-seray.md §18](yz-kaydi-seray.md)
 
+#### YZ kaydı (Seray, NTF modülü ve zil)
+
+**Model ve sürüm:** Claude Opus 5.6 (Claude Code)
+**Kullanılan adım(lar):** Kod inceleme, hedef dilde kod üretme, migration, birim, PostgreSQL, JS ve Playwright testi yazımı
+**Verilen bağlam:** [Ortak olay sözleşmesi](NTF-Ortak-Olay-Sozlesmesi.md) §5, §6, §8; main `e038011` (ADV ve GRD olayları dahil); `Events` altyapısı, `MainLayout`
+**Yapılan iş:** Ayrı NTF modülü: olaydan alıcı, metin ve bağlantı üreten `NotificationComposer`, `ntf_notifications` tablosu ve `InitialNotifications` migration'ı, dört API ucu, `/hubs/notifications` (SignalR), ders silinince ve 7/30 günde temizlik, navbar zili. SignalR istemcisi (10.0.11, MIT) `wwwroot/lib/signalr` altına kondu. ASG olayları henüz yayınlanmıyor.
+**Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: inceleme bekliyor.
+**Harcanan süre:** İnsan: ölçülmedi · YZ ile çalışma: ~0,3 saat (oturum süresi)
+**Kanıt:** Bu değişikliğin PR'ı; ayrıntı [yz-kaydi-seray.md §21](yz-kaydi-seray.md)
+
 ### 2.2 Dosya kaydetme, indirme, silme ve kota (İrem)
 
 **Kapsam:** FILE-FR-02, 03, 04, 05, 09; FILE-BR-10, 11, 12, 13, 14; FILE-BUG-01 (WBS-1 §4.6, WBS-2 §3.6).

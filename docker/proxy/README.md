@@ -14,7 +14,7 @@ Adres olarak `localhost` yazın; `127.0.0.1:8088` Moodle koşulunu tutmaz ve Moo
 
 | Yol | Hedef |
 | --- | --- |
-| `/api/v1/*`, `/_blazor*`, `/_framework/*`, `/_content/*` | Yeni |
+| `/api/v1/*`, `/_blazor*`, `/_framework/*`, `/_content/*`, `/hubs/*` | Yeni |
 | `/login` (tam), `/logout`, `/change-password` | Yeni |
 | `/courses`, `/courses/*`, `/assignments/*`, `/grades`, `/plan`, `/students/*` | Yeni |
 | `/advising/*`, `/my-enrollment-requests`, `/my-enrollment-requests/*`, `/admin/files` | Yeni |

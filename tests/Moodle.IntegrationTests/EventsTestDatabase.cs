@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Moodle.Application.Events;
 using Moodle.Infrastructure.Events;
 
 namespace Moodle.IntegrationTests;
@@ -23,6 +24,8 @@ internal static class EventsTestDatabase
 
     public static IServiceCollection UseEventsDatabase(this IServiceCollection services, string connectionString)
     {
+        // NTF tabloları bu veritabanlarında yok; dinleyici isteyen test kendi dinleyicisini bu çağrıdan sonra kaydeder.
+        services.RemoveAll<IDomainEventHandler>();
         services.RemoveAll<EventsDbContext>();
         services.RemoveAll<DbContextOptions<EventsDbContext>>();
         services.RemoveAll<IDbContextOptionsConfiguration<EventsDbContext>>();

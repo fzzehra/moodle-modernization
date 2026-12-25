@@ -10,6 +10,7 @@ using Moodle.Application.Seeding;
 using Moodle.Api.Courses;
 using Moodle.Api.Files;
 using Moodle.Api.Grading;
+using Moodle.Api.Notifications;
 using Moodle.Api.Planning;
 using Moodle.Infrastructure;
 using Moodle.Infrastructure.Auth;
@@ -37,6 +38,7 @@ builder.Services.AddFileAdminApi();
 builder.Services.AddPlanApi();
 builder.Services.AddAdvApi();
 builder.Services.AddAdvDecisionApi();
+builder.Services.AddNotificationApi();
 builder.Services.AddRazorComponents().AddInteractiveServerComponents();
 builder.Services.AddCascadingAuthenticationState();
 builder.Services.AddMudServices();
@@ -84,6 +86,7 @@ app.MapAdvStudentEndpoints();
 app.MapAdvPrerequisiteEndpoints();
 app.MapGet("/api/v1/antiforgery", (HttpContext context, Microsoft.AspNetCore.Antiforgery.IAntiforgery csrf) => Results.Ok(new { token = csrf.GetAndStoreTokens(context).RequestToken }));
 app.MapFileAdminEndpoints();
+app.MapNotificationEndpoints();
 app.MapStaticAssets($"{typeof(Program).Assembly.GetName().Name}.staticwebassets.endpoints.json");
 app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 
@@ -98,6 +101,7 @@ if (builder.Configuration.GetValue<bool>("Database:Initialize"))
     await scope.ServiceProvider.GetRequiredService<Moodle.Infrastructure.Files.FilesDbContext>().Database.MigrateAsync();
     await scope.ServiceProvider.GetRequiredService<Moodle.Infrastructure.Advising.AdvDbContext>().Database.MigrateAsync();
     await scope.ServiceProvider.GetRequiredService<Moodle.Infrastructure.Events.EventsDbContext>().Database.MigrateAsync();
+    await scope.ServiceProvider.GetRequiredService<Moodle.Infrastructure.Notifications.NtfDbContext>().Database.MigrateAsync();
     if (builder.Configuration.GetValue<bool>("Database:SeedAsg"))
         await AsgSeed.ApplyAsync(db,
             scope.ServiceProvider.GetRequiredService<Moodle.Application.Abstractions.ICourseDirectory>(),

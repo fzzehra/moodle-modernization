@@ -49,6 +49,13 @@ public sealed class GrdValidationTests
     public void GRD_BR_02_item_with_inverted_bounds_is_rejected() =>
         Assert.Throws<ArgumentException>(() => GradeValidation.ValidateScore(null, 10m, 0m));
 
+    [Fact]
+    public void GRD_BR_02_item_with_equal_bounds_is_accepted()
+    {
+        GradeValidation.ValidateScore(null, 5m, 5m);
+        GradeValidation.ValidateScore(5m, 5m, 5m);
+    }
+
     [Theory]
     [InlineData(0, true)]
     [InlineData(3, true)]

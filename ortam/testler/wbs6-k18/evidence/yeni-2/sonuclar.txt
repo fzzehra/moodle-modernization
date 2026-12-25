@@ -1,0 +1,9 @@
+build_no_cache_sn: 50.2
+soguk_health_sn: 15.9
+soguk_login_sayfasi_sn: 16.3
+giris_denemesi_http: 401
+sicak_1_health_sn: 9.3
+sicak_2_health_sn: 8.6
+sicak_3_health_sn: 8.4
+clamav_saglik: healthy (sıcak 3. başlangıçtan +14.6 sn)
+down_cikis_kodu: 0

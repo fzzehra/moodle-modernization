@@ -160,25 +160,85 @@ public sealed class GrdWebClientTests
         Assert.True(stream.Disposed);
     }
 
+    [Fact]
+    public async Task GRD_FR_01_handler_sends_path_method_and_body_to_the_browser()
+    {
+        var saved = JsonSerializer.Serialize(new GrdGradeSaveResult(Assessment, true, 0m, 100m), JsonSerializerOptions.Web);
+        var module = new Module(new GrdBrowserHttpHandler.BrowserResponse(200, saved));
+        var runtime = new Runtime(module);
+        await using var handler = new GrdBrowserHttpHandler(runtime);
+        using var http = new HttpClient(handler, disposeHandler: false) { BaseAddress = new Uri("http://localhost/") };
+
+        await new GrdApiClient(http).SaveGradeAsync(10, 3, 0, new GradeWriteRequest(90.5m, "Good", 1));
+
+        Assert.Equal(("import", "./_content/Moodle.Web/grd-api.js"), (runtime.Identifier, runtime.Args![0]));
+        Assert.Equal("send", module.Identifier);
+        Assert.Equal(GradePath, module.Args![0]);
+        Assert.Equal("PUT", module.Args[1]);
+        using var body = JsonDocument.Parse(Assert.IsType<string>(module.Args[2]));
+        Assert.Equal(90.5m, body.RootElement.GetProperty("score").GetDecimal());
+        Assert.Equal(1, body.RootElement.GetProperty("version").GetInt32());
+
+        // Gövdesiz okuma isteğinde tarayıcıya gövde gitmez.
+        using var response = await http.GetAsync(GradePath);
+        Assert.Equal("GET", module.Args[1]);
+        Assert.Null(module.Args[2]);
+    }
+
+    [Theory]
+    [InlineData(" ")]
+    [InlineData(" \n\t ")]
+    public void GRD_FR_01_whitespace_only_feedback_is_sent_as_null(string feedback) =>
+        Assert.Null(new GradeEditModel { Score = 1m, Feedback = feedback }.ToRequest(1).Feedback);
+
+    [Theory]
+    [InlineData(typeof(IOException))]
+    [InlineData(typeof(TimeoutException))]
+    [InlineData(typeof(ArgumentOutOfRangeException))]
+    public async Task GRD_FR_02_unreadable_large_response_is_reported_as_connection_failure(Type failure)
+    {
+        var stream = new StreamReference([], (Exception)Activator.CreateInstance(failure)!);
+        await using var handler = new GrdBrowserHttpHandler(
+            new Runtime(new Module(new GrdBrowserHttpHandler.BrowserResponse(200, null, stream))));
+        using var http = new HttpClient(handler, disposeHandler: false) { BaseAddress = new Uri("http://localhost/") };
+
+        var error = await Assert.ThrowsAsync<GrdApiException>(() => new GrdApiClient(http).MyGradesAsync(7));
+
+        Assert.Equal("connection_failed", error.Code);
+        Assert.True(stream.Disposed);
+    }
+
     private sealed class Runtime(Module module) : IJSRuntime
     {
-        public ValueTask<T> InvokeAsync<T>(string identifier, object?[]? args) => new((T)(object)module);
+        public string? Identifier { get; private set; }
+        public object?[]? Args { get; private set; }
+        public ValueTask<T> InvokeAsync<T>(string identifier, object?[]? args)
+        {
+            (Identifier, Args) = (identifier, args);
+            return new((T)(object)module);
+        }
         public ValueTask<T> InvokeAsync<T>(string identifier, CancellationToken ct, object?[]? args) => InvokeAsync<T>(identifier, args);
     }
 
     private sealed class Module(object response) : IJSObjectReference
     {
-        public ValueTask<T> InvokeAsync<T>(string identifier, object?[]? args) => new((T)response);
+        public string? Identifier { get; private set; }
+        public object?[]? Args { get; private set; }
+        public ValueTask<T> InvokeAsync<T>(string identifier, object?[]? args)
+        {
+            (Identifier, Args) = (identifier, args);
+            return new((T)response);
+        }
         public ValueTask<T> InvokeAsync<T>(string identifier, CancellationToken ct, object?[]? args) => InvokeAsync<T>(identifier, args);
         public ValueTask DisposeAsync() => ValueTask.CompletedTask;
     }
 
-    private sealed class StreamReference(byte[] data) : IJSStreamReference
+    private sealed class StreamReference(byte[] data, Exception? failure = null) : IJSStreamReference
     {
         public bool Disposed { get; private set; }
         public long Length => data.Length;
         public ValueTask<Stream> OpenReadStreamAsync(long maxAllowedSize = 512000, CancellationToken ct = default) =>
-            new(new MemoryStream(data));
+            failure is null ? new(new MemoryStream(data)) : ValueTask.FromException<Stream>(failure);
         public ValueTask<T> InvokeAsync<T>(string identifier, object?[]? args) => throw new NotSupportedException();
         public ValueTask<T> InvokeAsync<T>(string identifier, CancellationToken ct, object?[]? args) => throw new NotSupportedException();
         public ValueTask DisposeAsync() { Disposed = true; return ValueTask.CompletedTask; }

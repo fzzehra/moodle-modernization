@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "module": "GRD",
+  "commit": "1cbc22fa3f097979e362d403e319674c426b437f",
+  "runUtc": "20261225T224218560048Z",
+  "dirty": false,
+  "sdk": "10.0.405",
+  "stryker": "5.1.0",
+  "coverlet": "10.1.1",
+  "sourceProject": "Moodle.Domain.csproj",
+  "testProject": "tests/Moodle.UnitTests/Moodle.UnitTests.csproj",
+  "files": [
+    "Grading/GradingEntities.cs"
+  ],
+  "mode": "both",
+  "smoke": false,
+  "testFilter": null,
+  "status": "completed",
+  "durationSeconds": 204.824,
+  "mutation": {
+    "counts": {
+      "Killed": 0,
+      "Survived": 0,
+      "Timeout": 0,
+      "NoCoverage": 2,
+      "CompileError": 0,
+      "RuntimeError": 0,
+      "Ignored": 0,
+      "Pending": 0
+    },
+    "detected": 0,
+    "valid": 2,
+    "scorePct": 0.0
+  },
+  "coverage": {
+    "line": {
+      "covered": 0,
+      "total": 38,
+      "percent": 0.0
+    },
+    "branch": null
+  }
+}

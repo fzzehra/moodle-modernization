@@ -445,6 +445,24 @@ public sealed class GrdBlazorTests
         Assert.Equal(GradebookPath, handler.Requests.Last().PathAndQuery);
     }
 
+    [Theory]
+    [InlineData(401, "not_authenticated")]
+    [InlineData(503, "auth_not_ready")]
+    public async Task GRD_NFR_01_lost_session_removes_the_grades_already_on_screen(int status, string code)
+    {
+        using var handler = Handler(request => request.PathAndQuery.Contains("cursor")
+            ? Error((HttpStatusCode)status, code)
+            : Default(request));
+        await using var context = Context(handler);
+        var page = RenderPage(context, typeof(Gradebook));
+        page.WaitForAssertion(() => Assert.Equal(2, page.FindAll("tbody tr").Count));
+
+        await page.Find("button.crs-primary").ClickAsync(new MouseEventArgs());
+
+        page.WaitForAssertion(() => Assert.NotEmpty(page.FindAll("[role=alert]")));
+        Assert.Empty(page.FindAll("table"));
+    }
+
     [Fact]
     public async Task GRD_FR_03_empty_gradebook_states_are_explained()
     {

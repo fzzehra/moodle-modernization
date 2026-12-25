@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "module": "ASG",
+  "commit": "f1f0caf9a06270b4d299def938d0a3eb60197e97",
+  "runUtc": "20261225T234542266690Z",
+  "dirty": false,
+  "sdk": "10.0.405",
+  "stryker": "5.1.0",
+  "coverlet": "10.1.1",
+  "sourceProject": "Moodle.Web.csproj",
+  "testProject": "tests/Moodle.UnitTests/Moodle.UnitTests.csproj",
+  "files": [
+    "Assignments/AsgClient.cs"
+  ],
+  "mode": "both",
+  "smoke": false,
+  "testFilter": null,
+  "status": "completed",
+  "durationSeconds": 126.392,
+  "mutation": {
+    "counts": {
+      "Killed": 15,
+      "Survived": 7,
+      "Timeout": 0,
+      "NoCoverage": 10,
+      "CompileError": 5,
+      "RuntimeError": 0,
+      "Ignored": 1,
+      "Pending": 0
+    },
+    "detected": 15,
+    "valid": 32,
+    "scorePct": 46.88
+  },
+  "coverage": {
+    "line": {
+      "covered": 26,
+      "total": 41,
+      "percent": 63.41
+    },
+    "branch": {
+      "covered": 25,
+      "total": 36,
+      "percent": 69.44
+    }
+  }
+}

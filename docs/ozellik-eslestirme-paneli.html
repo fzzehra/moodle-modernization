@@ -757,7 +757,7 @@ a{display:inline-block;color:#156294;margin-top:8px;font-weight:600}
 <td><b>FILE-FR-12;FILE-BUG-02</b><small>FILE</small><span class="tag">iyileştirilen</span></td>
 <td><div>Taslak temizleme</div><small>hata gözlendi</small></td>
 <td><div>Eski sistem son etkinliği yeni 5 günlük taslağı sildi</div><small>geçti</small></td>
-<td><strong>doğrulandı</strong><div>T-FILE-08</div><a href="../ortam/testler/karsilastirma/evidence/t-file-08/kayit.json" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td><strong>doğrulandı</strong><div>T-FILE-08</div><a href="../ortam/testler/karsilastirma/evidence/t-file-08/2026-12-26/kayit.json" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
 <td>Eski sistem son etkinliği yeni 5 günlük taslağı sildi; yeni korudu. Genç taslak korundu, gerçekten eski taslak temizlendi.</td>
 </tr>
 <tr>
@@ -771,7 +771,7 @@ a{display:inline-block;color:#156294;margin-top:8px;font-weight:600}
 <td><b>FILE-FR-09;FILE-BUG-01</b><small>FILE</small><span class="tag">iyileştirilen</span></td>
 <td><div>Kota hesabı</div><small>hata gözlendi</small></td>
 <td><div>Moodle iki klasörde aynı 600 KiB dosyayı 614.400 bayt saydı</div><small>geçti</small></td>
-<td><strong>doğrulandı</strong><div>T-FILE-10</div><a href="../ortam/testler/karsilastirma/evidence/t-file-10/kayit.json" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td><strong>doğrulandı</strong><div>T-FILE-10</div><a href="../ortam/testler/karsilastirma/evidence/t-file-10/2026-12-26/kayit.json" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
 <td>Moodle iki klasörde aynı 600 KiB dosyayı 614.400 bayt saydı; yeni 1.228.800 saydı. Aşan yükleme reddi ve DB/disk değişmezliği doğrulandı.</td>
 </tr>
 <tr>
@@ -820,22 +820,22 @@ a{display:inline-block;color:#156294;margin-top:8px;font-weight:600}
 <td><b>FILE-BR-04;FILE-BUG-03</b><small>FILE</small><span class="tag">iyileştirilen</span></td>
 <td><div>Çöp temizliği dosyanın çöpe atılma zamanına bakmadan çöpü toptan boşaltır.</div><small>hata gözlendi</small></td>
 <td><div>Çöpteki dosya, çöpe atıldıktan sonra bekleme süresi (varsayılan 24 saat) dolunca kalıcı silinir.</div><small>geçti</small></td>
-<td><strong>doğrulandı</strong><div>T-FILE-07, FileMaintenanceTests.FILE_BR_04_BUG_03_copte_suresi_dolan_kayit_kalici_silinir_yeni_cope_atilan_kalir</div><a href="../ortam/testler/karsilastirma/evidence/t-file-07/kayit.json" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
-<td>Moodle yeni atılan dosyayı da hemen silebiliyordu; yeni sistem süre dolmadan silmez. Eski hata WBS-1’deki ek denemede gözlendi.</td>
+<td><strong>doğrulandı</strong><div>T-FILE-07, FileMaintenanceTests.FILE_BR_04_BUG_03_copte_suresi_dolan_kayit_kalici_silinir_yeni_cope_atilan_kalir</div><a href="../ortam/testler/karsilastirma/evidence/file-retention-reuse/README.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Dosya sistemi bakımı yeni çöpe atılmış içeriği hemen sildi. Yeni sistemde yaş, silme zamanından hesaplanır.</td>
 </tr>
 <tr>
 <td><b>FILE-BR-05</b><small>FILE</small><span class="tag">korunan</span></td>
-<td><div>4 günden eski taslaklar temizlik göreviyle silinir.</div><small>geçti (tarihsel)</small></td>
+<td><div>4 günden eski taslaklar temizlik göreviyle silinir.</div><small>geçti</small></td>
 <td><div>Son etkinliğinden bu yana süresi (varsayılan 96 saat) dolan taslak silinir, genç taslak kalır.</div><small>geçti</small></td>
-<td><strong>kısmi</strong><div>T-FILE-08, FileRetentionRulesTests.FILE_BR_05_son_etkinligi_sure_kadar_eski_taslak_silinir</div><a href="WBS-1-analiz.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
-<td>Süre korundu. Eski sistem sonucu yalnız WBS-1’deki koşudan; WBS-5 koşusunda Moodle eski taslağı silmedi, o koşu bu satıra kanıt sayılmadı.</td>
+<td><strong>doğrulandı</strong><div>T-FILE-08, FileRetentionRulesTests.FILE_BR_05_son_etkinligi_sure_kadar_eski_taslak_silinir</div><a href="../ortam/testler/karsilastirma/evidence/t-file-08/2026-12-26/kayit.json" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>26.12 koşusunda etkin olmayan beş günlük taslak iki sistemde de silindi. Etkin taslak farkı FILE-BUG-02 satırındadır.</td>
 </tr>
 <tr>
 <td><b>FILE-BUG-04</b><small>FILE</small><span class="tag">iyileştirilen</span></td>
-<td><div>Aynı içerik silinirken yeniden yüklenirse kullanılan dosyanın kaybolabileceği bir yarış durumu vardır.</div><small>doğrulanmadı</small></td>
+<td><div>Aynı içerik silinirken yeniden yüklenirse kullanılan dosyanın kaybolabileceği bir yarış durumu vardır.</div><small>hata gözlendi</small></td>
 <td><div>Temizlik, içeriği kilitleyip kullanımda olmadığını yeniden denetlemeden diskten silmez.</div><small>geçti</small></td>
-<td><strong>kısmi</strong><div>FileMaintenanceTests.FILE_BUG_04_temizlik_calisirken_icerik_yeniden_kullanilirsa_silinmez, FileMaintenanceTests.FILE_BR_01_BUG_04_paylasilan_icerik_son_kayit_silinip_sure_dolunca_diskten_silinir</div><a href="../tests/Moodle.IntegrationTests/FileMaintenanceTests.cs" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
-<td>Eski sistemdeki risk yalnız kaynaktan okundu (public/lib/filestorage/file_system.php:234-241), testle gösterilmedi.</td>
+<td><strong>doğrulandı</strong><div>FileMaintenanceTests.FILE_BUG_04_temizlik_calisirken_icerik_yeniden_kullanilirsa_silinmez, FileMaintenanceTests.FILE_BR_01_BUG_04_paylasilan_icerik_son_kayit_silinip_sure_dolunca_diskten_silinir</div><a href="../ortam/testler/karsilastirma/evidence/file-retention-reuse/README.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Kontrollü yeniden kullanım sırasında DB referansı kalırken eski içerik temizlikle silindi. Yeni sistem iki yeniden kullanım varyantında da içeriği korudu.</td>
 </tr>
 <tr>
 <td><b>GRD-FR-01</b><small>GRD</small><span class="tag">korunan</span></td>

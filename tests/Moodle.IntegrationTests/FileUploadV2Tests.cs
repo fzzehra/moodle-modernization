@@ -97,6 +97,16 @@ public sealed class V2Fixture : WebApplicationFactory<Program>,IAsyncLifetime
 
 public class FileUploadV2Tests(V2Fixture fixture) : IClassFixture<V2Fixture>
 {
+    [Fact]
+    public async Task Json_response_disables_content_type_sniffing()
+    {
+        using var client = await fixture.Login();
+        using var response = await client.GetAsync("/api/v1/file-drafts/limits");
+        response.EnsureSuccessStatusCode();
+        Assert.Equal("application/json", response.Content.Headers.ContentType?.MediaType);
+        Assert.Equal("nosniff", Assert.Single(response.Headers.GetValues("X-Content-Type-Options")));
+    }
+
     private static async Task<long> Draft(HttpClient client)
     {
         var response=await client.PostAsync("/api/v1/file-drafts/",null);

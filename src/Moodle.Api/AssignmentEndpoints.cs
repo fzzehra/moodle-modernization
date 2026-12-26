@@ -7,7 +7,7 @@ public static class AssignmentEndpoints
 {
     public static void MapAssignmentEndpoints(this WebApplication app)
     {
-        var api = app.MapGroup("/api/v1").WithTags("ASG").AddEndpointFilter<CookieWriteProtection>();
+        var api = app.MapGroup("/api/v1").WithTags("ASG").AddEndpointFilter<NoSniffFilter>().AddEndpointFilter<CookieWriteProtection>();
         api.MapGet("/courses/{courseId:int}/assignments",(int courseId,AssignmentService service,CancellationToken ct)
             => service.CourseAssignmentsAsync(courseId,ct)).Errors(401,404,500);
         api.MapGet("/courses/{courseId:int}/assignments/can-create", (int courseId, AssignmentService service, CancellationToken ct)

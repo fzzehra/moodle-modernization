@@ -201,12 +201,37 @@ public class AssignmentApiTests(AsgFixture fixture) : IClassFixture<AsgFixture>
         using var teacher = fixture.Client(2);
         foreach (var invalid in new[] { Request() with { Title = " " }, Request() with { SectionId = 9 },
             Request() with { OpensAt = fixture.Clock.Now, DueAt = fixture.Clock.Now.AddMinutes(-1) },
+            Request() with { OpensAt = fixture.Clock.Now, CutoffAt = fixture.Clock.Now.AddMinutes(-1) },
+            Request() with { DueAt = fixture.Clock.Now, CutoffAt = fixture.Clock.Now.AddMinutes(-1) },
+            Request() with { EnabledSubmissionTypes = [] },
+            Request() with { EnabledSubmissionTypes = ["text", "text"] },
+            Request() with { EnabledSubmissionTypes = ["text", "unsupported"] },
             Request() with { EnabledSubmissionTypes = ["unsupported"] } })
             await Error(await teacher.PostAsJsonAsync("/api/v1/courses/1/assignments", invalid), HttpStatusCode.UnprocessableEntity);
         using var student = fixture.Client();
         await Error(await student.PostAsJsonAsync("/api/v1/courses/1/assignments", Request()), HttpStatusCode.Forbidden);
         await Error(await teacher.PostAsJsonAsync("/api/v1/courses/99/assignments", Request()), HttpStatusCode.NotFound);
     }
+    [Fact]
+    public async Task Deleted_course_receipt_does_not_block_writes_to_another_course()
+    {
+        using var scope = fixture.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<MoodleDbContext>();
+        var receipt = new AsgDeletedCourse { CourseId = 777, EventId = 777, DeletedAt = fixture.Clock.Now };
+        db.DeletedCourses.Add(receipt);
+        await db.SaveChangesAsync();
+        try
+        {
+            var assignment = await Create();
+            Assert.Equal(1, assignment.CourseId);
+        }
+        finally
+        {
+            db.DeletedCourses.Remove(receipt);
+            await db.SaveChangesAsync();
+        }
+    }
+
     [Theory]
     [InlineData(true, "draft")] [InlineData(false, "submitted")]
     public async Task T_ASG_01_ASG_FR_02_ASG_BR_01_save_update_reopen_and_query(bool confirmation, string status)
@@ -219,6 +244,9 @@ public class AssignmentApiTests(AsgFixture fixture) : IClassFixture<AsgFixture>
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
         var first = (await response.Content.ReadFromJsonAsync<Submission>())!;
         Assert.Equal(status, first.Status);
+        Assert.Equal(Mine(a.Id), response.Headers.Location?.OriginalString);
+        var reopened = await student.GetFromJsonAsync<MySubmission>(response.Headers.Location);
+        Assert.Equal(first.Id, reopened!.Submission!.Id);
         response = await student.PutAsJsonAsync(Mine(a.Id), new SaveSubmission("Güncel metin", first.Version));
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var mine = (await student.GetFromJsonAsync<MySubmission>(Mine(a.Id)))!;

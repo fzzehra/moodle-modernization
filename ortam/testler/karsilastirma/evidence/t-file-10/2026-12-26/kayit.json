@@ -1,0 +1,242 @@
+{
+  "ortam": {
+    "date_utc": "2026-12-26T10:28:44.672756+00:00",
+    "application_commit": "2394487d48c28b51b0cfd5515bee565b5e00b75b",
+    "moodle_commit": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+    "images": {
+      "old": "sha256:1db7b6ed013fcb5268095b5e28c410ba9117d38d9b6a324c100c48fcbe69745e",
+      "new": "sha256:83fc82c9948f8f8f1e2a17d80ed4c0c79103be8c2d57da4f5d2306be9ade3635",
+      "old-db": "sha256:0d938e975177bef9f1f61f3f9dbcf2e0aa0a139568f66d3415ed8892eb97f6ac",
+      "new-db": "sha256:0d938e975177bef9f1f61f3f9dbcf2e0aa0a139568f66d3415ed8892eb97f6ac",
+      "clam": "sha256:12177441d1b40cef3c47b44c4090d59d4babc4c67bedd5af0fa315e603aa6dd8"
+    },
+    "adapter_sha256": {
+      "t_file.py": "39ec45ff87a7eb5e197d2468631dc04c983372383a4025526a8150d3cd7e4bf3",
+      "file_legacy.php": "dceddccefb60b91ec2def190d124cac2c71c76efa14326ecdf002ac0474b4f4a"
+    },
+    "application_source_dirty": false,
+    "isolation": "ceren-f10-net, separate cold copies of stopped FILE lab DB volumes, dataroot, storage and ClamAV. Scheduled cleanup disabled.",
+    "test_adapter": "T-FILE-10 only, working tree identified by adapter_sha256",
+    "storage_probe": "sha256 of sorted sha256sum output in cloned filedir + trashdir or /var/moodle-files; temporary UI/session files excluded"
+  },
+  "senaryolar": [
+    {
+      "kimlik": "T-FILE-10",
+      "gereksinim": "FILE-FR-09;FILE-BUG-01",
+      "sınıf": "D",
+      "başlangıç": "1 MiB kota; iki konumda aynı 600 KiB içerik",
+      "beklenen": "Doğru kota sayımı; aşan yükleme reddi ve DB/disk değişmezliği",
+      "moodle": [
+        {
+          "senaryo": "T-FILE-10",
+          "sistem": "moodle",
+          "tür": "okuma",
+          "kullanıcı": "ogrenci1",
+          "işlem": "isolated FILE scenario",
+          "http": 200,
+          "yönlendirme": null,
+          "son_http": null,
+          "son_url": null,
+          "mesaj": "counts_both:False; quota_rejected:False; no_entry_or_blob_change:False",
+          "hata_kodu": null,
+          "önce": null,
+          "sonra": {
+            "clean_upload": {
+              "http": 200,
+              "ok": true
+            },
+            "used": 614400,
+            "rejection_http": 200,
+            "rejection": null,
+            "before": {
+              "files": [
+                {
+                  "id": "164",
+                  "component": "user",
+                  "filearea": "private",
+                  "itemid": "0",
+                  "filepath": "/a/",
+                  "filename": "quota.txt",
+                  "filesize": "614400",
+                  "contenthash": "b53afdbd50627b7d98d3c67f8982e9bf9ab767d3",
+                  "timecreated": "1798280932",
+                  "timemodified": "1798280932"
+                },
+                {
+                  "id": "167",
+                  "component": "user",
+                  "filearea": "private",
+                  "itemid": "0",
+                  "filepath": "/b/",
+                  "filename": "quota.txt",
+                  "filesize": "614400",
+                  "contenthash": "b53afdbd50627b7d98d3c67f8982e9bf9ab767d3",
+                  "timecreated": "1798280932",
+                  "timemodified": "1798280932"
+                }
+              ],
+              "quota": 614400,
+              "disk": {
+                "scope": "filedir trashdir",
+                "file_count": 10,
+                "sha256_manifest": "b3137f63a1169cb4e5d938192d1e0ac1d22a6c52c7206262442feac5d1031282"
+              }
+            },
+            "after": {
+              "files": [
+                {
+                  "id": "164",
+                  "component": "user",
+                  "filearea": "private",
+                  "itemid": "0",
+                  "filepath": "/a/",
+                  "filename": "quota.txt",
+                  "filesize": "614400",
+                  "contenthash": "b53afdbd50627b7d98d3c67f8982e9bf9ab767d3",
+                  "timecreated": "1798280932",
+                  "timemodified": "1798280932"
+                },
+                {
+                  "id": "167",
+                  "component": "user",
+                  "filearea": "private",
+                  "itemid": "0",
+                  "filepath": "/b/",
+                  "filename": "quota.txt",
+                  "filesize": "614400",
+                  "contenthash": "b53afdbd50627b7d98d3c67f8982e9bf9ab767d3",
+                  "timecreated": "1798280932",
+                  "timemodified": "1798280932"
+                },
+                {
+                  "id": "169",
+                  "component": "user",
+                  "filearea": "draft",
+                  "itemid": "387765039",
+                  "filepath": "/",
+                  "filename": "over.txt",
+                  "filesize": "614400",
+                  "contenthash": "bef2f147bbd33023d560eb52e37851ff2fd81865",
+                  "timecreated": "1798280934",
+                  "timemodified": "1798280934"
+                }
+              ],
+              "quota": 614400,
+              "disk": {
+                "scope": "filedir trashdir",
+                "file_count": 11,
+                "sha256_manifest": "4145298fc6657240fd482e61433ef8e90e34e67cc932b57071328710f885bfc0"
+              }
+            },
+            "checks": {
+              "counts_both": false,
+              "quota_rejected": false,
+              "no_entry_or_blob_change": false
+            }
+          },
+          "değişmedi": null,
+          "korunan_içerik_döndü": null,
+          "yığın_izi": null,
+          "zaman_utc": "2026-12-26T10:28:55+00:00"
+        }
+      ],
+      "yeni": [
+        {
+          "senaryo": "T-FILE-10",
+          "sistem": "yeni",
+          "tür": "okuma",
+          "kullanıcı": "ogrenci1",
+          "işlem": "isolated FILE scenario",
+          "http": 201,
+          "yönlendirme": null,
+          "son_http": null,
+          "son_url": null,
+          "mesaj": "counts_both:True; quota_rejected:True; no_entry_or_blob_change:True",
+          "hata_kodu": null,
+          "önce": null,
+          "sonra": {
+            "clean_upload": {
+              "http": 201,
+              "ok": true
+            },
+            "used": 1228800,
+            "rejection_http": 422,
+            "rejection": {
+              "code": "quota_exceeded",
+              "message": "User quota exceeded."
+            },
+            "before": {
+              "files": [
+                {
+                  "id": 1,
+                  "name": "quota.txt",
+                  "size": 614400,
+                  "hash": "565f868bfcd92464c97462f9d25b6820ba92712256b03730fd8186f0f02215ce",
+                  "area": "private",
+                  "item": 1,
+                  "deleted": null
+                },
+                {
+                  "id": 2,
+                  "name": "quota.txt",
+                  "size": 614400,
+                  "hash": "565f868bfcd92464c97462f9d25b6820ba92712256b03730fd8186f0f02215ce",
+                  "area": "private",
+                  "item": 2,
+                  "deleted": null
+                }
+              ],
+              "blobs": 1,
+              "disk": {
+                "scope": ".",
+                "file_count": 6,
+                "sha256_manifest": "e73fb622232795cba630826e6074d980daa8b1e078a9493de98d4c0d14b859e6"
+              }
+            },
+            "after": {
+              "files": [
+                {
+                  "id": 1,
+                  "name": "quota.txt",
+                  "size": 614400,
+                  "hash": "565f868bfcd92464c97462f9d25b6820ba92712256b03730fd8186f0f02215ce",
+                  "area": "private",
+                  "item": 1,
+                  "deleted": null
+                },
+                {
+                  "id": 2,
+                  "name": "quota.txt",
+                  "size": 614400,
+                  "hash": "565f868bfcd92464c97462f9d25b6820ba92712256b03730fd8186f0f02215ce",
+                  "area": "private",
+                  "item": 2,
+                  "deleted": null
+                }
+              ],
+              "blobs": 1,
+              "disk": {
+                "scope": ".",
+                "file_count": 6,
+                "sha256_manifest": "e73fb622232795cba630826e6074d980daa8b1e078a9493de98d4c0d14b859e6"
+              }
+            },
+            "checks": {
+              "counts_both": true,
+              "quota_rejected": true,
+              "no_entry_or_blob_change": true
+            }
+          },
+          "değişmedi": null,
+          "korunan_içerik_döndü": null,
+          "yığın_izi": null,
+          "zaman_utc": "2026-12-26T10:28:59+00:00"
+        }
+      ],
+      "notlar": [],
+      "durum": "Düzeldi",
+      "açıklama": "Observed bug comparison; inspect individual checks",
+      "beklenen_durum": "Düzeldi"
+    }
+  ]
+}

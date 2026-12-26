@@ -97,6 +97,29 @@ public sealed class V2Fixture : WebApplicationFactory<Program>,IAsyncLifetime
 
 public class FileUploadV2Tests(V2Fixture fixture) : IClassFixture<V2Fixture>
 {
+    [Theory]
+    [InlineData("v2-student")]
+    [InlineData("v2-teacher")]
+    public async Task Assignment_and_upload_json_responses_preserve_nosniff_for_course_roles(string account)
+    {
+        using var client = await fixture.Login(account);
+        var assignment = await fixture.ExistingAssignment();
+        string[] paths =
+        [
+            $"/api/v1/courses/{fixture.CourseId}/assignments",
+            $"/api/v1/courses/{fixture.CourseId}/assignments/can-create",
+            $"/api/v1/assignments/{assignment.Id}",
+            "/api/v1/file-drafts/limits"
+        ];
+        foreach (var path in paths)
+        {
+            using var response = await client.GetAsync(path);
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            Assert.Equal("application/json", response.Content.Headers.ContentType?.MediaType);
+            Assert.Equal("nosniff", Assert.Single(response.Headers.GetValues("X-Content-Type-Options")));
+        }
+    }
+
     [Fact]
     public async Task Json_response_disables_content_type_sniffing()
     {

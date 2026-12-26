@@ -977,7 +977,7 @@ Mevcut sistemde "danışman" için ayrı bir satır **yazılamaz**, çünkü bö
 - **CRS (ders ve kayıt):** ADV, CRS'nin kayıt (`enrol`, `user_enrolments`) altyapısını kullanır; CRS modül sahibi Sinem'in §4.2 analizini tamamlamasını bekler.
 - **Ders tamamlama:** Ön şart kontrolü için `course_completions` verisine bağımlıdır; bu veri bugün ayarlansa bile kayıt sırasında okunmaz.
 - **PLAN (otomatik eğitim planı, §5):** PLAN, ADV'nin tanımlayacağı ön şart ve danışman onayı kurallarını **girdi** olarak kullanır; ADV'nin kısıt modeli PLAN'ın "zorunlu" ve "olsa iyi olur" kısıt ayrımıyla aynı sözlüğü paylaşmalıdır (bkz. §5.4).
-- **Bildirim/e-posta:** Danışman onay isteği ve sonucu için bildirim altyapısı gerekir; Moodle'ın mesajlaşma API'si bu çalışmada incelenmemiştir, ilk sürüm kapsamı dışında tutulabilir.
+- **Bildirim/e-posta:** Danışman onay isteği ve sonucu için bildirim altyapısı gerekir; Moodle'ın mesajlaşma API'si bu çalışmada incelenmemiştir, ilk sürüm kapsamı dışında tutulabilir. **Güncelleme:** 24–26.12.2026'da NTF ile eklendi ([olay sözleşmesi](NTF-Ortak-Olay-Sozlesmesi.md)).
 
 #### 4.3.9 Gereksinimler
 

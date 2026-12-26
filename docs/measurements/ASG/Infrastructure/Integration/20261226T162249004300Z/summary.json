@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "module": "ASG",
+  "commit": "c446182189fb97392c6bef8d9a0646b07b0c7537",
+  "runUtc": "20261226T162249004300Z",
+  "dirty": false,
+  "sdk": "11.0.101",
+  "stryker": "5.1.0",
+  "coverlet": "10.1.1",
+  "sourceProject": "Moodle.Infrastructure.csproj",
+  "testProject": "tests/Moodle.IntegrationTests/Moodle.IntegrationTests.csproj",
+  "files": [
+    "Assignments/AsgCourseDeletedExtension.cs",
+    "Assignments/AsgCourseWriteFence.cs",
+    "Assignments/AsgSampleSeedContributor.cs",
+    "Assignments/AssignmentFilePolicy.cs",
+    "Assignments/AssignmentFileWriteScope.cs",
+    "Assignments/AssignmentSubmissionAccessPolicy.cs"
+  ],
+  "mode": "both",
+  "smoke": false,
+  "testFilter": "FullyQualifiedName~AssignmentApiTests|FullyQualifiedName~AsgCourseDeletionTests|FullyQualifiedName~AsgLayoutFileTests|FullyQualifiedName~AsgRealLearnerTests|FullyQualifiedName~AsgRealDeletionWorkerTests|FullyQualifiedName~SubmissionScopeTests|FullyQualifiedName~FileUploadV2Tests",
+  "status": "completed",
+  "durationSeconds": 802.623,
+  "mutation": {
+    "counts": {
+      "Killed": 62,
+      "Survived": 28,
+      "Timeout": 0,
+      "NoCoverage": 50,
+      "CompileError": 2,
+      "RuntimeError": 0,
+      "Ignored": 10,
+      "Pending": 0
+    },
+    "detected": 62,
+    "valid": 140,
+    "scorePct": 44.29
+  },
+  "coverage": {
+    "line": {
+      "covered": 69,
+      "total": 115,
+      "percent": 60.0
+    },
+    "branch": {
+      "covered": 45,
+      "total": 86,
+      "percent": 52.33
+    }
+  }
+}

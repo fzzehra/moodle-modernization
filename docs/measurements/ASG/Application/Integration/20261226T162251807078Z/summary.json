@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "module": "ASG",
+  "commit": "c446182189fb97392c6bef8d9a0646b07b0c7537",
+  "runUtc": "20261226T162251807078Z",
+  "dirty": false,
+  "sdk": "11.0.101",
+  "stryker": "5.1.0",
+  "coverlet": "10.1.1",
+  "sourceProject": "Moodle.Application.csproj",
+  "testProject": "tests/Moodle.IntegrationTests/Moodle.IntegrationTests.csproj",
+  "files": [
+    "Assignments/AssignmentService.cs",
+    "Assignments/Contracts.cs"
+  ],
+  "mode": "both",
+  "smoke": false,
+  "testFilter": "FullyQualifiedName~AssignmentApiTests|FullyQualifiedName~AssignmentRevisionTests|FullyQualifiedName~SubmissionScopeTests",
+  "status": "completed",
+  "durationSeconds": 1508.823,
+  "mutation": {
+    "counts": {
+      "Killed": 179,
+      "Survived": 51,
+      "Timeout": 0,
+      "NoCoverage": 27,
+      "CompileError": 16,
+      "RuntimeError": 0,
+      "Ignored": 15,
+      "Pending": 0
+    },
+    "detected": 179,
+    "valid": 257,
+    "scorePct": 69.65
+  },
+  "coverage": {
+    "line": {
+      "covered": 172,
+      "total": 187,
+      "percent": 91.98
+    },
+    "branch": {
+      "covered": 180,
+      "total": 206,
+      "percent": 87.38
+    }
+  }
+}

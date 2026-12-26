@@ -58,6 +58,8 @@ Ayrıntılı yöntem, matris ve ham sonuçlar: [WBS-6 güvenlik ölçümü hazı
 | K9 | Hata < %1 | HTML eski 0/6.826, yeni 0/16.500. Tarayıcı eski 996/1.507, yeni 11/3.972; yeni katalog 50 VU 11/441 (%2,49) | HTML 8/8 geçti. Tarayıcı katalog 50 VU geçmedi; toplam %0,28 bu senaryodaki başarısızlığı kapatmaz | Aynı hostta 50 context ve 2 CPU üretici kotası sınırlılığı; timeout tek başına backend kusuru diye yorumlanmaz |
 | K10 | Ortalama/tepe CPU ve RAM ≤ eski | HTML 5/8; tarayıcı 1/8 tüm kaynak boyutlarında koşulu sağladı. CPU boyutları aşılmadı, RAM artışları var | Genel kabul sağlanmadı. Uygulama ve DB ayrı; örneklenen tepe gerçek sürekli tepe garantisi değildir | DB cache/bellek ve sabit senaryo sırası etkisi olası; bellek sızıntısı veya nedensellik kanıtı yok |
 
+**27.12.2026 tanı ölçümleri.** [ASG](../ortam/testler/sustained-asg/README.md) 5 VU, 180 s, eski 700 ve yeni 885 HTML isteğinde sıfır hata. [FILE](../ortam/testler/sustained-file/README.md) aynı taslaklarla uzatılınca yeni sistemde 875/875 ret görüldü. Bu veriyle başarılı yükleme kaynak kabulü verilemez. K10 bellek başarısızlığı sürüyor.
+
 ### 2.1 HTML ve tarayıcı p95 karşılaştırması
 
 | Hedef | VU | HTML eski/yeni p95 ms | Tarayıcı eski/yeni p95 ms | Tarayıcı eski/yeni hata % |

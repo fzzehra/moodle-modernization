@@ -82,6 +82,8 @@ FILE-FR-02, 03, 04; FILE-BR-11, 12; FILE-NFR-01. `FileEndpointTests` (Kaynak tes
 
 `stored_file::delete()` kaydı veritabanından kalıcı siler, ardından içerik başka kayıtça kullanılmıyorsa `filedir`'den `trashdir`'e taşır ([`stored_file.php:364-404`][m-delete]). Geri alma yoktur. Cron taslak alanlarını oluşturulma zamanına göre 4 gün sonra siler ([`file_storage.php:2261-2278`][m-draftcron]); son etkinlik dikkate alınmaz (FILE-BUG-02). `file_system_filedir::cron()` çöp klasörünü dosyaların yaşına bakmadan toptan boşaltır ([`file_system_filedir.php:326-333`][m-trashcron]) (FILE-BUG-03).
 
+**FILE-BUG-03 ve 04, 26.12.2026.** [Ek saklama ve yeniden kullanım deneyi](../../ortam/testler/karsilastirma/evidence/file-retention-reuse/README.md) eski dosya sistemi temizliğini ve kontrollü yeniden kullanım sırasını gösterir. Yeni sistemde dört PostgreSQL testi geçti.
+
 **T-FILE-08, 26.12.2026.** [Yeni koşu ve önceki kayıtla farkı](../../ortam/testler/karsilastirma/evidence/t-file-08/2026-12-26/tablo.md) kök oluşturma zamanı ile son etkinlik ayrımını doğruladı. Geçici dizin temizliği üç taslağı da bıraktı. Gerçek Moodle taslak temizliği beş günlük aktif taslağı da kaldırdı. Yeni sistemde aktif taslak korundu, yalnız 96 saatten uzun süredir etkin olmayan taslak silindi.
 
 ### Yolu

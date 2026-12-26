@@ -1,6 +1,6 @@
 # Moodle 5.3.1'in Yapay Zekâ Destekli Modernizasyonu: Nihai Proje Raporu
 
-> Sürüm: 13.12.2026. Ana metin Bölüm 1–7'dir; ekler ayrıdır. Eski sistem referansı Moodle 5.3.1, revizyon `cfe123f2`'dir; `public/...:satır` biçimindeki atıflar bu revizyona göredir. Rapor, süreç modelinin ([WBS-7](WBS-7-surec-modeli.md)) §5'inde atıf yapılan nihai proje raporudur.
+> Sürüm: 26.12.2026. Ana metin Bölüm 1–7'dir; ekler ayrıdır. Eski sistem referansı Moodle 5.3.1, revizyon `cfe123f2`'dir; `public/...:satır` biçimindeki atıflar bu revizyona göredir. Rapor, süreç modelinin ([WBS-7](WBS-7-surec-modeli.md)) §5'inde atıf yapılan nihai proje raporudur.
 
 ## İçindekiler
 
@@ -21,7 +21,7 @@
 
 Bu projenin sorusu şudur: **Büyük ve olgun bir PHP uygulamasının seçilen modülleri, yapay zekâ (YZ) desteğiyle başka bir dilde ve mimaride, davranışı korunarak ve kalitesi ölçülerek yeniden yazılabilir mi?**
 
-Beş kişilik ekip, Moodle 5.3.1'in kimlik ve yetki (AUTH), ders ve kayıt (CRS), ödev ve teslim (ASG), değerlendirme (GRD) ve dosya yönetimi (FILE) alt işlevlerini C# / .NET 10 üzerinde modüler bir monolit olarak yeniden yazdı. Moodle'da hazır karşılığı olmayan iki modül ekledi: danışman onaylı ders kaydı (ADV) ve otomatik eğitim planı (PLAN). Moodle verisini yeni sisteme taşıyan bir aktarım aracı geliştirdi. Kodun tamamı YZ ile üretildi; insan katkısı bağlam verme, karar alma, inceleme ve düzeltmedir.
+Beş kişilik ekip, Moodle 5.3.1'in kimlik ve yetki (AUTH), ders ve kayıt (CRS), ödev ve teslim (ASG), değerlendirme (GRD) ve dosya yönetimi (FILE) alt işlevlerini C# / .NET 10 üzerinde modüler bir monolit olarak yeniden yazdı. Moodle'da hazır karşılığı olmayan iki modül ekledi: danışman onaylı ders kaydı (ADV) ve otomatik eğitim planı (PLAN). Moodle verisini yeni sisteme taşıyan bir aktarım aracı geliştirdi. 24–26.12.2026'da bunlara ortak bir bildirim bileşeni (NTF) eklendi (§3.6). Kodun tamamı YZ ile üretildi; insan katkısı bağlam verme, karar alma, inceleme ve düzeltmedir.
 
 Kısa cevap: **Evet, seçilen kapsamda yapılabildi; ancak her kalite hedefi tutmadı.** Baştan belirlenen 18 ölçütün (K1–K18) sonucu:
 
@@ -38,7 +38,7 @@ Kısa cevap: **Evet, seçilen kapsamda yapılabildi; ancak her kalite hedefi tut
 - **Güvenlik:** Statik analizde yüksek/kritik bulgu 0'dır (Moodle'ın aynı kapsamında 32).
 - **Hız:** 50 eşzamanlı kullanıcıda HTML yanıtının p95 değeri 2.065–2.706 ms'den 8–71 ms'ye indi.
 - **Kullanılabilirlik:** Altı katılımcılı testte yeni sistemin SUS puanı 75,0, Moodle'ın 57,0'dır; görevler %26 daha kısa sürede tamamlandı.
-- **Efor:** Kod üretimi için kaydedilen YZ süresi, aynı kodun elle yazılmasının COCOMO tahmininin binde dördü düzeyindedir (0,0040). Bu oran analiz, inceleme ve belge eforunu içermez; ekibin toplam eforu 165 saattir.
+- **Efor:** Kod üretimi için kaydedilen YZ süresi, aynı kodun elle yazılmasının COCOMO tahmininin binde dördü düzeyindedir (0,0040). Bu oran analiz, inceleme ve belge eforunu içermez; ekibin toplam eforu yaklaşık 165 saattir.
 
 ### 1.2 Giriş: neden yeniden yazım?
 
@@ -73,10 +73,11 @@ Her gereksinim bir kimlik (`<MODÜL>-<FR|NFR|BR|BUG>-NN`), bir sınıf ve bir ö
 | ADV | Ön şart, kontenjan, kayıt talebi, danışman onayı | WBS-4 |
 | PLAN | Otomatik ders önerisi | WBS-4 |
 | Veri aktarımı | Moodle'dan yeni sisteme tek yönlü aktarım | WBS-4 |
+| Bildirim (NTF) | Modüller arası olaylar, bildirim listesi, zil | Yedi modülün dışında ortak bileşen; 24–26.12.2026 |
 
 **Kapsam dışında:** Moodle'ın bütünü ve seçilmeyen etkinlik türleri (sınav, forum, çalıştay, SCORM, H5P vb.), üçüncü taraf eklentiler, mobil uygulama, arayüzün görsel olarak birebir kopyalanması, gerçek kurum verisinin taşınması (yalnız test verisi kullanıldı) ve eski sistemde değişiklik.
 
-**Kapsam dışı bırakılan öneriler.** Geliştirmeden önce 16 kişiyle (14 öğrenci, 2 öğretmen) anket yapıldı. Öğrencilerin en çok seçtiği ihtiyaç **son teslim tarihi yaklaşınca uyarı almaktır** (%64,3). Bu ASG gecikme hatırlatması mevcut gereksinimlerde yoktu ve ekip kararıyla kapsama alınmadı; sonraki sürüm için ilk adaydır. "Tüm derslerin notlarını tek ekranda görme" isteği yalnız kısmen karşılanır. Mobil uygulama isteği kapsam dışıdır. Anketteki diğer temalar gereksinimlere bağlandı: teslim durumunun net görünmesi (ASG-FR-02, ASG-BR-01), zorunlu ön şart kontrolü (ADV-FR-01, 02) ve alınabilecek dersleri tek ekranda görme (PLAN-FR-01, 04).
+**Kapsam dışı bırakılan öneriler.** Geliştirmeden önce 16 kişiyle (14 öğrenci, 2 öğretmen) anket yapıldı. Öğrencilerin en çok seçtiği ihtiyaç **son teslim tarihi yaklaşınca uyarı almaktır** (%64,3). Bu ASG gecikme hatırlatması mevcut gereksinimlerde yoktu ve ekip kararıyla kapsama alınmadı; sonraki sürüm için ilk adaydır (sonradan eklenen bildirim altyapısı, §3.6, hatırlatma göndermez). "Tüm derslerin notlarını tek ekranda görme" isteği yalnız kısmen karşılanır. Mobil uygulama isteği kapsam dışıdır. Anketteki diğer temalar gereksinimlere bağlandı: teslim durumunun net görünmesi (ASG-FR-02, ASG-BR-01), zorunlu ön şart kontrolü (ADV-FR-01, 02) ve alınabilecek dersleri tek ekranda görme (PLAN-FR-01, 04).
 
 ### 1.4 İş paketleri ve ekip
 
@@ -127,6 +128,8 @@ Moodle'ın seçilen alt işlevlerinin dayandığı temel parçalar şunlardır:
 | Dosya deposu | `moodledata/filedir`, SHA-1 | `IFileStore` → `LocalDiskFileStore`, SHA-256 | Güçlü özet, değiştirilebilir depo |
 | Virüs taraması | İsteğe bağlı eklenti | Yükleme yolunda ClamAV | Taranmayan dosya kabul edilmez |
 | Zamanlanmış işler | cron | Uygulama içi arka plan görevleri | Ayrı zamanlayıcı kurulumu gerekmez |
+| Bildirim | Mesajlaşma API'si; cron görevleri ve açılır bildirim (popup) | Olay tablosu, arka plan dağıtımı, SignalR ile zil | Kullanıcı sayfayı yenilemeden haber alır |
+| Arayüz bileşenleri ve tema | Mustache şablonları, Boost teması | Razor bileşenleri ve kendi tema katmanı (MudBlazor 9 altyapısı) | Tutarlı görünüm, açık ve koyu tema |
 | Kurulum | Birden çok elle adım | `docker compose up` | K18 |
 | Test | PHPUnit, Behat | xUnit, bUnit, Testcontainers, Playwright, k6, Node testleri | Gerçek PostgreSQL ile entegrasyon testi |
 | Kalite denetimi | Bu projede yalnız ölçüm için aynı araçlarla tarandı | GitHub Actions, CodeQL, SonarCloud, OWASP ZAP | Her PR'de otomatik denetim |
@@ -172,15 +175,24 @@ flowchart LR
     CRS --> ADV
     ADV --> PLAN
     CRS --> PLAN
+    ASG -. olay .-> NTF["NTF (bildirim)"]
+    GRD -. olay .-> NTF
+    ADV -. olay .-> NTF
 ```
 
-**Modüller arası olaylar.** Moodle'da bir ders silinince modüllerin geri çağrıları aynı PHP isteğinde çalışır. Yeni sistemde CRS değişiklikleri veritabanı tetikleyicisiyle `crs_events` tablosuna yazılır; `CrsEventDispatchWorker` olayları işlem onaylandıktan sonra modüllere iletir. ASG, GRD ve FILE kendi verisini kendi sınıfıyla temizler. Böylece CRS, diğer modüllerin tablolarını bilmez.
+**Modüller arası olaylar.** Moodle'da bir ders silinince modüllerin geri çağrıları aynı PHP isteğinde çalışır. Yeni sistemde CRS değişiklikleri veritabanı tetikleyicisiyle `crs_events` tablosuna yazılır; `CrsEventDispatchWorker` olayları işlem onaylandıktan sonra modüllere iletir. ASG, GRD, FILE, ADV ve NTF kendi verisini kendi sınıfıyla temizler. Böylece CRS, diğer modüllerin tablolarını bilmez.
+
+Bildirim için aynı fikir genelleştirildi: ASG, GRD ve ADV yaptıkları işi ortak `domain_events` tablosuna iş verisiyle aynı işlemde yazar; bildirimi üretmek NTF'nin işidir (§3.6).
 
 **API sözleşmesi.** Hata gövdesi her uçta aynıdır: `{"error":{"code","message"}}`; yığın izi dönmez. Oturum yoksa 401, yetki yoksa 403; dosyada yetkisiz erişim varlığı gizlemek için 404 döner. Kullanıcı kimliği istekten değil oturumdan alınır. Bütün yazma istekleri antiforgery belirteci ister.
 
 **Arayüz–API bağlantısı.** Blazor Server'da isteği sunucudan göndermek, oturum çerezini kopyalamayı gerektirirdi. Bunun yerine istek zinciri `*ApiClient` → tarayıcı işleyicisi → modülün JavaScript dosyası şeklindedir: istek tarayıcıdan çıkar ve API gerçek aynı-köken oturum çerezini alır.
 
-**Arayüz modernizasyonu.** Arayüz ve kullanıcıya dönen API mesajları İngilizceye çevrildi (#201). Terimler Moodle'ın İngilizce karşılıklarıyla uyumludur (ör. *Gradebook*, *My grades*); hata kodları değişmedi, dolayısıyla API sözleşmesi aynıdır. Ardından açık (lila) ve koyu (lacivert) iki tema ile bir tema düğmesi eklendi (#202). Renkler `app.css` değişkenlerinde toplanır; tema `data-theme` özniteliğiyle seçilir ve tarayıcıda saklanır. Normal metinde kontrast iki temada da en az 4,5:1'dir.
+**Arayüz modernizasyonu.** Arayüz ve kullanıcıya dönen API mesajları İngilizceye çevrildi (#201). Terimler Moodle'ın İngilizce karşılıklarıyla uyumludur (ör. *Gradebook*, *My grades*); hata kodları değişmedi, dolayısıyla API sözleşmesi aynıdır. Ardından açık (lila) ve koyu (lacivert) iki tema ile bir tema düğmesi eklendi (#202); o sürümde normal metinde kontrast iki temada da en az 4,5:1'di.
+
+Sonraki adımda arayüz projenin kendi tema katmanıyla (`theme.css`, `mud-layer.css`) yenilendi ve **MudBlazor** eklendi; şimdilik onun yalnız tema sağlayıcısı kullanılıyor, ekran bileşenleri projenindir. Renkler `theme.css` değişkenlerindedir ve MudBlazor paleti aynı değişkenlere bağlanır; tema `data-theme` özniteliğiyle seçilir, tarayıcıda saklanır, ilk açılışta koyudur. Üst menüdeki **Effects** menüsünden tema değiştirilir; imleç izi, mevsim efektleri ve maskot kapatılabilir. İşletim sisteminde "hareketi azalt" seçiliyse sayfa geçişi ve animasyon kuralları da devreye girmez.
+
+Moodle'da sayfalar sunucuda Mustache şablonlarıyla üretilir ve görünümü Bootstrap tabanlı Boost teması belirler; görünümü değiştirmenin yolu tema eklentisidir. Yeni arayüzde her ekran bir Razor bileşenidir ve renkler tek dosyadan yönetilir. Bu bir görsel kopya değildir (§1.3) ve Moodle'ın tema eklentisi esnekliği yoktur.
 
 **Dağıtım.** Docker Compose uygulamayı, PostgreSQL 17'yi ve ClamAV'ı birlikte başlatır; boş veritabanında migration'lar kendiliğinden uygulanır. Tasarımda eski ve yeni sistemin geçişte bir ters vekil arkasında modül modül yer değiştirmesi (strangler fig) öngörüldü: veritabanları ayrıdır, yeni sistem Moodle veritabanına yazmaz, bir modül aynı anda yalnız bir sistemde yazılır. Bu tasarımın yönlendirme altyapısı Caddy ile kuruldu (`docker/docker-compose.proxy.yml`, [`docker/proxy/`](../docker/proxy/README.md)): tek adresten (`localhost:8088`) girildiğinde yeni sistemin yolları yeni sisteme, diğerleri eski Moodle'a gider. Moodle'da yalnız `config.php`'ye, vekil adresi için koşullu bir `wwwroot` satırı eklendi; doğrudan erişim (8000 ve 8080) değişmedi. Karşılaştırmalı testler ise iki sistem yan yana çalıştırılıp doğrudan erişimle yapıldı.
 
@@ -487,6 +499,16 @@ Ankete katılan iki öğretmenin ikisi de bunu "çok önemli" işaretlemişti (G
 
 **GRD'nin sınırları.** Ders ve kategori toplamları hesaplanmaz; yalnız sayısal puan vardır (ölçek ve rubrik yok). Not defteri, puan ekranı ve danışman onay listesi öğrenci adlarını gösterir; ad yoksa kimlik numarasını gösterir (#210).
 
+#### 3.4.6 Öğrenciye haber verme ve geri bildirim
+
+**Eskide.** Not ya da yalnız geri bildirim kaydedilince öğrenciye, öğretmen kapatmadıysa, cron ile bildirim gider (`public/mod/assign/locallib.php`). Öğretmenin yazdığı geri bildirim kullanıcı raporunda biçimlendirilmiş metin olarak görünür.
+
+**Yolu.** Geri bildirim yeni sistemde kaydediliyor ama öğrenciye gösterilmiyordu; *My grades* raporuna eklendi. Bildirim için GRD bildirimi kendisi göndermez, yalnız "ne değişti" bilgisini olaya yazar: ilk not, not güncellemesi ya da yalnız geri bildirim. Ekip kararıyla gizli not ve eski denemenin düzeltilmesi duyurulmaz.
+
+**Yenide.** `GrdService.SaveAssignmentGradeAsync` notu kaydeder ve aynı işlemde `AssignmentGraded` olayını yazar; karar kuralı `GradeChangeRule` içindedir. Olayda puan ve geri bildirim metni yoktur. `GET .../my-grades` son notlandırılan denemenin geri bildirimini düz metin döndürür; gizli notun geri bildirimi yanıta hiç konmaz.
+
+**Kanıt.** `GrdGradeChangeRuleTests`, `GrdGradedEventTests`, `GrdReportEndpointTests.GRD_FR_02_feedback_of_hidden_grades_and_items_never_reaches_the_response` ve `GrdBlazorTests.GRD_FR_02_my_grades_shows_feedback_as_text_and_marks_missing_feedback`. Moodle'ın bildirim davranışı kaynaktan okundu; iki sistem karşılaştırılmadı.
+
 ### 3.5 FILE: dosya yönetimi
 
 #### 3.5.1 İçerik adresli depolama
@@ -546,7 +568,48 @@ Geri alma yolu Moodle'da kullanıcıya açık değildi. Yeni sistemde **Trash** 
 
 **FILE'ın sınırları.** Yalnız bilgisayardan yükleme vardır; Moodle'ın bulut ve URL depo eklentileri, dosya takma adları ve önizlemeler taşınmadı.
 
-### 3.6 Modüllerden çıkan ortak desen
+### 3.6 Bildirimler (NTF)
+
+WBS-1 ve WBS-2'de danışman onayı bildirimi ilk sürümün dışında bırakılmıştı; bildirim 24–26.12.2026'da ayrı bir bileşen olarak eklendi ([olay sözleşmesi](NTF-Ortak-Olay-Sozlesmesi.md)).
+
+**Eskide.** Moodle'da bildirim mesajlaşma API'sinden geçer: ödev teslimi, not ve teslim onayı bildirimleri `public/mod/assign/locallib.php` içinden, yeni içerik duyurusu `public/course/classes/task/content_notification_task.php` ile gönderilir; bir kısmı cron çalışınca gider. Kullanıcı bunları açılır bildirim listesinde (`public/message/output/popup/`) görür. Danışman onayı olmadığı için onunla ilgili bildirim de yoktur.
+
+**Yolu.** Kural şuydu: modül yalnız **olay** yayınlar; alıcıyı, metni ve bağlantıyı NTF belirler. Olay, iş verisiyle aynı veritabanı işleminde yazılır (işlem geri alınırsa olay da yok olur) ve yalnız kimlik ve birkaç bayrak taşır; puan, geri bildirim, ret gerekçesi ya da ad yazılmaz. Sözleşme yazıldıktan sonra her modül sahibi kendi olayını bağladı.
+
+**Yenide.** Olaylar `domain_events` tablosuna yazılır. Arka plan görevi saniyede bir bakar, hatalı bir olayı artan aralıklarla en çok 10 kez dener ve arkadakileri bekletmez. NTF bildirimi `ntf_notifications` tablosuna yazar; aynı olay yeniden gelse de benzersiz indeks ikinci bildirimi önler. SignalR (`/hubs/notifications`) yalnız "yeni var" sinyali gönderir, içerik API'den okunur (`/api/v1/notifications`). Zili açmak okundu yapmaz; bildirime tıklamak ya da *Mark all as read* yapar. Okunanlar 7 gün, tümü 30 gün sonra silinir.
+
+```mermaid
+sequenceDiagram
+    participant M as ASG / GRD / ADV
+    participant E as domain_events
+    participant W as Dağıtıcı
+    participant N as NTF
+    participant B as Tarayıcıdaki zil
+    M->>E: iş verisi + olay (tek işlem)
+    W->>E: onaylanmış olayı okur
+    W->>N: alıcı, metin, bağlantı
+    N-->>B: SignalR: yeni var
+    B->>N: GET /api/v1/notifications
+```
+
+| Olay | Kime | Ne zaman |
+| --- | --- | --- |
+| Yeni ödev | Dersin etkin öğrencileri | Formda *Notify students* seçiliyse ve ders görünürse |
+| Teslim | Öğretmenlere; teslim eden öğrenciye "alındı" | Teslim gönderildiğinde; taslakta yok |
+| Not ve geri bildirim | Öğrenci | Görünür bir not ya da geri bildirim değiştiğinde (§3.4.6) |
+| Kayıt talebi | Etkin danışman | Talep danışman onayı istiyorsa |
+| Talep kararı | Öğrenci | Onay ya da ret; otomatik onayda yok |
+
+| Moodle'a göre | Davranış |
+| --- | --- |
+| Korunan | Not ve geri bildirim bildirimi, teslim onayı, zil ve okundu bilgisi, 7 ve 30 günlük temizlik |
+| İyileştirilen | Sayfa yenilemeden güncellenme; not defterinden girilen notta da bildirim |
+| Bilinçli değiştirilen | Gizliyken kaydedilen not sonradan duyurulmaz; yalnız son deneme; öğretmene teslim bildirimi her zaman gider; yeni ödev duyurusu yalnız öğrencilere; yalnız geri bildirim silinirse bildirim yok |
+| Yeni | Danışmana kayıt talebi, öğrenciye karar bildirimi |
+
+**Kanıt.** `NotificationComposerTests` (alıcı ve metin), `NotificationTests` (tekrar teslimde tek bildirim, başkasının bildirimine 404, temizlik), `AdvNotificationTests`, `GrdGradedEventTests` ve tarayıcı senaryoları [notifications](../tests/e2e/specs/notifications.spec.mjs) ile [asg-notifications](../tests/e2e/specs/asg-notifications.spec.mjs). Eski davranış sütunu Moodle kaynağından okunarak yazıldı; iki sistemin bildirimleri yan yana koşulup karşılaştırılmadı, bu yüzden K1 oranına girmez. Eski–yeni satırları `docs/ozellik-eslestirme-{adv,asg,grd}.csv` dosyalarındadır; zil, okundu bilgisi ve temizlik satırları [sözleşmenin §7'sindedir](NTF-Ortak-Olay-Sozlesmesi.md#7-eşleştirme-matrisi-için-satırlar).
+
+### 3.7 Modüllerden çıkan ortak desen
 
 Beş modülde aynı dönüşüm kalıbı tekrarlandı:
 
@@ -574,7 +637,7 @@ Beş modülde aynı dönüşüm kalıbı tekrarlandı:
 | Yetki | Kararı öğrencinin etkin danışmanı ya da site yöneticisi verir; CRS yetkiyi tekrar sormaz | Yetki tek yerde |
 | Gizlilik | Talebi görme yetkisi olmayana 404 | Varlık sızdırılmaz |
 
-**Yenide.** Öğrenci uygun dersleri görür ve talep oluşturur; danışman **Advisor approvals** sayfasında (`/advising/requests`) yalnız kendi öğrencilerinin bekleyen taleplerini görür, onaylar ya da gerekçeyle reddeder. Reddedilen talepte öğrenciye alternatif dersler önerilir. Karar veren, karar zamanı ve gerekçe talep satırında saklanır. Onaylanan talep öğrenciyi `ICourseEnrolmentCommand` ile CRS'ye kaydeder.
+**Yenide.** Öğrenci uygun dersleri görür ve talep oluşturur; danışman **Advisor approvals** sayfasında (`/advising/requests`) yalnız kendi öğrencilerinin bekleyen taleplerini görür, onaylar ya da gerekçeyle reddeder. Reddedilen talepte öğrenciye alternatif dersler önerilir. Karar veren, karar zamanı ve gerekçe talep satırında saklanır. Onaylanan talep öğrenciyi `ICourseEnrolmentCommand` ile CRS'ye kaydeder. Onay isteyen derste talep danışmana, karar öğrenciye bildirilir (§3.6).
 
 ```mermaid
 sequenceDiagram
@@ -713,7 +776,7 @@ Yeni sistemin kendi testlerinin geçmesi "eskisi gibi davranıyor" demek değild
 | Ölçüt | Eşik | Eski (Moodle) | Yeni | Karar |
 | --- | --- | --- | --- | --- |
 | K1 Davranışın korunması | %100 | Referans | 36/41 (%87,8) | Karşılanmadı |
-| K2 Hataların düzeltilmesi | %100 | İki dosya hatası gözlendi | [T-FILE-08 ve 10](WBS-5-karsilastirmali-test.md) için 2/2 düzeldi | Ölçülen kapsamda karşılandı, genel kabul açık |
+| K2 Hataların düzeltilmesi | %100 | İki dosya hatası gözlendi | [T-FILE-08 ve 10](WBS-5-karsilastirmali-test.md) için 2/2 düzeldi | Kısmi: ölçülen iki senaryoda 2/2 |
 | K3 Hatalı girdide 5xx | 0 | Geliştirici ayarında 500 ve yığın izi; üretim ayarında yok | 112 yanıtta 0 | Karşılandı |
 | K4 Yetkisiz erişim reddi | %100 | 13/13 | 13/13 | Karşılandı |
 | K5 Test kapsamı | satır ≥ %80, dal ≥ %60 | Eşik mutlak | satır %96,1, dal %87,9 | Karşılandı |
@@ -727,11 +790,11 @@ Yeni sistemin kendi testlerinin geçmesi "eskisi gibi davranıyor" demek değild
 | K13 Sürdürülebilirlik | A; tekrar ≤ %3; karmaşıklık ≤ 15 | A; %3,6 | A; %3,3 | Karşılanmadı |
 | K14 Standartlara uyum | 0 ihlal | 30 | 0 | Karşılandı |
 | K15 Kod büyüklüğü | ≤ eski | 87.526 satır | 10.202 satır | Karşılandı |
-| K16 Toplam efor | gerçek < baştan yazma tahmini | Uygulanmaz | 165 saat / 4.878 saat (COCOMO II) | Ölçülemedi (kısmi gösterge) |
-| K17 YZ eforu / COCOMO | raporlanır | Uygulanmaz | 11 satırda 0,0045 | Kısmi |
+| K16 Toplam efor | gerçek < baştan yazma tahmini | Uygulanmaz | yaklaşık 165 saat / 4.878 saat (COCOMO II) | Ölçülemedi (kısmi gösterge) |
+| K17 YZ eforu / COCOMO | raporlanır | Uygulanmaz | 8 satırda 0,0040 (3 satırın yaklaşık süresi eklenince 0,0045) | Kısmi |
 | K18 Dağıtılabilirlik | `docker compose up` | Birden çok elle adım | Tek komut; 25 sn'de hazır | Karşılandı |
 
-Ölçümler farklı tarihlerde ve farklı revizyonlarda yapıldı; revizyonlar [WBS-6 §6.1](WBS-6-kalite-olcumu.md#61-k1k18-özet-tablosu)'dedir. Hiçbir değer son sürüme topluca atfedilmemelidir.
+Ölçümler farklı tarihlerde ve farklı revizyonlarda yapıldı; revizyonlar [WBS-6 §6.1](WBS-6-kalite-olcumu.md#61-k1k18-özet-tablosu)'dedir. Hiçbir değer son sürüme topluca atfedilmemelidir. Bildirim bileşeni ve GRD geri bildirimi bu ölçümlerin çoğundan sonra eklendi.
 
 ### 5.3 Güvenlik: K3, K4, K6, K7
 
@@ -781,6 +844,26 @@ Erişilebilirlikte (K12) beş eşleştirilmiş sayfada axe-core iki sistemde de 
 - **Kod büyüklüğü:** 87.526 satıra karşı 10.202 satır. Bu "aynı işi dokuzda bir satırla yaptık" demek **değildir**: Moodle tarafında modüllerin bütün dosyaları sayılır, yeni sistem yalnız seçilen gereksinimleri uygular.
 - **Dağıtım:** Boş veritabanından tek komutla 25 saniyede hazır; imajlar 431 MB'a karşı 569 MB. Buna karşılık yeniden başlatma Moodle'dan yavaştır (11,6 sn'ye karşı 2 sn).
 
+### 5.7 Sonradan eklenen test çalışmaları
+
+**GRD için mutation ve kapsam ölçümü.** Mutation testi koda küçük hatalar ekler ve testlerin kaçını yakaladığına bakar. Yalnız **birim testleriyle** ölçüldü (26.12.2026, [ham özetler](measurements/GRD)); boşluk görülen yerlere test eklenip aynı ölçüm yinelendi:
+
+| Katman | Ölçü | Önce | Sonra |
+| --- | --- | ---: | ---: |
+| Application (GRD dosyaları) | Mutation | 66/76 (%86,8) | 67/76 (%88,2) |
+| Application | Satır · dal | 61/86 · 52/52 | 61/86 · 52/52 |
+| Web (`Grd` istemcisi) | Mutation | 94/134 (%70,1) | 107/134 (%79,9) |
+| Web | Satır · dal | 177/191 · 87/96 | 180/191 · 90/96 |
+| Domain (GRD varlıkları) | Mutation · satır | 0/2 · 0/38 | yinelenmedi |
+
+Domain sonucunun 0 olması bu sınıfların birim testlerinde hiç çalışmamasındandır. GRD için Infrastructure ve Api katmanlarının kapsamı ile entegrasyon testlerinin mutation puanı **ölçülmedi**; bu tablo K5'in yerini tutmaz.
+
+**Yan yana demo.** [`tests/e2e/demo`](../tests/e2e/demo/README.md) Playwright ile eski Moodle'ı solda, yeni sistemi sağda açıp aynı adımları birlikte yürütür (okuma, teslim, notlandırma). Sunumda gösterim aracıdır; kabul testi değildir ve sürekli entegrasyonda çalışmaz.
+
+**Görsel regresyon.** Uçtan uca pakete, on ekranı açık ve koyu temada kayıtlı referans görüntüyle karşılaştıran bir Playwright testi eklendi (`tests/e2e/specs/visual.spec.mjs`). Görünümdeki istenmeyen değişiklikleri yakalar; eski sistemle karşılaştırma yapmaz.
+
+**Raporlama.** Sürekli entegrasyon test sonuçlarını tek bir Allure raporunda toplar ve özellik eşleştirme CSV'lerinden bir [matris paneli](ozellik-eslestirme-paneli.html) üretir (`scripts/feature_matrix.py`).
+
 ---
 
 ## 6. YZ ile geliştirme süreci ve COCOMO karşılaştırması
@@ -826,11 +909,13 @@ Her modül için YZ ile harcanan süre, aynı kodun elle yazılsaydı gerektirec
 | FILE kaydetme, indirme, kota | 277 | ~0,5 | 94,8 | 0,0053 |
 | FILE temizlik ve ders dosyaları | 1.086 | ~1,0 | 397,8 | 0,0025 |
 | AUTH ve CRS kalan gereksinimler | 787 | 3,1 | 283,7 | 0,0109 |
-| ASG ödev ve teslim | 703 | 1,9 | 252,0 | 0,0075 |
-| FILE yükleme ve antivirüs | 286 | 0,8 | 98,0 | 0,0082 |
-| ASG dosya teslimi | 409 | 1,1 | 142,7 | 0,0077 |
+| ASG ödev ve teslim ¹ | 703 | 1,9 | 252,0 | 0,0075 |
+| FILE yükleme ve antivirüs ¹ | 286 | 0,8 | 98,0 | 0,0082 |
+| ASG dosya teslimi ¹ | 409 | 1,1 | 142,7 | 0,0077 |
 | **İlk 8 satır** | **6.723** | **~10,9** | **2.697,7** | **0,0040** |
-| **Tüm kod (11 satır)** | **8.121** | **14,7** | **3.289,6** | **0,0045** |
+| **Tüm kod (11 satır, NTF öncesi) ¹** | **8.121** | **14,7** | **3.289,6** | **0,0045** |
+
+¹ Bu üç satırın YZ süresi kayıttan değil, sonradan yapılan yaklaşık hesaptan gelir (ölçülen 8 satırın hızı ile Aslı Ceren'in üç kapsam için kayıtlı, beklemeler dahil toplam süresinin ortası); son satırdaki toplam ve oran bunu içerir. Ana oran, kaydı olan ilk 8 satırın 0,0040'ıdır.
 
 (Toplam satırlarda COCOMO toplam satır sayısına uygulanır; formül doğrusal olmadığı için satırların toplamından farklıdır.)
 
@@ -838,7 +923,7 @@ Oran çarpıcıdır ama dikkatle okunmalıdır. Pay yalnız YZ'nin kod üretme s
 
 ### 6.3 Toplam efor (K16)
 
-K16 daha geniş soruyu sorar: ekibin **toplam** eforu, aynı sistemin baştan yazılma tahmininden küçük mü? Proje geneli COCOMO II (bütün faktörler nominal) tahmini, 8.789 satır için 32,09 kişi-ay, yani **4.878 saattir**. Ekibin toplam eforu **165 saattir**; bu, baştan yazma tahmininin %3'üne karşılık gelir. K16 için resmî karar verilmedi; kısmi gösterge, YZ kodlama süresinin aynı kodun COCOMO II tahminine oranıdır (0,0030).
+K16 daha geniş soruyu sorar: ekibin **toplam** eforu, aynı sistemin baştan yazılma tahmininden küçük mü? Proje geneli COCOMO II (bütün faktörler nominal) tahmini, 8.789 satır için 32,09 kişi-ay, yani **4.878 saattir**. Ekibin toplam eforu **165 saattir**; bu, baştan yazma tahmininin %3'üne karşılık gelir. 165 saat tutulan bir efor kaydı değil, commit zamanlarından sonradan yapılan yaklaşık hesaptır; commit'e yansımayan toplantı, okuma ve test süresi görünmez. K16 bu nedenle **Ölçülemedi** kalır; kısmi gösterge, YZ kodlama süresinin aynı kodun COCOMO II tahminine oranıdır (0,0030).
 
 Uygulamada zamanın büyük kısmı kod yazmaya değil şunlara gitti: eski davranışı anlamak, modüller arası sözleşmeleri kararlaştırmak, iki sistemi aynı koşulda çalıştırmak, ölçüm yapmak ve belgelemek.
 
@@ -866,16 +951,18 @@ Modelle birlikte karar ve kontrol listeleri, YZ kayıt şablonu, dönüşüm kay
 - Örnek veri küçüktür (3 ders, 15 kullanıcı); üretim büyüklüğünde veriyle ne performans ne aktarım denendi.
 - Performans tek bilgisayarda ölçüldü; tarayıcıda 50 kullanıcılık yük bu donanımın kapasitesini zorladı.
 - Davranış koruma 41 senaryoya dayanır. Hata düzeltme oranı, 16 "düzeltilecek" gereksinimin yalnız 2'sini ölçer. [Saklama ve yeniden kullanım deneyleri](../ortam/testler/karsilastirma/evidence/file-retention-reuse/README.md) ayrı protokolle yapıldı. CRS kapsamındaki 12 gereksinim için hata odaklı karşılaştırma eksik.
-- Ölçümler farklı revizyonlarda yapıldı ve son sürümde topluca yinelenmedi. Kullanılabilirlik (K11) ve erişilebilirlik (K12) ölçümleri, arayüzün İngilizceye çevrilmesinden (#201) ve renk temasından (#202) önce, Türkçe arayüzde yapıldı. Sayfa yapısı ve görev akışı değişmedi; hocanın kararıyla ölçümler yeniden koşulmadı.
+- Ölçümler farklı revizyonlarda yapıldı ve son sürümde topluca yinelenmedi. Kullanılabilirlik (K11) ve erişilebilirlik (K12) ölçümleri, arayüzün İngilizceye çevrilmesinden (#201) ve renk temasından (#202) önce, Türkçe arayüzde yapıldı. Hocanın kararıyla K11 yeniden koşulmadı. K12'nin otomatik taraması arayüz yenilemesinden sonra 25.12.2026'da yinelendi ve yine 0 ihlal verdi ([kayıt](../ortam/testler/wbs6-k11-k12/NOT.md)).
 - Kullanılabilirlik testi 6 katılımcılıdır ve katılımcıların bir kısmı ekip üyesidir.
-- Güvenlik taraması oturumsuz ve pasiftir; ADV ve PLAN yetki ve dinamik tarama kapsamında değildir.
+- K7 güvenlik taraması oturumsuz ve pasiftir (yükleme için ayrıca oturumlu pasif tarama yapıldı, §5.3); ADV ve PLAN yetki ve dinamik tarama kapsamında değildir.
+- Bildirim: e-posta, mobil bildirim ve kişisel tercih yok; anlık sinyal tek sunucu örneği için çalışır (birden çok örnekte ortak bir arka uç gerekir). Moodle ile yan yana karşılaştırılmadı.
+- Aktarım aracı eski geri bildirimleri taşımaz; not tablosunda dolu geri bildirim görürse durur. Geri bildirim düz metin gösterilir, Moodle'daki biçimlendirme yoktur.
 - COCOMO oranları kesin ölçüm değil göstergedir.
 - Karmaşıklık eşiğinin (K13) analiz profilinde etkin olduğu doğrulanamadı.
 
 **Bilinçli sadeleştirmeler**
 
 - Ders başına tek kayıt yöntemi; misafir hesabı yok; gruplar yok.
-- Çoklu deneme, grup teslimi, rubrik, ölçek, ders toplam notu yok. ASG bildirimlerinin kapsamı §3.3’te açıklanmıştır.
+- Çoklu deneme, grup teslimi, rubrik, ölçek, ders toplam notu yok. Bildirimlerin kapsamı §3.6’da açıklanmıştır.
 - Dosyada yalnız bilgisayardan yükleme; taslak taşınır, geçersiz ad reddedilir.
 - "Tamamlanan dersler" kaydında eşzamanlılık belirteci yok: aynı kayıt aynı anda düzenlenirse son yazım uyarısız kazanır (ekip kararı).
 - Geçmiş bir tamamlama girilirken öğrencinin o derste etkin kaydı aranmaz; aksi hâlde dersi bitirip kaydı sona ermiş öğrencinin tamamlaması girilemezdi.
@@ -925,6 +1012,8 @@ Her gereksinim; eski sistem kaynağı, yeni kod, test, sonuç ve PR ile [izleneb
 | ADV | 12 | 7 FR, 4 BR, 1 NFR | [ADV](donusum/ADV.md) |
 | PLAN | 6 | 5 FR, 1 NFR | [PLAN](donusum/PLAN.md) |
 | **Toplam** | **105** | Yedi modül | [İzlenebilirlik](izlenebilirlik.md) |
+
+NTF yedi modülün dışındadır ve ayrı gereksinim kimliği yoktur; tasarımı [olay sözleşmesindedir](NTF-Ortak-Olay-Sozlesmesi.md).
 
 ### Ek B. Karşılaştırmalı test listesi
 
@@ -1011,6 +1100,8 @@ Kayıtlar: [WBS-5 §7–8](WBS-5-karsilastirmali-test.md#7-adv-kabul-testleri-si
 | K11, K12 | `wbs6-k11/`, `wbs6-k11-k12/` |
 | K13–K15 | `wbs6-k13-k14/`, `wbs6-k15/` |
 | K16, K18 | `wbs6-k16/`, `wbs6-k18/` |
+
+GRD mutation ve kapsam özetleri `docs/measurements/GRD/` altındadır (§5.7).
 
 ### Ek E. YZ kayıtları ve hesap yöntemi
 

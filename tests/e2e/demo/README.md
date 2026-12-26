@@ -90,9 +90,10 @@ Bilinen farklar (demo bunları gizlemez):
 - Yeni sistem öğrenciye tüm görünür dersleri, eski Moodle yalnız kayıtlı olduklarını listeler. Bu yüzden `hepsi`'de
   geçici ders senaryo 1 boyunca yeni sistemde gizlenir, sonra görünür yapılır.
 - Yeni sistemde teslim sayfasından not ekranına bağlantı yok; öğretmen not defterinden gider.
-- Yeni sistemin "My grades" sayfası geri bildirimi göstermez; eski Moodle not raporunda gösterir.
+- Geri bildirim iki sistemde de görünür: eski Moodle not raporunda, yeni sistem "My grades" sayfasında (düz metin).
 - Eski Moodle her teslimde ogrenci7'ye "Assignment submission confirmation" bildirimi bırakır; ders silinince de
-  kalır (zil rozeti artar). Yeni sistem teslimde henüz bildirim üretmez (ASG olayları bağlı değil).
+  kalır (zil rozeti artar). Yeni sistem de teslimde "alındı" bildirimi gönderir; ders silinince o dersin
+  bildirimleri de silinir.
 - Eski test Moodle'ındaki performans paneli (`perfdebug`) yalnız demo tarayıcısında CSS ile gizlenir.
 - Eski Moodle'ın ilk girişte açtığı tanıtım turu demo tarayıcısında bastırılır (Moodle'a tercih yazılmaz).
 

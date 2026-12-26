@@ -1139,7 +1139,7 @@ Yollar `/api/v1` önekini ve §3.4.2'deki hata biçimini kullanır (`401/403/404
 - ~~Kontenjan bilgisinin ADV'ye CRS'den nasıl geleceği~~ — çözüldü: `advising-settings`teki `maxActiveStudents` ADV'nin kendi verisi; etkin öğrenci sayımı K2 kararına göre (yalnızca etkin kayıtlar).
 - Ön şart kuralı tanımlama (`prerequisites`) sözleşmesi kararlaştırıldı (yukarıdaki sözleşme kararına bakınız); servis ve API #168, yönetim arayüzü #175 ile main'de. Öğrencinin kendi kayıt talebini oluşturma ucu (`POST enrollment-requests`) #158 ile, öğrenci arayüzü #178 ile main'de; K4 yeteneği `adv.request.create` bu uçta uygulanır. Öğrenciye danışman atama (`/advisor`) ucu hâlâ yazılmadı.
 - Tamamlama yönetimi uçları (`completions`) için sözleşme kararlaştırıldı (yukarı bakınız) ve servis/uçlar uygulandı; `adv.completion.manage` yetkisi `CapabilityRules`'ta zaten tanımlı (08.12.2026 doğrulandı).
-- Danışmana "yeni talep var" bildirimi ilk sürüm kapsamı dışıdır (bkz. WBS-1 §4.3.8).
+- Danışmana "yeni talep var" bildirimi ilk sürüm kapsamı dışıdır (bkz. WBS-1 §4.3.8). **Güncelleme:** 24–26.12.2026'da NTF ile eklendi ([olay sözleşmesi](NTF-Ortak-Olay-Sozlesmesi.md)).
 
 ### 3.4 Ödev ve teslim (Aslı Ceren)
 

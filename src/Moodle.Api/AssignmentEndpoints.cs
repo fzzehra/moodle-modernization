@@ -10,6 +10,8 @@ public static class AssignmentEndpoints
         var api = app.MapGroup("/api/v1").WithTags("ASG").AddEndpointFilter<CookieWriteProtection>();
         api.MapGet("/courses/{courseId:int}/assignments",(int courseId,AssignmentService service,CancellationToken ct)
             => service.CourseAssignmentsAsync(courseId,ct)).Errors(401,404,500);
+        api.MapGet("/courses/{courseId:int}/assignments/can-create", (int courseId, AssignmentService service, CancellationToken ct)
+            => service.CanCreateAsync(courseId, ct)).Errors(401, 404, 500);
         api.MapPost("/courses/{courseId:int}/assignments", async (int courseId, CreateAssignment body, AssignmentService service, CancellationToken ct) =>
         {
             var result = await service.CreateAsync(courseId, body, ct);

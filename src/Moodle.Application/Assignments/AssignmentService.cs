@@ -24,12 +24,18 @@ public sealed class AssignmentService(IAssignmentStore store, ICurrentUser user,
         return await store.ListCourseAsync(courseId,ct);
     }
 
-    public async Task<Assignment> CreateAsync(int courseId, CreateAssignment request, CancellationToken ct = default)
+    public async Task<bool> CanCreateAsync(int courseId, CancellationToken ct = default)
     {
         _ = UserId;
         if (await courses.FindAsync(courseId, ct) is null) throw AppException.NotFound();
-        if (!await Can("moodle/course:manageactivities", ContextRef.ForCourse(courseId), ct)
-            || !await Can("mod/assign:addinstance", ContextRef.ForCourse(courseId), ct)) throw Forbidden();
+        var context = ContextRef.ForCourse(courseId);
+        return await Can("moodle/course:manageactivities", context, ct)
+            && await Can("mod/assign:addinstance", context, ct);
+    }
+
+    public async Task<Assignment> CreateAsync(int courseId, CreateAssignment request, CancellationToken ct = default)
+    {
+        if (!await CanCreateAsync(courseId, ct)) throw Forbidden();
         if (!await sections.BelongsToCourseAsync(request.SectionId, courseId, ct))
             throw AppException.Validation("invalid_section", "The section does not belong to this course.");
         if (string.IsNullOrWhiteSpace(request.Title))

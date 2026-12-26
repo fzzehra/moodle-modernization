@@ -17,4 +17,4 @@ dotnet test tests/Moodle.IntegrationTests --filter 'FullyQualifiedName~FileMaint
 
 [İzlenebilirlik](../../../../../docs/izlenebilirlik.md) içindeki 16 D maddesinden FILE-BUG-01 ve 02 için WBS-5 karşılaştırması 2/2. FILE-BUG-03 ve 04 için burada iki ek servis düzeyi doğrulama var. Yeni testler aynı uçtan uca protokolde olmadığı için 2/2 paydasına eklenmedi. Bakım uygulaması Fatma Zehra, silme kilidi İrem (#74), taslak yükleme ve FILE karşılaştırma kanıtı Aslı Ceren kapsamındadır.
 
-Sinem'in CRS kapsamındaki 12 madde CRS-FR-05, 06, 08, 09, 10, 11 ile CRS-NFR-02, 03, 04, 06, 07, 08. T-CRS-04/05/07 hatanın kendisini göstermiyor. Eski hatayı tetikleyen ve yeni düzeltmeyi doğrulayan senaryolar tamamlanmadan genel K2 kabulü açık.
+CRS geliştirmesi Sinem, WBS-5 §3 karşılaştırmaları Seray kapsamındadır. Kalan 12 madde CRS-FR-05, 06, 08, 09, 10, 11 ile CRS-NFR-02, 03, 04, 06, 07, 08. T-CRS-04/05/07 hatanın kendisini göstermiyor. Eski hatayı tetikleyen ve yeni düzeltmeyi doğrulayan senaryolar tamamlanmadan genel K2 kabulü açık.

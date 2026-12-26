@@ -970,6 +970,8 @@ Gerçek kaynak sayıları:
 
 ### 5.6 Sınırlılıklar ve kaybolan bilgi
 
+D09 arşivindeki dört eski bildirim ayarı, sonradan eklenen [ASG olay akışından](donusum/ASG.md) ayrıdır. Arşivden bildirim gönderilmedi. Yeni ödev oluştururken Notify students varsayılan olarak kapalıdır.
+
 **Madde bazında bilgi durumu (08.12.2026).** Aşağıdaki sayılar #105’in [gerçek aktarım makbuzundan][w4-live], [arşiv bütünlük makbuzundan][w4-private-integrity] ve aynı onaylı arşivin `d03.json`, `d09.json`, `d13.json` kayıtlarından okunmuştur. Yeni aktarım veya işlevsel test çalıştırılmamıştır. “Canlı modelde/işlevde karşılık yok” ile “veri kayboldu” farklı durumlardır: kaynak değer özel arşivde korunuyorsa veri kaybı sayılmaz.
 
 | Madde / bilgi | Doğrulanmış sayı | Canlı hedef / arşivde korunan bilgi | Davranışsal karşılık ve kabul sınırı | Arşivlenmeden kaybolan veri |

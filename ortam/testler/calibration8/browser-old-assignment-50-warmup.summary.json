@@ -1,0 +1,38 @@
+{
+  "metric": "browser_data_ready_ms",
+  "system": "old",
+  "target": "assignment",
+  "vus": 50,
+  "duration": 10,
+  "started_at": "2026-12-26T16:20:29.532Z",
+  "ended_at": "2026-12-26T16:20:45.579Z",
+  "requests": 50,
+  "mean_ms": 15042.111527759995,
+  "median_ms": 15042.586522999998,
+  "p95_ms": 15042.91815505,
+  "rps": 5,
+  "error_pct": 100,
+  "errors": [
+    {
+      "time": "2026-12-26T16:20:44.543Z",
+      "ms": 15030.1711,
+      "ok": false,
+      "account": "ogrenci1",
+      "error": "page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"http://wbs6-old/mod/assign/view.php?id=1\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "time": "2026-12-26T16:20:44.574Z",
+      "ms": 15041.079574,
+      "ok": false,
+      "account": "ogrenci2",
+      "error": "page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"http://wbs6-old/mod/assign/view.php?id=1\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "time": "2026-12-26T16:20:44.574Z",
+      "ms": 15041.145120000001,
+      "ok": false,
+      "account": "ogrenci3",
+      "error": "page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"http://wbs6-old/mod/assign/view.php?id=1\", waiting until \"domcontentloaded\"\n"
+    }
+  ]
+}

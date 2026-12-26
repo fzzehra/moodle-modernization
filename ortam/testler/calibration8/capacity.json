@@ -1,0 +1,47 @@
+{
+  "planned_runs": 8,
+  "available_runs": 2,
+  "passed_capacity_gates": 1,
+  "all_predeclared_gates_passed": false,
+  "quota_cpu": 8.0,
+  "vus": 50,
+  "runs": [
+    {
+      "run": "browser-old-assignment-50-calibration",
+      "capacity_gate_passed": true,
+      "pressure_samples": 5,
+      "stats_samples": 5,
+      "generator_cpu_sampled_peak_pct": 321.18,
+      "quota_cpu_pct": 800.0,
+      "throttled_periods_delta": 0,
+      "throttled_usec_delta": 0,
+      "oom_delta": 0,
+      "oom_kill_delta": 0,
+      "memory_max_events_delta": 0,
+      "linux_vm_cpu_sampled_peak_pct": 77.86977794505081,
+      "min_linux_vm_available_mib": 2387.375,
+      "measured_window_start": "2026-12-26T16:21:00.823000+00:00",
+      "measured_window_end": "2026-12-26T16:21:15.926000+00:00"
+    },
+    {
+      "run": "browser-new-assignment-50-calibration",
+      "capacity_gate_passed": false,
+      "pressure_samples": 6,
+      "stats_samples": 5,
+      "generator_cpu_sampled_peak_pct": 868.67,
+      "quota_cpu_pct": 800.0,
+      "throttled_periods_delta": 0,
+      "throttled_usec_delta": 0,
+      "oom_delta": 0,
+      "oom_kill_delta": 0,
+      "memory_max_events_delta": 25764,
+      "linux_vm_cpu_sampled_peak_pct": 96.58956109134046,
+      "min_linux_vm_available_mib": 2078.1953125,
+      "measured_window_start": "2026-12-26T16:19:54.552000+00:00",
+      "measured_window_end": "2026-12-26T16:20:16.389000+00:00",
+      "additional_memory_pressure_warning": true
+    }
+  ],
+  "scope": "Sampled generator and Linux Docker VM headroom. Not an isolated physical Windows host or production capacity guarantee. Setup samples excluded. Collector overhead equal across paired systems.",
+  "limitations": "Cgroup deltas cover observed sample interval only; short unobserved edges and Windows-side contention remain.5VU cannot establish50VU capacity."
+}

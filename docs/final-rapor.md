@@ -27,9 +27,9 @@ Kısa cevap: **Evet, seçilen kapsamda yapılabildi; ancak her kalite hedefi tut
 
 | Sonuç | Sayı | Ölçütler |
 | --- | --- | --- |
-| Karşılandı | 12 | K2 hata düzeltme, K3 hatalı girdi, K4 yetki, K5 test kapsamı, K6 statik güvenlik, K7 dinamik güvenlik, K9 yük altında hata, K11 kullanım kolaylığı, K12 erişilebilirlik, K14 standartlar, K15 kod büyüklüğü, K18 dağıtım |
+| Karşılandı | 11 | K3 hatalı girdi, K4 yetki, K5 test kapsamı, K6 statik güvenlik, K7 dinamik güvenlik, K9 yük altında hata, K11 kullanım kolaylığı, K12 erişilebilirlik, K14 standartlar, K15 kod büyüklüğü, K18 dağıtım |
 | Karşılanmadı | 3 | K1 davranışın korunması (%87,8; eşik %100), K10 kaynak kullanımı (bellek), K13 sürdürülebilirlik (kod tekrarı %3,3; eşik %3) |
-| Kısmi | 2 | K8 yanıt süresi (tarayıcıda 50 kullanıcıda 1 saniye sınırı aşılıyor), K17 efor karşılaştırması (eşiği yok) |
+| Kısmi | 3 | K2 hata düzeltme (ölçülen iki senaryoda 2/2), K8 yanıt süresi (50 VU tarayıcı üreticisi kapasite sınırı), K17 efor karşılaştırması (eşiği yok) |
 | Ölçülemedi | 1 | K16 toplam efor (yalnız kısmi gösterge) |
 
 Öne çıkan sayılar:
@@ -429,7 +429,9 @@ Kurallar da netleştirildi: ders–kullanıcı çifti benzersizdir, ikinci oluş
 
 **Kanıt.** Testler veritabanı hatasında bütün temizliğin geri alınıp yeniden denendiğini, olayın iki kez ulaşmasının zararsız olduğunu ve süren bir teslimin beklendiğini gösterir.
 
-**ASG'nin sınırları.** Grup teslimi, çoklu deneme, rubrik ve intihal denetimi taşınmadı. Bunlar gizli eksikler değil, kapsam kararlarıdır.
+**ASG'nin sınırları.** Grup teslimi, çoklu deneme, rubrik ve intihal denetimi kapsam dışında kaldı.
+
+**Yetki ve bildirimler.** Create assignment bağlantısı ve formu ders bazında yetki denetimine bağlıdır. API de yetkisiz yazmayı reddeder. Varsayılan olarak boş gelen Notify students seçilirse oluşturma olayı uygun öğrencilere iletilir. Taslak kaydı teslim olayı üretmez. Teslim olayı öğretmene bağlantı ve öğrenciye alındı bildirimi sağlar. [ASG dönüşümü](donusum/ASG.md) ve [tarayıcı senaryosu](../tests/e2e/specs/asg-notifications.spec.mjs) bu davranışları belgeler.
 
 ### 3.4 GRD: değerlendirme
 
@@ -660,7 +662,7 @@ Alan alan karşılaştırmada kullanıcı, kategori, ders, bölüm ve kayıtlar�
 | Dosya ve dizin kaydı | 9 | 0 | 9 |
 | **Toplam** | **71** | **58** | **13** |
 
-Yeni sistemde karşılığı olmayan veri **atılmadı, arşivlendi**: boş teslimler, 199 ek ayar kaydı ve teslim dışı alanlardaki 6 fiziksel dosya, özet doğrulamalı ve erişimi kısıtlı bir arşive yazıldı. Bu kapsamda arşivlenmeden kaybolan kayıt sayısı 0'dır. Araç tanımadığı veriyle karşılaşınca (ör. dolu geri bildirim, gizli etkinlik) sessizce atlamak yerine durur. İki gerçek deneme bu nedenle ilk seferde durdu ve nedenleri kayda geçirildi. Süreç kasıtlı olarak yarıda öldürülüp yeniden başlatıldığında sonuç aynı oldu.
+Yeni sistemde karşılığı olmayan veri **atılmadı, arşivlendi**: boş teslimler, 4 öğrenci bildirim ayarı dahil 199 metadata ve yapılandırma kaydı ve teslim dışı alanlardaki 6 fiziksel dosya, özet doğrulamalı ve erişimi kısıtlı bir arşive yazıldı. Bu kapsamda arşivlenmeden kaybolan kayıt sayısı 0'dır. Araç tanımadığı veriyle karşılaşınca (ör. dolu geri bildirim, gizli etkinlik) sessizce atlamak yerine durur. İki gerçek deneme bu nedenle ilk seferde durdu ve nedenleri kayda geçirildi. Süreç kasıtlı olarak yarıda öldürülüp yeniden başlatıldığında sonuç aynı oldu.
 
 #### Ders tamamlama aktarımı
 
@@ -713,14 +715,14 @@ Yeni sistemin kendi testlerinin geçmesi "eskisi gibi davranıyor" demek değild
 | Ölçüt | Eşik | Eski (Moodle) | Yeni | Karar |
 | --- | --- | --- | --- | --- |
 | K1 Davranışın korunması | %100 | Referans | 36/41 (%87,8) | Karşılanmadı |
-| K2 Hataların düzeltilmesi | %100 | İki dosya hatası gözlendi | 2/2 düzeldi | Karşılandı |
+| K2 Hataların düzeltilmesi | %100 | İki dosya hatası gözlendi | [T-FILE-08 ve 10](WBS-5-karsilastirmali-test.md) için 2/2 düzeldi | Ölçülen kapsamda karşılandı, genel kabul açık |
 | K3 Hatalı girdide 5xx | 0 | Geliştirici ayarında 500 ve yığın izi; üretim ayarında yok | 112 yanıtta 0 | Karşılandı |
 | K4 Yetkisiz erişim reddi | %100 | 13/13 | 13/13 | Karşılandı |
 | K5 Test kapsamı | satır ≥ %80, dal ≥ %60 | Eşik mutlak | satır %96,1, dal %87,9 | Karşılandı |
 | K6 Statik güvenlik | yüksek/kritik 0; yoğunluk ≤ eski | 32 yüksek/kritik; 0,5045 / 1.000 satır | 0 yüksek/kritik; 0,1276 / 1.000 satır | Karşılandı |
 | K7 Dinamik güvenlik | yüksek 0; orta ≤ eski | yüksek 1, orta 2 | yüksek 0, orta 1 | Karşılandı |
 | K8 Yanıt süresi | ≤ eski; 50 kullanıcıda p95 ≤ 1.000 ms | HTML 2.065–2.706 ms | HTML 8–71 ms; tarayıcı 5 kullanıcı 154–293 ms | Kısmi |
-| K9 Yük altında hata | < %1 | HTML %0 | %0 | Karşılandı |
+| K9 Yük altında hata | < %1 | HTML %0 | HTML %0 | Ölçülen HTML kapsamında karşılandı |
 | K10 Kaynak kullanımı | ≤ eski | Karşılaştırma tabanı | CPU düşük, bellek yüksek | Karşılanmadı |
 | K11 Kullanım kolaylığı | tamamlama ≥ %90; süre, tıklama ≤ eski; SUS ≥ 68 | %94,1; 455 sn; 82; SUS 57,0 | %97,1 (düzeltme sonrası, hesaplanan); 337 sn; 81; SUS 75,0 | Karşılandı |
 | K12 Erişilebilirlik | kritik 0; toplam ≤ eski | 0 ihlal | 0 ihlal | Karşılandı |
@@ -743,6 +745,8 @@ Yeni sistemin kendi testlerinin geçmesi "eskisi gibi davranıyor" demek değild
 
 **Dinamik tarama (K7).** Moodle'ın yüksek riskli uyarısı ve CSRF belirteci uyarısı yeni sistemde oluşmadı. Kalan orta uyarı, içerik güvenlik politikasının (CSP) eksik yapılandırılmasıdır; uygulamaya özel güvenlik başlığı katmanı yoktur. Tarama oturumsuz ve pasiftir.
 
+**ASG ve FILE ek kanıtları.** [Katman ve test filtresine göre ölçümler](asg-upload-integration.md) genel K5 oranından ayrıdır. [Oturumlu pasif tarama ve paket incelemesi](asg-upload-scan/README.md) aktif güvenlik taraması değildir. [ASG ve yükleme bellek profilleri](../ortam/testler/profile-2394487/README.md) tanı amacıyla toplandı ve K10 kararını değiştirmedi.
+
 ### 5.4 Performans: K8, K9, K10
 
 Ölçümler aynı bilgisayarda, uygulama ve veritabanına eşit işlemci ve bellek kotası verilerek, karşı sistem kapalıyken yapıldı. İki ayrı şey ölçüldü: sunucunun HTML yanıtı (k6) ve tarayıcıda içeriğin gerçekten görünür olması. Bu ayrım önemlidir; Blazor Server önce boş bir kabuk gönderir, veri sonra gelir, bu yüzden yalnız HTML süresine bakmak yeni sistemi olduğundan hızlı gösterir.
@@ -751,9 +755,9 @@ Yeni sistemin kendi testlerinin geçmesi "eskisi gibi davranıyor" demek değild
 | --- | ---: | ---: | --- |
 | HTML, 50 kullanıcı | 2.065–2.706 ms | 8–71 ms | Hata iki sistemde %0 |
 | Tarayıcı, 5 kullanıcı | 4.390–4.778 ms | 154–293 ms | Dört hedefin dördünde geçti |
-| Tarayıcı, 50 kullanıcı | yanıtların %98,8–100'ü hata | 1.750 ms | Yük üreten bilgisayar doydu |
+| Tarayıcı, 50 VU | Geçerli p95 yok | Geçerli p95 yok | Üretici kapasite kontrolünü geçmedi |
 
-Tarayıcıda 50 eşzamanlı kullanıcıyı üretmek, ölçülen sistemle aynı 8 çekirdekli bilgisayarın kapasitesini zorladı. Bu yükte yeni sistemin p95 değeri 1 saniyelik sınırın üzerindedir; K8 bu nedenle kısmi sayıldı.
+Tarayıcıda 50 eşzamanlı kullanıcıyı üretmek, ölçülen sistemle aynı 8 çekirdekli bilgisayarın kapasitesini zorladı. Önceki 1.750 ms gözlemi geçerli kabul ölçümü değildir. [Kapasite kontrolü](../ortam/testler/wbs6-profile/evidence/calibration6cpu/capacity.json) yeni sistemin dört hedefinde de başarısız oldu. K8 kısmi kaldı. [Yükleme senaryosundaki](../ortam/testler/upload-comparison/2026-12-26/README.md) 50 oturum tek hesaba aittir ve bu tabloya katılmadı.
 
 **Bellek (K10)** projenin açık bir gerilemesidir. İşlemci kullanımı yeni sistemde hiç aşılmadı ve HTML yükünde Moodle'ın çok altında kaldı (ör. katalog, 50 kullanıcı: %395'e karşı %4). Ancak bellek, özellikle veritabanı tarafında, bazı senaryolarda daha yüksek çıktı. Ayrı bir profil, yeni sistemin yükten sonraki ilk dakikada 50 boşta veritabanı bağlantısı ve yaklaşık 130 MiB tuttuğunu, altı dakika sonra 1 bağlantı ve 31 MiB'ye indiğini gösterdi. Bu, modül başına ayrı veritabanı bağlamı ve bağlantı havuzuyla ilişkiyi destekler; tek neden olduğu kanıtlanmadı.
 
@@ -863,7 +867,7 @@ Modelle birlikte karar ve kontrol listeleri, YZ kayıt şablonu, dönüşüm kay
 
 - Örnek veri küçüktür (3 ders, 15 kullanıcı); üretim büyüklüğünde veriyle ne performans ne aktarım denendi.
 - Performans tek bilgisayarda ölçüldü; tarayıcıda 50 kullanıcılık yük bu donanımın kapasitesini zorladı.
-- Davranış koruma 41 senaryoya dayanır. Hata düzeltme oranı, 16 "düzeltilecek" gereksinimin yalnız 2'sini ölçer.
+- Davranış koruma 41 senaryoya dayanır. Hata düzeltme oranı, 16 "düzeltilecek" gereksinimin yalnız 2'sini ölçer. [Saklama ve yeniden kullanım deneyleri](../ortam/testler/karsilastirma/evidence/file-retention-reuse/README.md) ayrı protokolle yapıldı. CRS kapsamındaki 12 gereksinim için hata odaklı karşılaştırma eksik.
 - Ölçümler farklı revizyonlarda yapıldı ve son sürümde topluca yinelenmedi. Kullanılabilirlik (K11) ve erişilebilirlik (K12) ölçümleri, arayüzün İngilizceye çevrilmesinden (#201) ve renk temasından (#202) önce, Türkçe arayüzde yapıldı. Sayfa yapısı ve görev akışı değişmedi; hocanın kararıyla ölçümler yeniden koşulmadı.
 - Kullanılabilirlik testi 6 katılımcılıdır ve katılımcıların bir kısmı ekip üyesidir.
 - Güvenlik taraması oturumsuz ve pasiftir; ADV ve PLAN yetki ve dinamik tarama kapsamında değildir.
@@ -873,7 +877,7 @@ Modelle birlikte karar ve kontrol listeleri, YZ kayıt şablonu, dönüşüm kay
 **Bilinçli sadeleştirmeler**
 
 - Ders başına tek kayıt yöntemi; misafir hesabı yok; gruplar yok.
-- Çoklu deneme, grup teslimi, rubrik, ölçek ve ders toplam notu yok.
+- Çoklu deneme, grup teslimi, rubrik, ölçek, ders toplam notu yok. ASG bildirimlerinin kapsamı §3.3’te açıklanmıştır.
 - Bildirimler yalnız uygulama içindedir (navbar zili); e-posta gönderilmez.
 - Dosyada yalnız bilgisayardan yükleme; taslak taşınır, geçersiz ad reddedilir.
 - "Tamamlanan dersler" kaydında eşzamanlılık belirteci yok: aynı kayıt aynı anda düzenlenirse son yazım uyarısız kazanır (ekip kararı).
@@ -966,7 +970,7 @@ Ayrıntı ve ham kayıtlar: [WBS-5](WBS-5-karsilastirmali-test.md), `ortam/testl
 | T-FILE-05 | Ders dosyası yönetim yetkisi | Aynı |
 | T-FILE-06 | Silinen dosya okunamaz | Aynı |
 | T-FILE-07 | Tek içerik, çok kayıt | Aynı |
-| T-FILE-08 | Genç taslağın korunması (D) | Düzeldi |
+| T-FILE-08 | Beş günlük etkin taslağın ve genç taslağın korunması, süresi dolanın temizlenmesi (D) | Düzeldi |
 | T-FILE-09 | Aynı adlı dosya | Aynı |
 | T-FILE-10 | Kota hesabı (D) | Düzeldi |
 | T-FILE-11 | Boyut sınırı | Aynı |

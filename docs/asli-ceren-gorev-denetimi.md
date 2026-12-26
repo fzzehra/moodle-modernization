@@ -1,5 +1,7 @@
 # Aslı Ceren — görev dağılımı ve son teslim denetimi
 
+**26.12.2026 güncellemesi.** Aşağıdaki 06.12 durumu tarihsel kayıttır. Nihai aktarım için [WBS-4 §5](WBS-4-yeni-islevler-aktarim.md#5-veri-aktarımı-2-aslı-ceren), bildirim ve yetki için [ASG](donusum/ASG.md), ölçüm için [Integration](asg-upload-integration.md), [K2 ek deneyleri](../ortam/testler/karsilastirma/evidence/file-retention-reuse/README.md) ve [WBS-6](WBS-6-kalite-olcumu.md) esas alınır.
+
 06.12.2026. Taban main75d3746 (#132 dahil); yalnız Ceren görevleri. Görev dağılımı WBS belgelerinin ad/sorumlu başlıklarıyla eşlendi. WBS-3 GRD uygulaması Fatma Zehra, WBS-5 ASG İrem/GRD Sinem, WBS-4 AUTH/CRS Seray ve K11/K12 İrem kapsamındadır; üstlenilmedi. Kullanıcı CI sonrası normal mergeyi ve ek insan onayı beklenmemesini yetkilendirdi. Tam veri aktarımı ve performans kabulü ayrı tutulur.
 
 | Görev | Durum | Gerçek kanıt / kalan koşul |

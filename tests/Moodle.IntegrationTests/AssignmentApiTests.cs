@@ -201,6 +201,11 @@ public class AssignmentApiTests(AsgFixture fixture) : IClassFixture<AsgFixture>
         using var teacher = fixture.Client(2);
         foreach (var invalid in new[] { Request() with { Title = " " }, Request() with { SectionId = 9 },
             Request() with { OpensAt = fixture.Clock.Now, DueAt = fixture.Clock.Now.AddMinutes(-1) },
+            Request() with { OpensAt = fixture.Clock.Now, CutoffAt = fixture.Clock.Now.AddMinutes(-1) },
+            Request() with { DueAt = fixture.Clock.Now, CutoffAt = fixture.Clock.Now.AddMinutes(-1) },
+            Request() with { EnabledSubmissionTypes = [] },
+            Request() with { EnabledSubmissionTypes = ["text", "text"] },
+            Request() with { EnabledSubmissionTypes = ["text", "unsupported"] },
             Request() with { EnabledSubmissionTypes = ["unsupported"] } })
             await Error(await teacher.PostAsJsonAsync("/api/v1/courses/1/assignments", invalid), HttpStatusCode.UnprocessableEntity);
         using var student = fixture.Client();

@@ -1,0 +1,37 @@
+{
+    "03": {
+        "before": {
+            "references": 0,
+            "live": false,
+            "trash": true
+        },
+        "after": {
+            "references": 0,
+            "live": false,
+            "trash": false
+        },
+        "cleanup_ms": 0.97
+    },
+    "04": {
+        "before_reuse": {
+            "references": 0,
+            "live": true,
+            "trash": false
+        },
+        "after_reuse": {
+            "references": 1,
+            "live": true,
+            "trash": false
+        },
+        "after_delete": {
+            "references": 1,
+            "live": false,
+            "trash": true
+        },
+        "after_cleanup": {
+            "references": 1,
+            "live": false,
+            "trash": false
+        }
+    }
+}

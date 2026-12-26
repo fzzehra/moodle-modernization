@@ -1,0 +1,22 @@
+[
+  {
+    "testName": "Moodle.IntegrationTests.FileDeleteBlobLockTests.Delete_waits_for_a_concurrent_holder_of_the_same_content_lock_then_orphans_the_blob",
+    "outcome": "Passed",
+    "duration": "00:00:01.9081356"
+  },
+  {
+    "testName": "Moodle.IntegrationTests.FileMaintenanceTests.FILE_BUG_04_temizlik_calisirken_icerik_yeniden_kullanilirsa_silinmez(reuse: \"new_entry\")",
+    "outcome": "Passed",
+    "duration": "00:00:00.6053172"
+  },
+  {
+    "testName": "Moodle.IntegrationTests.FileMaintenanceTests.FILE_BUG_04_temizlik_calisirken_icerik_yeniden_kullanilirsa_silinmez(reuse: \"orphaned_at_null\")",
+    "outcome": "Passed",
+    "duration": "00:00:00.0823099"
+  },
+  {
+    "testName": "Moodle.IntegrationTests.FileMaintenanceTests.FILE_BR_04_BUG_03_copte_suresi_dolan_kayit_kalici_silinir_yeni_cope_atilan_kalir",
+    "outcome": "Passed",
+    "duration": "00:00:00.6055434"
+  }
+]

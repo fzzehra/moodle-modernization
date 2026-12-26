@@ -313,6 +313,104 @@ a{display:inline-block;color:#156294;margin-top:8px;font-weight:600}
 <td>K4 kapsam dışı erişimi engeller. Liste ve talep gizliliği karar verme izninden ayrıdır.</td>
 </tr>
 <tr>
+<td><b>ADV-FR-04</b><small>ADV</small><span class="tag">yeni</span></td>
+<td><div>Moodle çekirdeğinde danışman onaylı kayıt bildirimi yok</div><small>uygulanamaz</small></td>
+<td><div>Onay gerektiren talebi etkin danışmana SignalR ile canlı bildirme</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>`AdvNotificationTests.Request_and_decision_notify_only_the_assigned_advisor_then_student(decision: Approve, type: &quot;enrolment_approved&quot;)`; `AdvNotificationTests.Request_and_decision_notify_only_the_assigned_advisor_then_student(decision: Reject, type: &quot;enrolment_rejected&quot;)`; `request and decision reach the bell live; opening keeps it unread, clicking marks it read`</div><a href="../tests/e2e/specs/notifications.spec.mjs#L67" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>EnrolmentRequestCreated yalnızca atanmış danışmana enrolment_requested bildirimi oluşturdu. E2E’de zil sayacı arttı ve bildirim danışmanın talep listesine açıldı.</td>
+</tr>
+<tr>
+<td><b>ADV-FR-05</b><small>ADV</small><span class="tag">yeni</span></td>
+<td><div>Moodle çekirdeğinde danışman onaylı kayıt bildirimi yok</div><small>uygulanamaz</small></td>
+<td><div>Öğrenciye onay bildirimini canlı gösterme ve doğru talep detayına yönlendirme</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>`AdvNotificationTests.Request_and_decision_notify_only_the_assigned_advisor_then_student(decision: Approve, type: &quot;enrolment_approved&quot;)`; advisor approval reaches the open student bell live and links to the approved request</div><a href="../tests/e2e/specs/notifications.spec.mjs#L102" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>EnrolmentRequestDecided (Approved) öğrenciye enrolment_approved bildirimi oluşturdu. SignalR ile açık zil sayfa yenilenmeden güncellendi. Tıklanınca talep numarası ve Approved durumu doğrulandı.</td>
+</tr>
+<tr>
+<td><b>ADV-FR-05</b><small>ADV</small><span class="tag">yeni</span></td>
+<td><div>Moodle çekirdeğinde danışman onaylı kayıt bildirimi yok</div><small>uygulanamaz</small></td>
+<td><div>Öğrenciye ret bildirimini gönderme ve talep bağlantısını oluşturma</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>`AdvNotificationTests.Request_and_decision_notify_only_the_assigned_advisor_then_student(decision: Reject, type: &quot;enrolment_rejected&quot;)`; `request and decision reach the bell live; opening keeps it unread, clicking marks it read`</div><a href="../tests/Moodle.IntegrationTests/AdvNotificationTests.cs#L92" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>EnrolmentRequestDecided (Rejected) için alıcı ve talep detayının URL’si Integration testinde doğrulandı. E2E’de öğrenci zilinde ret görüldü. Ret bağlantısına tıklama sınanmadı.</td>
+</tr>
+<tr>
+<td><b>ADV-FR-04</b><small>ADV</small><span class="tag">yeni</span></td>
+<td><div>Moodle çekirdeğinde danışman onaylı kayıt bildirimi yok</div><small>uygulanamaz</small></td>
+<td><div>Otomatik onayda danışmana ve öğrenciye bildirim göndermeme</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>AdvNotificationTests.Automatic_approval_does_not_notify_either_party</div><a href="../tests/Moodle.IntegrationTests/AdvNotificationTests.cs#L110" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>AutoApproved durumunda olay dağıtımından sonra iki taraf için de bildirim oluşmadı.</td>
+</tr>
+<tr>
+<td><b>ADV-FR-04</b><small>ADV</small><span class="tag">yeni</span></td>
+<td><div>Moodle çekirdeğinde danışman onaylı kayıt bildirimi yok</div><small>uygulanamaz</small></td>
+<td><div>Geri alınan kayıt talebinde danışmana bildirim göndermeme</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>AdvNotificationTests.Rolled_back_submission_does_not_notify_the_advisor</div><a href="../tests/Moodle.IntegrationTests/AdvNotificationTests.cs#L118" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Olay yazımından sonraki hata talep işlemini geri aldı. Dağıtım sonrasında bildirim oluşmadı.</td>
+</tr>
+<tr>
+<td><b>ADV-FR-05</b><small>ADV</small><span class="tag">yeni</span></td>
+<td><div>Moodle çekirdeğinde danışman onaylı kayıt bildirimi yok</div><small>uygulanamaz</small></td>
+<td><div>Geri alınan ret kararında öğrenciye bildirim göndermeme</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>AdvNotificationTests.Rolled_back_decision_keeps_only_the_request_notification</div><a href="../tests/Moodle.IntegrationTests/AdvNotificationTests.cs#L126" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Ret işlemi geri alınınca yalnızca danışmanın ilk talep bildirimi kaldı. Onay işleminin geri alınması bu senaryoda sınanmadı.</td>
+</tr>
+<tr>
+<td><b>ASG-FR-01</b><small>ASG</small><span class="tag">korunan</span></td>
+<td><div>Ödev, belirtilen derste ve bölümde hem öğretmene hem derse kayıtlı öğrenciye görünür.</div><small>geçti</small></td>
+<td><div>İki sistemde de ödev doğru derste ve bölümde hem öğretmene hem öğrenciye göründü. Okuma senaryosu, yazma yapılmadı.</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-ASG-02</div><a href="../ortam/testler/karsilastirma/evidence/t-asg-02/kayit.json" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İki sistemde de beklenen davranış doğrulandı.</td>
+</tr>
+<tr>
+<td><b>ASG-FR-03</b><small>ASG</small><span class="tag">korunan</span></td>
+<td><div>Liste teslim eden ve teslim etmeyen öğrencileri doğru sayıda ayırt eder.</div><small>geçti</small></td>
+<td><div>İki sistem de 10 öğrenciyi 6 teslim etti / 4 teslim etmedi olarak ayırt etti.</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-ASG-03</div><a href="../ortam/testler/karsilastirma/evidence/t-asg-03/kayit.json" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İki sistemde de beklenen davranış doğrulandı.</td>
+</tr>
+<tr>
+<td><b>ASG-NFR-01</b><small>ASG</small><span class="tag">korunan</span></td>
+<td><div>Başka öğrenciye ait teslim verisi dönmez.</div><small>geçti</small></td>
+<td><div>İki sistem de başka öğrencinin teslim verisini vermedi; HTTP kodları ürün sözleşmesine göre farklı. Pozitif kontrol (teslimin gerçekten var ve okunabilir olduğu) her iki sistemde de geçti.</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-ASG-05</div><a href="../ortam/testler/karsilastirma/evidence/t-asg-05/kayit.json" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İki sistemde de beklenen davranış doğrulandı.</td>
+</tr>
+<tr>
+<td><b>ASG-FR-02;ASG-BR-01</b><small>ASG</small><span class="tag">korunan</span></td>
+<td><div>Metin yeniden açıldığında kalır. Onaysız ödevde durum doğrudan gönderildi olur. Onaylı ödevde önce taslak olur, ayrıca gönderilince gönderildi olur.</div><small>geçti</small></td>
+<td><div>İki sistemde de metin yeniden açıldığında kaldı; onaysız ödevde doğrudan gönderildi, onaylı ödevde önce taslak oldu, ayrıca gönderilince gönderildi oldu.</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-ASG-01</div><a href="../ortam/testler/karsilastirma/evidence/t-asg-01/kayit.json" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İki sistemde de beklenen davranış doğrulandı.</td>
+</tr>
+<tr>
+<td><b>ASG-BR-02</b><small>ASG</small><span class="tag">korunan</span></td>
+<td><div>Kesimden sonra teslim reddedilir, veri değişmez. Ödev yeniden açılınca aynı öğrenci normal şekilde teslim edebilir.</div><small>geçti</small></td>
+<td><div>İki sistem de kesim sonrası teslimi reddetti; veri değişmedi. İkisinde de yeniden açılınca teslim başarılı oldu.</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-ASG-04</div><a href="../ortam/testler/karsilastirma/evidence/t-asg-04/kayit.json" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İki sistemde de beklenen davranış doğrulandı.</td>
+</tr>
+<tr>
+<td><b>ASG-FR-01</b><small>ASG</small><span class="tag">bilinçli değiştirilen</span></td>
+<td><div>İçerik değişimini tüm etkin katılımcılara bildir</div><small>doğrulanmadı</small></td>
+<td><div>Notify students yalnız etkin öğrencilere gönderir</div><small>geçti</small></td>
+<td><strong>kısmi</strong><div>ASG notification recipients and links</div><a href="https://github.com/fzzehra/moodle-modernization/blob/60c3d386eb2a77ac472128d43874f2250d814200/tests/e2e/specs/asg-notifications.spec.mjs" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>NTF §7. Eski davranış sözleşmeden, yeni sonuç Chromium koşusundan.</td>
+</tr>
+<tr>
+<td><b>ASG-FR-02</b><small>ASG</small><span class="tag">bilinçli değiştirilen</span></td>
+<td><div>Öğretmen bildirimi varsayılan kapalı</div><small>doğrulanmadı</small></td>
+<td><div>Her teslimde öğretmene teslim bağlantısı</div><small>geçti</small></td>
+<td><strong>kısmi</strong><div>ASG notification recipients and links</div><a href="https://github.com/fzzehra/moodle-modernization/blob/60c3d386eb2a77ac472128d43874f2250d814200/tests/e2e/specs/asg-notifications.spec.mjs" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>NTF §7. Eski davranış sözleşmeden, yeni sonuç Chromium koşusundan.</td>
+</tr>
+<tr>
+<td><b>ASG-FR-02</b><small>ASG</small><span class="tag">korunan</span></td>
+<td><div>Öğrenciye teslim özeti</div><small>doğrulanmadı</small></td>
+<td><div>Öğrenciye teslim alındı bağlantısı</div><small>geçti</small></td>
+<td><strong>kısmi</strong><div>ASG notification recipients and links</div><a href="https://github.com/fzzehra/moodle-modernization/blob/60c3d386eb2a77ac472128d43874f2250d814200/tests/e2e/specs/asg-notifications.spec.mjs" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>NTF §7. Eski davranış sözleşmeden, yeni sonuç Chromium koşusundan.</td>
+</tr>
+<tr>
 <td><b>CRS-FR-01</b><small>CRS</small><span class="tag">korunan</span></td>
 <td><div>Geçerli kategoride ders açma</div><small>geçti</small></td>
 <td><div>SENG kategorisinde ders oluşturma</div><small>geçti</small></td>
@@ -605,6 +703,391 @@ a{display:inline-block;color:#156294;margin-top:8px;font-weight:600}
 <td><div>İşlemsel olay kaydı ve uzantı dağıtımı</div><small>geçti (yeni sistem testleri)</small></td>
 <td><strong>kısmi</strong><div>CrsEventsPostgresTests, CrsEventExtensionTests</div><a href="izlenebilirlik.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
 <td>FR-10 ve NFR-07 olay kaydını kapsıyor. Moodle olayları ayrı çalıştırılmadı.</td>
+</tr>
+<tr>
+<td><b>FILE-FR-01;FILE-BR-12</b><small>FILE</small><span class="tag">korunan</span></td>
+<td><div>Taslak yükleme ve sahiplik</div><small>geçti</small></td>
+<td><div>1 MiB yükleme ve kendi içerik özeti doğru</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-FILE-01</div><a href="../ortam/testler/karsilastirma/evidence/t-file-01/kayit.json" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>1 MiB yükleme ve kendi içerik özeti doğru; diğer kullanıcı içerik alamadı.</td>
+</tr>
+<tr>
+<td><b>FILE-FR-02</b><small>FILE</small><span class="tag">bilinçli değiştirilen</span></td>
+<td><div>Taslağı kalıcı alana kopyalama</div><small>geçti</small></td>
+<td><div>İki sistemde kalıcı kayıt oluştu</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-FILE-02</div><a href="../ortam/testler/karsilastirma/evidence/t-file-02/kayit.json" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İki sistemde kalıcı kayıt oluştu; Moodle taslağı tuttu, yeni sistem tüketti.</td>
+</tr>
+<tr>
+<td><b>FILE-FR-03</b><small>FILE</small><span class="tag">korunan</span></td>
+<td><div>Kalıcı dosyayı indirme</div><small>geçti</small></td>
+<td><div>Kalıcı içerik HTTP 200</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-FILE-03</div><a href="../ortam/testler/karsilastirma/evidence/t-file-03/kayit.json" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Kalıcı içerik HTTP 200; boyut ve SHA-256 eşleşti.</td>
+</tr>
+<tr>
+<td><b>FILE-FR-04</b><small>FILE</small><span class="tag">korunan</span></td>
+<td><div>Anonim erişimi engelleme</div><small>geçti</small></td>
+<td><div>Anonim istemci dosya içeriğini alamadı.</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-FILE-04</div><a href="../ortam/testler/karsilastirma/evidence/t-file-04/kayit.json" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Anonim istemci dosya içeriğini alamadı.</td>
+</tr>
+<tr>
+<td><b>FILE-FR-13</b><small>FILE</small><span class="tag">korunan</span></td>
+<td><div>Ders dosyası yönetimi</div><small>geçti</small></td>
+<td><div>Öğretmen yönetimi geçti</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-FILE-05</div><a href="../ortam/testler/karsilastirma/evidence/t-file-05/kayit.json" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Öğretmen yönetimi geçti; öğrenci yönetimi reddedildi. Okuma ile yönetim aynı yetki sayılmadı.</td>
+</tr>
+<tr>
+<td><b>FILE-FR-05</b><small>FILE</small><span class="tag">korunan</span></td>
+<td><div>Mantıksal silme</div><small>geçti</small></td>
+<td><div>Mantıksal silmeden sonra kalıcı dosya okunamadı</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-FILE-06</div><a href="../ortam/testler/karsilastirma/evidence/t-file-06/kayit.json" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Mantıksal silmeden sonra kalıcı dosya okunamadı; DB/depo durumu kaydedildi.</td>
+</tr>
+<tr>
+<td><b>FILE-FR-06;FILE-BR-13;FILE-BR-14</b><small>FILE</small><span class="tag">korunan</span></td>
+<td><div>İçerik tekilleştirme</div><small>geçti</small></td>
+<td><div>Tek içerik ve kalan referans doğrulandı</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-FILE-07</div><a href="../ortam/testler/karsilastirma/evidence/t-file-07/kayit.json" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Tek içerik ve kalan referans doğrulandı; son referans/çöp/temizlik kaydedildi. Retention farkı ayrıca açık.</td>
+</tr>
+<tr>
+<td><b>FILE-FR-12;FILE-BUG-02</b><small>FILE</small><span class="tag">iyileştirilen</span></td>
+<td><div>Taslak temizleme</div><small>hata gözlendi</small></td>
+<td><div>Eski sistem son etkinliği yeni 5 günlük taslağı sildi</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-FILE-08</div><a href="../ortam/testler/karsilastirma/evidence/t-file-08/kayit.json" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Eski sistem son etkinliği yeni 5 günlük taslağı sildi; yeni korudu. Genç taslak korundu, gerçekten eski taslak temizlendi.</td>
+</tr>
+<tr>
+<td><b>FILE-FR-07</b><small>FILE</small><span class="tag">korunan</span></td>
+<td><div>Ad çakışmasını çözme</div><small>geçti</small></td>
+<td><div>İkinci aynı adlı dosya benzersiz adla kabul edildi</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-FILE-09</div><a href="../ortam/testler/karsilastirma/evidence/t-file-09/kayit.json" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İkinci aynı adlı dosya benzersiz adla kabul edildi; ilk kayıt korundu.</td>
+</tr>
+<tr>
+<td><b>FILE-FR-09;FILE-BUG-01</b><small>FILE</small><span class="tag">iyileştirilen</span></td>
+<td><div>Kota hesabı</div><small>hata gözlendi</small></td>
+<td><div>Moodle iki klasörde aynı 600 KiB dosyayı 614.400 bayt saydı</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-FILE-10</div><a href="../ortam/testler/karsilastirma/evidence/t-file-10/kayit.json" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Moodle iki klasörde aynı 600 KiB dosyayı 614.400 bayt saydı; yeni 1.228.800 saydı. Aşan yükleme reddi ve DB/disk değişmezliği doğrulandı.</td>
+</tr>
+<tr>
+<td><b>FILE-FR-08</b><small>FILE</small><span class="tag">korunan</span></td>
+<td><div>Boyut sınırı</div><small>geçti</small></td>
+<td><div>50 KiB sınırında 100 KiB reddedildi</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-FILE-11</div><a href="../ortam/testler/karsilastirma/evidence/t-file-11/kayit.json" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>50 KiB sınırında 100 KiB reddedildi; DB/disk farkı yok.</td>
+</tr>
+<tr>
+<td><b>FILE-FR-10</b><small>FILE</small><span class="tag">bilinçli değiştirilen</span></td>
+<td><div>Dosya adı doğrulama</div><small>geçti</small></td>
+<td><div>256 karakter ad reddedildi</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-FILE-12</div><a href="../ortam/testler/karsilastirma/evidence/t-file-12/kayit.json" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>256 karakter ad reddedildi; geçersiz karakterleri Moodle temizledi, yeni sistem reddetti. 5xx yok.</td>
+</tr>
+<tr>
+<td><b>FILE-FR-10</b><small>FILE</small><span class="tag">korunan</span></td>
+<td><div>Boş dosya kontrolü</div><small>geçti</small></td>
+<td><div>Boş multipart dosyası reddedildi</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-FILE-13</div><a href="../ortam/testler/karsilastirma/evidence/t-file-13/kayit.json" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Boş multipart dosyası reddedildi; DB/disk kalıntısı yok.</td>
+</tr>
+<tr>
+<td><b>FILE-FR-11</b><small>FILE</small><span class="tag">korunan</span></td>
+<td><div>Virüs tarama</div><small>geçti</small></td>
+<td><div>Temiz kontrol kabul</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-FILE-14</div><a href="../ortam/testler/karsilastirma/evidence/t-file-14/kayit.json" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Temiz kontrol kabul; EICAR Moodle enfeksiyon mesajı / yeni 422 virus_detected ile reddedildi. Kalıntı yok.</td>
+</tr>
+<tr>
+<td><b>FILE-NFR-01</b><small>FILE</small><span class="tag">korunan</span></td>
+<td><div>Eşzamanlı indirme</div><small>geçti</small></td>
+<td><div>50 bağımsız oturum</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-FILE-15</div><a href="../ortam/testler/karsilastirma/evidence/t-file-15/kayit.json" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>50 bağımsız oturum; 1 MiB/SHA-256 her yanıtta doğru. Eski/yeni p95 medyanı 90,57 / 42,57 ms; hata sıfır.</td>
+</tr>
+<tr>
+<td><b>FILE-NFR-02</b><small>FILE</small><span class="tag">korunan</span></td>
+<td><div>Kesilen yüklemeyi temizleme</div><small>geçti</small></td>
+<td><div>5 MiB bildirilen yüklemede 1 MiB sonrası TCP kesildi</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-FILE-16</div><a href="../ortam/testler/karsilastirma/evidence/t-file-16/kayit.json" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>5 MiB bildirilen yüklemede 1 MiB sonrası TCP kesildi; 5 sn sonra DB/kalıcı/geçici upload depo farkı yok.</td>
+</tr>
+<tr>
+<td><b>FILE-BR-04;FILE-BUG-03</b><small>FILE</small><span class="tag">iyileştirilen</span></td>
+<td><div>Çöp temizliği dosyanın çöpe atılma zamanına bakmadan çöpü toptan boşaltır.</div><small>hata gözlendi</small></td>
+<td><div>Çöpteki dosya, çöpe atıldıktan sonra bekleme süresi (varsayılan 24 saat) dolunca kalıcı silinir.</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-FILE-07, FileMaintenanceTests.FILE_BR_04_BUG_03_copte_suresi_dolan_kayit_kalici_silinir_yeni_cope_atilan_kalir</div><a href="../ortam/testler/karsilastirma/evidence/t-file-07/kayit.json" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Moodle yeni atılan dosyayı da hemen silebiliyordu; yeni sistem süre dolmadan silmez. Eski hata WBS-1’deki ek denemede gözlendi.</td>
+</tr>
+<tr>
+<td><b>FILE-BR-05</b><small>FILE</small><span class="tag">korunan</span></td>
+<td><div>4 günden eski taslaklar temizlik göreviyle silinir.</div><small>geçti (tarihsel)</small></td>
+<td><div>Son etkinliğinden bu yana süresi (varsayılan 96 saat) dolan taslak silinir, genç taslak kalır.</div><small>geçti</small></td>
+<td><strong>kısmi</strong><div>T-FILE-08, FileRetentionRulesTests.FILE_BR_05_son_etkinligi_sure_kadar_eski_taslak_silinir</div><a href="WBS-1-analiz.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Süre korundu. Eski sistem sonucu yalnız WBS-1’deki koşudan; WBS-5 koşusunda Moodle eski taslağı silmedi, o koşu bu satıra kanıt sayılmadı.</td>
+</tr>
+<tr>
+<td><b>FILE-BUG-04</b><small>FILE</small><span class="tag">iyileştirilen</span></td>
+<td><div>Aynı içerik silinirken yeniden yüklenirse kullanılan dosyanın kaybolabileceği bir yarış durumu vardır.</div><small>doğrulanmadı</small></td>
+<td><div>Temizlik, içeriği kilitleyip kullanımda olmadığını yeniden denetlemeden diskten silmez.</div><small>geçti</small></td>
+<td><strong>kısmi</strong><div>FileMaintenanceTests.FILE_BUG_04_temizlik_calisirken_icerik_yeniden_kullanilirsa_silinmez, FileMaintenanceTests.FILE_BR_01_BUG_04_paylasilan_icerik_son_kayit_silinip_sure_dolunca_diskten_silinir</div><a href="../tests/Moodle.IntegrationTests/FileMaintenanceTests.cs" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Eski sistemdeki risk yalnız kaynaktan okundu (public/lib/filestorage/file_system.php:234-241), testle gösterilmedi.</td>
+</tr>
+<tr>
+<td><b>GRD-FR-01</b><small>GRD</small><span class="tag">korunan</span></td>
+<td><div>Öğretmen ödev notunu kaydeder; not formda, öğrenci raporunda ve not defterinde görünür.</div><small>geçti</small></td>
+<td><div>PUT …/grade ile not kaydedilir; puan not ekranında, öğrenci raporunda ve not defterinde görünür.</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-GRD-01</div><a href="../ortam/testler/karsilastirma/evidence/t-grd-01/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İki sistemde de 100 puan aynı denemeye kaydedildi ve öğrenci raporunda göründü.</td>
+</tr>
+<tr>
+<td><b>GRD-FR-01</b><small>GRD</small><span class="tag">korunan</span></td>
+<td><div>Eski bir denemenin notu düzeltilince not defterindeki puan değişmez.</div><small>doğrulanmadı</small></td>
+<td><div>Daha yeni deneme varsa eski denemenin puanı kaydedilir ama not defterine aktarılmaz.</div><small>geçti</small></td>
+<td><strong>kısmi</strong><div>GrdGradeEndpointTests.GRD_FR_01_attempts_are_stored_separately_and_gradebook_follows_the_latest_attempt</div><a href="../tests/Moodle.IntegrationTests/GrdGradeEndpointTests.cs" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Eski sistemde bu senaryo ayrıca koşulmadı.</td>
+</tr>
+<tr>
+<td><b>GRD-FR-01</b><small>GRD</small><span class="tag">yeni</span></td>
+<td><div>İki kişinin aynı notu aynı anda değiştirmesine karşı sürüm kontrolü yok.</div><small>doğrulanmadı</small></td>
+<td><div>Eski sürümle yapılan kayıt 409 ile reddedilir, puan korunur.</div><small>geçti</small></td>
+<td><strong>kısmi</strong><div>GrdGradeEndpointTests.GRD_FR_01_stale_or_unknown_version_returns_409_and_keeps_the_score</div><a href="../tests/Moodle.IntegrationTests/GrdGradeEndpointTests.cs" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Bir öğretmenin değişikliği diğerininkini sessizce ezmesin diye eklendi. Moodle tarafı ölçülmedi.</td>
+</tr>
+<tr>
+<td><b>GRD-BR-01</b><small>GRD</small><span class="tag">korunan</span></td>
+<td><div>Kilitli not ödevden gelen yeni puanla değişmez.</div><small>geçti</small></td>
+<td><div>Kilitli nota yazma 409 grade_locked ile reddedilir.</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-GRD-01</div><a href="../ortam/testler/karsilastirma/evidence/t-grd-01/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İki sistemde de kilitli 85 korundu. Moodle puan alanını kapatır, yeni sistem hata kodu döndürür.</td>
+</tr>
+<tr>
+<td><b>GRD-BR-01</b><small>GRD</small><span class="tag">korunan</span></td>
+<td><div>Not defterinde elle değiştirilen not ödevden gelen puanla ezilmez.</div><small>geçti</small></td>
+<td><div>Elle değiştirilmiş nota yazma 409 grade_overridden ile reddedilir.</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-GRD-01</div><a href="../ortam/testler/karsilastirma/evidence/t-grd-01/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İki sistemde de elle verilen 72 korundu, korumasız 90 ise 88 oldu.</td>
+</tr>
+<tr>
+<td><b>GRD-FR-02</b><small>GRD</small><span class="tag">korunan</span></td>
+<td><div>Öğrenci kendi ders raporunda görünür notunu okur.</div><small>geçti</small></td>
+<td><div>Öğrenci My grades sayfasında yalnız kendi notlarını görür.</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-GRD-02</div><a href="../ortam/testler/karsilastirma/evidence/t-grd-02/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İki sistemde de görünür 85 okundu.</td>
+</tr>
+<tr>
+<td><b>GRD-FR-02</b><small>GRD</small><span class="tag">bilinçli değiştirilen</span></td>
+<td><div>Not gizlenince öğrenci puanı göremez.</div><small>geçti</small></td>
+<td><div>Gizli notun satırı kalır, puanı boş gösterilir.</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-GRD-02</div><a href="../ortam/testler/karsilastirma/evidence/t-grd-02/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İki sistem de puanı açıklamadı. Bu koşuda Moodle satırı kaldırdı, yeni sistem boş puanla gösterdi; tek ve sabit davranış seçildi.</td>
+</tr>
+<tr>
+<td><b>GRD-FR-02</b><small>GRD</small><span class="tag">korunan</span></td>
+<td><div>Not kalemi gizlenince öğrenci puanı göremez.</div><small>geçti</small></td>
+<td><div>Gizli kalem öğrenci raporunda hiç listelenmez.</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-GRD-02</div><a href="../ortam/testler/karsilastirma/evidence/t-grd-02/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İki sistemde de gizli kalemin satırı ve puanı görünmedi.</td>
+</tr>
+<tr>
+<td><b>GRD-FR-02</b><small>GRD</small><span class="tag">korunan</span></td>
+<td><div>Not belirli bir zamana kadar gizlenebilir.</div><small>doğrulanmadı</small></td>
+<td><div>Gizlilik süresi sunucu saatine göre değerlendirilir.</div><small>geçti</small></td>
+<td><strong>kısmi</strong><div>GrdReportEndpointTests.GRD_FR_02_hidden_until_uses_server_time</div><a href="../tests/Moodle.IntegrationTests/GrdReportEndpointTests.cs" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Moodle davranışı yalnız kaynaktan okundu (public/lib/grade/grade_grade.php:626).</td>
+</tr>
+<tr>
+<td><b>GRD-FR-02</b><small>GRD</small><span class="tag">korunan</span></td>
+<td><div>Kullanıcı raporunda geri bildirim sütunu biçimlendirilmiş metni gösterir.</div><small>doğrulanmadı</small></td>
+<td><div>My grades sayfasında son notlandırılan denemenin geri bildirimi düz metin olarak gösterilir.</div><small>geçti</small></td>
+<td><strong>kısmi</strong><div>GrdReportEndpointTests.GRD_FR_02_feedback_comes_from_the_latest_graded_attempt_of_the_session_student, GrdBlazorTests.GRD_FR_02_my_grades_shows_feedback_as_text_and_marks_missing_feedback</div><a href="donusum/GRD.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Geri bildirimin görünmesi korundu. Moodle metni biçimlendirir (HTML), yeni sistem HTML işlemez: daha basit ve sayfaya kod sokulamaz. Moodle tarafı yalnız kaynaktan okundu (public/grade/report/user/classes/report/user.php:879-902).</td>
+</tr>
+<tr>
+<td><b>GRD-FR-02</b><small>GRD</small><span class="tag">korunan</span></td>
+<td><div>Gizli notun geri bildirimi öğrenciye gösterilmez.</div><small>doğrulanmadı</small></td>
+<td><div>Gizli not veya kalemin geri bildirim metni yanıta hiç konmaz.</div><small>geçti</small></td>
+<td><strong>kısmi</strong><div>GrdReportEndpointTests.GRD_FR_02_feedback_of_hidden_grades_and_items_never_reaches_the_response</div><a href="../tests/Moodle.IntegrationTests/GrdReportEndpointTests.cs" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Moodle davranışı yalnız kaynaktan okundu.</td>
+</tr>
+<tr>
+<td><b>GRD-FR-03</b><small>GRD</small><span class="tag">korunan</span></td>
+<td><div>Not defterinde yalnız notlandırılan öğrenciler satır olarak görünür.</div><small>geçti</small></td>
+<td><div>Gradebook yalnız dersin etkin öğrencilerini listeler; öğretmen ve asistan görünmez.</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-GRD-03, GrdRealCrsGradebookTests.T_GRD_03_gradebook_pages_only_active_students_from_real_crs</div><a href="../ortam/testler/karsilastirma/evidence/t-grd-03/2026-12-08-backfill/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İlk koşuda yeni sistem öğretmen ve asistanı da listeledi; hata düzeltildi (#67) ve yeniden koşuldu.</td>
+</tr>
+<tr>
+<td><b>GRD-FR-03</b><small>GRD</small><span class="tag">korunan</span></td>
+<td><div>Henüz notlanmamış ödevin not kalemi not defterinde görünür.</div><small>geçti</small></td>
+<td><div>Not kalemi ödevle birlikte açılır ve puan girilmeden görünür.</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-GRD-03</div><a href="../ortam/testler/karsilastirma/evidence/t-grd-03/2026-12-08-backfill/NOT.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İlk koşuda kalem yoktu; düzeltildi (#149). Son koşuda örnek veri ödevlerinin kalemleri aktarımdaki tamamlama adımıyla (backfill) oluşturuldu.</td>
+</tr>
+<tr>
+<td><b>GRD-FR-03</b><small>GRD</small><span class="tag">korunan</span></td>
+<td><div>Not defteri öğrencileri adlarıyla gösterir.</div><small>doğrulanmadı</small></td>
+<td><div>Gradebook ad soyadı gösterir; yoksa kullanıcı adı, o da okunamazsa numara.</div><small>geçti</small></td>
+<td><strong>kısmi</strong><div>GrdRealCrsGradebookTests.GRD_FR_03_names_come_from_identity_with_username_fallback_and_skip_deleted, GrdBlazorTests.GRD_FR_03_gradebook_shows_names_and_falls_back_to_the_number</div><a href="../tests/Moodle.IntegrationTests/GrdRealCrsGradebookTests.cs" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Eski sistemle ad gösterimi ayrıca karşılaştırılmadı.</td>
+</tr>
+<tr>
+<td><b>GRD-FR-03</b><small>GRD</small><span class="tag">taşınmayan</span></td>
+<td><div>Not defterinde gruba göre süzme yapılabilir.</div><small>doğrulanmadı</small></td>
+<td><div>Grup filtresi yok; groupId yok sayılır.</div><small>geçti</small></td>
+<td><strong>kapsam dışı</strong><div>GrdReportEndpointTests.GRD_FR_03_gradebook_is_paged_by_cursor_and_limit_and_group_is_ignored</div><a href="donusum/GRD.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Gruplar projenin kapsamında değil.</td>
+</tr>
+<tr>
+<td><b>GRD-FR-04</b><small>GRD</small><span class="tag">korunan</span></td>
+<td><div>Kilitli not hücresinde kilit simgesi vardır.</div><small>geçti</small></td>
+<td><div>Kilitli hücrede simge ve ekran okuyucu metni gösterilir.</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-GRD-06</div><a href="wbs5-grd-karsilastirma.md#t-grd-06-tarayıcı-kontrolü" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İki sistemde de durum renk dışı bir simgeyle ayrıldı.</td>
+</tr>
+<tr>
+<td><b>GRD-FR-04</b><small>GRD</small><span class="tag">korunan</span></td>
+<td><div>Elle değiştirilmiş not hücresinde kalem simgesi vardır.</div><small>geçti</small></td>
+<td><div>Elle değiştirilmiş hücrede ayrı bir simge ve metin gösterilir.</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-GRD-06</div><a href="wbs5-grd-karsilastirma.md#t-grd-06-tarayıcı-kontrolü" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İki sistemde de kilitten ayrı bir simgeyle gösterildi.</td>
+</tr>
+<tr>
+<td><b>GRD-FR-04</b><small>GRD</small><span class="tag">iyileştirilen</span></td>
+<td><div>Hem kilitli hem elle değiştirilmiş hücrede iki simge birlikte görünür; hücrenin okunan adı yalnız Overridden.</div><small>geçti</small></td>
+<td><div>İki simge birlikte görünür; hücrenin okunan adı iki durumu da söyler.</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-GRD-06</div><a href="wbs5-grd-karsilastirma.md#t-grd-06-tarayıcı-kontrolü" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Ekran okuyucu kullanan kişi kilit bilgisini de duyar.</td>
+</tr>
+<tr>
+<td><b>GRD-BR-02</b><small>GRD</small><span class="tag">korunan</span></td>
+<td><div>Kalemin alt ve üst sınırı (0 ve 100) kabul edilir.</div><small>geçti</small></td>
+<td><div>0 ve 100 kaydedilir.</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-GRD-04</div><a href="../ortam/testler/karsilastirma/evidence/t-grd-04/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İki sistemde de sınır değerler kaydedildi.</td>
+</tr>
+<tr>
+<td><b>GRD-BR-02</b><small>GRD</small><span class="tag">korunan</span></td>
+<td><div>Sınır dışı puan (-1, 101) form hatasıyla reddedilir.</div><small>geçti</small></td>
+<td><div>Sınır dışı puan 422 ile reddedilir, önceki puan korunur.</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-GRD-04</div><a href="../ortam/testler/karsilastirma/evidence/t-grd-04/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İki sistem de reddetti; Moodle form hatası, yeni sistem hata kodu döndürür.</td>
+</tr>
+<tr>
+<td><b>GRD-BR-02</b><small>GRD</small><span class="tag">yeni</span></td>
+<td><div>Beşten fazla ondalık basamaklı puan için davranış ölçülmedi.</div><small>doğrulanmadı</small></td>
+<td><div>Beşten fazla ondalık basamak yuvarlanmadan reddedilir.</div><small>geçti</small></td>
+<td><strong>kısmi</strong><div>GrdValidationTests.GRD_BR_02_scores_with_more_than_five_decimals_are_rejected_instead_of_rounded</div><a href="../tests/Moodle.UnitTests/GrdValidationTests.cs" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Girilen puan sessizce değişmesin diye eklendi.</td>
+</tr>
+<tr>
+<td><b>GRD-NFR-01</b><small>GRD</small><span class="tag">korunan</span></td>
+<td><div>Öğrenci başka öğrencinin not raporunu açamaz.</div><small>geçti</small></td>
+<td><div>İstekte öğrenci seçilemez; 400 döner ve not verisi gelmez.</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-GRD-05</div><a href="../ortam/testler/karsilastirma/evidence/t-grd-05/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İki sistem de veri vermedi; Moodle izin hatası, yeni sistem 400 döndürür.</td>
+</tr>
+<tr>
+<td><b>GRD-NFR-01</b><small>GRD</small><span class="tag">korunan</span></td>
+<td><div>Öğrenci öğretmenin not defterini açamaz.</div><small>geçti</small></td>
+<td><div>Gradebook isteği öğrenciye 403 döner.</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-GRD-05</div><a href="../ortam/testler/karsilastirma/evidence/t-grd-05/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İki sistem de reddetti; HTTP kodu farklı.</td>
+</tr>
+<tr>
+<td><b>GRD-FR-01</b><small>GRD</small><span class="tag">korunan</span></td>
+<td><div>İlk not kaydedilince öğrenciye bildirim gider.</div><small>doğrulanmadı</small></td>
+<td><div>Öğrenciye assignment_graded bildirimi gider.</div><small>geçti</small></td>
+<td><strong>kısmi</strong><div>GrdGradedEventTests.GRD_FR_01_each_change_is_published_with_the_contract_fields_only, NotificationComposerTests.Each_grade_change_has_its_own_text</div><a href="../tests/Moodle.UnitTests/NotificationComposerTests.cs" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Moodle cron ile gönderir ve öğretmen kapatabilir; yeni sistem olayla ve her zaman gönderir. Eski davranış bildirim sözleşmesi §7’den, iki sistem karşılaştırılmadı.</td>
+</tr>
+<tr>
+<td><b>GRD-FR-01</b><small>GRD</small><span class="tag">korunan</span></td>
+<td><div>Not güncellenince öğrenciye bildirim gider.</div><small>doğrulanmadı</small></td>
+<td><div>Öğrenciye grade_updated bildirimi gider.</div><small>geçti</small></td>
+<td><strong>kısmi</strong><div>GrdGradedEventTests.GRD_FR_01_each_change_is_published_with_the_contract_fields_only, NotificationComposerTests.Each_grade_change_has_its_own_text</div><a href="../tests/Moodle.UnitTests/NotificationComposerTests.cs" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Moodle aynı geri bildirim metnini kullanır; yeni sistemde metin ayrıdır. Eski davranış bildirim sözleşmesi §7’den, iki sistem karşılaştırılmadı.</td>
+</tr>
+<tr>
+<td><b>GRD-FR-01</b><small>GRD</small><span class="tag">korunan</span></td>
+<td><div>Yalnız geri bildirim yazılınca öğrenciye bildirim gider.</div><small>doğrulanmadı</small></td>
+<td><div>Öğrenciye feedback_added bildirimi gider.</div><small>geçti</small></td>
+<td><strong>kısmi</strong><div>GrdGradedEventTests.GRD_FR_01_each_change_is_published_with_the_contract_fields_only, NotificationComposerTests.Each_grade_change_has_its_own_text</div><a href="../tests/Moodle.UnitTests/NotificationComposerTests.cs" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Yeni sistemde metin ayrıdır. Eski davranış bildirim sözleşmesi §7’den, iki sistem karşılaştırılmadı.</td>
+</tr>
+<tr>
+<td><b>GRD-FR-01</b><small>GRD</small><span class="tag">bilinçli değiştirilen</span></td>
+<td><div>Yalnız geri bildirim silinince de bildirim gider.</div><small>doğrulanmadı</small></td>
+<td><div>Bildirim gitmez.</div><small>geçti</small></td>
+<td><strong>kısmi</strong><div>GrdGradedEventTests.GRD_FR_01_unchanged_save_and_removed_feedback_publish_nothing</div><a href="../tests/Moodle.IntegrationTests/GrdGradedEventTests.cs" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Ekip kararı: silinen metin için öğrenciye yeni bir şey duyurulmaz. Eski davranış bildirim sözleşmesi §7’den, iki sistem karşılaştırılmadı.</td>
+</tr>
+<tr>
+<td><b>GRD-FR-01</b><small>GRD</small><span class="tag">bilinçli değiştirilen</span></td>
+<td><div>Gizliyken kaydedilen not, kalem 24 saat içinde açılırsa sonradan bildirilir.</div><small>doğrulanmadı</small></td>
+<td><div>Gizliyken kaydedilen not için sonradan da bildirim gitmez.</div><small>geçti</small></td>
+<td><strong>kısmi</strong><div>GrdGradedEventTests.GRD_FR_01_hidden_grade_is_saved_without_an_event_and_nothing_is_published_retroactively</div><a href="../tests/Moodle.IntegrationTests/GrdGradedEventTests.cs" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Ekip kararı (24.12.2026). Eski davranış bildirim sözleşmesi §7’den, iki sistem karşılaştırılmadı.</td>
+</tr>
+<tr>
+<td><b>GRD-FR-01</b><small>GRD</small><span class="tag">bilinçli değiştirilen</span></td>
+<td><div>Eski denemenin notu düzeltilince de bildirim gider.</div><small>doğrulanmadı</small></td>
+<td><div>Yalnız son deneme için bildirim gider.</div><small>geçti</small></td>
+<td><strong>kısmi</strong><div>GrdGradedEventTests.GRD_FR_01_correcting_an_older_attempt_publishes_nothing</div><a href="../tests/Moodle.IntegrationTests/GrdGradedEventTests.cs" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Not defterini değiştirmeyen düzeltme duyurulmaz (ekip kararı, 24.12.2026). Eski davranış bildirim sözleşmesi §7’den, iki sistem karşılaştırılmadı.</td>
+</tr>
+<tr>
+<td><b>GRD-FR-01</b><small>GRD</small><span class="tag">iyileştirilen</span></td>
+<td><div>Not defterinden elle not girilince bildirim gitmez.</div><small>doğrulanmadı</small></td>
+<td><div>Not defteri hücresinden açılan not ekranında kayıt da bildirim üretir.</div><small>geçti</small></td>
+<td><strong>kısmi</strong><div>GrdBlazorTests.GRD_FR_03_gradebook_shows_learners_items_flags_and_editor_links, GrdGradedEventTests.GRD_FR_01_each_change_is_published_with_the_contract_fields_only</div><a href="NTF-Ortak-Olay-Sozlesmesi.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Öğrenci, not nereden girilirse girilsin haber alır. Testler bağlantıyı ve olayı ayrı ayrı sınar. Eski davranış bildirim sözleşmesi §7’den, iki sistem karşılaştırılmadı.</td>
+</tr>
+<tr>
+<td><b>GRD-FR-02</b><small>GRD</small><span class="tag">taşınmayan</span></td>
+<td><div>Eski geri bildirimler veritabanında durur.</div><small>doğrulanmadı</small></td>
+<td><div>Eski geri bildirimler aktarılmaz; not tablosunda dolu geri bildirim varsa aktarım durur.</div><small>doğrulanmadı</small></td>
+<td><strong>kapsam dışı</strong><div>Kod incelemesi (AsgMigrationProjection); test koşulmadı</div><a href="WBS-4-yeni-islevler-aktarim.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Bilinen sınır: veri sessizce kaybolmasın diye aktarım durur. Dolu geri bildirimli gerçek veri taşınamaz.</td>
+</tr>
+<tr>
+<td><b>GRD-FR-01</b><small>GRD</small><span class="tag">taşınmayan</span></td>
+<td><div>Ölçek (harf ya da sözel değer) ile not verilebilir.</div><small>doğrulanmadı</small></td>
+<td><div>Yalnız sayısal puan vardır.</div><small>uygulanamaz</small></td>
+<td><strong>kapsam dışı</strong><div>Kapsam kararı; test yok</div><a href="final-rapor.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Bilinen sınır: ölçek ilk sürümün kapsamında değil.</td>
+</tr>
+<tr>
+<td><b>GRD-FR-01</b><small>GRD</small><span class="tag">taşınmayan</span></td>
+<td><div>Rubrik ve işaretleme kılavuzu ile not verilebilir.</div><small>doğrulanmadı</small></td>
+<td><div>Rubrik ve işaretleme kılavuzu yok.</div><small>uygulanamaz</small></td>
+<td><strong>kapsam dışı</strong><div>Kapsam kararı; test yok</div><a href="final-rapor.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Bilinen sınır: gelişmiş notlandırma ilk sürümün kapsamında değil.</td>
+</tr>
+<tr>
+<td><b>GRD-FR-01</b><small>GRD</small><span class="tag">taşınmayan</span></td>
+<td><div>Not verme iş akışı ve not veren ataması kullanılabilir.</div><small>doğrulanmadı</small></td>
+<td><div>İş akışı ve not veren ataması yok.</div><small>uygulanamaz</small></td>
+<td><strong>kapsam dışı</strong><div>Kapsam kararı; test yok</div><a href="donusum/GRD.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Bilinen sınır: taşınmadı.</td>
+</tr>
+<tr>
+<td><b>GRD-FR-02;GRD-FR-03</b><small>GRD</small><span class="tag">taşınmayan</span></td>
+<td><div>Ders ve kategori toplam notları hesaplanır.</div><small>doğrulanmadı</small></td>
+<td><div>Toplam not hesaplanmaz ve listelenmez.</div><small>geçti</small></td>
+<td><strong>kapsam dışı</strong><div>GrdReportEndpointTests.GRD_FR_02_course_and_category_totals_are_not_listed_and_other_courses_are_excluded</div><a href="donusum/GRD.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Bilinen sınır: toplama kuralı tanımlanmadı.</td>
+</tr>
+<tr>
+<td><b>GRD-FR-01</b><small>GRD</small><span class="tag">taşınmayan</span></td>
+<td><div>Öğrenciye birden çok teslim denemesi açılabilir.</div><small>doğrulanmadı</small></td>
+<td><div>Çoklu deneme akışı yok; not kaydı deneme numarasını tutar ama yeni deneme açılamaz.</div><small>uygulanamaz</small></td>
+<td><strong>kapsam dışı</strong><div>Kapsam kararı; test yok</div><a href="final-rapor.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Bilinen sınır: çoklu deneme ilk sürümün kapsamında değil.</td>
 </tr></tbody></table>
 <p id="empty" hidden>Filtrelerle eşleşen senaryo yok.</p></div>
 <footer>Her satır bir senaryodur. Gereksinimler modül ve ID’ye göre tekil sayılır.

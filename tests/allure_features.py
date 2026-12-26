@@ -26,7 +26,8 @@ def load_matrix(directory=DOCS):
                 )
                 if not module or not requirement or kind not in KINDS:
                     continue
-                for item in re.split(r"[,;\n]", tests):
+                # Backticks keep punctuation in Playwright titles and JUnit arguments intact.
+                for item in re.findall(r"`[^`\n]+`|[^,;\n`]+", tests):
                     key = item.strip(" \t\r`")
                     if key.endswith(" (Playwright)") and SCENARIO.fullmatch(key.split()[0]):
                         key = key.split()[0]

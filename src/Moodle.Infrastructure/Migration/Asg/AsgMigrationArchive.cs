@@ -4,6 +4,8 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using Moodle.Application.Files;
 
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("Moodle.IntegrationTests")]
+
 namespace Moodle.Infrastructure.DataMigration.Asg;
 
 /// <summary>Explicitly approved, private, content-verified archive. Never substitutes for live product rows.</summary>
@@ -104,9 +106,7 @@ internal sealed class AsgMigrationArchive(AsgMigrationOptions options)
     {
         if(!Enabled)return;
         var root=Path.GetFullPath(options.ApprovedArchiveDirectory!);
-        for(var parent=new DirectoryInfo(root);parent is not null;parent=parent.Parent)
-            if(parent.Exists && parent.Attributes.HasFlag(FileAttributes.ReparsePoint))throw new AsgMigrationBlocked("D09: archive parent symbolic link rejected");
-        PrivateDirectory(root);
+        PrepareRoot(root);
         var directory=Path.Combine(root,fingerprint);PrivateDirectory(directory);PrivateDirectory(Path.Combine(directory,"blobs"));
         var manifest=new List<object>();
         foreach(var file in Contents.Values.OrderBy(c=>c.Sha256,StringComparer.Ordinal))
@@ -130,6 +130,13 @@ internal sealed class AsgMigrationArchive(AsgMigrationOptions options)
         await WriteVerifiedAsync(directory,"manifest.json",JsonSerializer.SerializeToUtf8Bytes(new{format="ceren-asg-archive-v1",fingerprint,files=manifest},JsonOptions),[],ct);
         await checkpoint("before-archive-complete");
         await WriteVerifiedAsync(directory,"archive-complete.json",JsonSerializer.SerializeToUtf8Bytes(new{fingerprint,d03_rows=d03.Count,d09_notification_rows=NotificationCount,d09_metadata_rows=d09.Count,d13_files=PhysicalFileCount,d13_directory_rows=d13.Count-PhysicalFileCount,distinct_blobs=Contents.Count},JsonOptions),[],ct);
+    }
+
+    internal static void PrepareRoot(string root)
+    {
+        for(var parent=new DirectoryInfo(root);parent is not null;parent=parent.Parent)
+            if(parent.Exists && parent.Attributes.HasFlag(FileAttributes.ReparsePoint))throw new AsgMigrationBlocked("D09: archive parent symbolic link rejected");
+        PrivateDirectory(root);
     }
 
     private static void PrivateDirectory(string path)

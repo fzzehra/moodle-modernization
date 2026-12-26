@@ -552,7 +552,7 @@ public sealed class AsgMigrationTests(AsgMigrationDatabase database) : IClassFix
     private async Task<Lab> LabAsync(JsonObject input,int offset=0,bool realPrerequisites=false)
     {
         var targetConnection=await database.DatabaseAsync();var sourceConnection=await database.DatabaseAsync();
-        var lab=new Lab(input,NpgsqlDataSource.Create(targetConnection),new(sourceConnection),Path.Combine(Path.GetTempPath(),"ceren-asg-migration-"+Guid.NewGuid().ToString("N")),targetConnection,sourceConnection);
+        var lab=new Lab(input,NpgsqlDataSource.Create(targetConnection),new(sourceConnection),Path.Combine(AsgArchivePathTests.PhysicalTemp(),"ceren-asg-migration-"+Guid.NewGuid().ToString("N")),targetConnection,sourceConnection);
         await lab.Source.OpenAsync();
         await using(var auth=new AuthDbContext(new DbContextOptionsBuilder<AuthDbContext>().UseNpgsql(targetConnection).Options))
         {

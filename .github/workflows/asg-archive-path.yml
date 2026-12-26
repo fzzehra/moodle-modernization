@@ -1,0 +1,33 @@
+name: ASG archive path regression
+on:
+  pull_request:
+    paths:
+      - 'tests/Moodle.IntegrationTests/AsgArchivePathTests.cs'
+      - 'src/Moodle.Infrastructure/Migration/Asg/AsgMigrationArchive.cs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Verify trusted temp path and reject linked archive ancestors
+        shell: bash
+        run: |
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            test -L /var
+            test /var -ef /private/var
+            export TMPDIR=/var/tmp
+          fi
+          dotnet test tests/Moodle.IntegrationTests --filter FullyQualifiedName~AsgArchivePathTests

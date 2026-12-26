@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "module": "GRD",
+  "commit": "c330e1e253836afb8e6d8c9898776188440aff48",
+  "runUtc": "20261226T194529747355Z",
+  "dirty": false,
+  "sdk": "11.0.101",
+  "stryker": "5.1.0",
+  "coverlet": "10.1.1",
+  "sourceProject": "Moodle.Infrastructure.csproj",
+  "testProject": "tests/Moodle.IntegrationTests/Moodle.IntegrationTests.csproj",
+  "files": [
+    "Grading/GrdCourseDeletedExtension.cs",
+    "Grading/GrdDatabaseConfiguration.cs",
+    "Grading/GrdDbContext.cs",
+    "Grading/GrdDbContextFactory.cs",
+    "Grading/GrdItemBackfill.cs",
+    "Grading/GrdItemProvisioner.cs",
+    "Grading/GrdService.cs",
+    "Grading/GrdUserNameQuery.cs"
+  ],
+  "mode": "coverage",
+  "smoke": false,
+  "testFilter": "FullyQualifiedName~Grd",
+  "status": "completed",
+  "durationSeconds": 91.325,
+  "mutation": null,
+  "coverage": {
+    "line": {
+      "covered": 465,
+      "total": 492,
+      "percent": 94.51
+    },
+    "branch": {
+      "covered": 159,
+      "total": 180,
+      "percent": 88.33
+    }
+  }
+}

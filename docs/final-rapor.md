@@ -846,7 +846,7 @@ Erişilebilirlikte (K12) beş eşleştirilmiş sayfada axe-core iki sistemde de 
 
 ### 5.7 Sonradan eklenen test çalışmaları
 
-**GRD için mutation ve kapsam ölçümü.** Mutation testi koda küçük hatalar ekler ve testlerin kaçını yakaladığına bakar. Yalnız **birim testleriyle** ölçüldü (26.12.2026, [ham özetler](measurements/GRD)); boşluk görülen yerlere test eklenip aynı ölçüm yinelendi:
+**GRD için mutation ve kapsam ölçümü.** Mutation testi koda küçük hatalar ekler ve testlerin kaçını yakaladığına bakar. Mutation puanı yalnız **birim testleriyle** ölçüldü (26.12.2026, [ham özetler](measurements/GRD)); boşluk görülen yerlere test eklenip aynı ölçüm yinelendi. Infrastructure ve Api katmanlarında ise yalnız kapsam, entegrasyon testleriyle bir kez ölçüldü (26.12.2026, GitHub Actions, `c330e1e`):
 
 | Katman | Ölçü | Önce | Sonra |
 | --- | --- | ---: | ---: |
@@ -855,8 +855,10 @@ Erişilebilirlikte (K12) beş eşleştirilmiş sayfada axe-core iki sistemde de 
 | Web (`Grd` istemcisi) | Mutation | 94/134 (%70,1) | 107/134 (%79,9) |
 | Web | Satır · dal | 177/191 · 87/96 | 180/191 · 90/96 |
 | Domain (GRD varlıkları) | Mutation · satır | 0/2 · 0/38 | yinelenmedi |
+| Infrastructure (GRD dosyaları, entegrasyon) | Satır · dal | 465/492 (%94,5) · 159/180 (%88,3) | yinelenmedi |
+| Api (GRD dosyaları, entegrasyon) | Satır · dal | 80/90 (%88,9) · 17/22 (%77,3) | yinelenmedi |
 
-Domain sonucunun 0 olması bu sınıfların birim testlerinde hiç çalışmamasındandır. GRD için Infrastructure ve Api katmanlarının kapsamı ile entegrasyon testlerinin mutation puanı **ölçülmedi**; bu tablo K5'in yerini tutmaz.
+Domain sonucunun 0 olması bu sınıfların birim testlerinde hiç çalışmamasındandır. Infrastructure ve Api kapsamı **yalnız GRD testleriyle filtrelenerek** (`FullyQualifiedName~Grd`) ölçüldü; tam test paketinin sonucu değildir. Bu iki katmanda **mutation ölçülmedi**; bu tablo K5'in yerini tutmaz.
 
 **Yan yana demo.** [`tests/e2e/demo`](../tests/e2e/demo/README.md) Playwright ile eski Moodle'ı solda, yeni sistemi sağda açıp aynı adımları birlikte yürütür (okuma, teslim, notlandırma). Sunumda gösterim aracıdır; kabul testi değildir ve sürekli entegrasyonda çalışmaz.
 

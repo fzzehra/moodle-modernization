@@ -84,4 +84,44 @@ public class ArchitectureTests
         Assert.DoesNotContain("Moodle.Api", refs);
         Assert.DoesNotContain("Moodle.Web", refs);
     }
+
+    private static bool IsNtfNamespace(string? ns) =>
+        ns is not null && (ns.StartsWith("Moodle.Application.Notifications", StringComparison.Ordinal)
+            || ns.StartsWith("Moodle.Domain.Notifications", StringComparison.Ordinal)
+            || ns.StartsWith("Moodle.Infrastructure.Notifications", StringComparison.Ordinal)
+            || ns.StartsWith("Moodle.Api.Notifications", StringComparison.Ordinal));
+
+    [Fact]
+    public void Diger_moduller_Notifications_ad_alanini_dogrudan_kullanmaz()
+    {
+        // docs/NTF-Ortak-Olay-Sozlesmesi.md §2, §8: modüller NTF'yi tanımaz, yalnız IDomainEventPublisher ile olay yayınlar.
+        static IEnumerable<Type> Related(MemberInfo m) => m switch
+        {
+            MethodInfo mi => new[] { mi.ReturnType }.Concat(mi.GetParameters().Select(p => p.ParameterType)),
+            PropertyInfo pi => [pi.PropertyType],
+            FieldInfo fi => [fi.FieldType],
+            ConstructorInfo ci => ci.GetParameters().Select(p => p.ParameterType),
+            _ => [],
+        };
+        static IEnumerable<Type> Flatten(Type t) =>
+            t.IsGenericType ? t.GetGenericArguments().SelectMany(Flatten).Prepend(t) : [t];
+
+        var assemblies = new[]
+        {
+            typeof(Moodle.Application.Abstractions.ICurrentUser).Assembly,
+            typeof(Moodle.Infrastructure.DependencyInjection).Assembly,
+        };
+        var offenders = new List<string>();
+        foreach (var asm in assemblies)
+        foreach (var type in asm.GetTypes().Where(t => !IsNtfNamespace(t.Namespace)))
+        {
+            var members = type.GetMembers(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance
+                | BindingFlags.Static | BindingFlags.DeclaredOnly)
+                .Where(m => m is MethodInfo or PropertyInfo or FieldInfo or ConstructorInfo);
+            foreach (var member in members)
+                foreach (var related in Related(member).SelectMany(Flatten).Where(t => IsNtfNamespace(t.Namespace)))
+                    offenders.Add($"{type.FullName}.{member.Name} -> {related.FullName}");
+        }
+        Assert.Empty(offenders);
+    }
 }

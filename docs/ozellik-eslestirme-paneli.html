@@ -411,6 +411,118 @@ a{display:inline-block;color:#156294;margin-top:8px;font-weight:600}
 <td>NTF §7. Eski davranış sözleşmeden, yeni sonuç Chromium koşusundan.</td>
 </tr>
 <tr>
+<td><b>AUTH-FR-01;AUTH-BR-01;AUTH-BR-05</b><small>AUTH</small><span class="tag">korunan</span></td>
+<td><div>Giriş yapınca oturum oluşur ve giriş olayı kaydedilir</div><small>geçti</small></td>
+<td><div>AuthService.LoginAsync: PasswordSignInAsync(isPersistent:true), ardından LoginSucceeded kaydı</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-AUTH-01</div><a href="../ortam/testler/karsilastirma/evidence/t-auth-01/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İki sistemde de aynı sonuç; yalnız yerel parola yöntemi doğrulandı (Moodle&#x27;daki LDAP/OAuth2 eklentilerinin karşılığı yok).</td>
+</tr>
+<tr>
+<td><b>AUTH-FR-02;AUTH-BR-12</b><small>AUTH</small><span class="tag">korunan</span></td>
+<td><div>Yetkisiz işlem reddedilir ve veri değişmez (require_capability)</div><small>geçti</small></td>
+<td><div>AppException(&quot;forbidden&quot;,403): CrsAuthorization.RequireAsync, GrdAuthorization, PlanAuthorization vb.</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-AUTH-02</div><a href="../ortam/testler/karsilastirma/evidence/t-auth-02/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İki sistemde de öğrencinin ders oluşturma/silme isteği 403 ile reddedildi.</td>
+</tr>
+<tr>
+<td><b>AUTH-FR-03</b><small>AUTH</small><span class="tag">korunan</span></td>
+<td><div>Ders güncelleme yalnız düzenleme yetkili öğretmen/yöneticiye açık</div><small>geçti</small></td>
+<td><div>CapabilityRules.Evaluate(&quot;course.update&quot;): yalnız EditingTeacher/yönetici</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-AUTH-03</div><a href="../ortam/testler/karsilastirma/evidence/t-auth-03/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İki sistemde de aynı sonuç.</td>
+</tr>
+<tr>
+<td><b>AUTH-FR-04;AUTH-BR-02</b><small>AUTH</small><span class="tag">korunan</span></td>
+<td><div>Askıya alınmış/silinmiş hesap genel hata mesajıyla reddedilir (bilgi sızdırmama)</div><small>geçti</small></td>
+<td><div>AuthService.LoginAsync: Suspended/Deleted kontrolü, aynı invalid_credentials mesajı</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-AUTH-04</div><a href="../ortam/testler/karsilastirma/evidence/t-auth-04/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Askıdaki hesap iki sistemde de aynı genel mesajla reddedildi; silinmiş hesap Moodle&#x27;da ayrıca karşılaştırılmadı (yalnız birim testiyle doğrulandı).</td>
+</tr>
+<tr>
+<td><b>AUTH-FR-05;AUTH-BR-04</b><small>AUTH</small><span class="tag">korunan</span></td>
+<td><div>Yanlış parola ve bilinmeyen kullanıcı aynı genel hatayı döner; başarısız deneme kaydedilir</div><small>geçti</small></td>
+<td><div>AuthService.LoginAsync + SecurityEvent (auth_security_events); Wrong_password_and_unknown_username_return_the_same_generic_error</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-AUTH-05</div><a href="../ortam/testler/karsilastirma/evidence/t-auth-05/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İki sistemde de tek başarısız giriş günlüğe tek kayıt olarak yazıldı.</td>
+</tr>
+<tr>
+<td><b>AUTH-FR-06;AUTH-BR-03</b><small>AUTH</small><span class="tag">bilinçli değiştirilen</span></td>
+<td><div>Çok sayıda yanlış denemeden sonra hesap kilitlenir</div><small>geçti</small></td>
+<td><div>Lockout.MaxFailedAccessAttempts, DefaultLockoutTimeSpan; Account_locks_out_after_repeated_failed_attempts</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-AUTH-06</div><a href="../ortam/testler/karsilastirma/evidence/t-auth-06/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Kilitlenme eşiği farklı: Moodle testinde 3 deneme (lockoutthreshold geçici düşürüldü) yeni sistemde 5 deneme — yapılandırma farkı, davranış aynı.</td>
+</tr>
+<tr>
+<td><b>AUTH-FR-07;AUTH-BR-14</b><small>AUTH</small><span class="tag">korunan</span></td>
+<td><div>Ders bağlamlı yetki (kayıt gerektiren sayfalar kayıtsız kullanıcıya kapalı)</div><small>geçti</small></td>
+<td><div>CapabilityRules + AuthAccessPolicy; CrsSectionAccessTests, Permissions_reports_manager_only_capabilities_correctly</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-AUTH-07</div><a href="../ortam/testler/karsilastirma/evidence/t-auth-07/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İki sistemde de kayıtsız kullanıcı not defteri/kayıt listesine erişemedi; Moodle&#x27;ın misafir erişiminin karşılığı yeni sistemde yok (kabul edilmiş sadeleştirme).</td>
+</tr>
+<tr>
+<td><b>AUTH-FR-08;AUTH-BR-05</b><small>AUTH</small><span class="tag">korunan</span></td>
+<td><div>Çıkış oturumu sonlandırır; oturumsuz çıkış da kabul edilir (idempotent)</div><small>geçti</small></td>
+<td><div>AuthService.LogoutAsync, POST/GET /auth/logout; Logout_is_idempotent_for_an_anonymous_caller</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-AUTH-08</div><a href="../ortam/testler/karsilastirma/evidence/t-auth-08/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İki sistemde de çıkış sonrası oturumsuz istek reddedildi.</td>
+</tr>
+<tr>
+<td><b>AUTH-FR-09</b><small>AUTH</small><span class="tag">korunan</span></td>
+<td><div>Zorunlu parola değişikliği tamamlanmadan normal akışa devam edilemez</div><small>geçti</small></td>
+<td><div>PasswordChangeRequiredMiddleware (403 password_change_required dışındaki tüm API uçlarında), ChangePassword.razor</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-AUTH-09</div><a href="../ortam/testler/karsilastirma/evidence/t-auth-09/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>İki sistemde de aynı davranış; odaklı entegrasyon koşusu 29/29.</td>
+</tr>
+<tr>
+<td><b>AUTH-BR-09</b><small>AUTH</small><span class="tag">bilinçli değiştirilen</span></td>
+<td><div>CAP_PROHIBIT (bağlam başına engelleyici izin, geçersiz kılma)</div><small>test edilmedi</small></td>
+<td><div>Karşılık yok: CapabilityRules.Evaluate sabit bir rol-yetenek tablosudur.</div><small>—</small></td>
+<td><strong>açık</strong><div>—</div><a href="../docs/izlenebilirlik.md#AUTH-BR-09" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Ekip kararı (İrem, 05.12.2026): kabul edilmiş sadeleştirme. Hiçbir modül bağlam başına izin geçersiz kılma kullanmıyor, zorunlu işlevleri etkilemiyor.</td>
+</tr>
+<tr>
+<td><b>AUTH-BR-10</b><small>AUTH</small><span class="tag">korunan</span></td>
+<td><div>Oturumsuz/rolsüz istek yalnız herkese açık okumayı görür; misafir rolü yok</div><small>kısmi (misafir test edilmedi)</small></td>
+<td><div>CrsAuthorization.RequireIdentity (401 not_authenticated); Protected_endpoints_reject_anonymous_requests, CrsUnavailableAuthTests</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-AUTH-08</div><a href="../ortam/testler/karsilastirma/evidence/t-auth-08/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Oturumsuz istemci iki sistemde de reddedildi; Moodle&#x27;daki misafir erişiminin yeni sistemde karşılığı yok.</td>
+</tr>
+<tr>
+<td><b>AUTH-BR-11</b><small>AUTH</small><span class="tag">bilinçli değiştirilen</span></td>
+<td><div>Bağlam/ders kilitleme (salt okunur bağlam)</div><small>test edilmedi</small></td>
+<td><div>Karşılık yok: ders kilitleme uygulanmadı; yazma yetenekleri kilit durumuna bakmaz.</div><small>—</small></td>
+<td><strong>açık</strong><div>—</div><a href="../docs/izlenebilirlik.md#AUTH-BR-11" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Ekip kararı (İrem, 05.12.2026): kabul edilmiş sadeleştirme, zaman kısıtı, zorunlu işlevleri etkilemiyor.</td>
+</tr>
+<tr>
+<td><b>AUTH-BR-13</b><small>AUTH</small><span class="tag">korunan</span></td>
+<td><div>Yönetici de (SiteAdmin/Manager) askı/silinme/zorunlu parola değişikliği durumunda yetkisiz kalır</div><small>test edilmedi</small></td>
+<td><div>AuthAccessPolicy: askıdaki/silinmiş/parola değişikliği bekleyen yöneticiye yetenek verilmez; AuthBusinessRuleTests (AUTH_BR_13_*)</div><small>geçti (birim)</small></td>
+<td><strong>kısmi</strong><div>—</div><a href="../docs/izlenebilirlik.md#AUTH-BR-13" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Yönetici hesabıyla HTTP düzeyinde askı/parola senaryosu ayrıca koşulmadı; yalnız birim testiyle doğrulandı.</td>
+</tr>
+<tr>
+<td><b>AUTH-NFR-01;AUTH-NFR-02</b><small>AUTH</small><span class="tag">korunan</span></td>
+<td><div>Hata yanıtlarında yığın izi sızdırılmaz; yetkisiz denemeler tutarlı reddedilir</div><small>geçti</small></td>
+<td><div>ApiErrorMiddleware tek tip hata gövdesi; Protected_endpoints_reject_anonymous_requests</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-AUTH-10</div><a href="../ortam/testler/karsilastirma/evidence/t-auth-10/tablo.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Moodle DEBUG_DEVELOPER kapalıyken (WBS-1 ön koşulu) iki sistem de yığın izi döndürmedi; yerel geliştirici modunda Moodle yığın izi verdi (ayrıca kayıtlı, karşılaştırmaya girmedi).</td>
+</tr>
+<tr>
+<td><b>AUTH-NFR-03 (aday)</b><small>AUTH</small><span class="tag">yeni</span></td>
+<td><div>Oturum çerezi kalıcı; kullanıcı anketinde tekrar giriş şikâyeti vardı (mevcut Moodle deneyimi, doğrulanmış hata değil)</div><small>uygulanamaz (eski sistemde doğrudan karşılığı yok)</small></td>
+<td><div>DataProtection anahtarları kalıcı birimde (modern-dp-keys); SecurityStampValidator 30 dk; parola değişiminde RefreshSignInAsync</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>—</div><a href="../docs/donusum/AUTH.md#4-oturum-kalıcılığı-ve-güvenlik-auth-nfr-03-aday" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Yeni aday gereksinim (ekip onayı #56, 24.11.2026): konteyner yeniden oluşmasında oturumun kaybolmaması ve parola değişiminde diğer oturumların sonlandırılması. AuthSessionPersistenceTests 5/5, AuthSessionConfigurationTests 4/4; tam entegrasyon regresyonu 507/508 (1 atlanan).</td>
+</tr>
+<tr>
+<td><b>(ekip kararı: Parolalar)</b><small>AUTH</small><span class="tag">bilinçli değiştirilen</span></td>
+<td><div>Parola özeti SHA-512 crypt ($6$...) — bcrypt değil</div><small>uygulanamaz (göç/aktarım davranışı, eski sistemde ayrı bir işlev değil)</small></td>
+<td><div>MoodleLegacyPasswordHasher&lt;TUser&gt;: aktarılan kullanıcı eski özetle doğrulanır, başarılı girişte Identity biçimine kendiliğinden geçer (SuccessRehashNeeded)</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>—</div><a href="../docs/donusum/AUTH.md#5-aktarılan-kullanıcılar-için-eski-parola-doğrulayıcı-ekip-kararı-parolalar" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Formal bir AUTH-FR/BR&#x27;ye bağlı değil; aktarılan kullanıcıların Moodle parolasıyla sorunsuz giriş yapabilmesi için gereken geçiş katmanı. Gerçek Moodle özetiyle doğrudan doğrulandı (ogrenci1&#x27;in gerçek $6$ özeti → CheckPassword True/yanlış şifre False). 9 birim + 2 entegrasyon testi geçti.</td>
+</tr>
+<tr>
 <td><b>CRS-FR-01</b><small>CRS</small><span class="tag">korunan</span></td>
 <td><div>Geçerli kategoride ders açma</div><small>geçti</small></td>
 <td><div>SENG kategorisinde ders oluşturma</div><small>geçti</small></td>
@@ -1088,6 +1200,48 @@ a{display:inline-block;color:#156294;margin-top:8px;font-weight:600}
 <td><div>Çoklu deneme akışı yok; not kaydı deneme numarasını tutar ama yeni deneme açılamaz.</div><small>uygulanamaz</small></td>
 <td><strong>kapsam dışı</strong><div>Kapsam kararı; test yok</div><a href="final-rapor.md" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
 <td>Bilinen sınır: çoklu deneme ilk sürümün kapsamında değil.</td>
+</tr>
+<tr>
+<td><b>PLAN-FR-01</b><small>PLAN</small><span class="tag">yeni</span></td>
+<td><div>Karşılık yok (Moodle&#x27;da otomatik ders planı yok); kaynak: ADV-FR-01-02 zorunlu ön şart kuralı</div><small>uygulanamaz (yeni modül)</small></td>
+<td><div>PlanRecommendationService.BuildPlanAsync: zorunlu ön şartı sağlanmayan ders Blocked, asla önerilmez</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-PLAN-01</div><a href="../docs/izlenebilirlik.md#PLAN-FR-01" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Moodle&#x27;da hazır karşılığı olmayan yeni modül (ekip kararı). Canlı doğrulama: ogrenci1 oturumunda GET /students/me/plan → SENG201 önerildi, CENG301 engellendi.</td>
+</tr>
+<tr>
+<td><b>PLAN-FR-02</b><small>PLAN</small><span class="tag">yeni</span></td>
+<td><div>Karşılık yok; kaynak: ADV-FR-03 yumuşak kısıt</div><small>uygulanamaz (yeni modül)</small></td>
+<td><div>PlanRecommendationService: yumuşak kısıtı sağlanmayan ders listeden çıkarılmaz, SoftWarning etiketiyle kalır</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-PLAN-02</div><a href="../docs/izlenebilirlik.md#PLAN-FR-02" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Yeni modül; yumuşak kısıt dersi engellemez, yalnız uyarır.</td>
+</tr>
+<tr>
+<td><b>PLAN-FR-03</b><small>PLAN</small><span class="tag">yeni</span></td>
+<td><div>Karşılık yok; kaynak: ADV-FR-06 kontenjan kuralı</div><small>uygulanamaz (yeni modül)</small></td>
+<td><div>PlanRecommendationService: capacity.IsFullAsync, dolu ders Full etiketiyle engellenenler listesine alınır</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-PLAN-03</div><a href="../docs/izlenebilirlik.md#PLAN-FR-03" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Yeni modül; kontenjan dolu dersler ayrı etiketle gösterilir.</td>
+</tr>
+<tr>
+<td><b>PLAN-FR-04</b><small>PLAN</small><span class="tag">yeni</span></td>
+<td><div>Karşılık yok; kaynak: WBS-1 §5.3 gerekçelendirme ihtiyacı</div><small>uygulanamaz (yeni modül)</small></td>
+<td><div>Her PlannedCourse.Reasons en az bir gerekçe içerir</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-PLAN-04</div><a href="../docs/izlenebilirlik.md#PLAN-FR-04" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Yeni modül; önerinin/engelin gerekçesi her zaman kullanıcıya gösterilir.</td>
+</tr>
+<tr>
+<td><b>PLAN-FR-05</b><small>PLAN</small><span class="tag">yeni</span></td>
+<td><div>Karşılık yok; kaynak: WBS-1 §5.1 danışman erişimi</div><small>uygulanamaz (yeni modül)</small></td>
+<td><div>PlanAuthorization.RequireCanViewAsync: atanmış danışman salt okunur erişebilir, GET /students/{studentId}/plan, AdvisorPlan.razor</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-PLAN-05</div><a href="../docs/izlenebilirlik.md#PLAN-FR-05" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Yeni modül. Canlı doğrulama: danisman1 oturumunda kendi öğrencisinin planı 200, başka öğrencinin planı 403.</td>
+</tr>
+<tr>
+<td><b>PLAN-NFR-01</b><small>PLAN</small><span class="tag">yeni</span></td>
+<td><div>Karşılık yok; kaynak: WBS-1 §4.1 AUTH-BR-08 (yetkisiz erişim reddi) PLAN&#x27;a uygulanışı</div><small>uygulanamaz (yeni modül)</small></td>
+<td><div>PlanAuthorization.RequireCanViewAsync: sahibi/danışmanı/yönetici dışında 403, /students/me/plan kimliği her zaman oturumdan</div><small>geçti</small></td>
+<td><strong>doğrulandı</strong><div>T-PLAN-06</div><a href="../docs/izlenebilirlik.md#PLAN-NFR-01" target="_blank" rel="noopener noreferrer">Kanıt ↗</a></td>
+<td>Yeni modül; AUTH&#x27;un genel yetki ilkesi (yalnız ilgili kişiler erişir) PLAN&#x27;a da uygulandı. Canlı doğrulama: ogrenci2 → ogrenci1&#x27;in planına 403.</td>
 </tr></tbody></table>
 <p id="empty" hidden>Filtrelerle eşleşen senaryo yok.</p></div>
 <footer>Her satır bir senaryodur. Gereksinimler modül ve ID’ye göre tekil sayılır.

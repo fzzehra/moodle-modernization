@@ -1,4 +1,3 @@
-using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Routing;
 
@@ -12,16 +11,31 @@ public enum MenuSection { Courses, Grades }
 /// </summary>
 public sealed class SectionNavLink : NavLink
 {
-    private static readonly Regex GradePages = new(
-        @"^(courses/\d+/(my-grades|gradebook)|assignments/\d+/learners/\d+/grade)/?([?#]|$)",
-        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
-
     [Inject] private NavigationManager Navigation { get; set; } = default!;
 
     [Parameter, EditorRequired] public MenuSection Section { get; set; }
 
     protected override bool ShouldMatch(string uriAbsolute) =>
-        GradePages.IsMatch(Navigation.ToBaseRelativePath(uriAbsolute))
+        IsGradePage(Navigation.ToBaseRelativePath(uriAbsolute))
             ? Section == MenuSection.Grades
             : base.ShouldMatch(uriAbsolute);
+
+    // Sorgu ve parça yok sayılır, sondaki tek "/" ile büyük-küçük harf fark etmez.
+    private static bool IsGradePage(string relativePath)
+    {
+        var path = relativePath.Split('?', '#')[0];
+        if (path.EndsWith('/'))
+        {
+            path = path[..^1];
+        }
+
+        return path.ToLowerInvariant().Split('/') switch
+        {
+            ["courses", var course, "my-grades" or "gradebook"] => IsId(course),
+            ["assignments", var assignment, "learners", var learner, "grade"] => IsId(assignment) && IsId(learner),
+            _ => false,
+        };
+    }
+
+    private static bool IsId(string segment) => segment.Length > 0 && segment.All(char.IsAsciiDigit);
 }

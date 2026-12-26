@@ -245,4 +245,4 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Yapılan iş:** Yeni sistemin [CodeCharta haritası](mimari/codecharta/README.md) NTF dahil yenilendi. cloc, sınıf ve karmaşıklık sayımı tekrarlandı; seçili modüllerin değerleri değişmedi, `src` ve `tests` toplamları güncellendi. Yeni sistemin HTML ve dosya indirme p95'i [bulutta ölçüldü](../ortam/testler/metrik-karsilastirma/k6/README.md). Uygulama kodu değişmedi.
 **Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: inceleme bekliyor.
 **Harcanan süre:** İnsan: ölçülmedi · YZ ile çalışma: ~0,3 saat (oturum süresi, 26.12.2026)
-**Kanıt:** Bu değişikliğin PR'ı (Seray açacak). Haritadaki 318 dosya kapsam listesiyle birebir aynı; Moodle haritası öncekiyle bayt bayt aynı üretildi. k6: 19.500 istek, hata 0.
+**Kanıt:** PR #276. Haritadaki 318 dosya kapsam listesiyle birebir aynı; Moodle haritası öncekiyle bayt bayt aynı üretildi. k6: 19.500 istek, hata 0.

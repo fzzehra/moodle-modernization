@@ -1,0 +1,106 @@
+name: Module measurement
+on:
+  workflow_dispatch:
+    inputs:
+      module:
+        type: choice
+        options: [ASG, FILE, CRS, ADV, AUTH, PLAN, GRD]
+        required: true
+      layer:
+        type: choice
+        options: [Infrastructure, Application, Domain, Api, Web]
+        required: true
+      suite:
+        type: choice
+        options: [Integration, Unit]
+        required: true
+      mode:
+        type: choice
+        options: [coverage, mutation, both]
+        required: true
+      filter:
+        description: 'VSTest expression; empty selects the entire suite'
+        type: string
+      upload_only:
+        description: 'Limit FILE source to upload (Api, Application or Infrastructure)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    services:
+      clamav:
+        image: clamav/clamav:stable
+        ports:
+          - 3310:3310
+        options: >-
+          --health-cmd="clamdscan --ping=1"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-start-period=180s
+          --health-retries=12
+    env:
+      CLAMAV_TEST_HOST: 127.0.0.1
+      DOTNET_PROCESSOR_COUNT: 3
+      DOTNET_CLI_UI_LANGUAGE: en-US
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet tool restore
+      - name: Measure and collect host and container samples
+        env:
+          MODULE: ${{ inputs.module }}
+          LAYER: ${{ inputs.layer }}
+          SUITE: ${{ inputs.suite }}
+          MODE: ${{ inputs.mode }}
+          TEST_FILTER: ${{ inputs.filter }}
+          UPLOAD: ${{ inputs.upload_only }}
+        run: |
+          set -euo pipefail
+          mkdir -p coverage/resources
+          args=("$MODULE" --layer "$LAYER" --suite "$SUITE" --mode "$MODE")
+          if [[ "$UPLOAD" == true ]]; then args+=(--upload-only); fi
+          if [[ -n "$TEST_FILTER" ]]; then args+=(--filter "$TEST_FILTER"); fi
+          (
+            while true; do
+              date -u +%FT%TZ
+              head -1 /proc/stat
+              grep -E '^(MemTotal|MemAvailable|SwapFree):' /proc/meminfo
+              docker stats --no-stream --format '{{.Name}} {{.CPUPerc}} {{.MemUsage}}' || echo 'sample unavailable'
+              sleep 5
+            done
+          ) >coverage/resources/samples.txt &
+          sampler=$!
+          trap 'kill "$sampler" || true' EXIT
+          /usr/bin/time -v -o coverage/resources/time.txt python3 scripts/measure.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/measure.log"
+          if [[ "$MODE" != mutation ]]; then
+            grep -E 'Passed!.*Failed: +0, Passed: +[1-9][0-9]*, Skipped: +0,' "$RUNNER_TEMP/measure.log" >coverage/resources/counts.txt
+          fi
+          python3 -c 'import json,pathlib; p,=pathlib.Path("coverage/measurements").rglob("summary.json"); assert json.loads(p.read_text())["status"]=="completed"'
+      - name: Prepare Allure environment
+        if: always()
+        run: |
+          mkdir -p coverage/allure-results
+          python3 tests/mutation_metrics.py coverage/measurements >coverage/allure-results/environment.properties
+          python3 tests/mutation_metrics.py --archive coverage/measurements
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: measurement-${{ inputs.module }}-${{ inputs.layer }}-${{ inputs.suite }}-${{ github.run_attempt }}
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            coverage/resources/
+            coverage/allure-results/
+            coverage/measurements/**/summary.json
+            coverage/measurements/**/coverage.cobertura.xml
+            coverage/measurements/**/mutation-report.json
+            coverage/measurements/**/mutation-report.html

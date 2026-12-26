@@ -128,7 +128,11 @@ def main():
     parser.add_argument("--suite", choices=["Unit", "Integration"], default="Unit")
     parser.add_argument("--mode", choices=["mutation", "coverage", "both"], required=True)
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--filter", help="VSTest expression for both collectors")
+    parser.add_argument("--upload-only", action="store_true", help="Only FILE upload sources")
     args = parser.parse_args()
+    if args.filter and (args.smoke or not re.fullmatch(r"[A-Za-z0-9_.~!=()|& +,-]+", args.filter) or not args.filter.strip()):
+        parser.error("Use a single-line VSTest filter without --smoke")
     assembly = "Moodle." + args.layer
     source = ROOT / "src" / assembly
     tests = "Moodle." + args.suite + "Tests"
@@ -144,7 +148,13 @@ def main():
         paths.append(Path("AssignmentEndpoints.cs"))
     selected = sorted(p.as_posix() for p in paths if not set(p.parts).intersection(CONFIG["exclude"])
                       and (source / p).is_file())
-    test_filter = None
+    test_filter = args.filter
+    if args.upload_only:
+        upload = {"Infrastructure": "Files/DraftUploadService.cs", "Api": "Files/DraftEndpoints.cs",
+                  "Application": "Files/UploadValidation.cs"}
+        if args.module != "FILE" or args.layer not in upload:
+            parser.error("--upload-only requires FILE Infrastructure, Application or Api")
+        selected = [f for f in selected if f == upload[args.layer]]
     if args.smoke:
         if (args.module, args.layer, args.suite) != ("CRS", "Application", "Unit"):
             parser.error("Smoke requires CRS Application Unit")

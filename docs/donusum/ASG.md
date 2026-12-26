@@ -12,6 +12,12 @@ Dayanaklar: [WBS-1 §4.4 ve §8](../WBS-1-analiz.md), [WBS-2 §3.4/§3.6](../WBS
 
 Geçmiş PR'lar: [#21](https://github.com/fzzehra/moodle-modernization/pull/21) ilk ASG; [#42](https://github.com/fzzehra/moodle-modernization/pull/42) dosyalı teslim; [#51](https://github.com/fzzehra/moodle-modernization/pull/51) silme/süreçler arası entegrasyon; [#52](https://github.com/fzzehra/moodle-modernization/pull/52) gerçek bölüm ve A/B kabulü; [#54](https://github.com/fzzehra/moodle-modernization/pull/54) İrem'in FILE takibi. Bunların birleşmiş olduğu kontrol edildi. [PR #59](https://github.com/fzzehra/moodle-modernization/pull/59) WBS-3 takip belgeleri 02.12 tarihinde açık durumdaydı;06.12 tarihinde **main’e birleşti**; bu belge02.12 tarihinde hazırlanırken branch'e taşınmamıştı. Güncel birleşme durumu aşağıdaki06.12 kaydındadır.
 
+### Ders bazında ödev oluşturma yetkisi
+
+ASG-FR-01 kapsamında ders listesindeki **Create assignment** bağlantısı ve doğrudan açılan form, `GET /api/v1/courses/{courseId}/assignments/can-create` yanıtını kullanır. [AssignmentService](../../src/Moodle.Application/Assignments/AssignmentService.cs) ilgili ders bağlamında hem `moodle/course:manageactivities` hem `mod/assign:addinstance` yetkisini arar. Kaydetme isteği aynı kontrolü sunucuda tekrar yapar. Yetkisiz öğrenci için form gösterilmez ve API 403 döndürür. Yetkili öğretmen bildirim seçimini yapabilir.
+
+[API ve form regresyon testi](../../tests/Moodle.IntegrationTests/AssignmentApiTests.cs) ile [Chromium öğrenci ve öğretmen akışı](../../tests/e2e/specs/asg-notifications.spec.mjs) bu davranışı sınar.
+
 ### Kanıtların okunması
 
 - **K1 — Eski sistem karakterizasyonu:** WBS-1 §4.4.10, T-ASG-01–05 için eski Moodle sonuçlarını kaydeder. [ASG/GRD sonuçları](../../ortam/testler/asg-grd/SONUCLAR.md) ve aynı dizindeki temizlenmiş kanıtlar yeniden üretim dayanağıdır.

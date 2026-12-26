@@ -5,6 +5,9 @@ namespace Moodle.Web.Assignments;
 /// <summary>ASG HTTP-only UI boundary. Identity cookies go only to the configured API origin.</summary>
 public sealed class AsgClient(HttpClient client, IHttpContextAccessor context, Microsoft.AspNetCore.Antiforgery.IAntiforgery? csrf = null)
 {
+    public Task<bool> CanCreateAsync(int courseId) =>
+        SendAsync<bool>(HttpMethod.Get, $"/api/v1/courses/{courseId}/assignments/can-create");
+
     public async Task<T> SendAsync<T>(HttpMethod method, string path, object? body = null)
     {
         var incoming = context.HttpContext?.Request;

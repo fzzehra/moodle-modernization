@@ -6,6 +6,12 @@
 <HeadContent><link rel="stylesheet" href="_content/Moodle.Web/asg.css" /></HeadContent>
 <section class="asg-page" aria-labelledby="asg-page-title">
 <h1 id="asg-page-title">Create assignment</h1>
+@if (!canCreate)
+{
+    <p class="crs-notice" role="alert">@(accessError ?? "You do not have permission to create assignments in this course.")</p>
+}
+else
+{
 <p class="crs-muted" id="asg-create-help">Course: @CourseId. Enter dates in UTC. Text and file submissions are supported.</p>
 @if (error is not null) { <p class="crs-notice crs-error" role="alert">@error</p> }
 @if (created is not null) { <p class="crs-notice" role="status">Assignment created. <a href="@($"/assignments/{created.Id}")">Open assignment</a></p> }
@@ -23,16 +29,28 @@
     <label><InputCheckbox @bind-Value="Form!.FileEnabled" /> File submission</label></p>
     <button class="crs-primary" type="submit">Create</button>
 </EditForm>
+}
 </section>
 @code {
     [Parameter] public int CourseId { get; set; }
     [SupplyParameterFromForm] public CreateForm? Form { get; set; }
+    private bool canCreate;
+    private string? accessError;
+    protected override async Task OnParametersSetAsync()
+    {
+        canCreate = false;
+        accessError = null;
+        try { canCreate = await Api.CanCreateAsync(CourseId); }
+        catch (Exception ex) when (ex is AsgClientException or HttpRequestException)
+        { accessError = ex is AsgClientException ? ex.Message : "Could not reach the server."; }
+    }
     private string? error;
     private AssignmentData? created;
     protected override void OnInitialized() => Form ??= new();
     private static DateTimeOffset? Utc(DateTime? value) => value is null ? null : new DateTimeOffset(DateTime.SpecifyKind(value.Value, DateTimeKind.Utc));
     private async Task Create()
     {
+        if (!canCreate) return;
         try {
             created = await Api.SendAsync<AssignmentData>(HttpMethod.Post, $"/api/v1/courses/{CourseId}/assignments",
                 new { Form!.SectionId, Form.Title, Form.Instructions, Form.NotifyStudents, opensAt = Utc(Form.OpensAt),

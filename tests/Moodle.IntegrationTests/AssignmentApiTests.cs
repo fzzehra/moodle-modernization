@@ -100,6 +100,20 @@ public class AssignmentApiTests(AsgFixture fixture) : IClassFixture<AsgFixture>
         Assert.Equal($"/api/v1/assignments/{assignment.Id}", response.Headers.Location!.ToString());
         return assignment;
     }
+    [Theory]
+    [InlineData(2, true)]
+    [InlineData(3, false)]
+    public async Task Creation_permission_controls_course_link_and_direct_form(int userId, bool allowed)
+    {
+        using var client = fixture.Client(userId);
+        const string path = "/courses/1/assignments";
+        Assert.Equal(allowed, await client.GetFromJsonAsync<bool>("/api/v1" + path + "/can-create"));
+        Assert.Equal(allowed, (await client.GetStringAsync(path)).Contains(path + "/new", StringComparison.Ordinal));
+        Assert.Equal(allowed, (await client.GetStringAsync(path + "/new")).Contains("createAssignment", StringComparison.Ordinal));
+        if (!allowed)
+            await Error(await client.PostAsJsonAsync("/api/v1" + path, Request()), HttpStatusCode.Forbidden, "forbidden");
+    }
+
     [Fact]
     public async Task Creation_event_is_opt_in_and_uses_the_persisted_assignment_id()
     {

@@ -52,7 +52,19 @@ test('ASG notification recipients and links',async ({browser,baseURL})=>{
   const student=await browser.newPage({baseURL});
   try {
     await login(teacher,credentials.teacherUsername);
-    await login(student,credentials.learnerUsername);
+    const studentHeaders = await login(student,credentials.learnerUsername);
+    const list = `/courses/${courseId}/assignments`;
+    await student.goto(list);
+    await expect(student.getByRole('heading',{name:'Course assignments'})).toBeVisible();
+    await expect(student.locator(`a[href="${list}/new"]`)).toHaveCount(0);
+    await student.goto(list+'/new');
+    await expect(student.getByText('You do not have permission to create assignments in this course.')).toBeVisible();
+    await expect(student.getByLabel('Notify students')).toHaveCount(0);
+    const denied=await student.request.post('/api/v1'+list,{headers:studentHeaders,data:{
+      sectionId:section.id,title:'Denied',instructions:'',enabledSubmissionTypes:['text'],notifyStudents:true
+    }});
+    expect(denied.status()).toBe(403);
+    expect((await denied.json()).error.code).toBe('forbidden');
     const links=(page,title)=>page.locator('#app-bell li a').filter({hasText:title});
     async function bell(page){
       await page.goto('/');
@@ -61,7 +73,8 @@ test('ASG notification recipients and links',async ({browser,baseURL})=>{
     }
     async function create(notify,confirm){
       const title='Task '+randomUUID().slice(0,10);
-      await teacher.goto(`/courses/${courseId}/assignments/new`);
+      await teacher.goto(list);
+      await teacher.getByRole('link',{name:'Create assignment',exact:true}).click();
       const box=teacher.getByLabel('Notify students');
       await expect(box).not.toBeChecked();
       await teacher.getByLabel('Section ID').fill(String(section.id));

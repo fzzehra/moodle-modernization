@@ -146,7 +146,7 @@ FILE-FR-13. **WBS-5:** T-FILE-05 Aynı (öğretmen yönetebildi, öğrenci yöne
 | `after_file_deleted` eklenti geri çağrısı | Karşılığı yok; modüller arası temizlik CRS olaylarıyla (`course.deleted`) yapılır |
 | Önizleme, küçük resim | Yok |
 | SHA-1 içerik özeti | SHA-256; Moodle dosyalarının aktarımı Aslı Ceren'in kapsamında (WBS-4 §5, PR #105 taslak), aktarımda yeniden özetleme |
-| Yükleme ile temizlik yarışı (FILE-BUG-04) | Yükleme ve silme içerik özeti anahtarlı `pg_advisory_xact_lock`, temizlik aynı anahtarda kilit ve `file_blob` `FOR UPDATE` kullanır ([izlenebilirlik](../izlenebilirlik.md), ASG/FILE ortak kilit takibi). Bu protokol için kayıtlı ekip kabul kararı yok |
+| Yükleme ile temizlik yarışı (FILE-BUG-04) | Yükleme ve silme içerik özeti anahtarlı `pg_advisory_xact_lock`, temizlik aynı anahtarda kilit ve `file_blob` `FOR UPDATE` kullanır ([izlenebilirlik](../izlenebilirlik.md), ASG/FILE ortak kilit takibi). **Ekip kabul kararı (26.12.2026):** İrem Nur Yavuz ve Aslı Ceren Can bu protokolü mevcut hâliyle kabul etti; yüklemede ek `file_blob` `FOR UPDATE` gerekmez. Gerekçe: yükleme, silme ve temizlik aynı içerik anahtarını kilitler; `file_blob` satırı henüz yokken satır kilidi alınamaz, danışma kilidi alınabilir. Aslı Ceren Can yarış ve bakım testlerinin 19/19 geçtiğini bildirdi. Kaynak: ekip sohbeti, Seray aktardı; GitHub incelemesi değildir |
 | Moodle lab'ında yetki reddi HTTP 500 (debug açık) | Ortam ayarıdır; WBS-5'te debug kapalı koşuldu |
 
 ## YZ kullanımı ve doğrulanabilir insan katkısı

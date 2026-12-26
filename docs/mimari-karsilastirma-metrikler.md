@@ -1,6 +1,6 @@
 # Eski ve yeni sistem: metrik tablosu ve ER şemaları (Seray)
 
-Ölçüm tarihi: eski sistem 24.12.2026, yeni sistem 26.12.2026. Eski: Moodle 5.3.1 `cfe123f26fc7071981fe949cb16cd5a08a8234f1`. Yeni: `main` `b54788c19ab72aef9fe77a57520408304f65aa88` (arayüz geçişi ve NTF bildirim modülü dahil). Komutlar ve ham çıktılar: [metrik-karsilastirma](../ortam/testler/metrik-karsilastirma/NOT.md).
+Ölçüm tarihi: eski sistem 24.12.2026, yeni sistem 26.12.2026. Eski: Moodle 5.3.1 `cfe123f26fc7071981fe949cb16cd5a08a8234f1`. Yeni: `main` `5054f4b8c72c0b5faabf15cf085b2481fc9c597f` (arayüz geçişi ve NTF bildirim modülü dahil; tablo ve ER değerleri `b54788c` ölçümündendir, sonrasında şema değişmedi). Komutlar ve ham çıktılar: [metrik-karsilastirma](../ortam/testler/metrik-karsilastirma/NOT.md).
 
 ## 1. Metrik tablosu
 
@@ -10,7 +10,7 @@
 | --- | ---: | ---: | --- |
 | Kod satırı, seçili modüller | 87.526 (PHP 80.290, JS 7.236) | 16.999 (C# 12.119, Razor 3.782, JS 1.098) | cloc 1.98 |
 | Kod satırı, ADV/PLAN/aktarım çıkarılınca | 87.526 | 12.169 (yaklaşık) | cloc 1.98 |
-| Kod satırı, bütün depo | 4.973.863 (PHP 3.762.493) | `src` 25.124, `tests` 31.666 | cloc 1.98 |
+| Kod satırı, bütün depo | 4.973.863 (PHP 3.762.493) | `src` 25.128, `tests` 31.774 | cloc 1.98 |
 | Dosya, seçili modüller | 514 | 318 | scope.py |
 | Sınıf ve benzeri tür | 366 (353 class, 11 interface, 2 trait) | 505 (258 class, 184 record, 43 interface, 20 enum) ve 55 Razor bileşeni | PHP belirteç sayımı / C# desen sayımı |
 | Fonksiyon sayısı (PHP / C#) | 3.571 | 801 | lizard 1.26.2 |
@@ -26,8 +26,9 @@
 | Sonar güvenlik bulgusu / 1.000 satır | 0,5045 (yüksek/kritik 32) | 0,1276 (yüksek/kritik 0) | SonarCloud, WBS-6 K6 |
 | k6 p95, dosya indirme, 50 oturum, 1 MiB | 90,57 ms | 42,57 ms | k6, WBS-5 T-FILE-15 |
 | k6 p95, HTML sayfaları, 50 kullanıcı | 2.065–2.706 ms | 8–71 ms | k6, WBS-6 K8 |
+| k6 p95, NTF sonrası, yalnız yeni sistem, başka makine | Ölçülmedi | HTML 20–27 ms, dosya 32,12 ms | [k6, 26.12.2026](../ortam/testler/metrik-karsilastirma/k6/README.md) |
 
-Sonar ve k6 değerleri bu çalışmada yeniden ölçülmedi, [WBS-5](WBS-5-karsilastirmali-test.md) ve [WBS-6](WBS-6-kalite-olcumu.md) kayıtlarından alındı. İkisi de arayüz geçişinden önceki revizyonlara aittir; bu tablo için güncel `main`'de Sonar ve k6 **ölçülmedi**.
+Sonar satırları ile eski–yeni k6 satırları [WBS-5](WBS-5-karsilastirmali-test.md) ve [WBS-6](WBS-6-kalite-olcumu.md) kayıtlarından alındı ve arayüz geçişinden önceki revizyonlara aittir. Güncel `main`'de Sonar **okunmadı**, iki sistemli k6 **tekrarlanmadı**. Son k6 satırı 26.12.2026'da bulutta yalnız yeni sistemde ölçüldü; makine farklı olduğu için Moodle sütunuyla oranlanmamalı.
 
 ## 2. Tabloyu okurken
 

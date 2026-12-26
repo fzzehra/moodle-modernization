@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "module": "FILE",
+  "commit": "6b568b9843330a8588baa887b1db46e8dfbbf0b7",
+  "runUtc": "20261226T164201446624Z",
+  "dirty": false,
+  "sdk": "11.0.101",
+  "stryker": "5.1.0",
+  "coverlet": "10.1.1",
+  "sourceProject": "Moodle.Api.csproj",
+  "testProject": "tests/Moodle.IntegrationTests/Moodle.IntegrationTests.csproj",
+  "files": [
+    "Files/DraftEndpoints.cs"
+  ],
+  "mode": "both",
+  "smoke": false,
+  "testFilter": "FullyQualifiedName~FileUploadV2Tests|FullyQualifiedName~FileMimeIntegrationTests",
+  "status": "completed",
+  "durationSeconds": 426.571,
+  "mutation": {
+    "counts": {
+      "Killed": 26,
+      "Survived": 8,
+      "Timeout": 0,
+      "NoCoverage": 10,
+      "CompileError": 11,
+      "RuntimeError": 0,
+      "Ignored": 4,
+      "Pending": 0
+    },
+    "detected": 26,
+    "valid": 44,
+    "scorePct": 59.09
+  },
+  "coverage": {
+    "line": {
+      "covered": 28,
+      "total": 30,
+      "percent": 93.33
+    },
+    "branch": {
+      "covered": 3,
+      "total": 6,
+      "percent": 50.0
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "Performance.Status": "Completed",
+  "Performance.Run1.Thresholds": "Not configured",
+  "Performance.Run1.P95": "2138.80 ms",
+  "Performance.Run1.ErrorRate": "0.00%",
+  "Performance.Run1.Requests": 204,
+  "Performance.Run2.Thresholds": "Not configured",
+  "Performance.Run2.P95": "280.21 ms",
+  "Performance.Run2.ErrorRate": "96.40%",
+  "Performance.Run2.Requests": 250,
+  "Performance.Run3.Thresholds": "Not configured",
+  "Performance.Run3.P95": "2511.05 ms",
+  "Performance.Run3.ErrorRate": "95.37%",
+  "Performance.Run3.Requests": 216
+}

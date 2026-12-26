@@ -1,0 +1,40 @@
+{
+  "old-5-0": {
+    "200 storedfilecannotcreatefile": 10
+  },
+  "old-5-1": {},
+  "old-5-2": {},
+  "old-5-3": {},
+  "old-25-0": {},
+  "old-25-1": {},
+  "old-25-2": {
+    "200 maxdraftitemids": 241
+  },
+  "old-25-3": {
+    "200 maxdraftitemids": 206
+  },
+  "old-50-0": {
+    "200 maxdraftitemids": 347
+  },
+  "old-50-1": {
+    "200 maxdraftitemids": 416
+  },
+  "old-50-2": {
+    "200 maxdraftitemids": 489
+  },
+  "old-50-3": {
+    "200 maxdraftitemids": 361
+  },
+  "new-5-0": {},
+  "new-5-1": {},
+  "new-5-2": {},
+  "new-5-3": {},
+  "new-25-0": {},
+  "new-25-1": {},
+  "new-25-2": {},
+  "new-25-3": {},
+  "new-50-0": {},
+  "new-50-1": {},
+  "new-50-2": {},
+  "new-50-3": {}
+}

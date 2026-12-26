@@ -82,6 +82,8 @@ FILE-FR-02, 03, 04; FILE-BR-11, 12; FILE-NFR-01. `FileEndpointTests` (Kaynak tes
 
 `stored_file::delete()` kaydı veritabanından kalıcı siler, ardından içerik başka kayıtça kullanılmıyorsa `filedir`'den `trashdir`'e taşır ([`stored_file.php:364-404`][m-delete]). Geri alma yoktur. Cron taslak alanlarını oluşturulma zamanına göre 4 gün sonra siler ([`file_storage.php:2261-2278`][m-draftcron]); son etkinlik dikkate alınmaz (FILE-BUG-02). `file_system_filedir::cron()` çöp klasörünü dosyaların yaşına bakmadan toptan boşaltır ([`file_system_filedir.php:326-333`][m-trashcron]) (FILE-BUG-03).
 
+**T-FILE-08, 26.12.2026.** [Yeni koşu ve önceki kayıtla farkı](../../ortam/testler/karsilastirma/evidence/t-file-08/2026-12-26/tablo.md) kök oluşturma zamanı ile son etkinlik ayrımını doğruladı. Geçici dizin temizliği üç taslağı da bıraktı. Gerçek Moodle taslak temizliği beş günlük aktif taslağı da kaldırdı. Yeni sistemde aktif taslak korundu, yalnız 96 saatten uzun süredir etkin olmayan taslak silindi.
+
 ### Yolu
 
 İrem silmeyi yumuşak silme olarak yazdı (PR #29): kayıt `DeletedAt` ile çöpe düşer, son kayıt silinince içerik `OrphanedAt` ile işaretlenir. Fatma Zehra temizlik görevini ve BUG-02/03/04 düzeltmelerini yazdı (PR #40). İrem silme yolunu içerik özeti kilidine bağladı (PR #74). Seray `course.deleted` olayında dersin dosyalarını çöpe taşıyan uzantıyı yazdı (PR #50); kalıcı silme temizlik görevinde kalır. Seray çöp kutusu ve geri alma uçlarını yazdı (PR #126, WBS-4 §6): Moodle'da kullanıcının çöpteki dosyayı geri alacağı yol yoktu, WBS-2 §3.6.4'teki `restore` ve `410 restore_expired` tasarımına göre eklendi. Seray çöp kutusu sayfasını (`/courses/{id}/files/trash`, PR #166) ve iki ucun CSRF korumasını doğrulayan testleri (PR #192) ekledi.
@@ -177,7 +179,7 @@ Doğrulanabilir insan katkıları: commit ve PR'lar ekip üyelerince açıldı v
 
 - **Eski sistem gözlemleri:** T-FILE-01–16, 19.11.2026, Moodle 5.3.1 (Tarihsel; WBS-1 §4.6.10). FILE-BUG-01, 02, 03 testle doğrulandı; BUG-04 kod incelemesiyle.
 - **Yeni sistem kanıtı:** WBS-3 geliştirme testleri (Tarihsel) ve WBS-5 koşusundaki ek regresyon (61/61 entegrasyon, 78/78 birim; WBS-5 §6.3).
-- **WBS-5 tamamlandı (05.12.2026, `558a2ff`):** 16 senaryoda 12 Aynı, 2 Düzeldi (T-FILE-08, 10), 2 Fark (T-FILE-02, 12), 0 Bekliyor. [WBS-5 §6](../WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren)
+- **WBS-5 tamamlandı (05.12.2026, `558a2ff`):** 16 senaryoda 12 Aynı, 2 Düzeldi etiketi (08, 10), 2 Fark (T-FILE-02, 12), 0 Bekliyor. T-FILE-08 için geçerli kanıt 26.12 tekrarındadır. [WBS-5 §6](../WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren)
 
 ## Gereksinim, kaynak, uygulama ve test eşleme tablosu
 

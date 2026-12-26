@@ -28,6 +28,14 @@ case 'delete':$f=$fs->get_file_by_id($a['id']);$hash=$f->get_contenthash();$f->d
 case 'av': set_config('antiviruses','clamav');foreach(['runningmethod'=>'tcpsocket','tcpsockethost'=>'ceren-file-clam','tcpsocketport'=>3310,'tries'=>1,'clamfailureonupload'=>'tryagain'] as $k=>$v)set_config($k,$v,'antivirus_clamav');$out=['enabled'=>get_config(null,'antiviruses'),'method'=>get_config('antivirus_clamav','runningmethod')];break;
 case 'config':foreach($a['values'] as $k=>$v)set_config($k,$v);$out=['configured'=>array_keys($a['values'])];break;
 case 'age':$DB->execute("UPDATE {files} SET timecreated=?,timemodified=? WHERE contextid=? AND component='user' AND filearea='draft' AND itemid=?",[time()-($a['created_days']??5)*86400,time()-($a['modified_days']??0)*86400,$ctx->id,$a['draft']]);$out=['aged'=>true];break;
+case 'draftstate':
+ $out=[];
+ foreach ($a['drafts'] as $label=>$id) {
+  $rows=$DB->get_records('files',['contextid'=>$ctx->id,'component'=>'user','filearea'=>'draft','itemid'=>(int)$id],
+   'id','id,filename,timecreated,timemodified,filesize,contenthash');
+  $out[$label]=array_values($rows);
+ }
+ break;
 case 'cleanup':$t=new \core\task\file_temp_cleanup_task();ob_start();$t->execute();ob_end_clean();$out=['ran'=>true];break;
 default:throw new Exception('Unknown op');
 }

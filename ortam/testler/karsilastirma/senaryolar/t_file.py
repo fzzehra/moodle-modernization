@@ -153,15 +153,63 @@ def exercise(n,bag,system):
    detail['after_maintenance']=l.inspect();check('last_reference_purged',detail['after_maintenance']['blobs']==0)
    check('physical_purged',not any(v.get('sha256')==expected for v in detail['after_maintenance']['disk'].values()))
  elif n==8:
-  young=l.draft();uy=l.upload(young,'young.txt');stale=l.draft();us=l.upload(stale,'stale.txt');check('fixtures',uy['ok'] and us['ok'])
+  young=l.draft();stale=l.draft()
+  drafts={'active':int(d),'young':int(young),'stale':int(stale)}
+  if len(set(drafts.values()))!=3:raise Bekliyor('Distinct draft IDs required')
+  detail['drafts']=drafts
+  for label in ('young','stale'):
+   upload=l.upload(drafts[label],label+'.txt')
+   detail[label+'_http']=upload['http']
+   if not upload['ok']:raise Bekliyor('Missing '+label+' draft fixture')
   if system=='moodle':
-   legacy('age',draft=d);legacy('age',draft=young,created_days=1,modified_days=1);legacy('age',draft=stale,created_days=5,modified_days=5);legacy('cleanup');detail['after']=l.inspect()
-   remaining={int(x['itemid']) for x in detail['after']['files'] if x['filearea']=='draft'}
+   legacy('age',draft=d)
+   legacy('age',draft=young,created_days=1,modified_days=1)
+   legacy('age',draft=stale,created_days=5,modified_days=5)
   else:
    sql(f"""UPDATE file_draft SET "CreatedAt"=now()-interval '5 days',"LastActivityAt"=now() WHERE "DraftId"={d}; UPDATE file_draft SET "CreatedAt"=now()-interval '1 day',"LastActivityAt"=now()-interval '1 day' WHERE "DraftId"={young}; UPDATE file_draft SET "CreatedAt"=now()-interval '5 days',"LastActivityAt"=now()-interval '5 days' WHERE "DraftId"={stale};""")
-   res=l.admin.istek('POST','/api/v1/admin/file-maintenance/run',{});detail['maintenance_http']=res.kod;detail['after']=l.inspect()
-   remaining={int(x['item']) for x in detail['after']['files'] if x['area']=='draft' and not x['deleted']}
-  check('active_old_draft_preserved',d in remaining);check('young_preserved',young in remaining);check('stale_removed',stale not in remaining)
+   detail['ttl_hours']=int(sql('SELECT "DraftTtlHours" FROM file_setting;'))
+  recent=l.upload(d,'recent.txt')
+  detail['recent_http']=recent['http']
+  if not recent['ok']:raise Bekliyor('Active draft could not receive a second upload')
+  def snapshot():
+   if system=='moodle':return legacy('draftstate',drafts=drafts)
+   return {label:json.loads(sql(f"""SELECT json_build_object(
+    'draft',(SELECT json_build_array("CreatedAt","LastActivityAt") FROM file_draft WHERE "DraftId"={item}),
+    'files',(SELECT coalesce(json_agg(json_build_array("Name","SizeBytes","ContentHash") ORDER BY "Name"),'[]')
+             FROM file_entry WHERE "Area"='draft' AND "ItemId"={item} AND "DeletedAt" IS NULL));"""))
+    for label,item in drafts.items()}
+  def state(rows,label):
+   r=rows[label]
+   if system=='moodle':
+    root=any(x['filename']=='.' for x in r)
+    names=sorted(x['filename'] for x in r if x['filename']!='.')
+   else:
+    root=r['draft'] is not None
+    names=[x[0] for x in r['files']]
+   if not root and not names:return 'removed'
+   expected=['proof.txt','recent.txt'] if label=='active' else [label+'.txt']
+   return 'preserved' if root and names==expected else 'partial'
+  detail['before']=snapshot()
+  if not all(state(detail['before'],k)=='preserved' for k in drafts):raise Bekliyor('Incomplete draft fixtures')
+  if system=='moodle':
+   legacy('cleanup')
+   detail['after_temp_cleanup']=snapshot()
+   if detail['after_temp_cleanup']!=detail['before']:raise Bekliyor('Unexpected temp cleanup effect')
+   detail['task']='file_trash_cleanup_task'
+   legacy('trashcleanup')
+  else:
+   res=l.admin.istek('POST','/api/v1/admin/file-maintenance/run',{})
+   detail['maintenance_http']=res.kod
+   if res.kod!=202:raise Bekliyor('Maintenance request failed')
+   detail['maintenance']=res.json()
+   if detail['maintenance'].get('errors')!=[]:raise Bekliyor('Maintenance reported errors')
+  detail['after']=snapshot()
+  status={k:state(detail['after'],k) for k in drafts}
+  detail['state']=status
+  if 'partial' in status.values():raise Bekliyor('Inconsistent draft and file rows')
+  check('active_old_draft_preserved',status['active']=='preserved')
+  check('young_preserved',status['young']=='preserved')
+  check('stale_removed',status['stale']=='removed')
  elif n==9:
   second=l.upload(d);detail['second']={'http':second['http'],'ok':second['ok'],'name':second['data'].get('name') or second['data'].get('file'),'error':second['data'].get('error')};check('both_saved',second['ok']);detail['after']=l.inspect()
  elif n==10:
@@ -218,12 +266,21 @@ def decision(n,old,new):
  if not old or not new:return BEKLIYOR,'Missing observation'
  o=old[-1].sonra;y=new[-1].sonra
  if not o.get('checks') or not y.get('checks'):return BEKLIYOR,'No acceptance checks'
+ if n==8:
+  for result in (o,y):
+   if set(result.get('state',{}))!={'active','young','stale'}:return BEKLIYOR,'Draft evidence missing'
+   if not {'active_old_draft_preserved','young_preserved','stale_removed'}<=result['checks'].keys():return BEKLIYOR,'Missing draft controls'
+  if o.get('task')!='file_trash_cleanup_task' or y.get('maintenance_http')!=202:return BEKLIYOR,'Cleanup was not verified'
+  if not all(y['checks'].values()):return FARK,'New draft retention check failed'
+  if not o['checks']['young_preserved'] or not o['checks']['stale_removed']:return BEKLIYOR,'Moodle cleanup controls failed'
+  if o['state']['active']=='removed':return DUZELDI,'Only Moodle removed the recently used draft'
+  return AYNI,'Both systems retained the active draft'
  a=all(o['checks'].values());b=all(y['checks'].values())
  if not b:return FARK,'New acceptance check failed; inspect evidence'
  if n==2 and o.get('draft_retained')!=y.get('draft_retained'):return FARK,'Permanent file exists, draft lifecycle differs'
  if n==12 and [x['ok'] for x in o['names']]!=[x['ok'] for x in y['names']]:return FARK,'Filename sanitation/rejection differs'
  if n==7:return (AYNI if a else FARK),'Shared-content/last-reference lifecycle checked; old immediate trash purge and new retention differ by design'
- if n in [8,10]:return (DUZELDI if not a else AYNI),'Observed bug comparison; inspect individual checks'
+ if n==10:return (DUZELDI if not a else AYNI),'Observed bug comparison; inspect individual checks'
  return (AYNI if a else FARK),'Observed acceptance checks; HTTP contracts may differ'
 PROTOCOL={
 1:('Kendi ve diğer kullanıcı oturumları; aynı temiz dosya','Yükleme ve kendi okuması başarılı; diğer kullanıcı içerik alamaz'),

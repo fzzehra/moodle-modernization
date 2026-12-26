@@ -5,6 +5,16 @@ from senaryolar.t_file import decision,multipart,scenario,legacy,sql
 
 def obs(checks,**detail):return [Gozlem('T-FILE-10','yeni','okuma','synthetic','test',sonra={'checks':checks,**detail})]
 class FileComparisonContractTests(unittest.TestCase):
+ def test_draft_fix_requires_both_controls_and_actual_moodle_draft_cleanup(self):
+  def draft(active,stale=True,task='file_trash_cleanup_task'):
+   return obs({'active_old_draft_preserved':active,'young_preserved':True,'stale_removed':stale},
+              state={'active':'preserved' if active else 'removed','young':'preserved','stale':'removed' if stale else 'preserved'},
+              task=task,maintenance_http=202)
+  self.assertEqual(BEKLIYOR,decision(8,draft(True,False,'file_temp_cleanup_task'),draft(True))[0])
+  self.assertEqual(BEKLIYOR,decision(8,draft(False,False),draft(True))[0])
+  self.assertEqual(AYNI,decision(8,draft(True),draft(True))[0])
+  self.assertEqual(FARK,decision(8,draft(False),draft(False))[0])
+  self.assertEqual(DUZELDI,decision(8,draft(False),draft(True))[0])
  def test_quota_bug_requires_new_checks_to_pass(self):
   self.assertEqual(DUZELDI,decision(10,obs({'quota':False}),obs({'quota':True}))[0])
   self.assertEqual(FARK,decision(10,obs({'quota':False}),obs({'quota':False}))[0])

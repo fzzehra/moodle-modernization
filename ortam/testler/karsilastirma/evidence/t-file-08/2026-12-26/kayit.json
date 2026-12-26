@@ -1,0 +1,364 @@
+{
+  "ortam": {
+    "date_utc": "2026-12-26T10:00:42.655516+00:00",
+    "application_commit": "a511cc7fd9b48f577e54b63452886c5178a8c247",
+    "moodle_commit": "cfe123f26fc7071981fe949cb16cd5a08a8234f1",
+    "images": {
+      "old": "sha256:1db7b6ed013fcb5268095b5e28c410ba9117d38d9b6a324c100c48fcbe69745e",
+      "new": "sha256:51dc075260acc8290f0b1451d71d1a41ac88911f8075c119f63c2f4f394e20e1",
+      "old-db": "sha256:0d938e975177bef9f1f61f3f9dbcf2e0aa0a139568f66d3415ed8892eb97f6ac",
+      "new-db": "sha256:0d938e975177bef9f1f61f3f9dbcf2e0aa0a139568f66d3415ed8892eb97f6ac",
+      "clam": "sha256:12177441d1b40cef3c47b44c4090d59d4babc4c67bedd5af0fa315e603aa6dd8"
+    },
+    "adapter_sha256": {
+      "t_file.py": "39ec45ff87a7eb5e197d2468631dc04c983372383a4025526a8150d3cd7e4bf3",
+      "file_legacy.php": "dceddccefb60b91ec2def190d124cac2c71c76efa14326ecdf002ac0474b4f4a"
+    },
+    "application_source_dirty": false,
+    "isolation": "ceren-f08-net, separate cold copies of stopped FILE lab DB volumes, dataroot, storage and ClamAV. Scheduled cleanup disabled.",
+    "test_adapter": "T-FILE-08 only, working tree identified by adapter_sha256"
+  },
+  "senaryolar": [
+    {
+      "kimlik": "T-FILE-08",
+      "gereksinim": "FILE-FR-12;FILE-BUG-02",
+      "sınıf": "D",
+      "başlangıç": "5 günlük fakat son etkinliği yeni taslak",
+      "beklenen": "Eski yaş tabanlı hata görünür; yeni sistem etkin taslağı korur",
+      "moodle": [
+        {
+          "senaryo": "T-FILE-08",
+          "sistem": "moodle",
+          "tür": "okuma",
+          "kullanıcı": "ogrenci1",
+          "işlem": "isolated FILE scenario",
+          "http": 200,
+          "yönlendirme": null,
+          "son_http": null,
+          "son_url": null,
+          "mesaj": "active_old_draft_preserved:False; young_preserved:True; stale_removed:True",
+          "hata_kodu": null,
+          "önce": null,
+          "sonra": {
+            "clean_upload": {
+              "http": 200,
+              "ok": true
+            },
+            "drafts": {
+              "active": 718600709,
+              "young": 470414723,
+              "stale": 378475007
+            },
+            "young_http": 200,
+            "stale_http": 200,
+            "recent_http": 200,
+            "before": {
+              "active": [
+                {
+                  "id": "176",
+                  "filename": "proof.txt",
+                  "timecreated": "1797847244",
+                  "timemodified": "1798279244",
+                  "filesize": "34",
+                  "contenthash": "e4be48b6066dd0f19184ec474680a56bacf639d0"
+                },
+                {
+                  "id": "177",
+                  "filename": ".",
+                  "timecreated": "1797847244",
+                  "timemodified": "1798279244",
+                  "filesize": "0",
+                  "contenthash": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+                },
+                {
+                  "id": "182",
+                  "filename": "recent.txt",
+                  "timecreated": "1798279245",
+                  "timemodified": "1798279245",
+                  "filesize": "34",
+                  "contenthash": "e4be48b6066dd0f19184ec474680a56bacf639d0"
+                }
+              ],
+              "young": [
+                {
+                  "id": "178",
+                  "filename": "young.txt",
+                  "timecreated": "1798192844",
+                  "timemodified": "1798192844",
+                  "filesize": "34",
+                  "contenthash": "e4be48b6066dd0f19184ec474680a56bacf639d0"
+                },
+                {
+                  "id": "179",
+                  "filename": ".",
+                  "timecreated": "1798192844",
+                  "timemodified": "1798192844",
+                  "filesize": "0",
+                  "contenthash": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+                }
+              ],
+              "stale": [
+                {
+                  "id": "180",
+                  "filename": "stale.txt",
+                  "timecreated": "1797847245",
+                  "timemodified": "1797847245",
+                  "filesize": "34",
+                  "contenthash": "e4be48b6066dd0f19184ec474680a56bacf639d0"
+                },
+                {
+                  "id": "181",
+                  "filename": ".",
+                  "timecreated": "1797847245",
+                  "timemodified": "1797847245",
+                  "filesize": "0",
+                  "contenthash": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+                }
+              ]
+            },
+            "after_temp_cleanup": {
+              "active": [
+                {
+                  "id": "176",
+                  "filename": "proof.txt",
+                  "timecreated": "1797847244",
+                  "timemodified": "1798279244",
+                  "filesize": "34",
+                  "contenthash": "e4be48b6066dd0f19184ec474680a56bacf639d0"
+                },
+                {
+                  "id": "177",
+                  "filename": ".",
+                  "timecreated": "1797847244",
+                  "timemodified": "1798279244",
+                  "filesize": "0",
+                  "contenthash": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+                },
+                {
+                  "id": "182",
+                  "filename": "recent.txt",
+                  "timecreated": "1798279245",
+                  "timemodified": "1798279245",
+                  "filesize": "34",
+                  "contenthash": "e4be48b6066dd0f19184ec474680a56bacf639d0"
+                }
+              ],
+              "young": [
+                {
+                  "id": "178",
+                  "filename": "young.txt",
+                  "timecreated": "1798192844",
+                  "timemodified": "1798192844",
+                  "filesize": "34",
+                  "contenthash": "e4be48b6066dd0f19184ec474680a56bacf639d0"
+                },
+                {
+                  "id": "179",
+                  "filename": ".",
+                  "timecreated": "1798192844",
+                  "timemodified": "1798192844",
+                  "filesize": "0",
+                  "contenthash": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+                }
+              ],
+              "stale": [
+                {
+                  "id": "180",
+                  "filename": "stale.txt",
+                  "timecreated": "1797847245",
+                  "timemodified": "1797847245",
+                  "filesize": "34",
+                  "contenthash": "e4be48b6066dd0f19184ec474680a56bacf639d0"
+                },
+                {
+                  "id": "181",
+                  "filename": ".",
+                  "timecreated": "1797847245",
+                  "timemodified": "1797847245",
+                  "filesize": "0",
+                  "contenthash": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+                }
+              ]
+            },
+            "task": "file_trash_cleanup_task",
+            "after": {
+              "active": [],
+              "young": [
+                {
+                  "id": "178",
+                  "filename": "young.txt",
+                  "timecreated": "1798192844",
+                  "timemodified": "1798192844",
+                  "filesize": "34",
+                  "contenthash": "e4be48b6066dd0f19184ec474680a56bacf639d0"
+                },
+                {
+                  "id": "179",
+                  "filename": ".",
+                  "timecreated": "1798192844",
+                  "timemodified": "1798192844",
+                  "filesize": "0",
+                  "contenthash": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+                }
+              ],
+              "stale": []
+            },
+            "state": {
+              "active": "removed",
+              "young": "preserved",
+              "stale": "removed"
+            },
+            "checks": {
+              "active_old_draft_preserved": false,
+              "young_preserved": true,
+              "stale_removed": true
+            }
+          },
+          "değişmedi": null,
+          "korunan_içerik_döndü": null,
+          "yığın_izi": null,
+          "zaman_utc": "2026-12-26T10:00:46+00:00"
+        }
+      ],
+      "yeni": [
+        {
+          "senaryo": "T-FILE-08",
+          "sistem": "yeni",
+          "tür": "okuma",
+          "kullanıcı": "ogrenci1",
+          "işlem": "isolated FILE scenario",
+          "http": 201,
+          "yönlendirme": null,
+          "son_http": null,
+          "son_url": null,
+          "mesaj": "active_old_draft_preserved:True; young_preserved:True; stale_removed:True",
+          "hata_kodu": null,
+          "önce": null,
+          "sonra": {
+            "clean_upload": {
+              "http": 201,
+              "ok": true
+            },
+            "drafts": {
+              "active": 1,
+              "young": 2,
+              "stale": 3
+            },
+            "young_http": 201,
+            "stale_http": 201,
+            "ttl_hours": 96,
+            "recent_http": 201,
+            "before": {
+              "active": {
+                "draft": [
+                  "2026-12-21T10:00:46.742061+00:00",
+                  "2026-12-26T10:00:46.895045+00:00"
+                ],
+                "files": [
+                  [
+                    "proof.txt",
+                    34,
+                    "f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c"
+                  ],
+                  [
+                    "recent.txt",
+                    34,
+                    "f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c"
+                  ]
+                ]
+              },
+              "young": {
+                "draft": [
+                  "2026-12-25T10:00:46.746748+00:00",
+                  "2026-12-25T10:00:46.746748+00:00"
+                ],
+                "files": [
+                  [
+                    "young.txt",
+                    34,
+                    "f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c"
+                  ]
+                ]
+              },
+              "stale": {
+                "draft": [
+                  "2026-12-21T10:00:46.75021+00:00",
+                  "2026-12-21T10:00:46.75021+00:00"
+                ],
+                "files": [
+                  [
+                    "stale.txt",
+                    34,
+                    "f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c"
+                  ]
+                ]
+              }
+            },
+            "maintenance_http": 202,
+            "maintenance": {
+              "expiredDrafts": 1,
+              "purgedEntries": 0,
+              "purgedBlobs": 0,
+              "errors": []
+            },
+            "after": {
+              "active": {
+                "draft": [
+                  "2026-12-21T10:00:46.742061+00:00",
+                  "2026-12-26T10:00:46.895045+00:00"
+                ],
+                "files": [
+                  [
+                    "proof.txt",
+                    34,
+                    "f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c"
+                  ],
+                  [
+                    "recent.txt",
+                    34,
+                    "f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c"
+                  ]
+                ]
+              },
+              "young": {
+                "draft": [
+                  "2026-12-25T10:00:46.746748+00:00",
+                  "2026-12-25T10:00:46.746748+00:00"
+                ],
+                "files": [
+                  [
+                    "young.txt",
+                    34,
+                    "f5e95e086bcf290dc13f6e8bf041e3bf6394e71801094ac759e55ccf5a6fc73c"
+                  ]
+                ]
+              },
+              "stale": {
+                "draft": null,
+                "files": []
+              }
+            },
+            "state": {
+              "active": "preserved",
+              "young": "preserved",
+              "stale": "removed"
+            },
+            "checks": {
+              "active_old_draft_preserved": true,
+              "young_preserved": true,
+              "stale_removed": true
+            }
+          },
+          "değişmedi": null,
+          "korunan_içerik_döndü": null,
+          "yığın_izi": null,
+          "zaman_utc": "2026-12-26T10:00:47+00:00"
+        }
+      ],
+      "notlar": [],
+      "durum": "Düzeldi",
+      "açıklama": "Only Moodle removed the recently used draft",
+      "beklenen_durum": "Düzeldi"
+    }
+  ]
+}

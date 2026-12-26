@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "module": "GRD",
+  "commit": "c330e1e253836afb8e6d8c9898776188440aff48",
+  "runUtc": "20261226T194342518732Z",
+  "dirty": false,
+  "sdk": "11.0.101",
+  "stryker": "5.1.0",
+  "coverlet": "10.1.1",
+  "sourceProject": "Moodle.Api.csproj",
+  "testProject": "tests/Moodle.IntegrationTests/Moodle.IntegrationTests.csproj",
+  "files": [
+    "Grading/GrdAuthorization.cs",
+    "Grading/GrdEndpointFilter.cs",
+    "Grading/GrdEndpoints.cs",
+    "Grading/GrdRequests.cs"
+  ],
+  "mode": "coverage",
+  "smoke": false,
+  "testFilter": "FullyQualifiedName~Grd",
+  "status": "completed",
+  "durationSeconds": 129.307,
+  "mutation": null,
+  "coverage": {
+    "line": {
+      "covered": 80,
+      "total": 90,
+      "percent": 88.89
+    },
+    "branch": {
+      "covered": 17,
+      "total": 22,
+      "percent": 77.27
+    }
+  }
+}

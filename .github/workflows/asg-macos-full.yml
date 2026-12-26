@@ -9,7 +9,7 @@ permissions:
 jobs:
   migration:
     runs-on: macos-15-intel
-    timeout-minutes: 55
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -17,24 +17,35 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
-      - name: Start private container runtime and real scanner
+      - name: Start runner-local PostgreSQL and ClamAV
+        timeout-minutes: 18
         run: |
-          brew install colima docker qemu
-          colima start --vm-type qemu --cpu 3 --memory 6 --disk 20
-          export DOCKER_HOST="unix://$HOME/.colima/default/docker.sock"
-          echo "DOCKER_HOST=$DOCKER_HOST" >> "$GITHUB_ENV"
-          docker info --format '{{.ServerVersion}}'
-          docker run -d --name asg-clam -p 127.0.0.1:3310:3310 clamav/clamav:stable
-          for attempt in {1..40}; do
-            if docker exec asg-clam clamdscan --ping=1; then exit 0; fi
-            sleep 8
-          done
-          exit 1
+          set -euo pipefail
+          brew install postgresql@17 clamav
+          export PATH="$(brew --prefix postgresql@17)/bin:$PATH"
+          lab=$(mktemp -d /private/tmp/asg.XXXXXXXX)
+          chmod 700 "$lab"
+          echo "ASG_MAC_SOCKET=$lab" >> "$GITHUB_ENV"
+          initdb -D "$lab/pg" --locale=C -E UTF8 --auth-host=reject --auth-local=peer
+          pg_ctl -D "$lab/pg" -l "$lab/postgres.log" -o "-k $lab -h ''" -w start
+          createdb -h "$lab" asgtest
+          psql -h "$lab" -d asgtest -c 'SELECT version()'
+          conf="$(brew --prefix)/etc/clamav"
+          mkdir -p "$lab/db"
+          echo "DatabaseMirror database.clamav.net" > "$lab/freshclam.conf"
+          echo "DatabaseDirectory $lab/db" >> "$lab/freshclam.conf"
+          freshclam --config-file="$lab/freshclam.conf" --quiet
+          cat > "$lab/clamd.conf" <<EOF
+          DatabaseDirectory $lab/db
+          TCPAddr 127.0.0.1
+          TCPSocket 3310
+          LogFile $lab/clamd.log
+          EOF
+          clamd --config-file="$lab/clamd.conf"
+          clamdscan --config-file="$lab/clamd.conf" --ping=60
       - name: Run complete migration fixture through the macOS temp alias
         env:
           CLAMAV_TEST_HOST: 127.0.0.1
-          TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE: /var/run/docker.sock
-          TESTCONTAINERS_HOST_OVERRIDE: 127.0.0.1
           TMPDIR: /var/tmp
         run: |
           test -L /var

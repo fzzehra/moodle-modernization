@@ -24,15 +24,41 @@ namespace Moodle.IntegrationTests;
 
 public sealed class AsgMigrationDatabase : IAsyncLifetime
 {
-    internal readonly PostgreSqlContainer Pg=new PostgreSqlBuilder("postgres:17").Build();
-    public Task InitializeAsync()=>Pg.StartAsync();
-    public Task DisposeAsync()=>Pg.DisposeAsync().AsTask();
+    private PostgreSqlContainer? postgres;
+    private string connection = string.Empty;
+
+    public async Task InitializeAsync()
+    {
+        // The hosted Mac job starts its own private Unix-socket cluster.
+        if (OperatingSystem.IsMacOS() && Environment.GetEnvironmentVariable("ASG_MAC_SOCKET") is { } socket)
+        {
+            if (!socket.StartsWith("/private/tmp/asg.", StringComparison.Ordinal)
+                || Path.GetDirectoryName(socket) != "/private/tmp"
+                || !Directory.Exists(socket) || new DirectoryInfo(socket).LinkTarget is not null)
+                throw new InvalidOperationException("Invalid temporary PostgreSQL socket directory.");
+            connection = new NpgsqlConnectionStringBuilder
+            {
+                Host = socket, Database = "postgres", Username = Environment.UserName, Pooling = false
+            }.ConnectionString;
+            return;
+        }
+
+        postgres = new PostgreSqlBuilder("postgres:17").Build();
+        await postgres.StartAsync();
+        connection = postgres.GetConnectionString();
+    }
+
+    public async Task DisposeAsync()
+    {
+        if (postgres is not null) await postgres.DisposeAsync();
+    }
+
     internal async Task<string> DatabaseAsync()
     {
         var name="migration_"+Guid.NewGuid().ToString("N");
-        await using var admin=new NpgsqlConnection(Pg.GetConnectionString());await admin.OpenAsync();
+        await using var admin=new NpgsqlConnection(connection);await admin.OpenAsync();
         await using var create=new NpgsqlCommand($"CREATE DATABASE {name}",admin);await create.ExecuteNonQueryAsync();
-        return new NpgsqlConnectionStringBuilder(Pg.GetConnectionString()){Database=name,Pooling=false}.ConnectionString;
+        return new NpgsqlConnectionStringBuilder(connection){Database=name,Pooling=false}.ConnectionString;
     }
 }
 

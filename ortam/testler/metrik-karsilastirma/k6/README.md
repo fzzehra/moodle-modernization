@@ -6,9 +6,11 @@
 | --- | --- | ---: | ---: | ---: |
 | `/courses` | 17,66 / 29,85 / 26,97 / 24,17 / 31,33 | 26,97 | 3.750 | 0 |
 | `/courses/1` | 18,44 / 19,75 / 20,99 / 27,69 / 16,13 | 19,75 | 3.750 | 0 |
-| `/assignments/1` | 25,23 / 23,60 / 24,95 / 26,56 / 26,32 | 25,23 | 3.750 | 0 |
+| `/assignments/1` (**geçersiz**, aşağıya bakın) | 25,23 / 23,60 / 24,95 / 26,56 / 26,32 | 25,23 | 3.750 | 0 |
 | `/courses/1/my-grades` | 27,37 / 21,73 / 34,59 / 28,30 / 25,79 | 27,37 | 3.750 | 0 |
 | Dosya indirme, 1 MiB | 32,12 / 29,90 / 37,32 | 32,12 | 4.500 | 0 |
+
+**Düzeltme (27.12.2026): ödev satırı geçersiz.** Uygulama `AsgApi__BaseUrl=http://localhost:8080` ile çalışırken k6 `lab-new:8080` adresini kullandı. Bu durumda ödev sayfası içerik yerine "The API address does not match this application's address" hatasını HTTP 200 ile gösterir ve kullanılan sayfa işareti bunu ayırt etmez. Davranış 27.12.2026'da Mac'te aynı ayarla yeniden üretildi. Geçerli değer [aynı makine ölçümündedir](../ayni-makine/README.md); aşağıdaki kurulum komutu da ödev sayfası için uygun değildir.
 
 **Ortam.** `main` `5054f4b`, Release derlemesi, Development ortamı, `aspnet:10.0` konteyneri. Bulut makinesi 4 sanal CPU (Xeon 2,10 GHz), 15 GiB bellek. Kota WBS-6 ile aynı: uygulama 4 CPU/2 GiB, `postgres:17` 2 CPU/1 GiB; üretici 2 CPU/1 GiB, k6 2.4.0. Kotaların toplamı makinenin 4 CPU'sunu aşar, ama örneklenen tepe kullanım uygulamada %24, veritabanında %5, üreticide %14 (tek çekirdeğe göre) kaldı.
 

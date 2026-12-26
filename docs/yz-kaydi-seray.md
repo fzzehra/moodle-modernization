@@ -246,3 +246,13 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: inceleme bekliyor.
 **Harcanan süre:** İnsan: ölçülmedi · YZ ile çalışma: ~0,3 saat (oturum süresi, 26.12.2026)
 **Kanıt:** PR #276. Haritadaki 318 dosya kapsam listesiyle birebir aynı; Moodle haritası öncekiyle bayt bayt aynı üretildi. k6: 19.500 istek, hata 0.
+
+## 24. Aynı makinede eski–yeni k6, Lighthouse ve ekran görüntüleri (27.12.2026)
+
+**Model ve sürüm:** Claude Opus 5.6 (Claude Code, Seray'ın Mac'inde)
+**Kullanılan adım(lar):** Ölçüm ortamı kurma, yük testi ve tarayıcı betiği yazma ve koşma, belge güncelleme
+**Verilen bağlam:** main `10ae253`, Moodle `cfe123f2`; T-FILE-15, WBS-6 K8 ve §23 protokolleri; yerel Moodle laboratuvarı
+**Yapılan iş:** İki sistemin yalıtılmış kopyası aynı kotalarla Mac'te kuruldu; dört sayfa ve dosya indirme 50 oturumla, beş sayfa Lighthouse ile ölçüldü, beş ekran yan yana görüntülendi ([kayıt](../ortam/testler/metrik-karsilastirma/ayni-makine/README.md), [metrik belgesi](mimari-karsilastirma-metrikler.md)). Uygulama kodu değişmedi. Güncel Sonar değerleri Seray'ın indirdiği #419 raporundan tabloya işlendi ([kayıt](../ortam/testler/metrik-karsilastirma/sonar/NOT.md)).
+**Yapılan düzeltmeler:** §23'teki ödev sayfası p95'i (25,23 ms) hata sayfasını ölçmüştü; geçersiz olarak işaretlendi. Bu ölçümde de ilk ödev, not ve dosya serileri kurulum farkları yüzünden yenilendi. İnsan düzeltmesi: inceleme bekliyor.
+**Harcanan süre:** İnsan: ölçülmedi · YZ ile çalışma: ~1,5 saat (oturum süresi, 27.12.2026)
+**Kanıt:** k6 37.831 istek, hata 0; Lighthouse 30 koşu.

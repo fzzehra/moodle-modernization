@@ -6,6 +6,8 @@
 - **Tablo sayısı:** Moodle `information_schema`'da 499. `install.xml` dosyalarında 501 tablo var; fark, iki test fikstürüdür. Yeni sistemde 38, `__EFMigrationsHistory` hariç 37.
 
 - **k6:** yeni sistemin NTF sonrası p95 ölçümü ayrı kayıttadır: [k6/README.md](k6/README.md).
+- **Eski ve yeni sistem, aynı makinede (27.12.2026):** k6, Lighthouse ve ekran görüntüleri: [ayni-makine/README.md](ayni-makine/README.md).
+- **Güncel SonarCloud değerleri (`10ae253`):** [sonar/NOT.md](sonar/NOT.md).
 
 ## Komutlar
 

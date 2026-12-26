@@ -1,0 +1,600 @@
+{
+ "giris": {
+  "old": {
+   "url": "http://localhost:8480/login/index.php",
+   "median": {
+    "performance": 91,
+    "accessibility": 100,
+    "best-practices": 100,
+    "fcp_ms": 652,
+    "lcp_ms": 1978,
+    "tbt_ms": 3,
+    "cls": 0,
+    "ttfb_ms": 29,
+    "kib": 2926,
+    "requests": 53
+   },
+   "runs": [
+    {
+     "performance": 91,
+     "accessibility": 100,
+     "best-practices": 100,
+     "fcp_ms": 654,
+     "lcp_ms": 1981,
+     "tbt_ms": 2,
+     "cls": 0,
+     "ttfb_ms": 65,
+     "kib": 2968,
+     "requests": 58,
+     "version": "13.9.1"
+    },
+    {
+     "performance": 91,
+     "accessibility": 100,
+     "best-practices": 100,
+     "fcp_ms": 652,
+     "lcp_ms": 1978,
+     "tbt_ms": 3,
+     "cls": 0,
+     "ttfb_ms": 29,
+     "kib": 2926,
+     "requests": 53,
+     "version": "13.9.1"
+    },
+    {
+     "performance": 91,
+     "accessibility": 100,
+     "best-practices": 100,
+     "fcp_ms": 649,
+     "lcp_ms": 1974,
+     "tbt_ms": 4,
+     "cls": 0,
+     "ttfb_ms": 29,
+     "kib": 2926,
+     "requests": 53,
+     "version": "13.9.1"
+    }
+   ],
+   "a11y_failing": []
+  },
+  "new": {
+   "url": "http://localhost:8580/login",
+   "median": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "fcp_ms": 581,
+    "lcp_ms": 627,
+    "tbt_ms": 0,
+    "cls": 0.003,
+    "ttfb_ms": 4,
+    "kib": 308,
+    "requests": 22
+   },
+   "runs": [
+    {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 96,
+     "fcp_ms": 570,
+     "lcp_ms": 650,
+     "tbt_ms": 0,
+     "cls": 0.003,
+     "ttfb_ms": 4,
+     "kib": 308,
+     "requests": 23,
+     "version": "13.9.1"
+    },
+    {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "fcp_ms": 587,
+     "lcp_ms": 627,
+     "tbt_ms": 0,
+     "cls": 0.003,
+     "ttfb_ms": 5,
+     "kib": 308,
+     "requests": 22,
+     "version": "13.9.1"
+    },
+    {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "fcp_ms": 581,
+     "lcp_ms": 621,
+     "tbt_ms": 0,
+     "cls": 0.003,
+     "ttfb_ms": 3,
+     "kib": 308,
+     "requests": 22,
+     "version": "13.9.1"
+    }
+   ],
+   "a11y_failing": []
+  }
+ },
+ "dersler": {
+  "old": {
+   "url": "http://localhost:8480/course/index.php",
+   "median": {
+    "performance": 100,
+    "accessibility": 99,
+    "best-practices": 100,
+    "fcp_ms": 688,
+    "lcp_ms": 688,
+    "tbt_ms": 10,
+    "cls": 0,
+    "ttfb_ms": 55,
+    "kib": 2493,
+    "requests": 98
+   },
+   "runs": [
+    {
+     "performance": 100,
+     "accessibility": 99,
+     "best-practices": 100,
+     "fcp_ms": 688,
+     "lcp_ms": 688,
+     "tbt_ms": 10,
+     "cls": 0,
+     "ttfb_ms": 59,
+     "kib": 2493,
+     "requests": 98,
+     "version": "13.9.1"
+    },
+    {
+     "performance": 100,
+     "accessibility": 99,
+     "best-practices": 100,
+     "fcp_ms": 689,
+     "lcp_ms": 689,
+     "tbt_ms": 14,
+     "cls": 0,
+     "ttfb_ms": 55,
+     "kib": 2493,
+     "requests": 98,
+     "version": "13.9.1"
+    },
+    {
+     "performance": 100,
+     "accessibility": 99,
+     "best-practices": 100,
+     "fcp_ms": 688,
+     "lcp_ms": 688,
+     "tbt_ms": 10,
+     "cls": 0,
+     "ttfb_ms": 50,
+     "kib": 2493,
+     "requests": 98,
+     "version": "13.9.1"
+    }
+   ],
+   "a11y_failing": [
+    "heading-order",
+    "label-content-name-mismatch"
+   ]
+  },
+  "new": {
+   "url": "http://localhost:8580/courses",
+   "median": {
+    "performance": 99,
+    "accessibility": 100,
+    "best-practices": 100,
+    "fcp_ms": 583,
+    "lcp_ms": 737,
+    "tbt_ms": 0,
+    "cls": 0.0,
+    "ttfb_ms": 3,
+    "kib": 383,
+    "requests": 38
+   },
+   "runs": [
+    {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "fcp_ms": 573,
+     "lcp_ms": 704,
+     "tbt_ms": 0,
+     "cls": 0.0,
+     "ttfb_ms": 4,
+     "kib": 383,
+     "requests": 38,
+     "version": "13.9.1"
+    },
+    {
+     "performance": 99,
+     "accessibility": 100,
+     "best-practices": 100,
+     "fcp_ms": 583,
+     "lcp_ms": 737,
+     "tbt_ms": 0,
+     "cls": 0.0,
+     "ttfb_ms": 3,
+     "kib": 383,
+     "requests": 38,
+     "version": "13.9.1"
+    },
+    {
+     "performance": 99,
+     "accessibility": 100,
+     "best-practices": 100,
+     "fcp_ms": 584,
+     "lcp_ms": 777,
+     "tbt_ms": 0,
+     "cls": 0.0,
+     "ttfb_ms": 3,
+     "kib": 383,
+     "requests": 38,
+     "version": "13.9.1"
+    }
+   ],
+   "a11y_failing": [
+    "label-content-name-mismatch"
+   ]
+  }
+ },
+ "ders": {
+  "old": {
+   "url": "http://localhost:8480/course/view.php?id=2",
+   "median": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "fcp_ms": 690,
+    "lcp_ms": 690,
+    "tbt_ms": 5,
+    "cls": 0,
+    "ttfb_ms": 71,
+    "kib": 1778,
+    "requests": 102
+   },
+   "runs": [
+    {
+     "performance": 99,
+     "accessibility": 100,
+     "best-practices": 100,
+     "fcp_ms": 690,
+     "lcp_ms": 690,
+     "tbt_ms": 11,
+     "cls": 0,
+     "ttfb_ms": 76,
+     "kib": 2516,
+     "requests": 107,
+     "version": "13.9.1"
+    },
+    {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "fcp_ms": 690,
+     "lcp_ms": 690,
+     "tbt_ms": 5,
+     "cls": 0,
+     "ttfb_ms": 57,
+     "kib": 1778,
+     "requests": 102,
+     "version": "13.9.1"
+    },
+    {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "fcp_ms": 690,
+     "lcp_ms": 690,
+     "tbt_ms": 5,
+     "cls": 0,
+     "ttfb_ms": 71,
+     "kib": 1778,
+     "requests": 102,
+     "version": "13.9.1"
+    }
+   ],
+   "a11y_failing": [
+    "label-content-name-mismatch"
+   ]
+  },
+  "new": {
+   "url": "http://localhost:8580/courses/1",
+   "median": {
+    "performance": 99,
+    "accessibility": 100,
+    "best-practices": 96,
+    "fcp_ms": 581,
+    "lcp_ms": 743,
+    "tbt_ms": 0,
+    "cls": 0.001,
+    "ttfb_ms": 4,
+    "kib": 383,
+    "requests": 38
+   },
+   "runs": [
+    {
+     "performance": 99,
+     "accessibility": 100,
+     "best-practices": 96,
+     "fcp_ms": 571,
+     "lcp_ms": 743,
+     "tbt_ms": 0,
+     "cls": 0.001,
+     "ttfb_ms": 4,
+     "kib": 383,
+     "requests": 38,
+     "version": "13.9.1"
+    },
+    {
+     "performance": 99,
+     "accessibility": 100,
+     "best-practices": 96,
+     "fcp_ms": 584,
+     "lcp_ms": 787,
+     "tbt_ms": 0,
+     "cls": 0.001,
+     "ttfb_ms": 4,
+     "kib": 383,
+     "requests": 38,
+     "version": "13.9.1"
+    },
+    {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 96,
+     "fcp_ms": 581,
+     "lcp_ms": 701,
+     "tbt_ms": 0,
+     "cls": 0.001,
+     "ttfb_ms": 3,
+     "kib": 383,
+     "requests": 38,
+     "version": "13.9.1"
+    }
+   ],
+   "a11y_failing": [
+    "label-content-name-mismatch"
+   ]
+  }
+ },
+ "odev": {
+  "old": {
+   "url": "http://localhost:8480/mod/assign/view.php?id=1",
+   "median": {
+    "performance": 99,
+    "accessibility": 99,
+    "best-practices": 77,
+    "fcp_ms": 690,
+    "lcp_ms": 690,
+    "tbt_ms": 10,
+    "cls": 0.0,
+    "ttfb_ms": 88,
+    "kib": 2523,
+    "requests": 105
+   },
+   "runs": [
+    {
+     "performance": 100,
+     "accessibility": 99,
+     "best-practices": 77,
+     "fcp_ms": 691,
+     "lcp_ms": 691,
+     "tbt_ms": 3,
+     "cls": 0.0,
+     "ttfb_ms": 88,
+     "kib": 1805,
+     "requests": 107,
+     "version": "13.9.1"
+    },
+    {
+     "performance": 99,
+     "accessibility": 99,
+     "best-practices": 77,
+     "fcp_ms": 690,
+     "lcp_ms": 690,
+     "tbt_ms": 10,
+     "cls": 0.0,
+     "ttfb_ms": 91,
+     "kib": 2523,
+     "requests": 105,
+     "version": "13.9.1"
+    },
+    {
+     "performance": 99,
+     "accessibility": 99,
+     "best-practices": 77,
+     "fcp_ms": 688,
+     "lcp_ms": 688,
+     "tbt_ms": 10,
+     "cls": 0.0,
+     "ttfb_ms": 88,
+     "kib": 2523,
+     "requests": 105,
+     "version": "13.9.1"
+    }
+   ],
+   "a11y_failing": [
+    "heading-order",
+    "label-content-name-mismatch"
+   ]
+  },
+  "new": {
+   "url": "http://localhost:8580/assignments/1",
+   "median": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "fcp_ms": 571,
+    "lcp_ms": 571,
+    "tbt_ms": 0,
+    "cls": 0.0,
+    "ttfb_ms": 14,
+    "kib": 378,
+    "requests": 26
+   },
+   "runs": [
+    {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "fcp_ms": 569,
+     "lcp_ms": 569,
+     "tbt_ms": 0,
+     "cls": 0.0,
+     "ttfb_ms": 32,
+     "kib": 378,
+     "requests": 26,
+     "version": "13.9.1"
+    },
+    {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "fcp_ms": 571,
+     "lcp_ms": 571,
+     "tbt_ms": 0,
+     "cls": 0.0,
+     "ttfb_ms": 13,
+     "kib": 378,
+     "requests": 26,
+     "version": "13.9.1"
+    },
+    {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "fcp_ms": 582,
+     "lcp_ms": 582,
+     "tbt_ms": 0,
+     "cls": 0.0,
+     "ttfb_ms": 14,
+     "kib": 378,
+     "requests": 26,
+     "version": "13.9.1"
+    }
+   ],
+   "a11y_failing": [
+    "label-content-name-mismatch"
+   ]
+  }
+ },
+ "notlarim": {
+  "old": {
+   "url": "http://localhost:8480/grade/report/user/index.php?id=2",
+   "median": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 96,
+    "fcp_ms": 691,
+    "lcp_ms": 691,
+    "tbt_ms": 9,
+    "cls": 0,
+    "ttfb_ms": 76,
+    "kib": 2501,
+    "requests": 101
+   },
+   "runs": [
+    {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 96,
+     "fcp_ms": 691,
+     "lcp_ms": 691,
+     "tbt_ms": 11,
+     "cls": 0,
+     "ttfb_ms": 74,
+     "kib": 2511,
+     "requests": 104,
+     "version": "13.9.1"
+    },
+    {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 96,
+     "fcp_ms": 690,
+     "lcp_ms": 690,
+     "tbt_ms": 9,
+     "cls": 0,
+     "ttfb_ms": 76,
+     "kib": 2501,
+     "requests": 101,
+     "version": "13.9.1"
+    },
+    {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 96,
+     "fcp_ms": 691,
+     "lcp_ms": 691,
+     "tbt_ms": 8,
+     "cls": 0,
+     "ttfb_ms": 77,
+     "kib": 2501,
+     "requests": 101,
+     "version": "13.9.1"
+    }
+   ],
+   "a11y_failing": [
+    "label-content-name-mismatch"
+   ]
+  },
+  "new": {
+   "url": "http://localhost:8580/courses/1/my-grades",
+   "median": {
+    "performance": 99,
+    "accessibility": 100,
+    "best-practices": 100,
+    "fcp_ms": 584,
+    "lcp_ms": 749,
+    "tbt_ms": 0,
+    "cls": 0.001,
+    "ttfb_ms": 3,
+    "kib": 382,
+    "requests": 32
+   },
+   "runs": [
+    {
+     "performance": 99,
+     "accessibility": 100,
+     "best-practices": 100,
+     "fcp_ms": 570,
+     "lcp_ms": 780,
+     "tbt_ms": 0,
+     "cls": 0.001,
+     "ttfb_ms": 3,
+     "kib": 382,
+     "requests": 32,
+     "version": "13.9.1"
+    },
+    {
+     "performance": 99,
+     "accessibility": 100,
+     "best-practices": 100,
+     "fcp_ms": 585,
+     "lcp_ms": 749,
+     "tbt_ms": 0,
+     "cls": 0.001,
+     "ttfb_ms": 3,
+     "kib": 382,
+     "requests": 32,
+     "version": "13.9.1"
+    },
+    {
+     "performance": 99,
+     "accessibility": 100,
+     "best-practices": 100,
+     "fcp_ms": 584,
+     "lcp_ms": 746,
+     "tbt_ms": 0,
+     "cls": 0.0,
+     "ttfb_ms": 3,
+     "kib": 382,
+     "requests": 32,
+     "version": "13.9.1"
+    }
+   ],
+   "a11y_failing": [
+    "label-content-name-mismatch"
+   ]
+  }
+ }
+}

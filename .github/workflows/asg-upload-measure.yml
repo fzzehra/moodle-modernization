@@ -1,0 +1,36 @@
+name: ASG and upload Integration measurements
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/asg-upload-measure.yml'
+permissions:
+  contents: read
+jobs:
+  scoped:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [ASG, FILE]
+        layer: [Application, Infrastructure, Api]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet tool restore
+      - run: python3 -B scripts/measure_asg_upload.py ${{ matrix.module }} ${{ matrix.layer }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scoped-${{ matrix.module }}-${{ matrix.layer }}
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            coverage/scoped/**/summary.json
+            coverage/scoped/**/mutation-report.json
+            coverage/scoped/**/coverage.cobertura.xml

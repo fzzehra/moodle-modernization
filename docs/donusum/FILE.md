@@ -112,7 +112,7 @@ FILE-FR-05, 12; FILE-BR-04, 05, 13, 14; FILE-BUG-02, 03, 04; CRS-FR-05. `FileMai
 
 ### Kanıt
 
-FILE-FR-09, FILE-BR-10, FILE-BUG-01. **WBS-5:** T-FILE-10 **Düzeldi** (iki klasörde aynı 600 KiB dosya: Moodle 614.400, yeni sistem 1.228.800 bayt saydı).
+FILE-FR-09, FILE-BR-10, FILE-BUG-01. **WBS-5:** [T-FILE-10, 26.12 tekrarı](../../ortam/testler/karsilastirma/evidence/t-file-10/2026-12-26/tablo.md) **Düzeldi** (iki klasörde aynı 600 KiB dosya: Moodle 614.400, yeni sistem 1.228.800 bayt saydı).
 
 ## 6. Ders dosyaları ve yönetici ayarları
 

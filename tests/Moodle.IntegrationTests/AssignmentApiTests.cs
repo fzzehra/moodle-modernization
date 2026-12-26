@@ -114,6 +114,32 @@ public class AssignmentApiTests(AsgFixture fixture) : IClassFixture<AsgFixture>
         Assert.DoesNotContain(silent.Id, ids);
         Assert.Single(ids, id => id == notified.Id);
     }
+    [Fact]
+    public async Task Rolling_back_assignment_creation_also_removes_its_notification_event()
+    {
+        using var scope = fixture.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<MoodleDbContext>();
+        var store = scope.ServiceProvider.GetRequiredService<IAssignmentStore>();
+        var assignment = new Assignment { CourseId = 1, SectionId = 1, Title = "Rollback" };
+
+        Task<int> EventCount() => db.Database.SqlQuery<int>($"""
+            SELECT count(*)::int AS "Value" FROM domain_events
+            WHERE "Kind" = 'asg.assignment.created'
+              AND ("Payload"->>'AssignmentId')::int = {assignment.Id}
+            """).SingleAsync();
+
+        await using (var transaction = await db.Database.BeginTransactionAsync())
+        {
+            await store.AddAsync(assignment, default, notifyActorId: 2);
+            Assert.True(assignment.Id > 0);
+            Assert.Equal(1, await EventCount());
+            await transaction.RollbackAsync();
+        }
+
+        Assert.Equal(0, await EventCount());
+        Assert.False(await db.Assignments.AnyAsync(a => a.Id == assignment.Id));
+    }
+
     private static string Mine(int id) => $"/api/v1/assignments/{id}/my-submission";
     private static async Task Error(HttpResponseMessage response, HttpStatusCode status, string? code = null)
     {

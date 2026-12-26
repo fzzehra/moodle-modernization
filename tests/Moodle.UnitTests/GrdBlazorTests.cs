@@ -125,6 +125,34 @@ public sealed class GrdBlazorTests
         Assert.Equal(GradePath, Assert.Single(handler.Requests).PathAndQuery);
     }
 
+    // API puanı veritabanı ölçeğiyle döndürür (85.00000); kutu sondaki sıfırları göstermez, değer değişmez.
+    [Theory]
+    [InlineData("85.00000", "85")]
+    [InlineData("85.50000", "85.5")]
+    [InlineData("0.12345", "0.12345")]
+    [InlineData("0.00000", "0")]
+    [InlineData("100.00000", "100")]
+    public async Task GRD_FR_01_score_box_drops_trailing_zeros_in_any_culture(string stored, string shown)
+    {
+        var score = decimal.Parse(stored, System.Globalization.CultureInfo.InvariantCulture);
+        var view = new GrdGradeView(Assessment with { Score = score }, 0m, 100m, Assessment.Version);
+        var previous = System.Globalization.CultureInfo.CurrentCulture;
+        System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
+        try
+        {
+            using var handler = Handler(_ => Json(view));
+            await using var context = Context(handler);
+            var page = RenderPage(context, typeof(GradeEditor));
+
+            page.WaitForAssertion(() => Assert.Equal(shown, page.Find("#grade-score").GetAttribute("value")));
+            Assert.Equal(score, GradeEditModel.From(view).ToRequest(view.Version).Score);
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentCulture = previous;
+        }
+    }
+
     [Fact]
     public async Task GRD_FR_01_ungraded_learner_is_shown_and_first_save_uses_version_0()
     {

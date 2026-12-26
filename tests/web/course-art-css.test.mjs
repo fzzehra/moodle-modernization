@@ -36,3 +36,9 @@ test('the component is decorative: aria-hidden svg without ids or gradients', ()
 test('Home and Courses link course-art.css', () => {
   for (const page of ['Pages/Home.razor', 'Pages/Courses.razor']) assert.match(read(page), /_content\/Moodle\.Web\/course-art\.css/);
 });
+
+test('course list thumbnail keeps the illustration ratio, so nothing is cropped', () => {
+  const [, width, height] = read('Home/CourseIllustration.razor').match(/viewBox="0 0 (\d+) (\d+)"/);
+  const [, w, h] = css.match(/\.crs-course-cell \.crs-thumb \{[^}]*width: ([\d.]+)rem; height: ([\d.]+)rem/);
+  assert.equal(Number(w) / Number(h), Number(width) / Number(height));
+});

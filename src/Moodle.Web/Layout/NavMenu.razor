@@ -4,8 +4,8 @@
    "File settings" yalnız site yöneticisine görünür (FILE-FR-12; yetki ayrıca sunucuda denetlenir). *@
 <nav class="app-nav" aria-label="Main menu">
     <NavLink href="/" Match="NavLinkMatch.All">Home</NavLink>
-    <NavLink href="courses">Courses</NavLink>
-    <NavLink href="grades">Grades</NavLink>
+    <SectionNavLink Section="MenuSection.Courses" href="courses">Courses</SectionNavLink>
+    <SectionNavLink Section="MenuSection.Grades" href="grades">Grades</SectionNavLink>
     <NavLink href="plan">My plan</NavLink>
     <NavLink href="my-enrollment-requests">My enrolment requests</NavLink>
     <NavLink href="advising/requests">Advisor approvals</NavLink>

@@ -1,0 +1,13 @@
+{
+  "analysisId": "82d32286-a83a-4529-949f-4589cd4a1555",
+  "projectKey": "fzzehra_moodle-modernization",
+  "context": "branch",
+  "branch": "main",
+  "pullRequest": null,
+  "mainBranch": "main",
+  "revision": "10ae253c121fc6a19a04ffa64fbaecfbf3f734b4",
+  "expectedRevision": "10ae253c121fc6a19a04ffa64fbaecfbf3f734b4",
+  "executedAt": "2026-12-26T21:16:17+0000",
+  "official": true,
+  "problems": []
+}

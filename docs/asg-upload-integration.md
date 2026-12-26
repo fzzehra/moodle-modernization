@@ -41,3 +41,9 @@ Stryker tespit sayısına timeout dahil eder. CompileError ve Ignored geçerli m
 ## Kontrol sınırları
 
 #259 standart CI koşusunda 1050 Unit geçti, Integration 950 geçti ve 2 atlandı. Filtreli ölçümler ayrı işlemlerdir. ASG Application içinde 23 metin, 17 mantık ve 13 eşitlik mutantı yaşadı. FILE Infrastructure içinde dış transaction ve savepoint yollarında yaşayan mutantlar var. Bunlar doğrudan ürün hatası sayılmadı. Geçerli skorlar tüm test sınıflarıyla çalışılmış gibi sunulmamalı.
+
+### Regresyonların etkisi
+
+ASG Infrastructure ilk genişletmede 81 testle 115 satırın 69’una ulaştı. Kapsanmayan 50 mutantın 46’sı AsgSampleSeedContributor içindeydi. #273 kimlik uyuşmazlığı, tekrar yükleme ve taslak/teslim ayrımı testlerini ekledi. Son filtre ayrıca FileUploadV2Tests içindeki #271 vakasını da kapsıyor. 84 testle 109 satıra ulaşıldı. Kapsanmayan mutant sayısı 10’a indi. Yaşayan sayısı 28’den 31’e çıktı. Farkın tamamını tek bir teste bağlamak mümkün değildir.
+
+FILE API aynı filtreyle 43 testten 44 teste çıktı. #271 sonrası Location, yabancı kullanıcıyla silme, sahibinin silmesi ve eş içerikli diğer kaydın okunması denetlendi. Yaşayan mutant sayısı 11’den 8’e indi. Ortak Unit sonuçları önceki revizyonlara aittir.

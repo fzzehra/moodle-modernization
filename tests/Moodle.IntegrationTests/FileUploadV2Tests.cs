@@ -133,6 +133,9 @@ public class FileUploadV2Tests(V2Fixture fixture) : IClassFixture<V2Fixture>
     [Theory]
     [InlineData("bad.pdf","text",415)] [InlineData("empty.txt","",400)]
     [InlineData("../bad.txt","text",400)] [InlineData("bad.exe","MZ",415)]
+    [InlineData("renamed.txt","MZprogram",415)]
+    [InlineData("binary.txt","text\0data",415)]
+    [InlineData("unsafe?.txt","text",400)]
     public async Task T_FILE_12_13_rejected_input_creates_no_entries(string name,string data,int status)
     {
         using var client=await fixture.Login();var draft=await Draft(client);

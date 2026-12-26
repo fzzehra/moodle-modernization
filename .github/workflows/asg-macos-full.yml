@@ -1,0 +1,64 @@
+name: ASG macOS full migration
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/asg-macos-full.yml'
+permissions:
+  contents: read
+jobs:
+  migration:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Start runner-local PostgreSQL and ClamAV
+        timeout-minutes: 18
+        run: |
+          set -euo pipefail
+          HOMEBREW_NO_AUTO_UPDATE=1 brew install --force-bottle postgresql@17 clamav
+          export PATH="$(brew --prefix postgresql@17)/bin:$PATH"
+          lab=$(mktemp -d /private/tmp/asg.XXXXXXXX)
+          chmod 700 "$lab"
+          echo "ASG_MAC_SOCKET=$lab" >> "$GITHUB_ENV"
+          initdb -D "$lab/pg" --locale=C -E UTF8 --auth-host=reject --auth-local=peer
+          pg_ctl -D "$lab/pg" -l "$lab/postgres.log" -o "-k $lab -h ''" -w start
+          createdb -h "$lab" asgtest
+          psql -h "$lab" -d asgtest -c 'SELECT version()'
+          conf="$(brew --prefix)/etc/clamav"
+          mkdir -p "$lab/db"
+          echo "DatabaseMirror database.clamav.net" > "$lab/freshclam.conf"
+          echo "DatabaseDirectory $lab/db" >> "$lab/freshclam.conf"
+          freshclam --config-file="$lab/freshclam.conf" --quiet
+          cat > "$lab/clamd.conf" <<EOF
+          DatabaseDirectory $lab/db
+          TCPAddr 127.0.0.1
+          TCPSocket 3310
+          LogFile $lab/clamd.log
+          EOF
+          clamd --config-file="$lab/clamd.conf"
+          clamdscan --config-file="$lab/clamd.conf" --ping=60
+      - name: Run complete migration fixture through the macOS temp alias
+        env:
+          CLAMAV_TEST_HOST: 127.0.0.1
+          TMPDIR: /var/tmp
+        run: |
+          test -L /var
+          test /var -ef /private/var
+          dotnet test tests/Moodle.IntegrationTests --filter FullyQualifiedName~AsgMigrationTests --logger 'trx;LogFileName=mac.trx' --results-directory "$RUNNER_TEMP/asg"
+          python3 - "$RUNNER_TEMP/asg/mac.trx" <<'PY'
+          import sys
+          import xml.etree.ElementTree as ET
+          results = ET.parse(sys.argv[1]).findall(".//{*}UnitTestResult")
+          assert results and all(r.get("outcome") == "Passed" for r in results)
+          for name, count in [("Approved_archive_preserves_original_states", 1),
+                              ("Real_process_kill_preserves_archive", 3),
+                              ("Migration_scans_real_clean", 1)]:
+              assert sum(name in r.get("testName") for r in results) == count
+          print(len(results), "passed, zero skipped")
+          PY

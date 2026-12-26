@@ -84,7 +84,9 @@ def run_metrics(data, sha):
     empty = data.get("emptyScopes", [])
     mutation = data.get("mutation") or {}
     coverage = data.get("coverage") or {}
-    scope = "smoke" if data.get("smoke") else "full"
+    scope = "filtered" if data.get("testFilter") else "full"
+    if data.get("smoke"):
+        scope = "smoke"
     if data.get("testFilter"):
         scope += f" ({data['testFilter']})"
     if data.get("dirty"):

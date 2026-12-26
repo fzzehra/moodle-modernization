@@ -1,8 +1,8 @@
 # C4 diyagramları: eski Moodle ve yeni sistem (Seray)
 
-**Dayanak:** yeni sistem main `2ba1702` (ortak olay altyapısı dahil, PR #226), Moodle 5.3.1 `cfe123f2`. Diyagramlar kaynak kod okunarak çizildi; yalnız proje kapsamındaki modüller gösterilir. NTF, ortak olay sözleşmesine göre çizildi.
+**Dayanak:** yeni sistem main `b54788c` (26.12.2026; NTF bildirim modülü dahil, PR #226, #235), Moodle 5.3.1 `cfe123f2`. Diyagramlar kaynak kod okunarak çizildi; yalnız proje kapsamındaki modüller gösterilir.
 
-**Renkler:** koyu mavi kişi, mavi sistem ve konteyner, açık mavi bileşen, gri dış sistem, yeşil Moodle'da karşılığı olmayan parça, sarı kesikli kutu ve sarı ok **planlanan, main'de henüz olmayan** parça.
+**Renkler:** koyu mavi kişi, mavi sistem ve konteyner, açık mavi bileşen, gri dış sistem, yeşil Moodle'da karşılığı olmayan parça. Kesikli ok, isteğe yanıt olarak değil sonradan (eşzamansız) iletilen olay ve sinyaldir.
 
 ## 1. Bağlam: sistemi kim kullanıyor, neye bağlı?
 
@@ -25,7 +25,6 @@ flowchart TB
   classDef kont fill:#438dd5,stroke:#2e6295,color:#fff
   classDef bil fill:#85bbf0,stroke:#5d82a8,color:#000
   classDef dis fill:#8a8a8a,stroke:#6b6b6b,color:#fff
-  classDef plan fill:#fff3cd,stroke:#b8860b,color:#000,stroke-dasharray:6 4
   classDef yeni fill:#2e7d32,stroke:#1b5e20,color:#fff
 ```
 
@@ -36,7 +35,7 @@ flowchart TB
   ogt(["<b>Öğretmen</b><br/>[Kişi]"]):::kisi
   dan(["<b>Danışman</b><br/>[Kişi, yeni]"]):::yeni
   yon(["<b>Yönetici</b><br/>[Kişi]"]):::kisi
-  n["<b>Yeni sistem</b><br/>[Yazılım sistemi: C# / .NET 10]<br/>Ders, kayıt, ödev, not, dosya,<br/>danışmanlık ve ders planı<br/>(anlık bildirim: planlandı)"]:::sistem
+  n["<b>Yeni sistem</b><br/>[Yazılım sistemi: C# / .NET 10]<br/>Ders, kayıt, ödev, not, dosya,<br/>danışmanlık, ders planı<br/>ve anlık bildirim"]:::sistem
   av["<b>ClamAV</b><br/>[Dış sistem: virüs tarayıcı]"]:::dis
   old["<b>Moodle 5.3.1</b><br/>[Dış sistem: eski sistem]<br/>Yalnız geçiş döneminde"]:::dis
   ogr -->|"Ödev teslim eder, notunu görür,<br/>ders kaydı ister [HTTP]"| n
@@ -50,7 +49,6 @@ flowchart TB
   classDef kont fill:#438dd5,stroke:#2e6295,color:#fff
   classDef bil fill:#85bbf0,stroke:#5d82a8,color:#000
   classDef dis fill:#8a8a8a,stroke:#6b6b6b,color:#fff
-  classDef plan fill:#fff3cd,stroke:#b8860b,color:#000,stroke-dasharray:6 4
   classDef yeni fill:#2e7d32,stroke:#1b5e20,color:#fff
 ```
 
@@ -86,7 +84,6 @@ flowchart LR
   classDef kont fill:#438dd5,stroke:#2e6295,color:#fff
   classDef bil fill:#85bbf0,stroke:#5d82a8,color:#000
   classDef dis fill:#8a8a8a,stroke:#6b6b6b,color:#fff
-  classDef plan fill:#fff3cd,stroke:#b8860b,color:#000,stroke-dasharray:6 4
   classDef yeni fill:#2e7d32,stroke:#1b5e20,color:#fff
 ```
 
@@ -95,21 +92,19 @@ flowchart LR
 flowchart LR
   k(["<b>Kullanıcılar</b><br/>[Öğrenci, öğretmen, danışman, yönetici]"]):::kisi
   subgraph S["Yeni sistem [Yazılım sistemi]"]
-    js["<b>Tarayıcı kodu</b><br/>[Konteyner: JavaScript modülleri]<br/>API çağrılarını oturum çereziyle yapar"]:::kont
-    app["<b>moodle-modern</b><br/>[Konteyner: ASP.NET Core / .NET 10, tek süreç]<br/>Blazor arayüzü, REST API, iş kuralları,<br/>4 arka plan görevi"]:::kont
-    ntf["<b>Bildirim merkezi (NTF)</b><br/>[aynı süreçte, planlandı]<br/>SignalR /hubs/notifications"]:::plan
+    js["<b>Tarayıcı kodu</b><br/>[Konteyner: JavaScript modülleri]<br/>API çağrılarını oturum çereziyle yapar;<br/>bildirim zilini günceller"]:::kont
+    app["<b>moodle-modern</b><br/>[Konteyner: ASP.NET Core / .NET 10, tek süreç]<br/>Blazor arayüzü, REST API, iş kuralları,<br/>SignalR bildirim hub'ı,<br/>5 arka plan görevi"]:::kont
     db[("<b>modern-db</b><br/>[Konteyner: PostgreSQL 17]<br/>Tek veritabanı, modül başına DbContext")]:::kont
     fs[("<b>modern-files</b><br/>[Konteyner: Docker birimi]<br/>SHA-256 içerik adresli")]:::kont
     mig["<b>Aktarım aracı</b><br/>[Konteyner: .NET konsol, Moodle.Migration]<br/>Bir kez çalışır, tekrar çalıştırılabilir"]:::kont
   end
   av["<b>ClamAV</b><br/>[Dış sistem]"]:::dis
   old[("<b>Moodle veritabanı ve filedir</b><br/>[Dış sistem]")]:::dis
-  k -->|"HTTP + Blazor devresi"| app
   k --> js
+  k -->|"HTTP + Blazor devresi"| app
   js -->|"/api/v1 [HTTP + JSON]"| app
-  js <-.->|"'yeni bildirim var' sinyali"| ntf
+  app -.->|"'yeni bildirim var' sinyali<br/>[SignalR /hubs/notifications]"| js
   app -->|"EF Core [SQL]"| db
-  ntf -.->|"EF Core [SQL]"| db
   app -->|"IFileStore"| fs
   app -->|"IVirusScanner [TCP 3310]"| av
   mig -->|"okur"| old
@@ -121,14 +116,12 @@ flowchart LR
   classDef kont fill:#438dd5,stroke:#2e6295,color:#fff
   classDef bil fill:#85bbf0,stroke:#5d82a8,color:#000
   classDef dis fill:#8a8a8a,stroke:#6b6b6b,color:#fff
-  classDef plan fill:#fff3cd,stroke:#b8860b,color:#000,stroke-dasharray:6 4
   classDef yeni fill:#2e7d32,stroke:#1b5e20,color:#fff
-  linkStyle 3,5 stroke:#b8860b,stroke-dasharray:6 4
 ```
 
-**Ne değişti:** Moodle'da zamanlanmış işler ayrı bir cron süreciyle yürür; yeni sistemde uygulamanın içindeki arka plan görevleriyle (ders silme, ders olayları, dosya temizliği, ortak olaylar). Moodle okunmamış bildirim sayısını sayfa yüklenince okur; NTF anlık sinyal gönderecek.
+**Ne değişti:** Moodle'da zamanlanmış işler ayrı bir cron süreciyle yürür; yeni sistemde uygulamanın içindeki arka plan görevleriyle (ders silme, ders olayları, dosya temizliği, ortak olaylar, bildirim temizliği). Moodle okunmamış bildirim sayısını sayfa yüklenince okur; yeni sistem ayrıca SignalR ile anlık sinyal gönderir ve zil kendini yeniler.
 
-Çizilmeyenler: geçiş dönemindeki Caddy ters vekili ([docker/proxy](../../docker/proxy/README.md)) ve oturum anahtarlarını tutan `modern-dp-keys` birimi. NTF ayrı bir konteyner değildir, `moodle-modern` sürecinin içinde çalışacaktır; görünsün diye ayrı kutu çizildi.
+Çizilmeyenler: geçiş dönemindeki Caddy ters vekili ([docker/proxy](../../docker/proxy/README.md)) ve oturum anahtarlarını tutan `modern-dp-keys` birimi. NTF ayrı bir konteyner değildir, `moodle-modern` sürecinin içinde çalışır; bileşen diyagramında gösterilir.
 
 ## 3. Bileşen: modüller birbirine nasıl bağlı?
 
@@ -166,7 +159,6 @@ flowchart TB
   classDef kont fill:#438dd5,stroke:#2e6295,color:#fff
   classDef bil fill:#85bbf0,stroke:#5d82a8,color:#000
   classDef dis fill:#8a8a8a,stroke:#6b6b6b,color:#fff
-  classDef plan fill:#fff3cd,stroke:#b8860b,color:#000,stroke-dasharray:6 4
   classDef yeni fill:#2e7d32,stroke:#1b5e20,color:#fff
 ```
 
@@ -184,13 +176,13 @@ flowchart TB
     fil["<b>FILE</b><br/>Dosya, kota, çöp kutusu, temizlik görevi"]:::bil
     auth["<b>AUTH</b><br/>Identity, IAccessPolicy, ICurrentUser"]:::bil
     evt["<b>Ortak olay altyapısı</b><br/>domain_events + arka plan görevi"]:::bil
-    ntf["<b>NTF</b><br/>ntf_notifications, API, SignalR, zil,<br/>7/30 gün temizlik (planlandı)"]:::plan
+    ntf["<b>NTF</b><br/>ntf_notifications, API, SignalR,<br/>7/30 gün temizlik"]:::bil
   end
   db[("<b>modern-db</b><br/>[PostgreSQL 17]")]:::kont
   fs[("<b>modern-files</b>")]:::kont
   av["<b>ClamAV</b>"]:::dis
   web -->|"HTTP + JSON"| api
-  api --> plan & adv & asg & grd & crs & fil & auth
+  api --> plan & adv & asg & grd & crs & fil & auth & ntf
   plan -->|"IPrerequisiteQuery, ICapacityQuery"| adv
   plan -->|"ICourseCatalogQuery"| crs
   adv -->|"ICourseEnrolmentCommand"| crs
@@ -203,6 +195,10 @@ flowchart TB
   auth -->|"IEnrolmentQuery"| crs
   asg & grd & adv -.->|"olay yayınlar"| evt
   evt -.->|"IDomainEventHandler"| ntf
+  ntf -->|"ICourseDirectory, ICourseTeacherQuery"| crs
+  ntf -->|"IAssignmentQuery"| asg
+  ntf -->|"IAdvisorAssignmentQuery"| adv
+  ntf -.->|"sinyal [SignalR]"| web
   A -->|"EF Core"| db
   fil --> fs
   fil --> av
@@ -211,16 +207,15 @@ flowchart TB
   classDef kont fill:#438dd5,stroke:#2e6295,color:#fff
   classDef bil fill:#85bbf0,stroke:#5d82a8,color:#000
   classDef dis fill:#8a8a8a,stroke:#6b6b6b,color:#fff
-  classDef plan fill:#fff3cd,stroke:#b8860b,color:#000,stroke-dasharray:6 4
   classDef yeni fill:#2e7d32,stroke:#1b5e20,color:#fff
-  linkStyle 18,19,20,21 stroke:#b8860b,stroke-dasharray:6 4
 ```
 
 **Ne değişti:** Moodle'da modüller birbirinin fonksiyonlarını doğrudan çağırır ve hepsi aynı genel veritabanı nesnesini kullanır. Yeni sistemde bağlantılar çoğunlukla `Moodle.Application` içindeki arayüzlerle kurulur.
 
 Okurken bilinmesi gerekenler:
 
-- Ortak olay altyapısı main'dedir (PR #226), ancak henüz hiçbir modül olay yayınlamaz; bu yüzden olay okları planlanan (sarı) çizildi.
+- Beş ortak olay vardır: ASG ödev oluşturma ve teslimi, GRD notu, ADV kayıt talebini ve kararını yayınlar (PR #238, #234, #228). NTF alıcıyı, metni ve bağlantıyı kendisi belirler; modüller NTF'yi doğrudan çağırmaz.
+- `ntf → Moodle.Web` oku tarayıcıdaki zili (`notifications.js`) gösterir; sinyal içerik taşımaz, zil içeriği API'den okur.
 - Bütün modüller AUTH'u (`ICurrentUser`, `IAccessPolicy`) kullanır; kalabalık olmasın diye çizilmedi.
-- CRS, `course.deleted` olayını `ICrsEventExtension` ile ASG, GRD, FILE ve ADV'ye dağıtır. Ders silme ve kontenjan için de ADV'nin `ICourseDeletionGuard` ve `IStudentCapacityGate` arayüzlerini çağırır.
+- CRS, `course.deleted` olayını `ICrsEventExtension` ile ASG, GRD, FILE, ADV ve NTF'ye dağıtır. Ders silme ve kontenjan için de ADV'nin `ICourseDeletionGuard` ve `IStudentCapacityGate` arayüzlerini çağırır.
 - **Arayüz kuralının istisnaları:** Bazı sınıflar başka modülün `DbContext`'ini doğrudan kullanır: ADV → CRS ve AUTH (ör. `AdvEnrolmentRequestService`, `AdvCompletionManagementService`), ASG → FILE (`AssignmentStore`, `AsgCourseDeletedExtension`), GRD → AUTH (`GrdUserNameQuery`) ve GRD → ASG (`GrdCourseDeletedExtension`). Mimari kural testi yazılırken bunlar ya istisna sayılmalı ya da arayüze taşınmalı.

@@ -242,17 +242,27 @@ Bu tablo ön tahmindir; COCOMO hesabı raporda herkes için aynı kurallarla top
 **Yapılan iş:** [Ortak olay sözleşmesi](NTF-Ortak-Olay-Sozlesmesi.md); `Application/Events` ve `Infrastructure/Events` (aynı transaction'da yayın, yeniden denemeli dağıtım, temizlik).
 **Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: inceleme bekliyor.
 **Harcanan süre:** İnsan: ölçülmedi · YZ ile çalışma: ölçülmedi
-**Kanıt:** Bu değişikliğin PR'ı; ayrıntı [yz-kaydi-seray.md §18](yz-kaydi-seray.md)
+**Kanıt:** PR #226 (main'de, birleştirme `2ba1702`); ayrıntı [yz-kaydi-seray.md §18](yz-kaydi-seray.md)
 
 #### YZ kaydı (Seray, NTF modülü ve zil)
 
 **Model ve sürüm:** Claude Opus 5.6 (Claude Code)
 **Kullanılan adım(lar):** Kod inceleme, hedef dilde kod üretme, migration, birim, PostgreSQL, JS ve Playwright testi yazımı
 **Verilen bağlam:** [Ortak olay sözleşmesi](NTF-Ortak-Olay-Sozlesmesi.md) §5, §6, §8; main `e038011` (ADV ve GRD olayları dahil); `Events` altyapısı, `MainLayout`
-**Yapılan iş:** Ayrı NTF modülü: olaydan alıcı, metin ve bağlantı üreten `NotificationComposer`, `ntf_notifications` tablosu ve `InitialNotifications` migration'ı, dört API ucu, `/hubs/notifications` (SignalR), ders silinince ve 7/30 günde temizlik, navbar zili. SignalR istemcisi (10.0.11, MIT) `wwwroot/lib/signalr` altına kondu. ASG olayları henüz yayınlanmıyor.
+**Yapılan iş:** Ayrı NTF modülü: olaydan alıcı, metin ve bağlantı üreten `NotificationComposer`, `ntf_notifications` tablosu ve `InitialNotifications` migration'ı, dört API ucu, `/hubs/notifications` (SignalR), ders silinince ve 7/30 günde temizlik, navbar zili. SignalR istemcisi (10.0.11, MIT) `wwwroot/lib/signalr` altına kondu. ASG olayları bu PR'da yoktu; #238 ile main'e girdi.
 **Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: inceleme bekliyor.
 **Harcanan süre:** İnsan: ölçülmedi · YZ ile çalışma: ~0,3 saat (oturum süresi)
-**Kanıt:** Bu değişikliğin PR'ı; ayrıntı [yz-kaydi-seray.md §21](yz-kaydi-seray.md)
+**Kanıt:** PR #235 (main'de, birleştirme `b63503d`); ayrıntı [yz-kaydi-seray.md §21](yz-kaydi-seray.md)
+
+#### YZ kaydı (Seray, örnek dosya tohumlaması ve eşzamanlılık testinin hata ayrıntısı)
+
+**Model ve sürüm:** Claude Opus 5.6 (Claude Code)
+**Kullanılan adım(lar):** Kod düzeltme, birim ve PostgreSQL testi yazımı
+**Verilen bağlam:** `FilesSeedContributor`, `CourseFilesSeedContributor` (#240), `FileCrossProcessTests`
+**Yapılan iş:** Örnek özel dosya varsa tohumlama atlanır ve alandaki diğer dosyalara dokunulmaz. `FileConcurrencyProbe` hatanın mesajını, yığın izini, iç istisnasını ve yolunu yazar.
+**Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: inceleme bekliyor.
+**Harcanan süre:** İnsan: ölçülmedi · YZ ile çalışma: ~0,2 saat (oturum süresi, 26.12.2026)
+**Kanıt:** Bu değişikliğin PR'ı; ayrıntı [yz-kaydi-seray.md §22](yz-kaydi-seray.md)
 
 ### 2.2 Dosya kaydetme, indirme, silme ve kota (İrem)
 

@@ -192,10 +192,10 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Model ve sürüm:** Claude Opus 5.6 (Claude Code, bulut oturumu)
 **Kullanılan adım(lar):** Eski Moodle kaynağında bildirim analizi, tasarım ve sözleşme yazımı, hedef dilde kod üretme, migration, birim ve PostgreSQL testi yazımı
 **Verilen bağlam:** Zehra'nın NTF planı ve kararları (23.12.2026), Moodle 5.3.1 `cfe123f2` (`mod/assign`, `message/output/popup`, `course`), `CrsEventDispatcher`, `GrdItemProvisioner`, ADV bağlantı yapılandırması
-**Yapılan iş:** `docs/NTF-Ortak-Olay-Sozlesmesi.md`; `Moodle.Application/Events` (beş olay türü, yayıncı ve dinleyici arayüzleri); `Moodle.Infrastructure/Events` (`domain_events`, `domain_event_deliveries`, `InitialEvents` migration'ı, aynı transaction'da yayın, yeniden denemeli dağıtım görevi, 30 günlük temizlik). Henüz hiçbir modül olay yayınlamıyor, dinleyici yok.
+**Yapılan iş:** `docs/NTF-Ortak-Olay-Sozlesmesi.md`; `Moodle.Application/Events` (beş olay türü, yayıncı ve dinleyici arayüzleri); `Moodle.Infrastructure/Events` (`domain_events`, `domain_event_deliveries`, `InitialEvents` migration'ı, aynı transaction'da yayın, yeniden denemeli dağıtım görevi, 30 günlük temizlik). Bu PR'da olay yayınlayan modül ve dinleyici yoktu; sonradan ADV (#228), GRD (#234), NTF (#235) ve ASG (#238) ile bağlandı.
 **Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: inceleme bekliyor.
 **Harcanan süre:** İnsan: ölçülmedi · YZ ile çalışma: ölçülmedi (23–24.12.2026 oturumları)
-**Kanıt:** Bu değişikliğin PR'ı (Seray açacak). `DomainEventTests` 20/20, `DomainEventsPostgresTests` 12/12. Tüm koşu (24.12.2026, main `9660e33` üstünde): birim 993/993, entegrasyon 902 geçti, 2 atlandı. Ekip yanıtlarından sonraki değişiklik (`GradeChange`, main `fb4260a` üstünde): birim 994/994; entegrasyonda yalnız ilgili sınıflar koşuldu.
+**Kanıt:** PR #226 (main'de, birleştirme `2ba1702`). `DomainEventTests` 20/20, `DomainEventsPostgresTests` 12/12. Tüm koşu (24.12.2026, main `9660e33` üstünde): birim 993/993, entegrasyon 902 geçti, 2 atlandı. Ekip yanıtlarından sonraki değişiklik (`GradeChange`, main `fb4260a` üstünde): birim 994/994; entegrasyonda yalnız ilgili sınıflar koşuldu.
 
 ## 19. C4 diyagramları ve CodeCharta haritası (24.12.2026)
 
@@ -205,7 +205,7 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Yapılan iş:** Eski ve yeni sistem için bağlam, konteyner ve bileşen diyagramları ([C4](mimari/C4-diyagramlari.md)); iki sistemin [CodeCharta haritaları](mimari/codecharta/README.md) ve bunları üreten `quality/scripts/codecharta.py`. Uygulama kodu değişmedi.
 **Yapılan düzeltmeler:** İlk ölçümde `target` adlı klasördeki 8 PHP dosyası ve 54 Razor dosyası sayılmamıştı; betikte düzeltildi. İnsan düzeltmesi: inceleme bekliyor.
 **Harcanan süre:** İnsan: ölçülmedi · YZ ile çalışma: ölçülmedi
-**Kanıt:** Haritalardaki dosyalar kapsam listesiyle birebir aynı (514 ve 289). PR'ı Seray açacak.
+**Kanıt:** Haritalardaki dosyalar kapsam listesiyle birebir aynı (514 ve 289). PR #227 (main'de, birleştirme `a65b00f`).
 
 ## 20. Metrik tablosu ve SchemaSpy ER şemaları (24.12.2026)
 
@@ -215,14 +215,24 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Yapılan iş:** İki sistemin boş veritabanı PostgreSQL 17'de kuruldu; cloc, lizard ve tür sayımı koşuldu; SchemaSpy ile üç ER görseli üretildi; [metrik belgesi](mimari-karsilastirma-metrikler.md) yazıldı. Sonar ve k6 değerleri mevcut kayıtlardan alındı. Uygulama kodu değişmedi.
 **Yapılan düzeltmeler:** 20,4 sn ile 63–151 ms karşılaştırması eşit koşullu olmadığı için tabloya T-FILE-15 değerleri (90,57 / 42,57 ms) kondu. İnsan düzeltmesi: inceleme bekliyor.
 **Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ~0,2 saat (oturum süresi, tahmin)
-**Kanıt:** `ortam/testler/metrik-karsilastirma/`; bu değişikliğin PR'ı (Seray açacak).
+**Kanıt:** `ortam/testler/metrik-karsilastirma/`; PR #227 (main'de, birleştirme `a65b00f`).
 
 ## 21. NTF bildirim modülü ve navbar zili (25.12.2026)
 
 **Model ve sürüm:** Claude Opus 5.6 (Claude Code, bulut oturumu)
 **Kullanılan adım(lar):** Kod inceleme, hedef dilde kod üretme, migration, birim, PostgreSQL, JS ve Playwright testi yazımı
 **Verilen bağlam:** [Ortak olay sözleşmesi](NTF-Ortak-Olay-Sozlesmesi.md) §5, §6, §8; main `e038011` (ADV ve GRD olayları dahil); `Events` altyapısı, `MainLayout`
-**Yapılan iş:** Ayrı NTF modülü: olaydan alıcı, metin ve bağlantı üreten `NotificationComposer`, `ntf_notifications` tablosu ve `InitialNotifications` migration'ı, dört API ucu, `/hubs/notifications` (SignalR), ders silinince ve 7/30 günde temizlik, navbar zili. SignalR istemcisi (10.0.11, MIT) `wwwroot/lib/signalr` altına kondu. ASG olayları henüz yayınlanmıyor.
+**Yapılan iş:** Ayrı NTF modülü: olaydan alıcı, metin ve bağlantı üreten `NotificationComposer`, `ntf_notifications` tablosu ve `InitialNotifications` migration'ı, dört API ucu, `/hubs/notifications` (SignalR), ders silinince ve 7/30 günde temizlik, navbar zili. SignalR istemcisi (10.0.11, MIT) `wwwroot/lib/signalr` altına kondu. ASG olayları bu PR'da yoktu; #238 ile main'e girdi.
 **Yapılan düzeltmeler:** Zehra'nın incelemesiyle ters vekile `/hubs/*` yolu ve zil kontrolleri eklendi. SonarCloud kalite kapısı (yinelenen kod %3,1, güvenilirlik C) için kopya bağlantı ayarı sınıfı kaldırıldı ve `notifications.js` düzeltildi.
 **Harcanan süre:** İnsan: ölçülmedi · YZ ile çalışma: ~0,3 saat (oturum süresi, 25.12.2026)
-**Kanıt:** Bu değişikliğin PR'ı (Seray açacak). Birim 1039/1039, entegrasyon 934 geçti, 2 atlandı (`NotificationComposerTests`, `NotificationTests` dahil), JS 176/176; `notifications.spec.mjs` ve kabuğun diğer 23 Playwright senaryosu yerel kurulumda geçti (main `e038011` üstünde).
+**Kanıt:** PR #235 (main'de, birleştirme `b63503d`). Birim 1039/1039, entegrasyon 934 geçti, 2 atlandı (`NotificationComposerTests`, `NotificationTests` dahil), JS 176/176; `notifications.spec.mjs` ve kabuğun diğer 23 Playwright senaryosu yerel kurulumda geçti (main `e038011` üstünde).
+
+## 22. Örnek dosya tohumlaması, eşzamanlılık testinin hata ayrıntısı ve NTF sonrası belgeler (26.12.2026)
+
+**Model ve sürüm:** Claude Opus 5.6 (Claude Code, bulut oturumu)
+**Kullanılan adım(lar):** Kod düzeltme, birim ve PostgreSQL testi yazımı, ölçüm, belge güncelleme
+**Verilen bağlam:** main `b54788c`; `FilesSeedContributor`, `CourseFilesSeedContributor` (#240), `FileCrossProcessTests`; §19 ve §20'deki belgeler
+**Yapılan iş:** `performans-ornek.txt` alanda varsa tohumlama artık hiçbir şey yapmıyor; önceden her açılışta eskisi, `ogretmen1`'in diğer özel dosyalarıyla birlikte çöpe gidiyordu. `FileConcurrencyProbe` hatada tür adının yanında mesaj, yığın izi, iç istisna ve yolu yazıyor, test de bunu gösteriyor. C4, ER şemaları ve metrik tablosu NTF dahil güncel main'e göre yenilendi; final raporda bildirim ifadeleri ve §5.6 satır sayısı düzeltildi.
+**Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: inceleme bekliyor.
+**Harcanan süre:** İnsan: ölçülmedi · YZ ile çalışma: ~0,2 saat (oturum süresi, 26.12.2026)
+**Kanıt:** Bu değişikliğin PR'ı (Seray açacak). Birim 1051/1051; entegrasyon 951 geçti, 2 atlandı (ClamAV gerektirenler). Koşu main `b54788c` üstünde. Ölçümler: `ortam/testler/metrik-karsilastirma/`.

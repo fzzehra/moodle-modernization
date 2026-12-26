@@ -185,7 +185,7 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Yapılan iş:** Birleşmiş işlerde kalan "commit bekliyor" kanıtları PR numaralarıyla değiştirildi; eksik YZ kaydı (§16, PR #96) eklendi; WBS-3 §2.1'e PR #39, #145, #96 ve CSRF testlerinin YZ kayıtları eklendi; WBS-4 §4 ve §6'daki regresyon paketi ve Playwright durumları CI sonucuna göre güncellendi; `FILE.md`'ye çöp kutusu arayüzü ve CSRF testleri eklendi; izlenebilirlik FILE tablosuna dosya geri alma satırı eklendi; §11'deki K6 notu WBS-6 §1.1'e göre güncellendi. Kod değişikliği yok.
 **Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: inceleme bekliyor.
 **Harcanan süre:** İnsan: ~0 saat · YZ ile çalışma: ~0,4 saat (oturum süresi, 10.12.2026, tahmin)
-**Kanıt:** Bu değişikliğin PR'ı (Seray açacak).
+**Kanıt:** PR #194 (main'de, birleştirme `a02b73b`).
 
 ## 18. NTF ortak olay sözleşmesi ve olay altyapısı
 
@@ -235,4 +235,14 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Yapılan iş:** `performans-ornek.txt` alanda varsa tohumlama artık hiçbir şey yapmıyor; önceden her açılışta eskisi, `ogretmen1`'in diğer özel dosyalarıyla birlikte çöpe gidiyordu. `FileConcurrencyProbe` hatada tür adının yanında mesaj, yığın izi, iç istisna ve yolu yazıyor, test de bunu gösteriyor. C4, ER şemaları ve metrik tablosu NTF dahil güncel main'e göre yenilendi; final raporda bildirim ifadeleri ve §5.6 satır sayısı düzeltildi.
 **Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: inceleme bekliyor.
 **Harcanan süre:** İnsan: ölçülmedi · YZ ile çalışma: ~0,2 saat (oturum süresi, 26.12.2026)
-**Kanıt:** Bu değişikliğin PR'ı (Seray açacak). Birim 1051/1051; entegrasyon 951 geçti, 2 atlandı (ClamAV gerektirenler). Koşu main `b54788c` üstünde. Ölçümler: `ortam/testler/metrik-karsilastirma/`.
+**Kanıt:** PR #272 (main'de, birleştirme `5054f4b`). Birim 1051/1051; entegrasyon 951 geçti, 2 atlandı (ClamAV gerektirenler). Koşu main `b54788c` üstünde. Ölçümler: `ortam/testler/metrik-karsilastirma/`.
+
+## 23. NTF sonrası CodeCharta haritası ve k6 ölçümü (26.12.2026)
+
+**Model ve sürüm:** Claude Opus 5.6 (Claude Code, bulut oturumu)
+**Kullanılan adım(lar):** Statik ölçüm, yük testi betiği yazma ve koşma, belge güncelleme
+**Verilen bağlam:** main `5054f4b`, Moodle `cfe123f2`; §19, §20 ve §22'deki ölçümler; T-FILE-15 ve WBS-6 K8 protokolleri
+**Yapılan iş:** Yeni sistemin [CodeCharta haritası](mimari/codecharta/README.md) NTF dahil yenilendi. cloc, sınıf ve karmaşıklık sayımı tekrarlandı; seçili modüllerin değerleri değişmedi, `src` ve `tests` toplamları güncellendi. Yeni sistemin HTML ve dosya indirme p95'i [bulutta ölçüldü](../ortam/testler/metrik-karsilastirma/k6/README.md). Uygulama kodu değişmedi.
+**Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: inceleme bekliyor.
+**Harcanan süre:** İnsan: ölçülmedi · YZ ile çalışma: ~0,3 saat (oturum süresi, 26.12.2026)
+**Kanıt:** Bu değişikliğin PR'ı (Seray açacak). Haritadaki 318 dosya kapsam listesiyle birebir aynı; Moodle haritası öncekiyle bayt bayt aynı üretildi. k6: 19.500 istek, hata 0.

@@ -262,7 +262,7 @@ Bu tablo ön tahmindir; COCOMO hesabı raporda herkes için aynı kurallarla top
 **Yapılan iş:** Örnek özel dosya varsa tohumlama atlanır ve alandaki diğer dosyalara dokunulmaz. `FileConcurrencyProbe` hatanın mesajını, yığın izini, iç istisnasını ve yolunu yazar.
 **Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: inceleme bekliyor.
 **Harcanan süre:** İnsan: ölçülmedi · YZ ile çalışma: ~0,2 saat (oturum süresi, 26.12.2026)
-**Kanıt:** Bu değişikliğin PR'ı; ayrıntı [yz-kaydi-seray.md §22](yz-kaydi-seray.md)
+**Kanıt:** PR #272 (main'de, birleştirme `5054f4b`); ayrıntı [yz-kaydi-seray.md §22](yz-kaydi-seray.md)
 
 ### 2.2 Dosya kaydetme, indirme, silme ve kota (İrem)
 

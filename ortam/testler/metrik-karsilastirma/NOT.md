@@ -1,9 +1,11 @@
 # Metrik tablosu ve ER şemaları: ölçüm kaydı (Seray, eski sistem 24.12.2026, yeni sistem 26.12.2026)
 
-- **Revizyonlar:** yeni `b54788c19ab72aef9fe77a57520408304f65aa88` (ilk ölçüm 24.12.2026, `fb4260a`); eski Moodle `cfe123f26fc7071981fe949cb16cd5a08a8234f1`.
+- **Revizyonlar:** yeni `5054f4b`; sınıf, karmaşıklık, tablo ve ER değerleri `b54788c19ab72aef9fe77a57520408304f65aa88` ile aynı (ilk ölçüm 24.12.2026, `fb4260a`); eski Moodle `cfe123f26fc7071981fe949cb16cd5a08a8234f1`.
 - **Araçlar:** cloc 1.98, lizard 1.26.2, SchemaSpy 7.0.2, Graphviz 2.43.0, PostgreSQL 17 (Docker), PHP 8.3.6, .NET SDK 10.0.116. Bulutta koşuldu.
 - **Veritabanları:** boş `postgres:17` kabında iki ayrı veritabanı. Moodle `admin/cli/install_database.php` ile (`m_` öneki), yeni sistem `Database__Initialize=true` ile Api'nin kendi migration'larından kuruldu. Örnek veri yok, bu yüzden şemalardaki satır sayıları anlamlı değildir.
 - **Tablo sayısı:** Moodle `information_schema`'da 499. `install.xml` dosyalarında 501 tablo var; fark, iki test fikstürüdür. Yeni sistemde 38, `__EFMigrationsHistory` hariç 37.
+
+- **k6:** yeni sistemin NTF sonrası p95 ölçümü ayrı kayıttadır: [k6/README.md](k6/README.md).
 
 ## Komutlar
 

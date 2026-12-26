@@ -1,0 +1,208 @@
+{
+  "engine": {
+    "version": "2.17.0"
+  },
+  "responses": [
+    [
+      "old",
+      "student",
+      "/mod/assign/view.php?id=1",
+      200,
+      145303,
+      false
+    ],
+    [
+      "old",
+      "student",
+      "/user/files.php",
+      200,
+      181122,
+      false
+    ],
+    [
+      "old",
+      "teacher",
+      "/mod/assign/view.php?id=1",
+      200,
+      153206,
+      false
+    ],
+    [
+      "old",
+      "teacher",
+      "/user/files.php",
+      200,
+      179282,
+      false
+    ],
+    [
+      "new",
+      "student",
+      "/api/v1/courses/1/assignments",
+      200,
+      437,
+      false
+    ],
+    [
+      "new",
+      "student",
+      "/api/v1/courses/1/assignments/can-create",
+      200,
+      5,
+      false
+    ],
+    [
+      "new",
+      "student",
+      "/api/v1/assignments/1",
+      200,
+      346,
+      false
+    ],
+    [
+      "new",
+      "student",
+      "/api/v1/file-drafts/limits",
+      200,
+      114,
+      false
+    ],
+    [
+      "new",
+      "student",
+      "/api/v1/users/me/quota",
+      200,
+      60,
+      false
+    ],
+    [
+      "new",
+      "teacher",
+      "/api/v1/courses/1/assignments",
+      200,
+      437,
+      false
+    ],
+    [
+      "new",
+      "teacher",
+      "/api/v1/courses/1/assignments/can-create",
+      200,
+      4,
+      false
+    ],
+    [
+      "new",
+      "teacher",
+      "/api/v1/assignments/1",
+      200,
+      408,
+      false
+    ],
+    [
+      "new",
+      "teacher",
+      "/api/v1/file-drafts/limits",
+      200,
+      114,
+      false
+    ],
+    [
+      "new",
+      "teacher",
+      "/api/v1/users/me/quota",
+      200,
+      59,
+      false
+    ]
+  ],
+  "queue": {
+    "recordsToScan": "0"
+  },
+  "alerts": [
+    {
+      "system": "new",
+      "rule": "10021",
+      "risk": "Low",
+      "name": "X-Content-Type-Options Header Missing",
+      "count": 5
+    },
+    {
+      "system": "old",
+      "rule": "10038",
+      "risk": "Medium",
+      "name": "Content Security Policy (CSP) Header Not Set",
+      "count": 2
+    },
+    {
+      "system": "old",
+      "rule": "10017",
+      "risk": "Low",
+      "name": "Cross-Domain JavaScript Source File Inclusion",
+      "count": 8
+    },
+    {
+      "system": "old",
+      "rule": "10202",
+      "risk": "Medium",
+      "name": "Absence of Anti-CSRF Tokens",
+      "count": 3
+    },
+    {
+      "system": "old",
+      "rule": "10109",
+      "risk": "Informational",
+      "name": "Modern Web Application",
+      "count": 4
+    },
+    {
+      "system": "old",
+      "rule": "10036",
+      "risk": "Low",
+      "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+      "count": 2
+    },
+    {
+      "system": "old",
+      "rule": "20020",
+      "risk": "High",
+      "name": "PHP Version with Known Vulnerabilities",
+      "count": 1
+    },
+    {
+      "system": "old",
+      "rule": "20020",
+      "risk": "High",
+      "name": "Apache HTTP Server Version with Known Vulnerabilities",
+      "count": 1
+    },
+    {
+      "system": "old",
+      "rule": "90003",
+      "risk": "Medium",
+      "name": "Sub Resource Integrity Attribute Missing",
+      "count": 22
+    },
+    {
+      "system": "old",
+      "rule": "10096",
+      "risk": "Low",
+      "name": "Timestamp Disclosure - Unix",
+      "count": 11
+    },
+    {
+      "system": "old",
+      "rule": "10021",
+      "risk": "Low",
+      "name": "X-Content-Type-Options Header Missing",
+      "count": 2
+    },
+    {
+      "system": "old",
+      "rule": "10037",
+      "risk": "Low",
+      "name": "Server Leaks Information via \"X-Powered-By\" HTTP Response Header Field(s)",
+      "count": 2
+    }
+  ]
+}

@@ -68,13 +68,37 @@ def rows():
             yield [cell.strip() for cell in row]
 
 
-def render(row, blob=None):
+def ci_reports(repo):
+    run_id = os.getenv("GITHUB_RUN_ID", "")
+    if not run_id.isascii() or not run_id.isdecimal() or urlsplit(repo).scheme != "https":
+        return "", ""
+    run = f"{repo}/actions/runs/{run_id}"
+
+    def link(url, label):
+        return f'<a href="{escape(url)}" target="_blank" rel="noopener noreferrer">{label} ↗</a>'
+
+    links = [link(run, f"CI koşusu #{run_id}")]
+    for key, label in (("ALLURE", "Allure"), ("PLAYWRIGHT", "Playwright")):
+        artifact = os.getenv(f"{key}_ARTIFACT_ID", "")
+        if artifact.isascii() and artifact.isdecimal():
+            links.append(link(f"{run}/artifacts/{artifact}", f"{label} raporunu indir"))
+    panel = f"""<article aria-label="CI raporları">
+<nav>{" · ".join(links)}</nav>
+<small>Rapor arşivini çıkarıp Allure için index.html, Playwright için report/index.html dosyasını açın.
+İlgili testi tablodaki ad veya senaryo koduyla arayın. Her satır bu koşuda çalışmış olmayabilir.</small>
+<small>İndirme için GitHub oturumu ve depo okuma izni gerekir. Saklama süresi dolan veya silinen
+arşivlere erişilemez. Yüklenmeyen raporlar için koşu ayrıntılarına bakın.</small>
+</article>"""
+    return panel, link(run, "CI koşusu")
+
+
+def render(row, blob=None, run_link=""):
     module, code, old, new, test, before, after, kind, status, reason = map(escape, row[:10])
     return f"""<tr>
 <td><b>{code}</b><small>{module}</small><span class="tag">{kind}</span></td>
 <td><div>{old}</div><small>{before}</small></td>
 <td><div>{new}</div><small>{after}</small></td>
-<td><strong>{status}</strong><div>{test}</div>{evidence(row[10], blob)}</td>
+<td><strong>{status}</strong><div>{test}</div>{evidence(row[10], blob)}{(" · " + run_link) if run_link else ""}</td>
 <td>{reason}</td>
 </tr>"""
 
@@ -119,7 +143,7 @@ a{display:inline-block;color:#156294;margin-top:8px;font-weight:600}
 <header><div><section><p>MOODLE · MODERNİZASYON</p><h1>Özellik eşleştirme</h1>__COMMIT__</section>
 <div class="totals" aria-live="polite"><div><b id="requirements"></b>gereksinim</div>
 <div><b id="scenarios"></b>senaryo</div></div></div></header>
-<main>
+<main>__REPORTS__
 <form id="filters">
 <label>Ara<input id="search" type="search" placeholder="Gereksinim ID, işlev veya test adı"></label>
 <label>Modül<select id="module"></select></label>
@@ -212,18 +236,22 @@ def main():
     args = parser.parse_args()
     blob = None
     commit = ""
+    reports = run_link = ""
     if args.github:
         sha = os.environ["GITHUB_SHA"]
-        blob = f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/blob/{sha}"
+        repo = f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}"
+        blob = f"{repo}/blob/{sha}"
+        reports, run_link = ci_reports(repo)
         commit = f'<div style="overflow-wrap:anywhere">Commit <code>{escape(sha)}</code></div>'
     try:
-        content = "\n".join(render(row, blob) for row in rows())
+        content = "\n".join(render(row, blob, run_link) for row in rows())
     except (ValueError, OSError) as error:
         parser.error(str(error))
     if not content:
         parser.error("Modül CSV dosyalarında senaryo bulunamadı")
     output = DOCS / OUTPUT
-    output.write_text(PAGE.replace("__COMMIT__", commit).replace("__ROWS__", content), encoding="utf-8")
+    page = PAGE.replace("__REPORTS__", reports)
+    output.write_text(page.replace("__COMMIT__", commit).replace("__ROWS__", content), encoding="utf-8")
     print(output)
 
 

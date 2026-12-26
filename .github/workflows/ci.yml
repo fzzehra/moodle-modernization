@@ -13,6 +13,8 @@ on:
 
 jobs:
   feature-matrix:
+    needs: [e2e, allure-report]
+    if: always()
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -21,6 +23,9 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/feature_matrix.py --github
+        env:
+          ALLURE_ARTIFACT_ID: ${{ needs.allure-report.outputs.report_id }}
+          PLAYWRIGHT_ARTIFACT_ID: ${{ needs.e2e.outputs.report_id }}
       - uses: actions/upload-artifact@v4
         with:
           name: feature-matrix
@@ -90,6 +95,8 @@ jobs:
           if-no-files-found: error
 
   e2e:
+    outputs:
+      report_id: ${{ steps.report.outputs.artifact-id }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
@@ -127,6 +134,7 @@ jobs:
           path: coverage/playwright/allure-results/
           if-no-files-found: error
       - name: Playwright raporu
+        id: report
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -185,6 +193,8 @@ jobs:
         run: docker compose -f docker/docker-compose.yml -f docker/docker-compose.v2-test.yml down -v
 
   allure-report:
+    outputs:
+      report_id: ${{ steps.report.outputs.artifact-id }}
     needs: [build-test, js-tests, e2e]
     if: always()
     runs-on: ubuntu-latest
@@ -225,6 +235,7 @@ jobs:
           tests/e2e/node_modules/.bin/allure generate allure-results --single-file -o allure-report
           python3 tests/allure_features.py allure-report/index.html
       - uses: actions/upload-artifact@v4
+        id: report
         if: always()
         with:
           name: allure-report

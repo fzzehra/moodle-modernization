@@ -119,6 +119,32 @@ public class FileUploadV2Tests(V2Fixture fixture) : IClassFixture<V2Fixture>
         return await client.PostAsync($"/api/v1/file-drafts/{draft}/files",body);
     }
     [Fact]
+    public async Task Draft_location_allows_owner_to_remove_one_of_two_same_content_files()
+    {
+        using var owner = await fixture.Login();
+        using var stranger = await fixture.Login("v2-other");
+        using var created = await owner.PostAsync("/api/v1/file-drafts/", null);
+        Assert.Equal(HttpStatusCode.Created, created.StatusCode);
+        var draft = (await created.Content.ReadFromJsonAsync<DraftInfo>())!.DraftId;
+        var files = created.Headers.Location!.OriginalString;
+        Assert.Equal($"/api/v1/file-drafts/{draft}/files", files);
+        using var first = await Upload(owner, draft, "first.txt", "shared"u8.ToArray());
+        using var second = await Upload(owner, draft, "second.txt", "shared"u8.ToArray());
+        var file = (await first.Content.ReadFromJsonAsync<FileMeta>())!;
+        var kept = (await second.Content.ReadFromJsonAsync<FileMeta>())!;
+        var path = $"{files}/{file.FileId}";
+        using var forbidden = await stranger.DeleteAsync(path);
+        Assert.Equal(HttpStatusCode.NotFound, forbidden.StatusCode);
+        Assert.Contains("first.txt", await owner.GetStringAsync(files));
+        using var removed = await owner.DeleteAsync(path);
+        Assert.Equal(HttpStatusCode.NoContent, removed.StatusCode);
+        var listing = await owner.GetStringAsync(files);
+        Assert.DoesNotContain("first.txt", listing);
+        Assert.Contains("second.txt", listing);
+        Assert.Equal("shared", await owner.GetStringAsync($"/api/v1/files/{kept.FileId}/content"));
+    }
+
+    [Fact]
     public async Task Draft_rejects_nested_paths_and_replaces_only_the_named_file()
     {
         using var client = await fixture.Login();

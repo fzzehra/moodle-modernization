@@ -90,6 +90,16 @@ public sealed class AsgFixture : WebApplicationFactory<Program>, IAsyncLifetime
 
 public class AssignmentApiTests(AsgFixture fixture) : IClassFixture<AsgFixture>
 {
+    [Fact]
+    public async Task Json_response_disables_content_type_sniffing()
+    {
+        using var client = fixture.Client(3);
+        using var response = await client.GetAsync("/api/v1/courses/1/assignments/can-create");
+        response.EnsureSuccessStatusCode();
+        Assert.Equal("application/json", response.Content.Headers.ContentType?.MediaType);
+        Assert.Equal("nosniff", Assert.Single(response.Headers.GetValues("X-Content-Type-Options")));
+    }
+
     private CreateAssignment Request(bool confirmation = true) => new(1, "Sentetik ödev", "Açıklama", null, null, null, confirmation, ["text"]);
     private async Task<Assignment> Create(CreateAssignment? request = null)
     {

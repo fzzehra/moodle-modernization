@@ -8,7 +8,7 @@ public static class DraftEndpoints
 {
     public static void MapDraftEndpoints(this WebApplication app)
     {
-        var group=app.MapGroup("/api/v1/file-drafts").WithTags("FILE").AddEndpointFilter<CookieWriteProtection>();
+        var group=app.MapGroup("/api/v1/file-drafts").WithTags("FILE").AddEndpointFilter<NoSniffFilter>().AddEndpointFilter<CookieWriteProtection>();
         group.MapGet("/limits",(ICurrentUser user,UploadLimits limits)=>{ _=User(user);return Results.Ok(limits); });
         group.MapPost("/",async(ICurrentUser user,IFileService files,CancellationToken ct)=>{
             var draft=await files.CreateDraftAsync(User(user),ct);

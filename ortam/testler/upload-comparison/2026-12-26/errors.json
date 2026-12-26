@@ -1,0 +1,44 @@
+{
+  "old-5-0": {},
+  "old-5-1": {},
+  "old-5-2": {
+    "200 storedfilecannotcreatefile": 19
+  },
+  "old-5-3": {
+    "200 storedfilecannotcreatefile": 12
+  },
+  "old-25-0": {
+    "200 storedfilecannotcreatefile": 3
+  },
+  "old-25-1": {},
+  "old-25-2": {
+    "200 storedfilecannotcreatefile": 1
+  },
+  "old-25-3": {},
+  "old-50-0": {
+    "200 maxdraftitemids": 132
+  },
+  "old-50-1": {
+    "200 storedfilecannotcreatefile": 1,
+    "200 maxdraftitemids": 202
+  },
+  "old-50-2": {
+    "200 maxdraftitemids": 354
+  },
+  "old-50-3": {
+    "200 storedfilecannotcreatefile": 1,
+    "200 maxdraftitemids": 204
+  },
+  "new-5-0": {},
+  "new-5-1": {},
+  "new-5-2": {},
+  "new-5-3": {},
+  "new-25-0": {},
+  "new-25-1": {},
+  "new-25-2": {},
+  "new-25-3": {},
+  "new-50-0": {},
+  "new-50-1": {},
+  "new-50-2": {},
+  "new-50-3": {}
+}

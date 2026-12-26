@@ -50,17 +50,18 @@ public sealed class FileCrossProcessTests(FilesPostgresFixture fixture) : IClass
             var firstResult = JsonDocument.Parse(await Read(first));
             if (cleanupFirst)
             {
-                Assert.Equal(outcome != "cancelled", firstResult.RootElement.GetProperty("ok").GetBoolean());
-                if (outcome != "cancelled") Assert.Equal(outcome == "failure" ? 1 : 0, firstResult.RootElement.GetProperty("errors").GetInt32());
+                AssertOk(outcome != "cancelled", firstResult);
+                if (outcome != "cancelled")
+                    Assert.True((outcome == "failure" ? 1 : 0) == firstResult.RootElement.GetProperty("errors").GetInt32(), firstResult.RootElement.GetRawText());
             }
-            else Assert.Equal(outcome == "success", firstResult.RootElement.GetProperty("ok").GetBoolean());
+            else AssertOk(outcome == "success", firstResult);
             if (!cleanupFirst && outcome != "success")
             {
                 Assert.Equal("entered", await Read(second));
                 await second.StandardInput.WriteLineAsync("release");
             }
             using var secondResult = JsonDocument.Parse(await Read(second));
-            Assert.True(secondResult.RootElement.GetProperty("ok").GetBoolean());
+            AssertOk(true, secondResult);
             await Exited(first); await Exited(second);
 
             if (!cleanupFirst && outcome != "success")
@@ -73,7 +74,7 @@ public sealed class FileCrossProcessTests(FilesPostgresFixture fixture) : IClass
                 var retry = Spawn(connection, root, "upload", "success", draftId, content);
                 await Started(retry);
                 using var retryResult = JsonDocument.Parse(await Read(retry));
-                Assert.True(retryResult.RootElement.GetProperty("ok").GetBoolean());
+                AssertOk(true, retryResult);
                 await Exited(retry);
             }
             await using var check = fixture.CreateContext();
@@ -110,7 +111,12 @@ public sealed class FileCrossProcessTests(FilesPostgresFixture fixture) : IClass
         return process;
     }
     private static async Task<string> Read(Process process) =>
-        await process.StandardOutput.ReadLineAsync().WaitAsync(TimeSpan.FromSeconds(45)) ?? throw new InvalidOperationException("Probe exited before expected signal.");
+        await process.StandardOutput.ReadLineAsync().WaitAsync(TimeSpan.FromSeconds(45))
+        ?? throw new InvalidOperationException("Probe exited before expected signal. stderr: "
+            + await process.StandardError.ReadToEndAsync().WaitAsync(TimeSpan.FromSeconds(45)));
+    /// <summary>On failure shows the probe's whole answer: exception type, message, stack, inner exceptions and paths.</summary>
+    private static void AssertOk(bool expected, JsonDocument result) =>
+        Assert.True(expected == result.RootElement.GetProperty("ok").GetBoolean(), result.RootElement.GetRawText());
     private static async Task Started(Process process)
     {
         Assert.Equal("started:" + process.Id, await Read(process));
@@ -119,7 +125,8 @@ public sealed class FileCrossProcessTests(FilesPostgresFixture fixture) : IClass
     private static async Task Exited(Process process)
     {
         await process.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(45));
-        Assert.Equal(0, process.ExitCode);
+        if (process.ExitCode != 0)
+            Assert.Fail($"Probe exit code {process.ExitCode}: {await process.StandardError.ReadToEndAsync()}");
     }
     private async Task WaitForDatabaseLock()
     {

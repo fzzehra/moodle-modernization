@@ -176,6 +176,8 @@ flowchart LR
 
 **Modüller arası olaylar.** Moodle'da bir ders silinince modüllerin geri çağrıları aynı PHP isteğinde çalışır. Yeni sistemde CRS değişiklikleri veritabanı tetikleyicisiyle `crs_events` tablosuna yazılır; `CrsEventDispatchWorker` olayları işlem onaylandıktan sonra modüllere iletir. ASG, GRD ve FILE kendi verisini kendi sınıfıyla temizler. Böylece CRS, diğer modüllerin tablolarını bilmez.
 
+**Bildirimler.** Not, ödev, teslim ve danışman onayı olayları `domain_events` tablosuna iş verisiyle aynı işlemde yazılır. Arka plan görevi bunları bildirim modülüne (NTF) iletir; bildirim, navbar'daki zilde görünür ve SignalR ile anında yenilenir. E-posta gönderilmez.
+
 **API sözleşmesi.** Hata gövdesi her uçta aynıdır: `{"error":{"code","message"}}`; yığın izi dönmez. Oturum yoksa 401, yetki yoksa 403; dosyada yetkisiz erişim varlığı gizlemek için 404 döner. Kullanıcı kimliği istekten değil oturumdan alınır. Bütün yazma istekleri antiforgery belirteci ister.
 
 **Arayüz–API bağlantısı.** Blazor Server'da isteği sunucudan göndermek, oturum çerezini kopyalamayı gerektirirdi. Bunun yerine istek zinciri `*ApiClient` → tarayıcı işleyicisi → modülün JavaScript dosyası şeklindedir: istek tarayıcıdan çıkar ve API gerçek aynı-köken oturum çerezini alır.
@@ -427,7 +429,7 @@ Kurallar da netleştirildi: ders–kullanıcı çifti benzersizdir, ikinci oluş
 
 **Kanıt.** Testler veritabanı hatasında bütün temizliğin geri alınıp yeniden denendiğini, olayın iki kez ulaşmasının zararsız olduğunu ve süren bir teslimin beklendiğini gösterir.
 
-**ASG'nin sınırları.** Grup teslimi, çoklu deneme, rubrik, intihal denetimi ve bildirimler taşınmadı. Bunlar gizli eksikler değil, kapsam kararlarıdır.
+**ASG'nin sınırları.** Grup teslimi, çoklu deneme, rubrik ve intihal denetimi taşınmadı. Bunlar gizli eksikler değil, kapsam kararlarıdır.
 
 ### 3.4 GRD: değerlendirme
 
@@ -774,7 +776,7 @@ Erişilebilirlikte (K12) beş eşleştirilmiş sayfada axe-core iki sistemde de 
 
 - **Test kapsamı:** İş mantığı katmanında satır %96,1, dal %87,9. Katmanlı yapı servislerin arayüzlerle test edilmesini, Testcontainers ise gerçek PostgreSQL ile sınanmasını sağladı.
 - **Sürdürülebilirlik:** İki sistem de A derecesinde. Fonksiyon başına ortalama bilişsel karmaşıklık 5,54'ten 1,44'e indi, stil ihlali 30'dan 0'a. Ancak tekrar oranı %3,3 ile %3 eşiğini az farkla aştı; her modülün kendi uç, filtre ve yetki sınıfını yazması benzer kod üretmiş olabilir.
-- **Kod büyüklüğü:** 87.526 satıra karşı 10.202 satır. Bu "aynı işi dokuzda bir satırla yaptık" demek **değildir**: Moodle tarafında modüllerin bütün dosyaları sayılır, yeni sistem yalnız seçilen gereksinimleri uygular.
+- **Kod büyüklüğü:** K15 ölçümünde (06.12.2026) 87.526 satıra karşı 10.202 satır. Arayüz yenilemesi, bildirim modülü ve diğer eklemelerden sonra, aynı kapsam ve araçla 26.12.2026'da 16.999 satır ölçüldü (`b54788c`, [metrik tablosu](mimari-karsilastirma-metrikler.md)); eşik yine karşılanıyor. Bu "aynı işi dokuzda bir satırla yaptık" demek **değildir**: Moodle tarafında modüllerin bütün dosyaları sayılır, yeni sistem yalnız seçilen gereksinimleri uygular.
 - **Dağıtım:** Boş veritabanından tek komutla 25 saniyede hazır; imajlar 431 MB'a karşı 569 MB. Buna karşılık yeniden başlatma Moodle'dan yavaştır (11,6 sn'ye karşı 2 sn).
 
 ---
@@ -871,7 +873,8 @@ Modelle birlikte karar ve kontrol listeleri, YZ kayıt şablonu, dönüşüm kay
 **Bilinçli sadeleştirmeler**
 
 - Ders başına tek kayıt yöntemi; misafir hesabı yok; gruplar yok.
-- Çoklu deneme, grup teslimi, rubrik, ölçek, ders toplam notu ve bildirimler yok.
+- Çoklu deneme, grup teslimi, rubrik, ölçek ve ders toplam notu yok.
+- Bildirimler yalnız uygulama içindedir (navbar zili); e-posta gönderilmez.
 - Dosyada yalnız bilgisayardan yükleme; taslak taşınır, geçersiz ad reddedilir.
 - "Tamamlanan dersler" kaydında eşzamanlılık belirteci yok: aynı kayıt aynı anda düzenlenirse son yazım uyarısız kazanır (ekip kararı).
 - Geçmiş bir tamamlama girilirken öğrencinin o derste etkin kaydı aranmaz; aksi hâlde dersi bitirip kaydı sona ermiş öğrencinin tamamlaması girilemezdi.

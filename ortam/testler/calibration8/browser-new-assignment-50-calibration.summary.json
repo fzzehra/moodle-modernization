@@ -1,0 +1,38 @@
+{
+  "metric": "browser_data_ready_ms",
+  "system": "new",
+  "target": "assignment",
+  "vus": 50,
+  "duration": 15,
+  "started_at": "2026-12-26T16:19:54.552Z",
+  "ended_at": "2026-12-26T16:20:17.392Z",
+  "requests": 66,
+  "mean_ms": 11856.74317210606,
+  "median_ms": 14263.681672499999,
+  "p95_ms": 15173.276100000001,
+  "rps": 4.4,
+  "error_pct": 10.606060606060606,
+  "errors": [
+    {
+      "time": "2026-12-26T16:20:09.596Z",
+      "ms": 15042.905939,
+      "ok": false,
+      "account": "ogrenci4",
+      "error": "locator.waitFor: Timeout 9379.746723ms exceeded.\nCall log:\n  - waiting for getByRole('heading', { name: 'SENG101 Ödev 1', exact: true }) to be visible\n"
+    },
+    {
+      "time": "2026-12-26T16:20:09.597Z",
+      "ms": 15042.644335,
+      "ok": false,
+      "account": "ogrenci1",
+      "error": "locator.waitFor: Timeout 9378.114016ms exceeded.\nCall log:\n  - waiting for getByRole('heading', { name: 'SENG101 Ödev 1', exact: true }) to be visible\n"
+    },
+    {
+      "time": "2026-12-26T16:20:09.597Z",
+      "ms": 15042.848929,
+      "ok": false,
+      "account": "ogrenci3",
+      "error": "locator.waitFor: Timeout 9377.975331ms exceeded.\nCall log:\n  - waiting for getByRole('heading', { name: 'SENG101 Ödev 1', exact: true }) to be visible\n"
+    }
+  ]
+}

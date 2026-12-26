@@ -44,6 +44,8 @@ Ayrıntılı yöntem, matris ve ham sonuçlar: [WBS-6 güvenlik ölçümü hazı
 
 ## 2. Performans: K8, K9, K10 (Aslı Ceren)
 
+**26.12.2026 güncellemesi.** [8 CPU kapasite deneyi](../ortam/testler/calibration8/README.md) ilk ödev çiftinde durdu. Tarayıcı 50 VU için karşılaştırılabilir kabul ölçümü yok. [ASG ve yükleme profili](../ortam/testler/profile-2394487/README.md) ve [k6 taslak yükleme](../ortam/testler/upload-comparison/2026-12-26/README.md) ayrı tanı çalışmalarıdır. K8/K9/K10 eşikleri ve aşağıdaki tarihsel sonuçlar değişmedi.
+
 **Tarihsel 160 koşunun uygulaması:** `9b99f11a91f2d48601e374cb73ac44d7f6a6e108`; Moodle `cfe123f26fc7071981fe949cb16cd5a08a8234f1`. Koşular 02–03.12.2026 tarihlidir. Bu bölümün güncel `main` (`10d1b1994bf9e39a8ff3ce59ac5036d062e3afee`) ile birleştirilmesi yeni sürümde ölçüm yapıldığı anlamına gelmez.
 
 [Ayrıntılı rapor](WBS-6-performans-asli-ceren.md), [tüm CPU/RAM ve gecikme tabloları](../ortam/testler/wbs6/evidence/TABLES.md), [ham veri denetimi](../ortam/testler/wbs6/evidence/verification.json), [yeniden üretim](../ortam/testler/wbs6/README.md), [envanter](../ortam/testler/wbs6/INVENTORY.md).

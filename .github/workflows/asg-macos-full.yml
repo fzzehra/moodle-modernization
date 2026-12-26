@@ -1,0 +1,53 @@
+name: ASG macOS full migration
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/asg-macos-full.yml'
+permissions:
+  contents: read
+jobs:
+  migration:
+    runs-on: macos-15-intel
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Start private container runtime and real scanner
+        run: |
+          brew install colima docker qemu
+          colima start --vm-type qemu --cpu 3 --memory 6 --disk 20
+          export DOCKER_HOST="unix://$HOME/.colima/default/docker.sock"
+          echo "DOCKER_HOST=$DOCKER_HOST" >> "$GITHUB_ENV"
+          docker info --format '{{.ServerVersion}}'
+          docker run -d --name asg-clam -p 127.0.0.1:3310:3310 clamav/clamav:stable
+          for attempt in {1..40}; do
+            if docker exec asg-clam clamdscan --ping=1; then exit 0; fi
+            sleep 8
+          done
+          exit 1
+      - name: Run complete migration fixture through the macOS temp alias
+        env:
+          CLAMAV_TEST_HOST: 127.0.0.1
+          TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE: /var/run/docker.sock
+          TESTCONTAINERS_HOST_OVERRIDE: 127.0.0.1
+          TMPDIR: /var/tmp
+        run: |
+          test -L /var
+          test /var -ef /private/var
+          dotnet test tests/Moodle.IntegrationTests --filter FullyQualifiedName~AsgMigrationTests --logger 'trx;LogFileName=mac.trx' --results-directory "$RUNNER_TEMP/asg"
+          python3 - "$RUNNER_TEMP/asg/mac.trx" <<'PY'
+          import sys
+          import xml.etree.ElementTree as ET
+          results = ET.parse(sys.argv[1]).findall(".//{*}UnitTestResult")
+          assert results and all(r.get("outcome") == "Passed" for r in results)
+          for name, count in [("Approved_archive_preserves_original_states", 1),
+                              ("Real_process_kill_preserves_archive", 3),
+                              ("Migration_scans_real_clean", 1)]:
+              assert sum(name in r.get("testName") for r in results) == count
+          print(len(results), "passed, zero skipped")
+          PY

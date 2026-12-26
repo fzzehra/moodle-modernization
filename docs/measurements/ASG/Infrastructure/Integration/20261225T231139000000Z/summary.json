@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "module": "ASG",
+  "commit": "f1f0caf9a06270b4d299def938d0a3eb60197e97",
+  "runUtc": "20261225T231139000000Z",
+  "sdk": "10.0.405",
+  "coverlet": "10.1.1",
+  "sourceProject": "Moodle.Infrastructure.csproj",
+  "testProject": "tests/Moodle.IntegrationTests/Moodle.IntegrationTests.csproj",
+  "files": [
+    "Assignments/AsgCourseDeletedExtension.cs",
+    "Assignments/AsgCourseWriteFence.cs",
+    "Assignments/AsgSampleSeedContributor.cs",
+    "Assignments/AssignmentFilePolicy.cs",
+    "Assignments/AssignmentFileWriteScope.cs",
+    "Assignments/AssignmentSubmissionAccessPolicy.cs"
+  ],
+  "mode": "coverage",
+  "smoke": false,
+  "testFilter": null,
+  "status": "completed",
+  "mutation": null,
+  "coverage": {
+    "line": {
+      "covered": 65,
+      "total": 107,
+      "percent": 60.75
+    },
+    "branch": {
+      "covered": 46,
+      "total": 88,
+      "percent": 52.27
+    }
+  }
+}

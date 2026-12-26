@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "module": "FILE",
+  "commit": "f1f0caf9a06270b4d299def938d0a3eb60197e97",
+  "runUtc": "20261225T231139000000Z",
+  "sdk": "10.0.405",
+  "coverlet": "10.1.1",
+  "sourceProject": "Moodle.Infrastructure.csproj",
+  "testProject": "tests/Moodle.IntegrationTests/Moodle.IntegrationTests.csproj",
+  "files": [
+    "Files/ClamAvVirusScanner.cs",
+    "Files/CourseFilePolicy.cs",
+    "Files/CourseFilesSeedContributor.cs",
+    "Files/DraftUploadService.cs",
+    "Files/FileCleanupWorker.cs",
+    "Files/FileConsistency.cs",
+    "Files/FileCourseDeletedExtension.cs",
+    "Files/FileMaintenanceService.cs",
+    "Files/FileService.cs",
+    "Files/FileSettingsService.cs",
+    "Files/FileTrashService.cs",
+    "Files/FilesDatabaseConfiguration.cs",
+    "Files/FilesDbContext.cs",
+    "Files/FilesDbContextFactory.cs",
+    "Files/FilesSeedContributor.cs",
+    "Files/LocalDiskFileStore.cs",
+    "Files/SeedScannerWait.cs",
+    "Files/UserFilePolicy.cs"
+  ],
+  "mode": "coverage",
+  "smoke": false,
+  "testFilter": null,
+  "status": "completed",
+  "mutation": null,
+  "coverage": {
+    "line": {
+      "covered": 630,
+      "total": 694,
+      "percent": 90.78
+    },
+    "branch": {
+      "covered": 242,
+      "total": 310,
+      "percent": 78.06
+    }
+  }
+}

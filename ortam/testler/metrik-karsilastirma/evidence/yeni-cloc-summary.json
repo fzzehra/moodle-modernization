@@ -2,24 +2,24 @@
   "cloc_version": "1.98",
   "languages": {
     "C#": {
-      "files": 222,
-      "blank": 1666,
-      "comment": 1927,
-      "code": 11282
+      "files": 249,
+      "blank": 1804,
+      "comment": 2069,
+      "code": 12119
     },
     "JavaScript": {
-      "files": 13,
-      "blank": 69,
-      "comment": 78,
-      "code": 948
+      "files": 14,
+      "blank": 84,
+      "comment": 85,
+      "code": 1098
     },
     "Razor": {
-      "files": 54,
-      "blank": 249,
-      "comment": 112,
-      "code": 3725
+      "files": 55,
+      "blank": 250,
+      "comment": 115,
+      "code": 3782
     }
   },
-  "total_code": 15955,
-  "total_files": 289
+  "total_code": 16999,
+  "total_files": 318
 }

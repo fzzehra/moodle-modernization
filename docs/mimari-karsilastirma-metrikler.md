@@ -1,6 +1,6 @@
 # Eski ve yeni sistem: metrik tablosu ve ER şemaları (Seray)
 
-Ölçüm tarihi 24.12.2026. Eski: Moodle 5.3.1 `cfe123f26fc7071981fe949cb16cd5a08a8234f1`. Yeni: `main` `fb4260abfa6f356fb2cd1e44e2495ec6f09c3c67` (arayüz geçişi dahil, NTF bildirim modülü yok). Komutlar ve ham çıktılar: [metrik-karsilastirma](../ortam/testler/metrik-karsilastirma/NOT.md).
+Ölçüm tarihi: eski sistem 24.12.2026, yeni sistem 26.12.2026. Eski: Moodle 5.3.1 `cfe123f26fc7071981fe949cb16cd5a08a8234f1`. Yeni: `main` `b54788c19ab72aef9fe77a57520408304f65aa88` (arayüz geçişi ve NTF bildirim modülü dahil). Komutlar ve ham çıktılar: [metrik-karsilastirma](../ortam/testler/metrik-karsilastirma/NOT.md).
 
 ## 1. Metrik tablosu
 
@@ -8,31 +8,31 @@
 
 | Metrik | Eski Moodle | Yeni sistem | Araç |
 | --- | ---: | ---: | --- |
-| Kod satırı, seçili modüller | 87.526 (PHP 80.290, JS 7.236) | 15.955 (C# 11.282, Razor 3.725, JS 948) | cloc 1.98 |
-| Kod satırı, ADV/PLAN/aktarım çıkarılınca | 87.526 | 11.135 (yaklaşık) | cloc 1.98 |
-| Kod satırı, bütün depo | 4.973.863 (PHP 3.762.493) | `src` 23.657, `tests` 28.229 | cloc 1.98 |
-| Dosya, seçili modüller | 514 | 289 | scope.py |
-| Sınıf ve benzeri tür | 366 (353 class, 11 interface, 2 trait) | 464 (233 class, 173 record, 39 interface, 19 enum) ve 54 Razor bileşeni | PHP belirteç sayımı / C# desen sayımı |
-| Fonksiyon sayısı (PHP / C#) | 3.571 | 751 | lizard 1.26.2 |
-| Ortalama döngüsel karmaşıklık (PHP / C#) | 4,29 | 3,66 | lizard |
+| Kod satırı, seçili modüller | 87.526 (PHP 80.290, JS 7.236) | 16.999 (C# 12.119, Razor 3.782, JS 1.098) | cloc 1.98 |
+| Kod satırı, ADV/PLAN/aktarım çıkarılınca | 87.526 | 12.169 (yaklaşık) | cloc 1.98 |
+| Kod satırı, bütün depo | 4.973.863 (PHP 3.762.493) | `src` 25.124, `tests` 31.666 | cloc 1.98 |
+| Dosya, seçili modüller | 514 | 318 | scope.py |
+| Sınıf ve benzeri tür | 366 (353 class, 11 interface, 2 trait) | 505 (258 class, 184 record, 43 interface, 20 enum) ve 55 Razor bileşeni | PHP belirteç sayımı / C# desen sayımı |
+| Fonksiyon sayısı (PHP / C#) | 3.571 | 801 | lizard 1.26.2 |
+| Ortalama döngüsel karmaşıklık (PHP / C#) | 4,29 | 3,63 | lizard |
 | En yüksek karmaşıklık | 223 (`file_pluginfile`) | 52 (`MapCrsEndpoints`) | lizard |
-| Karmaşıklığı 15'i aşan fonksiyon | 163 (%4,6) | 23 (%3,1) | lizard |
-| Ortalama fonksiyon uzunluğu (satır) | 19,3 | 10,9 | lizard |
-| Veritabanı tablosu, bütün sistem | 499 | 34 | PostgreSQL 17 |
-| Veritabanı tablosu, ER'de seçilen | 28 (423 sütun) | 34 (229 sütun) | SchemaSpy 7.0.2 |
-| Veritabanındaki yabancı anahtar kısıtı | 0 | 18 | PostgreSQL 17 |
+| Karmaşıklığı 15'i aşan fonksiyon | 163 (%4,6) | 23 (%2,9) | lizard |
+| Ortalama fonksiyon uzunluğu (satır) | 19,3 | 10,8 | lizard |
+| Veritabanı tablosu, bütün sistem | 499 | 37 | PostgreSQL 17 |
+| Veritabanı tablosu, ER'de seçilen | 28 (423 sütun) | 37 (250 sütun) | SchemaSpy 7.0.2 |
+| Veritabanındaki yabancı anahtar kısıtı | 0 | 19 | PostgreSQL 17 |
 | Sonar bakım derecesi | A | A | SonarCloud, 05–07.12.2026 |
 | Sonar kod tekrarı | %3,6 | %3,3 | SonarCloud, 05–07.12.2026 |
 | Sonar güvenlik bulgusu / 1.000 satır | 0,5045 (yüksek/kritik 32) | 0,1276 (yüksek/kritik 0) | SonarCloud, WBS-6 K6 |
 | k6 p95, dosya indirme, 50 oturum, 1 MiB | 90,57 ms | 42,57 ms | k6, WBS-5 T-FILE-15 |
 | k6 p95, HTML sayfaları, 50 kullanıcı | 2.065–2.706 ms | 8–71 ms | k6, WBS-6 K8 |
 
-Sonar ve k6 değerleri bu çalışmada yeniden ölçülmedi, [WBS-5](WBS-5-karsilastirmali-test.md) ve [WBS-6](WBS-6-kalite-olcumu.md) kayıtlarından alındı. İkisi de arayüz geçişinden önceki revizyonlara aittir; güncel `main` için Sonar ve k6 değeri **ölçülmedi**.
+Sonar ve k6 değerleri bu çalışmada yeniden ölçülmedi, [WBS-5](WBS-5-karsilastirmali-test.md) ve [WBS-6](WBS-6-kalite-olcumu.md) kayıtlarından alındı. İkisi de arayüz geçişinden önceki revizyonlara aittir; bu tablo için güncel `main`'de Sonar ve k6 **ölçülmedi**.
 
 ## 2. Tabloyu okurken
 
 - **Kod satırı farkı "aynı iş daha az kodla" demek değildir.** Moodle tarafı modüllerin bütün dosyalarını içerir, yeni sistem yalnız WBS-1'de seçilen gereksinimleri uygular.
-- **Yeni sistem büyüdü.** 06.12.2026'daki K15 ölçümü 222 dosya ve 10.202 satırdı, şimdi 289 dosya ve 15.955 satır. Eski sayı (87.526) aynı çıktı, yani yöntem değişmedi.
+- **Yeni sistem büyüdü.** 06.12.2026'daki K15 ölçümü 222 dosya ve 10.202 satırdı, 24.12.2026'da (`fb4260a`) 289 dosya ve 15.955 satır, 26.12.2026'da 318 dosya ve 16.999 satır. Son artışta ortak olay altyapısı ve bildirim modülü (NTF) 874 satırdır. Eski sayı (87.526) 24.12.2026 ölçümünde aynı çıktı, yani yöntem değişmedi.
 - **20,4 sn ile 63–151 ms karşılaştırılmamalı.** İlk Moodle ölçümünde 50 kullanıcı tek oturumu paylaştı ve 1 MB dosya indirdi (WBS-1 §4.6.10). Yeni sistemin 63–151 ms'lik koşusunda dosya 229 KiB'dı. Önceki kayıt farkın büyük bölümünü paylaşılan oturum kilidine bağlar. Eşit koşuldaki sonuç 90,57 / 42,57 ms'dir (50 ayrı oturum, aynı 1 MiB dosya).
 - **HTML p95'i sayfanın tamamı değildir.** Blazor sayfasında veri HTML'den sonra gelir. Tarayıcıda 50 kullanıcı ölçümü donanım sınırı nedeniyle "Ölçülemedi" olarak kapatıldı (WBS-6 §2.5).
 - **Karmaşıklık yeni sistemde de sıfır sorun değil.** `DraftUploadService.AddAsync` 49, `CrsEnrolmentsStep.RunAsync` 45. `MapCrsEndpoints`'in 52'si, içindeki uç tanımlarının (lambda) toplamıdır.
@@ -50,13 +50,13 @@ Moodle veritabanında **hiç yabancı anahtar kısıtı oluşturmaz**; bağlar y
 
 ![Yeni sistem fiziksel ER şeması](er/er-yeni-fiziksel.svg)
 
-18 yabancı anahtarın hepsi modül içindedir. Modüller birbirine kısıtla bağlanmaz, bu modüler monolit sınırının veritabanındaki karşılığıdır. `__EFMigrationsHistory` tablosu sayıya ve şemaya katılmadı.
+19 yabancı anahtarın hepsi modül içindedir. Modüller birbirine kısıtla bağlanmaz, bu modüler monolit sınırının veritabanındaki karşılığıdır. `__EFMigrationsHistory` tablosu sayıya ve şemaya katılmadı.
 
 ### 3.3 Yeni sistem, modüller arası kimlik bağlarıyla
 
 ![Yeni sistem mantıksal ER şeması](er/er-yeni-mantiksal.svg)
 
-Bu şemaya 26 kimlik bağı eklendi (ör. `crs_enrolments.UserId`, `Assignments.CourseId`). Bağlar **alan adlarından elle eşlendi**, veritabanında kısıt olarak yoktur. Eski şemayla karşılaştırmak için bu görünüm uygundur, çünkü ikisi de kısıtı olmayan bağları gösterir.
+Bu şemaya 31 kimlik bağı eklendi (ör. `crs_enrolments.UserId`, `Assignments.CourseId`, `ntf_notifications.RecipientUserId`). Bağlar **alan adlarından elle eşlendi**, veritabanında kısıt olarak yoktur. Eski şemayla karşılaştırmak için bu görünüm uygundur, çünkü ikisi de kısıtı olmayan bağları gösterir.
 
 ### 3.4 Ne değişti
 
@@ -67,3 +67,4 @@ Bu şemaya 26 kimlik bağı eklendi (ör. `crs_enrolments.UserId`, `Assignments.
 | Ödev teslimi | `assign_submission` ve eklenti tabloları | Tek `Submissions` tablosu |
 | Danışman onayı | Karşılığı yok | `adv_*` tabloları |
 | Ders olayları | Bu 28 tabloda yok | `crs_events`, `crs_event_receipts` |
+| Bildirim | Bu 28 tabloda yok | `ntf_notifications`; ortak olaylar `domain_events`, `domain_event_deliveries` |

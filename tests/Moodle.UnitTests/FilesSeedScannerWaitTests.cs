@@ -23,7 +23,7 @@ public sealed class FilesSeedScannerWaitTests
         await new FilesSeedContributor(files, NoWait).SeedAsync(SampleDataset.Create());
 
         Assert.Equal(1, files.AddAttempts);
-        Assert.Equal(0, files.Commits); // boş taslak replace ile kaydedilseydi mevcut örnek dosya silinirdi
+        Assert.Equal(0, files.Commits);
     }
 
     [Fact]
@@ -35,7 +35,23 @@ public sealed class FilesSeedScannerWaitTests
 
         Assert.Equal(3, files.AddAttempts);
         Assert.Equal(1, files.Commits);
+        Assert.False(files.LastReplace); // alandaki diğer dosyalar çöpe atılmamalı
         Assert.True(files.LastAddedBytes > 190 * 1024, "Yeniden denemede içerik akışı baştan üretilmeli");
+    }
+
+    [Fact]
+    public async Task Ornek_dosya_varsa_taslak_acilmaz_ve_tarayici_beklenmez()
+    {
+        var files = new ScannerStubFileService(failuresBeforeReady: int.MaxValue)
+        {
+            Existing = [new FileMeta(1, FilesSeedContributor.FileName, "/", 1, "text/plain", "hash", 1, DateTimeOffset.UtcNow)],
+        };
+
+        await new FilesSeedContributor(files, ShortRetry).SeedAsync(SampleDataset.Create());
+
+        Assert.Equal(0, files.Drafts);
+        Assert.Equal(0, files.AddAttempts);
+        Assert.Equal(0, files.Commits);
     }
 
     [Fact]
@@ -65,10 +81,16 @@ public sealed class FilesSeedScannerWaitTests
         public int AddAttempts { get; private set; }
         public int Commits { get; private set; }
         public long LastAddedBytes { get; private set; }
+        public int Drafts { get; private set; }
+        public bool? LastReplace { get; private set; }
+        public IReadOnlyList<FileMeta> Existing { get; init; } = [];
         public AppException? OtherError { get; init; }
 
         public Task<DraftInfo> CreateDraftAsync(int userId, CancellationToken ct = default)
-            => Task.FromResult(new DraftInfo(1, DateTimeOffset.UtcNow.AddDays(1)));
+        {
+            Drafts++;
+            return Task.FromResult(new DraftInfo(1, DateTimeOffset.UtcNow.AddDays(1)));
+        }
 
         public async Task<FileMeta> AddToDraftAsync(int userId, long draftId, string name, Stream content,
             string path = "/", bool overwrite = false, CancellationToken ct = default)
@@ -86,12 +108,13 @@ public sealed class FilesSeedScannerWaitTests
         public Task<IReadOnlyList<FileMeta>> CommitAsync(int userId, long draftId, FileArea target, bool replace = true, CancellationToken ct = default)
         {
             Commits++;
+            LastReplace = replace;
             return Task.FromResult<IReadOnlyList<FileMeta>>([]);
         }
 
         public Task<IReadOnlyList<FileMeta>> ListDraftAsync(int userId, long draftId, string path = "/", CancellationToken ct = default) => throw new NotSupportedException();
         public Task DeleteFromDraftAsync(int userId, long draftId, long fileId, CancellationToken ct = default) => throw new NotSupportedException();
-        public Task<IReadOnlyList<FileMeta>> ListAsync(int userId, FileArea area, string path = "/", CancellationToken ct = default) => throw new NotSupportedException();
+        public Task<IReadOnlyList<FileMeta>> ListAsync(int userId, FileArea area, string path = "/", CancellationToken ct = default) => Task.FromResult(Existing);
         public Task<FileMeta> GetMetaAsync(int userId, long fileId, CancellationToken ct = default) => throw new NotSupportedException();
         public Task<FileContent> OpenAsync(int userId, long fileId, bool download = false, CancellationToken ct = default) => throw new NotSupportedException();
         public Task DeleteAsync(int userId, long fileId, CancellationToken ct = default) => throw new NotSupportedException();

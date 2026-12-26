@@ -52,3 +52,18 @@ Maskeleme testi gizli dersin kimliğini ve adını tarayıcıdaki uygunluk/talep
 Ön koşul yönetimi ve öğrenci kayıt arayüzleri main'e alınmadan nihai kabul koşusu yapılmaz.
 
     E2E_ADMIN_FIXTURE=/absolute/path/coverage/e2e-admin.json npx playwright test specs/adv-acceptance.spec.mjs
+
+## Görsel regresyon
+`specs/visual.spec.mjs` on sayfayı açık ve koyu temada, 1440x900 boyutunda `toHaveScreenshot` ile karşılaştırır:
+giriş, ana sayfa, dersler, ders ayrıntısı, ödev listesi, Notlarım, not defteri, not ekranı, 404 ve açık bildirim zili.
+Referanslar `specs/visual.spec.mjs-snapshots/` altındadır ve yalnız `mcr.microsoft.com/playwright:v1.56.1-noble`
+konteynerinde geçerlidir; Linux dışında testler atlanır. Test kendi `Visual regression` kategorisini ve dersini kurar,
+bitince siler. Rastgele kullanıcı adları, tarih ve kimlik numaraları sayfada sabit metinle değiştirilir, bildirim zilinin
+yanıtları sabittir. Ana sayfadaki "Suggested next courses" bölümü sitedeki diğer derslere bağlı olduğu için kapsam dışıdır.
+Süs efektleri ve animasyonlar kapalıdır. Eksik referans testi düşürür; fark olunca beklenen, gerçek ve fark görüntüleri
+`coverage/playwright/report` raporundadır (CI: `playwright-report` artifact'ı).
+
+Tasarım **bilerek** değiştiğinde, izole ortam güncel kodla açıkken (`up -d --build`) referansları yenileyin, görüntüleri
+gözle inceleyin ve değişikliğe ekleyin:
+
+    E2E_AUTH_CONNECTION=... sh tests/e2e/update-visual.sh

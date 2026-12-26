@@ -22,13 +22,15 @@ KULLANICI = {
     "Submissions": ["LearnerId"], "SubmissionRules": ["LearnerId"],
     "adv_advisor_assignments": ["AdvisorUserId", "StudentUserId"], "adv_completed_courses": ["StudentUserId"],
     "adv_enrolment_requests": ["StudentUserId", "DecidedByUserId"], "auth_security_events": ["UserId"],
-    "crs_enrolments": ["UserId", "EnrolledBy"], "file_draft": ["OwnerUserId"], "file_entry": ["OwnerUserId"],
+    "crs_enrolments": ["UserId", "EnrolledBy"], "domain_events": ["ActorUserId"], "file_draft": ["OwnerUserId"], "file_entry": ["OwnerUserId"],
     "grd_assignment_grades": ["LearnerId", "GraderId"], "grd_grades": ["LearnerId"],
+    "ntf_notifications": ["RecipientUserId", "SenderUserId"],
 }
 DERS = {
     "Assignments": ["CourseId"], "adv_completed_courses": ["CourseId"], "adv_course_capacities": ["CourseId"],
     "adv_enrolment_requests": ["CourseId"], "adv_prerequisite_rules": ["CourseId", "RequiredCourseId"],
     "grd_categories": ["CourseId"], "grd_items": ["CourseId"],
+    "ntf_notifications": ["CourseId"],
 }
 
 
@@ -51,7 +53,8 @@ def yeni_baglar():
     baglar += [(t, a, "crs_courses", "Id") for t, alanlar in DERS.items() for a in alanlar]
     baglar += [("Assignments", "SectionId", "crs_sections", "Id"),
                ("grd_items", "AssignmentId", "Assignments", "Id"),
-               ("grd_assignment_grades", "AssignmentId", "Assignments", "Id")]
+               ("grd_assignment_grades", "AssignmentId", "Assignments", "Id"),
+               ("ntf_notifications", "SourceEventId", "domain_events", "Id")]
     return sorted(baglar)
 
 

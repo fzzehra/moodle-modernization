@@ -182,7 +182,7 @@ flowchart LR
 
 **Modüller arası olaylar.** Moodle'da bir ders silinince modüllerin geri çağrıları aynı PHP isteğinde çalışır. Yeni sistemde CRS değişiklikleri veritabanı tetikleyicisiyle `crs_events` tablosuna yazılır; `CrsEventDispatchWorker` olayları işlem onaylandıktan sonra modüllere iletir. ASG, GRD, FILE, ADV ve NTF kendi verisini kendi sınıfıyla temizler. Böylece CRS, diğer modüllerin tablolarını bilmez.
 
-Bildirim için aynı fikir genelleştirildi: ASG, GRD ve ADV yaptıkları işi ortak `domain_events` tablosuna iş verisiyle aynı işlemde yazar; bildirimi üretmek NTF'nin işidir (§3.6).
+**Bildirimler.** Aynı fikir bildirim için genelleştirildi: ASG, GRD ve ADV yaptıkları işi (ödev, teslim, not, danışman onayı) ortak `domain_events` tablosuna iş verisiyle aynı işlemde yazar. Arka plan görevi olayları bildirim modülüne (NTF) iletir; bildirimi üretmek NTF'nin işidir. Bildirim, üst menüdeki zilde görünür ve SignalR ile anında yenilenir; e-posta gönderilmez (§3.6).
 
 **API sözleşmesi.** Hata gövdesi her uçta aynıdır: `{"error":{"code","message"}}`; yığın izi dönmez. Oturum yoksa 401, yetki yoksa 403; dosyada yetkisiz erişim varlığı gizlemek için 404 döner. Kullanıcı kimliği istekten değil oturumdan alınır. Bütün yazma istekleri antiforgery belirteci ister.
 
@@ -789,7 +789,7 @@ Yeni sistemin kendi testlerinin geçmesi "eskisi gibi davranıyor" demek değild
 | K12 Erişilebilirlik | kritik 0; toplam ≤ eski | 0 ihlal | 0 ihlal | Karşılandı |
 | K13 Sürdürülebilirlik | A; tekrar ≤ %3; karmaşıklık ≤ 15 | A; %3,6 | A; %3,3 | Karşılanmadı |
 | K14 Standartlara uyum | 0 ihlal | 30 | 0 | Karşılandı |
-| K15 Kod büyüklüğü | ≤ eski | 87.526 satır | 10.202 satır | Karşılandı |
+| K15 Kod büyüklüğü | ≤ eski | 87.526 satır | 10.202 satır (06.12.2026; 26.12.2026'da 16.999, §5.6) | Karşılandı |
 | K16 Toplam efor | gerçek < baştan yazma tahmini | Uygulanmaz | yaklaşık 165 saat / 4.878 saat (COCOMO II) | Ölçülemedi (kısmi gösterge) |
 | K17 YZ eforu / COCOMO | raporlanır | Uygulanmaz | 8 satırda 0,0040 (3 satırın yaklaşık süresi eklenince 0,0045) | Kısmi |
 | K18 Dağıtılabilirlik | `docker compose up` | Birden çok elle adım | Tek komut; 25 sn'de hazır | Karşılandı |
@@ -841,7 +841,7 @@ Erişilebilirlikte (K12) beş eşleştirilmiş sayfada axe-core iki sistemde de 
 
 - **Test kapsamı:** İş mantığı katmanında satır %96,1, dal %87,9. Katmanlı yapı servislerin arayüzlerle test edilmesini, Testcontainers ise gerçek PostgreSQL ile sınanmasını sağladı.
 - **Sürdürülebilirlik:** İki sistem de A derecesinde. Fonksiyon başına ortalama bilişsel karmaşıklık 5,54'ten 1,44'e indi, stil ihlali 30'dan 0'a. Ancak tekrar oranı %3,3 ile %3 eşiğini az farkla aştı; her modülün kendi uç, filtre ve yetki sınıfını yazması benzer kod üretmiş olabilir.
-- **Kod büyüklüğü:** 87.526 satıra karşı 10.202 satır. Bu "aynı işi dokuzda bir satırla yaptık" demek **değildir**: Moodle tarafında modüllerin bütün dosyaları sayılır, yeni sistem yalnız seçilen gereksinimleri uygular.
+- **Kod büyüklüğü:** K15 ölçümünde (06.12.2026) 87.526 satıra karşı 10.202 satır. Arayüz yenilemesi, bildirim modülü ve diğer eklemelerden sonra, aynı kapsam ve araçla 26.12.2026'da 16.999 satır ölçüldü (`b54788c`, [metrik tablosu](mimari-karsilastirma-metrikler.md)); eşik yine karşılanıyor. Bu "aynı işi dokuzda bir satırla yaptık" demek **değildir**: Moodle tarafında modüllerin bütün dosyaları sayılır, yeni sistem yalnız seçilen gereksinimleri uygular.
 - **Dağıtım:** Boş veritabanından tek komutla 25 saniyede hazır; imajlar 431 MB'a karşı 569 MB. Buna karşılık yeniden başlatma Moodle'dan yavaştır (11,6 sn'ye karşı 2 sn).
 
 ### 5.7 Sonradan eklenen test çalışmaları
@@ -954,7 +954,7 @@ Modelle birlikte karar ve kontrol listeleri, YZ kayıt şablonu, dönüşüm kay
 - Ölçümler farklı revizyonlarda yapıldı ve son sürümde topluca yinelenmedi. Kullanılabilirlik (K11) ve erişilebilirlik (K12) ölçümleri, arayüzün İngilizceye çevrilmesinden (#201) ve renk temasından (#202) önce, Türkçe arayüzde yapıldı. Hocanın kararıyla K11 yeniden koşulmadı. K12'nin otomatik taraması arayüz yenilemesinden sonra 25.12.2026'da yinelendi ve yine 0 ihlal verdi ([kayıt](../ortam/testler/wbs6-k11-k12/NOT.md)).
 - Kullanılabilirlik testi 6 katılımcılıdır ve katılımcıların bir kısmı ekip üyesidir.
 - K7 güvenlik taraması oturumsuz ve pasiftir (yükleme için ayrıca oturumlu pasif tarama yapıldı, §5.3); ADV ve PLAN yetki ve dinamik tarama kapsamında değildir.
-- Bildirim: e-posta, mobil bildirim ve kişisel tercih yok; anlık sinyal tek sunucu örneği için çalışır (birden çok örnekte ortak bir arka uç gerekir). Moodle ile yan yana karşılaştırılmadı.
+- Bildirim: mobil bildirim ve kişisel tercih yok; anlık sinyal tek sunucu örneği için çalışır (birden çok örnekte ortak bir arka uç gerekir). Moodle ile yan yana karşılaştırılmadı.
 - Aktarım aracı eski geri bildirimleri taşımaz; not tablosunda dolu geri bildirim görürse durur. Geri bildirim düz metin gösterilir, Moodle'daki biçimlendirme yoktur.
 - COCOMO oranları kesin ölçüm değil göstergedir.
 - Karmaşıklık eşiğinin (K13) analiz profilinde etkin olduğu doğrulanamadı.
@@ -963,6 +963,7 @@ Modelle birlikte karar ve kontrol listeleri, YZ kayıt şablonu, dönüşüm kay
 
 - Ders başına tek kayıt yöntemi; misafir hesabı yok; gruplar yok.
 - Çoklu deneme, grup teslimi, rubrik, ölçek, ders toplam notu yok. Bildirimlerin kapsamı §3.6’da açıklanmıştır.
+- Bildirimler yalnız uygulama içindedir (navbar zili); e-posta gönderilmez.
 - Dosyada yalnız bilgisayardan yükleme; taslak taşınır, geçersiz ad reddedilir.
 - "Tamamlanan dersler" kaydında eşzamanlılık belirteci yok: aynı kayıt aynı anda düzenlenirse son yazım uyarısız kazanır (ekip kararı).
 - Geçmiş bir tamamlama girilirken öğrencinin o derste etkin kaydı aranmaz; aksi hâlde dersi bitirip kaydı sona ermiş öğrencinin tamamlaması girilemezdi.

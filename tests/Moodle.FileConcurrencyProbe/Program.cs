@@ -17,7 +17,7 @@ try
     if (config.Mode == "cleanup")
     {
         var result = await new FileMaintenanceService(db, store, TimeProvider.System, NullLogger<FileMaintenanceService>.Instance).RunAsync();
-        Console.WriteLine(JsonSerializer.Serialize(new { ok = true, purged = result.PurgedBlobs, errors = result.Errors.Count }));
+        Console.WriteLine(JsonSerializer.Serialize(new { ok = true, purged = result.PurgedBlobs, errors = result.Errors.Count, details = result.Errors }));
     }
     else
     {
@@ -29,7 +29,10 @@ try
 }
 catch (Exception ex) when (ex is IOException or OperationCanceledException)
 {
-    Console.WriteLine(JsonSerializer.Serialize(new { ok = false, error = ex.GetType().Name }));
+    // ToString: mesaj, yığın izi ve iç istisnalar. Bağlantı dizesi (parola) bilerek yazılmaz.
+    Console.WriteLine(JsonSerializer.Serialize(new { ok = false, error = ex.GetType().Name, message = ex.Message,
+        path = (ex as FileNotFoundException)?.FileName, root = config.Root, mode = config.Mode, outcome = config.Outcome,
+        detail = ex.ToString() }));
 }
 
 namespace Moodle.FileConcurrencyProbe

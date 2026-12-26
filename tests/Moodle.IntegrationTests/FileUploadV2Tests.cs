@@ -119,6 +119,40 @@ public class FileUploadV2Tests(V2Fixture fixture) : IClassFixture<V2Fixture>
         return await client.PostAsync($"/api/v1/file-drafts/{draft}/files",body);
     }
     [Fact]
+    public async Task Draft_rejects_nested_paths_and_replaces_only_the_named_file()
+    {
+        using var client = await fixture.Login();
+        var draft = await Draft(client);
+        var url = $"/api/v1/file-drafts/{draft}/files";
+        async Task<HttpResponseMessage> Replace(string path)
+        {
+            using var body = new MultipartFormDataContent();
+            body.Add(new StringContent(path), "path");
+            body.Add(new StringContent("true"), "overwrite");
+            body.Add(new ByteArrayContent("replacement"u8.ToArray()), "file", "note.txt");
+            return await client.PostAsync(url, body);
+        }
+
+        using var first = await Upload(client, draft, "note.txt", "first"u8.ToArray());
+        using var other = await Upload(client, draft, "keep.txt", "keep"u8.ToArray());
+        Assert.Equal(HttpStatusCode.Created, first.StatusCode);
+        Assert.Equal(HttpStatusCode.Created, other.StatusCode);
+        using var rejected = await Replace("/nested/");
+        Assert.Equal(HttpStatusCode.BadRequest, rejected.StatusCode);
+        using var accepted = await Replace("/");
+        Assert.Equal(HttpStatusCode.Created, accepted.StatusCode);
+        var meta = (await accepted.Content.ReadFromJsonAsync<FileMeta>())!;
+        Assert.Equal($"/api/v1/files/{meta.FileId}", accepted.Headers.Location?.OriginalString);
+        Assert.Equal("note.txt", meta.Name);
+        Assert.Equal("replacement", await client.GetStringAsync($"/api/v1/files/{meta.FileId}/content"));
+        var kept = (await other.Content.ReadFromJsonAsync<FileMeta>())!;
+        Assert.Equal("keep", await client.GetStringAsync($"/api/v1/files/{kept.FileId}/content"));
+        using var scope = fixture.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<FilesDbContext>();
+        Assert.Equal(2, await db.Entries.CountAsync(e => e.ItemId == draft && e.Area == "draft" && e.DeletedAt == null));
+    }
+
+    [Fact]
     public async Task T_FILE_01_09_owner_only_and_concurrent_names()
     {
         using var owner=await fixture.Login();using var other=await fixture.Login("v2-other");var draft=await Draft(owner);

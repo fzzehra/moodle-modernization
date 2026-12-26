@@ -263,7 +263,16 @@ public class AssignmentApiTests(AsgFixture fixture) : IClassFixture<AsgFixture>
     {
         var a = await Create(); using var student = fixture.Client();
         await student.PutAsJsonAsync(Mine(a.Id), new SaveSubmission("Taslak", 0));
+        var url = $"/api/v1/assignments/{a.Id}";
+        var draft = (await student.GetFromJsonAsync<AssignmentView>(url))!.Permissions;
+        Assert.True(draft.CanSave);
+        Assert.True(draft.CanSend);
+        Assert.Null(draft.UnavailableReason);
         var response = await student.PostAsJsonAsync(Mine(a.Id) + "/submit", new SubmitSubmission(1));
+        var submitted = (await student.GetFromJsonAsync<AssignmentView>(url))!.Permissions;
+        Assert.False(submitted.CanSave);
+        Assert.False(submitted.CanSend);
+        Assert.False(string.IsNullOrWhiteSpace(submitted.UnavailableReason));
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var sent = (await response.Content.ReadFromJsonAsync<Submission>())!;
         Assert.Equal("submitted", sent.Status); Assert.Equal(2, sent.Version);

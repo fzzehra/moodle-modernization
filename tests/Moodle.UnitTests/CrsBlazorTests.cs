@@ -48,6 +48,7 @@ public sealed class CrsBlazorTests
         Assert.All(page.FindAll("tbody tr"), row => { Assert.NotNull(row.QuerySelector("td a[href^='courses/']")); Assert.NotNull(row.QuerySelector("td .crs-secondary")); });
         page.Find("#category-filter").Change("1");
         Assert.Single(page.FindAll("tbody tr"));
+        Assert.Equal("1 course", page.Find(".crs-toolbar [role=status]").TextContent);
         Assert.Contains("Cebir", page.Find("tbody").TextContent);
         Assert.Equal("courses/1", page.Find("tbody td a").GetAttribute("href"));
         Assert.NotNull(page.Find("a[href='courses/1/participants']"));
@@ -55,6 +56,7 @@ public sealed class CrsBlazorTests
         Assert.Contains("Fizik", page.Find("tbody").TextContent);
         page.Find("#category-filter").Change("0");
         Assert.Equal(2, page.FindAll("tbody tr").Count);
+        Assert.Equal("2 courses", page.Find(".crs-toolbar [role=status]").TextContent);
     }
 
     [Fact]

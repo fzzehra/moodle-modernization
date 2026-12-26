@@ -23,7 +23,7 @@
             <option value="0">All categories</option>
             @foreach (var category in _categories) { <option value="@category.Id">@category.Name</option> }
         </select>
-        <span role="status">@Filtered.Count() courses</span>
+        <span role="status">@(Filtered.Count() == 1 ? "1 course" : $"{Filtered.Count()} courses")</span>
     </div>
     @if (_editor is not null)
     {

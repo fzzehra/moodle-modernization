@@ -19,6 +19,6 @@
 
 /* Ders tablosu: ders adının solunda küçük resim */
 .crs-course-cell { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: .75rem; }
-.crs-course-cell .crs-thumb { grid-row: 1 / span 2; width: 2.5rem; height: 2.5rem; overflow: hidden; border-radius: .6rem; }
+.crs-course-cell .crs-thumb { grid-row: 1 / span 2; width: 5rem; height: 2.5rem; overflow: hidden; border-radius: .6rem; }
 .crs-course-cell > a, .crs-course-cell > .crs-secondary { grid-column: 2; }
 .crs-course-cell > .crs-secondary { margin-top: 0; }

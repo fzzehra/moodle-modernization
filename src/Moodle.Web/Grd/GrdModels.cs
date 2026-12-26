@@ -38,12 +38,20 @@ public sealed class GradeEditModel
 
     public static GradeEditModel From(GrdGradeView view) => new()
     {
-        Score = view.Assessment?.Score,
+        Score = Trim(view.Assessment?.Score),
         Feedback = view.Assessment?.Feedback,
     };
 
     public GradeWriteRequest ToRequest(int version) =>
         new(Score, string.IsNullOrWhiteSpace(Feedback) ? null : Feedback, version);
+
+    /// <summary>
+    /// API puanı veritabanı ölçeğiyle döndürür (85.00000) ve puan kutusu bunu aynen yazar. Yalnız sondaki sıfırlar
+    /// atılır; değer değişmez.
+    /// </summary>
+    private static decimal? Trim(decimal? score) => score is { } value
+        ? decimal.Parse(value.ToString("0.############################", CultureInfo.InvariantCulture), CultureInfo.InvariantCulture)
+        : null;
 }
 
 public static class GrdDisplay

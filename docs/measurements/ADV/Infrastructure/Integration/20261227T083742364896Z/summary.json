@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "module": "ADV",
+  "commit": "2f29a1cd3857452aab49a3c69e29f8f7b40ceff4",
+  "runUtc": "20261227T083742364896Z",
+  "dirty": false,
+  "sdk": "11.0.101",
+  "stryker": "5.1.0",
+  "coverlet": "10.1.1",
+  "sourceProject": "Moodle.Infrastructure.csproj",
+  "testProject": "tests/Moodle.IntegrationTests/Moodle.IntegrationTests.csproj",
+  "files": [
+    "Advising/AdvAdvisorAssignmentQuery.cs",
+    "Advising/AdvAdvisorDecisionService.cs",
+    "Advising/AdvCapacityQuery.cs",
+    "Advising/AdvCompletionManagementService.cs",
+    "Advising/AdvCourseAdvisingSettingsService.cs",
+    "Advising/AdvCourseCapacityLock.cs",
+    "Advising/AdvCourseDeletedExtension.cs",
+    "Advising/AdvCourseDeletionGuard.cs",
+    "Advising/AdvCourseDeletionReceipt.cs",
+    "Advising/AdvCourseLifecycleLock.cs",
+    "Advising/AdvDatabaseConfiguration.cs",
+    "Advising/AdvDbContext.cs",
+    "Advising/AdvDbContextFactory.cs",
+    "Advising/AdvEnrolmentRequestService.cs",
+    "Advising/AdvPrerequisiteGraphLock.cs",
+    "Advising/AdvPrerequisiteManagementService.cs",
+    "Advising/AdvPrerequisiteQuery.cs",
+    "Advising/AdvRecoveryReason.cs",
+    "Advising/AdvSampleSeedContributor.cs",
+    "Advising/AdvStudentCapacityGate.cs"
+  ],
+  "mode": "coverage",
+  "smoke": false,
+  "testFilter": "FullyQualifiedName~Adv",
+  "status": "completed",
+  "durationSeconds": 95.153,
+  "mutation": null,
+  "coverage": {
+    "line": {
+      "covered": 949,
+      "total": 997,
+      "percent": 95.19
+    },
+    "branch": {
+      "covered": 338,
+      "total": 398,
+      "percent": 84.92
+    }
+  }
+}

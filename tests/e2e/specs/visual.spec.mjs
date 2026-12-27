@@ -127,7 +127,6 @@ async function normalise(page) {
   ];
   await page.evaluate(({ names }) => {
     const replace = text => names.reduce((value, [from, to]) => value.split(from).join(to), text)
-      .replace(/Section ID: \d+/g, 'Section ID: 1')
       .replace(/Assignment #\d+/g, 'Assignment #1')
       .replace(/Course #\d+/g, 'Course #1');
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -226,6 +225,7 @@ for (const theme of ['light', 'dark']) {
 
       await student.goto(course + '/assignments');
       await expect(student.locator('.asg-assignment-list li')).toHaveCount(2);
+      await expect(student.locator('.asg-assignment-list')).not.toContainText('Section ID');
       await shot(student, 'assignments');
 
       await student.goto(course + '/my-grades');

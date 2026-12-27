@@ -36,7 +36,7 @@ document.addEventListener("click", async event => {
                 const list = area.querySelector("[data-draft-files]"); list.replaceChildren();
                 for (const file of data.files) {
                     const item = document.createElement("li");
-                    item.textContent = file.name+" ("+file.sizeBytes+" bayt)"; list.append(item);
+                    item.textContent = file.name+" ("+file.sizeBytes+" bytes)"; list.append(item);
                 }
             } catch { }
         }

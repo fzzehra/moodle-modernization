@@ -8,7 +8,7 @@
 else if (data is null) { <p role="status">Loading…</p> }
 else { <p class="asg-status">@Labels.Status(data.Status)</p><pre class="asg-content">@data.Text</pre> }
 @if (files is not null) {
-    <ul class="asg-files">@foreach(var file in files.Files) { <li><a href="@($"/api/v1/files/{file.FileId}/content?download=true")">@file.Name</a> (@file.SizeBytes bayt)</li> }</ul>
+    <ul class="asg-files">@foreach(var file in files.Files) { <li><a href="@($"/api/v1/files/{file.FileId}/content?download=true")">@file.Name</a> (@file.SizeBytes bytes)</li> }</ul>
 }
 </section>
 @code {

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "module": "CRS",
+  "commit": "2f29a1cd3857452aab49a3c69e29f8f7b40ceff4",
+  "runUtc": "20261227T084234451845Z",
+  "dirty": false,
+  "sdk": "11.0.101",
+  "stryker": "5.1.0",
+  "coverlet": "10.1.1",
+  "sourceProject": "Moodle.Infrastructure.csproj",
+  "testProject": "tests/Moodle.IntegrationTests/Moodle.IntegrationTests.csproj",
+  "files": [
+    "Courses/CourseSectionService.cs",
+    "Courses/CrsCourseDeletionJobs.cs",
+    "Courses/CrsCourseDeletionProcessor.cs",
+    "Courses/CrsCourseEnrolmentCommand.cs",
+    "Courses/CrsCourseOperationRegistry.cs",
+    "Courses/CrsDatabaseConfiguration.cs",
+    "Courses/CrsDbContext.cs",
+    "Courses/CrsDbContextFactory.cs",
+    "Courses/CrsEventDispatchWorker.cs",
+    "Courses/CrsEventDispatcher.cs",
+    "Courses/CrsQueryCache.cs",
+    "Courses/CrsSeedContributor.cs",
+    "Courses/CrsService.cs"
+  ],
+  "mode": "mutation",
+  "smoke": false,
+  "testFilter": "FullyQualifiedName~Crs",
+  "status": "completed",
+  "durationSeconds": 7264.036,
+  "mutation": {
+    "counts": {
+      "Killed": 418,
+      "Survived": 112,
+      "Timeout": 4,
+      "NoCoverage": 83,
+      "CompileError": 54,
+      "RuntimeError": 0,
+      "Ignored": 91,
+      "Pending": 0
+    },
+    "detected": 422,
+    "valid": 617,
+    "scorePct": 68.4
+  },
+  "coverage": null
+}

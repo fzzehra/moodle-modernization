@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "module": "CRS",
+  "commit": "2f29a1cd3857452aab49a3c69e29f8f7b40ceff4",
+  "runUtc": "20261227T083651552293Z",
+  "dirty": false,
+  "sdk": "11.0.101",
+  "stryker": "5.1.0",
+  "coverlet": "10.1.1",
+  "sourceProject": "Moodle.Infrastructure.csproj",
+  "testProject": "tests/Moodle.IntegrationTests/Moodle.IntegrationTests.csproj",
+  "files": [
+    "Courses/CourseSectionService.cs",
+    "Courses/CrsCourseDeletionJobs.cs",
+    "Courses/CrsCourseDeletionProcessor.cs",
+    "Courses/CrsCourseEnrolmentCommand.cs",
+    "Courses/CrsCourseOperationRegistry.cs",
+    "Courses/CrsDatabaseConfiguration.cs",
+    "Courses/CrsDbContext.cs",
+    "Courses/CrsDbContextFactory.cs",
+    "Courses/CrsEventDispatchWorker.cs",
+    "Courses/CrsEventDispatcher.cs",
+    "Courses/CrsQueryCache.cs",
+    "Courses/CrsSeedContributor.cs",
+    "Courses/CrsService.cs"
+  ],
+  "mode": "coverage",
+  "smoke": false,
+  "testFilter": "FullyQualifiedName~Crs",
+  "status": "completed",
+  "durationSeconds": 149.24,
+  "mutation": null,
+  "coverage": {
+    "line": {
+      "covered": 802,
+      "total": 907,
+      "percent": 88.42
+    },
+    "branch": {
+      "covered": 288,
+      "total": 338,
+      "percent": 85.21
+    }
+  }
+}

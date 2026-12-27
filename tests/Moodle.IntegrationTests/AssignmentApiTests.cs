@@ -11,6 +11,8 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using Moodle.Application.Abstractions;
 using Moodle.Application.Assignments;
 using Moodle.Domain.Assignments;
+using Moodle.Domain.Courses;
+using Moodle.Infrastructure.Courses;
 using Moodle.Infrastructure.Grading;
 using Moodle.Infrastructure.Persistence;
 using Testcontainers.PostgreSql;
@@ -27,6 +29,16 @@ public sealed class AsgFixture : WebApplicationFactory<Program>, IAsyncLifetime
         await EventsTestDatabase.MigrateAsync(postgres.GetConnectionString());
         using var scope = Services.CreateScope();
         await scope.ServiceProvider.GetRequiredService<MoodleDbContext>().Database.MigrateAsync();
+        var crs = scope.ServiceProvider.GetRequiredService<CrsDbContext>();
+        await crs.Database.MigrateAsync();
+        crs.Categories.Add(new CourseCategory { Id = 1, Name = "ASG" });
+        crs.Courses.AddRange(
+            new Course { Id = 1, CategoryId = 1, ShortName = "ASG1", FullName = "First" },
+            new Course { Id = 2, CategoryId = 1, ShortName = "ASG2", FullName = "Other" });
+        crs.Sections.AddRange(
+            new CourseSection { Id = 1, CourseId = 1, Name = "Week one" },
+            new CourseSection { Id = 9, CourseId = 2, Name = "Foreign section" });
+        await crs.SaveChangesAsync();
         // T-GRD-03: ödev oluşturma GRD kalemini aynı transaction'da açar; GRD şeması aynı veritabanında olmalı.
         await scope.ServiceProvider.GetRequiredService<GrdDbContext>().Database.MigrateAsync();
     }
@@ -40,6 +52,9 @@ public sealed class AsgFixture : WebApplicationFactory<Program>, IAsyncLifetime
             services.RemoveAll<GrdDbContext>(); services.RemoveAll<DbContextOptions<GrdDbContext>>();
             services.RemoveAll<IDbContextOptionsConfiguration<GrdDbContext>>();
             services.AddDbContext<GrdDbContext>(o => o.UseNpgsql(postgres.GetConnectionString()));
+            services.RemoveAll<DbContextOptions<CrsDbContext>>();
+            services.RemoveAll<IDbContextOptionsConfiguration<CrsDbContext>>();
+            services.AddDbContext<CrsDbContext>(o => o.UseNpgsql(postgres.GetConnectionString()));
             services.UseEventsDatabase(postgres.GetConnectionString());
             services.RemoveAll<ICourseDirectory>(); services.AddScoped<ICourseDirectory, Moodle.Infrastructure.Fakes.FakeCourseDirectory>();
             services.RemoveAll<IEnrolmentQuery>(); services.AddScoped<IEnrolmentQuery, Moodle.Infrastructure.Fakes.FakeEnrolmentQuery>();
@@ -415,7 +430,10 @@ public class AssignmentApiTests(AsgFixture fixture) : IClassFixture<AsgFixture>
     {
         using var teacher = fixture.Client(2);
         var path = "/courses/1/assignments/new";
-        var token = Antiforgery(await teacher.GetStringAsync(path));
+        var form = await teacher.GetStringAsync(path);
+        Assert.Contains("Week one", form);
+        Assert.DoesNotContain("Foreign section", form);
+        var token = Antiforgery(form);
         var title = "SSR " + Guid.NewGuid();
         var response = await teacher.PostAsync(path, new FormUrlEncodedContent(new Dictionary<string, string> {
             ["__RequestVerificationToken"] = token, ["_handler"] = "createAssignment",

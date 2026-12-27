@@ -17,7 +17,15 @@ else
 @if (created is not null) { <p class="crs-notice" role="status">Assignment created. <a href="@($"/assignments/{created.Id}")">Open assignment</a></p> }
 <EditForm class="crs-panel asg-form" aria-describedby="asg-create-help" Model="Form" OnValidSubmit="Create" FormName="createAssignment">
     <DataAnnotationsValidator /><ValidationSummary />
-    <p><label>Section ID<InputNumber @bind-Value="Form!.SectionId" /></label></p>
+    <p><label for="assignment-section">Section</label>
+        <InputSelect class="asg-section-select" id="assignment-section" @bind-Value="Form!.SectionId" required>
+            <option value="">Select a section</option>
+            @foreach (var section in sections)
+            {
+                <option value="@section.Id">@section.Name</option>
+            }
+        </InputSelect>
+    </p>
     <p><label>Title<InputText @bind-Value="Form!.Title" /></label></p>
     <p><label>Description<InputTextArea @bind-Value="Form!.Instructions" /></label></p>
     <p><label>Allow submissions from (UTC)<InputDate Type="InputDateType.DateTimeLocal" @bind-Value="Form!.OpensAt" /></label></p>
@@ -34,13 +42,27 @@ else
 @code {
     [Parameter] public int CourseId { get; set; }
     [SupplyParameterFromForm] public CreateForm? Form { get; set; }
+    private sealed record SectionOption(int Id, int CourseId, string Name);
+    private SectionOption[] sections = [];
     private bool canCreate;
     private string? accessError;
     protected override async Task OnParametersSetAsync()
     {
         canCreate = false;
         accessError = null;
-        try { canCreate = await Api.CanCreateAsync(CourseId); }
+        sections = [];
+        try
+        {
+            if (!await Api.CanCreateAsync(CourseId)) return;
+            var result = await Api.SendAsync<SectionOption[]>(HttpMethod.Get, $"/api/v1/courses/{CourseId}/sections");
+            sections = result.Where(section => section.CourseId == CourseId).ToArray();
+            if (sections.Length == 0)
+            {
+                accessError = "Add a section to this course before creating an assignment.";
+                return;
+            }
+            canCreate = true;
+        }
         catch (Exception ex) when (ex is AsgClientException or HttpRequestException)
         { accessError = ex is AsgClientException ? ex.Message : "Could not reach the server."; }
     }
@@ -51,6 +73,11 @@ else
     private async Task Create()
     {
         if (!canCreate) return;
+        if (!sections.Any(section => section.Id == Form!.SectionId))
+        {
+            error = "Select a section in this course.";
+            return;
+        }
         try {
             created = await Api.SendAsync<AssignmentData>(HttpMethod.Post, $"/api/v1/courses/{CourseId}/assignments",
                 new { Form!.SectionId, Form.Title, Form.Instructions, Form.NotifyStudents, opensAt = Utc(Form.OpensAt),
@@ -61,7 +88,7 @@ else
     }
     public sealed class CreateForm
     {
-        [Range(1, int.MaxValue)] public int SectionId { get; set; }
+        [Required(ErrorMessage = "Select a section.")] public int? SectionId { get; set; }
         [Required] public string Title { get; set; } = "";
         public string Instructions { get; set; } = "";
         public DateTime? OpensAt { get; set; }

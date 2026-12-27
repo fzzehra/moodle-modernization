@@ -30,7 +30,7 @@ Kaynaklar: `src/Moodle.Infrastructure/Files/DraftUploadService.cs`, `FileMainten
 
 **Teknik değerlendirme:** Mevcut yükleme–temizlik protokolü incelenen yollar için yeterli; üretim değişikliği yapılmadı. Bu, bütün olası dosya yarışları veya bağlantı kopması/commit belirsizliği için eksiksiz garanti iddiası değildir. Protokole katılan yazıcıların aynı PostgreSQL kilit alanını ve içerik anahtarını kullanması gerekir.
 
-**Ekip kabulü bekleyen nokta:** Görev dağılımı yüklemede de `file_blob FOR UPDATE` tarif ederken mevcut çözüm yüklemede transaction advisory, temizlikte session advisory + satır kilidi kullanır. Davranış hedefinin bu çözümle karşılandığının Aslı Ceren/İrem ve görev kaydı sorumlusu tarafından kabul edilmesi gerekir. Teknik inceleme veya geçen test, ekip onayı yerine yazılmadı. İzlenebilirlikte başkasına ait FILE-BUG-04 satırı değiştirilmedi; ASG kapsamındaki takip notuyla eski açık-yarış ifadesi açıklığa kavuşturuldu.
+**Kilit kararı kapandı.** [Kabul ve dayanak](#file-kilit-kararı) aşağıdadır. İzlenebilirlikte başkasına ait FILE-BUG-04 satırı değiştirilmedi; ASG kapsamındaki takip notuyla eski açık-yarış ifadesi açıklığa kavuşturuldu.
 
 ## Tarihsel testler — 02.12.2026
 
@@ -49,7 +49,7 @@ Tam Playwright, gerçek ClamAV ve tam regresyon bu belge takibinde yeniden çal�
 
 `git diff` incelendi; değişiklikler yalnız WBS-3 §1.4/§2.4/§3, ASG izlenebilirlik takip notu ve bu rapordadır. Diğer üyelerin tablo satırları değiştirilmedi. `git diff --check` geçti. Yeni rapor da boşluk/yerel Markdown bağlantıları açısından kontrol edildi.
 
-Aktif YZ eforu ve üç kapsam arasındaki süre dağılımı halen doğrulanamıyor. Ekip, advisory çözümünün görev dağılımındaki teknik tarif yerine kabulünü kayda geçirmelidir. Ortak satır sayımı/COCOMO #81 ile ve FILE-BUG-04 silme takibi #74 ile güncellendi; bu işleri tekrar yapmak gerekmiyor. Aktif efor ve açık kabul kaydı hâlâ eksik.
+Aktif YZ eforu ve üç kapsam arasındaki süre dağılımı halen doğrulanamıyor. Ortak satır sayımı/COCOMO #81 ile ve FILE-BUG-04 silme takibi #74 ile güncellendi; bu işleri tekrar yapmak gerekmiyor. Aktif efor kaydı hâlâ eksik.
 
 Önerilen commit: `docs(asg-file): finalize WBS-3 follow-up and verify shared content locking`
 
@@ -64,7 +64,7 @@ Aktif YZ eforu ve üç kapsam arasındaki süre dağılımı halen doğrulanamı
 - **Silme:** İrem'in merge edilmiş [PR #74](https://github.com/fzzehra/moodle-modernization/pull/74), `FileService.SoftDeleteAsync` içine aynı anahtarda `pg_advisory_xact_lock` ekledi. `DeleteAsync`, `DeleteFromDraftAsync` ve `CommitAsync` replace yolu açık transaction içinde SaveChanges/commit yapar. Son etkin referans silinince OrphanedAt işaretlenir; mantıksal silme anında disk silinmez. Bu, 02.12 yükleme/temizlik denetiminden sonra eklenen ayrı korumadır.
 - **Yarış sınırı:** Henüz blob satırı yokken veya DB commit'i ile disk silme arasında yalnız `FOR UPDATE` yeterli değildir; aynı anahtardaki advisory protokolü bu aralığı kapsar. Protokole katılmayan yazıcılar için garanti verilmez. Disk silme başarısız olursa DB satırı geri gelmez; kayıtsız fiziksel içerik kalabilir ve hata raporlanır. DB/disk arasında dağıtık ACID iddiası yoktur.
 
-**Ekip kararı:** #74'ün merge edilmesi protokolün başka ekip üyesince kullanıldığının kanıtıdır. #59/#60 incelemelerinde açık insan onayı/karar kaydı bulunmadı. Görev tarifindeki yükleme blob `FOR UPDATE` yerine advisory protokolünün açık kabulü beklemeye devam eder. Teknik test başarısı ekip onayı sayılmaz.
+**Ekip kararı:** #74'ün merge edilmesi protokolün başka ekip üyesince kullanıldığının kanıtıdır. #59/#60 incelemelerinde açık insan onayı/karar kaydı bulunmadı. Sonraki kabul beyanları aşağıda kayıtlıdır.
 
 ### Yeni hedefli test koşusu — 05.12.2026
 
@@ -85,3 +85,9 @@ Birim filtresi: AssignmentServiceTests, UploadValidationTests, FileRetentionRule
 ### Çalışma sırasında gelen main değişikliği
 
 Fatma Zehra'nın #91 PR'ı çalışma sırasında merge edildi: son taban `558a2ff0b6f8bcd0d652b36177fa0bc4fd9edb35`. AUTH T-AUTH-06/10 geçici ön koşulları, çatı yığın izi deseni ve K1–K3 raporları güncellendi. .NET üretim/test kaynaklarında 8f25023 sonrası fark yok; yukarıdaki 103 test aynı uygulama koduna aittir. Yeni Python çatı birim testleri: **59/59 başarılı**; bu birim/sahte ortam testidir, gerçek Moodle karşılaştırması değildir. Günlük coverage/wbs3-reconcile/comparison-unit.log. #91 yeni olarak merge edilmiş main'den alındı; açık ekip dalları alınmadı.
+
+## FILE kilit kararı
+
+ASG ve FILE yükleme protokolünü Aslı Ceren ve İrem kabul etti. Yüklemede `pg_advisory_xact_lock` yeterli, ek `FOR UPDATE` gerekmiyor. Aslı Ceren kendi kabulünü bildirdi ve İrem’in ekip konuşmasındaki kabulünü aktardı. Karar bu iki kişiyle sınırlıdır.
+
+İlk yazmada henüz kilitlenecek blob satırı olmayabilir. Yükleme ve silme aynı içerik anahtarında işlem kilidi alır. Temizlik aynı anahtarda oturum kilidini fiziksel silme tamamlanana kadar tutar. Mevcut blob satırında `FOR UPDATE` ve referans denetimi sürer. #280 öncesi teknik incelemede 19/19 yarış ve bakım testi geçti. Bu sonuç tarihsel koşulardan ayrı tutulur.

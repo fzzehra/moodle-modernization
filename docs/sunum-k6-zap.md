@@ -1,28 +1,30 @@
 # Zehra için canlı gösterim
 
-## k6 Web Dashboard
+## İki canlı k6 panosu
 
-Windows'ta Git, WSL 2 tabanlı Docker Desktop (Linux containers) ve güncel Edge yeterli. PowerShell'de depo kökünden çalıştırın. İlk derleme için internet gerekir. 8180 ve 5665 yerel portları boş olmalı. Komutlar yalnız izole asg-v2 test ortamı içindir.
+Yalnız izole, sentetik öğrenci hesaplı test sistemlerini kullanın. [Moodle](../ortam/README.md) localhost:8000, [yeni uygulama](../docker/docker-compose.yml) localhost:8080 üzerinde önceden çalışıyor olmalı. Windows PowerShell'de depo kökünden ilk kurulum:
 
 ```powershell
-docker version
-docker compose version
-docker compose -p asg-v2 -f docker/docker-compose.yml -f docker/docker-compose.v2-test.yml up -d --build --wait --wait-timeout 900
-curl.exe -f http://127.0.0.1:8180/api/v1/health
-Get-Content -Raw ortam/testler/ceren-k6-f1f0caf/demo.js | docker run --rm -i --network asg-v2_default -p 127.0.0.1:5665:5665 -e K6_WEB_DASHBOARD=true -e K6_WEB_DASHBOARD_HOST=0.0.0.0 -e K6_WEB_DASHBOARD_PERIOD=2s grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e run --no-usage-report -q -
+winget install --id Grafana.k6 -e
 ```
 
-Koşu devam ederken [canlı panoyu](http://127.0.0.1:5665/) açın. Overview, Timings ve Summary sekmelerinde istek hızını, süreyi ve hata oranını gösterin. Kapanınca komutu yeniden çalıştırın. Boş sayfada Edge dilini Türkçe veya İngilizce seçin. Doğrulamada Linux Chromium'un en-US@posix yereli hata verdi. tr-TR ile /events HTTP 200 ve 20 grafik öğesi görüldü. 27.12.2026 tarihinde Playwright Chromium ve k6 2.4.0 ile test edildi. Bir kontrol koşusunda uygulama yeniden başlatılırken 4/89 hata kaydedildi. İlk koşu 90/90, yukarıdaki sabit imajla son koşu 120/120 başarılıydı. Son koşu tarayıcıda HTTP Request Rate 1/s, hata %0 ve sürenin 3 ms’den 721 µs’ye değişimini gösterdi.
+Yeni PowerShell penceresinde aşağıdaki komutları çalıştırın. Betik önce Moodle giriş formunu ve yeni sistemin oturum API'sini kontrol eder. İki k6 işlemiyle tarayıcı sekmelerini açar. 5665, 5666, 6565 ve 6566 boş olmalı.
 
-[Mevcut pano](../ortam/testler/ceren-k6-f1f0caf/README.md) k6 çalışırken açılır. [Demo](../ortam/testler/ceren-k6-f1f0caf/demo.js) yalnız sağlık kontrolüne saniyede bir GET gönderir. Oturum açmaz. K8 sunumunda aşağıdaki kayıtlı ölçümleri kullanın. İş bitince aynı compose komutundaki up ve sonraki seçeneklerin yerine stop yazın.
+```powershell
+k6 version
+powershell.exe -NoProfile -File ./ortam/testler/ceren-k6-f1f0caf/live.ps1
+```
 
-## ZAP ve kanıtlar
+- [Eski Moodle](http://127.0.0.1:5665/ui/?endpoint=/) ve [yeni sistem](http://127.0.0.1:5666/ui/?endpoint=/) sekmelerini yan yana yerleştirin. Otomatik açılmazsa bağlantılara tıklayın. Overview → VUs, HTTP Request Rate, HTTP Request Failed ve page_errors grafiklerini izleyin. Koşu bitince sekmeleri kapatın. Pano açıkken k6 çıkışı bekleyebilir.
+- Portlar farklıysa komuta `-OldPort 8000 -NewPort 8080` ekleyip değerleri değiştirin. Moodle wwwroot ve yeni sistem AsgApi__BaseUrl kendi localhost adresleriyle eşleşmeli.
+- [Senaryo](../ortam/testler/ceren-k6-f1f0caf/live.js) her sistemde 30 saniyede 0 → 50 VU, 60 saniye 50 VU, 30 saniyede 50 → 0 uygular. Her VU kendi çerez kavanozuyla giriş yapar. On sentetik öğrenci hesabı beşer kez kullanılır, **50 bağımsız oturum** açılır. Çerez veya token dosyası gerekmez.
+- Her adım arasında bir saniye beklenir. Ders listesi, SENG101, SENG101 Ödev 1 ve kişisel not raporu okunur. Moodle ders 2 ve etkinlik 1, yeni sistem ders 1 ve ödev 1 olmalı. Yeni sistemin JavaScript ile yüklediği üç sayfada veri API'leri de okunur. HTTP istek sayıları bu nedenle farklıdır. Yönlendirme izlenmez. Oturum işareti, sayfa ve veri kontrolleri başarısızsa sonucu hata olarak gösterin. Yalnız giriş için POST kullanılır.
+- İzole doğrulamada k6 2.4.0 ile Moodle 8280 ve yeni sistem 8380 üzerinden aynı anda 120 saniye çalıştı. Örneklere ait iç Host adları kullanıldı. Her iki panoda Chromium ile 20 grafik öğesi ve canlı akış görüldü. İki süreçte de 50 oturum, Moodle 1.945/1.945 ve yeni 4.355/4.355 geçerli sayfa, sırasıyla 2.045 ve 7.725 HTTP isteği, her iki tarafta %0 HTTP ve sayfa hatası kaydedildi. Aynı makinede kaynaklar paylaşıldığından bu gösterim K8/K10 kabul ölçümü değildir.
+- [Önceki sağlık kontrolü](../ortam/testler/ceren-k6-f1f0caf/demo.js) ve tarihsel sonuçlar ayrı tutulur.
 
-27.12.2026 tarihinde depoda, yerel çalışma alanında ve kontrol edilen Windows kullanıcı klasörlerinde yeniden açılabilir ZAP .session kaydı bulunamadı. JSON raporuyla geçmiş Sites ağacı veya History oturumunu geri yüklemek mümkün değildir.
+## ZAP
 
-1. Windows için [ZAP Desktop](https://www.zaproxy.org/download/) kurun. Kurulum gerektiriyorsa 64 bit Java 17 veya üzerini kullanın. Açılışta geçici oturum seçin. Yerel 8080 portunu başka uygulama kullanıyorsa Settings → Network → Local Servers/Proxies üzerinden boş bir port seçin.
-2. Quick Start → Manual Explore ile izole modern uygulamayı http://127.0.0.1:8180 üzerinden açın. Yalnız geçici sunum rolüyle ödev ve dosya taslaklarını görüntüleyin. Sites ağacından sayfa seçip Response sekmesinde JSON içerik türü ile X-Content-Type-Options başlığını gösterin. Alerts ve Passive Scan kuyruğu bu yeni gezinmeye aittir. İstek çerezlerini, oturum değerlerini ve kişisel verileri ekrana yansıtmayın. Oturumu kapatıp geçici oturumu saklamadan çıkın.
-3. [Tarihsel rapor](asg-upload-scan/README.md), [anonim pasif özet](asg-upload-scan/passive.json), [ASG notu](../ortam/testler/asg-grd/evidence/zap/baseline.json) ve [WBS-6 temel taraması](../ortam/testler/wbs6-k7/evidence/zap/baseline.json) ayrı kapsamlardır. Yalnız anonim özeti ekrana açın. Moodle 58, yeni beş pasif uyarı örneği farklı rota kümelerinden gelir. #256 sonrasında iki rol ve sekiz yanıtta başlık doğrulandı. Aktif tarama kanıtı yok.
+Sunumda yalnız [kayıtlı pasif tarama raporunu](asg-upload-scan/passive.json) gösterin. Oturum bilgilerini paylaşmayın.
 
 ## Seray'ın süreleri ve final raporu
 

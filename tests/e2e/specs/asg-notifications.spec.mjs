@@ -77,7 +77,11 @@ test('ASG notification recipients and links',async ({browser,baseURL})=>{
       await teacher.getByRole('link',{name:'Create assignment',exact:true}).click();
       const box=teacher.getByLabel('Notify students');
       await expect(box).not.toBeChecked();
-      await teacher.getByLabel('Section ID').fill(String(section.id));
+      const sections = teacher.getByRole('combobox', {name:'Section', exact:true});
+      await expect(sections).toHaveValue('');
+      await expect(sections.locator('option')).toHaveText(['Select a section',section.name]);
+      await sections.selectOption({label:section.name});
+      await expect(sections).toHaveValue(String(section.id));
       await teacher.getByLabel('Title',{exact:true}).fill(title);
       await box.setChecked(notify);
       await teacher.getByLabel('Require submit confirmation').setChecked(confirm);

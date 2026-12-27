@@ -26,6 +26,7 @@
 
 /* Formlar */
 .asg-page .asg-form label { font-weight: 550; }
+.asg-page .asg-form .asg-section-select { display: block; box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; }
 .asg-page .asg-form p.asg-options { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
 .asg-page .asg-form p.asg-options label { display: inline-flex; align-items: center; gap: .45rem; font-weight: 500; }
 .asg-page .asg-form input[type=checkbox] { accent-color: var(--accent); margin: 0; }

@@ -107,7 +107,7 @@ for (const width of [375,1280]) for (const [user,name,path] of screens) {
         await expect(page.getByRole('region',{name:'Submission table'})).toBeFocused();
       }
       if (name==='create') {
-        for (const label of ['Section ID','Title','Description','Allow submissions from (UTC)','Due date (UTC)','Cut-off date (UTC)'])
+        for (const label of ['Section','Title','Description','Allow submissions from (UTC)','Due date (UTC)','Cut-off date (UTC)'])
           await expect(page.getByLabel(label,{exact:true})).toHaveCount(1);
         await page.getByLabel('Title',{exact:true}).focus(); await page.keyboard.press('Tab');
         await expect(page.getByLabel('Description',{exact:true})).toBeFocused();

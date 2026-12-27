@@ -116,7 +116,7 @@ for(const type of ['text','file']) test('Tam senaryo '+(type==='text'?'A':'B')+'
     else {
       await learner.locator('[data-file-input]').setInputFiles({name:'work.txt',mimeType:'text/plain',buffer:Buffer.from('E2E synthetic file')});
       await learner.getByRole('button',{name:'Upload and scan files'}).click();
-      await expect(learner.locator('[data-draft-files]')).toContainText('work.txt');
+      await expect(learner.locator('[data-draft-files]')).toContainText('work.txt (18 bytes)');
     }
     await learner.getByRole('button',{name:'Save',exact:true}).click();
     await expect(learner.getByText('Submission saved.')).toBeVisible();
@@ -126,6 +126,7 @@ for(const type of ['text','file']) test('Tam senaryo '+(type==='text'?'A':'B')+'
     await page.goto('/assignments/'+assignment.id+'/submissions/'+mine.submission.id);
     await expect(page.getByRole('alert')).toHaveCount(0);
     if(type==='file') {
+      await expect(page.locator('.asg-files')).toContainText('work.txt (18 bytes)');
       const files=await (await page.request.get('/api/v1/file-areas/'+assignment.id+'/mod_assign/submission/'+mine.submission.id+'/files')).json();
       expect((await page.request.get('/api/v1/files/'+files.files[0].fileId+'/content')).status()).toBe(200);
     }

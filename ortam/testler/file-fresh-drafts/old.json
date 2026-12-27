@@ -1,0 +1,1248 @@
+{
+  "pilot": {
+    "start": "2026-12-27T10:49:03Z",
+    "end": "2026-12-27T10:49:08Z",
+    "duration": 5.000450840998383,
+    "rows": [
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 108.124,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 101.92,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 91.054,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 99.277,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 95.38,
+        "http": 200
+      }
+    ]
+  },
+  "warm": {
+    "start": "2026-12-27T10:49:13Z",
+    "end": "2026-12-27T10:49:28Z",
+    "duration": 15.000285408998025,
+    "rows": [
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 80.546,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 74.557,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 80.856,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 78.782,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 83.19,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 74.118,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 77.904,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 66.204,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 79.714,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 79.634,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 77.678,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 74.754,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 81.744,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 70.991,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 75.903,
+        "http": 200
+      }
+    ]
+  },
+  "load": {
+    "start": "2026-12-27T10:49:28Z",
+    "end": "2026-12-27T10:52:28Z",
+    "duration": 180.00018929100042,
+    "rows": [
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 77.799,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 72.369,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 74.196,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 63.392,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 65.746,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 77.47,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 77.207,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 72.648,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 78.845,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 75.827,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 77.274,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 72.196,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 81.319,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 63.918,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 72.619,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 67.08,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 75.541,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 70.538,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 71.736,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 73.232,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 83.244,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 72.213,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 83.284,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 88.714,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 80.23,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 63.204,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 65.495,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 63.508,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 65.021,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 67.277,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 76.906,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 75.598,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 86.463,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 78.025,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 75.166,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 62.825,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 69.807,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 64.459,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 67.623,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 68.963,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 83.192,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 77.85,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 80.232,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 70.157,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 70.62,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 61.907,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 71.829,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 63.558,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 71.773,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 70.72,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 68.325,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 57.005,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 70.706,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 68.052,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 72.79,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 60.054,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 70.999,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 71.005,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 74.977,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 69.861,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 101.271,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 99.642,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 94.442,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 100.533,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 107.743,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 72.801,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 66.393,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 73.61,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 73.28,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 81.574,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 78.387,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 62.128,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 77.236,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 66.984,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 64.451,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 71.601,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 73.697,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 67.274,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 69.205,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 75.255,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 75.57,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 76.242,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 63.313,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 76.972,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 73.406,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 96.487,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 98.449,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 93.511,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 87.653,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 97.16,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 73.349,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 95.657,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 94.168,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 95.279,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 100.495,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 74.261,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 84.706,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 73.507,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 72.414,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 83.965,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 68.506,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 74.724,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 70.6,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 66.493,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 70.788,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 77.421,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 88.345,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 81.887,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 77.828,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 85.532,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 145.655,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 107.309,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 149.497,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 182.714,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 132.774,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 77.138,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 73.957,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 71.206,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 76.85,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 72.676,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 92.049,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 85.663,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 97.831,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 83.16,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 91.465,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 88.708,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 87.52,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 82.731,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 99.312,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 91.047,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 124.267,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 85.468,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 103.359,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 111.353,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 115.587,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 140.321,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 123.846,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 99.163,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 106.931,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 117.585,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 88.009,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 92.323,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 89.743,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 83.89,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 66.961,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 66.984,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 74.329,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 79.328,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 68.592,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 68.131,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 109.155,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 103.495,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 117.17,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 109.31,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 84.205,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 77.556,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 78.866,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 82.143,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 76.975,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 70.96,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 72.089,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 74.384,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 78.648,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 72.082,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 83.06,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 75.126,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 77.244,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 96.512,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 80.822,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 74.752,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 87.074,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 74.37,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 81.992,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 84.571,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 72.937,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 70.712,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 69.253,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 67.264,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 71.206,
+        "http": 200
+      },
+      {
+        "stage": "complete",
+        "verified": true,
+        "ms": 72.21,
+        "http": 200
+      }
+    ]
+  },
+  "retiredAccounts": 5,
+  "deniedSessions": 5,
+  "samples": 405,
+  "series": {
+    "samples": 405,
+    "cpu": [
+      12.337,
+      122.39
+    ],
+    "ram": [
+      134.153,
+      174.5
+    ]
+  },
+  "loadEstimate": {
+    "samples": 361,
+    "cpu": [
+      12.313,
+      122.39
+    ],
+    "ram": [
+      134.229,
+      174.5
+    ]
+  }
+}

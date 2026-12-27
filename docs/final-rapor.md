@@ -806,7 +806,7 @@ Yeni sistemin kendi testlerinin geçmesi "eskisi gibi davranıyor" demek değild
 
 **Dinamik tarama (K7).** Moodle'ın yüksek riskli uyarısı ve CSRF belirteci uyarısı yeni sistemde oluşmadı. Kalan orta uyarı, içerik güvenlik politikasının (CSP) eksik yapılandırılmasıdır; uygulamaya özel güvenlik başlığı katmanı yoktur. Tarama oturumsuz ve pasiftir.
 
-**ASG ve FILE ek kanıtları.** [Katman ve test filtresine göre ölçümler](asg-upload-integration.md) genel K5 oranından ayrıdır. [Oturumlu pasif tarama ve paket incelemesi](asg-upload-scan/README.md) aktif güvenlik taraması değildir. [ASG ve yükleme bellek profilleri](../ortam/testler/profile-2394487/README.md) tanı amacıyla toplandı ve K10 kararını değiştirmedi. [ASG uzun profili](../ortam/testler/sustained-asg/README.md) ve [FILE hata serisi](../ortam/testler/sustained-file/README.md) ek tanı çalışmalarıdır. Taslak yükünde 875 ret kaydedildi. K10 açık kaldı.
+**ASG ve FILE ek kanıtları.** [Katman ve test filtresine göre ölçümler](asg-upload-integration.md) genel K5 oranından ayrıdır. [Oturumlu pasif tarama ve paket incelemesi](asg-upload-scan/README.md) aktif güvenlik taraması değildir. [ASG ve yükleme bellek profilleri](../ortam/testler/profile-2394487/README.md) tanı amacıyla toplandı ve K10 kararını değiştirmedi. [ASG uzun profili](../ortam/testler/sustained-asg/README.md) ve [FILE hata serisi](../ortam/testler/sustained-file/README.md) ek tanı çalışmalarıdır. Taslak yükünde 875 ret kaydedildi. [Ayrı taslaklarla 180 saniyelik tekrar](../ortam/testler/file-fresh-drafts/README.md) her iki sistemde 180/180 başarılı oldu. Uygulama RAM ortalama/tepe tahmini Moodle 134,23/174,50 MiB, yeni 178,60/187,80 MiB. K10 açık kaldı.
 
 ### 5.4 Performans: K8, K9, K10
 

@@ -1,6 +1,6 @@
 # NTF ortak olay sözleşmesi (v1, 24.12.2026)
 
-**Durum:** Tasarımı Zehra 23.12.2026'da onayladı. Sözleşmeyi Zehra ve Sinem 24.12.2026'da onayladı; Aslı ve İrem'in yanıtı bekleniyor. Olay altyapısı (PR #226), ADV olayları (PR #228), GRD olayı (PR #234), NTF modülü ve zil (PR #235) ve ASG olayları (PR #238) main'de.
+**Durum:** Tasarımı Zehra 23.12.2026'da onayladı. Sözleşmeyi Fatma Zehra Anbar ve Sinem Sarıçiçek 24.12.2026'da, Aslı Ceren Can ve İrem Nur Yavuz 27.12.2026'da onayladı (son iki onay: ekip sohbeti, Seray aktardı). Olay altyapısı (PR #226), ADV olayları (PR #228), GRD olayı (PR #234), NTF modülü ve zil (PR #235) ve ASG olayları (PR #238) main'de.
 **Dayanak:** main `fb4260a`, Moodle 5.3.1 `cfe123f2` (kaynak okundu, bildirimler çalıştırılarak denenmedi).
 **Hazırlayan:** Seray, YZ destekli (Claude Code).
 **(öneri)** yazan maddeler ekipte konuşulmadı; itiraz yoksa geçerli sayılır.

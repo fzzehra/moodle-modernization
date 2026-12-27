@@ -27,7 +27,7 @@ ASG-FR-01 kapsamında ders listesindeki **Create assignment** bağlantısı ve d
 - **K1 — Eski sistem karakterizasyonu:** WBS-1 §4.4.10, T-ASG-01–05 için eski Moodle sonuçlarını kaydeder. [ASG/GRD sonuçları](../../ortam/testler/asg-grd/SONUCLAR.md) ve aynı dizindeki temizlenmiş kanıtlar yeniden üretim dayanağıdır.
 - **K2 — Yeni sistem geliştirme/kabul kanıtı:** `DOGRULAMA.json/finalSectionDelivery` 22.11.2026 tesliminde 505 birim + 503 entegrasyon = 1008 başarılı .NET, 54 JS, 9 Playwright, 0 başarısız/atlanan kaydeder. JSON'un gereksinim alanı altı ASG kimliğini ayrı belirtir. Bunlar geçmiş koşulardır; bu belge hazırlanırken test çalıştırılmadı. Bir test metodunun mevcut olması tek başına başarılı koşu kanıtı sayılmaz; aşağıdaki metotlar K2 kapsam eşlemesidir.
 - **K3 — Ayrı WBS-3 takip koşusu:** PR #59'da 63 birim + 33 ilgili entegrasyon + 6 süreçler arası = 102 başarılı test raporlanmıştır. Bu belge branch'inde yeniden koşulmadı ve PR #59 raporu buraya taşınmadı.
-- **WBS-5:** ASG karşılaştırmaları İrem,GRD Sinem sorumluluğundadır; kabul durumları ortak rapordan okunur. Ceren FILE karşılaştırması #94 ile main’e teslim edildi; fark/sınırlılıklar korunur. K1 ve K2'nin ayrı ayrı bulunması, tamamlanmış WBS-5 karşılaştırması değildir. HTTP kodlarının veya tablo sayılarının birebir eşitliği varsayılmaz.
+- **WBS-5:** İrem’in [ASG karşılaştırmasında](../WBS-5-karsilastirmali-test.md#4-asg-karşılaştırmalı-testleri-irem) beş senaryonun beşi **Aynı**. T-ASG-01 ve 04 izole Moodle kopyasında, 02/03/05 ortak örnek veriyle çalıştırıldı. Sonuçlar ölçülen davranışlar içindir. HTTP kodlarının ve satır sayılarının birebir eşitliği varsayılmaz. [FILE §6](../WBS-5-karsilastirmali-test.md#6-file-karşılaştırmalı-testleri-aslı-ceren) 12 Aynı, 2 Düzeldi, 2 Fark kaydeder.
 
 ## 1. Ödev oluşturma ve ders/bölüm aidiyeti
 
@@ -37,7 +37,7 @@ ASG-FR-01 kapsamında ders listesindeki **Create assignment** bağlantısı ve d
 
 **Yenide:** [AssignmentService.CreateAsync:27][N1] ders varlığını, `moodle/course:manageactivities` + `mod/assign:addinstance` yeteneklerini ve `ICourseSectionQuery.BelongsToCourseAsync` sonucunu kontrol eder. [CourseSectionService:10][N2] `crs_sections` içinde gerçek `Id/CourseId` ilişkisini sorgular. Tablo `Assignments` içinde `CourseId/SectionId`, başlık, talimat, isteğe bağlı UTC tarihler ve teslim türleri bulunur. `POST /api/v1/courses/{courseId}/assignments` oluşturur; `GET` aynı dersteki listeyi, `GET /api/v1/assignments/{id}` ayrıntıyı verir. Genel ödev güncelleme/silme API'si bu çekirdekte uygulanmış değildir.
 
-**Kanıt:** ASG-FR-01 / T-ASG-02. [CourseSectionIntegrationTests:14][T1] `ASG_FR_01_T_ASG_02_real_section_creation_ownership_and_authorization`; `AssignmentApiTests.T_ASG_02_ASG_FR_01_create_persists_and_student_sees_permissions` ve `AssignmentApiTests.T_ASG_02_ASG_FR_01_invalid_fields_dates_section_and_permission`. K2 gerçek bölüm/A-B kabulünü doğrular; WBS-5 bekliyor.
+**Kanıt:** ASG-FR-01 / T-ASG-02. [CourseSectionIntegrationTests:14][T1] `ASG_FR_01_T_ASG_02_real_section_creation_ownership_and_authorization`; `AssignmentApiTests.T_ASG_02_ASG_FR_01_create_persists_and_student_sees_permissions` ve `AssignmentApiTests.T_ASG_02_ASG_FR_01_invalid_fields_dates_section_and_permission`. K2 gerçek bölüm/A-B kabulünü doğrular; WBS-5 [T-ASG-02](../../ortam/testler/karsilastirma/evidence/t-asg-02/kayit.json) Aynı.
 
 ## 2. submissiondrafts → RequiresConfirmation
 
@@ -47,7 +47,7 @@ ASG-FR-01 kapsamında ders listesindeki **Create assignment** bağlantısı ve d
 
 **Yenide:** [AssignmentService.SaveAsync:139][N3] `RequiresConfirmation` üzerinden `Status`, `SubmittedAt` ve `UpdatedAt` üretir. Onay açıksa kaydetme taslaktır ve gönderilme zamanı boştur; kapalıysa doğrudan gönderilmiştir. `Assignments.RequiresConfirmation` ile `Submissions.Status/SubmittedAt` alanları kullanılır. `PUT /api/v1/assignments/{id}/my-submission`; sonuç kendi teslim sorgusuyla okunur. Tarih/saat ve durum tutarlılığı [MoodleDbContext:28][N4] check constraint'leriyle de korunur.
 
-**Kanıt:** ASG-BR-01 ve ASG-FR-02 / T-ASG-01. [AssignmentServiceTests:44][T2] `T_ASG_01_ASG_FR_02_ASG_BR_01_save_confirmation_and_read`; [AssignmentApiTests:130][T3] `T_ASG_01_ASG_FR_02_ASG_BR_01_save_update_reopen_and_query`. K1 iki ayarın eski sonucunu, K2 yeni onay akışını kaydeder; WBS-5 bekliyor.
+**Kanıt:** ASG-BR-01 ve ASG-FR-02 / T-ASG-01. [AssignmentServiceTests:44][T2] `T_ASG_01_ASG_FR_02_ASG_BR_01_save_confirmation_and_read`; [AssignmentApiTests:130][T3] `T_ASG_01_ASG_FR_02_ASG_BR_01_save_update_reopen_and_query`. K1 iki ayarın eski sonucunu, K2 yeni onay akışını kaydeder; WBS-5 [T-ASG-01](../../ortam/testler/karsilastirma/evidence/t-asg-01/kayit.json) Aynı.
 
 ## 3. Taslak kaydetme, gönderme ve düzenleme
 
@@ -57,7 +57,7 @@ ASG-FR-01 kapsamında ders listesindeki **Create assignment** bağlantısı ve d
 
 **Yenide:** `SaveAsync`, `SubmitAsync:176`, `MineAsync:83` ([servis][N3]); `Submissions.Text`, `Status`, `Version`, zamanlar ve `FileCount` kullanılır. `PUT .../my-submission`, `POST .../my-submission/submit`, `GET .../my-submission` uçları [AssignmentEndpoints][N5] içindedir. Gönderme yalnız mevcut `draft` ve onay gerektiren ödev için geçerlidir; onaylı gönderilmiş teslim tekrar düzenlenemez. Onaysız akış pencere/yetki izin verdiği sürece güncellenebilir. Metin boşsa dosya gereklidir. Blazor `SubmissionForm` sunucu kararlarını gösterir; UI düğmesinin gizlenmesi API denetiminin yerine geçmez.
 
-**Kanıt:** ASG-FR-02, ASG-BR-01 / T-ASG-01. `AssignmentApiTests.T_ASG_01_ASG_FR_02_submit_and_prevent_further_edits`; `AssignmentRevisionTests.ASG_FR_02_submit_without_draft_and_stale_submit`; `FileUploadV2Tests.Real_cookie_SSR_file_form_conflict_list_detail_and_download`. K2 metin kaydetme/yeniden açma ve dosyalı A/B kabulünü kaydeder; WBS-5 bekliyor.
+**Kanıt:** ASG-FR-02, ASG-BR-01 / T-ASG-01. `AssignmentApiTests.T_ASG_01_ASG_FR_02_submit_and_prevent_further_edits`; `AssignmentRevisionTests.ASG_FR_02_submit_without_draft_and_stale_submit`; `FileUploadV2Tests.Real_cookie_SSR_file_form_conflict_list_detail_and_download`. K2 metin kaydetme/yeniden açma ve dosyalı A/B kabulünü kaydeder; WBS-5 [T-ASG-01](../../ortam/testler/karsilastirma/evidence/t-asg-01/kayit.json) Aynı.
 
 ## 4. Teslim tarihleri, uzatma ve kilitleme
 
@@ -67,7 +67,7 @@ ASG-FR-01 kapsamında ders listesindeki **Create assignment** bağlantısı ve d
 
 **Yenide:** [WindowFailureAsync:120][N6], `SubmissionRules.Locked/ExtendedUntil` ve `Assignments.OpensAt/DueAt/CutoffAt` ile karar verir. `now < OpensAt` veya `now > cutoff` reddedilir; cutoff yoksa uzatma yeni kesim oluşturmaz. Kilitte `409 submission_locked`, pencere dışında `409 submission_closed` üretilir. Save/Submit transaction içinde yeniden denetler. Liste gecikmeyi `SubmittedAt > DueAt` ile hesaplar. Kural tablosu mevcut olmakla birlikte ASG'de uzatma/kilit yönetimine özel API/UI yoktur; kayıtların testte veritabanından kurulması yönetim işlevinin tamamlandığı anlamına gelmez.
 
-**Kanıt:** ASG-BR-02 / T-ASG-04. `AssignmentServiceTests.T_ASG_04_ASG_BR_02_window_boundaries`, `AssignmentServiceTests.T_ASG_04_ASG_BR_02_extension_and_lock`; [AssignmentApiTests:181][T4] `T_ASG_04_ASG_BR_02_cutoff_rejects_update_and_submit_without_changes_extension_allows`; `AssignmentRevisionTests.ASG_BR_02_closed_conditions_reject_save_and_submit_and_disable_SSR_forms`. K1 kesim sonrası DB'nin değişmediğini, K2 pencere/uzatma/kilit regresyonlarını kaydeder; WBS-5 bekliyor.
+**Kanıt:** ASG-BR-02 / T-ASG-04. `AssignmentServiceTests.T_ASG_04_ASG_BR_02_window_boundaries`, `AssignmentServiceTests.T_ASG_04_ASG_BR_02_extension_and_lock`; [AssignmentApiTests:181][T4] `T_ASG_04_ASG_BR_02_cutoff_rejects_update_and_submit_without_changes_extension_allows`; `AssignmentRevisionTests.ASG_BR_02_closed_conditions_reject_save_and_submit_and_disable_SSR_forms`. K1 kesim sonrası DB'nin değişmediğini, K2 pencere/uzatma/kilit regresyonlarını kaydeder; WBS-5 [T-ASG-04](../../ortam/testler/karsilastirma/evidence/t-asg-04/kayit.json) Aynı.
 
 ## 5. Teslim listesi ve ayrıntıları
 
@@ -77,7 +77,7 @@ ASG-FR-01 kapsamında ders listesindeki **Create assignment** bağlantısı ve d
 
 **Yenide:** `AssignmentService.ListAsync:194`, `ReadAsync:90`, `CanAssessAsync:115`; [AssignmentStore.ListRowsAsync:39][N7] yükümlü/yetkili öğrenci kimliklerini `Submissions` ile left join yapar. Kayıt yoksa `notSubmitted` döner; bu kalıcı bir durum satırı değildir. `GET .../submissions?status=&cursor=&limit=` ve `GET .../submissions/{submissionId}`; limit 1–100'dür. Detayda kendi teslimi veya izinli değerlendirici kapsamı gerekir. Tablo bağlantıları öğrenci kimliğiyle yapılır; GRD notunun varlığı ASG okuma yetkisi üretmez.
 
-**Kanıt:** ASG-FR-03 ve ASG-NFR-01 / T-ASG-03/05. `AssignmentApiTests.T_ASG_03_ASG_FR_03_list_missing_filter_page_empty_and_access`; [SubmissionScopeTests:19][T5] `Evaluator_scope_is_identical_in_list_and_detail`, `Mixed_enrolments_exclude_teacher_observer_and_inactive_learner_before_paging`; `AssignmentRevisionTests.O5_projection_filters_and_pages_without_loading_text_entities`. K1 liste ayrımını, K2 kapsam regresyonunu kaydeder; WBS-5 bekliyor.
+**Kanıt:** ASG-FR-03 ve ASG-NFR-01 / T-ASG-03/05. `AssignmentApiTests.T_ASG_03_ASG_FR_03_list_missing_filter_page_empty_and_access`; [SubmissionScopeTests:19][T5] `Evaluator_scope_is_identical_in_list_and_detail`, `Mixed_enrolments_exclude_teacher_observer_and_inactive_learner_before_paging`; `AssignmentRevisionTests.O5_projection_filters_and_pages_without_loading_text_entities`. K1 liste ayrımını, K2 kapsam regresyonunu kaydeder; WBS-5 [T-ASG-03](../../ortam/testler/karsilastirma/evidence/t-asg-03/kayit.json) Aynı.
 
 ## 6. Rol, bağlam ve erişim kontrolleri
 
@@ -87,7 +87,7 @@ ASG-FR-01 kapsamında ders listesindeki **Create assignment** bağlantısı ve d
 
 **Yenide:** [AuthAccessPolicy:16][N8] kullanıcıyı `AspNetUsers` üzerinden doğrular, modül bağlamını ödevin dersine çevirir; CRS aktif rolü ve [CapabilityRules:50][N9] karar verir. `AssignmentService.LearnerAsync/CanAssessAsync` ayrıca yükümlü ve aktif öğrenciyi doğrular; [AssignmentSubmissionAccessPolicy:8][N10] ders/ödev/öğrenci kapsamını bağlar. Oturumsuz erişim 401; işlem yetkisi reddi 403; gizlenen/yok kaynakta 404 kullanılır. Cookie yazmaları `CookieWriteProtection` ile CSRF doğrulamasından geçer. ASG'nin notlandırma yeteneği GRD yazma kuralını tek başına ikame etmez.
 
-**Kanıt:** ASG-NFR-01, ASG-BR-02 / T-ASG-05/04. `AssignmentApiTests.T_ASG_05_ASG_NFR_01_direct_api_owner_grader_other_student_and_anonymous`; `SubmissionScopeTests.Provider_failure_does_not_fall_back_to_all_students`; `FileUploadV2Tests.Real_AUTH_course_list_and_evaluator_scope_reject_foreign_teacher`, `Cookie_writes_require_CSRF`. K1'in eski HTTP 500/404 ortam ayrımı yeni sistemle kod eşitliği kanıtı değildir. K2 içerik gizliliği sonucudur; WBS-5 bekliyor.
+**Kanıt:** ASG-NFR-01, ASG-BR-02 / T-ASG-05/04. `AssignmentApiTests.T_ASG_05_ASG_NFR_01_direct_api_owner_grader_other_student_and_anonymous`; `SubmissionScopeTests.Provider_failure_does_not_fall_back_to_all_students`; `FileUploadV2Tests.Real_AUTH_course_list_and_evaluator_scope_reject_foreign_teacher`, `Cookie_writes_require_CSRF`. K1'in eski HTTP 500/404 ortam ayrımı yeni sistemle kod eşitliği kanıtı değildir. K2 içerik gizliliği sonucudur; WBS-5 [T-ASG-05](../../ortam/testler/karsilastirma/evidence/t-asg-05/kayit.json) Aynı.
 
 ## 7. Dosyalı ödev teslimi
 
@@ -97,7 +97,7 @@ ASG-FR-01 kapsamında ders listesindeki **Create assignment** bağlantısı ve d
 
 **Yenide:** [DraftUploadService.AddAsync:14][N11] karantina akışında ad/tür/boyut/ClamAV doğrular, SHA-256 üretir. `POST /api/v1/file-drafts/` ve `POST /api/v1/file-drafts/{draftId}/files` yükler; ASG `PUT .../my-submission` isteği `fileDraftId` taşır. [AssignmentStore.AttachFilesAsync:64][N12] dosyaları kontrol edip `FileService.CommitAsync` ile `mod_assign/submission` alanına bağlar. ContextId ödev, ItemId teslim kimliğidir; tablolar `file_draft/file_entry/file_blob` ve `Submissions.FileCount` olur. [AssignmentFilePolicy:10][N13] okuma kararını ASG'ye, yazmayı yalnız sunucu içi teslim scope'una bağlar. Doğrudan FILE commit ile teslim sürüm/pencere kontrolü atlanamaz. İndirme `GET /api/v1/files/{fileId}/content` yolundadır. Yeni dosya taslağı mevcut teslim dosyalarının yerini alır.
 
-**Kanıt:** ASG-FR-02/ASG-NFR-01 ile ilişkili FILE-FR-01/07/08/10/11 ve FILE-BR-06/07/08/09. [FileUploadV2Tests:163][T6] `Real_AUTH_file_submission_scope_version_and_atomic_rollback`, `File_save_preserves_draft_when_assignment_rejects`, `Concurrent_file_saves_commit_once_and_retain_losing_draft`; [Playwright:101][T7] “Tam senaryo B: AUTH/CRS/ASG/FILE/GRD”. K2 gerçek ClamAV ve dosyalı kabulü kaydeder; WBS-5 bekliyor. Eski sisteme ait sentetik scanner ile yeni gerçek ClamAV sonucu eşdeğer sayılmaz.
+**Kanıt:** ASG-FR-02/ASG-NFR-01 ile ilişkili FILE-FR-01/07/08/10/11 ve FILE-BR-06/07/08/09. [FileUploadV2Tests:163][T6] `Real_AUTH_file_submission_scope_version_and_atomic_rollback`, `File_save_preserves_draft_when_assignment_rejects`, `Concurrent_file_saves_commit_once_and_retain_losing_draft`; [Playwright:101][T7] “Tam senaryo B: AUTH/CRS/ASG/FILE/GRD”. K2 gerçek ClamAV ve dosyalı kabulü kaydeder; WBS-5 T-ASG-01 metin akışını kapsar. Dosyalı teslim için K2 ve WBS-5 §6 FILE kanıtları ayrı değerlendirilir. Eski sisteme ait sentetik scanner ile yeni gerçek ClamAV sonucu eşdeğer sayılmaz.
 
 ## 8. Transaction ve veri bütünlüğü
 
@@ -107,7 +107,7 @@ ASG-FR-01 kapsamında ders listesindeki **Create assignment** bağlantısı ve d
 
 **Yenide:** [AssignmentStore.InTransactionAsync:112][N14] izole change tracker ile mevcut bağlantı/transaction'ı paylaşır; kendisi açtıysa commit/rollback, caller açtıysa savepoint kullanır. `Assignments/Submissions/SubmissionRules` check/FK/unique kısıtları [MoodleDbContext][N4] içindedir. Dosya bağlaması aynı DB/host/port/kullanıcı koşulunu doğrular; farklı yapılandırmada 503 ile bölünmüş commit'i reddeder. Taslak yükleme kendi transaction'ını önceden tamamlar; fiziksel dosya ile bütün teslimin tek dağıtık transaction olduğu iddia edilmez. Yeni yazıcılar da ortak kilit protokolüne katılmalıdır.
 
-**Kanıt:** ASG-FR-02, ASG-BR-02 ve FILE-NFR-02 bağlantılı teknik güvence. [AssignmentRevisionTests:125][T8] `Y2_shared_pending_changes_survive_and_are_not_implicitly_saved`, `Y2_caller_transaction_owns_commit_and_rollback`, `Y2_savepoint_failure_preserves_prior_work_and_outer_transaction_can_commit`; `AssignmentApiTests.ASG_database_foreign_keys_unique_and_optimistic_token`; `FileUploadV2Tests.Failed_store_result_rolls_back_metadata_and_new_content`. K2 geçmiş regresyon, K3 seçili yükleme takip kanıtıdır; WBS-5 bekliyor.
+**Kanıt:** ASG-FR-02, ASG-BR-02 ve FILE-NFR-02 bağlantılı teknik güvence. [AssignmentRevisionTests:125][T8] `Y2_shared_pending_changes_survive_and_are_not_implicitly_saved`, `Y2_caller_transaction_owns_commit_and_rollback`, `Y2_savepoint_failure_preserves_prior_work_and_outer_transaction_can_commit`; `AssignmentApiTests.ASG_database_foreign_keys_unique_and_optimistic_token`; `FileUploadV2Tests.Failed_store_result_rolls_back_metadata_and_new_content`. K2 geçmiş regresyon, K3 seçili yükleme takip kanıtıdır; WBS-5 bağımsız işlem atomikliği ölçmedi.
 
 ## 9. Sürüm çatışmaları
 
@@ -117,7 +117,7 @@ ASG-FR-01 kapsamında ders listesindeki **Create assignment** bağlantısı ve d
 
 **Yenide:** `SaveSubmission/SubmitSubmission` sözleşmelerinde `Version` zorunludur ([Contracts:7][N15]). `SaveAsync/SubmitAsync` görülen sürümü karşılaştırır; uyuşmazlık `409 version_conflict` üretir ve sürümü başarılı yazmada artırır. EF concurrency token ile ödev satırı `FOR UPDATE` kilidi birlikte kullanılır; `Submissions.Version` ve `Assignments.Version` eşzamanlılık alanlarıdır. UI çatışmada metni ve yüklenmiş taslağı korur. API yolları §3 ile aynıdır.
 
-**Kanıt:** WBS-2 §3.4 tasarım güvencesi; ASG-FR-02/BR-01 akışına bağlıdır, bağımsız onaylı FR kimliği değildir. [AssignmentApiTests:202][T9] `WBS2_version_conflict_two_concurrent_requests_one_winner`; `AssignmentRevisionTests.ASG_save_submit_race_has_one_winner_and_no_lost_update`; `FileUploadV2Tests.Concurrent_file_saves_commit_once_and_retain_losing_draft`. K2/K3 kapsamına göre geçmiş sonuç; WBS-5 bekliyor.
+**Kanıt:** WBS-2 §3.4 tasarım güvencesi; ASG-FR-02/BR-01 akışına bağlıdır, bağımsız onaylı FR kimliği değildir. [AssignmentApiTests:202][T9] `WBS2_version_conflict_two_concurrent_requests_one_winner`; `AssignmentRevisionTests.ASG_save_submit_race_has_one_winner_and_no_lost_update`; `FileUploadV2Tests.Concurrent_file_saves_commit_once_and_retain_losing_draft`. K2/K3 kapsamına göre geçmiş sonuç; WBS-5 bağımsız sürüm yarışı ölçmedi.
 
 ## 10. Ders silme entegrasyonu ve paylaşılan içerik
 
@@ -129,7 +129,7 @@ ASG-FR-01 kapsamında ders listesindeki **Create assignment** bağlantısı ve d
 
 Yükleme `pg_advisory_xact_lock`, sahipsiz blob temizliği aynı SHA-256 anahtarında `pg_advisory_lock` ve ayrıca blob satırında `FOR UPDATE` kullanır ([DraftUploadService:71][N11], [FileMaintenanceService:143][N18]). Temizlik oturum kilidi DB commit'inden fiziksel silme sonuna kadar sürer. #59 teknik farkı incelemeye sundu. ASG ve FILE yükleme protokolünü Aslı Ceren ve İrem kabul etti. Yüklemede `pg_advisory_xact_lock` yeterli, ek `FOR UPDATE` gerekmiyor. [Karar kaydı](../asg-file-wbs3/WBS3-FINAL-FOLLOWUP.md#file-kilit-kararı).
 
-**Kanıt:** ASG yaşam döngüsü entegrasyonu; ASG-FR-01/02/03 ve NFR-01'in silme sonrası tutarlılığı, CRS silme sözleşmesine bağlı teknik kapsama sahiptir. [AsgCourseDeletionTests:99][T10] `Real_event_cleans_asg_atomically_and_obeys_shared_file_retention`, `Database_failure_rolls_back_files_rules_submissions_and_receipt_then_retries`, `Concurrent_delivery_is_idempotent_and_delayed_creates_are_rejected`, `Cleanup_waits_for_inflight_submission_then_removes_it`; [FileCrossProcessTests:20][T11] `Shared_database_lock_preserves_content_across_processes_and_retry` (iki sıra × başarı/hata/iptal). K2 silme regresyonu ve K3 altı süreçler arası test kanıtıdır; WBS-5 bekliyor.
+**Kanıt:** ASG yaşam döngüsü entegrasyonu; ASG-FR-01/02/03 ve NFR-01'in silme sonrası tutarlılığı, CRS silme sözleşmesine bağlı teknik kapsama sahiptir. [AsgCourseDeletionTests:99][T10] `Real_event_cleans_asg_atomically_and_obeys_shared_file_retention`, `Database_failure_rolls_back_files_rules_submissions_and_receipt_then_retries`, `Concurrent_delivery_is_idempotent_and_delayed_creates_are_rejected`, `Cleanup_waits_for_inflight_submission_then_removes_it`; [FileCrossProcessTests:20][T11] `Shared_database_lock_preserves_content_across_processes_and_retry` (iki sıra × başarı/hata/iptal). K2 silme regresyonu ve K3 altı süreçler arası test kanıtıdır; WBS-5 ders silme kilidini ayrı ölçmedi.
 
 ## Kapsam sınırları ve açık değerlendirmeler
 
@@ -140,25 +140,25 @@ Yükleme `pg_advisory_xact_lock`, sahipsiz blob temizliği aynı SHA-256 anahtar
 | Grup teslimi ve grup bazlı değerlendirme | Yeni çekirdek bireyseldir. `AssignmentSubmissionAccessPolicy` ders kapsamlı öğretmeni modeller; Moodle grup sahipliği/eşdeğer grup yetki motoru yoktur. |
 | Override ve kilit çeşitleri | `SubmissionRules` öğrenci uzatma/kilit çekirdeğidir. Grup override, kapsamlı not defteri kilidi ile ASG pencere kontrolü bağlantısı ve yönetim ekranları tam eşdeğer değildir. |
 | Zengin metin, editör dosyaları ve eklentiler | Yeni `Text` ve dosya listesi, Moodle editör/format/gömülü dosya, kelime sınırı, intihal, rubrik, bildirim ve bütün eklenti ekosisteminin karşılığı değildir. |
-| HTTP/DB protokolü | 401/403/404/409 ve yeni tablo/sürüm modeli bilinçli uygulama kararlarıdır; aynı kullanıcı amacı korunurken teknik protokol değişmiştir. WBS-5 sonuçlandırılmadan tam davranış eşdeğerliği denmez. |
+| HTTP/DB protokolü | 401/403/404/409 ve yeni tablo/sürüm modeli bilinçli uygulama kararlarıdır; aynı kullanıcı amacı korunurken teknik protokol değişmiştir. Beş senaryoda aynı sonuç alınması HTTP ve DB protokolünün tüm ayrıntılarını kapsamaz. |
 | Efor ve insan katkısı | Kullanıcı sözleşme/kapsam kararları kayıtlıdır; bağımsız insan kod incelemesi ve aktif saatler doğrulanamıyor. 5:19:16 işlem toplamı aktif YZ eforu değildir ve burada özelliklere dağıtılmadı. |
 
 Kaynak bağlantılarının başlangıç satırları yerel dosyalardan doğrulandı. [M…] eski Moodle, [N…] yeni uygulama, [T…] test kaynağını gösterir; bağlantılar sabit commitlere gider.
 
 ## Gereksinim, kaynak, uygulama ve test eşleme tablosu
 
-Bütün çekirdek ASG kimlikleri WBS-1 §4.4.9'dan alınmıştır. Teknik alt konular mevcut kimliklerle ilişkilendirilmiş, yeni onaylanmış gereksinim gibi numaralandırılmamıştır. Her satırda WBS-5 durumu bekliyor.
+Bütün çekirdek ASG kimlikleri WBS-1 §4.4.9'dan alınmıştır. Teknik alt konular mevcut kimliklerle ilişkilendirilmiş, yeni onaylanmış gereksinim gibi numaralandırılmamıştır. Tabloda WBS-5 sonuçları ve ayrı teknik doğrulamalar kendi kapsamlarıyla gösterilir.
 
 | Gereksinim / konu | Eski kaynak ve veri | Yeni uygulama ve veri | Test eşlemesi | Doğrulanmış sonuç / açık nokta |
 | --- | --- | --- | --- | --- |
-| ASG-FR-01; §1 | [M1], `assign/course_modules/course_sections` | [N1]/[N2], `Assignments/crs_sections` | [T1]; T-ASG-02 | K1 eski geçti; K2 gerçek bölüm/A-B geçti; WBS-5 bekliyor |
-| ASG-FR-02; §2/3/7 | [M3]/[M4]/[M9], `assign_submission` ve eklentiler | [N3]/[N12], `Submissions/file_entry/file_blob` | [T3]/[T6]/[T7]; T-ASG-01 | K1 metin geçti; K2 metin/dosya kabulü; K3 seçili takip; WBS-5 bekliyor |
-| ASG-FR-03; §5 | [M7], `assign_submission` ve kayıtlar | [N7], filtrelenmiş `Submissions` projeksiyonu | [T5]; AssignmentApiTests liste testi; T-ASG-03 | K1 liste geçti; K2 kapsam regresyonu; WBS-5 bekliyor |
-| ASG-BR-01; §2/3 | [M3], `assign.submissiondrafts/status` | [N3], `RequiresConfirmation/Status` | [T2]/[T3]; T-ASG-01 | K1 iki ayar geçti; K2 onay/taslak/gönderme; WBS-5 bekliyor |
-| ASG-BR-02; §4/6 | [M6], `assign/assign_user_flags/assign_overrides` | [N6]/[N8], `SubmissionRules` ve aktif CRS kaydı | [T4]; AssignmentRevisionTests kapalı koşullar; T-ASG-04 | K1 kesim POST/DB geçti; K2 sınırlar; override kapsamı sınırlı; WBS-5 bekliyor |
-| ASG-NFR-01; §5/6/7 | [M8]/[M10], kayıt/yetki ve dosya bağlamı | [N10]/[N13], ASG/FILE kapsamı | [T5]/[T6]; AssignmentApiTests doğrudan erişim; T-ASG-05 | K1 gizlilik geçti; K2 kapsam; WBS-5 bekliyor |
-| Transaction/veri bütünlüğü; §8 | [M2]/[M11] | [N4]/[N14] | [T8]; ASG_database_foreign_keys_unique_and_optimistic_token | K2 regresyon; fiziksel disk için dağıtık ACID iddiası yok; WBS-5 bekliyor |
-| Sürüm çatışması; §9 | [M3]:8691, `timemodified` | [N15]/[N14], zorunlu `Version` | [T9]; save/submit yarış testi | WBS-2 tasarım güvencesi; K2; WBS-5 bekliyor |
+| ASG-FR-01; §1 | [M1], `assign/course_modules/course_sections` | [N1]/[N2], `Assignments/crs_sections` | [T1]; T-ASG-02 | K1 eski geçti; K2 gerçek bölüm/A-B geçti; WBS-5 [T-ASG-02](../../ortam/testler/karsilastirma/evidence/t-asg-02/kayit.json) Aynı |
+| ASG-FR-02; §2/3/7 | [M3]/[M4]/[M9], `assign_submission` ve eklentiler | [N3]/[N12], `Submissions/file_entry/file_blob` | [T3]/[T6]/[T7]; T-ASG-01 | K1 metin geçti; K2 metin/dosya kabulü; K3 seçili takip; WBS-5 [T-ASG-01](../../ortam/testler/karsilastirma/evidence/t-asg-01/kayit.json) Aynı |
+| ASG-FR-03; §5 | [M7], `assign_submission` ve kayıtlar | [N7], filtrelenmiş `Submissions` projeksiyonu | [T5]; AssignmentApiTests liste testi; T-ASG-03 | K1 liste geçti; K2 kapsam regresyonu; WBS-5 [T-ASG-03](../../ortam/testler/karsilastirma/evidence/t-asg-03/kayit.json) Aynı |
+| ASG-BR-01; §2/3 | [M3], `assign.submissiondrafts/status` | [N3], `RequiresConfirmation/Status` | [T2]/[T3]; T-ASG-01 | K1 iki ayar geçti; K2 onay/taslak/gönderme; WBS-5 [T-ASG-01](../../ortam/testler/karsilastirma/evidence/t-asg-01/kayit.json) Aynı |
+| ASG-BR-02; §4/6 | [M6], `assign/assign_user_flags/assign_overrides` | [N6]/[N8], `SubmissionRules` ve aktif CRS kaydı | [T4]; AssignmentRevisionTests kapalı koşullar; T-ASG-04 | K1 kesim POST/DB geçti; K2 sınırlar; override kapsamı sınırlı; WBS-5 [T-ASG-04](../../ortam/testler/karsilastirma/evidence/t-asg-04/kayit.json) Aynı |
+| ASG-NFR-01; §5/6/7 | [M8]/[M10], kayıt/yetki ve dosya bağlamı | [N10]/[N13], ASG/FILE kapsamı | [T5]/[T6]; AssignmentApiTests doğrudan erişim; T-ASG-05 | K1 gizlilik geçti; K2 kapsam; WBS-5 [T-ASG-05](../../ortam/testler/karsilastirma/evidence/t-asg-05/kayit.json) Aynı |
+| Transaction/veri bütünlüğü; §8 | [M2]/[M11] | [N4]/[N14] | [T8]; ASG_database_foreign_keys_unique_and_optimistic_token | K2 regresyon; fiziksel disk için dağıtık ACID iddiası yok; WBS-5 ayrı transaction senaryosu içermiyor |
+| Sürüm çatışması; §9 | [M3]:8691, `timemodified` | [N15]/[N14], zorunlu `Version` | [T9]; save/submit yarış testi | WBS-2 tasarım güvencesi; K2; WBS-5 ayrı yarış senaryosu içermiyor |
 | Ders silme/ortak içerik; §10 | [M12]/[M13], File API | [N16]/[N17]/[N18], tombstone ve soft-delete | [T10]/[T11] | K2 silme, K3 süreçler arası; kilit kararı kapandı, WBS-5 §6 sonuçları kayıtlı |
 | FILE bağlantılı teslim; §7 | [M9]/[M10], `files` | [N11]/[N12]/[N13] | [T6]/[T7]; FILE-FR-01/07/08/10/11 | K2 yeni yükleme/ClamAV; WBS-5 FILE karşılaştırması #94 ile teslim edildi;T-FILE-12 davranış farkı korunur |
 

@@ -73,6 +73,6 @@ Yukarıdaki döngüde dile özgü olan tek şey 3. adımdaki komutlar (`dotnet` 
 | Kabuk → statik analiz | `python quality/scripts/scope.py cloc ...` (K15) |
 | Dosya sistemi → mimari kural | [ArchitectureTests.cs](../../tests/Moodle.UnitTests/ArchitectureTests.cs) katman ihlalini derleme zamanında değil testte yakalar (K13) |
 | Git/GitHub CLI → PR kapısı | Her modülün PR'ı CI zorunlu kontrollerinden geçmeden `main`'e girmez (WBS-2 §4.2) |
-| Bellek/beceri → tekrar eden görev | NTF olayı gibi aynı kalıptaki altı olay, her modül sahibi için aynı ortak sözleşmeye (`docs/NTF-Ortak-Olay-Sozlesmesi.md`) göre ajan tarafından aynı şekilde bağlanır |
+| Bellek/beceri → tekrar eden görev | NTF olayı gibi aynı kalıptaki beş olay, her modül sahibi için aynı ortak sözleşmeye (`docs/NTF-Ortak-Olay-Sozlesmesi.md`) göre ajan tarafından aynı şekilde bağlanır |
 
-**NTF'ye not:** NTF modülü henüz `src/`'e girmedi (ortak olay sözleşmesi hazır, modülün kendisi Seray tarafından yazılıyor). Modüllerin NTF'yi doğrudan değil yalnız olay üzerinden tanıdığını denetleyen mimari kural testi, modül main'e girince eklenecek (bkz. §3 Mimari kural testleri).
+**NTF'ye not:** NTF modülü bu belgenin dayandığı sürümden sonra `main`'e girdi. Modüllerin NTF'yi doğrudan değil yalnız olay üzerinden tanıdığını [ArchitectureTests.cs](../../tests/Moodle.UnitTests/ArchitectureTests.cs) içindeki `Diger_moduller_Notifications_ad_alanini_dogrudan_kullanmaz` testi denetler.

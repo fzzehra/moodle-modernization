@@ -860,6 +860,22 @@ Erişilebilirlikte (K12) beş eşleştirilmiş sayfada axe-core iki sistemde de 
 
 Domain sonucunun 0 olması bu sınıfların birim testlerinde hiç çalışmamasındandır. Infrastructure ve Api kapsamı **yalnız GRD testleriyle filtrelenerek** (`FullyQualifiedName~Grd`) ölçüldü; tam test paketinin sonucu değildir. Bu iki katmanda **mutation ölçülmedi**; bu tablo K5'in yerini tutmaz.
 
+**AUTH, PLAN ve FILE için mutation ve kapsam ölçümü.** Aşağıdaki sonuçlar arşivdeki ham özetlerden alındı ([AUTH](measurements/AUTH), [PLAN](measurements/PLAN), [FILE](measurements/FILE)). Koşular farklı sürümlerde yapıldı; kapsamları farklı olduğu için satırlar birbiriyle karşılaştırılmamalıdır. 25.12.2026 tarihli birim testi koşularında çalışma kopyasında henüz commit edilmemiş değişiklikler vardı (özetlerde `dirty: true`):
+
+| Modül ve katman | Testler | Sürüm · tarih | Mutation | Satır · dal |
+| --- | --- | --- | ---: | ---: |
+| AUTH Application (`CapabilityRules.cs`) | Birim | `adfb21e` · 25.12.2026 | 43/77 (%55,8) | 85/85 · 96/96 |
+| AUTH Infrastructure | Entegrasyon, tüm paket | `4b989ca` · 28.12.2026 | 97/146 (%66,4) | 186/204 (%91,2) · 78/104 (%75,0) |
+| AUTH Web | Birim | `d502e63` · 28.12.2026 | geçerli sonuç yok | 61/101 (%60,4) · 35/48 (%72,9) |
+| PLAN Application (`PlanRecommendationService.cs`) | Birim | `adfb21e` · 25.12.2026 | 26/32 (%81,3) | 63/63 · 23/24 |
+| PLAN Web | Birim | `d502e63` · 28.12.2026 | geçerli sonuç yok | 77/123 (%62,6) · 29/47 (%61,7) |
+| FILE Application | Birim | `adfb21e` · 25.12.2026 | 100/120 (%83,3) | 72/91 (%79,1) · 71/72 (%98,6) |
+| FILE Infrastructure | Birim | `dbfbdd9` · 25.12.2026 | 117/703 (%16,6) | 276/819 (%33,7) · 79/312 (%25,3) |
+| FILE Infrastructure | Entegrasyon, tüm paket | `f1f0caf` · 25.12.2026 | bu koşuda ölçülmedi | 630/694 (%90,8) · 242/310 (%78,1) |
+| FILE Infrastructure | Entegrasyon, yalnız FILE testleri | `db9a5a0` · 27.12.2026 | 460/710 (%64,8) | bu koşuda ölçülmedi |
+
+AUTH Web ve PLAN Web koşularında Stryker bütün geçerli mutantları "kapsanmıyor" saydı ve %0 verdi. Aynı koşularda satır kapsamı %60'ın üzerinde olduğu için bu değer test kalitesinin göstergesi sayılmadı; nedeni henüz bulunmadı. AUTH Infrastructure ölçümü GitHub Actions'ta değil, ayrı bir bulut ortamında aynı betikle (`scripts/measure.py`) yapıldı; 962 entegrasyon testinin tamamı geçti. PLAN'ın Infrastructure katmanı yoktur. FILE yükleme akışının dar kapsamlı ölçümleri ayrı belgededir ([asg-upload-integration.md](asg-upload-integration.md)).
+
 **Yan yana demo.** [`tests/e2e/demo`](../tests/e2e/demo/README.md) Playwright ile eski Moodle'ı solda, yeni sistemi sağda açıp aynı adımları birlikte yürütür (okuma, teslim, notlandırma). Sunumda gösterim aracıdır; kabul testi değildir ve sürekli entegrasyonda çalışmaz.
 
 **Görsel regresyon.** Uçtan uca pakete, on ekranı açık ve koyu temada kayıtlı referans görüntüyle karşılaştıran bir Playwright testi eklendi (`tests/e2e/specs/visual.spec.mjs`). Görünümdeki istenmeyen değişiklikleri yakalar; eski sistemle karşılaştırma yapmaz.
@@ -1109,7 +1125,7 @@ Kayıtlar: [WBS-5 §7–8](WBS-5-karsilastirmali-test.md#7-adv-kabul-testleri-si
 | K13–K15 | `wbs6-k13-k14/`, `wbs6-k15/` |
 | K16, K18 | `wbs6-k16/`, `wbs6-k18/` |
 
-GRD mutation ve kapsam özetleri `docs/measurements/GRD/` altındadır (§5.7).
+GRD, AUTH, PLAN ve FILE mutation ve kapsam özetleri `docs/measurements/` altında, modül klasörlerindedir (§5.7).
 
 ### Ek E. YZ kayıtları ve hesap yöntemi
 

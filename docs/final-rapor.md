@@ -865,6 +865,7 @@ Domain sonucunun 0 olması bu sınıfların birim testlerinde hiç çalışmamas
 | Modül ve katman | Testler | Sürüm · tarih | Mutation | Satır · dal |
 | --- | --- | --- | ---: | ---: |
 | AUTH Application (`CapabilityRules.cs`) | Birim | `adfb21e` · 25.12.2026 | 43/77 (%55,8) | 85/85 · 96/96 |
+| AUTH Infrastructure | Entegrasyon, tüm paket | `4b989ca` · 28.12.2026 | 97/146 (%66,4) | 186/204 (%91,2) · 78/104 (%75,0) |
 | AUTH Web | Birim | `d502e63` · 28.12.2026 | geçerli sonuç yok | 61/101 (%60,4) · 35/48 (%72,9) |
 | PLAN Application (`PlanRecommendationService.cs`) | Birim | `adfb21e` · 25.12.2026 | 26/32 (%81,3) | 63/63 · 23/24 |
 | PLAN Web | Birim | `d502e63` · 28.12.2026 | geçerli sonuç yok | 77/123 (%62,6) · 29/47 (%61,7) |
@@ -873,7 +874,7 @@ Domain sonucunun 0 olması bu sınıfların birim testlerinde hiç çalışmamas
 | FILE Infrastructure | Entegrasyon, tüm paket | `f1f0caf` · 25.12.2026 | bu koşuda ölçülmedi | 630/694 (%90,8) · 242/310 (%78,1) |
 | FILE Infrastructure | Entegrasyon, yalnız FILE testleri | `db9a5a0` · 27.12.2026 | 460/710 (%64,8) | bu koşuda ölçülmedi |
 
-AUTH Web ve PLAN Web koşularında Stryker bütün geçerli mutantları "kapsanmıyor" saydı ve %0 verdi. Aynı koşularda satır kapsamı %60'ın üzerinde olduğu için bu değer test kalitesinin göstergesi sayılmadı; nedeni henüz bulunmadı. AUTH Infrastructure için mutation sonucu henüz yoktur. PLAN'ın Infrastructure katmanı yoktur. FILE yükleme akışının dar kapsamlı ölçümleri ayrı belgededir ([asg-upload-integration.md](asg-upload-integration.md)).
+AUTH Web ve PLAN Web koşularında Stryker bütün geçerli mutantları "kapsanmıyor" saydı ve %0 verdi. Aynı koşularda satır kapsamı %60'ın üzerinde olduğu için bu değer test kalitesinin göstergesi sayılmadı; nedeni henüz bulunmadı. AUTH Infrastructure ölçümü GitHub Actions'ta değil, ayrı bir bulut ortamında aynı betikle (`scripts/measure.py`) yapıldı; 962 entegrasyon testinin tamamı geçti. PLAN'ın Infrastructure katmanı yoktur. FILE yükleme akışının dar kapsamlı ölçümleri ayrı belgededir ([asg-upload-integration.md](asg-upload-integration.md)).
 
 **Yan yana demo.** [`tests/e2e/demo`](../tests/e2e/demo/README.md) Playwright ile eski Moodle'ı solda, yeni sistemi sağda açıp aynı adımları birlikte yürütür (okuma, teslim, notlandırma). Sunumda gösterim aracıdır; kabul testi değildir ve sürekli entegrasyonda çalışmaz.
 

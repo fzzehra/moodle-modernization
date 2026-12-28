@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "module": "AUTH",
+  "commit": "4b989cae9cf83a9beebb89d03ff27fb44f93ec4b",
+  "runUtc": "20261228T095418198961Z",
+  "dirty": false,
+  "sdk": "11.0.101",
+  "stryker": "5.1.0",
+  "coverlet": "10.1.1",
+  "sourceProject": "Moodle.Infrastructure.csproj",
+  "testProject": "tests/Moodle.IntegrationTests/Moodle.IntegrationTests.csproj",
+  "files": [
+    "Auth/AppUser.cs",
+    "Auth/AuthAccessPolicy.cs",
+    "Auth/AuthCurrentUser.cs",
+    "Auth/AuthDatabaseConfiguration.cs",
+    "Auth/AuthDbContext.cs",
+    "Auth/AuthDbContextFactory.cs",
+    "Auth/AuthSeedContributor.cs",
+    "Auth/AuthService.cs",
+    "Auth/ConfiguredSiteAdminSeedContributor.cs",
+    "Auth/MoodleLegacyPasswordHasher.cs"
+  ],
+  "mode": "both",
+  "smoke": false,
+  "testFilter": null,
+  "status": "completed",
+  "durationSeconds": 4730.106,
+  "mutation": {
+    "counts": {
+      "Killed": 97,
+      "Survived": 33,
+      "Timeout": 0,
+      "NoCoverage": 16,
+      "CompileError": 4,
+      "RuntimeError": 0,
+      "Ignored": 22,
+      "Pending": 0
+    },
+    "detected": 97,
+    "valid": 146,
+    "scorePct": 66.44
+  },
+  "coverage": {
+    "line": {
+      "covered": 186,
+      "total": 204,
+      "percent": 91.18
+    },
+    "branch": {
+      "covered": 78,
+      "total": 104,
+      "percent": 75.0
+    }
+  }
+}

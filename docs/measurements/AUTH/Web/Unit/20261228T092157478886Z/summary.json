@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "module": "AUTH",
+  "commit": "d502e639464a25eacf641263ed43f41a89617e34",
+  "runUtc": "20261228T092157478886Z",
+  "dirty": false,
+  "sdk": "11.0.101",
+  "stryker": "5.1.0",
+  "coverlet": "10.1.1",
+  "sourceProject": "Moodle.Web.csproj",
+  "testProject": "tests/Moodle.UnitTests/Moodle.UnitTests.csproj",
+  "files": [
+    "Auth/AuthApiClient.cs",
+    "Auth/AuthBrowserHttpHandler.cs",
+    "Auth/CoursePermissions.cs"
+  ],
+  "mode": "both",
+  "smoke": false,
+  "testFilter": null,
+  "status": "completed",
+  "durationSeconds": 82.319,
+  "mutation": {
+    "counts": {
+      "Killed": 0,
+      "Survived": 0,
+      "Timeout": 0,
+      "NoCoverage": 65,
+      "CompileError": 22,
+      "RuntimeError": 0,
+      "Ignored": 10,
+      "Pending": 0
+    },
+    "detected": 0,
+    "valid": 65,
+    "scorePct": 0.0
+  },
+  "coverage": {
+    "line": {
+      "covered": 61,
+      "total": 101,
+      "percent": 60.4
+    },
+    "branch": {
+      "covered": 35,
+      "total": 48,
+      "percent": 72.92
+    }
+  }
+}

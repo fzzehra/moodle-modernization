@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "module": "PLAN",
+  "commit": "d502e639464a25eacf641263ed43f41a89617e34",
+  "runUtc": "20261228T092206504959Z",
+  "dirty": false,
+  "sdk": "11.0.101",
+  "stryker": "5.1.0",
+  "coverlet": "10.1.1",
+  "sourceProject": "Moodle.Web.csproj",
+  "testProject": "tests/Moodle.UnitTests/Moodle.UnitTests.csproj",
+  "files": [
+    "Plan/PlanApiClient.cs",
+    "Plan/PlanBrowserHttpHandler.cs",
+    "Plan/PlanModels.cs",
+    "Plan/PlanPageBase.cs"
+  ],
+  "mode": "both",
+  "smoke": false,
+  "testFilter": null,
+  "status": "completed",
+  "durationSeconds": 97.282,
+  "mutation": {
+    "counts": {
+      "Killed": 0,
+      "Survived": 0,
+      "Timeout": 0,
+      "NoCoverage": 70,
+      "CompileError": 15,
+      "RuntimeError": 0,
+      "Ignored": 16,
+      "Pending": 0
+    },
+    "detected": 0,
+    "valid": 70,
+    "scorePct": 0.0
+  },
+  "coverage": {
+    "line": {
+      "covered": 77,
+      "total": 123,
+      "percent": 62.6
+    },
+    "branch": {
+      "covered": 29,
+      "total": 47,
+      "percent": 61.7
+    }
+  }
+}

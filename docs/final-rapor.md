@@ -163,7 +163,7 @@ flowchart TB
 
 Bu kurallar yazılı kalmadı: `ArchitectureTests` her derlemede katman bağımlılıklarını denetler.
 
-**Modül sınırları.** Modüller birbirinin tablolarına dokunmaz. Bağlantı `Application/Abstractions` altındaki arayüzlerle kurulur (`ICurrentUser`, `IAccessPolicy`, `ICourseDirectory`, `IEnrolmentQuery`, `ICourseSectionQuery`, `ISubmissionAccessPolicy` ve diğerleri). Her modülün kendi `DbContext`'i ve migration klasörü vardır; modüller arası yabancı anahtar kurulmaz. Bu karar, bağlı olunan modül bitmeden sahte (fake) gerçeklemeyle geliştirmeyi mümkün kıldı. Sahte gerçeklemeler yalnız geliştirme ve test ortamında, açık bir ayarla devreye girer; üretim ayarında uygulama bu durumda başlamaz.
+**Modül sınırları.** Kural, modüllerin birbirinin tablolarına doğrudan dokunmamasıdır; bilinen istisnalar §7.1'dedir. Bağlantı `Application/Abstractions` altındaki arayüzlerle kurulur (`ICurrentUser`, `IAccessPolicy`, `ICourseDirectory`, `IEnrolmentQuery`, `ICourseSectionQuery`, `ISubmissionAccessPolicy` ve diğerleri). Her modülün kendi `DbContext`'i ve migration klasörü vardır; modüller arası yabancı anahtar kurulmaz. Bu karar, bağlı olunan modül bitmeden sahte (fake) gerçeklemeyle geliştirmeyi mümkün kıldı. Sahte gerçeklemeler yalnız geliştirme ve test ortamında, açık bir ayarla devreye girer; üretim ayarında uygulama bu durumda başlamaz.
 
 ```mermaid
 flowchart LR
@@ -960,6 +960,11 @@ Modelle birlikte karar ve kontrol listeleri, YZ kayıt şablonu, dönüşüm kay
 - Aktarım aracı eski geri bildirimleri taşımaz; not tablosunda dolu geri bildirim görürse durur. Geri bildirim düz metin gösterilir, Moodle'daki biçimlendirme yoktur.
 - COCOMO oranları kesin ölçüm değil göstergedir.
 - Karmaşıklık eşiğinin (K13) analiz profilinde etkin olduğu doğrulanamadı.
+
+**Mimari sınırlar**
+
+- Modüller birbirine arayüzlerle bağlanmalıdır, ama 18 sınıf başka modülün `DbContext`'ini doğrudan kullanır (19 kullanım): ADV → CRS ve AUTH, ASG → FILE ve CRS, FILE → CRS, GRD → AUTH ve ASG. Bu modüller, kullandıkları modülün tablo yapısı değişirse etkilenir. Kullanımlar arayüze taşınmadı.
+- `ArchitectureTests` bu kullanımları adlandırılmış bir listede tutar; listede olmayan yeni bir kullanım testi düşürür. Test alanlara, özelliklere, kurucu ve metot imzalarına bakar; yalnız metot gövdesinde geçen bir kullanımı yakalamayabilir. Paylaşılan `Persistence` (`AssignmentStore` dışında) ve `Migration` klasörleri kapsam dışıdır.
 
 **Bilinçli sadeleştirmeler**
 

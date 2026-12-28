@@ -139,6 +139,10 @@ public class ArchitectureTests
         ["ASG"] = typeof(Moodle.Infrastructure.Persistence.MoodleDbContext), // tarihsel ad; ASG'nin tablolarını taşır.
     };
 
+    // AssignmentStore ASG'nindir ama tarihsel olarak paylaşılan Persistence klasöründe durur; ad alanından anlaşılmaz.
+    private static string? OwningModule(Type type) =>
+        RootType(type) == typeof(Moodle.Infrastructure.Persistence.AssignmentStore) ? "ASG" : OwningModule(type.Namespace);
+
     private static string? OwningModule(string? ns) => ns switch
     {
         null => null,
@@ -172,6 +176,7 @@ public class ArchitectureTests
         ("Moodle.Infrastructure.Advising.AdvStudentCapacityGate", "CrsDbContext"),
         ("Moodle.Infrastructure.Assignments.AsgCourseDeletedExtension", "FilesDbContext"),
         ("Moodle.Infrastructure.Assignments.AsgSampleSeedContributor", "CrsDbContext"),
+        ("Moodle.Infrastructure.Persistence.AssignmentStore", "FilesDbContext"),
         ("Moodle.Infrastructure.Files.CourseFilesSeedContributor", "CrsDbContext"),
         ("Moodle.Infrastructure.Grading.GrdUserNameQuery", "AuthDbContext"),
         ("Moodle.Infrastructure.Grading.GrdCourseDeletedExtension", "MoodleDbContext"),
@@ -193,7 +198,7 @@ public class ArchitectureTests
         var found = new HashSet<(string Type, string DbContext, string Module, string Foreign)>();
         foreach (var type in infrastructure.GetTypes())
         {
-            var ownModule = OwningModule(type.Namespace);
+            var ownModule = OwningModule(type);
             if (ownModule is null) continue;
             foreach (var member in OwnMembers(type))
             foreach (var related in Related(member).SelectMany(Flatten))

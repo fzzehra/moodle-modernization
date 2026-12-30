@@ -1,3 +1,5 @@
+const users = Number(__ENV.USERS || 50);
+if (!Number.isSafeInteger(users) || users < 1) throw new Error('Invalid USERS');
 import http from 'k6/http';
 import { check, sleep } from 'k6';
 import { Counter, Rate } from 'k6/metrics';
@@ -23,10 +25,10 @@ const pages = old ? [
 ];
 
 export const options = {
-    scenarios: { demo: { executor: 'ramping-vus', startVUs: 0, stages: [{ duration: '30s', target: 50 }, { duration: '60s', target: 50 }, { duration: '30s', target: 0 }],
+    scenarios: { demo: { executor: 'ramping-vus', startVUs: 0, stages: [{ duration: '30s', target: users }, { duration: '60s', target: users }, { duration: '30s', target: 0 }],
     gracefulRampDown: '0s', gracefulStop: '0s' } }, noCookiesReset: true,
     maxRedirects: 0, systemTags: ['name', 'status', 'method', 'scenario', 'expected_response'],
-    thresholds: { signed_in_sessions: ['count==50'], page_errors: ['rate==0'], checks: ['rate==1'] },
+    thresholds: { signed_in_sessions: ['count==' + users], page_errors: ['rate==0'], checks: ['rate==1'] },
 };
 
 function params(name) {

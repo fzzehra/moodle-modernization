@@ -5,7 +5,7 @@
 Yalnız izole, sentetik öğrenci hesaplı test sistemlerini kullanın. [Moodle](../ortam/README.md) localhost:8000, [yeni uygulama](../docker/docker-compose.yml) localhost:8080 üzerinde önceden çalışıyor olmalı. Windows PowerShell'de depo kökünden ilk kurulum:
 
 ```powershell
-winget install --id Grafana.k6 -e
+winget install k6 --source winget
 ```
 
 Yeni PowerShell penceresinde aşağıdaki komutları çalıştırın. Betik önce Moodle giriş formunu ve yeni sistemin oturum API'sini kontrol eder. İki k6 işlemiyle tarayıcı sekmelerini açar. 5665, 5666, 6565 ve 6566 boş olmalı.
@@ -13,6 +13,8 @@ Yeni PowerShell penceresinde aşağıdaki komutları çalıştırın. Betik önc
 ```powershell
 k6 version
 powershell.exe -NoProfile -File ./ortam/testler/ceren-k6-f1f0caf/live.ps1
+# Sunum için önerilen alternatif (Zehra eski sistemde 50 VU ile %54 hata bildirdi, kabul ölçümü değildir):
+powershell.exe -NoProfile -File ./ortam/testler/ceren-k6-f1f0caf/live.ps1 -Users 10
 ```
 
 - [Eski Moodle](http://127.0.0.1:5665/ui/?endpoint=/) ve [yeni sistem](http://127.0.0.1:5666/ui/?endpoint=/) sekmelerini yan yana yerleştirin. Otomatik açılmazsa bağlantılara tıklayın. Overview → VUs, HTTP Request Rate, HTTP Request Failed ve page_errors grafiklerini izleyin. Koşu bitince sekmeleri kapatın. Pano açıkken k6 çıkışı bekleyebilir.

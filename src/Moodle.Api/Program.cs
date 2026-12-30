@@ -115,7 +115,7 @@ if (builder.Configuration.GetValue<bool>("SEED_SAMPLE_DATA"))
     await seedScope.ServiceProvider.GetRequiredService<SeedRunner>().RunAsync(SampleDataset.Create());
 }
 
-app.Run();
+await app.RunAsync();
 
 static bool IsPageRequest(HttpContext context)
 {

@@ -28,6 +28,7 @@ public sealed class FileBlazorTests
             if (overrides?.Invoke(request) is { } custom) return custom;
             switch (request.Method, request.PathAndQuery)
             {
+                case ("GET", LimitsPath): return Json(new { maxFileBytes = 5, maxAreaBytes = 50, maxFiles = 10, extensions = new[] { ".txt" } });
                 case ("POST", DraftsPath): return Json(new FileDraftInfo(55, DateTimeOffset.UnixEpoch), HttpStatusCode.Created);
                 case ("POST", DraftFilesPath): return Json(new FileUploadResult(3, request.UploadName!, 5, "text/plain", new string('c', 64)), HttpStatusCode.Created);
                 case ("POST", CommitPath): committed = true; return List(Uploaded);
@@ -197,6 +198,22 @@ public sealed class FileBlazorTests
         Assert.Equal(("yeni.txt", "text/plain", "selam"), (upload.UploadName, upload.UploadType, upload.UploadText));
         using var commit = JsonDocument.Parse(Assert.Single(handler.Requests, r => r.PathAndQuery == CommitPath).Body!);
         Assert.Equal(55, commit.RootElement.GetProperty("draftId").GetInt64());
+    }
+
+    [Fact]
+    public async Task FILE_BR_08_sunucu_sinirini_asan_dosya_gonderilmeden_reddedilir()
+    {
+        using var handler = Handler(UploadServer());
+        await using var context = Context(handler);
+        var manager = RenderManager(context);
+        manager.WaitForAssertion(() => Assert.Equal(2, manager.FindAll("tbody tr").Count));
+
+        SelectFile(manager, text: "altıbayt"); // Sunucu sınırı 5 bayt.
+        await manager.Find("[data-testid=upload]").ClickAsync(new MouseEventArgs());
+
+        manager.WaitForAssertion(() => Assert.Contains("exceeds the allowed size limit", manager.Find("[role=alert]").TextContent));
+        Assert.Equal("file_too_large", manager.Find("[role=alert]").GetAttribute("data-error-code"));
+        Assert.DoesNotContain(handler.Requests, r => r.Method == "POST");
     }
 
     [Fact]

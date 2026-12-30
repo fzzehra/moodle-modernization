@@ -78,7 +78,6 @@
 </section>
 
 @code {
-    private const long MaxUploadBytes = 1024L * 1024 * 1024; // gerçek sınırı sunucu uygular (413)
     private const int MaxFiles = 20;
     private readonly string _id = Guid.NewGuid().ToString("N")[..8];
 
@@ -113,10 +112,13 @@
     {
         try
         {
+            // Sınır sunucunun ayarından okunur; aşan dosya hiç gönderilmez. Sunucu aynı sınırı ayrıca uygular (413).
+            var maxBytes = (await Api.UploadLimitsAsync(Token)).MaxFileBytes;
+            if (_selected.Any(f => f.Size > maxBytes)) throw FileApiClient.TooLarge();
             _draftId ??= (await Api.CreateDraftAsync(Token)).DraftId;
             foreach (var file in _selected)
             {
-                await using var stream = file.OpenReadStream(MaxUploadBytes, Token);
+                await using var stream = file.OpenReadStream(maxBytes, Token);
                 _draft.Add(await Api.UploadToDraftAsync(_draftId.Value, file.Name, file.ContentType, stream, Token));
             }
             var count = _selected.Count;

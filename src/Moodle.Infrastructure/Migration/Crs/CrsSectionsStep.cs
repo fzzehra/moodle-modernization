@@ -69,7 +69,7 @@ public sealed class CrsSectionsStep : IMigrationStep
         if (tx is not null)
         {
             await db.SaveChangesAsync(ct);
-            await MigrationHelpers.ResetSequenceAsync(db, "crs_sections", "Id", ct);
+            await MigrationHelpers.ResetSequenceAsync(db, "crs_sections", "Id", db.Sections.Select(x => x.Id), ct);
             await tx.CommitAsync(ct);
         }
         foreach (var sid in mapIds) await ctx.IdMap.SetAsync(Name, sid, sid, ct);

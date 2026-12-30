@@ -1,3 +1,4 @@
+using Moodle.Migration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.EntityFrameworkCore;
 using Moodle.Application.DataMigration;
@@ -18,7 +19,7 @@ var source = Arg("--source");
 var target = Arg("--target");
 if (source is null || target is null)
 {
-    Console.Error.WriteLine("Kullanım: --source <moodle bağlantısı> --target <hedef bağlantısı> [--dry-run] [--only <adımlar>] [--report-dir <klasör>]");
+    await Console.Error.WriteLineAsync("Kullanım: --source <moodle bağlantısı> --target <hedef bağlantısı> [--dry-run] [--only <adımlar>] [--report-dir <klasör>]");
     return 2;
 }
 var sourceFiles = Arg("--source-filedir");
@@ -109,20 +110,6 @@ try
 }
 catch (MigrationPlanException ex)
 {
-    Console.Error.WriteLine(ex.Message);
+    await Console.Error.WriteLineAsync(ex.Message);
     return 3;
-}
-
-/// <summary>Her modül adımlarını buraya ekler: services.AddSingleton&lt;IMigrationStep, AsgSubmissionsStep&gt;().</summary>
-internal static class MigrationSteps
-{
-    public static void Register(IServiceCollection services, string targetConnection)
-    {
-        // Hedef DbContext'ler adımlara bağlantı dizesiyle doğrudan verilir (modül yapılandırma değişkenleri gerekmez).
-        services.AddDbContext<Moodle.Infrastructure.Auth.AuthDbContext>(o => o.UseNpgsql(targetConnection));
-        services.AddDbContext<Moodle.Infrastructure.Courses.CrsDbContext>(o => o.UseNpgsql(targetConnection));
-        services.AddDbContext<Moodle.Infrastructure.Advising.AdvDbContext>(o => o.UseNpgsql(targetConnection));
-        services.AddSingleton<IMigrationStep, Moodle.Infrastructure.DataMigration.Adv.CourseCompletionsStep>(); // adv.completed_courses
-        services.AddAuthCrsMigration(); // auth.users, auth.roles, crs.categories/courses/sections/enrolments
-    }
 }

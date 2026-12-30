@@ -10,6 +10,7 @@ const routes = [
     { method: "DELETE", pattern: /^files\/\d+$/ },
     { method: "GET", pattern: /^users\/me\/quota$/ },
     { method: "POST", pattern: /^file-drafts$/ },
+    { method: "GET", pattern: /^file-drafts\/limits$/ },
     { method: "GET", pattern: /^file-drafts\/\d+\/files$/ },
     { method: "DELETE", pattern: /^file-drafts\/\d+\/files\/\d+$/ },
     { method: "GET", pattern: /^admin\/file-settings$/ },

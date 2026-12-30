@@ -1,4 +1,3 @@
-#pragma warning disable EF1002 // tablo/sütun adları sabit, kullanıcı girdisi değil
 using System.Data.Common;
 using Microsoft.EntityFrameworkCore;
 
@@ -21,11 +20,17 @@ internal static class MigrationHelpers
 
     public static bool FitsInt(long id) => id is > 0 and <= int.MaxValue;
 
-    /// <summary>Moodle id'leri elle verildiği için identity sayacı en büyük id'nin altında kalmasın (aksi halde sonraki INSERT çakışır).</summary>
-    public static Task ResetSequenceAsync(DbContext db, string table, string column, CancellationToken ct) =>
-        db.Database.ExecuteSqlRawAsync($"""
-            SELECT setval(seq, GREATEST(COALESCE(pg_sequence_last_value(seq), 0), (SELECT COALESCE(MAX("{column}"), 0) FROM {table})))
-            FROM (SELECT pg_get_serial_sequence('{table}', '{column}')::regclass AS seq) s
+    /// <summary>
+    /// Moodle id'leri elle verildiği için identity sayacı en büyük id'nin altında kalmasın (aksi halde sonraki INSERT çakışır).
+    /// Tablo ve sütun adı ile en büyük id parametre olarak gider; SQL metnine değer eklenmez.
+    /// </summary>
+    public static async Task ResetSequenceAsync(DbContext db, string table, string column, IQueryable<int> ids, CancellationToken ct)
+    {
+        long maxId = await ids.MaxAsync(id => (int?)id, ct) ?? 0;
+        await db.Database.ExecuteSqlAsync($"""
+            SELECT setval(seq, GREATEST(COALESCE(pg_sequence_last_value(seq), 0), {maxId}))
+            FROM (SELECT pg_get_serial_sequence({table}, {column})::regclass AS seq) s
             WHERE seq IS NOT NULL
             """, ct);
+    }
 }

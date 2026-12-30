@@ -43,6 +43,7 @@ internal static class FileWebTestSupport
     public const string ListPath = AreaPath + "/files";
     public const string CommitPath = AreaPath + "/commit";
     public const string DraftsPath = "/api/v1/file-drafts";
+    public const string LimitsPath = "/api/v1/file-drafts/limits";
     public const string DraftFilesPath = "/api/v1/file-drafts/55/files";
     public const string SettingsPath = "/api/v1/admin/file-settings";
     public const string MaintenancePath = "/api/v1/admin/file-maintenance/run";

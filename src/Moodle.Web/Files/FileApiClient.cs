@@ -3,6 +3,7 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.JSInterop;
+using Moodle.Web.Assignments;
 
 namespace Moodle.Web.Files;
 
@@ -56,6 +57,14 @@ public sealed class FileApiClient(HttpClient http) : IDisposable
 
     public Task<FileDraftInfo> CreateDraftAsync(CancellationToken ct = default) =>
         UploadEndpointAsync(() => SendAsync<FileDraftInfo>(HttpMethod.Post, "file-drafts", null, ct));
+
+    /// <summary>Sunucunun yükleme sınırları (<c>GET /file-drafts/limits</c>).</summary>
+    public Task<FileUploadLimits> UploadLimitsAsync(CancellationToken ct = default) => UploadEndpointAsync(() =>
+        SendAsync<FileUploadLimits>(HttpMethod.Get, "file-drafts/limits", null, ct));
+
+    /// <summary>Sunucunun 413 yanıtıyla aynı hata; dosya gönderilmeden önce verilir.</summary>
+    internal static FileApiException TooLarge() => new(HttpStatusCode.RequestEntityTooLarge, "file_too_large",
+        Friendly(HttpStatusCode.RequestEntityTooLarge, "file_too_large", null));
 
     public Task<FileUploadResult> UploadToDraftAsync(long draftId, string fileName, string? contentType, Stream content,
         CancellationToken ct = default) => UploadEndpointAsync(() =>

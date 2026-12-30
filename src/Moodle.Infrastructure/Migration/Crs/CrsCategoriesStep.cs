@@ -65,7 +65,7 @@ public sealed class CrsCategoriesStep : IMigrationStep
             // Üst kategoriler önce (depth sırası): her seviyeyi ayrı kaydet, FK sırası garanti olsun.
             foreach (var (e, _) in pending) { db.Categories.Add(e); await db.SaveChangesAsync(ct); }
             await db.SaveChangesAsync(ct);
-            await MigrationHelpers.ResetSequenceAsync(db, "crs_categories", "Id", ct);
+            await MigrationHelpers.ResetSequenceAsync(db, "crs_categories", "Id", db.Categories.Select(x => x.Id), ct);
             await tx.CommitAsync(ct);
         }
         foreach (var (sid, _, _) in rows) await ctx.IdMap.SetAsync(Name, sid, sid, ct);

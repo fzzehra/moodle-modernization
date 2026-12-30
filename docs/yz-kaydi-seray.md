@@ -256,3 +256,13 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Yapılan düzeltmeler:** §23'teki ödev sayfası p95'i (25,23 ms) hata sayfasını ölçmüştü; geçersiz olarak işaretlendi. Bu ölçümde de ilk ödev, not ve dosya serileri kurulum farkları yüzünden yenilendi. İnsan düzeltmesi: inceleme bekliyor.
 **Harcanan süre:** İnsan: ölçülmedi · YZ ile çalışma: ~1,5 saat (oturum süresi, 27.12.2026)
 **Kanıt:** k6 37.831 istek, hata 0; Lighthouse 30 koşu.
+
+## 25. SonarCloud güvenlik ve güvenilirlik bulgularının düzeltilmesi (30.12.2026)
+
+**Model ve sürüm:** Claude Opus 5.6 (Claude Code, bulut oturumu)
+**Kullanılan adım(lar):** Statik analiz, kod düzeltme, birim testi yazımı
+**Verilen bağlam:** main `34833ec`; [SonarCloud #419 kaydı](../ortam/testler/metrik-karsilastirma/sonar/NOT.md); SonarCloud projesi giriş istediği için aynı kapsam yerel SonarQube Community 26.12'de tarandı
+**Yapılan iş:** `S5693`: dosya yöneticisi sabit 1 GiB yerine sunucunun yükleme sınırını (`GET /file-drafts/limits`) kullanıyor, aşan dosyayı göndermeden reddediyor. `S2077`: aktarım aracının sayaç güncellemesi parametreli sorguya çevrildi. `S3903`: `MigrationSteps` ad alanına ve kendi dosyasına taşındı. `S6966`: üç eşzamanlı çağrı `await` ile değiştirildi.
+**Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: inceleme bekliyor.
+**Harcanan süre:** İnsan: ölçülmedi · YZ ile çalışma: ~0,4 saat (oturum süresi, 30.12.2026)
+**Kanıt:** Yerel SonarQube: bug 1 → 0, güvenlik 2 → 0. Birim 1078/1078; entegrasyon 960 geçti, 2 atlandı. SonarCloud sonucu PR analizinde doğrulanacak.

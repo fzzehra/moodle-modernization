@@ -1,4 +1,5 @@
 param(
+    [ValidateRange(1,65535)][int]$Users = 50,
     [ValidateRange(1,65535)][int]$OldPort = 8000,
     [ValidateRange(1,65535)][int]$NewPort = 8080
 )
@@ -25,8 +26,10 @@ Assert-Page "http://localhost:$NewPort/api/v1/auth/session" '"authenticated"'
 function Start-Demo($system, $port, $dashboard, $api) {
     $arguments = @('run', '--no-usage-report', '--address', "127.0.0.1:$api",
         '--out', "web-dashboard=host=127.0.0.1&port=$dashboard&period=2s&open=true",
-        '-e', "SYSTEM=$system", '-e', "PORT=$port", "`"$scriptPath`"")
-    Start-Process -FilePath $k6 -ArgumentList $arguments -PassThru -NoNewWindow
+        '-e', "SYSTEM=$system", '-e', "USERS=$Users", '-e', "PORT=$port", "`"$scriptPath`"")
+    $p = Start-Process -FilePath $k6 -ArgumentList $arguments -PassThru -NoNewWindow
+    $null = $p.Handle
+    return $p
 }
 
 $old = Start-Demo old $OldPort 5665 6565

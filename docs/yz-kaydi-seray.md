@@ -263,6 +263,6 @@ COCOMO büyük projeler için geliştirilmiştir; bu kadar küçük kodda tahmin
 **Kullanılan adım(lar):** Statik analiz, kod düzeltme, birim testi yazımı
 **Verilen bağlam:** main `34833ec`; [SonarCloud #419 kaydı](../ortam/testler/metrik-karsilastirma/sonar/NOT.md); SonarCloud projesi giriş istediği için aynı kapsam yerel SonarQube Community 26.12'de tarandı
 **Yapılan iş:** `S5693`: dosya yöneticisi sabit 1 GiB yerine sunucunun yükleme sınırını (`GET /file-drafts/limits`) kullanıyor, aşan dosyayı göndermeden reddediyor. `S2077`: aktarım aracının sayaç güncellemesi parametreli sorguya çevrildi. `S3903`: `MigrationSteps` ad alanına ve kendi dosyasına taşındı. `S6966`: üç eşzamanlı çağrı `await` ile değiştirildi.
-**Yapılan düzeltmeler:** Yok. İnsan düzeltmesi: inceleme bekliyor.
+**Yapılan düzeltmeler:** İlk sürüm PR'ın e2e denetiminde düştü: yeni sınır isteği tarayıcı betiğinin (`file-api.js`) izin listesinde yoktu, dosya yükleme çalışmıyordu. Uç listeye eklendi, `file-api.test.mjs`'ye iki test yazıldı. İnsan düzeltmesi: inceleme bekliyor.
 **Harcanan süre:** İnsan: ölçülmedi · YZ ile çalışma: ~0,4 saat (oturum süresi, 30.12.2026)
-**Kanıt:** Yerel SonarQube: bug 1 → 0, güvenlik 2 → 0. Birim 1078/1078; entegrasyon 960 geçti, 2 atlandı. SonarCloud sonucu PR analizinde doğrulanacak.
+**Kanıt:** Yerel SonarQube: bug 1 → 0, güvenlik 2 → 0. Birim 1078/1078; entegrasyon 960 geçti, 2 atlandı; JS 180/180; Playwright 59 geçti, 1 atlandı. SonarCloud sonucu PR analizinde doğrulanacak.

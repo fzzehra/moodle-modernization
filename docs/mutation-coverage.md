@@ -35,6 +35,16 @@ ASG Api ayrıca `AssignmentEndpoints.cs` dosyasını içerir. Ortak kod, Razor i
 - Line ve branch yüzdeleri ayrı hesaplanır. Her biri için kapsanan ve toplam sayı saklanır. Eksik ölçüm veya boş payda `null` olur. Araç hatasında `incomplete` işaretli koşu yayımlanmaz.
 - Yüzdeleri ortalamayın. Aynı SHA, araç sürümleri ve test koşullarında ayrık kapsamlar için pay ve paydaları ayrı toplayın. Örtüşen Unit ve Integration sonuçlarını ayrı tutun. Betik genel skor hesaplamaz.
 
+### CRS ve ADV Infrastructure Integration kanıtları (27.12.2026)
+
+`2f29a1cd3857452aab49a3c69e29f8f7b40ceff4` üzerinde yalnızca aşağıdaki filtrelerle seçilen testler çalıştırıldı.
+Coverage ve mutation ayrı koşulardır. Sonuçlar tam Integration paketini temsil etmez.
+
+| Modül | Test filtresi | Coverage (geçen) | Mutation (Stryker tarafından bulunan) |
+| --- | --- | --- | --- |
+| CRS | `FullyQualifiedName~Crs` | [#11](https://github.com/fzzehra/moodle-modernization/actions/runs/52082354482) (275) | [#13](https://github.com/fzzehra/moodle-modernization/actions/runs/52082957377) (275) |
+| ADV | `FullyQualifiedName~Adv` | [#12](https://github.com/fzzehra/moodle-modernization/actions/runs/52082419071) (228) | [#14](https://github.com/fzzehra/moodle-modernization/actions/runs/52082994000) (228) |
+
 ## Allure Environment
 
 CI checkout ile gelen `docs/measurements` özetlerini `historical` olarak gösterir.

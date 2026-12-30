@@ -20,9 +20,9 @@ else
     <p><label for="assignment-section">Section</label>
         <InputSelect class="asg-section-select" id="assignment-section" @bind-Value="Form!.SectionId" required>
             <option value="">Select a section</option>
-            @foreach (var section in sections)
+            @foreach (var courseSection in sections)
             {
-                <option value="@section.Id">@section.Name</option>
+                <option value="@courseSection.Id">@courseSection.Name</option>
             }
         </InputSelect>
     </p>
